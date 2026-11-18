@@ -11,7 +11,6 @@ Replace these strings across the project:
 - `[legal-email]`
 - `[billing-email]`
 - `[Plan Name]`
-- `[€X.XX]`
 - `[Refund Request Window]`
 - `[Governing Law Jurisdiction]`
 - `[Venue Placeholder]`
