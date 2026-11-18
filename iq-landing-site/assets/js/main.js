@@ -75,7 +75,9 @@
     ["[Brand Name]", "brandName"],
     ["[Legal Company Name]", "legalCompanyName"],
     ["[Company Address]", "companyAddress"],
-    ["[Company Registration Number]", "companyRegistrationNumber"]
+    ["[Company Registration Number]", "companyRegistrationNumber"],
+    ["[support-email]", "supportEmail"],
+    ["[billing-email]", "billingEmail"]
   ];
 
   function applySiteConfig(config) {

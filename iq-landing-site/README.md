@@ -17,7 +17,7 @@ Main styling: `assets/css/styles.css`
 
 Main JavaScript: `assets/js/main.js`
 
-Most content is plain HTML. The brand name, legal company name, address, and registration number are set once in `site.json`. Other placeholders are listed in `PLACEHOLDERS.md`.
+Most content is plain HTML. The brand name, legal company name, address, registration number, support email, and billing email are set once in `site.json`. Other placeholders are listed in `PLACEHOLDERS.md`.
 
 ## Local preview
 

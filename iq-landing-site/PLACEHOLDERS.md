@@ -5,7 +5,6 @@ Replace these strings across the project:
 - `[domain-placeholder]`
 - `[privacy-email]`
 - `[legal-email]`
-- `[billing-email]`
 - `[Plan Name]`
 - `[Refund Request Window]`
 - `[Governing Law Jurisdiction]`
