@@ -2,10 +2,6 @@
 
 Replace these strings across the project:
 
-- `[Brand Name]`
-- `[Legal Company Name]`
-- `[Company Address]`
-- `[Company Registration Number]`
 - `[domain-placeholder]`
 - `[privacy-email]`
 - `[legal-email]`
