@@ -70,4 +70,57 @@
       })
       .catch(() => {});
   }
+
+  const siteTokens = [
+    ["[Brand Name]", "brandName"],
+    ["[Legal Company Name]", "legalCompanyName"],
+    ["[Company Address]", "companyAddress"],
+    ["[Company Registration Number]", "companyRegistrationNumber"]
+  ];
+
+  function applySiteConfig(config) {
+    const pairs = siteTokens
+      .map(([token, key]) => [token, config[key]])
+      .filter(([, value]) => typeof value === "string" && value.trim() !== "");
+
+    function replaceTokens(value) {
+      return pairs.reduce((text, [token, replacement]) => text.split(token).join(replacement), value);
+    }
+
+    document.title = replaceTokens(document.title);
+
+    document.querySelectorAll("meta[content]").forEach((meta) => {
+      const content = meta.getAttribute("content");
+      if (content && content.includes("[")) meta.setAttribute("content", replaceTokens(content));
+    });
+
+    const textNodes = [];
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        const parent = node.parentElement;
+        if (!parent || parent.closest("script, style")) return NodeFilter.FILTER_REJECT;
+        return node.nodeValue && node.nodeValue.includes("[")
+          ? NodeFilter.FILTER_ACCEPT
+          : NodeFilter.FILTER_REJECT;
+      }
+    });
+    while (walker.nextNode()) textNodes.push(walker.currentNode);
+    textNodes.forEach((node) => {
+      node.nodeValue = replaceTokens(node.nodeValue);
+    });
+
+    document.body.querySelectorAll("*").forEach((element) => {
+      Array.from(element.attributes).forEach((attr) => {
+        if (attr.value.includes("[")) attr.value = replaceTokens(attr.value);
+      });
+    });
+  }
+
+  fetch("/site.json", { cache: "no-cache" })
+    .then((response) => {
+      if (!response.ok) throw new Error("site.json missing");
+      return response.json();
+    })
+    .then(applySiteConfig)
+    .catch(() => {});
 })();

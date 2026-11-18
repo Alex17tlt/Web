@@ -21,11 +21,10 @@ Most content is plain HTML. The brand name, legal company name, address, and reg
 
 ## Local preview
 
-From the project folder, fill those four values into a `dist` copy, then serve that copy:
+From the project folder:
 
 ```bash
-python apply_site_config.py
-python -m http.server 8080 --directory dist
+python -m http.server 8080
 ```
 
 Then open:
@@ -34,13 +33,15 @@ Then open:
 http://localhost:8080
 ```
 
+The pages load `site.json` and fill in the brand and company details.
+
 ## Caddy
 
-Serve the generated `dist` directory as the site root with Caddy. Example:
+Serve this directory as the site root with Caddy. Example:
 
 ```caddyfile
 example.com, www.example.com {
-    root * /var/www/iq-landing-site/dist
+    root * /var/www/iq-landing-site
     encode zstd gzip
     file_server
 }
