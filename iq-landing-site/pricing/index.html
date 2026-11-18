@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pricing | [Brand Name]</title>
-  <meta name="description" content="[Brand Name] pricing: a $0.99 or €0.99 trial, then a $39.99 or €39.99 monthly subscription for the cognitive profile and self-learning materials.">
+  <meta name="description" content="[Brand Name] pricing: a trial, then a monthly subscription for the cognitive profile and self-learning materials.">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://[domain-placeholder]/pricing/">
   <link rel="stylesheet" href="/assets/css/styles.css">
@@ -34,9 +34,8 @@
     <section class="page-hero">
       <div class="container">
         <p class="eyebrow">Pricing</p>
-        <h1>Trial for $0.99, then $39.99 a month.</h1>
+        <h1>Trial for <span data-price="trial">$0.99</span>, then <span data-price="monthly">$39.99</span> a month.</h1>
         <p class="lead">
-          Euro prices use the same numbers: €0.99 for the trial and €39.99 per month.
           Checkout through Stripe is not connected in this static version.
         </p>
       </div>
@@ -51,13 +50,12 @@
           <div class="price-offer">
             <div class="price-tier">
               <span class="price-label">Trial</span>
-              <strong class="price-amount">$0.99</strong>
-              <span class="price-alt">€0.99</span>
+              <strong class="price-amount" data-price="trial">$0.99</strong>
             </div>
             <div class="price-tier is-main">
               <span class="price-label">Then monthly</span>
-              <strong class="price-amount">$39.99</strong>
-              <span class="price-alt">€39.99 / month</span>
+              <strong class="price-amount" data-price="monthly">$39.99</strong>
+              <span class="price-alt">/ month</span>
             </div>
           </div>
 
@@ -66,7 +64,7 @@
             <li>Overall score summary and context.</li>
             <li>Profile across reasoning, memory, attention, speed, and flexibility.</li>
             <li>Access to self-learning materials while subscribed.</li>
-            <li>Renews monthly at $39.99 or €39.99 until canceled.</li>
+            <li>Renews monthly at <span data-price="monthly">$39.99</span> until canceled.</li>
             <li>Stripe checkout planned.</li>
           </ul>
 
@@ -85,7 +83,7 @@
           <div class="faq" style="margin-top:18px">
             <details open>
               <summary>How does billing work?</summary>
-              <p>The trial is $0.99 in USD or €0.99 in EUR. After the trial, the subscription renews automatically at $39.99 or €39.99 each month until you cancel. The price, renewal date, and cancellation method are shown before payment.</p>
+              <p>The trial is <span data-price="trial">$0.99</span>. After the trial, the subscription renews automatically at <span data-price="monthly">$39.99</span> each month until you cancel. The price, renewal date, and cancellation method are shown before payment.</p>
             </details>
 
             <details>
@@ -100,7 +98,7 @@
 
             <details>
               <summary>Is there a trial?</summary>
-              <p>Yes. The trial is $0.99 or €0.99. It is not free. After the trial, the plan continues at $39.99 or €39.99 per month until canceled.</p>
+              <p>Yes. The trial is <span data-price="trial">$0.99</span>. It is not free. After the trial, the plan continues at <span data-price="monthly">$39.99</span> per month until canceled.</p>
             </details>
           </div>
         </div>
