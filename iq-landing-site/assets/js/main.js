@@ -37,20 +37,4 @@
       });
     });
   }
-
-  const banner = document.querySelector(".cookie-banner");
-  const accept = document.querySelector("[data-cookie-accept]");
-  const dismiss = document.querySelector("[data-cookie-dismiss]");
-
-  if (banner && localStorage.getItem("cookieNoticeAcknowledged") !== "yes") {
-    banner.classList.add("is-visible");
-  }
-
-  function closeCookieBanner() {
-    localStorage.setItem("cookieNoticeAcknowledged", "yes");
-    if (banner) banner.classList.remove("is-visible");
-  }
-
-  if (accept) accept.addEventListener("click", closeCookieBanner);
-  if (dismiss) dismiss.addEventListener("click", closeCookieBanner);
 })();

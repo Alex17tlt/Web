@@ -8,7 +8,6 @@ This is a fully static HTML/CSS/JS website for an IQ-style assessment, cognitive
 - `/pricing/` pricing page
 - `/privacy-policy/`
 - `/terms-of-use/`
-- `/cookie-policy/`
 - `/refund-policy/`
 - `/404.html`
 

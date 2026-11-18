@@ -7,7 +7,6 @@ Replace these strings across the project:
 - `[Company Address]`
 - `[Company Registration Number]`
 - `[domain-placeholder]`
-- `[support-email]`
 - `[privacy-email]`
 - `[legal-email]`
 - `[billing-email]`
@@ -26,5 +25,5 @@ Also update:
 - billing descriptor
 - final subscription terms
 - final refund rules
-- real cookie/analytics tools, if added
+- real analytics tools, if added
 - company jurisdiction and VAT/tax details
