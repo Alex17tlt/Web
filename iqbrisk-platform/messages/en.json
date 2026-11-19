@@ -1,0 +1,71 @@
+{
+  "common": {
+    "brand": "IQBrisk",
+    "support": "Support",
+    "logout": "Log out",
+    "cancelSubscription": "Cancel subscription",
+    "disclaimer": "For educational and self-understanding purposes only. Not a medical, psychological or diagnostic assessment."
+  },
+  "nav": { "dashboard": "Dashboard", "courses": "Courses", "tests": "Tests", "games": "Games", "account": "Account" },
+  "domains": { "reasoning": "Reasoning", "memory": "Memory", "attention": "Attention", "speed": "Speed", "flexibility": "Flexibility" },
+  "login": {
+    "title": "Sign in to IQBrisk",
+    "subtitle": "Enter the email you used at checkout and we'll send you a sign-in link.",
+    "emailLabel": "Email address",
+    "submit": "Send sign-in link",
+    "sent": "If an account exists for this email, a sign-in link is on its way. Please check your inbox.",
+    "expired": "This link has expired or is invalid. Request a new one below.",
+    "pending": "We're still confirming your payment. Your access link will arrive by email shortly, or request a sign-in link below."
+  },
+  "dashboard": {
+    "greeting": "Welcome, {name}",
+    "yourScore": "Your IQ-style score",
+    "percentile": "Estimated percentile: {percentile}",
+    "takenOn": "Test completed on {date}",
+    "profileTitle": "Your cognitive profile",
+    "viewCertificate": "View certificate",
+    "downloadReport": "Download PDF report",
+    "showResult": "Show my result",
+    "noResult": "We couldn't find a completed test for your account yet."
+  },
+  "result": {
+    "title": "Your result is ready",
+    "subtitle": "Your IQ-style score",
+    "percentile": "Estimated percentile: {percentile}",
+    "download": "Download certificate",
+    "share": "Share result",
+    "copied": "Link copied!",
+    "shareText": "I scored {iq} on the IQBrisk test. Can you beat it?",
+    "close": "Go to my dashboard"
+  },
+  "inactive": {
+    "title": "Your membership isn't active",
+    "body": "Your subscription has ended, so platform access is paused. Need help? Contact us at {email}."
+  },
+  "email": {
+    "greeting": "Hi {name},",
+    "footer": "Questions? Contact us at {email}.",
+    "receipt": {
+      "subject": "Your IQBrisk receipt",
+      "intro": "Thank you for your payment. Here are your receipt details:",
+      "item": "IQBrisk trial ({days} days)",
+      "amount": "Amount paid",
+      "date": "Date",
+      "order": "Order ID",
+      "renewal": "After your trial, your subscription renews automatically at {price} per month starting {date}, until you cancel. You can cancel anytime from your account page."
+    },
+    "welcome": {
+      "subject": "Your IQ result is ready",
+      "intro": "Welcome to IQBrisk! Your IQ-style score is:",
+      "body": "Your full cognitive profile, certificate, detailed report, courses and brain games are waiting for you on the platform.",
+      "cta": "Open my IQBrisk platform",
+      "linkNote": "This personal link signs you in automatically and is valid for 30 days. After that, sign in at {url} with your email address."
+    },
+    "login": {
+      "subject": "Your IQBrisk sign-in link",
+      "intro": "Click the button below to sign in. This link is valid for 1 hour.",
+      "cta": "Sign in",
+      "ignore": "If you didn't request this email, you can safely ignore it."
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "common": {
+    "brand": "IQBrisk",
+    "support": "Support",
+    "logout": "Abmelden",
+    "cancelSubscription": "Abonnement kündigen",
+    "disclaimer": "Nur für Bildungszwecke und zur Selbsteinschätzung. Kein medizinischer, psychologischer oder diagnostischer Test."
+  },
+  "nav": { "dashboard": "Übersicht", "courses": "Kurse", "tests": "Tests", "games": "Spiele", "account": "Konto" },
+  "domains": { "reasoning": "Logisches Denken", "memory": "Gedächtnis", "attention": "Aufmerksamkeit", "speed": "Geschwindigkeit", "flexibility": "Flexibilität" },
+  "login": {
+    "title": "Bei IQBrisk anmelden",
+    "subtitle": "Gib die E-Mail-Adresse ein, die du beim Bezahlen verwendet hast. Wir senden dir einen Anmeldelink.",
+    "emailLabel": "E-Mail-Adresse",
+    "submit": "Anmeldelink senden",
+    "sent": "Falls ein Konto mit dieser E-Mail-Adresse existiert, ist ein Anmeldelink unterwegs. Bitte prüfe dein Postfach.",
+    "expired": "Dieser Link ist abgelaufen oder ungültig. Fordere unten einen neuen an.",
+    "pending": "Wir bestätigen noch deine Zahlung. Dein Zugangslink kommt in Kürze per E-Mail – oder fordere unten einen Anmeldelink an."
+  },
+  "dashboard": {
+    "greeting": "Willkommen, {name}",
+    "yourScore": "Dein IQ-Testergebnis",
+    "percentile": "Geschätztes Perzentil: {percentile}",
+    "takenOn": "Test abgeschlossen am {date}",
+    "profileTitle": "Dein kognitives Profil",
+    "viewCertificate": "Zertifikat ansehen",
+    "downloadReport": "PDF-Bericht herunterladen",
+    "showResult": "Mein Ergebnis anzeigen",
+    "noResult": "Für dein Konto wurde noch kein abgeschlossener Test gefunden."
+  },
+  "result": {
+    "title": "Dein Ergebnis ist da",
+    "subtitle": "Dein IQ-Testergebnis",
+    "percentile": "Geschätztes Perzentil: {percentile}",
+    "download": "Zertifikat herunterladen",
+    "share": "Ergebnis teilen",
+    "copied": "Link kopiert!",
+    "shareText": "Ich habe beim IQBrisk-Test {iq} Punkte erreicht. Schaffst du mehr?",
+    "close": "Zu meiner Übersicht"
+  },
+  "inactive": {
+    "title": "Deine Mitgliedschaft ist nicht aktiv",
+    "body": "Dein Abonnement ist beendet, daher ist der Zugang pausiert. Brauchst du Hilfe? Schreib uns an {email}."
+  },
+  "email": {
+    "greeting": "Hallo {name},",
+    "footer": "Fragen? Schreib uns an {email}.",
+    "receipt": {
+      "subject": "Dein IQBrisk-Zahlungsbeleg",
+      "intro": "Vielen Dank für deine Zahlung. Hier sind die Details:",
+      "item": "IQBrisk-Testphase ({days} Tage)",
+      "amount": "Bezahlter Betrag",
+      "date": "Datum",
+      "order": "Bestellnummer",
+      "renewal": "Nach der Testphase verlängert sich dein Abonnement automatisch ab dem {date} zum Preis von {price} pro Monat, bis du kündigst. Du kannst jederzeit in deinem Konto kündigen."
+    },
+    "welcome": {
+      "subject": "Dein IQ-Ergebnis ist da",
+      "intro": "Willkommen bei IQBrisk! Dein IQ-Testergebnis:",
+      "body": "Dein vollständiges kognitives Profil, dein Zertifikat, ein ausführlicher Bericht, Kurse und Denkspiele warten auf der Plattform auf dich.",
+      "cta": "Meine IQBrisk-Plattform öffnen",
+      "linkNote": "Dieser persönliche Link meldet dich automatisch an und ist 30 Tage gültig. Danach kannst du dich unter {url} mit deiner E-Mail-Adresse anmelden."
+    },
+    "login": {
+      "subject": "Dein IQBrisk-Anmeldelink",
+      "intro": "Klicke auf die Schaltfläche unten, um dich anzumelden. Der Link ist 1 Stunde gültig.",
+      "cta": "Anmelden",
+      "ignore": "Falls du diese E-Mail nicht angefordert hast, kannst du sie ignorieren."
+    }
+  }
+}

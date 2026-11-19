@@ -1,0 +1,71 @@
+{
+  "common": {
+    "brand": "IQBrisk",
+    "support": "Soporte",
+    "logout": "Cerrar sesión",
+    "cancelSubscription": "Cancelar suscripción",
+    "disclaimer": "Solo con fines educativos y de autoconocimiento. No es una evaluación médica, psicológica ni diagnóstica."
+  },
+  "nav": { "dashboard": "Panel", "courses": "Cursos", "tests": "Tests", "games": "Juegos", "account": "Cuenta" },
+  "domains": { "reasoning": "Razonamiento", "memory": "Memoria", "attention": "Atención", "speed": "Velocidad", "flexibility": "Flexibilidad" },
+  "login": {
+    "title": "Inicia sesión en IQBrisk",
+    "subtitle": "Introduce el correo electrónico que usaste al pagar y te enviaremos un enlace de acceso.",
+    "emailLabel": "Correo electrónico",
+    "submit": "Enviar enlace de acceso",
+    "sent": "Si existe una cuenta con este correo, te hemos enviado un enlace de acceso. Revisa tu bandeja de entrada.",
+    "expired": "Este enlace ha caducado o no es válido. Solicita uno nuevo a continuación.",
+    "pending": "Todavía estamos confirmando tu pago. Recibirás tu enlace de acceso por correo en breve, o solicita un enlace a continuación."
+  },
+  "dashboard": {
+    "greeting": "Hola, {name}",
+    "yourScore": "Tu puntuación de CI",
+    "percentile": "Percentil estimado: {percentile}",
+    "takenOn": "Test completado el {date}",
+    "profileTitle": "Tu perfil cognitivo",
+    "viewCertificate": "Ver certificado",
+    "downloadReport": "Descargar informe PDF",
+    "showResult": "Ver mi resultado",
+    "noResult": "Aún no hemos encontrado un test completado en tu cuenta."
+  },
+  "result": {
+    "title": "Tu resultado está listo",
+    "subtitle": "Tu puntuación de CI",
+    "percentile": "Percentil estimado: {percentile}",
+    "download": "Descargar certificado",
+    "share": "Compartir resultado",
+    "copied": "¡Enlace copiado!",
+    "shareText": "He sacado {iq} en el test de IQBrisk. ¿Puedes superarme?",
+    "close": "Ir a mi panel"
+  },
+  "inactive": {
+    "title": "Tu suscripción no está activa",
+    "body": "Tu suscripción ha finalizado, por lo que el acceso está en pausa. ¿Necesitas ayuda? Escríbenos a {email}."
+  },
+  "email": {
+    "greeting": "Hola, {name}:",
+    "footer": "¿Tienes preguntas? Escríbenos a {email}.",
+    "receipt": {
+      "subject": "Tu recibo de IQBrisk",
+      "intro": "Gracias por tu pago. Estos son los detalles de tu recibo:",
+      "item": "Prueba de IQBrisk ({days} días)",
+      "amount": "Importe pagado",
+      "date": "Fecha",
+      "order": "N.º de pedido",
+      "renewal": "Al finalizar la prueba, tu suscripción se renovará automáticamente por {price} al mes a partir del {date}, hasta que la canceles. Puedes cancelarla en cualquier momento desde tu cuenta."
+    },
+    "welcome": {
+      "subject": "Tu resultado de CI está listo",
+      "intro": "¡Te damos la bienvenida a IQBrisk! Tu puntuación de CI es:",
+      "body": "Tu perfil cognitivo completo, tu certificado, el informe detallado, los cursos y los juegos mentales te esperan en la plataforma.",
+      "cta": "Abrir mi plataforma IQBrisk",
+      "linkNote": "Este enlace personal inicia tu sesión automáticamente y es válido durante 30 días. Después, inicia sesión en {url} con tu correo electrónico."
+    },
+    "login": {
+      "subject": "Tu enlace de acceso a IQBrisk",
+      "intro": "Haz clic en el botón para iniciar sesión. Este enlace es válido durante 1 hora.",
+      "cta": "Iniciar sesión",
+      "ignore": "Si no has solicitado este correo, puedes ignorarlo."
+    }
+  }
+}

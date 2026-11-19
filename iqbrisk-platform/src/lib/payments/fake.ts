@@ -1,0 +1,24 @@
+import { appUrl, config } from "@/lib/config";
+import type { PaymentProvider } from "./index";
+
+/** Development-only: shows a local fake checkout page instead of a real payment form. */
+export const fakeProvider: PaymentProvider = {
+  name: "fake",
+
+  async createCheckout({ checkout }) {
+    return { url: appUrl(`/fake-checkout?ref=${checkout.id}`), providerRef: `fake_${checkout.id}` };
+  },
+
+  async verifyCheckout(checkout) {
+    if (checkout.status === "pending") return { paid: false };
+    return {
+      paid: true,
+      customerId: `fake_cus_${checkout.id}`,
+      subscriptionId: `fake_sub_${checkout.id}`,
+      status: "trialing",
+      currentPeriodEnd: new Date(Date.now() + config.pricing.trialDays * 86_400_000),
+    };
+  },
+
+  async cancelAtPeriodEnd() {},
+};

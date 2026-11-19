@@ -1,0 +1,93 @@
+import { index, integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
+import type { Answer, DomainScores } from "../lib/types";
+
+const createdAt = () =>
+  integer("created_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date());
+
+export const users = sqliteTable("users", {
+  id: text("id").primaryKey(),
+  email: text("email").notNull().unique(),
+  username: text("username").notNull(),
+  avatar: text("avatar").notNull().default("a01"),
+  locale: text("locale").notNull().default("en"),
+  tokenVersion: integer("token_version").notNull().default(1),
+  resultSeenAt: integer("result_seen_at", { mode: "timestamp_ms" }),
+  createdAt: createdAt(),
+});
+
+export const quizAttempts = sqliteTable(
+  "quiz_attempts",
+  {
+    id: text("id").primaryKey(),
+    userId: text("user_id").references(() => users.id),
+    quizVersion: text("quiz_version").notNull(),
+    answers: text("answers", { mode: "json" }).$type<Answer[]>().notNull(),
+    iqScore: integer("iq_score").notNull(),
+    percentile: integer("percentile").notNull(),
+    domainScores: text("domain_scores", { mode: "json" }).$type<DomainScores>().notNull(),
+    utm: text("utm", { mode: "json" }).$type<Record<string, string>>(),
+    startedAt: integer("started_at", { mode: "timestamp_ms" }),
+    finishedAt: integer("finished_at", { mode: "timestamp_ms" }),
+    createdAt: createdAt(),
+  },
+  (t) => [index("quiz_attempts_user_idx").on(t.userId)],
+);
+
+export const checkouts = sqliteTable("checkouts", {
+  id: text("id").primaryKey(),
+  attemptId: text("attempt_id").notNull().references(() => quizAttempts.id),
+  email: text("email").notNull(),
+  locale: text("locale").notNull(),
+  provider: text("provider").notNull(),
+  providerRef: text("provider_ref"),
+  status: text("status", { enum: ["pending", "paid", "fulfilled"] }).notNull().default("pending"),
+  amountCents: integer("amount_cents").notNull(),
+  currency: text("currency").notNull(),
+  userId: text("user_id").references(() => users.id),
+  consentAt: integer("consent_at", { mode: "timestamp_ms" }).notNull(),
+  withdrawalWaiverAt: integer("withdrawal_waiver_at", { mode: "timestamp_ms" }),
+  fulfilledAt: integer("fulfilled_at", { mode: "timestamp_ms" }),
+  createdAt: createdAt(),
+});
+
+export const subscriptions = sqliteTable(
+  "subscriptions",
+  {
+    id: text("id").primaryKey(),
+    userId: text("user_id").notNull().references(() => users.id),
+    checkoutId: text("checkout_id").references(() => checkouts.id),
+    provider: text("provider").notNull(),
+    providerCustomerId: text("provider_customer_id"),
+    providerSubscriptionId: text("provider_subscription_id"),
+    status: text("status", { enum: ["trialing", "active", "canceling", "canceled", "past_due"] }).notNull(),
+    currentPeriodEnd: integer("current_period_end", { mode: "timestamp_ms" }).notNull(),
+    canceledAt: integer("canceled_at", { mode: "timestamp_ms" }),
+    createdAt: createdAt(),
+  },
+  (t) => [index("subscriptions_user_idx").on(t.userId)],
+);
+
+export const cancellations = sqliteTable("cancellations", {
+  id: text("id").primaryKey(),
+  userId: text("user_id").notNull().references(() => users.id),
+  subscriptionId: text("subscription_id").notNull().references(() => subscriptions.id),
+  reason: text("reason").notNull(),
+  suggestion: text("suggestion"),
+  offerShown: integer("offer_shown", { mode: "boolean" }).notNull().default(false),
+  offerAccepted: integer("offer_accepted", { mode: "boolean" }).notNull().default(false),
+  createdAt: createdAt(),
+});
+
+export const webhookEvents = sqliteTable("webhook_events", {
+  id: text("id").primaryKey(), // the provider's event id → prevents double processing
+  provider: text("provider").notNull(),
+  type: text("type").notNull(),
+  payload: text("payload", { mode: "json" }).notNull(),
+  processedAt: integer("processed_at", { mode: "timestamp_ms" }),
+  createdAt: createdAt(),
+});
+
+export type User = typeof users.$inferSelect;
+export type QuizAttempt = typeof quizAttempts.$inferSelect;
+export type Checkout = typeof checkouts.$inferSelect;
+export type Subscription = typeof subscriptions.$inferSelect;

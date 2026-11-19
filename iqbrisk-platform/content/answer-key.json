@@ -1,0 +1,12 @@
+{
+  "q01": { "correct": "b", "domain": "reasoning" },
+  "q02": { "correct": "d", "domain": "reasoning" },
+  "q03": { "correct": "a", "domain": "memory" },
+  "q04": { "correct": "c", "domain": "memory" },
+  "q05": { "correct": "b", "domain": "attention" },
+  "q06": { "correct": "a", "domain": "attention" },
+  "q07": { "correct": "d", "domain": "speed" },
+  "q08": { "correct": "c", "domain": "speed" },
+  "q09": { "correct": "a", "domain": "flexibility" },
+  "q10": { "correct": "b", "domain": "flexibility" }
+}

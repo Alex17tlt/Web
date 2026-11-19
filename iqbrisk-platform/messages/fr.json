@@ -1,0 +1,71 @@
+{
+  "common": {
+    "brand": "IQBrisk",
+    "support": "Assistance",
+    "logout": "Se déconnecter",
+    "cancelSubscription": "Résilier l'abonnement",
+    "disclaimer": "À des fins éducatives et de connaissance de soi uniquement. Il ne s'agit pas d'une évaluation médicale, psychologique ou diagnostique."
+  },
+  "nav": { "dashboard": "Tableau de bord", "courses": "Cours", "tests": "Tests", "games": "Jeux", "account": "Compte" },
+  "domains": { "reasoning": "Raisonnement", "memory": "Mémoire", "attention": "Attention", "speed": "Vitesse", "flexibility": "Flexibilité" },
+  "login": {
+    "title": "Connexion à IQBrisk",
+    "subtitle": "Saisissez l'adresse e-mail utilisée lors du paiement et nous vous enverrons un lien de connexion.",
+    "emailLabel": "Adresse e-mail",
+    "submit": "Envoyer le lien de connexion",
+    "sent": "Si un compte existe pour cette adresse, un lien de connexion est en route. Veuillez vérifier votre boîte de réception.",
+    "expired": "Ce lien a expiré ou n'est pas valide. Demandez-en un nouveau ci-dessous.",
+    "pending": "Nous confirmons encore votre paiement. Votre lien d'accès arrivera bientôt par e-mail, ou demandez un lien de connexion ci-dessous."
+  },
+  "dashboard": {
+    "greeting": "Bienvenue, {name}",
+    "yourScore": "Votre score de QI",
+    "percentile": "Centile estimé : {percentile}",
+    "takenOn": "Test terminé le {date}",
+    "profileTitle": "Votre profil cognitif",
+    "viewCertificate": "Voir le certificat",
+    "downloadReport": "Télécharger le rapport PDF",
+    "showResult": "Afficher mon résultat",
+    "noResult": "Nous n'avons pas encore trouvé de test terminé pour votre compte."
+  },
+  "result": {
+    "title": "Votre résultat est prêt",
+    "subtitle": "Votre score de QI",
+    "percentile": "Centile estimé : {percentile}",
+    "download": "Télécharger le certificat",
+    "share": "Partager le résultat",
+    "copied": "Lien copié !",
+    "shareText": "J'ai obtenu {iq} au test IQBrisk. Saurez-vous faire mieux ?",
+    "close": "Accéder à mon tableau de bord"
+  },
+  "inactive": {
+    "title": "Votre abonnement n'est pas actif",
+    "body": "Votre abonnement a pris fin, l'accès à la plateforme est donc suspendu. Besoin d'aide ? Contactez-nous à {email}."
+  },
+  "email": {
+    "greeting": "Bonjour {name},",
+    "footer": "Des questions ? Contactez-nous à {email}.",
+    "receipt": {
+      "subject": "Votre reçu IQBrisk",
+      "intro": "Merci pour votre paiement. Voici le détail de votre reçu :",
+      "item": "Essai IQBrisk ({days} jours)",
+      "amount": "Montant payé",
+      "date": "Date",
+      "order": "N° de commande",
+      "renewal": "À la fin de votre essai, votre abonnement sera renouvelé automatiquement au prix de {price} par mois à partir du {date}, jusqu'à résiliation. Vous pouvez résilier à tout moment depuis votre page de compte."
+    },
+    "welcome": {
+      "subject": "Votre résultat de QI est prêt",
+      "intro": "Bienvenue sur IQBrisk ! Votre score de QI :",
+      "body": "Votre profil cognitif complet, votre certificat, votre rapport détaillé, des cours et des jeux cérébraux vous attendent sur la plateforme.",
+      "cta": "Ouvrir ma plateforme IQBrisk",
+      "linkNote": "Ce lien personnel vous connecte automatiquement et reste valable 30 jours. Ensuite, connectez-vous sur {url} avec votre adresse e-mail."
+    },
+    "login": {
+      "subject": "Votre lien de connexion IQBrisk",
+      "intro": "Cliquez sur le bouton ci-dessous pour vous connecter. Ce lien est valable 1 heure.",
+      "cta": "Se connecter",
+      "ignore": "Si vous n'êtes pas à l'origine de cette demande, vous pouvez ignorer cet e-mail."
+    }
+  }
+}

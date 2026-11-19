@@ -1,0 +1,79 @@
+import { eq } from "drizzle-orm";
+import { db } from "@/db";
+import { checkouts, quizAttempts, subscriptions, users } from "@/db/schema";
+import { defaultAvatarFor, defaultUsernameFor } from "@/lib/avatars";
+import { sendReceiptEmail, sendWelcomeEmail } from "@/lib/email";
+import { getPaymentProvider } from "@/lib/payments";
+
+export type FulfillResult = { status: "not_found" } | { status: "unpaid" } | { status: "ok"; userId: string };
+
+/**
+ * Turns a paid checkout into: user + subscription + linked quiz attempt + 2 emails.
+ * Idempotent: the webhook and the handoff redirect can both call it safely.
+ */
+export async function fulfillCheckout(checkoutId: string): Promise<FulfillResult> {
+  const checkout = db.select().from(checkouts).where(eq(checkouts.id, checkoutId)).get();
+  if (!checkout) return { status: "not_found" };
+  if (checkout.status === "fulfilled" && checkout.userId) return { status: "ok", userId: checkout.userId };
+
+  const payment = await getPaymentProvider().verifyCheckout(checkout);
+  if (!payment.paid) return { status: "unpaid" };
+  const { customerId, subscriptionId, status, currentPeriodEnd } = payment;
+
+  // better-sqlite3 transactions are synchronous: no `await` inside
+  const outcome = db.transaction((tx) => {
+    const fresh = tx.select().from(checkouts).where(eq(checkouts.id, checkoutId)).get()!;
+    if (fresh.status === "fulfilled" && fresh.userId) return { userId: fresh.userId, isNew: false };
+
+    let user = tx.select().from(users).where(eq(users.email, fresh.email)).get();
+    if (!user) {
+      user = tx
+        .insert(users)
+        .values({
+          id: crypto.randomUUID(),
+          email: fresh.email,
+          username: defaultUsernameFor(fresh.email),
+          avatar: defaultAvatarFor(fresh.email),
+          locale: fresh.locale,
+        })
+        .returning()
+        .get();
+    } else {
+      // returning customer: show the result pop-up for the new attempt
+      tx.update(users).set({ resultSeenAt: null }).where(eq(users.id, user.id)).run();
+    }
+
+    tx.insert(subscriptions)
+      .values({
+        id: crypto.randomUUID(),
+        userId: user.id,
+        checkoutId: fresh.id,
+        provider: fresh.provider,
+        providerCustomerId: customerId,
+        providerSubscriptionId: subscriptionId,
+        status,
+        currentPeriodEnd,
+      })
+      .run();
+    tx.update(quizAttempts).set({ userId: user.id }).where(eq(quizAttempts.id, fresh.attemptId)).run();
+    tx.update(checkouts)
+      .set({ status: "fulfilled", userId: user.id, fulfilledAt: new Date() })
+      .where(eq(checkouts.id, fresh.id))
+      .run();
+
+    return { userId: user.id, isNew: true };
+  });
+
+  if (outcome.isNew) {
+    const user = db.select().from(users).where(eq(users.id, outcome.userId)).get()!;
+    const attempt = db.select().from(quizAttempts).where(eq(quizAttempts.id, checkout.attemptId)).get()!;
+    try {
+      await sendReceiptEmail(user, checkout, currentPeriodEnd);
+      await sendWelcomeEmail(user, attempt);
+    } catch (err) {
+      console.error("[fulfillment] email failed", err);
+    }
+  }
+
+  return { status: "ok", userId: outcome.userId };
+}

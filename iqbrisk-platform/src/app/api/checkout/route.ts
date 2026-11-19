@@ -1,0 +1,60 @@
+import { eq } from "drizzle-orm";
+import { z } from "zod";
+import { db } from "@/db";
+import { checkouts, quizAttempts } from "@/db/schema";
+import { DEFAULT_LOCALE, localeFromAcceptLanguage, normalizeLocale } from "@/i18n/locales";
+import { appUrl, config, quizCancelUrl } from "@/lib/config";
+import { jsonError, jsonResponse, preflight } from "@/lib/cors";
+import { getPaymentProvider } from "@/lib/payments";
+
+const Body = z.object({
+  attemptId: z.string().min(1).max(100),
+  email: z.string().trim().toLowerCase().email().max(254),
+  consent: z.literal(true),
+  withdrawalConsent: z.boolean().optional(),
+  locale: z.string().max(35).optional(),
+});
+
+export function OPTIONS(req: Request) {
+  return preflight(req);
+}
+
+export async function POST(req: Request) {
+  const parsed = Body.safeParse(await req.json().catch(() => null));
+  if (!parsed.success) return jsonError(req, 400, "invalid_body", "Invalid email or missing consent.");
+
+  const { attemptId, email, locale, withdrawalConsent } = parsed.data;
+  const attempt = db.select({ id: quizAttempts.id }).from(quizAttempts).where(eq(quizAttempts.id, attemptId)).get();
+  if (!attempt) return jsonError(req, 404, "attempt_not_found", "Unknown attemptId.");
+
+  const provider = getPaymentProvider();
+  const now = new Date();
+  const checkout = db
+    .insert(checkouts)
+    .values({
+      id: crypto.randomUUID(),
+      attemptId,
+      email,
+      locale: normalizeLocale(locale) ?? localeFromAcceptLanguage(req.headers.get("accept-language")) ?? DEFAULT_LOCALE,
+      provider: provider.name,
+      amountCents: config.pricing.trialCents,
+      currency: config.pricing.currency,
+      consentAt: now,
+      withdrawalWaiverAt: withdrawalConsent ? now : null,
+    })
+    .returning()
+    .get();
+
+  try {
+    const { url, providerRef } = await provider.createCheckout({
+      checkout,
+      successUrl: appUrl(`/api/auth/handoff?ref=${checkout.id}`),
+      cancelUrl: quizCancelUrl(),
+    });
+    if (providerRef) db.update(checkouts).set({ providerRef }).where(eq(checkouts.id, checkout.id)).run();
+    return jsonResponse(req, { checkoutUrl: url });
+  } catch (err) {
+    console.error("[checkout]", err);
+    return jsonError(req, 502, "payment_unavailable", "Could not start checkout. Please try again.");
+  }
+}
