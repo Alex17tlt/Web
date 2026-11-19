@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dev quiz (stand-in)</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 480px; margin: 40px auto; padding: 0 16px; }
+    button { padding: 10px 16px; margin-top: 12px; cursor: pointer; }
+    input[type=email] { width: 100%; padding: 8px; box-sizing: border-box; }
+    label { display: block; margin-top: 12px; font-size: 14px; }
+    .hidden { display: none; }
+    #log { white-space: pre-wrap; background: #f1f5f9; padding: 8px; font-size: 12px; margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <h1>Dev quiz (stand-in)</h1>
+  <p>Talks to the platform exactly like the real quiz will (same API contract).</p>
+
+  <section id="step1"><button id="finish">1. Simulate a finished quiz</button></section>
+
+  <section id="step2" class="hidden">
+    <p><strong>Your result is ready.</strong></p>
+    <input id="email" type="email" placeholder="you@example.com" />
+    <label><input id="consent" type="checkbox" /> I agree to a $0.99 trial that renews at $39.99/month until cancelled.</label>
+    <label><input id="waiver" type="checkbox" /> I request immediate access and acknowledge that I lose my right of withdrawal.</label>
+    <button id="pay">2. Continue to payment</button>
+  </section>
+
+  <div id="log"></div>
+
+  <script>
+    const API = ""; // same origin in dev
+    const $ = (id) => document.getElementById(id);
+    const log = (m) => ($("log").textContent += m + "\n");
+    const showStep2 = () => { $("step1").classList.add("hidden"); $("step2").classList.remove("hidden"); };
+
+    // mirrors content/answer-key.json
+    const KEY = { q01: "b", q02: "d", q03: "a", q04: "c", q05: "b", q06: "a", q07: "d", q08: "c", q09: "a", q10: "b" };
+
+    if (new URLSearchParams(location.search).get("checkout") === "cancelled" && localStorage.getItem("iqb_attempt_id")) {
+      showStep2();
+      log("Checkout cancelled → reusing attempt " + localStorage.getItem("iqb_attempt_id"));
+    }
+
+    $("finish").onclick = async () => {
+      const answers = Object.entries(KEY).map(([questionId, correct]) => ({
+        questionId,
+        answerId: Math.random() < 0.7 ? correct : "x",
+        timeMs: 5000 + Math.round(Math.random() * 20000),
+      }));
+      const now = new Date();
+      const res = await fetch(API + "/api/quiz/complete", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          quizVersion: "dev",
+          startedAt: new Date(now.getTime() - 600000).toISOString(),
+          finishedAt: now.toISOString(),
+          answers,
+        }),
+      });
+      const data = await res.json();
+      log("complete → " + JSON.stringify(data));
+      if (data.attemptId) { localStorage.setItem("iqb_attempt_id", data.attemptId); showStep2(); }
+    };
+
+    $("pay").onclick = async () => {
+      const res = await fetch(API + "/api/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          attemptId: localStorage.getItem("iqb_attempt_id"),
+          email: $("email").value,
+          consent: $("consent").checked,
+          withdrawalConsent: $("waiver").checked,
+          locale: navigator.language,
+        }),
+      });
+      const data = await res.json();
+      log("checkout → " + JSON.stringify(data));
+      if (data.checkoutUrl) location.href = data.checkoutUrl;
+    };
+  </script>
+</body>
+</html>
