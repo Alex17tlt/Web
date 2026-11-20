@@ -1,5 +1,275 @@
 @import "tailwindcss";
 
-body {
-  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+/* Brand tokens, copied from the landing page (iq-landing-site/assets/css/styles.css) */
+:root {
+  --iq-bg: #f7f9fd;
+  --iq-surface: #ffffff;
+  --iq-surface-2: #eef3fb;
+  --iq-surface-3: #e6edf8;
+  --iq-text: #101827;
+  --iq-muted: #5e6b7d;
+  --iq-muted-2: #7a8797;
+  --iq-line: rgba(20, 30, 48, 0.12);
+  --iq-primary: #315cff;
+  --iq-primary-2: #7c3dff;
+  --iq-primary-soft: rgba(49, 92, 255, 0.12);
+  --iq-accent: #13b8a6;
+  --iq-danger: #e5484d;
+  --iq-shadow: 0 24px 80px rgba(16, 24, 39, 0.12);
+  --iq-shadow-soft: 0 14px 40px rgba(16, 24, 39, 0.08);
+}
+
+/* Exposes the tokens as Tailwind classes: text-muted, bg-surface, border-line, text-brand, shadow-soft… */
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --color-canvas: var(--iq-bg);
+  --color-surface: var(--iq-surface);
+  --color-surface-2: var(--iq-surface-2);
+  --color-surface-3: var(--iq-surface-3);
+  --color-ink: var(--iq-text);
+  --color-muted: var(--iq-muted);
+  --color-muted-2: var(--iq-muted-2);
+  --color-line: var(--iq-line);
+  --color-brand: var(--iq-primary);
+  --color-brand-2: var(--iq-primary-2);
+  --color-brand-soft: var(--iq-primary-soft);
+  --color-accent: var(--iq-accent);
+  --color-danger: var(--iq-danger);
+  --shadow-soft: var(--iq-shadow-soft);
+  --shadow-lift: var(--iq-shadow);
+}
+
+@layer base {
+  body {
+    color: var(--iq-text);
+    background:
+      radial-gradient(circle at 10% 0%, rgba(49, 92, 255, 0.1), transparent 28rem),
+      radial-gradient(circle at 90% 12%, rgba(124, 61, 255, 0.1), transparent 32rem),
+      var(--iq-bg);
+    background-attachment: fixed;
+  }
+  h1, h2, h3 {
+    letter-spacing: -0.03em;
+  }
+}
+
+@layer components {
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    border-bottom: 1px solid var(--iq-line);
+    background: color-mix(in srgb, var(--iq-bg) 82%, transparent);
+    backdrop-filter: blur(18px);
+  }
+
+  .brand-mark {
+    width: 36px;
+    height: 36px;
+    display: inline-grid;
+    place-items: center;
+    border-radius: 12px;
+    background:
+      radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.9), transparent 18%),
+      linear-gradient(135deg, var(--iq-primary), var(--iq-primary-2));
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 900;
+    box-shadow: 0 12px 26px rgba(49, 92, 255, 0.32);
+  }
+
+  .nav-link {
+    padding: 8px 12px;
+    border-radius: 999px;
+    color: var(--iq-muted);
+    font-size: 0.925rem;
+    font-weight: 650;
+    white-space: nowrap;
+    transition: background 160ms ease, color 160ms ease;
+  }
+  .nav-link:hover {
+    background: var(--iq-surface-2);
+    color: var(--iq-text);
+  }
+  .nav-link[aria-current="page"] {
+    background: var(--iq-primary-soft);
+    color: var(--iq-primary);
+  }
+
+  .card {
+    border: 1px solid var(--iq-line);
+    border-radius: 28px;
+    background: var(--iq-surface);
+    box-shadow: var(--iq-shadow-soft);
+  }
+  .card-glow {
+    background:
+      radial-gradient(circle at 15% 0%, rgba(49, 92, 255, 0.12), transparent 22rem),
+      var(--iq-surface);
+    box-shadow: var(--iq-shadow);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 46px;
+    padding: 0 1.25rem;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    font-size: 0.95rem;
+    font-weight: 750;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+  }
+  .btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+  }
+  .btn-primary {
+    color: #fff;
+    background: linear-gradient(135deg, var(--iq-primary), var(--iq-primary-2));
+    box-shadow: 0 16px 36px rgba(49, 92, 255, 0.25);
+  }
+  .btn-secondary {
+    color: var(--iq-text);
+    background: var(--iq-surface);
+    border-color: var(--iq-line);
+  }
+  .btn-secondary:hover {
+    box-shadow: var(--iq-shadow-soft);
+  }
+  .btn-ghost {
+    color: var(--iq-text);
+    background: var(--iq-surface-2);
+  }
+  .btn-sm {
+    min-height: 38px;
+    padding: 0 0.9rem;
+    font-size: 0.875rem;
+  }
+  .btn-block {
+    width: 100%;
+  }
+
+  .input {
+    width: 100%;
+    min-height: 48px;
+    padding: 0 1rem;
+    border: 1px solid var(--iq-line);
+    border-radius: 14px;
+    background: var(--iq-surface);
+    color: var(--iq-text);
+    outline: none;
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+  }
+  .input:focus {
+    border-color: var(--iq-primary);
+    box-shadow: 0 0 0 4px var(--iq-primary-soft);
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    color: var(--iq-primary);
+    background: var(--iq-primary-soft);
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: var(--iq-accent);
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--iq-accent) 18%, transparent);
+  }
+
+  .notice {
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: var(--iq-primary-soft);
+    color: var(--iq-text);
+    font-size: 0.9rem;
+  }
+
+  .icon-tile {
+    width: 46px;
+    height: 46px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    border-radius: 16px;
+    color: var(--iq-primary);
+    background: var(--iq-primary-soft);
+  }
+
+  .score-ring {
+    flex: none;
+    display: grid;
+    place-items: center;
+    border-radius: 999px;
+    background:
+      radial-gradient(closest-side, var(--iq-surface) 80%, transparent 81%),
+      conic-gradient(
+        var(--iq-primary) 0%,
+        var(--iq-primary-2) calc(var(--p) * 1%),
+        var(--iq-surface-3) calc(var(--p) * 1%) 100%
+      );
+    box-shadow: inset 0 0 0 1px var(--iq-line), var(--iq-shadow-soft);
+  }
+  .score-ring strong {
+    line-height: 1;
+    font-weight: 850;
+    letter-spacing: -0.06em;
+  }
+
+  .track {
+    height: 10px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: var(--iq-surface-3);
+  }
+  .fill {
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--iq-primary), var(--iq-accent));
+    transform-origin: left;
+    animation: iq-grow 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  .iq-fade {
+    animation: iq-fade 200ms ease-out both;
+  }
+  .iq-pop {
+    animation: iq-pop 260ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+}
+
+@keyframes iq-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes iq-pop {
+  from { opacity: 0; transform: translateY(12px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes iq-grow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .iq-fade, .iq-pop, .fill { animation: none; }
 }

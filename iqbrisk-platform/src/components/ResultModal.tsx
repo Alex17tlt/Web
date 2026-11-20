@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { markResultSeen } from "@/app/(platform)/dashboard/actions";
+import { ScoreRing } from "./ScoreRing";
 
 type Props = {
   iq: number;
@@ -43,11 +44,7 @@ export function ResultModal({ iq, percentile, shareUrl, certificateUrl, openOnLo
 
   return (
     <>
-      <button
-        type="button"
-        onClick={() => setOpen(true)}
-        className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium hover:bg-slate-50"
-      >
+      <button type="button" onClick={() => setOpen(true)} className="btn btn-ghost">
         {triggerLabel}
       </button>
 
@@ -56,28 +53,26 @@ export function ResultModal({ iq, percentile, shareUrl, certificateUrl, openOnLo
           role="dialog"
           aria-modal="true"
           onClick={close}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4"
+          className="iq-fade fixed inset-0 z-50 flex items-center justify-center bg-[#101827]/55 p-4 backdrop-blur-sm"
         >
-          <div onClick={(e) => e.stopPropagation()} className="w-full max-w-md rounded-2xl bg-white p-8 text-center shadow-xl">
-            <p className="text-sm font-semibold uppercase tracking-wide text-indigo-600">{t("title")}</p>
-            <p className="mt-6 text-sm text-slate-500">{t("subtitle")}</p>
-            <p className="text-7xl font-bold text-indigo-600">{iq}</p>
-            <p className="mt-2 text-slate-600">{t("percentile", { percentile })}</p>
+          <div onClick={(e) => e.stopPropagation()} className="iq-pop card card-glow w-full max-w-md p-8 text-center">
+            <span className="eyebrow">{t("title")}</span>
+            <p className="mt-5 text-sm font-semibold text-muted">{t("subtitle")}</p>
+            <div className="mt-4 flex justify-center">
+              <ScoreRing value={iq} fill={percentile} size={184} />
+            </div>
+            <p className="mt-5 font-semibold">{t("percentile", { percentile })}</p>
             <div className="mt-8 grid gap-3">
-              <a href={certificateUrl} className="rounded-lg bg-indigo-600 py-3 font-semibold text-white hover:bg-indigo-700">
+              <a href={certificateUrl} className="btn btn-primary btn-block">
                 {t("download")}
               </a>
-              <button
-                type="button"
-                onClick={share}
-                className="rounded-lg border border-slate-300 py-3 font-semibold hover:bg-slate-50"
-              >
+              <button type="button" onClick={share} className="btn btn-secondary btn-block">
                 {copied ? t("copied") : t("share")}
               </button>
-              <button type="button" onClick={close} className="mt-2 text-sm text-slate-500 underline">
-                {t("close")}
-              </button>
             </div>
+            <button type="button" onClick={close} className="mt-5 text-sm font-semibold text-muted hover:text-ink">
+              {t("close")}
+            </button>
           </div>
         </div>
       )}

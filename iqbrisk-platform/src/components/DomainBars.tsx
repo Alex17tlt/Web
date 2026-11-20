@@ -4,15 +4,15 @@ import { DOMAINS, type DomainScores } from "@/lib/types";
 export async function DomainBars({ scores }: { scores: DomainScores }) {
   const t = await getTranslations("domains");
   return (
-    <ul className="space-y-4">
+    <ul className="space-y-5">
       {DOMAINS.map((d) => (
         <li key={d}>
-          <div className="mb-1 flex justify-between text-sm">
+          <div className="mb-2 flex items-baseline justify-between text-sm font-semibold">
             <span>{t(d)}</span>
-            <span className="font-semibold">{scores[d]}</span>
+            <span className="tabular-nums text-muted">{scores[d]}</span>
           </div>
-          <div className="h-2 rounded-full bg-slate-200">
-            <div className="h-2 rounded-full bg-indigo-600" style={{ width: `${scores[d]}%` }} />
+          <div className="track">
+            <div className="fill" style={{ width: `${scores[d]}%` }} />
           </div>
         </li>
       ))}

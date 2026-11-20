@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { redirect } from "next/navigation";
+import { Logo } from "@/components/Logo";
 import { requireUser } from "@/lib/auth/session";
 import { config } from "@/lib/config";
 import { getLatestSubscription, hasAccess } from "@/lib/queries";
@@ -13,12 +14,13 @@ export default async function InactivePage() {
   const tc = await getTranslations("common");
 
   return (
-    <main className="flex min-h-screen items-center justify-center p-6">
-      <div className="w-full max-w-md rounded-2xl bg-white p-8 text-center shadow-sm ring-1 ring-slate-200">
-        <h1 className="text-xl font-bold">{t("title")}</h1>
-        <p className="mt-3 text-slate-600">{t("body", { email: config.supportEmail })}</p>
+    <main className="flex min-h-screen flex-col items-center justify-center px-5 py-12">
+      <Logo />
+      <div className="card mt-8 w-full max-w-md p-8 text-center">
+        <h1 className="text-xl font-extrabold">{t("title")}</h1>
+        <p className="mt-3 text-muted">{t("body", { email: config.supportEmail })}</p>
         <form action="/api/auth/logout" method="post" className="mt-6">
-          <button className="text-sm text-slate-500 underline">{tc("logout")}</button>
+          <button className="btn btn-secondary btn-sm">{tc("logout")}</button>
         </form>
       </div>
     </main>
