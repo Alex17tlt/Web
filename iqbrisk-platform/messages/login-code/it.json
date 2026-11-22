@@ -1,0 +1,20 @@
+{
+  "loginCode": {
+    "title": "Controlla la tua casella di posta",
+    "subtitle": "Se esiste un account per {email}, ti abbiamo inviato un codice di 6 cifre e un link di accesso. Inserisci il codice qui sotto o clicca sul link nell'email.",
+    "codeLabel": "Codice di 6 cifre",
+    "submit": "Accedi",
+    "invalid": "Il codice non è corretto o è scaduto. Controlla l'email più recente o richiedi un nuovo codice.",
+    "resent": "Ti abbiamo inviato un nuovo codice.",
+    "resend": "Invia un nuovo codice",
+    "changeEmail": "Usa un'altra email",
+    "email": {
+      "subject": "{code} è il tuo codice di accesso a IQBrisk",
+      "intro": "Usa questo codice per accedere a IQBrisk:",
+      "codeNote": "Il codice scade tra {minutes} minuti. Non condividerlo con nessuno.",
+      "linkIntro": "Oppure accedi con un clic. Questo link è valido per 1 ora:",
+      "cta": "Accedi",
+      "ignore": "Se non hai richiesto questa email, puoi ignorarla."
+    }
+  }
+}

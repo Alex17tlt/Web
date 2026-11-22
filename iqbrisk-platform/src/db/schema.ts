@@ -1,4 +1,4 @@
-import { index, integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
+import { index, integer, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
 import type { Answer, DomainScores } from "../lib/types";
 
 const createdAt = () =>
@@ -8,12 +8,27 @@ export const users = sqliteTable("users", {
   id: text("id").primaryKey(),
   email: text("email").notNull().unique(),
   username: text("username").notNull(),
+  certificateName: text("certificate_name"), // optional real name for the certificate; falls back to username
   avatar: text("avatar").notNull().default("a01"),
   locale: text("locale").notNull().default("en"),
   tokenVersion: integer("token_version").notNull().default(1),
   resultSeenAt: integer("result_seen_at", { mode: "timestamp_ms" }),
   createdAt: createdAt(),
 });
+
+export const loginCodes = sqliteTable(
+  "login_codes",
+  {
+    id: text("id").primaryKey(),
+    userId: text("user_id").notNull().references(() => users.id),
+    codeHash: text("code_hash").notNull(), // HMAC-SHA256, never the plain code
+    attempts: integer("attempts").notNull().default(0),
+    expiresAt: integer("expires_at", { mode: "timestamp_ms" }).notNull(),
+    consumedAt: integer("consumed_at", { mode: "timestamp_ms" }), // used, replaced, or too many attempts
+    createdAt: createdAt(),
+  },
+  (t) => [index("login_codes_user_idx").on(t.userId)],
+);
 
 export const quizAttempts = sqliteTable(
   "quiz_attempts",
@@ -26,11 +41,15 @@ export const quizAttempts = sqliteTable(
     percentile: integer("percentile").notNull(),
     domainScores: text("domain_scores", { mode: "json" }).$type<DomainScores>().notNull(),
     utm: text("utm", { mode: "json" }).$type<Record<string, string>>(),
+    certificateCode: text("certificate_code"), // public ID like IQB-7F3K-92QD, assigned on first use
     startedAt: integer("started_at", { mode: "timestamp_ms" }),
     finishedAt: integer("finished_at", { mode: "timestamp_ms" }),
     createdAt: createdAt(),
   },
-  (t) => [index("quiz_attempts_user_idx").on(t.userId)],
+  (t) => [
+    index("quiz_attempts_user_idx").on(t.userId),
+    uniqueIndex("quiz_attempts_certificate_code_idx").on(t.certificateCode),
+  ],
 );
 
 export const checkouts = sqliteTable("checkouts", {
@@ -88,6 +107,7 @@ export const webhookEvents = sqliteTable("webhook_events", {
 });
 
 export type User = typeof users.$inferSelect;
+export type LoginCode = typeof loginCodes.$inferSelect;
 export type QuizAttempt = typeof quizAttempts.$inferSelect;
 export type Checkout = typeof checkouts.$inferSelect;
 export type Subscription = typeof subscriptions.$inferSelect;

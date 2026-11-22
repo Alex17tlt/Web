@@ -4,7 +4,7 @@ import { DomainBars } from "@/components/DomainBars";
 import { ResultModal } from "@/components/ResultModal";
 import { ScoreRing } from "@/components/ScoreRing";
 import { requireMember } from "@/lib/auth/session";
-import { appUrl } from "@/lib/config";
+import { ensureCertificateCode, verifyUrl } from "@/lib/certificate";
 import { getLatestAttempt } from "@/lib/queries";
 
 type Props = { searchParams: Promise<{ welcome?: string }> };
@@ -47,6 +47,7 @@ export default async function DashboardPage({ searchParams }: Props) {
   const format = await getFormatter();
 
   if (!attempt) return <div className="card p-8 text-muted">{t("noResult")}</div>;
+  const shareUrl = verifyUrl(ensureCertificateCode(attempt));
 
   return (
     <div className="space-y-8">
@@ -77,7 +78,7 @@ export default async function DashboardPage({ searchParams }: Props) {
             <ResultModal
               iq={attempt.iqScore}
               percentile={attempt.percentile}
-              shareUrl={appUrl(`/share/${attempt.id}`)}
+              shareUrl={shareUrl}
               certificateUrl={`/api/certificate/${attempt.id}`}
               openOnLoad={welcome === "1" || !user.resultSeenAt}
               triggerLabel={t("showResult")}

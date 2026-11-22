@@ -1,0 +1,20 @@
+{
+  "loginCode": {
+    "title": "Check your inbox",
+    "subtitle": "If an account exists for {email}, we've sent you a 6-digit code and a sign-in link. Enter the code below or click the link in the email.",
+    "codeLabel": "6-digit code",
+    "submit": "Sign in",
+    "invalid": "That code is wrong or has expired. Check the most recent email or request a new code.",
+    "resent": "We've sent you a new code.",
+    "resend": "Send a new code",
+    "changeEmail": "Use a different email",
+    "email": {
+      "subject": "{code} is your IQBrisk sign-in code",
+      "intro": "Use this code to sign in to IQBrisk:",
+      "codeNote": "The code expires in {minutes} minutes. Never share it with anyone.",
+      "linkIntro": "Or sign in with one click. This link is valid for 1 hour:",
+      "cta": "Sign in",
+      "ignore": "If you didn't request this email, you can safely ignore it."
+    }
+  }
+}

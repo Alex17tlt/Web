@@ -18,6 +18,9 @@ export const config = {
     loginLinkTtl: "1h",
     sessionMaxAgeSeconds: 60 * 60 * 24 * 30,
     handoffWindowMs: 60 * 60 * 1000, // quiz → platform auto-login works for 1h after payment
+    loginCodeTtlMinutes: 15,
+    loginCodeMaxAttempts: 5, // wrong guesses before a code is burned
+    loginCodeMaxPerHour: 5, // codes (= login emails) per account per hour
   },
   /** Counter-offer in the cancel flow. Off unless CANCEL_OFFER_PERCENT is set. */
   cancelOffer: process.env.CANCEL_OFFER_PERCENT

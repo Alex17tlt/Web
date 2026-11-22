@@ -1,0 +1,20 @@
+{
+  "loginCode": {
+    "title": "Prüfe dein Postfach",
+    "subtitle": "Falls ein Konto für {email} existiert, haben wir dir einen 6-stelligen Code und einen Anmeldelink gesendet. Gib den Code unten ein oder klicke auf den Link in der E-Mail.",
+    "codeLabel": "6-stelliger Code",
+    "submit": "Anmelden",
+    "invalid": "Dieser Code ist falsch oder abgelaufen. Prüfe die neueste E-Mail oder fordere einen neuen Code an.",
+    "resent": "Wir haben dir einen neuen Code gesendet.",
+    "resend": "Neuen Code senden",
+    "changeEmail": "Andere E-Mail-Adresse verwenden",
+    "email": {
+      "subject": "{code} ist dein IQBrisk-Anmeldecode",
+      "intro": "Mit diesem Code meldest du dich bei IQBrisk an:",
+      "codeNote": "Der Code ist {minutes} Minuten gültig. Gib ihn niemals an andere weiter.",
+      "linkIntro": "Oder melde dich mit einem Klick an. Dieser Link ist 1 Stunde gültig:",
+      "cta": "Anmelden",
+      "ignore": "Falls du diese E-Mail nicht angefordert hast, kannst du sie ignorieren."
+    }
+  }
+}

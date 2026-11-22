@@ -13,16 +13,26 @@ import { config } from "@/lib/config";
 
 // Letters in any language (José, Müller), digits, spaces, . _ -
 const USERNAME_RE = /^[\p{L}\p{N} ._-]{2,24}$/u;
+// Real names: letters incl. accents/combining marks, spaces, . ' ’ - (O'Brien, Jean-Luc, Zoë)
+const CERTIFICATE_NAME_RE = /^[\p{L}\p{M} .'’-]{2,60}$/u;
+
+const clean = (v: FormDataEntryValue | null) => String(v ?? "").trim().replace(/\s+/g, " ");
 
 export async function updateProfile(formData: FormData) {
   const user = await requireUser();
-  const username = String(formData.get("username") ?? "").trim().replace(/\s+/g, " ");
+  const username = clean(formData.get("username"));
+  const certificateName = clean(formData.get("certificateName"));
   const avatar = String(formData.get("avatar") ?? "");
 
   if (!USERNAME_RE.test(username)) redirect("/account?error=username");
+  if (certificateName && !CERTIFICATE_NAME_RE.test(certificateName)) redirect("/account?error=certificateName");
 
   db.update(users)
-    .set({ username, avatar: isAvatarId(avatar) ? avatar : user.avatar })
+    .set({
+      username,
+      certificateName: certificateName || null,
+      avatar: isAvatarId(avatar) ? avatar : user.avatar,
+    })
     .where(eq(users.id, user.id))
     .run();
 

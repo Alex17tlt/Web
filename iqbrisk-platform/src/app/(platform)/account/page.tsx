@@ -30,6 +30,7 @@ export default async function AccountPage({ searchParams }: Props) {
   const { user, subscription } = await requireMember();
   const sp = await searchParams;
   const t = await getTranslations("account");
+  const tcert = await getTranslations("certificate.account");
   const format = await getFormatter();
   const locale = await getLocale();
 
@@ -52,9 +53,10 @@ export default async function AccountPage({ searchParams }: Props) {
 
       {sp.saved && <p className="notice">{t("saved")}</p>}
       {sp.error === "username" && <p className="notice bg-red-50 text-red-800">{t("errorUsername")}</p>}
+      {sp.error === "certificateName" && <p className="notice bg-red-50 text-red-800">{tcert("error")}</p>}
 
       <div className="grid gap-6 lg:grid-cols-[1.2fr_1fr]">
-        {/* Profile: avatar + username */}
+        {/* Profile: avatar + username + certificate name */}
         <form action={updateProfile} className="card card-glow space-y-6 p-6 md:p-8">
           <h2 className="text-lg font-bold">{t("profile.title")}</h2>
 
@@ -91,6 +93,22 @@ export default async function AccountPage({ searchParams }: Props) {
               autoComplete="nickname"
               className="input"
             />
+          </div>
+
+          <div className="space-y-2">
+            <label htmlFor="certificateName" className="block text-sm font-semibold">
+              {tcert("title")}
+            </label>
+            <input
+              id="certificateName"
+              name="certificateName"
+              defaultValue={user.certificateName ?? ""}
+              maxLength={60}
+              autoComplete="name"
+              placeholder={tcert("placeholder")}
+              className="input"
+            />
+            <p className="text-sm text-muted">{tcert("hint")}</p>
           </div>
 
           <button className="btn btn-primary">{t("profile.save")}</button>

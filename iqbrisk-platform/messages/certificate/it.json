@@ -1,0 +1,45 @@
+{
+  "certificate": {
+    "pdf": {
+      "title": "Certificato",
+      "subtitle": "Valutazione cognitiva",
+      "certifies": "Si certifica che",
+      "completed": "ha completato la valutazione cognitiva IQBrisk e ha ottenuto un punteggio QI di",
+      "percentile": "Percentile stimato: {percentile}",
+      "date": "Data",
+      "id": "ID certificato",
+      "verify": "Verifica su"
+    },
+    "page": {
+      "eyebrow": "Certificato",
+      "title": "Il tuo certificato",
+      "subtitle": "Scarica il certificato in PDF o condividi il tuo risultato verificato.",
+      "download": "Scarica PDF",
+      "viewPublic": "Vedi pagina pubblica",
+      "nameHint": "Nome sul certificato: {name}.",
+      "editName": "Modificalo nel tuo account"
+    },
+    "verify": {
+      "verified": "Certificato verificato",
+      "body": "Ha completato la valutazione cognitiva IQBrisk il {date}.",
+      "score": "Punteggio QI",
+      "percentile": "Percentile stimato: {percentile}",
+      "id": "ID certificato: {code}",
+      "notFound": "Certificato non trovato",
+      "notFoundBody": "Non abbiamo trovato nessun certificato con questo ID. Controlla di averlo inserito correttamente.",
+      "cta": "Fai il test IQBrisk",
+      "metaTitle": "{name} ha totalizzato {iq} al test IQBrisk"
+    },
+    "og": {
+      "verified": "Risultato verificato",
+      "scored": "ha un punteggio QI di",
+      "percentile": "Percentile stimato: {percentile}"
+    },
+    "account": {
+      "title": "Nome sul certificato",
+      "hint": "Facoltativo. Compare sul certificato e sulla sua pagina pubblica di verifica. Se vuoto, usiamo il tuo nome utente.",
+      "placeholder": "es. Anna Müller",
+      "error": "Il nome sul certificato deve avere da 2 a 60 caratteri: lettere, spazi, punti, apostrofi o trattini."
+    }
+  }
+}

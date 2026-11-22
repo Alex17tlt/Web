@@ -100,15 +100,35 @@ export async function sendWelcomeEmail(user: User, attempt: QuizAttempt) {
   await sendEmail(user.email, t("email.welcome.subject"), html, text);
 }
 
-export async function sendLoginEmail(user: User) {
+/** Sign-in email: 6-digit code (primary) + 1-hour magic link (fallback). */
+export async function sendLoginEmail(user: User, code: string) {
   const { t } = await translator(user.locale);
   const token = await signToken(user.id, user.tokenVersion, "login", config.auth.loginLinkTtl);
   const link = appUrl(`/api/auth/enter?token=${encodeURIComponent(token)}`);
   const footer = t("email.footer", { email: config.supportEmail });
+  const codeNote = t("loginCode.email.codeNote", { minutes: config.auth.loginCodeTtlMinutes });
 
-  const html = layout(`<p>${esc(t("email.login.intro"))}</p>${button(link, t("email.login.cta"))}${small(t("email.login.ignore"))}`, esc(footer));
-  const text = [t("email.login.intro"), "", link, "", t("email.login.ignore"), "", footer].join("\n");
-  await sendEmail(user.email, t("email.login.subject"), html, text);
+  const html = layout(
+    `<p>${esc(t("loginCode.email.intro"))}</p>
+<div style="font-size:38px;font-weight:800;letter-spacing:8px;color:${BRAND};margin:8px 0 4px;font-family:'SFMono-Regular',Consolas,Menlo,monospace">${code}</div>
+${small(codeNote)}
+<p style="margin-top:28px">${esc(t("loginCode.email.linkIntro"))}</p>${button(link, t("loginCode.email.cta"))}${small(t("loginCode.email.ignore"))}`,
+    esc(footer),
+  );
+  const text = [
+    t("loginCode.email.intro"),
+    "",
+    code,
+    codeNote,
+    "",
+    t("loginCode.email.linkIntro"),
+    link,
+    "",
+    t("loginCode.email.ignore"),
+    "",
+    footer,
+  ].join("\n");
+  await sendEmail(user.email, t("loginCode.email.subject", { code }), html, text);
 }
 
 export async function sendCancellationEmail(user: User, info: { accessUntil: Date; canceledAt: Date; reference: string }) {

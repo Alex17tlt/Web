@@ -1,0 +1,20 @@
+{
+  "loginCode": {
+    "title": "Vérifiez votre boîte de réception",
+    "subtitle": "Si un compte existe pour {email}, nous vous avons envoyé un code à 6 chiffres et un lien de connexion. Saisissez le code ci-dessous ou cliquez sur le lien dans l'e-mail.",
+    "codeLabel": "Code à 6 chiffres",
+    "submit": "Se connecter",
+    "invalid": "Ce code est incorrect ou a expiré. Consultez le dernier e-mail reçu ou demandez un nouveau code.",
+    "resent": "Nous vous avons envoyé un nouveau code.",
+    "resend": "Envoyer un nouveau code",
+    "changeEmail": "Utiliser une autre adresse e-mail",
+    "email": {
+      "subject": "{code} est votre code de connexion IQBrisk",
+      "intro": "Utilisez ce code pour vous connecter à IQBrisk :",
+      "codeNote": "Ce code expire dans {minutes} minutes. Ne le communiquez à personne.",
+      "linkIntro": "Ou connectez-vous en un clic. Ce lien est valable 1 heure :",
+      "cta": "Se connecter",
+      "ignore": "Si vous n'êtes pas à l'origine de cette demande, vous pouvez ignorer cet e-mail."
+    }
+  }
+}

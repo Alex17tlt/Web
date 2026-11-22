@@ -1,0 +1,45 @@
+{
+  "certificate": {
+    "pdf": {
+      "title": "Certificate",
+      "subtitle": "Cognitive assessment",
+      "certifies": "This certifies that",
+      "completed": "has completed the IQBrisk cognitive assessment and achieved an IQ-style score of",
+      "percentile": "Estimated percentile: {percentile}",
+      "date": "Date",
+      "id": "Certificate ID",
+      "verify": "Verify at"
+    },
+    "page": {
+      "eyebrow": "Certificate",
+      "title": "Your certificate",
+      "subtitle": "Download your certificate as a PDF or share your verified result.",
+      "download": "Download PDF",
+      "viewPublic": "View public page",
+      "nameHint": "Name on your certificate: {name}.",
+      "editName": "Change it in your account"
+    },
+    "verify": {
+      "verified": "Verified certificate",
+      "body": "Completed the IQBrisk cognitive assessment on {date}.",
+      "score": "IQ-style score",
+      "percentile": "Estimated percentile: {percentile}",
+      "id": "Certificate ID: {code}",
+      "notFound": "Certificate not found",
+      "notFoundBody": "We couldn't find a certificate with this ID. Please check that it was entered correctly.",
+      "cta": "Take the IQBrisk test",
+      "metaTitle": "{name} scored {iq} on the IQBrisk test"
+    },
+    "og": {
+      "verified": "Verified result",
+      "scored": "has an IQ-style score of",
+      "percentile": "Estimated percentile: {percentile}"
+    },
+    "account": {
+      "title": "Name on certificate",
+      "hint": "Optional. Shown on your certificate and its public verification page. If empty, your username is used.",
+      "placeholder": "e.g. Anna Müller",
+      "error": "The name on the certificate must be 2–60 characters: letters, spaces, dots, apostrophes or dashes."
+    }
+  }
+}

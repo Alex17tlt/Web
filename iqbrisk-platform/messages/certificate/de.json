@@ -1,0 +1,45 @@
+{
+  "certificate": {
+    "pdf": {
+      "title": "Zertifikat",
+      "subtitle": "Kognitive Einschätzung",
+      "certifies": "Hiermit wird bestätigt, dass",
+      "completed": "den IQBrisk-Test zur kognitiven Einschätzung abgeschlossen und folgenden IQ-Testwert erreicht hat:",
+      "percentile": "Geschätztes Perzentil: {percentile}",
+      "date": "Datum",
+      "id": "Zertifikatsnummer",
+      "verify": "Prüfen unter"
+    },
+    "page": {
+      "eyebrow": "Zertifikat",
+      "title": "Dein Zertifikat",
+      "subtitle": "Lade dein Zertifikat als PDF herunter oder teile dein verifiziertes Ergebnis.",
+      "download": "PDF herunterladen",
+      "viewPublic": "Öffentliche Seite ansehen",
+      "nameHint": "Name auf deinem Zertifikat: {name}.",
+      "editName": "In deinem Konto ändern"
+    },
+    "verify": {
+      "verified": "Verifiziertes Zertifikat",
+      "body": "Hat den IQBrisk-Test am {date} abgeschlossen.",
+      "score": "IQ-Testwert",
+      "percentile": "Geschätztes Perzentil: {percentile}",
+      "id": "Zertifikatsnummer: {code}",
+      "notFound": "Zertifikat nicht gefunden",
+      "notFoundBody": "Wir konnten kein Zertifikat mit dieser Nummer finden. Bitte prüfe, ob sie richtig eingegeben wurde.",
+      "cta": "Mach den IQBrisk-Test",
+      "metaTitle": "{name} hat beim IQBrisk-Test {iq} Punkte erreicht"
+    },
+    "og": {
+      "verified": "Verifiziertes Ergebnis",
+      "scored": "hat einen IQ-Testwert von",
+      "percentile": "Geschätztes Perzentil: {percentile}"
+    },
+    "account": {
+      "title": "Name auf dem Zertifikat",
+      "hint": "Optional. Erscheint auf deinem Zertifikat und auf dessen öffentlicher Prüfseite. Ist das Feld leer, verwenden wir deinen Benutzernamen.",
+      "placeholder": "z. B. Anna Müller",
+      "error": "Der Name auf dem Zertifikat muss 2–60 Zeichen lang sein: Buchstaben, Leerzeichen, Punkte, Apostrophe oder Bindestriche."
+    }
+  }
+}

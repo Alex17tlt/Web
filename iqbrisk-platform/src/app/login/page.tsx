@@ -1,34 +1,91 @@
+import { cookies } from "next/headers";
 import { getTranslations } from "next-intl/server";
 import { redirect } from "next/navigation";
 import { Logo } from "@/components/Logo";
+import { LOGIN_EMAIL_COOKIE } from "@/lib/auth/login-codes";
 import { getCurrentUser } from "@/lib/auth/session";
-import { requestLoginLink } from "./actions";
+import { requestLoginLink, resendLoginCode, restartLogin, verifyLoginCode } from "./actions";
 
-type Props = { searchParams: Promise<{ sent?: string; error?: string; pending?: string }> };
+type Props = { searchParams: Promise<{ sent?: string; resent?: string; error?: string; pending?: string }> };
 
 export default async function LoginPage({ searchParams }: Props) {
   if (await getCurrentUser()) redirect("/dashboard");
   const sp = await searchParams;
-  const t = await getTranslations("login");
-  const notice = sp.sent ? t("sent") : sp.pending ? t("pending") : sp.error ? t("expired") : null;
+  const pendingEmail = sp.sent ? (await cookies()).get(LOGIN_EMAIL_COOKIE)?.value : undefined;
 
   return (
     <main className="flex min-h-screen flex-col items-center justify-center px-5 py-12">
       <Logo />
       <div className="card card-glow mt-8 w-full max-w-md p-8">
-        <h1 className="text-2xl font-extrabold">{t("title")}</h1>
-        <p className="mt-2 text-muted">{t("subtitle")}</p>
-        {notice && <p className="notice mt-5">{notice}</p>}
-        <form action={requestLoginLink} className="mt-6 space-y-4">
-          <div className="space-y-2">
-            <label htmlFor="email" className="block text-sm font-semibold">
-              {t("emailLabel")}
-            </label>
-            <input id="email" name="email" type="email" required autoComplete="email" placeholder="you@example.com" className="input" />
-          </div>
-          <button className="btn btn-primary btn-block">{t("submit")}</button>
-        </form>
+        {pendingEmail ? (
+          <CodeStep email={pendingEmail} invalid={sp.error === "code"} resent={!!sp.resent} />
+        ) : (
+          <EmailStep pending={!!sp.pending} expired={!!sp.error} />
+        )}
       </div>
     </main>
+  );
+}
+
+async function EmailStep({ pending, expired }: { pending: boolean; expired: boolean }) {
+  const t = await getTranslations("login");
+  const notice = pending ? t("pending") : expired ? t("expired") : null;
+
+  return (
+    <>
+      <h1 className="text-2xl font-extrabold">{t("title")}</h1>
+      <p className="mt-2 text-muted">{t("subtitle")}</p>
+      {notice && <p className="notice mt-5">{notice}</p>}
+      <form action={requestLoginLink} className="mt-6 space-y-4">
+        <div className="space-y-2">
+          <label htmlFor="email" className="block text-sm font-semibold">
+            {t("emailLabel")}
+          </label>
+          <input id="email" name="email" type="email" required autoComplete="email" placeholder="you@example.com" className="input" />
+        </div>
+        <button className="btn btn-primary btn-block">{t("submit")}</button>
+      </form>
+    </>
+  );
+}
+
+async function CodeStep({ email, invalid, resent }: { email: string; invalid: boolean; resent: boolean }) {
+  const t = await getTranslations("loginCode");
+
+  return (
+    <>
+      <h1 className="text-2xl font-extrabold">{t("title")}</h1>
+      <p className="mt-2 break-words text-muted">{t("subtitle", { email })}</p>
+      {invalid && <p className="notice mt-5 bg-red-50 text-red-800">{t("invalid")}</p>}
+      {resent && !invalid && <p className="notice mt-5">{t("resent")}</p>}
+
+      <form action={verifyLoginCode} className="mt-6 space-y-4">
+        <div className="space-y-2">
+          <label htmlFor="code" className="block text-sm font-semibold">
+            {t("codeLabel")}
+          </label>
+          <input
+            id="code"
+            name="code"
+            required
+            inputMode="numeric"
+            autoComplete="one-time-code"
+            maxLength={9}
+            placeholder="123456"
+            className="input text-center text-2xl font-bold tracking-[0.4em] tabular-nums"
+          />
+        </div>
+        <button className="btn btn-primary btn-block">{t("submit")}</button>
+      </form>
+
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-3 text-sm">
+        <form action={resendLoginCode}>
+          <button className="font-semibold text-brand hover:underline">{t("resend")}</button>
+        </form>
+        <form action={restartLogin}>
+          <button className="font-semibold text-muted hover:text-ink">{t("changeEmail")}</button>
+        </form>
+      </div>
+    </>
   );
 }

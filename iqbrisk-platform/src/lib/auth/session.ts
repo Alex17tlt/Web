@@ -20,12 +20,22 @@ const cookieBase = {
   maxAge: config.auth.sessionMaxAgeSeconds,
 };
 
-/** Attach a session cookie + the user's language cookie to a redirect response. */
+function sessionToken(user: User) {
+  return signToken(user.id, user.tokenVersion, "session", config.auth.sessionTtl);
+}
+
+/** Attach a session cookie + the user's language cookie to a redirect response (route handlers). */
 export async function attachSession(res: NextResponse, user: User) {
-  const token = await signToken(user.id, user.tokenVersion, "session", config.auth.sessionTtl);
-  res.cookies.set(SESSION_COOKIE, token, cookieBase);
+  res.cookies.set(SESSION_COOKIE, await sessionToken(user), cookieBase);
   res.cookies.set(LOCALE_COOKIE, user.locale, { ...cookieBase, httpOnly: false });
   return res;
+}
+
+/** Same as attachSession, for server actions. */
+export async function startSession(user: User) {
+  const store = await cookies();
+  store.set(SESSION_COOKIE, await sessionToken(user), cookieBase);
+  store.set(LOCALE_COOKIE, user.locale, { ...cookieBase, httpOnly: false });
 }
 
 export const getCurrentUser = cache(async (): Promise<User | null> => {
