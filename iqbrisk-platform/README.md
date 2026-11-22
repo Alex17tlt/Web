@@ -1,36 +1,34 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# IQBrisk quiz: static build
 
-## Getting Started
+Built to follow QUIZ_API_CONTRACT.md.
 
-First, run the development server:
+## Folders
+- `iqbrisk-quiz/` is the production version (English). Upload the contents of this folder to the subpath, e.g. `https://iqbrisk.com/test/`.
+  - `index.html` is the entry point. All paths are relative.
+  - `config.js` holds `API_BASE_URL` and `QUIZ_VERSION`. These are the only settings.
+  - `questions.json` holds the questions with ids `q01`…`q34`, option ids `a`/`b`/`c`… and a `domain` for each. It contains no correct answers.
+- `ru-preview/` is the Russian version, for review only. It uses the same ids and the same answer key.
+- `answer-key.json` is **for the platform only**. The quiz does not load it, so do not upload it with the quiz.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Modes
+- **Mock mode:**
+  - When it is on: `API_BASE_URL` is empty, or the URL has `?mock=1`.
+  - What it does: the API is faked, and `/api/checkout` returns `index.html?checkout=success`.
+  - What you see: a "Test mode" banner and the "Screens" jump menu.
+- **Live mode:**
+  - How to turn it on: set `API_BASE_URL = "https://app.iqbrisk.com"` in `config.js`.
+  - You can add `?dev=1` to show the jump menu.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Flow
+1. **Questions:** time is tracked per question in ms. Answers are kept in localStorage (`iqb`).
+2. **Submit answers:**
+   - On the analysing screen the quiz sends `POST /api/quiz/complete` with `quizVersion`, `startedAt`, `finishedAt`, `answers[{questionId, answerId, timeMs}]` and `utm` (from `utm_source`, `utm_medium` and `utm_campaign`, when present).
+   - The returned `attemptId` is saved to `iqb_attempt_id`, and only then are the answers cleared.
+   - On an error the quiz shows a message and a "Try again" button, and the answers are kept.
+3. **Teaser:** the "Your result is ready" screen. No score is calculated or shown.
+4. **Paywall:**
+   - The checkout popup has an email field (validated) and a required consent checkbox with links to `/terms-of-use`, `/privacy-policy` and `/refund-policy`.
+   - On submit the quiz sends `POST /api/checkout {attemptId, email, consent:true}` and then redirects to `checkoutUrl`.
+5. **Cancelled payment:** `?checkout=cancelled` reopens the paywall popup with the saved attempt. The quiz is not restarted.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The quiz never calls a payment provider and never calculates the IQ.
