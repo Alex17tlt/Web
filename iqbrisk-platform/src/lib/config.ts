@@ -19,6 +19,13 @@ export const config = {
     sessionMaxAgeSeconds: 60 * 60 * 24 * 30,
     handoffWindowMs: 60 * 60 * 1000, // quiz → platform auto-login works for 1h after payment
   },
+  /** Counter-offer in the cancel flow. Off unless CANCEL_OFFER_PERCENT is set. */
+  cancelOffer: process.env.CANCEL_OFFER_PERCENT
+    ? {
+        percentOff: Number(process.env.CANCEL_OFFER_PERCENT),
+        months: Number(process.env.CANCEL_OFFER_MONTHS ?? 1),
+      }
+    : null,
 };
 
 export function appUrl(path = "/") {

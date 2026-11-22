@@ -1,0 +1,45 @@
+{
+  "account": {
+    "title": "Konto",
+    "subtitle": "Verwalte dein Profil, deine Sprache und deine Mitgliedschaft.",
+    "saved": "Änderungen gespeichert.",
+    "errorUsername": "Der Benutzername muss 2–24 Zeichen lang sein: Buchstaben, Zahlen, Leerzeichen, Punkte, Binde- oder Unterstriche.",
+    "profile": {
+      "title": "Profil",
+      "avatar": "Wähle dein Symbol",
+      "username": "Benutzername",
+      "save": "Profil speichern"
+    },
+    "email": {
+      "title": "E-Mail-Adresse",
+      "hint": "Diese E-Mail-Adresse hast du beim Bezahlen verwendet. Wende dich an den Support, um sie zu ändern."
+    },
+    "language": { "title": "Sprache", "save": "Speichern" },
+    "membership": {
+      "title": "Mitgliedschaft",
+      "plan": "IQBrisk-Mitgliedschaft",
+      "price": "{price} / Monat",
+      "status": {
+        "trialing": "Testphase",
+        "active": "Aktiv",
+        "canceling": "Gekündigt",
+        "canceled": "Beendet",
+        "past_due": "Zahlungsproblem"
+      },
+      "trialEnds": "Deine Testphase endet am {date}. Danach verlängert sich deine Mitgliedschaft zum Preis von {price} pro Monat.",
+      "renews": "Nächste Verlängerung am {date}.",
+      "accessUntil": "Du hast Zugang bis zum {date}. Es erfolgen keine weiteren Abbuchungen."
+    },
+    "support": {
+      "title": "Support",
+      "body": "Fragen zu deinem Ergebnis, zur Abrechnung oder zum Zugang? Wir helfen dir gern.",
+      "cta": "Support kontaktieren"
+    },
+    "danger": {
+      "title": "Abonnement kündigen",
+      "body": "Du kannst jederzeit kündigen. Dein Zugang bleibt bis zum Ende des aktuellen Abrechnungszeitraums bestehen.",
+      "cta": "Verträge hier kündigen",
+      "alreadyCanceled": "Dein Abonnement ist bereits gekündigt."
+    }
+  }
+}

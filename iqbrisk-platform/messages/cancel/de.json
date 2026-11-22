@@ -1,0 +1,56 @@
+{
+  "cancel": {
+    "title": "Abonnement kündigen",
+    "stepOf": "Schritt {current} von {total}",
+    "continue": "Weiter",
+    "back": "Zurück",
+    "skip": "Direkt zur Kündigung",
+    "keep": "Mitgliedschaft behalten",
+    "reason": {
+      "title": "Warum möchtest du kündigen?",
+      "subtitle": "Optional. Deine Antwort hilft uns, besser zu werden.",
+      "options": {
+        "too_expensive": "Es ist mir zu teuer",
+        "only_result": "Ich wollte nur mein Testergebnis",
+        "not_useful": "Die Inhalte sind für mich nicht hilfreich",
+        "no_time": "Ich habe keine Zeit, es zu nutzen",
+        "technical": "Ich hatte technische Probleme",
+        "other": "Ein anderer Grund"
+      }
+    },
+    "feedback": {
+      "title": "Was können wir besser machen?",
+      "subtitle": "Optional. Was hätte IQBrisk für dich lohnenswert gemacht?",
+      "placeholder": "Deine Vorschläge…"
+    },
+    "offer": {
+      "title": "Bevor du gehst",
+      "body": "Bleib bei IQBrisk und erhalte {percent} % Rabatt für {months, plural, one {den nächsten Monat} other {die nächsten # Monate}}.",
+      "accept": "Angebot annehmen",
+      "decline": "Nein danke, weiter",
+      "accepted": "Angebot aktiviert",
+      "acceptedBody": "Schön, dass du bleibst! Der Rabatt gilt für deine nächsten Zahlungen."
+    },
+    "confirm": {
+      "title": "Kündigung bestätigen",
+      "body": "Dein Abonnement verlängert sich nicht mehr und es erfolgen keine weiteren Abbuchungen. Du hast vollen Zugang bis zum {date}.",
+      "button": "Jetzt kündigen",
+      "working": "Wird gekündigt…"
+    },
+    "error": "Etwas ist schiefgelaufen. Bitte versuche es erneut oder schreib uns an {email}.",
+    "done": {
+      "title": "Dein Abonnement ist gekündigt",
+      "body": "Es erfolgen keine weiteren Abbuchungen. Du hast vollen Zugang bis zum {date}.",
+      "emailSent": "Eine Bestätigung wurde an {email} gesendet.",
+      "cta": "Zurück zur Übersicht"
+    },
+    "email": {
+      "subject": "Kündigungsbestätigung für dein IQBrisk-Abonnement",
+      "intro": "Hiermit bestätigen wir die Kündigung deines IQBrisk-Abonnements.",
+      "access": "Es erfolgen keine weiteren Abbuchungen. Du hast vollen Zugang zur Plattform bis zum {date}.",
+      "date": "Kündigung eingegangen am",
+      "reference": "Kündigungsnummer",
+      "changedMind": "Du hast es dir anders überlegt? Schreib uns an {email} und wir stellen deine Mitgliedschaft wieder her."
+    }
+  }
+}

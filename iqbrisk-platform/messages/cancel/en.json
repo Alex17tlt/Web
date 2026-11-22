@@ -1,0 +1,56 @@
+{
+  "cancel": {
+    "title": "Cancel subscription",
+    "stepOf": "Step {current} of {total}",
+    "continue": "Continue",
+    "back": "Back",
+    "skip": "Skip to cancellation",
+    "keep": "Keep my membership",
+    "reason": {
+      "title": "Why do you want to cancel?",
+      "subtitle": "Optional. Your answer helps us improve.",
+      "options": {
+        "too_expensive": "It's too expensive",
+        "only_result": "I only wanted my test result",
+        "not_useful": "The content isn't useful to me",
+        "no_time": "I don't have time to use it",
+        "technical": "I had technical problems",
+        "other": "Another reason"
+      }
+    },
+    "feedback": {
+      "title": "What could we do better?",
+      "subtitle": "Optional. Tell us what would have made IQBrisk worth keeping.",
+      "placeholder": "Your suggestions…"
+    },
+    "offer": {
+      "title": "Before you go",
+      "body": "Stay with IQBrisk and get {percent}% off for the next {months, plural, one {month} other {# months}}.",
+      "accept": "Accept offer",
+      "decline": "No thanks, continue",
+      "accepted": "Offer applied",
+      "acceptedBody": "Thanks for staying with us! Your discount will apply to your next payments."
+    },
+    "confirm": {
+      "title": "Confirm cancellation",
+      "body": "Your subscription won't renew and you won't be charged again. You keep full access until {date}.",
+      "button": "Cancel now",
+      "working": "Canceling…"
+    },
+    "error": "Something went wrong. Please try again or contact us at {email}.",
+    "done": {
+      "title": "Your subscription is canceled",
+      "body": "You won't be charged again. You keep full access until {date}.",
+      "emailSent": "A confirmation has been sent to {email}.",
+      "cta": "Back to dashboard"
+    },
+    "email": {
+      "subject": "Your IQBrisk subscription has been canceled",
+      "intro": "This email confirms that your IQBrisk subscription has been canceled.",
+      "access": "You won't be charged again. You keep full access to the platform until {date}.",
+      "date": "Canceled on",
+      "reference": "Cancellation reference",
+      "changedMind": "Changed your mind? Write to us at {email} and we'll restore your membership."
+    }
+  }
+}

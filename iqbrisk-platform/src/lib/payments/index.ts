@@ -12,11 +12,14 @@ export type VerifiedPayment =
       currentPeriodEnd: Date;
     };
 
+export type RetentionOffer = { percentOff: number; months: number };
+
 export interface PaymentProvider {
   name: string;
   createCheckout(input: { checkout: Checkout; successUrl: string; cancelUrl: string }): Promise<{ url: string; providerRef?: string }>;
   verifyCheckout(checkout: Checkout): Promise<VerifiedPayment>;
   cancelAtPeriodEnd(providerSubscriptionId: string): Promise<void>;
+  applyRetentionOffer(providerSubscriptionId: string, offer: RetentionOffer): Promise<void>;
   // Added together with the real provider: parseWebhook(req: Request)
 }
 

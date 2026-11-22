@@ -1,0 +1,45 @@
+{
+  "account": {
+    "title": "Cuenta",
+    "subtitle": "Gestiona tu perfil, tu idioma y tu suscripción.",
+    "saved": "Cambios guardados.",
+    "errorUsername": "El nombre de usuario debe tener entre 2 y 24 caracteres: letras, números, espacios, puntos, guiones o guiones bajos.",
+    "profile": {
+      "title": "Perfil",
+      "avatar": "Elige tu icono",
+      "username": "Nombre de usuario",
+      "save": "Guardar perfil"
+    },
+    "email": {
+      "title": "Correo electrónico",
+      "hint": "Es el correo que usaste al pagar. Para cambiarlo, contacta con soporte."
+    },
+    "language": { "title": "Idioma", "save": "Guardar" },
+    "membership": {
+      "title": "Suscripción",
+      "plan": "Suscripción IQBrisk",
+      "price": "{price} / mes",
+      "status": {
+        "trialing": "Prueba",
+        "active": "Activa",
+        "canceling": "Cancelada",
+        "canceled": "Finalizada",
+        "past_due": "Problema con el pago"
+      },
+      "trialEnds": "Tu prueba termina el {date}. Después, tu suscripción se renovará por {price} al mes.",
+      "renews": "Próxima renovación: {date}.",
+      "accessUntil": "Tienes acceso hasta el {date}. No se te volverá a cobrar."
+    },
+    "support": {
+      "title": "Soporte",
+      "body": "¿Tienes dudas sobre tu resultado, la facturación o el acceso? Estamos aquí para ayudarte.",
+      "cta": "Escribir a soporte"
+    },
+    "danger": {
+      "title": "Cancelar suscripción",
+      "body": "Puedes cancelar cuando quieras. Mantendrás el acceso hasta el final del periodo de facturación actual.",
+      "cta": "Cancelar suscripción",
+      "alreadyCanceled": "Tu suscripción ya está cancelada."
+    }
+  }
+}

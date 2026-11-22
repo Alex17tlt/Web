@@ -1,41 +1,54 @@
 import { createTranslator } from "next-intl";
-import de from "../../messages/de.json";
-import en from "../../messages/en.json";
-import es from "../../messages/es.json";
-import fr from "../../messages/fr.json";
-import it from "../../messages/it.json";
 import type { Checkout, QuizAttempt, User } from "@/db/schema";
 import { DEFAULT_LOCALE, normalizeLocale } from "@/i18n/locales";
+import { loadMessages } from "@/i18n/messages";
 import { signToken } from "@/lib/auth/tokens";
 import { appUrl, config } from "@/lib/config";
 import { formatDate, formatMoney } from "@/lib/format";
 
-const MESSAGES = { en, de, fr, es, it };
+const BRAND = "#315cff";
 
-function translator(userLocale: string) {
+async function translator(userLocale: string) {
   const locale = normalizeLocale(userLocale) ?? DEFAULT_LOCALE;
-  const t = createTranslator({ locale, messages: MESSAGES[locale] as typeof en, namespace: "email" });
+  const t = createTranslator({ locale, messages: await loadMessages(locale) });
   return { locale, t };
+}
+
+function formatDateTime(date: Date, locale: string) {
+  const formatted = new Intl.DateTimeFormat(locale, { dateStyle: "long", timeStyle: "short", timeZone: "UTC" }).format(date);
+  return `${formatted} UTC`;
 }
 
 const esc = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
 function layout(content: string, footer: string) {
-  return `<!doctype html><html><body style="margin:0;background:#f1f5f9;font-family:Arial,Helvetica,sans-serif;color:#0f172a">
+  return `<!doctype html><html><body style="margin:0;background:#f7f9fd;font-family:Inter,Arial,Helvetica,sans-serif;color:#101827">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:32px 16px">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:12px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border:1px solid #e6edf8;border-radius:20px">
 <tr><td style="padding:32px;font-size:15px;line-height:1.6">
-<div style="font-size:20px;font-weight:bold;color:#4f46e5;margin-bottom:24px">IQBrisk</div>
+<div style="font-size:20px;font-weight:800;color:${BRAND};margin-bottom:24px">IQBrisk</div>
 ${content}
 </td></tr></table>
-<p style="font-size:12px;color:#64748b;margin-top:16px">${footer}</p>
+<p style="font-size:12px;color:#7a8797;margin-top:16px">${footer}</p>
 </td></tr></table></body></html>`;
 }
 
 function button(href: string, label: string) {
-  return `<p style="margin:28px 0"><a href="${esc(href)}" style="background:#4f46e5;color:#ffffff;text-decoration:none;padding:14px 24px;border-radius:8px;font-weight:bold;display:inline-block">${esc(label)}</a></p>`;
+  return `<p style="margin:28px 0"><a href="${esc(href)}" style="background:${BRAND};color:#ffffff;text-decoration:none;padding:14px 26px;border-radius:999px;font-weight:bold;display:inline-block">${esc(label)}</a></p>`;
 }
+
+function table(rows: [string, string][]) {
+  const tr = rows
+    .map(
+      ([k, v]) =>
+        `<tr><td style="padding:8px 0;border-bottom:1px solid #e6edf8;color:#5e6b7d">${esc(k)}</td><td align="right" style="padding:8px 0;border-bottom:1px solid #e6edf8;font-weight:bold">${esc(v)}</td></tr>`,
+    )
+    .join("");
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:16px 0">${tr}</table>`;
+}
+
+const small = (s: string) => `<p style="font-size:13px;color:#5e6b7d">${esc(s)}</p>`;
 
 async function sendEmail(to: string, subject: string, html: string, text: string) {
   if (!config.resendApiKey) {
@@ -51,63 +64,68 @@ async function sendEmail(to: string, subject: string, html: string, text: string
 }
 
 export async function sendReceiptEmail(user: User, checkout: Checkout, renewalDate: Date) {
-  const { locale, t } = translator(user.locale);
+  const { locale, t } = await translator(user.locale);
   const amount = formatMoney(checkout.amountCents, checkout.currency, locale);
   const price = formatMoney(config.pricing.monthlyCents, config.pricing.currency, locale);
-  const greeting = t("greeting", { name: user.username });
-  const footer = t("footer", { email: config.supportEmail });
-  const renewal = t("receipt.renewal", { price, date: formatDate(renewalDate, locale) });
-
+  const greeting = t("email.greeting", { name: user.username });
+  const footer = t("email.footer", { email: config.supportEmail });
+  const renewal = t("email.receipt.renewal", { price, date: formatDate(renewalDate, locale) });
   const rows: [string, string][] = [
-    [t("receipt.item", { days: config.pricing.trialDays }), amount],
-    [t("receipt.amount"), amount],
-    [t("receipt.date"), formatDate(new Date(), locale)],
-    [t("receipt.order"), checkout.id],
+    [t("email.receipt.item", { days: config.pricing.trialDays }), amount],
+    [t("email.receipt.amount"), amount],
+    [t("email.receipt.date"), formatDate(new Date(), locale)],
+    [t("email.receipt.order"), checkout.id],
   ];
-  const table = `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:16px 0">${rows
-    .map(
-      ([k, v]) =>
-        `<tr><td style="padding:8px 0;border-bottom:1px solid #e2e8f0">${esc(k)}</td><td align="right" style="padding:8px 0;border-bottom:1px solid #e2e8f0;font-weight:bold">${esc(v)}</td></tr>`,
-    )
-    .join("")}</table>`;
 
-  const html = layout(
-    `<p>${esc(greeting)}</p><p>${esc(t("receipt.intro"))}</p>${table}<p style="font-size:13px;color:#475569">${esc(renewal)}</p>`,
-    esc(footer),
-  );
-  const text = [greeting, "", t("receipt.intro"), ...rows.map(([k, v]) => `${k}: ${v}`), "", renewal, "", footer].join("\n");
-  await sendEmail(user.email, t("receipt.subject"), html, text);
+  const html = layout(`<p>${esc(greeting)}</p><p>${esc(t("email.receipt.intro"))}</p>${table(rows)}${small(renewal)}`, esc(footer));
+  const text = [greeting, "", t("email.receipt.intro"), ...rows.map(([k, v]) => `${k}: ${v}`), "", renewal, "", footer].join("\n");
+  await sendEmail(user.email, t("email.receipt.subject"), html, text);
 }
 
 export async function sendWelcomeEmail(user: User, attempt: QuizAttempt) {
-  const { t } = translator(user.locale);
+  const { t } = await translator(user.locale);
   const token = await signToken(user.id, user.tokenVersion, "login", config.auth.welcomeLinkTtl);
   const link = appUrl(`/api/auth/enter?token=${encodeURIComponent(token)}`);
-  const greeting = t("greeting", { name: user.username });
-  const note = t("welcome.linkNote", { url: appUrl("/login") });
-  const footer = t("footer", { email: config.supportEmail });
+  const greeting = t("email.greeting", { name: user.username });
+  const note = t("email.welcome.linkNote", { url: appUrl("/login") });
+  const footer = t("email.footer", { email: config.supportEmail });
 
   const html = layout(
-    `<p>${esc(greeting)}</p><p>${esc(t("welcome.intro"))}</p>
-<div style="font-size:56px;font-weight:bold;color:#4f46e5;margin:8px 0 16px">${attempt.iqScore}</div>
-<p>${esc(t("welcome.body"))}</p>${button(link, t("welcome.cta"))}
-<p style="font-size:13px;color:#475569">${esc(note)}</p>`,
+    `<p>${esc(greeting)}</p><p>${esc(t("email.welcome.intro"))}</p>
+<div style="font-size:56px;font-weight:800;color:${BRAND};margin:8px 0 16px">${attempt.iqScore}</div>
+<p>${esc(t("email.welcome.body"))}</p>${button(link, t("email.welcome.cta"))}${small(note)}`,
     esc(footer),
   );
-  const text = [greeting, "", t("welcome.intro"), String(attempt.iqScore), "", t("welcome.body"), "", `${t("welcome.cta")}: ${link}`, "", note, "", footer].join("\n");
-  await sendEmail(user.email, t("welcome.subject"), html, text);
+  const text = [greeting, "", t("email.welcome.intro"), String(attempt.iqScore), "", t("email.welcome.body"), "", `${t("email.welcome.cta")}: ${link}`, "", note, "", footer].join("\n");
+  await sendEmail(user.email, t("email.welcome.subject"), html, text);
 }
 
 export async function sendLoginEmail(user: User) {
-  const { t } = translator(user.locale);
+  const { t } = await translator(user.locale);
   const token = await signToken(user.id, user.tokenVersion, "login", config.auth.loginLinkTtl);
   const link = appUrl(`/api/auth/enter?token=${encodeURIComponent(token)}`);
-  const footer = t("footer", { email: config.supportEmail });
+  const footer = t("email.footer", { email: config.supportEmail });
+
+  const html = layout(`<p>${esc(t("email.login.intro"))}</p>${button(link, t("email.login.cta"))}${small(t("email.login.ignore"))}`, esc(footer));
+  const text = [t("email.login.intro"), "", link, "", t("email.login.ignore"), "", footer].join("\n");
+  await sendEmail(user.email, t("email.login.subject"), html, text);
+}
+
+export async function sendCancellationEmail(user: User, info: { accessUntil: Date; canceledAt: Date; reference: string }) {
+  const { locale, t } = await translator(user.locale);
+  const greeting = t("email.greeting", { name: user.username });
+  const footer = t("email.footer", { email: config.supportEmail });
+  const access = t("cancel.email.access", { date: formatDate(info.accessUntil, locale) });
+  const changedMind = t("cancel.email.changedMind", { email: config.supportEmail });
+  const rows: [string, string][] = [
+    [t("cancel.email.date"), formatDateTime(info.canceledAt, locale)],
+    [t("cancel.email.reference"), info.reference.slice(0, 8).toUpperCase()],
+  ];
 
   const html = layout(
-    `<p>${esc(t("login.intro"))}</p>${button(link, t("login.cta"))}<p style="font-size:13px;color:#475569">${esc(t("login.ignore"))}</p>`,
+    `<p>${esc(greeting)}</p><p>${esc(t("cancel.email.intro"))}</p><p>${esc(access)}</p>${table(rows)}${small(changedMind)}`,
     esc(footer),
   );
-  const text = [t("login.intro"), "", link, "", t("login.ignore"), "", footer].join("\n");
-  await sendEmail(user.email, t("login.subject"), html, text);
+  const text = [greeting, "", t("cancel.email.intro"), access, "", ...rows.map(([k, v]) => `${k}: ${v}`), "", changedMind, "", footer].join("\n");
+  await sendEmail(user.email, t("cancel.email.subject"), html, text);
 }

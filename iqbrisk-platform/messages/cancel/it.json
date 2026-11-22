@@ -1,0 +1,56 @@
+{
+  "cancel": {
+    "title": "Disdici abbonamento",
+    "stepOf": "Passaggio {current} di {total}",
+    "continue": "Continua",
+    "back": "Indietro",
+    "skip": "Vai alla disdetta",
+    "keep": "Mantieni il mio abbonamento",
+    "reason": {
+      "title": "Perché vuoi disdire?",
+      "subtitle": "Facoltativo. La tua risposta ci aiuta a migliorare.",
+      "options": {
+        "too_expensive": "È troppo costoso",
+        "only_result": "Volevo solo il mio risultato",
+        "not_useful": "I contenuti non mi sono utili",
+        "no_time": "Non ho tempo per usarlo",
+        "technical": "Ho avuto problemi tecnici",
+        "other": "Un altro motivo"
+      }
+    },
+    "feedback": {
+      "title": "Cosa potremmo migliorare?",
+      "subtitle": "Facoltativo. Dicci cosa ti avrebbe convinto a restare.",
+      "placeholder": "I tuoi suggerimenti…"
+    },
+    "offer": {
+      "title": "Prima di andare",
+      "body": "Resta su IQBrisk e ottieni il {percent}% di sconto {months, plural, one {per il prossimo mese} other {per i prossimi # mesi}}.",
+      "accept": "Accetta l'offerta",
+      "decline": "No grazie, continua",
+      "accepted": "Offerta applicata",
+      "acceptedBody": "Grazie per aver scelto di restare! Lo sconto verrà applicato ai tuoi prossimi pagamenti."
+    },
+    "confirm": {
+      "title": "Conferma la disdetta",
+      "body": "Il tuo abbonamento non si rinnoverà e non riceverai altri addebiti. Mantieni l'accesso completo fino al {date}.",
+      "button": "Disdici ora",
+      "working": "Disdetta in corso…"
+    },
+    "error": "Qualcosa è andato storto. Riprova o scrivici a {email}.",
+    "done": {
+      "title": "Il tuo abbonamento è disdetto",
+      "body": "Non riceverai altri addebiti. Mantieni l'accesso completo fino al {date}.",
+      "emailSent": "Abbiamo inviato una conferma a {email}.",
+      "cta": "Torna alla dashboard"
+    },
+    "email": {
+      "subject": "Conferma della disdetta del tuo abbonamento IQBrisk",
+      "intro": "Ti confermiamo che il tuo abbonamento IQBrisk è stato disdetto.",
+      "access": "Non riceverai altri addebiti. Mantieni l'accesso completo alla piattaforma fino al {date}.",
+      "date": "Data della disdetta",
+      "reference": "Riferimento della disdetta",
+      "changedMind": "Hai cambiato idea? Scrivici a {email} e ripristineremo il tuo abbonamento."
+    }
+  }
+}

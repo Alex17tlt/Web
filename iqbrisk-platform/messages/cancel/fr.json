@@ -1,0 +1,56 @@
+{
+  "cancel": {
+    "title": "Résilier l'abonnement",
+    "stepOf": "Étape {current} sur {total}",
+    "continue": "Continuer",
+    "back": "Retour",
+    "skip": "Passer à la résiliation",
+    "keep": "Garder mon abonnement",
+    "reason": {
+      "title": "Pourquoi souhaitez-vous résilier ?",
+      "subtitle": "Facultatif. Votre réponse nous aide à nous améliorer.",
+      "options": {
+        "too_expensive": "C'est trop cher",
+        "only_result": "Je voulais seulement mon résultat",
+        "not_useful": "Le contenu ne m'est pas utile",
+        "no_time": "Je n'ai pas le temps de l'utiliser",
+        "technical": "J'ai rencontré des problèmes techniques",
+        "other": "Une autre raison"
+      }
+    },
+    "feedback": {
+      "title": "Que pourrions-nous améliorer ?",
+      "subtitle": "Facultatif. Dites-nous ce qui vous aurait donné envie de rester.",
+      "placeholder": "Vos suggestions…"
+    },
+    "offer": {
+      "title": "Avant de partir",
+      "body": "Restez sur IQBrisk et profitez de {percent} % de réduction {months, plural, one {le mois prochain} other {pendant les # prochains mois}}.",
+      "accept": "Accepter l'offre",
+      "decline": "Non merci, continuer",
+      "accepted": "Offre appliquée",
+      "acceptedBody": "Merci de rester avec nous ! La réduction s'appliquera à vos prochains paiements."
+    },
+    "confirm": {
+      "title": "Confirmer la résiliation",
+      "body": "Votre abonnement ne sera pas renouvelé et vous ne serez plus débité. Vous conservez un accès complet jusqu'au {date}.",
+      "button": "Résilier maintenant",
+      "working": "Résiliation en cours…"
+    },
+    "error": "Une erreur s'est produite. Veuillez réessayer ou nous écrire à {email}.",
+    "done": {
+      "title": "Votre abonnement est résilié",
+      "body": "Vous ne serez plus débité. Vous conservez un accès complet jusqu'au {date}.",
+      "emailSent": "Une confirmation a été envoyée à {email}.",
+      "cta": "Retour au tableau de bord"
+    },
+    "email": {
+      "subject": "Confirmation de résiliation de votre abonnement IQBrisk",
+      "intro": "Nous vous confirmons la résiliation de votre abonnement IQBrisk.",
+      "access": "Vous ne serez plus débité. Vous conservez un accès complet à la plateforme jusqu'au {date}.",
+      "date": "Date de résiliation",
+      "reference": "Référence de résiliation",
+      "changedMind": "Vous avez changé d'avis ? Écrivez-nous à {email} et nous rétablirons votre abonnement."
+    }
+  }
+}

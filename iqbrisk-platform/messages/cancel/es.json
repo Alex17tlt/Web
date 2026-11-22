@@ -1,0 +1,56 @@
+{
+  "cancel": {
+    "title": "Cancelar suscripción",
+    "stepOf": "Paso {current} de {total}",
+    "continue": "Continuar",
+    "back": "Atrás",
+    "skip": "Ir a la cancelación",
+    "keep": "Mantener mi suscripción",
+    "reason": {
+      "title": "¿Por qué quieres cancelar?",
+      "subtitle": "Opcional. Tu respuesta nos ayuda a mejorar.",
+      "options": {
+        "too_expensive": "Es demasiado caro",
+        "only_result": "Solo quería mi resultado",
+        "not_useful": "El contenido no me resulta útil",
+        "no_time": "No tengo tiempo para usarlo",
+        "technical": "Tuve problemas técnicos",
+        "other": "Otro motivo"
+      }
+    },
+    "feedback": {
+      "title": "¿Qué podríamos mejorar?",
+      "subtitle": "Opcional. Cuéntanos qué habría hecho que IQBrisk valiera la pena.",
+      "placeholder": "Tus sugerencias…"
+    },
+    "offer": {
+      "title": "Antes de irte",
+      "body": "Quédate en IQBrisk y obtén un {percent} % de descuento {months, plural, one {el próximo mes} other {durante los próximos # meses}}.",
+      "accept": "Aceptar oferta",
+      "decline": "No, gracias, continuar",
+      "accepted": "Oferta aplicada",
+      "acceptedBody": "¡Gracias por quedarte! El descuento se aplicará a tus próximos pagos."
+    },
+    "confirm": {
+      "title": "Confirmar cancelación",
+      "body": "Tu suscripción no se renovará y no se te volverá a cobrar. Mantienes el acceso completo hasta el {date}.",
+      "button": "Cancelar ahora",
+      "working": "Cancelando…"
+    },
+    "error": "Algo salió mal. Inténtalo de nuevo o escríbenos a {email}.",
+    "done": {
+      "title": "Tu suscripción está cancelada",
+      "body": "No se te volverá a cobrar. Mantienes el acceso completo hasta el {date}.",
+      "emailSent": "Hemos enviado una confirmación a {email}.",
+      "cta": "Volver al panel"
+    },
+    "email": {
+      "subject": "Confirmación de cancelación de tu suscripción a IQBrisk",
+      "intro": "Te confirmamos que tu suscripción a IQBrisk ha sido cancelada.",
+      "access": "No se te volverá a cobrar. Mantienes el acceso completo a la plataforma hasta el {date}.",
+      "date": "Fecha de cancelación",
+      "reference": "Referencia de cancelación",
+      "changedMind": "¿Has cambiado de opinión? Escríbenos a {email} y restableceremos tu suscripción."
+    }
+  }
+}

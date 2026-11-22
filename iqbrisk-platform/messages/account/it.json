@@ -1,0 +1,45 @@
+{
+  "account": {
+    "title": "Account",
+    "subtitle": "Gestisci il tuo profilo, la lingua e l'abbonamento.",
+    "saved": "Modifiche salvate.",
+    "errorUsername": "Il nome utente deve avere da 2 a 24 caratteri: lettere, numeri, spazi, punti, trattini o trattini bassi.",
+    "profile": {
+      "title": "Profilo",
+      "avatar": "Scegli la tua icona",
+      "username": "Nome utente",
+      "save": "Salva profilo"
+    },
+    "email": {
+      "title": "Indirizzo email",
+      "hint": "È l'email che hai usato al momento del pagamento. Per modificarla, contatta l'assistenza."
+    },
+    "language": { "title": "Lingua", "save": "Salva" },
+    "membership": {
+      "title": "Abbonamento",
+      "plan": "Abbonamento IQBrisk",
+      "price": "{price} / mese",
+      "status": {
+        "trialing": "Prova",
+        "active": "Attivo",
+        "canceling": "Disdetto",
+        "canceled": "Terminato",
+        "past_due": "Problema di pagamento"
+      },
+      "trialEnds": "La tua prova termina il {date}. Dopo, l'abbonamento si rinnoverà a {price} al mese.",
+      "renews": "Prossimo rinnovo: {date}.",
+      "accessUntil": "Hai accesso fino al {date}. Non riceverai altri addebiti."
+    },
+    "support": {
+      "title": "Assistenza",
+      "body": "Domande sul risultato, sulla fatturazione o sull'accesso? Siamo qui per aiutarti.",
+      "cta": "Scrivi all'assistenza"
+    },
+    "danger": {
+      "title": "Disdici abbonamento",
+      "body": "Puoi disdire in qualsiasi momento. Manterrai l'accesso fino alla fine del periodo di fatturazione in corso.",
+      "cta": "Disdici abbonamento",
+      "alreadyCanceled": "Il tuo abbonamento è già disdetto."
+    }
+  }
+}

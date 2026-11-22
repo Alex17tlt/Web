@@ -20,5 +20,11 @@ export const fakeProvider: PaymentProvider = {
     };
   },
 
-  async cancelAtPeriodEnd() {},
+  async cancelAtPeriodEnd(subscriptionId) {
+    console.log(`[fake-payments] cancel at period end: ${subscriptionId}`);
+  },
+
+  async applyRetentionOffer(subscriptionId, offer) {
+    console.log(`[fake-payments] offer on ${subscriptionId}: ${offer.percentOff}% off for ${offer.months} month(s)`);
+  },
 };

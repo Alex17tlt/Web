@@ -1,0 +1,45 @@
+{
+  "account": {
+    "title": "Account",
+    "subtitle": "Manage your profile, language and membership.",
+    "saved": "Changes saved.",
+    "errorUsername": "Username must be 2–24 characters: letters, numbers, spaces, dots, dashes or underscores.",
+    "profile": {
+      "title": "Profile",
+      "avatar": "Choose your icon",
+      "username": "Username",
+      "save": "Save profile"
+    },
+    "email": {
+      "title": "Email address",
+      "hint": "This is the email you used at checkout. To change it, contact support."
+    },
+    "language": { "title": "Language", "save": "Save" },
+    "membership": {
+      "title": "Membership",
+      "plan": "IQBrisk membership",
+      "price": "{price} / month",
+      "status": {
+        "trialing": "Trial",
+        "active": "Active",
+        "canceling": "Canceled",
+        "canceled": "Ended",
+        "past_due": "Payment issue"
+      },
+      "trialEnds": "Your trial ends on {date}. After that, your membership renews at {price} per month.",
+      "renews": "Next renewal on {date}.",
+      "accessUntil": "You have access until {date}. You won't be charged again."
+    },
+    "support": {
+      "title": "Support",
+      "body": "Questions about your result, billing or access? We're happy to help.",
+      "cta": "Email support"
+    },
+    "danger": {
+      "title": "Cancel subscription",
+      "body": "You can cancel anytime. You'll keep access until the end of your current billing period.",
+      "cta": "Cancel subscription",
+      "alreadyCanceled": "Your subscription is already canceled."
+    }
+  }
+}
