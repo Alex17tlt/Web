@@ -16,9 +16,11 @@ export async function fulfillCheckout(checkoutId: string): Promise<FulfillResult
   if (!checkout) return { status: "not_found" };
   if (checkout.status === "fulfilled" && checkout.userId) return { status: "ok", userId: checkout.userId };
 
-  const payment = await getPaymentProvider().verifyCheckout(checkout);
+  const payment = await getPaymentProvider(checkout.provider).verifyCheckout(checkout);
   if (!payment.paid) return { status: "unpaid" };
   const { customerId, subscriptionId, status, currentPeriodEnd } = payment;
+  const amountCents = payment.amountCents ?? checkout.amountCents;
+  const currency = (payment.currency ?? checkout.currency).toUpperCase();
 
   // better-sqlite3 transactions are synchronous: no `await` inside
   const outcome = db.transaction((tx) => {
@@ -53,11 +55,12 @@ export async function fulfillCheckout(checkoutId: string): Promise<FulfillResult
         providerSubscriptionId: subscriptionId,
         status,
         currentPeriodEnd,
+        currency,
       })
       .run();
     tx.update(quizAttempts).set({ userId: user.id }).where(eq(quizAttempts.id, fresh.attemptId)).run();
     tx.update(checkouts)
-      .set({ status: "fulfilled", userId: user.id, fulfilledAt: new Date() })
+      .set({ status: "fulfilled", userId: user.id, fulfilledAt: new Date(), amountCents, currency })
       .where(eq(checkouts.id, fresh.id))
       .run();
 
@@ -66,9 +69,10 @@ export async function fulfillCheckout(checkoutId: string): Promise<FulfillResult
 
   if (outcome.isNew) {
     const user = db.select().from(users).where(eq(users.id, outcome.userId)).get()!;
+    const paidCheckout = db.select().from(checkouts).where(eq(checkouts.id, checkoutId)).get()!;
     const attempt = db.select().from(quizAttempts).where(eq(quizAttempts.id, checkout.attemptId)).get()!;
     try {
-      await sendReceiptEmail(user, checkout, currentPeriodEnd);
+      await sendReceiptEmail(user, paidCheckout, currentPeriodEnd);
       await sendWelcomeEmail(user, attempt);
     } catch (err) {
       console.error("[fulfillment] email failed", err);

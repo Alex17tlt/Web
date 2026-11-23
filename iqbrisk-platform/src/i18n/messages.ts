@@ -15,6 +15,7 @@ export async function loadMessages(locale: Locale): Promise<Messages> {
     import(`../../messages/cancel/${locale}.json`),
     import(`../../messages/login-code/${locale}.json`),
     import(`../../messages/certificate/${locale}.json`),
+    import(`../../messages/billing/${locale}.json`),
   ]);
   return Object.assign({}, ...files.map((f) => f.default));
 }

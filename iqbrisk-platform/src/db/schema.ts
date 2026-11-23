@@ -80,6 +80,7 @@ export const subscriptions = sqliteTable(
     providerSubscriptionId: text("provider_subscription_id"),
     status: text("status", { enum: ["trialing", "active", "canceling", "canceled", "past_due"] }).notNull(),
     currentPeriodEnd: integer("current_period_end", { mode: "timestamp_ms" }).notNull(),
+    currency: text("currency"), // "USD" / "EUR" as actually charged; null on old rows
     canceledAt: integer("canceled_at", { mode: "timestamp_ms" }),
     createdAt: createdAt(),
   },

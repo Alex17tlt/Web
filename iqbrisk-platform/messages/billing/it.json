@@ -1,0 +1,9 @@
+{
+  "billing": {
+    "alreadyMember": "Sei già membro di IQBrisk, quindi non è stato effettuato alcun nuovo pagamento. Ecco i tuoi risultati.",
+    "pastDue": "Il tuo ultimo pagamento non è andato a buon fine. Riproveremo automaticamente e nel frattempo mantieni l'accesso. Aggiorna la tua carta per non perderlo.",
+    "updateCard": "Aggiorna carta di pagamento",
+    "cardError": "Non è stato possibile aprire la pagina di aggiornamento della carta. Riprova o scrivici a {email}.",
+    "checkoutTerms": "Oggi paghi solo il prezzo della prova. Dopo {days} giorni l'abbonamento si rinnova automaticamente al prezzo mensile indicato sopra, fino alla disdetta. Puoi disdire in qualsiasi momento dal tuo account."
+  }
+}

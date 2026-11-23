@@ -12,8 +12,9 @@ export function getLatestSubscription(userId: string) {
     .get();
 }
 
+/** past_due keeps access while Stripe retries the card; Stripe cancels when retries run out. */
 export function hasAccess(sub: Subscription) {
-  return ["trialing", "active", "canceling"].includes(sub.status) && sub.currentPeriodEnd.getTime() > Date.now();
+  return ["trialing", "active", "canceling", "past_due"].includes(sub.status) && sub.currentPeriodEnd.getTime() > Date.now();
 }
 
 export function getLatestAttempt(userId: string) {

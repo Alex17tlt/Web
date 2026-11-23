@@ -12,6 +12,10 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Static browser files (the quiz), not app code:
+    "public/**",
+    "iqbrisk-quiz/**",
+    "ru-preview/**",
   ]),
 ]);
 

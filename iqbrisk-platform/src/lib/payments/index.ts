@@ -1,6 +1,7 @@
 import type { Checkout } from "@/db/schema";
 import { config } from "@/lib/config";
 import { fakeProvider } from "./fake";
+import { stripeProvider } from "./stripe";
 
 export type VerifiedPayment =
   | { paid: false }
@@ -10,6 +11,8 @@ export type VerifiedPayment =
       subscriptionId: string | null;
       status: "trialing" | "active";
       currentPeriodEnd: Date;
+      amountCents?: number; // what was actually charged (Stripe may pick EUR)
+      currency?: string;
     };
 
 export type RetentionOffer = { percentOff: number; months: number };
@@ -20,14 +23,18 @@ export interface PaymentProvider {
   verifyCheckout(checkout: Checkout): Promise<VerifiedPayment>;
   cancelAtPeriodEnd(providerSubscriptionId: string): Promise<void>;
   applyRetentionOffer(providerSubscriptionId: string, offer: RetentionOffer): Promise<void>;
-  // Added together with the real provider: parseWebhook(req: Request)
+  /** Hosted page where the member updates their card. */
+  cardUpdateUrl(providerCustomerId: string, returnUrl: string): Promise<string>;
 }
 
-export function getPaymentProvider(): PaymentProvider {
-  switch (config.paymentProvider) {
+/** Pass the provider stored on a subscription/checkout; defaults to PAYMENT_PROVIDER for new checkouts. */
+export function getPaymentProvider(name: string = config.paymentProvider): PaymentProvider {
+  switch (name) {
     case "fake":
       return fakeProvider;
+    case "stripe":
+      return stripeProvider;
     default:
-      throw new Error(`Unknown PAYMENT_PROVIDER "${config.paymentProvider}"`);
+      throw new Error(`Unknown payment provider "${name}"`);
   }
 }

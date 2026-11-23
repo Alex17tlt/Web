@@ -1,0 +1,9 @@
+{
+  "billing": {
+    "alreadyMember": "You're already an IQBrisk member, so no new payment was made. Here are your results.",
+    "pastDue": "Your last payment didn't go through. We'll retry automatically, and you keep your access in the meantime. Please update your card to avoid losing it.",
+    "updateCard": "Update payment card",
+    "cardError": "We couldn't open the card update page. Please try again or contact us at {email}.",
+    "checkoutTerms": "Today you pay only the trial price. After {days} days, your membership renews automatically at the monthly price shown above until you cancel. You can cancel anytime in your account."
+  }
+}

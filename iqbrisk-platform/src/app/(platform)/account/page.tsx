@@ -6,7 +6,7 @@ import { requireMember } from "@/lib/auth/session";
 import { AVATARS } from "@/lib/avatars";
 import { config } from "@/lib/config";
 import { formatMoney } from "@/lib/format";
-import { updateLanguage, updateProfile } from "./actions";
+import { openCardUpdate, updateLanguage, updateProfile } from "./actions";
 
 const LANGUAGE_NAMES: Record<Locale, string> = {
   en: "English",
@@ -31,17 +31,21 @@ export default async function AccountPage({ searchParams }: Props) {
   const sp = await searchParams;
   const t = await getTranslations("account");
   const tcert = await getTranslations("certificate.account");
+  const tb = await getTranslations("billing");
   const format = await getFormatter();
   const locale = await getLocale();
 
-  const price = formatMoney(config.pricing.monthlyCents, config.pricing.currency, locale);
+  const price = formatMoney(config.pricing.monthlyCents, subscription.currency ?? config.pricing.currency, locale);
   const date = format.dateTime(subscription.currentPeriodEnd, { dateStyle: "long" });
   const statusLine =
     subscription.status === "trialing"
       ? t("membership.trialEnds", { date, price })
       : subscription.status === "canceling"
         ? t("membership.accessUntil", { date })
-        : t("membership.renews", { date });
+        : subscription.status === "past_due"
+          ? tb("pastDue")
+          : t("membership.renews", { date });
+  const canUpdateCard = !!subscription.providerCustomerId && subscription.status !== "canceled";
 
   return (
     <div className="space-y-8">
@@ -54,6 +58,9 @@ export default async function AccountPage({ searchParams }: Props) {
       {sp.saved && <p className="notice">{t("saved")}</p>}
       {sp.error === "username" && <p className="notice bg-red-50 text-red-800">{t("errorUsername")}</p>}
       {sp.error === "certificateName" && <p className="notice bg-red-50 text-red-800">{tcert("error")}</p>}
+      {sp.error === "card" && (
+        <p className="notice bg-red-50 text-red-800">{tb("cardError", { email: config.supportEmail })}</p>
+      )}
 
       <div className="grid gap-6 lg:grid-cols-[1.2fr_1fr]">
         {/* Profile: avatar + username + certificate name */}
@@ -152,7 +159,16 @@ export default async function AccountPage({ searchParams }: Props) {
               {t(`membership.status.${subscription.status}`)}
             </span>
           </div>
-          <p className="mt-4 text-sm text-muted">{statusLine}</p>
+          <p className={`mt-4 text-sm ${subscription.status === "past_due" ? "font-semibold text-red-700" : "text-muted"}`}>
+            {statusLine}
+          </p>
+          {canUpdateCard && (
+            <form action={openCardUpdate} className="mt-5">
+              <button className={`btn btn-sm ${subscription.status === "past_due" ? "btn-primary" : "btn-secondary"}`}>
+                {tb("updateCard")}
+              </button>
+            </form>
+          )}
         </section>
 
         {/* Support */}

@@ -32,7 +32,7 @@ export async function confirmCancellation(raw: unknown): Promise<Result> {
   if (subscription.status !== "canceling") {
     try {
       if (subscription.providerSubscriptionId) {
-        await getPaymentProvider().cancelAtPeriodEnd(subscription.providerSubscriptionId);
+        await getPaymentProvider(subscription.provider).cancelAtPeriodEnd(subscription.providerSubscriptionId);
       }
     } catch (err) {
       console.error("[cancel] provider error", err);
@@ -75,7 +75,7 @@ export async function acceptRetentionOffer(raw: unknown): Promise<Result> {
 
   try {
     if (subscription.providerSubscriptionId) {
-      await getPaymentProvider().applyRetentionOffer(subscription.providerSubscriptionId, offer);
+      await getPaymentProvider(subscription.provider).applyRetentionOffer(subscription.providerSubscriptionId, offer);
     }
   } catch (err) {
     console.error("[cancel] offer error", err);

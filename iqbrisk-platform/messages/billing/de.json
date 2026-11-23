@@ -1,0 +1,9 @@
+{
+  "billing": {
+    "alreadyMember": "Du bist bereits IQBrisk-Mitglied, daher wurde keine neue Zahlung ausgelöst. Hier sind deine Ergebnisse.",
+    "pastDue": "Deine letzte Zahlung ist fehlgeschlagen. Wir versuchen es automatisch erneut, dein Zugang bleibt so lange bestehen. Bitte aktualisiere deine Karte, damit du ihn nicht verlierst.",
+    "updateCard": "Zahlungskarte aktualisieren",
+    "cardError": "Die Seite zum Aktualisieren der Karte konnte nicht geöffnet werden. Bitte versuche es erneut oder schreib uns an {email}.",
+    "checkoutTerms": "Heute zahlst du nur den Preis für die Testphase. Nach {days} Tagen verlängert sich deine Mitgliedschaft automatisch zum oben angezeigten Monatspreis, bis du kündigst. Du kannst jederzeit in deinem Konto kündigen."
+  }
+}

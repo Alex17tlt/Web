@@ -66,7 +66,7 @@ async function sendEmail(to: string, subject: string, html: string, text: string
 export async function sendReceiptEmail(user: User, checkout: Checkout, renewalDate: Date) {
   const { locale, t } = await translator(user.locale);
   const amount = formatMoney(checkout.amountCents, checkout.currency, locale);
-  const price = formatMoney(config.pricing.monthlyCents, config.pricing.currency, locale);
+  const price = formatMoney(config.pricing.monthlyCents, checkout.currency, locale);
   const greeting = t("email.greeting", { name: user.username });
   const footer = t("email.footer", { email: config.supportEmail });
   const renewal = t("email.receipt.renewal", { price, date: formatDate(renewalDate, locale) });

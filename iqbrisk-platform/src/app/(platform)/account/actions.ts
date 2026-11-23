@@ -7,9 +7,10 @@ import { redirect } from "next/navigation";
 import { db } from "@/db";
 import { users } from "@/db/schema";
 import { LOCALE_COOKIE, normalizeLocale } from "@/i18n/locales";
-import { requireUser } from "@/lib/auth/session";
+import { requireMember, requireUser } from "@/lib/auth/session";
 import { isAvatarId } from "@/lib/avatars";
-import { config } from "@/lib/config";
+import { appUrl, config } from "@/lib/config";
+import { getPaymentProvider } from "@/lib/payments";
 
 // Letters in any language (José, Müller), digits, spaces, . _ -
 const USERNAME_RE = /^[\p{L}\p{N} ._-]{2,24}$/u;
@@ -36,7 +37,7 @@ export async function updateProfile(formData: FormData) {
     .where(eq(users.id, user.id))
     .run();
 
-  revalidatePath("/", "layout"); // refreshes the avatar + name in the header
+  revalidatePath("/", "layout");
   redirect("/account?saved=1");
 }
 
@@ -45,7 +46,7 @@ export async function updateLanguage(formData: FormData) {
   const locale = normalizeLocale(String(formData.get("locale") ?? ""));
 
   if (locale) {
-    db.update(users).set({ locale }).where(eq(users.id, user.id)).run(); // future emails use it too
+    db.update(users).set({ locale }).where(eq(users.id, user.id)).run();
     (await cookies()).set(LOCALE_COOKIE, locale, {
       path: "/",
       sameSite: "lax",
@@ -56,4 +57,18 @@ export async function updateLanguage(formData: FormData) {
 
   revalidatePath("/", "layout");
   redirect("/account?saved=1");
+}
+
+/** Sends the member to the provider's hosted "update card" page. */
+export async function openCardUpdate() {
+  const { subscription } = await requireMember();
+  if (!subscription.providerCustomerId) redirect("/account");
+
+  let url: string | null = null;
+  try {
+    url = await getPaymentProvider(subscription.provider).cardUpdateUrl(subscription.providerCustomerId, appUrl("/account"));
+  } catch (err) {
+    console.error("[account] card update failed", err);
+  }
+  redirect(url ?? "/account?error=card"); // redirect() must stay outside try/catch
 }

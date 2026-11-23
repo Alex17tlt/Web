@@ -1,0 +1,9 @@
+{
+  "billing": {
+    "alreadyMember": "Vous êtes déjà membre d'IQBrisk, aucun nouveau paiement n'a donc été effectué. Voici vos résultats.",
+    "pastDue": "Votre dernier paiement n'a pas abouti. Nous réessaierons automatiquement et vous conservez votre accès en attendant. Veuillez mettre à jour votre carte pour ne pas le perdre.",
+    "updateCard": "Mettre à jour la carte de paiement",
+    "cardError": "Impossible d'ouvrir la page de mise à jour de la carte. Veuillez réessayer ou nous écrire à {email}.",
+    "checkoutTerms": "Aujourd'hui, vous ne payez que le prix de l'essai. Après {days} jours, votre abonnement est renouvelé automatiquement au prix mensuel indiqué ci-dessus, jusqu'à résiliation. Vous pouvez résilier à tout moment depuis votre compte."
+  }
+}

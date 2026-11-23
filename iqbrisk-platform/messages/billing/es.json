@@ -1,0 +1,9 @@
+{
+  "billing": {
+    "alreadyMember": "Ya eres miembro de IQBrisk, así que no se ha realizado ningún pago nuevo. Aquí tienes tus resultados.",
+    "pastDue": "Tu último pago no se ha completado. Lo volveremos a intentar automáticamente y mientras tanto mantienes el acceso. Actualiza tu tarjeta para no perderlo.",
+    "updateCard": "Actualizar tarjeta de pago",
+    "cardError": "No hemos podido abrir la página para actualizar la tarjeta. Inténtalo de nuevo o escríbenos a {email}.",
+    "checkoutTerms": "Hoy solo pagas el precio de la prueba. Después de {days} días, tu suscripción se renueva automáticamente al precio mensual indicado arriba hasta que la canceles. Puedes cancelarla en cualquier momento desde tu cuenta."
+  }
+}
