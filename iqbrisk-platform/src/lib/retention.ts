@@ -1,6 +1,14 @@
+import { and, eq } from "drizzle-orm";
+import { db } from "@/db";
+import { cancellations } from "@/db/schema";
 import { config } from "@/lib/config";
 
-/** Counter-offer shown in every cancellation (business rule: always fires). */
-export function availableOffer() {
-  return config.cancelOffer;
+/** Shown in every cancellation until the member accepts it once; never again after that. */
+export function availableOffer(userId: string) {
+  const used = db
+    .select({ id: cancellations.id })
+    .from(cancellations)
+    .where(and(eq(cancellations.userId, userId), eq(cancellations.offerAccepted, true)))
+    .get();
+  return used ? null : config.cancelOffer;
 }

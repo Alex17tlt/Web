@@ -1,0 +1,49 @@
+{
+  "games": {
+    "title": "Denkspiele",
+    "subtitle": "Kurze tägliche Übungen für Konzentration und Gedächtnis. Deine besten Ergebnisse werden gespeichert.",
+    "play": "Spielen",
+    "back": "Alle Spiele",
+    "best": "Bestwert: {score}",
+    "noBest": "Noch nicht gespielt",
+    "start": "Start",
+    "again": "Nochmal spielen",
+    "level": "Stufe",
+    "time": "Zeit",
+    "mistakes": "Fehler",
+    "newBest": "Neuer persönlicher Bestwert!",
+    "yourBest": "Persönlicher Bestwert: {score}",
+    "recent": "Letzte Ergebnisse",
+    "noRecent": "Deine Ergebnisse erscheinen hier.",
+    "schulte": {
+      "name": "Schulte-Tabelle",
+      "description": "Finde die Zahlen der Reihe nach so schnell du kannst. Trainiert Konzentration und visuelles Absuchen.",
+      "instructions": "Tippe die Zahlen von 1 bis {max} der Reihe nach an. Versuche, mit dem Blick in der Mitte des Rasters zu bleiben.",
+      "levelLabel": "{size} × {size}",
+      "next": "Finde",
+      "done": "Geschafft in {time} mit {mistakes, plural, =0 {keinem Fehler} one {# Fehler} other {# Fehlern}}."
+    },
+    "nback": {
+      "name": "N-Back",
+      "description": "Merke dir Buchstaben, die nacheinander aufblitzen. Trainiert das Arbeitsgedächtnis.",
+      "instructions": "Buchstaben erscheinen einer nach dem anderen. Drücke „Treffer“ (oder die Leertaste), wenn der Buchstabe derselbe ist wie {n, plural, one {der direkt davor} other {der # Schritte zuvor}}.",
+      "levelLabel": "{n}-Back",
+      "match": "Treffer",
+      "trial": "Buchstabe {current} von {total}",
+      "done": "Genauigkeit {accuracy}: {hits} Treffer, {misses} verpasst, {falseAlarms} Fehlalarme."
+    }
+  },
+  "courses": {
+    "title": "Kurse",
+    "subtitle": "Kurze, praktische Lektionen, um dein Denken zu verstehen und zu trainieren.",
+    "soon": "Unsere ersten Kurse werden gerade vorbereitet und erscheinen bald hier.",
+    "cta": "Trainiere bis dahin mit Denkspielen"
+  },
+  "tests": {
+    "title": "Tests",
+    "subtitle": "Weitere Tests, um verschiedene Seiten deines Denkens zu entdecken.",
+    "soon": "Neue Tests werden gerade vorbereitet und erscheinen bald hier.",
+    "cta": "Trainiere bis dahin mit Denkspielen"
+  },
+  "legal": { "terms": "Nutzungsbedingungen", "privacy": "Datenschutzerklärung", "refund": "Erstattungsrichtlinie" }
+}

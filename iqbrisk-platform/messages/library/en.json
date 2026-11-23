@@ -1,0 +1,49 @@
+{
+  "games": {
+    "title": "Brain games",
+    "subtitle": "Short daily exercises for focus and memory. Your best results are saved.",
+    "play": "Play",
+    "back": "All games",
+    "best": "Best: {score}",
+    "noBest": "Not played yet",
+    "start": "Start",
+    "again": "Play again",
+    "level": "Level",
+    "time": "Time",
+    "mistakes": "Mistakes",
+    "newBest": "New personal best!",
+    "yourBest": "Personal best: {score}",
+    "recent": "Recent results",
+    "noRecent": "Your results will appear here.",
+    "schulte": {
+      "name": "Schulte table",
+      "description": "Find the numbers in order as fast as you can. Trains focus and visual scanning.",
+      "instructions": "Tap the numbers from 1 to {max} in order. Try to keep your eyes in the centre of the grid.",
+      "levelLabel": "{size} × {size}",
+      "next": "Find",
+      "done": "Done in {time} with {mistakes, plural, =0 {no mistakes} one {# mistake} other {# mistakes}}."
+    },
+    "nback": {
+      "name": "N-back",
+      "description": "Remember letters as they flash by. Trains working memory.",
+      "instructions": "Letters appear one by one. Press “Match” (or the space bar) when the letter is the same as {n, plural, one {the one just before it} other {the one # steps back}}.",
+      "levelLabel": "{n}-back",
+      "match": "Match",
+      "trial": "Letter {current} of {total}",
+      "done": "Accuracy {accuracy}: {hits} hits, {misses} missed, {falseAlarms} false alarms."
+    }
+  },
+  "courses": {
+    "title": "Courses",
+    "subtitle": "Short, practical lessons to understand and train how you think.",
+    "soon": "Our first courses are being prepared and will appear here soon.",
+    "cta": "Train with brain games meanwhile"
+  },
+  "tests": {
+    "title": "Tests",
+    "subtitle": "More tests to explore different sides of your thinking.",
+    "soon": "New tests are being prepared and will appear here soon.",
+    "cta": "Train with brain games meanwhile"
+  },
+  "legal": { "terms": "Terms of Use", "privacy": "Privacy Policy", "refund": "Refund Policy" }
+}

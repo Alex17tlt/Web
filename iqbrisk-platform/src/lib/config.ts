@@ -1,5 +1,6 @@
 export const config = {
   appUrl: process.env.APP_URL ?? "http://localhost:3000",
+  siteUrl: process.env.SITE_URL ?? "https://iqbrisk.com", // landing page (legal pages live there)
   quizUrl: process.env.QUIZ_URL ?? "http://localhost:3000/test/index.html",
   quizOrigins: (process.env.QUIZ_ORIGINS ?? "").split(",").map((s) => s.trim()).filter(Boolean),
   supportEmail: process.env.SUPPORT_EMAIL ?? "support@iqbrisk.com",

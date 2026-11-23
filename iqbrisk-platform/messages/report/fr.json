@@ -1,0 +1,90 @@
+{
+  "report": {
+    "title": "Rapport cognitif",
+    "preparedFor": "Préparé pour",
+    "date": "Date du test",
+    "id": "N° de certificat",
+    "page": "Page {current} sur {total}",
+    "summary": {
+      "title": "Votre résultat en un coup d'œil",
+      "score": "Score de QI",
+      "percentile": "Vous avez obtenu un meilleur score qu'environ {percentile} % des personnes du groupe de référence.",
+      "above": "{points} points au-dessus de la moyenne de 100",
+      "below": "{points} points en dessous de la moyenne de 100",
+      "average": "Exactement dans la moyenne de 100"
+    },
+    "bands": {
+      "b1": { "label": "Inférieur à la moyenne", "text": "Votre score se situe sous la zone moyenne. Les tests en ligne courts sont sensibles à la fatigue, aux distractions et aux types de questions inhabituels : considérez-le comme un point de départ, car un entraînement ciblé apporte souvent des progrès nets." },
+      "b2": { "label": "Moyenne basse", "text": "Votre score se situe dans la large zone moyenne, légèrement sous le milieu. La plupart des gens se trouvent dans cette zone, et un entraînement ciblé de vos points faibles peut vous faire progresser sensiblement." },
+      "b3": { "label": "Moyenne haute", "text": "Votre score se situe dans la large zone moyenne, au milieu ou au-dessus. Vous gérez facilement la plupart des tâches de raisonnement du quotidien et disposez d'une base solide." },
+      "b4": { "label": "Supérieur à la moyenne", "text": "Votre score est nettement supérieur à la moyenne. Vous repérez les schémas et résolvez les problèmes inhabituels plus vite que la plupart des gens." },
+      "b5": { "label": "Très élevé", "text": "Votre score se situe dans la zone très élevée, atteinte par une petite part des participants seulement. Vous combinez une reconnaissance rapide des schémas et un raisonnement solide." }
+    },
+    "curve": {
+      "title": "Votre position",
+      "you": "Vous",
+      "caption": "Les scores de QI suivent une courbe en cloche avec une moyenne de 100. Environ deux tiers des personnes obtiennent entre 85 et 115."
+    },
+    "profile": {
+      "title": "Votre profil cognitif",
+      "intro": "Vos réponses ont été regroupées en cinq domaines de réflexion. Chaque domaine est noté de 35 à 99.",
+      "strengths": "Vos domaines les plus forts",
+      "focus": "La plus grande marge de progression"
+    },
+    "levels": { "strength": "Votre point fort", "solid": "Solide", "grow": "Marge de progression" },
+    "details": { "title": "Domaine par domaine", "about": "Ce qui est mesuré", "result": "Ce que signifie votre résultat", "tips": "Comment l'entraîner" },
+    "domain": {
+      "reasoning": {
+        "about": "Résoudre des problèmes étape par étape : suites de nombres, énigmes logiques et lecture attentive.",
+        "strength": "Vous trouvez vite la règle d'un problème et tombez rarement dans les pièges.",
+        "solid": "Vous résolvez la plupart des problèmes logiques de façon fiable ; les plus complexes vous demandent plus de temps.",
+        "grow": "C'est sur les problèmes en plusieurs étapes que vous perdez le plus de points. Ralentir et vérifier chaque étape aide.",
+        "tip1": "Résolvez chaque jour une suite de nombres ou une énigme logique et formulez la règle à voix haute.",
+        "tip2": "Relisez la question une fois avant de répondre : beaucoup d'erreurs viennent d'une lecture trop rapide."
+      },
+      "memory": {
+        "about": "Garder des informations en tête pendant un court instant : chiffres, mots et formes dans l'ordre.",
+        "strength": "Vous gardez plusieurs éléments en tête en même temps et vous les rappelez avec précision.",
+        "solid": "Vous retenez bien les séquences courtes ; les plus longues commencent à vous échapper.",
+        "grow": "Retenir plusieurs éléments à la fois est difficile pour vous en ce moment, et cela s'entraîne très bien.",
+        "tip1": "Jouez quelques minutes par jour au jeu N-back.",
+        "tip2": "Regroupez les chiffres par blocs (par ex. 43 82 76) au lieu de les retenir un par un."
+      },
+      "attention": {
+        "about": "Remarquer les détails et compter avec précision lorsque de nombreux éléments similaires se disputent votre attention.",
+        "strength": "Vous restez concentré sur les détails et vous êtes difficile à distraire.",
+        "solid": "Vous repérez la plupart des détails, mais les images chargées vous coûtent parfois un point.",
+        "grow": "Votre concentration baisse face aux tâches chargées et désordonnées. Travailler de façon méthodique fait une grande différence.",
+        "tip1": "Jouez à la table de Schulte : elle entraîne un balayage visuel calme et concentré.",
+        "tip2": "Pour compter, suivez un ordre fixe (de gauche à droite, ligne par ligne) au lieu de sauter d'un endroit à l'autre."
+      },
+      "speed": {
+        "about": "Vitesse de traitement visuel : repérer rapidement des figures et des nombres sur un fond chargé.",
+        "strength": "Vous repérez rapidement les formes et les nombres, même dans des images chargées.",
+        "solid": "Vous reconnaissez la plupart des figures à un rythme normal.",
+        "grow": "Repérer des figures dans des images chargées vous prend plus de temps. (Certaines de ces tâches utilisent des points colorés, la vision des couleurs peut donc influencer ce score.)",
+        "tip1": "De courtes énigmes visuelles chronométrées accélèrent votre balayage.",
+        "tip2": "Passez les tests reposé : la vitesse est le domaine le plus affecté par la fatigue."
+      },
+      "flexibility": {
+        "about": "Trouver le schéma dans des formes et des matrices, et passer d'une règle à l'autre.",
+        "strength": "Vous voyez comment les formes évoluent selon les lignes et les colonnes et vous vous adaptez vite aux nouvelles règles.",
+        "solid": "Vous résolvez la plupart des exercices de logique visuelle ; les combinaisons de deux règles sont plus difficiles.",
+        "grow": "Les schémas comportant plus d'une règle vous posent le plus de difficultés. Vérifier les lignes et les colonnes séparément aide.",
+        "tip1": "Pour les matrices, cherchez d'abord la règle des lignes, puis celle des colonnes.",
+        "tip2": "Essayez des énigmes aux règles inhabituelles : la variété entraîne la flexibilité mentale."
+      }
+    },
+    "read": {
+      "title": "Comment lire votre score",
+      "p1": "Votre score de QI compare vos réponses à celles d'un groupe de référence. L'échelle est fixée de sorte que la moyenne soit de 100 et l'écart type de 15.",
+      "p2": "Le centile indique la part des personnes du groupe de référence ayant obtenu un score inférieur au vôtre. Un centile de 75 signifie que vous avez fait mieux qu'environ 75 personnes sur 100.",
+      "p3": "Tout test court comporte une marge d'erreur. Le sommeil, le stress, les distractions et votre appareil peuvent faire varier votre résultat de plusieurs points : un score unique est une estimation, pas une vérité figée.",
+      "bands": "Plages de scores"
+    },
+    "disclaimer": {
+      "title": "Important",
+      "text": "Ce rapport est fourni uniquement à des fins éducatives et de connaissance de soi. Il ne s'agit pas d'une évaluation médicale, psychologique ou diagnostique et il ne doit pas être utilisé pour des décisions cliniques, scolaires ou professionnelles."
+    }
+  }
+}

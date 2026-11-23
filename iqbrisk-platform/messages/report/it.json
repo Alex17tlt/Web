@@ -1,0 +1,90 @@
+{
+  "report": {
+    "title": "Report cognitivo",
+    "preparedFor": "Preparato per",
+    "date": "Data del test",
+    "id": "ID certificato",
+    "page": "Pagina {current} di {total}",
+    "summary": {
+      "title": "Il tuo risultato in sintesi",
+      "score": "Punteggio QI",
+      "percentile": "Hai ottenuto un punteggio più alto di circa il {percentile}% delle persone del gruppo di riferimento.",
+      "above": "{points} punti sopra la media di 100",
+      "below": "{points} punti sotto la media di 100",
+      "average": "Esattamente nella media di 100"
+    },
+    "bands": {
+      "b1": { "label": "Sotto la media", "text": "Il tuo punteggio è sotto la fascia media. I test online brevi risentono di stanchezza, distrazioni e tipi di domande poco familiari: consideralo un punto di partenza, perché un allenamento mirato porta spesso miglioramenti evidenti." },
+      "b2": { "label": "Media bassa", "text": "Il tuo punteggio rientra nell'ampia fascia media, leggermente sotto il centro. La maggior parte delle persone si trova in questa fascia, e allenare le aree più deboli può farti salire in modo evidente." },
+      "b3": { "label": "Media alta", "text": "Il tuo punteggio rientra nell'ampia fascia media, al centro o sopra. Affronti con facilità la maggior parte dei compiti di ragionamento quotidiani e hai una base solida su cui costruire." },
+      "b4": { "label": "Sopra la media", "text": "Il tuo punteggio è chiaramente sopra la media. Riconosci gli schemi e risolvi problemi nuovi più velocemente della maggior parte delle persone." },
+      "b5": { "label": "Molto alto", "text": "Il tuo punteggio è nella fascia molto alta, raggiunta solo da una piccola parte dei partecipanti. Unisci un rapido riconoscimento degli schemi a un ragionamento solido." }
+    },
+    "curve": {
+      "title": "Dove ti collochi",
+      "you": "Tu",
+      "caption": "I punteggi QI seguono una curva a campana con una media di 100. Circa due terzi delle persone ottengono tra 85 e 115."
+    },
+    "profile": {
+      "title": "Il tuo profilo cognitivo",
+      "intro": "Le tue risposte sono state raggruppate in cinque aree del pensiero. Ogni area ha un punteggio da 35 a 99.",
+      "strengths": "Le tue aree più forti",
+      "focus": "Maggiore margine di crescita"
+    },
+    "levels": { "strength": "Il tuo punto di forza", "solid": "Solido", "grow": "Margine di crescita" },
+    "details": { "title": "Area per area", "about": "Cosa misura", "result": "Cosa significa il tuo risultato", "tips": "Come allenarla" },
+    "domain": {
+      "reasoning": {
+        "about": "Risolvere problemi passo dopo passo: sequenze numeriche, rompicapi logici e lettura attenta.",
+        "strength": "Individui in fretta la regola di un problema e raramente cadi nelle domande trabocchetto.",
+        "solid": "Risolvi con affidabilità la maggior parte dei problemi logici; quelli più complessi richiedono più tempo.",
+        "grow": "È nei problemi a più passaggi che perdi più punti. Rallentare e controllare ogni passaggio aiuta.",
+        "tip1": "Risolvi ogni giorno una sequenza numerica o un rompicapo logico e pronuncia la regola ad alta voce.",
+        "tip2": "Rileggi la domanda una volta prima di rispondere: molti errori nascono da una lettura troppo veloce."
+      },
+      "memory": {
+        "about": "Tenere a mente informazioni per breve tempo: cifre, parole e forme in ordine.",
+        "strength": "Tieni a mente più elementi contemporaneamente e li ricordi con precisione.",
+        "solid": "Ricordi bene le sequenze brevi; quelle più lunghe iniziano a sfuggirti.",
+        "grow": "Tenere a mente più elementi insieme per ora ti risulta difficile, ed è un'abilità molto allenabile.",
+        "tip1": "Gioca qualche minuto al giorno al gioco N-back.",
+        "tip2": "Raggruppa le cifre in blocchi (ad es. 43 82 76) invece di ricordarle una per una."
+      },
+      "attention": {
+        "about": "Notare i dettagli e contare con precisione quando molti elementi simili competono per la tua attenzione.",
+        "strength": "Resti concentrato sui dettagli ed è difficile distrarti.",
+        "solid": "Cogli la maggior parte dei dettagli, ma le immagini affollate a volte ti costano un punto.",
+        "grow": "La tua concentrazione cala nei compiti affollati e disordinati. Procedere in modo sistematico fa una grande differenza.",
+        "tip1": "Gioca alla tabella di Schulte: allena una ricerca visiva calma e concentrata.",
+        "tip2": "Quando conti, segui un ordine fisso (da sinistra a destra, riga per riga) invece di saltare da un punto all'altro."
+      },
+      "speed": {
+        "about": "Velocità di elaborazione visiva: individuare rapidamente figure e numeri su uno sfondo affollato.",
+        "strength": "Individui rapidamente forme e numeri, anche nelle immagini affollate.",
+        "solid": "Riconosci la maggior parte delle figure a un ritmo normale.",
+        "grow": "Individuare figure in immagini affollate ti richiede più tempo. (Alcuni di questi compiti usano punti colorati, quindi la visione dei colori può influire su questo punteggio.)",
+        "tip1": "Brevi rompicapi visivi a tempo velocizzano la tua ricerca visiva.",
+        "tip2": "Fai i test quando sei riposato: la velocità è l'area che risente di più della stanchezza."
+      },
+      "flexibility": {
+        "about": "Trovare lo schema in forme e matrici e passare da una regola all'altra.",
+        "strength": "Vedi come cambiano le forme lungo righe e colonne e ti adatti in fretta alle nuove regole.",
+        "solid": "Risolvi la maggior parte dei compiti sugli schemi; le combinazioni di due regole sono più difficili.",
+        "grow": "Gli schemi con più di una regola sono quelli che ti mettono più in difficoltà. Controllare righe e colonne separatamente aiuta.",
+        "tip1": "Nei rompicapi a matrice, trova prima la regola delle righe, poi quella delle colonne.",
+        "tip2": "Prova rompicapi con regole insolite: la varietà allena il pensiero flessibile."
+      }
+    },
+    "read": {
+      "title": "Come leggere il tuo punteggio",
+      "p1": "Il tuo punteggio QI confronta le tue risposte con quelle di un gruppo di riferimento. La scala è impostata in modo che la media sia 100 e la deviazione standard 15.",
+      "p2": "Il percentile indica la quota di persone del gruppo di riferimento che ha ottenuto un punteggio inferiore al tuo. Un percentile di 75 significa che hai fatto meglio di circa 75 persone su 100.",
+      "p3": "Ogni test breve ha un margine di errore. Sonno, stress, distrazioni e il dispositivo possono spostare il risultato di diversi punti: un singolo punteggio è una stima, non un dato definitivo.",
+      "bands": "Fasce di punteggio"
+    },
+    "disclaimer": {
+      "title": "Importante",
+      "text": "Questo report ha esclusivamente scopi educativi e di autoconoscenza. Non è una valutazione medica, psicologica o diagnostica e non deve essere usato per decisioni cliniche, scolastiche o lavorative."
+    }
+  }
+}

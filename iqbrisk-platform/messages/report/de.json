@@ -1,0 +1,90 @@
+{
+  "report": {
+    "title": "Kognitiver Bericht",
+    "preparedFor": "Erstellt für",
+    "date": "Testdatum",
+    "id": "Zertifikatsnummer",
+    "page": "Seite {current} von {total}",
+    "summary": {
+      "title": "Dein Ergebnis auf einen Blick",
+      "score": "IQ-Testwert",
+      "percentile": "Du hast besser abgeschnitten als etwa {percentile} % der Personen in der Vergleichsgruppe.",
+      "above": "{points} Punkte über dem Durchschnitt von 100",
+      "below": "{points} Punkte unter dem Durchschnitt von 100",
+      "average": "Genau im Durchschnitt von 100"
+    },
+    "bands": {
+      "b1": { "label": "Unterdurchschnittlich", "text": "Dein Wert liegt unter dem Durchschnittsbereich. Kurze Online-Tests reagieren empfindlich auf Müdigkeit, Ablenkung und ungewohnte Aufgabentypen. Sieh ihn als Ausgangspunkt: Gezieltes Üben bringt oft deutliche Fortschritte." },
+      "b2": { "label": "Unterer Durchschnitt", "text": "Dein Wert liegt im breiten Durchschnittsbereich, etwas unter der Mitte. Die meisten Menschen liegen in diesem Bereich, und gezieltes Training deiner schwächeren Bereiche kann dich spürbar nach oben bringen." },
+      "b3": { "label": "Oberer Durchschnitt", "text": "Dein Wert liegt im breiten Durchschnittsbereich, in oder über der Mitte. Die meisten alltäglichen Denkaufgaben fallen dir leicht, und du hast eine solide Grundlage, auf der du aufbauen kannst." },
+      "b4": { "label": "Überdurchschnittlich", "text": "Dein Wert liegt deutlich über dem Durchschnitt. Du erkennst Muster und löst ungewohnte Probleme schneller als die meisten Menschen." },
+      "b5": { "label": "Sehr hoch", "text": "Dein Wert liegt im sehr hohen Bereich, den nur ein kleiner Teil der Testpersonen erreicht. Du verbindest schnelle Mustererkennung mit starkem logischem Denken." }
+    },
+    "curve": {
+      "title": "Wo du stehst",
+      "you": "Du",
+      "caption": "IQ-Testwerte folgen einer Glockenkurve mit einem Durchschnitt von 100. Etwa zwei Drittel der Menschen erreichen Werte zwischen 85 und 115."
+    },
+    "profile": {
+      "title": "Dein kognitives Profil",
+      "intro": "Deine Antworten wurden fünf Denkbereichen zugeordnet. Jeder Bereich wird auf einer Skala von 35 bis 99 bewertet.",
+      "strengths": "Deine stärksten Bereiche",
+      "focus": "Das meiste Potenzial"
+    },
+    "levels": { "strength": "Deine Stärke", "solid": "Solide", "grow": "Ausbaufähig" },
+    "details": { "title": "Bereich für Bereich", "about": "Was gemessen wird", "result": "Was dein Ergebnis bedeutet", "tips": "So trainierst du es" },
+    "domain": {
+      "reasoning": {
+        "about": "Probleme Schritt für Schritt lösen: Zahlenreihen, Logikrätsel und genaues Lesen.",
+        "strength": "Du erkennst schnell die Regel hinter einer Aufgabe und fällst selten auf Fangfragen herein.",
+        "solid": "Die meisten Logikaufgaben löst du zuverlässig; die schwierigsten mehrstufigen brauchen mehr Zeit.",
+        "grow": "Bei mehrstufigen Aufgaben verlierst du die meisten Punkte. Langsamer vorzugehen und jeden Schritt zu prüfen, hilft.",
+        "tip1": "Löse jeden Tag eine Zahlenreihe oder ein Logikrätsel und sprich die Regel laut aus.",
+        "tip2": "Lies die Frage vor dem Antworten noch einmal: Viele Fehler entstehen durch zu schnelles Überfliegen."
+      },
+      "memory": {
+        "about": "Informationen kurz im Kopf behalten: Ziffern, Wörter und Formen in ihrer Reihenfolge.",
+        "strength": "Du behältst mehrere Dinge gleichzeitig im Kopf und rufst sie genau ab.",
+        "solid": "Kurze Folgen merkst du dir gut; bei längeren wird es schwieriger.",
+        "grow": "Mehrere Dinge gleichzeitig zu behalten, fällt dir derzeit schwer, und genau das lässt sich gut trainieren.",
+        "tip1": "Spiele jeden Tag ein paar Minuten das N-Back-Spiel.",
+        "tip2": "Fasse Ziffern zu Gruppen zusammen (z. B. 43 82 76), statt sie einzeln zu merken."
+      },
+      "attention": {
+        "about": "Details bemerken und genau zählen, wenn viele ähnliche Dinge um deine Aufmerksamkeit konkurrieren.",
+        "strength": "Du bleibst bei den Details und lässt dich kaum ablenken.",
+        "solid": "Die meisten Details erfasst du, aber unruhige Bilder kosten dich manchmal einen Punkt.",
+        "grow": "Bei unübersichtlichen Aufgaben lässt deine Konzentration nach. Systematisches Vorgehen macht einen großen Unterschied.",
+        "tip1": "Spiele die Schulte-Tabelle: Sie trainiert ruhiges, konzentriertes Absuchen.",
+        "tip2": "Zähle in einer festen Reihenfolge (von links nach rechts, Reihe für Reihe), statt hin und her zu springen."
+      },
+      "speed": {
+        "about": "Visuelle Verarbeitungsgeschwindigkeit: Figuren und Zahlen schnell vor einem unruhigen Hintergrund erkennen.",
+        "strength": "Du erkennst Formen und Zahlen schnell, auch in unruhigen Bildern.",
+        "solid": "Die meisten Figuren erkennst du in normalem Tempo.",
+        "grow": "Figuren aus unruhigen Bildern herauszufiltern, dauert bei dir länger. (Einige dieser Aufgaben nutzen farbige Punkte, daher kann das Farbsehen diesen Wert beeinflussen.)",
+        "tip1": "Kurze visuelle Rätsel mit Zeitlimit schärfen dein Suchtempo.",
+        "tip2": "Mach Tests ausgeruht: Das Tempo leidet am stärksten unter Müdigkeit."
+      },
+      "flexibility": {
+        "about": "Muster in Formen und Matrizen finden und zwischen verschiedenen Regeln wechseln.",
+        "strength": "Du siehst, wie sich Formen über Reihen und Spalten verändern, und passt dich schnell an neue Regeln an.",
+        "solid": "Die meisten Musteraufgaben löst du; Kombinationen aus zwei Regeln sind schwieriger.",
+        "grow": "Muster mit mehr als einer Regel fallen dir am schwersten. Reihen und Spalten getrennt zu prüfen, hilft.",
+        "tip1": "Suche bei Matrix-Rätseln zuerst die Regel für die Reihen, dann für die Spalten.",
+        "tip2": "Probiere Rätsel mit ungewohnten Regeln: Abwechslung trainiert flexibles Denken."
+      }
+    },
+    "read": {
+      "title": "So liest du deinen Wert",
+      "p1": "Dein IQ-Testwert vergleicht deine Antworten mit denen einer Vergleichsgruppe. Die Skala ist so festgelegt, dass der Durchschnitt bei 100 und die Standardabweichung bei 15 liegt.",
+      "p2": "Das Perzentil zeigt den Anteil der Personen in der Vergleichsgruppe, die schlechter abgeschnitten haben als du. Ein Perzentil von 75 bedeutet, dass du besser warst als etwa 75 von 100 Personen.",
+      "p3": "Jeder kurze Test hat eine Fehlerspanne. Schlaf, Stress, Ablenkung und dein Gerät können dein Ergebnis um mehrere Punkte verschieben. Ein einzelner Wert ist daher eine Schätzung, keine feste Tatsache.",
+      "bands": "Wertebereiche"
+    },
+    "disclaimer": {
+      "title": "Wichtig",
+      "text": "Dieser Bericht dient ausschließlich Bildungszwecken und der Selbsteinschätzung. Er ist keine medizinische, psychologische oder diagnostische Untersuchung und darf nicht für klinische, schulische oder berufliche Entscheidungen verwendet werden."
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "games": {
+    "title": "Giochi per la mente",
+    "subtitle": "Brevi esercizi quotidiani per concentrazione e memoria. I tuoi risultati migliori vengono salvati.",
+    "play": "Gioca",
+    "back": "Tutti i giochi",
+    "best": "Record: {score}",
+    "noBest": "Non ancora giocato",
+    "start": "Inizia",
+    "again": "Gioca ancora",
+    "level": "Livello",
+    "time": "Tempo",
+    "mistakes": "Errori",
+    "newBest": "Nuovo record personale!",
+    "yourBest": "Record personale: {score}",
+    "recent": "Risultati recenti",
+    "noRecent": "I tuoi risultati appariranno qui.",
+    "schulte": {
+      "name": "Tabella di Schulte",
+      "description": "Trova i numeri in ordine il più velocemente possibile. Allena concentrazione e ricerca visiva.",
+      "instructions": "Tocca i numeri da 1 a {max} in ordine. Prova a tenere lo sguardo al centro della griglia.",
+      "levelLabel": "{size} × {size}",
+      "next": "Trova",
+      "done": "Completato in {time} con {mistakes, plural, =0 {nessun errore} one {# errore} other {# errori}}."
+    },
+    "nback": {
+      "name": "N-back",
+      "description": "Ricorda le lettere che compaiono una dopo l'altra. Allena la memoria di lavoro.",
+      "instructions": "Le lettere compaiono una alla volta. Premi «Uguale» (o la barra spaziatrice) quando la lettera è la stessa di {n, plural, one {quella appena prima} other {quella di # passi prima}}.",
+      "levelLabel": "{n}-back",
+      "match": "Uguale",
+      "trial": "Lettera {current} di {total}",
+      "done": "Precisione {accuracy}: {hits} corrette, {misses} mancate, {falseAlarms} falsi allarmi."
+    }
+  },
+  "courses": {
+    "title": "Corsi",
+    "subtitle": "Lezioni brevi e pratiche per capire e allenare il tuo modo di pensare.",
+    "soon": "Stiamo preparando i nostri primi corsi: arriveranno qui a breve.",
+    "cta": "Nel frattempo allenati con i giochi per la mente"
+  },
+  "tests": {
+    "title": "Test",
+    "subtitle": "Altri test per esplorare diversi aspetti del tuo modo di pensare.",
+    "soon": "Stiamo preparando nuovi test: arriveranno qui a breve.",
+    "cta": "Nel frattempo allenati con i giochi per la mente"
+  },
+  "legal": { "terms": "Termini di utilizzo", "privacy": "Informativa sulla privacy", "refund": "Politica di rimborso" }
+}

@@ -1,0 +1,90 @@
+{
+  "report": {
+    "title": "Cognitive Report",
+    "preparedFor": "Prepared for",
+    "date": "Test date",
+    "id": "Certificate ID",
+    "page": "Page {current} of {total}",
+    "summary": {
+      "title": "Your result at a glance",
+      "score": "IQ-style score",
+      "percentile": "You scored higher than about {percentile}% of people in the reference group.",
+      "above": "{points} points above the average of 100",
+      "below": "{points} points below the average of 100",
+      "average": "Exactly at the average of 100"
+    },
+    "bands": {
+      "b1": { "label": "Below average", "text": "Your score is below the average range. Short online tests are sensitive to tiredness, distractions and unfamiliar question types, so treat it as a starting point: focused practice often brings clear gains." },
+      "b2": { "label": "Lower average", "text": "Your score is within the broad average range, slightly below the midpoint. Most people score in this range, and targeted practice in your weaker areas can move you up noticeably." },
+      "b3": { "label": "Upper average", "text": "Your score is within the broad average range, at or above the midpoint. You handle most everyday reasoning tasks with ease and have a solid base to build on." },
+      "b4": { "label": "Above average", "text": "Your score is clearly above average. You recognise patterns and work through unfamiliar problems faster than most people." },
+      "b5": { "label": "Very high", "text": "Your score is in the very high range, reached by only a small share of test takers. You combine fast pattern recognition with strong reasoning." }
+    },
+    "curve": {
+      "title": "Where you stand",
+      "you": "You",
+      "caption": "IQ-style scores follow a bell curve with an average of 100. About two thirds of people score between 85 and 115."
+    },
+    "profile": {
+      "title": "Your cognitive profile",
+      "intro": "Your answers were grouped into five areas of thinking. Each area is scored from 35 to 99.",
+      "strengths": "Your strongest areas",
+      "focus": "Most room to grow"
+    },
+    "levels": { "strength": "Your strength", "solid": "Solid", "grow": "Room to grow" },
+    "details": { "title": "Area by area", "about": "What it measures", "result": "What your result means", "tips": "How to train it" },
+    "domain": {
+      "reasoning": {
+        "about": "Solving problems step by step: number sequences, logic puzzles and careful reading.",
+        "strength": "You spot the rule behind a problem quickly and rarely fall for trick questions.",
+        "solid": "You solve most logic problems reliably; the hardest multi-step ones take more time.",
+        "grow": "Multi-step problems are where you lose the most points. Slowing down and checking each step helps.",
+        "tip1": "Solve one number-sequence or logic puzzle a day and say the rule out loud.",
+        "tip2": "Before answering, re-read the question once: many mistakes come from skimming."
+      },
+      "memory": {
+        "about": "Holding information in mind for a short time: digits, words and shapes in order.",
+        "strength": "You keep several items in mind at once and recall them accurately.",
+        "solid": "You remember short sequences well; longer ones start to slip.",
+        "grow": "Holding several items at once is challenging for you right now, and this is very trainable.",
+        "tip1": "Play the N-back game for a few minutes each day.",
+        "tip2": "Group digits into chunks (e.g. 43 82 76) instead of remembering them one by one."
+      },
+      "attention": {
+        "about": "Noticing details and counting accurately when many similar things compete for your focus.",
+        "strength": "You stay focused on details and are hard to distract.",
+        "solid": "You catch most details, but busy pictures sometimes cost you a point.",
+        "grow": "Busy, cluttered tasks are where your focus drops. Working systematically makes a big difference.",
+        "tip1": "Play the Schulte table: it trains steady, focused scanning.",
+        "tip2": "When counting, go in a fixed order (left to right, row by row) instead of jumping around."
+      },
+      "speed": {
+        "about": "Visual processing speed: picking out figures and numbers from a busy background quickly.",
+        "strength": "You pick out shapes and numbers quickly, even in busy images.",
+        "solid": "You recognise most figures at a normal pace.",
+        "grow": "Picking figures out of busy images takes you longer. (Some of these tasks use coloured dots, so colour vision can affect this score.)",
+        "tip1": "Short, timed visual puzzles sharpen how fast you scan.",
+        "tip2": "Take tests when you are rested: speed is the area most affected by tiredness."
+      },
+      "flexibility": {
+        "about": "Finding the pattern in shapes and matrices, and switching between different rules.",
+        "strength": "You see how shapes change across rows and columns and adapt quickly to new rules.",
+        "solid": "You solve most pattern tasks; combinations of two rules are harder.",
+        "grow": "Patterns with more than one rule are where you struggle most. Checking rows and columns separately helps.",
+        "tip1": "For matrix puzzles, find the rule for the rows first, then for the columns.",
+        "tip2": "Try puzzles with unfamiliar rules: variety trains flexible thinking."
+      }
+    },
+    "read": {
+      "title": "How to read your score",
+      "p1": "Your IQ-style score compares your answers with those of a reference group. The scale is set so that the average is 100 and the standard deviation is 15.",
+      "p2": "The percentile shows the share of people in the reference group who scored lower than you. A percentile of 75 means you scored higher than about 75 out of 100 people.",
+      "p3": "Every short test has a margin of error. Sleep, stress, distractions and your device can move your result by several points, so a single score is an estimate, not a fixed fact.",
+      "bands": "Score ranges"
+    },
+    "disclaimer": {
+      "title": "Important",
+      "text": "This report is for educational and self-understanding purposes only. It is not a medical, psychological or diagnostic assessment and must not be used for clinical, educational or employment decisions."
+    }
+  }
+}

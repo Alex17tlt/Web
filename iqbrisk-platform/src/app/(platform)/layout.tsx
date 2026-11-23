@@ -10,6 +10,7 @@ export default async function PlatformLayout({ children }: { children: React.Rea
   const { user } = await requireMember();
   const t = await getTranslations("nav");
   const tc = await getTranslations("common");
+  const tl = await getTranslations("legal");
 
   const items = [
     { href: "/dashboard", label: t("dashboard") },
@@ -48,6 +49,11 @@ export default async function PlatformLayout({ children }: { children: React.Rea
           <form action="/api/auth/logout" method="post">
             <button className="hover:text-ink">{tc("logout")}</button>
           </form>
+          <nav className="flex flex-wrap gap-4">
+            <a href={`${config.siteUrl}/terms-of-use`} target="_blank" rel="noopener" className="hover:text-ink">{tl("terms")}</a>
+            <a href={`${config.siteUrl}/privacy-policy`} target="_blank" rel="noopener" className="hover:text-ink">{tl("privacy")}</a>
+            <a href={`${config.siteUrl}/refund-policy`} target="_blank" rel="noopener" className="hover:text-ink">{tl("refund")}</a>
+          </nav>
           <Link href="/account/cancel" className="text-muted-2 hover:text-ink md:ml-auto">
             {tc("cancelSubscription")}
           </Link>

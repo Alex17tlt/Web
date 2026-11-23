@@ -1,0 +1,49 @@
+{
+  "games": {
+    "title": "Jeux cérébraux",
+    "subtitle": "De courts exercices quotidiens pour la concentration et la mémoire. Vos meilleurs résultats sont enregistrés.",
+    "play": "Jouer",
+    "back": "Tous les jeux",
+    "best": "Record : {score}",
+    "noBest": "Pas encore joué",
+    "start": "Commencer",
+    "again": "Rejouer",
+    "level": "Niveau",
+    "time": "Temps",
+    "mistakes": "Erreurs",
+    "newBest": "Nouveau record personnel !",
+    "yourBest": "Record personnel : {score}",
+    "recent": "Résultats récents",
+    "noRecent": "Vos résultats apparaîtront ici.",
+    "schulte": {
+      "name": "Table de Schulte",
+      "description": "Trouvez les nombres dans l'ordre le plus vite possible. Entraîne la concentration et le balayage visuel.",
+      "instructions": "Touchez les nombres de 1 à {max} dans l'ordre. Essayez de garder les yeux au centre de la grille.",
+      "levelLabel": "{size} × {size}",
+      "next": "Cherchez",
+      "done": "Terminé en {time} avec {mistakes, plural, =0 {aucune erreur} one {# erreur} other {# erreurs}}."
+    },
+    "nback": {
+      "name": "N-back",
+      "description": "Retenez les lettres qui défilent. Entraîne la mémoire de travail.",
+      "instructions": "Les lettres apparaissent une par une. Appuyez sur « Identique » (ou sur la barre d'espace) lorsque la lettre est la même que {n, plural, one {celle juste avant} other {celle d'il y a # étapes}}.",
+      "levelLabel": "{n}-back",
+      "match": "Identique",
+      "trial": "Lettre {current} sur {total}",
+      "done": "Précision {accuracy} : {hits} trouvées, {misses} manquées, {falseAlarms} fausses alertes."
+    }
+  },
+  "courses": {
+    "title": "Cours",
+    "subtitle": "De courtes leçons pratiques pour comprendre et entraîner votre façon de penser.",
+    "soon": "Nos premiers cours sont en préparation et apparaîtront bientôt ici.",
+    "cta": "Entraînez-vous avec les jeux cérébraux en attendant"
+  },
+  "tests": {
+    "title": "Tests",
+    "subtitle": "D'autres tests pour explorer différentes facettes de votre réflexion.",
+    "soon": "De nouveaux tests sont en préparation et apparaîtront bientôt ici.",
+    "cta": "Entraînez-vous avec les jeux cérébraux en attendant"
+  },
+  "legal": { "terms": "Conditions d'utilisation", "privacy": "Politique de confidentialité", "refund": "Politique de remboursement" }
+}

@@ -1,0 +1,90 @@
+{
+  "report": {
+    "title": "Informe cognitivo",
+    "preparedFor": "Preparado para",
+    "date": "Fecha del test",
+    "id": "N.º de certificado",
+    "page": "Página {current} de {total}",
+    "summary": {
+      "title": "Tu resultado de un vistazo",
+      "score": "Puntuación de CI",
+      "percentile": "Has obtenido una puntuación más alta que aproximadamente el {percentile} % de las personas del grupo de referencia.",
+      "above": "{points} puntos por encima de la media de 100",
+      "below": "{points} puntos por debajo de la media de 100",
+      "average": "Justo en la media de 100"
+    },
+    "bands": {
+      "b1": { "label": "Por debajo de la media", "text": "Tu puntuación está por debajo del rango medio. Los tests online cortos son sensibles al cansancio, las distracciones y los tipos de preguntas poco habituales, así que tómala como punto de partida: la práctica enfocada suele dar mejoras claras." },
+      "b2": { "label": "Media baja", "text": "Tu puntuación está dentro del amplio rango medio, algo por debajo del centro. La mayoría de las personas se sitúa en este rango, y practicar tus áreas más débiles puede hacerte subir de forma notable." },
+      "b3": { "label": "Media alta", "text": "Tu puntuación está dentro del amplio rango medio, en el centro o por encima. Resuelves con facilidad la mayoría de las tareas de razonamiento cotidianas y tienes una base sólida." },
+      "b4": { "label": "Por encima de la media", "text": "Tu puntuación está claramente por encima de la media. Reconoces patrones y resuelves problemas nuevos más rápido que la mayoría de las personas." },
+      "b5": { "label": "Muy alta", "text": "Tu puntuación está en el rango muy alto, al que solo llega una pequeña parte de los participantes. Combinas un reconocimiento rápido de patrones con un razonamiento sólido." }
+    },
+    "curve": {
+      "title": "Dónde te sitúas",
+      "you": "Tú",
+      "caption": "Las puntuaciones de CI siguen una curva de campana con una media de 100. Unas dos terceras partes de las personas obtienen entre 85 y 115."
+    },
+    "profile": {
+      "title": "Tu perfil cognitivo",
+      "intro": "Tus respuestas se agruparon en cinco áreas de pensamiento. Cada área se puntúa de 35 a 99.",
+      "strengths": "Tus áreas más fuertes",
+      "focus": "Mayor margen de mejora"
+    },
+    "levels": { "strength": "Tu punto fuerte", "solid": "Sólido", "grow": "Margen de mejora" },
+    "details": { "title": "Área por área", "about": "Qué mide", "result": "Qué significa tu resultado", "tips": "Cómo entrenarlo" },
+    "domain": {
+      "reasoning": {
+        "about": "Resolver problemas paso a paso: series numéricas, acertijos lógicos y lectura atenta.",
+        "strength": "Detectas rápido la regla de un problema y rara vez caes en preguntas trampa.",
+        "solid": "Resuelves la mayoría de los problemas lógicos con fiabilidad; los más complejos te llevan más tiempo.",
+        "grow": "En los problemas de varios pasos es donde más puntos pierdes. Ir más despacio y comprobar cada paso ayuda.",
+        "tip1": "Resuelve cada día una serie numérica o un acertijo lógico y di la regla en voz alta.",
+        "tip2": "Vuelve a leer la pregunta una vez antes de responder: muchos errores vienen de leer demasiado rápido."
+      },
+      "memory": {
+        "about": "Retener información durante poco tiempo: dígitos, palabras y formas en orden.",
+        "strength": "Mantienes varios elementos en mente a la vez y los recuerdas con precisión.",
+        "solid": "Recuerdas bien las secuencias cortas; las más largas empiezan a escaparse.",
+        "grow": "Retener varios elementos a la vez te cuesta ahora mismo, y es algo muy entrenable.",
+        "tip1": "Juega unos minutos al día al juego N-back.",
+        "tip2": "Agrupa los dígitos en bloques (p. ej., 43 82 76) en lugar de recordarlos uno a uno."
+      },
+      "attention": {
+        "about": "Fijarse en los detalles y contar con precisión cuando muchas cosas parecidas compiten por tu atención.",
+        "strength": "Te mantienes concentrado en los detalles y es difícil distraerte.",
+        "solid": "Captas la mayoría de los detalles, pero las imágenes recargadas a veces te cuestan un punto.",
+        "grow": "Tu concentración baja en las tareas recargadas y desordenadas. Trabajar de forma sistemática marca una gran diferencia.",
+        "tip1": "Juega a la tabla de Schulte: entrena una búsqueda visual tranquila y concentrada.",
+        "tip2": "Al contar, sigue un orden fijo (de izquierda a derecha, fila por fila) en lugar de saltar de un sitio a otro."
+      },
+      "speed": {
+        "about": "Velocidad de procesamiento visual: distinguir rápido figuras y números sobre un fondo recargado.",
+        "strength": "Distingues formas y números con rapidez, incluso en imágenes recargadas.",
+        "solid": "Reconoces la mayoría de las figuras a un ritmo normal.",
+        "grow": "Distinguir figuras en imágenes recargadas te lleva más tiempo. (Algunas de estas tareas usan puntos de colores, por lo que la visión del color puede influir en esta puntuación.)",
+        "tip1": "Los acertijos visuales cortos y con tiempo agilizan tu búsqueda visual.",
+        "tip2": "Haz los tests descansado: la velocidad es el área que más se resiente con el cansancio."
+      },
+      "flexibility": {
+        "about": "Encontrar el patrón en formas y matrices, y cambiar entre reglas distintas.",
+        "strength": "Ves cómo cambian las formas en filas y columnas y te adaptas rápido a reglas nuevas.",
+        "solid": "Resuelves la mayoría de las tareas de patrones; las que combinan dos reglas son más difíciles.",
+        "grow": "Los patrones con más de una regla son los que más te cuestan. Revisar filas y columnas por separado ayuda.",
+        "tip1": "En los acertijos de matrices, busca primero la regla de las filas y después la de las columnas.",
+        "tip2": "Prueba acertijos con reglas poco habituales: la variedad entrena el pensamiento flexible."
+      }
+    },
+    "read": {
+      "title": "Cómo leer tu puntuación",
+      "p1": "Tu puntuación de CI compara tus respuestas con las de un grupo de referencia. La escala se fija para que la media sea 100 y la desviación típica 15.",
+      "p2": "El percentil indica el porcentaje de personas del grupo de referencia que obtuvo una puntuación inferior a la tuya. Un percentil de 75 significa que superaste a unas 75 de cada 100 personas.",
+      "p3": "Todo test corto tiene un margen de error. El sueño, el estrés, las distracciones y tu dispositivo pueden mover tu resultado varios puntos, así que una única puntuación es una estimación, no un dato fijo.",
+      "bands": "Rangos de puntuación"
+    },
+    "disclaimer": {
+      "title": "Importante",
+      "text": "Este informe tiene fines exclusivamente educativos y de autoconocimiento. No es una evaluación médica, psicológica ni diagnóstica y no debe utilizarse para decisiones clínicas, educativas ni laborales."
+    }
+  }
+}

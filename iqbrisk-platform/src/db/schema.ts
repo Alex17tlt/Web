@@ -109,8 +109,23 @@ export const webhookEvents = sqliteTable("webhook_events", {
   createdAt: createdAt(),
 });
 
+export const gameResults = sqliteTable(
+  "game_results",
+  {
+    id: text("id").primaryKey(),
+    userId: text("user_id").notNull().references(() => users.id),
+    game: text("game").notNull(), // "schulte" | "n-back"
+    level: integer("level").notNull(), // schulte: grid size; n-back: n
+    score: integer("score").notNull(), // schulte: ms (lower = better); n-back: accuracy % (higher = better)
+    detail: text("detail", { mode: "json" }).$type<Record<string, number>>(),
+    createdAt: createdAt(),
+  },
+  (t) => [index("game_results_user_game_idx").on(t.userId, t.game, t.level)],
+);
+
 export type User = typeof users.$inferSelect;
 export type LoginCode = typeof loginCodes.$inferSelect;
 export type QuizAttempt = typeof quizAttempts.$inferSelect;
 export type Checkout = typeof checkouts.$inferSelect;
 export type Subscription = typeof subscriptions.$inferSelect;
+export type GameResult = typeof gameResults.$inferSelect;

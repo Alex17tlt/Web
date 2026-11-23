@@ -1,7 +1,8 @@
-import { Document, Font, Link, Page, renderToBuffer, StyleSheet, Text, View, type DocumentProps } from "@react-pdf/renderer";
+import { Document, Image, Link, Page, renderToBuffer, StyleSheet, Text, View, type DocumentProps } from "@react-pdf/renderer";
 import type { ReactElement } from "react";
 import type { CertificateData } from "@/lib/certificate";
-import { FONT_FILES, fontPath } from "./fonts";
+import QRCode from "qrcode";
+import { registerPdfFonts } from "./register";
 
 const BRAND = "#315cff";
 const BRAND_2 = "#7c3dff";
@@ -10,20 +11,7 @@ const INK = "#101827";
 const MUTED = "#5e6b7d";
 const LINE = "#e6edf8";
 
-let fontsRegistered = false;
-function registerFonts() {
-  if (fontsRegistered) return;
-  Font.register({
-    family: "Inter",
-    fonts: [
-      { src: fontPath(FONT_FILES.regular), fontWeight: 400 },
-      { src: fontPath(FONT_FILES.bold), fontWeight: 700 },
-      { src: fontPath(FONT_FILES.extraBold), fontWeight: 800 },
-    ],
-  });
-  Font.registerHyphenationCallback((word) => [word]); // never split names
-  fontsRegistered = true;
-}
+
 
 const s = StyleSheet.create({
   page: { padding: 24, backgroundColor: "#eef3fb", fontFamily: "Inter", color: INK },
@@ -53,7 +41,7 @@ const s = StyleSheet.create({
   disclaimer: { marginTop: 10, fontSize: 7.5, color: "#7a8797", textAlign: "center" },
 });
 
-function CertificateDocument(c: CertificateData) {
+function CertificateDocument(c: CertificateData & { qr: string }) {
   const nameSize = c.name.length > 32 ? 24 : c.name.length > 22 ? 30 : 36;
   return (
     <Document title={`IQBrisk – ${c.labels.title} – ${c.name}`} author="IQBrisk" language={c.locale}>
@@ -102,6 +90,7 @@ function CertificateDocument(c: CertificateData) {
                 <Link src={c.verifyUrl} style={s.value}>
                   {c.verifyUrlShort}
                 </Link>
+                <Image src={c.qr} style={{ width: 52, height: 52, marginLeft: 12 }} />
               </View>
             </View>
             <Text style={s.disclaimer}>{c.labels.disclaimer}</Text>
@@ -113,7 +102,8 @@ function CertificateDocument(c: CertificateData) {
 }
 
 export async function renderCertificatePdf(data: CertificateData) {
-  registerFonts();
-  const buffer = await renderToBuffer((<CertificateDocument {...data} />) as ReactElement<DocumentProps>);
+  registerPdfFonts();
+  const qr = await QRCode.toDataURL(data.verifyUrl, { margin: 0, width: 240, color: { dark: INK, light: "#ffffff" } });
+  const buffer = await renderToBuffer((<CertificateDocument {...data} qr={qr} />) as ReactElement<DocumentProps>);
   return new Uint8Array(buffer);
 }

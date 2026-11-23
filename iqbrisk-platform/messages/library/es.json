@@ -1,0 +1,49 @@
+{
+  "games": {
+    "title": "Juegos mentales",
+    "subtitle": "Ejercicios diarios cortos para la concentración y la memoria. Tus mejores resultados se guardan.",
+    "play": "Jugar",
+    "back": "Todos los juegos",
+    "best": "Mejor: {score}",
+    "noBest": "Aún no has jugado",
+    "start": "Empezar",
+    "again": "Jugar de nuevo",
+    "level": "Nivel",
+    "time": "Tiempo",
+    "mistakes": "Errores",
+    "newBest": "¡Nuevo récord personal!",
+    "yourBest": "Récord personal: {score}",
+    "recent": "Resultados recientes",
+    "noRecent": "Tus resultados aparecerán aquí.",
+    "schulte": {
+      "name": "Tabla de Schulte",
+      "description": "Encuentra los números en orden lo más rápido que puedas. Entrena la concentración y la búsqueda visual.",
+      "instructions": "Toca los números del 1 al {max} en orden. Intenta mantener la vista en el centro de la cuadrícula.",
+      "levelLabel": "{size} × {size}",
+      "next": "Busca",
+      "done": "Terminado en {time} con {mistakes, plural, =0 {ningún error} one {# error} other {# errores}}."
+    },
+    "nback": {
+      "name": "N-back",
+      "description": "Recuerda las letras que van apareciendo. Entrena la memoria de trabajo.",
+      "instructions": "Las letras aparecen una a una. Pulsa «Coincide» (o la barra espaciadora) cuando la letra sea la misma que {n, plural, one {la inmediatamente anterior} other {la de hace # pasos}}.",
+      "levelLabel": "{n}-back",
+      "match": "Coincide",
+      "trial": "Letra {current} de {total}",
+      "done": "Precisión {accuracy}: {hits} aciertos, {misses} omitidas, {falseAlarms} falsas alarmas."
+    }
+  },
+  "courses": {
+    "title": "Cursos",
+    "subtitle": "Lecciones breves y prácticas para entender y entrenar tu forma de pensar.",
+    "soon": "Estamos preparando nuestros primeros cursos y aparecerán aquí muy pronto.",
+    "cta": "Mientras tanto, entrena con los juegos mentales"
+  },
+  "tests": {
+    "title": "Tests",
+    "subtitle": "Más tests para explorar distintas facetas de tu forma de pensar.",
+    "soon": "Estamos preparando nuevos tests y aparecerán aquí muy pronto.",
+    "cta": "Mientras tanto, entrena con los juegos mentales"
+  },
+  "legal": { "terms": "Condiciones de uso", "privacy": "Política de privacidad", "refund": "Política de reembolso" }
+}

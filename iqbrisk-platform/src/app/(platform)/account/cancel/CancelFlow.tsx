@@ -12,8 +12,7 @@ type Props = { accessUntil: string; offer: Offer; supportEmail: string };
 
 export function CancelFlow({ accessUntil, offer, supportEmail }: Props) {
   const t = useTranslations("cancel");
-  const steps: Step[] = ["reason", "feedback", "offer", "confirm"];
-
+  const steps: Step[] = offer ? ["reason", "feedback", "offer", "confirm"] : ["reason", "feedback", "confirm"];
   const [step, setStep] = useState<Step>("reason");
   const [reason, setReason] = useState<CancelReason>();
   const [feedback, setFeedback] = useState("");
@@ -88,7 +87,7 @@ export function CancelFlow({ accessUntil, offer, supportEmail }: Props) {
               <button type="button" onClick={() => goTo(nextStep)} className="btn btn-primary">
                 {t("continue")}
               </button>
-              <button type="button" onClick={() => goTo("offer")} className="btn btn-secondary">
+              <button type="button" onClick={() => goTo(offer ? "offer" : "confirm")} className="btn btn-secondary">
                 {t("skip")}
               </button>
             </div>
