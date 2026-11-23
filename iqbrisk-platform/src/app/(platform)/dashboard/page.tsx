@@ -7,7 +7,7 @@ import { requireMember } from "@/lib/auth/session";
 import { ensureCertificateCode, verifyUrl } from "@/lib/certificate";
 import { getLatestAttempt } from "@/lib/queries";
 
-type Props = { searchParams: Promise<{ welcome?: string }> };
+type Props = { searchParams: Promise<{ welcome?: string; existing?: string }> };
 
 const EXPLORE = [
   { href: "/courses", key: "courses" },
@@ -40,7 +40,8 @@ const ICONS: Record<(typeof EXPLORE)[number]["key"], React.ReactNode> = {
 
 export default async function DashboardPage({ searchParams }: Props) {
   const { user } = await requireMember(); // also checked per page: layouts don't re-run on client navigation
-  const { welcome } = await searchParams;
+  const { welcome, existing } = await searchParams;
+  const tb = await getTranslations("billing");
   const attempt = getLatestAttempt(user.id);
   const t = await getTranslations("dashboard");
   const tn = await getTranslations("nav");
@@ -55,6 +56,8 @@ export default async function DashboardPage({ searchParams }: Props) {
         <span className="eyebrow">{tn("dashboard")}</span>
         <h1 className="mt-4 text-3xl font-extrabold md:text-4xl">{t("greeting", { name: user.username })}</h1>
       </div>
+
+      {existing && <p className="notice">{tb("alreadyMember")}</p>}
 
       <section className="grid gap-6 lg:grid-cols-2">
         <div className="card card-glow p-6 md:p-8">

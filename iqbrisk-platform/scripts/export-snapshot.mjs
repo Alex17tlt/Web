@@ -6,9 +6,9 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const outputName = "PROJECT_CONTEXT.md";
 const outputPath = path.join(root, outputName);
 
-const skipDirs = new Set(["node_modules", ".next", "out", "coverage", ".git", ".idea", "data"]);
+const skipDirs = new Set(["node_modules", ".next", "out", "coverage", ".git", ".idea", "data", "iqbrisk-quiz", "ru-preview"]);
 const extensions = new Set([".ts", ".tsx", ".js", ".mjs", ".css", ".json", ".html", ".md"]);
-const omitBodies = new Set(["package-lock.json", outputName]);
+const omitBodies = new Set(["package-lock.json", outputName, "public/test/index.html"]);
 
 const description = `IQBrisk is a membership platform in this folder (\`iqbrisk-platform\`). The git repo root is the parent \`Web\` folder, which only holds git metadata and IDE files.
 

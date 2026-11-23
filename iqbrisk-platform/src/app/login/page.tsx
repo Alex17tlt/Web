@@ -11,8 +11,8 @@ type Props = {
 };
 
 export default async function LoginPage({ searchParams }: Props) {
-  if (await getCurrentUser()) redirect("/dashboard");
   const sp = await searchParams;
+  if (await getCurrentUser()) redirect(sp.existing ? "/dashboard?existing=1" : "/dashboard");
   const pendingEmail = sp.sent ? (await cookies()).get(LOGIN_EMAIL_COOKIE)?.value : undefined;
 
   return (
