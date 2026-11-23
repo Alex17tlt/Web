@@ -1,6 +1,7 @@
 {
   "loginCode": {
     "title": "Controlla la tua casella di posta",
+    "existing": "Questo test o questo indirizzo email è già collegato a un abbonamento IQBrisk. Accedi qui sotto per vedere i tuoi risultati.",
     "subtitle": "Se esiste un account per {email}, ti abbiamo inviato un codice di 6 cifre e un link di accesso. Inserisci il codice qui sotto o clicca sul link nell'email.",
     "codeLabel": "Codice di 6 cifre",
     "submit": "Accedi",

@@ -1,6 +1,7 @@
 {
   "loginCode": {
     "title": "Revisa tu bandeja de entrada",
+    "existing": "Este test o este correo ya está vinculado a una suscripción de IQBrisk. Inicia sesión a continuación para ver tus resultados.",
     "subtitle": "Si existe una cuenta para {email}, te hemos enviado un código de 6 dígitos y un enlace de acceso. Introduce el código a continuación o haz clic en el enlace del correo.",
     "codeLabel": "Código de 6 dígitos",
     "submit": "Iniciar sesión",

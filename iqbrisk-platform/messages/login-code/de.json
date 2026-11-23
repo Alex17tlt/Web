@@ -1,6 +1,7 @@
 {
   "loginCode": {
     "title": "Prüfe dein Postfach",
+    "existing": "Dieser Test oder diese E-Mail-Adresse ist bereits mit einer IQBrisk-Mitgliedschaft verknüpft. Melde dich unten an, um deine Ergebnisse zu sehen.",
     "subtitle": "Falls ein Konto für {email} existiert, haben wir dir einen 6-stelligen Code und einen Anmeldelink gesendet. Gib den Code unten ein oder klicke auf den Link in der E-Mail.",
     "codeLabel": "6-stelliger Code",
     "submit": "Anmelden",

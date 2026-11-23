@@ -1,11 +1,12 @@
 import { eq } from "drizzle-orm";
 import { z } from "zod";
 import { db } from "@/db";
-import { checkouts, quizAttempts } from "@/db/schema";
+import { checkouts, quizAttempts, users } from "@/db/schema";
 import { DEFAULT_LOCALE, localeFromAcceptLanguage, normalizeLocale } from "@/i18n/locales";
 import { appUrl, config, quizCancelUrl } from "@/lib/config";
 import { jsonError, jsonResponse, preflight } from "@/lib/cors";
 import { getPaymentProvider } from "@/lib/payments";
+import { getLatestSubscription, hasAccess } from "@/lib/queries";
 
 const Body = z.object({
   attemptId: z.string().min(1).max(100),
@@ -14,6 +15,12 @@ const Body = z.object({
   withdrawalConsent: z.boolean().optional(),
   locale: z.string().max(35).optional(),
 });
+
+function hasActiveMembership(email: string) {
+  const user = db.select({ id: users.id }).from(users).where(eq(users.email, email)).get();
+  const sub = user ? getLatestSubscription(user.id) : undefined;
+  return !!sub && hasAccess(sub);
+}
 
 export function OPTIONS(req: Request) {
   return preflight(req);
@@ -24,8 +31,18 @@ export async function POST(req: Request) {
   if (!parsed.success) return jsonError(req, 400, "invalid_body", "Invalid email or missing consent.");
 
   const { attemptId, email, locale, withdrawalConsent } = parsed.data;
-  const attempt = db.select({ id: quizAttempts.id }).from(quizAttempts).where(eq(quizAttempts.id, attemptId)).get();
+  const attempt = db
+    .select({ id: quizAttempts.id, userId: quizAttempts.userId })
+    .from(quizAttempts)
+    .where(eq(quizAttempts.id, attemptId))
+    .get();
   if (!attempt) return jsonError(req, 404, "attempt_not_found", "Unknown attemptId.");
+
+  // Never start a second subscription: attempt already paid for, or email already a member.
+  // The quiz just follows checkoutUrl, so we send them to sign in instead of the payment page.
+  if (attempt.userId || hasActiveMembership(email)) {
+    return jsonResponse(req, { checkoutUrl: appUrl("/login?existing=1") });
+  }
 
   const provider = getPaymentProvider();
   const now = new Date();

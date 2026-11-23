@@ -6,7 +6,9 @@ import { LOGIN_EMAIL_COOKIE } from "@/lib/auth/login-codes";
 import { getCurrentUser } from "@/lib/auth/session";
 import { requestLoginLink, resendLoginCode, restartLogin, verifyLoginCode } from "./actions";
 
-type Props = { searchParams: Promise<{ sent?: string; resent?: string; error?: string; pending?: string }> };
+type Props = {
+  searchParams: Promise<{ sent?: string; resent?: string; error?: string; pending?: string; existing?: string }>;
+};
 
 export default async function LoginPage({ searchParams }: Props) {
   if (await getCurrentUser()) redirect("/dashboard");
@@ -20,16 +22,17 @@ export default async function LoginPage({ searchParams }: Props) {
         {pendingEmail ? (
           <CodeStep email={pendingEmail} invalid={sp.error === "code"} resent={!!sp.resent} />
         ) : (
-          <EmailStep pending={!!sp.pending} expired={!!sp.error} />
+          <EmailStep pending={!!sp.pending} expired={!!sp.error} existing={!!sp.existing} />
         )}
       </div>
     </main>
   );
 }
 
-async function EmailStep({ pending, expired }: { pending: boolean; expired: boolean }) {
+async function EmailStep({ pending, expired, existing }: { pending: boolean; expired: boolean; existing: boolean }) {
   const t = await getTranslations("login");
-  const notice = pending ? t("pending") : expired ? t("expired") : null;
+  const tc = await getTranslations("loginCode");
+  const notice = existing ? tc("existing") : pending ? t("pending") : expired ? t("expired") : null;
 
   return (
     <>

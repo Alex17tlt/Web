@@ -1,6 +1,7 @@
 {
   "loginCode": {
     "title": "Vérifiez votre boîte de réception",
+    "existing": "Ce test ou cette adresse e-mail est déjà associé à un abonnement IQBrisk. Connectez-vous ci-dessous pour voir vos résultats.",
     "subtitle": "Si un compte existe pour {email}, nous vous avons envoyé un code à 6 chiffres et un lien de connexion. Saisissez le code ci-dessous ou cliquez sur le lien dans l'e-mail.",
     "codeLabel": "Code à 6 chiffres",
     "submit": "Se connecter",
