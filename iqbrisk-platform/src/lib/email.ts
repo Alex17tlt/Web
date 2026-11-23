@@ -1,5 +1,5 @@
 import { createTranslator } from "next-intl";
-import type { Checkout, QuizAttempt, User } from "@/db/schema";
+import type { Checkout, QuizAttempt, Subscription, User } from "@/db/schema";
 import { DEFAULT_LOCALE, normalizeLocale } from "@/i18n/locales";
 import { loadMessages } from "@/i18n/messages";
 import { signToken } from "@/lib/auth/tokens";
@@ -148,4 +148,87 @@ export async function sendCancellationEmail(user: User, info: { accessUntil: Dat
   );
   const text = [greeting, "", t("cancel.email.intro"), access, "", ...rows.map(([k, v]) => `${k}: ${v}`), "", changedMind, "", footer].join("\n");
   await sendEmail(user.email, t("cancel.email.subject"), html, text);
+}
+
+/* ───────── Billing emails ───────── */
+
+async function loginLink(user: User, ttl: string, next?: string) {
+  const token = await signToken(user.id, user.tokenVersion, "login", ttl);
+  const q = new URLSearchParams({ token });
+  if (next) q.set("next", next);
+  return appUrl(`/api/auth/enter?${q}`);
+}
+
+const para = (s: string) => `<p>${esc(s)}</p>`;
+
+/** ~24h before the first full charge: date, amount, and one-click cancel (card-network + consumer-law expectation). */
+export async function sendTrialReminderEmail(user: User, sub: Subscription) {
+  const { locale, t } = await translator(user.locale);
+  const price = formatMoney(config.pricing.monthlyCents, sub.currency ?? config.pricing.currency, locale);
+  const when = formatDateTime(sub.currentPeriodEnd, locale);
+  const manage = await loginLink(user, config.auth.reminderLinkTtl, "/account");
+  const cancel = await loginLink(user, config.auth.reminderLinkTtl, "/account/cancel");
+
+  const greeting = t("email.greeting", { name: user.username });
+  const footer = t("email.footer", { email: config.supportEmail });
+  const intro = t("billing.email.trialReminder.intro");
+  const body = t("billing.email.trialReminder.body", { date: when, price });
+  const cancelNote = t("billing.email.trialReminder.cancelNote", { date: when });
+  const cancelLabel = t("billing.email.trialReminder.cancelLink");
+  const manageLabel = t("billing.email.trialReminder.manage");
+  const rows: [string, string][] = [
+    [t("billing.email.trialReminder.chargeDate"), when],
+    [t("billing.email.trialReminder.amount"), price],
+  ];
+
+  const html = layout(
+    `${para(greeting)}${para(intro)}${table(rows)}${para(body)}${button(manage, manageLabel)}
+<p style="font-size:13px;color:#5e6b7d">${esc(cancelNote)} <a href="${esc(cancel)}" style="color:${BRAND};font-weight:bold">${esc(cancelLabel)}</a></p>`,
+    esc(footer),
+  );
+  const text = [greeting, "", intro, ...rows.map(([k, v]) => `${k}: ${v}`), "", body, "", `${manageLabel}: ${manage}`, "", cancelNote, `${cancelLabel}: ${cancel}`, "", footer].join("\n");
+  const subject = t("billing.email.trialReminder.subject", { date: formatDate(sub.currentPeriodEnd, locale) });
+  await sendEmail(user.email, subject, html, text);
+}
+
+export type RenewalInfo = { amountCents: number; currency: string; paidAt: Date; number: string; url: string | null; nextRenewal: Date };
+
+/** Every successful monthly charge (Stripe's own receipts are off). */
+export async function sendRenewalReceiptEmail(user: User, inv: RenewalInfo) {
+  const { locale, t } = await translator(user.locale);
+  const amount = formatMoney(inv.amountCents, inv.currency, locale);
+  const greeting = t("email.greeting", { name: user.username });
+  const footer = t("email.footer", { email: config.supportEmail });
+  const intro = t("billing.email.renewal.intro");
+  const next = t("billing.email.renewal.next", { date: formatDate(inv.nextRenewal, locale) });
+  const rows: [string, string][] = [
+    [t("billing.email.renewal.item"), amount],
+    [t("billing.email.renewal.amount"), amount],
+    [t("billing.email.renewal.date"), formatDate(inv.paidAt, locale)],
+    [t("billing.email.renewal.invoice"), inv.number],
+  ];
+  const viewLabel = t("billing.email.renewal.viewInvoice");
+
+  const html = layout(
+    `${para(greeting)}${para(intro)}${table(rows)}${inv.url ? button(inv.url, viewLabel) : ""}${small(next)}`,
+    esc(footer),
+  );
+  const text = [greeting, "", intro, ...rows.map(([k, v]) => `${k}: ${v}`), ...(inv.url ? ["", `${viewLabel}: ${inv.url}`] : []), "", next, "", footer].join("\n");
+  await sendEmail(user.email, t("billing.email.renewal.subject"), html, text);
+}
+
+/** First failed renewal attempt only; Stripe keeps retrying in the background. */
+export async function sendPaymentFailedEmail(user: User, info: { amountCents: number; currency: string }) {
+  const { locale, t } = await translator(user.locale);
+  const amount = formatMoney(info.amountCents, info.currency, locale);
+  const link = await loginLink(user, config.auth.reminderLinkTtl, "/account");
+  const greeting = t("email.greeting", { name: user.username });
+  const footer = t("email.footer", { email: config.supportEmail });
+  const intro = t("billing.email.failed.intro", { amount });
+  const body = t("billing.email.failed.body");
+  const cta = t("billing.email.failed.cta");
+
+  const html = layout(`${para(greeting)}${para(intro)}${para(body)}${button(link, cta)}`, esc(footer));
+  const text = [greeting, "", intro, "", body, "", `${cta}: ${link}`, "", footer].join("\n");
+  await sendEmail(user.email, t("billing.email.failed.subject"), html, text);
 }

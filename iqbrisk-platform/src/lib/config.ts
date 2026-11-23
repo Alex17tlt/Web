@@ -6,6 +6,13 @@ export const config = {
   emailFrom: process.env.EMAIL_FROM ?? "IQBrisk <hello@iqbrisk.com>",
   resendApiKey: process.env.RESEND_API_KEY ?? "",
   paymentProvider: process.env.PAYMENT_PROVIDER ?? "fake",
+  /** Header carrying the visitor's country (CloudFront sets CloudFront-Viewer-Country). */
+  geoHeader: process.env.GEO_COUNTRY_HEADER ?? "cloudfront-viewer-country",
+  devCountry: process.env.NODE_ENV !== "production" ? (process.env.DEV_COUNTRY ?? "") : "",
+  cronSecret: process.env.CRON_SECRET ?? "",
+  reminders: {
+    trialHoursBefore: Number(process.env.TRIAL_REMINDER_HOURS ?? 24),
+  },
   pricing: {
     currency: "USD", // default; Stripe may charge EUR instead (same amounts)
     trialCents: 99,
@@ -23,19 +30,18 @@ export const config = {
     sessionTtl: "30d",
     welcomeLinkTtl: "30d",
     loginLinkTtl: "1h",
+    reminderLinkTtl: "3d", // links in billing emails (manage / cancel / update card)
     sessionMaxAgeSeconds: 60 * 60 * 24 * 30,
     handoffWindowMs: 60 * 60 * 1000, // quiz → platform auto-login works for 1h after payment
     loginCodeTtlMinutes: 15,
     loginCodeMaxAttempts: 5,
     loginCodeMaxPerHour: 5,
   },
-  /** Counter-offer in the cancel flow. Off unless CANCEL_OFFER_PERCENT is set. */
-  cancelOffer: process.env.CANCEL_OFFER_PERCENT
-    ? {
-        percentOff: Number(process.env.CANCEL_OFFER_PERCENT),
-        months: Number(process.env.CANCEL_OFFER_MONTHS ?? 1),
-      }
-    : null,
+  /** Counter-offer in the cancel flow: always shown. Terms adjustable via env. */
+  cancelOffer: {
+    percentOff: Number(process.env.CANCEL_OFFER_PERCENT ?? 50),
+    months: Number(process.env.CANCEL_OFFER_MONTHS ?? 1),
+  },
 };
 
 export function appUrl(path = "/") {

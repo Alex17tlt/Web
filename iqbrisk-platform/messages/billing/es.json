@@ -4,6 +4,34 @@
     "pastDue": "Tu último pago no se ha completado. Lo volveremos a intentar automáticamente y mientras tanto mantienes el acceso. Actualiza tu tarjeta para no perderlo.",
     "updateCard": "Actualizar tarjeta de pago",
     "cardError": "No hemos podido abrir la página para actualizar la tarjeta. Inténtalo de nuevo o escríbenos a {email}.",
-    "checkoutTerms": "Hoy solo pagas el precio de la prueba. Después de {days} días, tu suscripción se renueva automáticamente al precio mensual indicado arriba hasta que la canceles. Puedes cancelarla en cualquier momento desde tu cuenta."
+    "checkoutTerms": "Hoy solo pagas el precio de la prueba. Después de {days} días, tu suscripción se renueva automáticamente al precio mensual indicado arriba hasta que la canceles. Puedes cancelarla en cualquier momento desde tu cuenta.",
+    "email": {
+      "trialReminder": {
+        "subject": "Tu prueba de IQBrisk termina el {date}",
+        "intro": "Un recordatorio rápido: tu prueba de IQBrisk termina pronto.",
+        "chargeDate": "Primer pago mensual",
+        "amount": "Importe",
+        "body": "El {date}, tu suscripción continuará automáticamente y se te cobrarán {price}. Después, se cobrarán {price} cada mes hasta que la canceles.",
+        "manage": "Gestionar mi suscripción",
+        "cancelNote": "¿No quieres continuar? Cancela antes del {date} y no se te cobrará nada:",
+        "cancelLink": "Cancelar mi suscripción"
+      },
+      "renewal": {
+        "subject": "Tu recibo de pago de IQBrisk",
+        "intro": "¡Gracias! Tu suscripción a IQBrisk se ha renovado.",
+        "item": "Suscripción IQBrisk (1 mes)",
+        "amount": "Importe pagado",
+        "date": "Fecha",
+        "invoice": "N.º de factura",
+        "viewInvoice": "Ver factura",
+        "next": "Tu próxima renovación será el {date}. Puedes cancelarla en cualquier momento desde tu cuenta."
+      },
+      "failed": {
+        "subject": "Acción necesaria: tu pago de IQBrisk no se ha completado",
+        "intro": "No hemos podido cobrar {amount} por tu suscripción a IQBrisk.",
+        "body": "Lo volveremos a intentar automáticamente en los próximos días y mientras tanto mantienes el acceso completo. Para no perderlo, actualiza tu tarjeta de pago.",
+        "cta": "Actualizar tarjeta de pago"
+      }
+    }
   }
 }

@@ -5,6 +5,7 @@ import { checkouts, quizAttempts, users } from "@/db/schema";
 import { DEFAULT_LOCALE, localeFromAcceptLanguage, normalizeLocale } from "@/i18n/locales";
 import { appUrl, config, quizCancelUrl } from "@/lib/config";
 import { jsonError, jsonResponse, preflight } from "@/lib/cors";
+import { countryFrom, currencyFor } from "@/lib/geo";
 import { getPaymentProvider } from "@/lib/payments";
 import { getLatestSubscription, hasAccess } from "@/lib/queries";
 
@@ -44,6 +45,7 @@ export async function POST(req: Request) {
     return jsonResponse(req, { checkoutUrl: appUrl("/login?existing=1") });
   }
 
+  const country = countryFrom(req.headers);
   const provider = getPaymentProvider();
   const now = new Date();
   const checkout = db
@@ -55,7 +57,8 @@ export async function POST(req: Request) {
       locale: normalizeLocale(locale) ?? localeFromAcceptLanguage(req.headers.get("accept-language")) ?? DEFAULT_LOCALE,
       provider: provider.name,
       amountCents: config.pricing.trialCents,
-      currency: config.pricing.currency,
+      currency: currencyFor(country),
+      country,
       consentAt: now,
       withdrawalWaiverAt: withdrawalConsent ? now : null,
     })

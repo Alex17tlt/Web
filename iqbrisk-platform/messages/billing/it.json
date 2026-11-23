@@ -4,6 +4,34 @@
     "pastDue": "Il tuo ultimo pagamento non è andato a buon fine. Riproveremo automaticamente e nel frattempo mantieni l'accesso. Aggiorna la tua carta per non perderlo.",
     "updateCard": "Aggiorna carta di pagamento",
     "cardError": "Non è stato possibile aprire la pagina di aggiornamento della carta. Riprova o scrivici a {email}.",
-    "checkoutTerms": "Oggi paghi solo il prezzo della prova. Dopo {days} giorni l'abbonamento si rinnova automaticamente al prezzo mensile indicato sopra, fino alla disdetta. Puoi disdire in qualsiasi momento dal tuo account."
+    "checkoutTerms": "Oggi paghi solo il prezzo della prova. Dopo {days} giorni l'abbonamento si rinnova automaticamente al prezzo mensile indicato sopra, fino alla disdetta. Puoi disdire in qualsiasi momento dal tuo account.",
+    "email": {
+      "trialReminder": {
+        "subject": "La tua prova IQBrisk termina il {date}",
+        "intro": "Un breve promemoria: la tua prova IQBrisk sta per terminare.",
+        "chargeDate": "Primo pagamento mensile",
+        "amount": "Importo",
+        "body": "Il {date} il tuo abbonamento proseguirà automaticamente e ti verranno addebitati {price}. In seguito verranno addebitati {price} ogni mese fino alla disdetta.",
+        "manage": "Gestisci il mio abbonamento",
+        "cancelNote": "Non vuoi continuare? Disdici prima del {date} e non ti verrà addebitato nulla:",
+        "cancelLink": "Disdici il mio abbonamento"
+      },
+      "renewal": {
+        "subject": "La tua ricevuta di pagamento IQBrisk",
+        "intro": "Grazie! Il tuo abbonamento IQBrisk è stato rinnovato.",
+        "item": "Abbonamento IQBrisk (1 mese)",
+        "amount": "Importo pagato",
+        "date": "Data",
+        "invoice": "Numero fattura",
+        "viewInvoice": "Vedi fattura",
+        "next": "Il prossimo rinnovo è previsto il {date}. Puoi disdire in qualsiasi momento dal tuo account."
+      },
+      "failed": {
+        "subject": "Azione richiesta: il pagamento IQBrisk non è andato a buon fine",
+        "intro": "Non siamo riusciti ad addebitare {amount} per il tuo abbonamento IQBrisk.",
+        "body": "Riproveremo automaticamente nei prossimi giorni e nel frattempo mantieni l'accesso completo. Per non perderlo, aggiorna la tua carta di pagamento.",
+        "cta": "Aggiorna carta di pagamento"
+      }
+    }
   }
 }

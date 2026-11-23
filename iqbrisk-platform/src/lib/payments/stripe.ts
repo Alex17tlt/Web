@@ -70,6 +70,8 @@ export const stripeProvider: PaymentProvider = {
       customer_email: checkout.email,
       locale: checkout.locale as Stripe.Checkout.SessionCreateParams.Locale,
       adaptive_pricing: { enabled: false }, // only USD or EUR, nothing else
+      // Known country → lock the currency so it matches what the quiz showed; unknown → Stripe picks by IP
+      ...(checkout.country ? { currency: checkout.currency.toLowerCase() } : {}),
       automatic_tax: { enabled: config.stripe.automaticTax },
       custom_text: { submit: { message: t("billing.checkoutTerms", { days: config.pricing.trialDays }) } },
       success_url: successUrl,

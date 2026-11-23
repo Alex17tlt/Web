@@ -4,6 +4,34 @@
     "pastDue": "Votre dernier paiement n'a pas abouti. Nous réessaierons automatiquement et vous conservez votre accès en attendant. Veuillez mettre à jour votre carte pour ne pas le perdre.",
     "updateCard": "Mettre à jour la carte de paiement",
     "cardError": "Impossible d'ouvrir la page de mise à jour de la carte. Veuillez réessayer ou nous écrire à {email}.",
-    "checkoutTerms": "Aujourd'hui, vous ne payez que le prix de l'essai. Après {days} jours, votre abonnement est renouvelé automatiquement au prix mensuel indiqué ci-dessus, jusqu'à résiliation. Vous pouvez résilier à tout moment depuis votre compte."
+    "checkoutTerms": "Aujourd'hui, vous ne payez que le prix de l'essai. Après {days} jours, votre abonnement est renouvelé automatiquement au prix mensuel indiqué ci-dessus, jusqu'à résiliation. Vous pouvez résilier à tout moment depuis votre compte.",
+    "email": {
+      "trialReminder": {
+        "subject": "Votre essai IQBrisk se termine le {date}",
+        "intro": "Petit rappel : votre essai IQBrisk se termine bientôt.",
+        "chargeDate": "Premier paiement mensuel",
+        "amount": "Montant",
+        "body": "Le {date}, votre abonnement se poursuit automatiquement et vous serez débité de {price}. Ensuite, {price} sont débités chaque mois jusqu'à résiliation.",
+        "manage": "Gérer mon abonnement",
+        "cancelNote": "Vous ne souhaitez pas continuer ? Résiliez avant le {date} et vous ne serez pas débité :",
+        "cancelLink": "Résilier mon abonnement"
+      },
+      "renewal": {
+        "subject": "Votre reçu de paiement IQBrisk",
+        "intro": "Merci ! Votre abonnement IQBrisk a été renouvelé.",
+        "item": "Abonnement IQBrisk (1 mois)",
+        "amount": "Montant payé",
+        "date": "Date",
+        "invoice": "N° de facture",
+        "viewInvoice": "Voir la facture",
+        "next": "Votre prochain renouvellement aura lieu le {date}. Vous pouvez résilier à tout moment depuis votre compte."
+      },
+      "failed": {
+        "subject": "Action requise : votre paiement IQBrisk a échoué",
+        "intro": "Nous n'avons pas pu débiter {amount} pour votre abonnement IQBrisk.",
+        "body": "Nous réessaierons automatiquement dans les prochains jours et vous conservez votre accès en attendant. Pour ne pas le perdre, veuillez mettre à jour votre carte de paiement.",
+        "cta": "Mettre à jour la carte de paiement"
+      }
+    }
   }
 }

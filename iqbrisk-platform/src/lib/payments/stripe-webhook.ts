@@ -2,6 +2,7 @@ import { desc, eq, sql } from "drizzle-orm";
 import type Stripe from "stripe";
 import { db } from "@/db";
 import { subscriptions, users } from "@/db/schema";
+import { sendPaymentFailedEmail, sendRenewalReceiptEmail } from "@/lib/email";
 import { fulfillCheckout } from "@/lib/fulfillment";
 import { idOf, localStatus, periodEnd, stripe } from "./stripe";
 
@@ -31,6 +32,12 @@ export async function handleStripeEvent(event: Stripe.Event) {
       await revokeCustomer(idOf(charge.customer));
       return;
     }
+    case "invoice.paid":
+      await onInvoice(event.data.object, "paid");
+      return;
+    case "invoice.payment_failed":
+      await onInvoice(event.data.object, "failed");
+      return;
     default:
       return; // ignore everything else
   }
@@ -86,4 +93,53 @@ async function revokeCustomer(customerId: string | null) {
       .where(eq(users.id, local.userId))
       .run();
   });
+}
+
+// Invoice field locations differ between API versions; read defensively.
+type IdRef = string | { id: string } | null | undefined;
+type InvoiceShape = {
+  id: string;
+  billing_reason?: string | null;
+  amount_paid?: number;
+  amount_due?: number;
+  currency?: string;
+  number?: string | null;
+  hosted_invoice_url?: string | null;
+  attempt_count?: number;
+  status_transitions?: { paid_at?: number | null };
+  subscription?: IdRef;
+  parent?: { subscription_details?: { subscription?: IdRef } | null } | null;
+};
+
+async function onInvoice(invoice: Stripe.Invoice, kind: "paid" | "failed") {
+  const inv = invoice as unknown as InvoiceShape;
+  // Only monthly charges; the first $0.99 invoice is covered by our receipt at fulfillment
+  if (inv.billing_reason !== "subscription_cycle") return;
+
+  const subId = idOf(inv.subscription ?? inv.parent?.subscription_details?.subscription ?? null);
+  if (!subId) return;
+  await syncSubscription(subId); // status + next period end
+
+  const local = db.select().from(subscriptions).where(eq(subscriptions.providerSubscriptionId, subId)).get();
+  const user = local ? db.select().from(users).where(eq(users.id, local.userId)).get() : undefined;
+  if (!local || !user) return;
+  const currency = (inv.currency ?? local.currency ?? "usd").toUpperCase();
+
+  try {
+    if (kind === "paid" && inv.amount_paid) {
+      await sendRenewalReceiptEmail(user, {
+        amountCents: inv.amount_paid,
+        currency,
+        paidAt: new Date((inv.status_transitions?.paid_at ?? Math.floor(Date.now() / 1000)) * 1000),
+        number: inv.number ?? inv.id,
+        url: inv.hosted_invoice_url ?? null,
+        nextRenewal: local.currentPeriodEnd,
+      });
+    }
+    if (kind === "failed" && (inv.attempt_count ?? 1) === 1) {
+      await sendPaymentFailedEmail(user, { amountCents: inv.amount_due ?? 0, currency });
+    }
+  } catch (err) {
+    console.error("[stripe] invoice email failed", inv.id, err); // don't fail the webhook: Stripe would resend → duplicate emails
+  }
 }

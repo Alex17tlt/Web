@@ -62,6 +62,7 @@ export const checkouts = sqliteTable("checkouts", {
   status: text("status", { enum: ["pending", "paid", "fulfilled"] }).notNull().default("pending"),
   amountCents: integer("amount_cents").notNull(),
   currency: text("currency").notNull(),
+  country: text("country"), // ISO country from the CDN at checkout time; null if unknown
   userId: text("user_id").references(() => users.id),
   consentAt: integer("consent_at", { mode: "timestamp_ms" }).notNull(),
   withdrawalWaiverAt: integer("withdrawal_waiver_at", { mode: "timestamp_ms" }),
@@ -81,6 +82,7 @@ export const subscriptions = sqliteTable(
     status: text("status", { enum: ["trialing", "active", "canceling", "canceled", "past_due"] }).notNull(),
     currentPeriodEnd: integer("current_period_end", { mode: "timestamp_ms" }).notNull(),
     currency: text("currency"), // "USD" / "EUR" as actually charged; null on old rows
+    trialReminderSentAt: integer("trial_reminder_sent_at", { mode: "timestamp_ms" }),
     canceledAt: integer("canceled_at", { mode: "timestamp_ms" }),
     createdAt: createdAt(),
   },

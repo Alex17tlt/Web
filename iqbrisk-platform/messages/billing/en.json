@@ -4,6 +4,34 @@
     "pastDue": "Your last payment didn't go through. We'll retry automatically, and you keep your access in the meantime. Please update your card to avoid losing it.",
     "updateCard": "Update payment card",
     "cardError": "We couldn't open the card update page. Please try again or contact us at {email}.",
-    "checkoutTerms": "Today you pay only the trial price. After {days} days, your membership renews automatically at the monthly price shown above until you cancel. You can cancel anytime in your account."
+    "checkoutTerms": "Today you pay only the trial price. After {days} days, your membership renews automatically at the monthly price shown above until you cancel. You can cancel anytime in your account.",
+    "email": {
+      "trialReminder": {
+        "subject": "Your IQBrisk trial ends on {date}",
+        "intro": "A quick reminder: your IQBrisk trial is ending soon.",
+        "chargeDate": "First monthly payment",
+        "amount": "Amount",
+        "body": "On {date}, your membership continues automatically and you'll be charged {price}. After that, {price} is charged every month until you cancel.",
+        "manage": "Manage my membership",
+        "cancelNote": "Don't want to continue? Cancel before {date} and you won't be charged:",
+        "cancelLink": "Cancel my subscription"
+      },
+      "renewal": {
+        "subject": "Your IQBrisk payment receipt",
+        "intro": "Thank you! Your IQBrisk membership has been renewed.",
+        "item": "IQBrisk membership (1 month)",
+        "amount": "Amount paid",
+        "date": "Date",
+        "invoice": "Invoice number",
+        "viewInvoice": "View invoice",
+        "next": "Your next renewal is on {date}. You can cancel anytime in your account."
+      },
+      "failed": {
+        "subject": "Action needed: your IQBrisk payment failed",
+        "intro": "We couldn't charge {amount} for your IQBrisk membership.",
+        "body": "We'll retry automatically over the next days, and you keep full access in the meantime. To avoid losing access, please update your payment card.",
+        "cta": "Update payment card"
+      }
+    }
   }
 }

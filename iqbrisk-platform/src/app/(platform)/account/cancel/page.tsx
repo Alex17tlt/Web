@@ -6,14 +6,14 @@ import { availableOffer } from "@/lib/retention";
 import { CancelFlow } from "./CancelFlow";
 
 export default async function CancelPage() {
-  const { user, subscription } = await requireMember();
+  const { subscription } = await requireMember();
   if (subscription.status === "canceling") redirect("/account");
   const format = await getFormatter();
 
   return (
     <CancelFlow
       accessUntil={format.dateTime(subscription.currentPeriodEnd, { dateStyle: "long" })}
-      offer={availableOffer(user.id)}
+      offer={availableOffer()}
       supportEmail={config.supportEmail}
     />
   );

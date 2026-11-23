@@ -454,7 +454,8 @@ const clearT=()=>{timers.forEach(t=>{if(t&&t.c)t.c();else{clearTimeout(t);clearI
 const go=i=>{i=Math.max(0,Math.min(S.length-1,i)); location.hash=S[i].id};
 const next=()=>go(cur+1);
 const plan=()=>PLANS.find(p=>p.id===st.plan)||PLANS[1];
-const money=n=>'$'+n.toFixed(2);
+let CUR='USD';
+const money=n=>new Intl.NumberFormat(OFFER_TXT.locale||'en-US',{style:'currency',currency:CUR}).format(n);
 
 /* ===== DRAWING ===== */
 function reg(n,cx,cy,r,rot=-90){let p=[];for(let i=0;i<n;i++){const a=(rot+i*360/n)*Math.PI/180;p.push((cx+r*Math.cos(a)).toFixed(1)+','+(cy+r*Math.sin(a)).toFixed(1))}return p.join(' ')}
@@ -898,6 +899,7 @@ window.addEventListener('hashchange',render);
     S.forEach(s=>{if(s.type==='quiz'&&byId[s.id]){const q=byId[s.id];Object.assign(s,q,{opts:q.options.map(o=>o.label),optIds:q.options.map(o=>o.id)})}});
     QUIZ=S.filter(s=>s.type==='quiz'&&s.opts);
   }catch(e){app.innerHTML=`<div class="errbox" role="alert"><p>${CT.apiErr}</p><button class="btn" onclick="location.reload()">${CT.retry}</button></div>`;return}
+  if(!MOCK){try{const p=await fetch(API_BASE_URL+'/api/pricing').then(r=>r.json());CUR=p.currency;OFFER.trialDays=p.trialDays;OFFER.trialPrice=p.trialCents/100;OFFER.monthly=p.monthlyCents/100}catch(e){}}
   const co=QS_.get('checkout');
   if(co==='cancelled'&&getAttempt()){REOPEN=true;location.hash='offer'}      // contract §3.5: back from the payment page
   else if(co==='success'){location.hash='done'}                              // only reached in mock mode

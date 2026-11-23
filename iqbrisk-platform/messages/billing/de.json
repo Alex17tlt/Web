@@ -4,6 +4,34 @@
     "pastDue": "Deine letzte Zahlung ist fehlgeschlagen. Wir versuchen es automatisch erneut, dein Zugang bleibt so lange bestehen. Bitte aktualisiere deine Karte, damit du ihn nicht verlierst.",
     "updateCard": "Zahlungskarte aktualisieren",
     "cardError": "Die Seite zum Aktualisieren der Karte konnte nicht geöffnet werden. Bitte versuche es erneut oder schreib uns an {email}.",
-    "checkoutTerms": "Heute zahlst du nur den Preis für die Testphase. Nach {days} Tagen verlängert sich deine Mitgliedschaft automatisch zum oben angezeigten Monatspreis, bis du kündigst. Du kannst jederzeit in deinem Konto kündigen."
+    "checkoutTerms": "Heute zahlst du nur den Preis für die Testphase. Nach {days} Tagen verlängert sich deine Mitgliedschaft automatisch zum oben angezeigten Monatspreis, bis du kündigst. Du kannst jederzeit in deinem Konto kündigen.",
+    "email": {
+      "trialReminder": {
+        "subject": "Deine IQBrisk-Testphase endet am {date}",
+        "intro": "Kurze Erinnerung: Deine IQBrisk-Testphase endet bald.",
+        "chargeDate": "Erste Monatszahlung",
+        "amount": "Betrag",
+        "body": "Am {date} verlängert sich deine Mitgliedschaft automatisch und wir buchen {price} ab. Danach werden monatlich {price} abgebucht, bis du kündigst.",
+        "manage": "Meine Mitgliedschaft verwalten",
+        "cancelNote": "Du möchtest nicht weitermachen? Kündige vor dem {date}, dann wird nichts abgebucht:",
+        "cancelLink": "Verträge hier kündigen"
+      },
+      "renewal": {
+        "subject": "Dein IQBrisk-Zahlungsbeleg",
+        "intro": "Vielen Dank! Deine IQBrisk-Mitgliedschaft wurde verlängert.",
+        "item": "IQBrisk-Mitgliedschaft (1 Monat)",
+        "amount": "Bezahlter Betrag",
+        "date": "Datum",
+        "invoice": "Rechnungsnummer",
+        "viewInvoice": "Rechnung ansehen",
+        "next": "Deine nächste Verlängerung ist am {date}. Du kannst jederzeit in deinem Konto kündigen."
+      },
+      "failed": {
+        "subject": "Handlungsbedarf: Deine IQBrisk-Zahlung ist fehlgeschlagen",
+        "intro": "Wir konnten {amount} für deine IQBrisk-Mitgliedschaft nicht abbuchen.",
+        "body": "Wir versuchen es in den nächsten Tagen automatisch erneut, dein Zugang bleibt so lange bestehen. Bitte aktualisiere deine Zahlungskarte, damit du ihn nicht verlierst.",
+        "cta": "Zahlungskarte aktualisieren"
+      }
+    }
   }
 }

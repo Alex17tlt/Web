@@ -69,8 +69,8 @@ export async function confirmCancellation(raw: unknown): Promise<Result> {
 
 export async function acceptRetentionOffer(raw: unknown): Promise<Result> {
   const { user, subscription } = await requireMember();
-  const offer = availableOffer(user.id);
-  if (!offer || subscription.status === "canceling") redirect("/account");
+  const offer = availableOffer();
+  if (subscription.status === "canceling") redirect("/account");
   const input = parse(raw);
 
   try {
