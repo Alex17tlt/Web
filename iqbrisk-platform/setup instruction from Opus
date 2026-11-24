@@ -1,0 +1,109 @@
+Part 2: One-time server setup (rehearsal with Stripe test keys)
+First, deploy with test keys on the real domain, so the whole flow can be tested without real money. Switching to live mode afterwards takes 10 minutes (Part 3). All commands below run on the server.
+
+2.1 Check what's installed
+node -v        # needs v20.9 or newer
+which node     # if it's not /usr/bin/node, edit ExecStart in iqbrisk.service later
+free -h        # if total RAM is under 2 GB, add swap (below)
+sudo apt update && sudo apt install -y git sqlite3 build-essential python3 curl
+If which node shows a path inside a home folder (.nvm), systemd can't use it. Install Node system-wide instead:
+
+curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash - && sudo apt install -y nodejs
+If RAM is under 2 GB, next build can run out of memory. Add 2 GB of swap:
+
+sudo fallocate -l 2G /swapfile && sudo chmod 600 /swapfile && sudo mkswap /swapfile && sudo swapon /swapfile
+echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab
+2.2 Create a user and folders for the app
+sudo useradd --system --create-home --home-dir /srv/iqbrisk --shell /usr/sbin/nologin iqbrisk
+sudo install -d -o iqbrisk -g iqbrisk -m 750 /var/lib/iqbrisk /var/backups/iqbrisk
+sudo install -d -o root -g iqbrisk -m 750 /etc/iqbrisk
+2.3 Get the code
+sudo -u iqbrisk install -d -m 700 /srv/iqbrisk/.ssh
+sudo -u iqbrisk ssh-keygen -t ed25519 -N "" -f /srv/iqbrisk/.ssh/id_ed25519
+sudo cat /srv/iqbrisk/.ssh/id_ed25519.pub
+On GitHub, open the repo and go to Settings → Deploy keys → Add deploy key. Paste the key and leave write access off. Then:
+
+sudo -u iqbrisk git clone git@github.com:YOUR-ACCOUNT/YOUR-REPO.git /srv/iqbrisk/repo   # answer "yes" once
+sudo -u iqbrisk ln -s /srv/iqbrisk/repo/iqbrisk-platform /srv/iqbrisk/app
+ls /srv/iqbrisk/app/assets/fonts /srv/iqbrisk/app/public/test   # both must list files
+2.4 Set up email sending with Resend
+In Resend, go to Domains → Add domain and enter iqbrisk.com.
+Add the DNS records Resend shows (SPF/DKIM TXT and the MX for the bounce subdomain) at your current DNS provider.
+Also add a DMARC record:
+_dmarc.iqbrisk.com  TXT  "v=DMARC1; p=none; rua=mailto:support@iqbrisk.com"
+Create an API key with Sending access only.
+Also make sure support@iqbrisk.com is a real mailbox that someone reads. Replies to every email now go there.
+
+2.5 Fill in the environment file
+sudo cp /srv/iqbrisk/app/deploy/iqbrisk.env.example /etc/iqbrisk/iqbrisk.env
+sudo chown root:iqbrisk /etc/iqbrisk/iqbrisk.env && sudo chmod 640 /etc/iqbrisk/iqbrisk.env
+openssl rand -hex 32   # run twice: one value for AUTH_SECRET, one for CRON_SECRET
+sudo nano /etc/iqbrisk/iqbrisk.env
+For now, fill in:
+
+the two new secrets (don't reuse your dev values)
+the Resend key
+your test STRIPE_SECRET_KEY (the new rolled one)
+Leave the price IDs and the webhook secret empty until the next steps.
+
+2.6 First build, Stripe prices and webhook
+sudo bash /srv/iqbrisk/app/deploy/deploy.sh
+sudo -u iqbrisk bash -c 'cd /srv/iqbrisk/app && node --env-file=/etc/iqbrisk/iqbrisk.env scripts/stripe-setup.mjs'
+The setup script finds your existing test prices and prints their IDs. Put them in the env file.
+
+Then, in the Stripe dashboard (test mode), go to Developers → Webhooks → Add endpoint.
+
+URL: https://app.iqbrisk.com/api/payments/stripe/webhook
+Events: checkout.session.completed, checkout.session.async_payment_succeeded, customer.subscription.created, customer.subscription.updated, customer.subscription.deleted, invoice.paid, invoice.payment_failed, charge.refunded, charge.dispute.created
+Copy the signing secret (whsec_…) into STRIPE_WEBHOOK_SECRET.
+
+2.7 Start the app and the timers
+sudo cp /srv/iqbrisk/app/deploy/systemd/* /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now iqbrisk iqbrisk-jobs.timer iqbrisk-backup.timer
+systemctl status iqbrisk --no-pager
+curl -s http://127.0.0.1:3000/api/health   # {"ok":true}
+If the service doesn't start, run journalctl -u iqbrisk -n 50. The startup check lists any missing settings.
+
+2.8 DNS and Caddy
+At your DNS provider, add an A record: app → your server's IP.
+Edit /etc/caddy/Caddyfile:
+Add the app.iqbrisk.com block from deploy/Caddyfile.example.
+In your existing iqbrisk.com block, add the redir /test … and handle /test/* { … } parts.
+Wrap your current landing directives in handle { … }.
+Check the config and reload:
+sudo caddy validate --config /etc/caddy/Caddyfile && sudo systemctl reload caddy
+Caddy gets the HTTPS certificate for app.iqbrisk.com by itself.
+2.9 Rehearsal tests (test card)
+https://app.iqbrisk.com/api/health returns {"ok":true}.
+Open https://iqbrisk.com/test/ and complete the quiz. In the browser's network tab there should be no CORS errors.
+Pay with 4242 4242 4242 4242. You should land on the dashboard. The receipt and welcome email should arrive in a real inbox. If an email lands in spam, check that its headers say dkim=pass.
+In Stripe → Webhooks, the endpoint should show only 200 responses.
+Download the certificate and the report. Scan the QR code with your phone; it should now open the verify page.
+Log out and log back in with the 6-digit code.
+Test the cancel flow, then refund that test payment in Stripe. Your access should end.
+Run systemctl list-timers | grep iqbrisk. It should list both timers.
+Test the jobs and backup:
+sudo systemctl start iqbrisk-jobs && journalctl -u iqbrisk-jobs -n 5
+sudo systemctl start iqbrisk-backup && ls /var/backups/iqbrisk
+Check that the legal links on the platform footer and in the quiz open real pages on the landing site.
+Until Part 4 (the CDN) is done, the quiz always shows USD. Stripe still picks the currency by IP, so EU testers may see € only on Stripe's page.
+
+Part 3: Go live
+Start with an empty database, so no rehearsal accounts remain:
+sudo systemctl stop iqbrisk
+sudo -u iqbrisk bash -c 'cd /var/lib/iqbrisk && mkdir -p rehearsal && mv app.db* rehearsal/'
+In Stripe, switch to live mode. Put the live secret key in STRIPE_SECRET_KEY, then create the live prices:
+sudo -u iqbrisk bash -c 'cd /srv/iqbrisk/app && node --env-file=/etc/iqbrisk/iqbrisk.env scripts/stripe-setup.mjs'
+Paste the two new live price IDs into the env file.
+Live webhook: create the same endpoint with the same events in live mode, and put its new whsec_… in the env file.
+Repeat the dashboard settings in live mode:
+Customer emails: turn off "Successful payments" and "Refunds".
+Retries: Smart Retries, then cancel the subscription when retries fail.
+Customer portal: only "Update payment methods".
+Public details: statement descriptor IQBRISK.COM, support email, website iqbrisk.com.
+Rebuild and start:
+sudo bash /srv/iqbrisk/app/deploy/deploy.sh
+This creates the empty database and restarts the app. journalctl -u iqbrisk -n 20 should not show the "TEST mode" warning.
+One real purchase: buy with your own card, check that everything works, then refund yourself in Stripe. That also tests the refund and access-revoke path with real money.
+Set up a free uptime monitor, for example UptimeRobot, on https://app.iqbrisk.com/api/health.
