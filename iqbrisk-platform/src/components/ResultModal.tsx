@@ -4,18 +4,17 @@ import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { markResultSeen } from "@/app/(platform)/dashboard/actions";
-import { ScoreRing } from "./ScoreRing";
+import type { CertificateData } from "@/lib/certificate";
+import { CertificatePreview } from "./CertificatePreview";
 
 type Props = {
-  iq: number;
-  percentile: number;
-  shareUrl: string;
+  cert: CertificateData;
   certificateUrl: string;
   openOnLoad: boolean;
   triggerLabel: string;
 };
 
-export function ResultModal({ iq, percentile, shareUrl, certificateUrl, openOnLoad, triggerLabel }: Props) {
+export function ResultModal({ cert, certificateUrl, openOnLoad, triggerLabel }: Props) {
   const t = useTranslations("result");
   const router = useRouter();
   const [open, setOpen] = useState(openOnLoad);
@@ -28,16 +27,16 @@ export function ResultModal({ iq, percentile, shareUrl, certificateUrl, openOnLo
   }
 
   async function share() {
-    const text = t("shareText", { iq });
+    const text = t("shareText", { iq: cert.iq });
     if (typeof navigator.share === "function") {
       try {
-        await navigator.share({ title: "IQBrisk", text, url: shareUrl });
+        await navigator.share({ title: "IQBrisk", text, url: cert.verifyUrl });
       } catch {
         /* user closed the share sheet */
       }
       return;
     }
-    await navigator.clipboard.writeText(`${text} ${shareUrl}`);
+    await navigator.clipboard.writeText(`${text} ${cert.verifyUrl}`);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   }
@@ -53,24 +52,19 @@ export function ResultModal({ iq, percentile, shareUrl, certificateUrl, openOnLo
           role="dialog"
           aria-modal="true"
           onClick={close}
-          className="iq-fade fixed inset-0 z-50 flex items-center justify-center bg-[#101827]/55 p-4 backdrop-blur-sm"
+          className="iq-fade fixed inset-0 z-50 overflow-y-auto bg-[#101827]/55 p-4 backdrop-blur-sm"
         >
-          <div onClick={(e) => e.stopPropagation()} className="iq-pop card card-glow w-full max-w-md p-8 text-center">
-            <span className="eyebrow">{t("title")}</span>
-            <p className="mt-5 text-sm font-semibold text-muted">{t("subtitle")}</p>
-            <div className="mt-4 flex justify-center">
-              <ScoreRing value={iq} fill={percentile} size={184} />
-            </div>
-            <p className="mt-5 font-semibold">{t("percentile", { percentile })}</p>
-            <div className="mt-8 grid gap-3">
-              <a href={certificateUrl} className="btn btn-primary btn-block">
+          <div onClick={(e) => e.stopPropagation()} className="iq-pop mx-auto w-full max-w-3xl py-4">
+            <CertificatePreview cert={cert} />
+            <div className="mt-4 flex flex-wrap justify-center gap-3">
+              <a href={certificateUrl} className="btn btn-primary">
                 {t("download")}
               </a>
-              <button type="button" onClick={share} className="btn btn-secondary btn-block">
+              <button type="button" onClick={share} className="btn btn-secondary">
                 {copied ? t("copied") : t("share")}
               </button>
             </div>
-            <button type="button" onClick={close} className="mt-5 text-sm font-semibold text-muted hover:text-ink">
+            <button type="button" onClick={close} className="mt-4 block w-full text-center text-sm font-semibold text-white">
               {t("close")}
             </button>
           </div>
