@@ -4,6 +4,15 @@ import type { Answer, DomainScores } from "../lib/types";
 const createdAt = () =>
   integer("created_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date());
 
+export const leads = sqliteTable("leads", {
+  id: text("id").primaryKey(),
+  email: text("email").notNull().unique(),
+  utm: text("utm", { mode: "json" }).$type<Record<string, string>>(),
+  country: text("country"), // ISO country from the CDN; null if unknown
+  createdAt: createdAt(), // first time this address was submitted
+  updatedAt: integer("updated_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date()),
+});
+
 export const users = sqliteTable("users", {
   id: text("id").primaryKey(),
   email: text("email").notNull().unique(),
@@ -141,6 +150,7 @@ export const gameResults = sqliteTable(
   (t) => [index("game_results_user_game_idx").on(t.userId, t.game, t.level)],
 );
 
+export type Lead = typeof leads.$inferSelect;
 export type User = typeof users.$inferSelect;
 export type LoginCode = typeof loginCodes.$inferSelect;
 export type QuizAttempt = typeof quizAttempts.$inferSelect;
