@@ -5,6 +5,7 @@ const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
 const nextConfig: NextConfig = {
   serverExternalPackages: ["better-sqlite3", "@react-pdf/renderer"],
+  poweredByHeader: false,
 };
 
 export default withNextIntl(nextConfig);

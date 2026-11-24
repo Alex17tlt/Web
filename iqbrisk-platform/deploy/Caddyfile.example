@@ -1,0 +1,27 @@
+# ── Landing + quiz (merge into your EXISTING iqbrisk.com block) ──
+iqbrisk.com, www.iqbrisk.com {
+	# Quiz: served by the platform app (public/test), shown on the brand domain
+	redir /test /test/ 308
+	handle /test/* {
+		rewrite /test/ /test/index.html?{query}
+		reverse_proxy 127.0.0.1:3000
+	}
+
+	handle {
+		# ← your existing landing directives go here (root, file_server, …)
+	}
+}
+
+# ── Platform ──
+app.iqbrisk.com {
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		X-Frame-Options "SAMEORIGIN"
+		-Server
+	}
+	redir /test/* https://iqbrisk.com{uri} 308
+	reverse_proxy 127.0.0.1:3000
+}

@@ -58,7 +58,7 @@ async function sendEmail(to: string, subject: string, html: string, text: string
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${config.resendApiKey}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ from: config.emailFrom, to: [to], subject, html, text }),
+        body: JSON.stringify({ from: config.emailFrom, to: [to], reply_to: config.supportEmail, subject, html, text }),
   });
   if (!res.ok) throw new Error(`Resend error ${res.status}: ${await res.text()}`);
 }

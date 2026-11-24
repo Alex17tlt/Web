@@ -1,0 +1,8 @@
+[Unit]
+Description=IQBrisk nightly database backup
+
+[Service]
+Type=oneshot
+User=iqbrisk
+EnvironmentFile=/etc/iqbrisk/iqbrisk.env
+ExecStart=/bin/bash /srv/iqbrisk/app/deploy/backup.sh

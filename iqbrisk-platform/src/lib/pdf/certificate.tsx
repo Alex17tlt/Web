@@ -1,4 +1,4 @@
-import { Document, Image, Link, Page, renderToBuffer, StyleSheet, Text, View, type DocumentProps } from "@react-pdf/renderer";
+import { Document, Image as PdfImage, Link, Page, renderToBuffer, StyleSheet, Text, View, type DocumentProps } from "@react-pdf/renderer";
 import type { ReactElement } from "react";
 import type { CertificateData } from "@/lib/certificate";
 import QRCode from "qrcode";
@@ -90,7 +90,7 @@ function CertificateDocument(c: CertificateData & { qr: string }) {
                 <Link src={c.verifyUrl} style={s.value}>
                   {c.verifyUrlShort}
                 </Link>
-                <Image src={c.qr} style={{ width: 52, height: 52, marginLeft: 12 }} />
+                <PdfImage src={c.qr} style={{ width: 52, height: 52, marginLeft: 12 }} />
               </View>
             </View>
             <Text style={s.disclaimer}>{c.labels.disclaimer}</Text>

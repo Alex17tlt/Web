@@ -1,0 +1,9 @@
+[Unit]
+Description=IQBrisk scheduled jobs (trial reminders)
+After=iqbrisk.service
+
+[Service]
+Type=oneshot
+User=iqbrisk
+EnvironmentFile=/etc/iqbrisk/iqbrisk.env
+ExecStart=/usr/bin/curl -fsS --max-time 120 -X POST -H "Authorization: Bearer ${CRON_SECRET}" http://127.0.0.1:3000/api/cron/run

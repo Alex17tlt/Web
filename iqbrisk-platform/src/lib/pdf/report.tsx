@@ -1,7 +1,7 @@
 import {
   Circle,
   Document,
-  Image,
+  Image as PdfImage,
   Line,
   Page,
   Path,
@@ -154,7 +154,7 @@ function ReportDocument({ r, qr }: { r: ReportData; qr: string }) {
             <Text style={s.metaLabel}>{l.id}</Text>
             <Text style={s.metaValue}>{r.code}</Text>
           </View>
-          <Image src={qr} style={s.qr} />
+          <PdfImage src={qr} style={s.qr} />
         </View>
 
         <Text style={s.h2}>{l.summaryTitle}</Text>
