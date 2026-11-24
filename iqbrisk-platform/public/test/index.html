@@ -317,10 +317,7 @@ h1 em{font-style:normal;color:var(--p)}
 #coSubmit{margin-top:4px}#coSubmit:disabled{opacity:.6}
 .mockb{margin:0 0 10px;padding:8px 10px;border-radius:10px;background:#FFF6DB;color:#8A6A00;font-size:12.5px;font-weight:700;text-align:center}
 .errbox{margin:18px 0;padding:16px;border-radius:16px;background:#FFF1F3;border:1px solid #F7C9D2;text-align:center}.errbox p{margin:0 0 4px;color:#9B1C36;font-weight:600}
-.tz{text-align:center}.tzlock{position:relative;width:180px;margin:4px auto 10px}.tzlock img{width:100%;height:auto;mix-blend-mode:multiply;-webkit-mask-image:radial-gradient(closest-side,#000 70%,transparent);mask-image:radial-gradient(closest-side,#000 70%,transparent);filter:saturate(.9)}
-.tzlock span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:var(--grad);display:grid;place-items:center;box-shadow:0 10px 24px rgba(109,61,242,.4)}
-.tzrows{display:grid;gap:8px;margin:14px 0 10px;text-align:left}.tzrows div{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--soft);font-weight:700}
-.tzrows i{display:inline-flex;align-items:center;gap:6px;font-style:normal;font-size:12.5px;color:var(--p);background:#EFE9FF;border-radius:99px;padding:4px 10px}
+.tz{text-align:center}
 .tsticky{position:sticky;top:76px;z-index:4;box-shadow:0 8px 20px rgba(109,61,242,.25)}
 .h2{font-size:22px;line-height:1.2;letter-spacing:-.01em;text-align:center;margin:30px 0 8px;text-wrap:balance}.h2 em{font-style:normal;color:var(--p)}
 .timer{background:var(--grad);color:#fff;border-radius:14px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;font-weight:700;margin-bottom:18px}
@@ -437,7 +434,6 @@ const S = [
  {id:'edu', type:'single', ill:'edu', title:'What\'s your <em>education</em> level?', sub:'We use it to compare you with people like you', opts:['Some secondary education', 'High school graduate', 'College or vocational school', 'Bachelor\'s degree', 'Master\'s degree or PhD']},
  {id:'confirm', type:'info2', img:'shield', btn:'Confirm and continue', title:'Confirm your <em>answers?</em>', text:'After this point, your answers can\'t be changed.'},
  {id:'analyzing', type:'loader'},
- {id:'teaser', type:'teaser'},
  {id:'offer', type:'offer'},
  {id:'done', type:'done', hidden:1}
 ];
@@ -723,10 +719,6 @@ multi(s){const sel=st.prof[s.id]||[];return `<h1>${s.title}</h1><p class="sub">$
 loader(){return `<h1>Analysing your <em>answers</em></h1><p class="sub">Comparing your results with thousands of test takers</p>
   <div class="ld">${['Checking answers','Calculating your IQ score','Building your training plan'].map((t,i)=>`<div><div class="ldl"><span>${t}</span><span id="lp${i}">0%</span></div><div class="ldb"><i id="lb${i}"></i></div></div>`).join('')}</div>
   <div class="box"><ul class="list"><li>Your IQ score with a detailed breakdown</li><li>Strengths across 4 cognitive areas</li><li>A personal plan to train every day</li></ul></div><div id="md"></div>`},
-teaser(){return `<div class="tz"><div class="tzlock"><img src="${IMG.brain}" alt=""><span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></div>
-  <h1>${CT.teaserH}</h1><p class="sub">${CT.teaserS.replace('{n}',QUIZ.length)}</p>
-  <div class="tzrows">${CT.teaserDom.map(d=>`<div><span>${d}</span><i><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#6D3DF2" stroke-width="2.6" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>${CT.locked}</i></div>`).join('')}</div>
-  <div class="sticky"><button class="btn" data-next>${CT.teaserBtn}</button></div></div>`},
 done(){return `<div class="tz"><span class="cfi" style="margin:10px auto 16px;display:grid"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><h1>${CT.doneH}</h1><p class="sub">${CT.doneS}</p></div>`},
 offer(){const T=OFFER_TXT,O=OFFER,pct=Math.round((1-O.trialPrice/O.oldPrice)*100),fill=(s,m)=>s.replace(/\{(\w+)\}/g,(_,k)=>m[k]);
   const goals=(st.prof.goal&&st.prof.goal.length?st.prof.goal:[T.defGoal]).slice(0,3), t=(st.prof.time||T.defTime).toLowerCase();
@@ -804,15 +796,15 @@ function submitAnswers(){
 /* ===== RENDER / BIND ===== */
 function render(){
   clearT();
-  const id=location.hash.slice(1); let i=S.findIndex(s=>s.id===id); if(i<0)i=0;
+  const id=location.hash.slice(1)==='teaser'?'offer':location.hash.slice(1); let i=S.findIndex(s=>s.id===id); if(i<0)i=0;
   if(app.dataset.sid===S[i].id)return;   // same screen: don't redraw (keeps typed text in inputs)
   app.dataset.sid=S[i].id; cur=i; const s=S[i];
   document.body.style.overflow='';
   app.innerHTML=`<section class="scr${s.compact?' compact':''}">${R[s.type](s)}</section>`;
   bar.style.width=((i+1)/S.length*100)+'%';
-  const late=['offer','done','teaser'].includes(s.id);
+  const late=['offer','done'].includes(s.id);
   cnt.textContent=late?'':`${i+1}/${S.length}`;
-  back.hidden=i===0||['done','teaser','analyzing'].includes(s.id);
+  back.hidden=i===0||['done','analyzing'].includes(s.id);
   window.scrollTo(0,0);
   if(s.type==='quiz'){qT0=performance.now();if(!st.startedAt){st.startedAt=new Date().toISOString();save()}}
   bind(s); renderDev();
