@@ -1,6 +1,7 @@
 import Stripe from "stripe";
 import { translatorFor } from "@/i18n/translator";
 import { config } from "@/lib/config";
+import type { Checkout } from "@/db/schema";
 import type { PaymentProvider, VerifiedPayment } from "./index";
 
 let client: Stripe | null = null;
@@ -48,6 +49,42 @@ export function localStatus(sub: Stripe.Subscription): LocalStatus | null {
   }
 }
 
+/** Shared subscription checkout: $39.99/month after the trial, plus the $0.99 charge today. */
+function subscriptionSession(checkout: Checkout): Stripe.Checkout.SessionCreateParams {
+  if (!config.stripe.priceMonthly || !config.stripe.priceTrial) throw new Error("STRIPE_PRICE_* env vars are missing");
+  return {
+    mode: "subscription",
+    line_items: [
+      { price: config.stripe.priceMonthly, quantity: 1 },
+      { price: config.stripe.priceTrial, quantity: 1 },
+    ],
+    subscription_data: {
+      trial_period_days: config.pricing.trialDays,
+      metadata: { checkoutId: checkout.id },
+    },
+    client_reference_id: checkout.id,
+    metadata: { checkoutId: checkout.id },
+    customer_email: checkout.email,
+    locale: checkout.locale as Stripe.Checkout.SessionCreateParams.Locale,
+    adaptive_pricing: { enabled: false },
+    ...(checkout.country ? { currency: checkout.currency.toLowerCase() } : {}),
+    automatic_tax: { enabled: config.stripe.automaticTax },
+  };
+}
+
+/** Quiz sheet: card and wallets confirm on the page. Upsell keeps the hosted page from createCheckout. */
+export async function createElementsCheckout(checkout: Checkout, returnUrl: string) {
+  if (!config.stripe.publishableKey) throw new Error("STRIPE_PUBLISHABLE_KEY is missing");
+  const session = await stripe().checkout.sessions.create({
+    ...subscriptionSession(checkout),
+    ui_mode: "elements",
+    return_url: returnUrl,
+    allowed_payment_method_types: ["card"],
+  });
+  if (!session.client_secret) throw new Error("Stripe returned no client secret");
+  return { clientSecret: session.client_secret, providerRef: session.id };
+}
+
 export const stripeProvider: PaymentProvider = {
   name: "stripe",
 
@@ -72,27 +109,9 @@ export const stripeProvider: PaymentProvider = {
       return { url: session.url, providerRef: session.id };
     }
 
-    if (!config.stripe.priceMonthly || !config.stripe.priceTrial) throw new Error("STRIPE_PRICE_* env vars are missing");
     const { t } = await translatorFor(checkout.locale);
-
     const session = await stripe().checkout.sessions.create({
-      mode: "subscription",
-      line_items: [
-        { price: config.stripe.priceMonthly, quantity: 1 }, // $39.99/month, starts after the trial
-        { price: config.stripe.priceTrial, quantity: 1 }, // $0.99 one-time, charged today
-      ],
-      subscription_data: {
-        trial_period_days: config.pricing.trialDays,
-        metadata: { checkoutId: checkout.id },
-      },
-      client_reference_id: checkout.id,
-      metadata: { checkoutId: checkout.id },
-      customer_email: checkout.email,
-      locale: checkout.locale as Stripe.Checkout.SessionCreateParams.Locale,
-      adaptive_pricing: { enabled: false }, // only USD or EUR, nothing else
-      // Known country → lock the currency so it matches what the quiz showed; unknown → Stripe picks by IP
-      ...(checkout.country ? { currency: checkout.currency.toLowerCase() } : {}),
-      automatic_tax: { enabled: config.stripe.automaticTax },
+      ...subscriptionSession(checkout),
       custom_text: { submit: { message: t("billing.checkoutTerms", { days: config.pricing.trialDays }) } },
       success_url: successUrl,
       cancel_url: cancelUrl,

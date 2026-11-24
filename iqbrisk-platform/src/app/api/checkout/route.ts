@@ -7,6 +7,7 @@ import { appUrl, config, quizCancelUrl } from "@/lib/config";
 import { jsonError, jsonResponse, preflight } from "@/lib/cors";
 import { countryFrom, currencyFor } from "@/lib/geo";
 import { getPaymentProvider } from "@/lib/payments";
+import { createElementsCheckout } from "@/lib/payments/stripe";
 import { getLatestSubscription, hasAccess } from "@/lib/queries";
 
 const Body = z.object({
@@ -76,10 +77,18 @@ export async function POST(req: Request) {
     .returning()
     .get();
 
+  const handoffUrl = appUrl(`/api/auth/handoff?ref=${checkout.id}`);
   try {
+    if (provider.name === "stripe") {
+      // Stripe replaces this token only when a bank page has to send the browser back.
+      const returnUrl = `${handoffUrl}&session_id={CHECKOUT_SESSION_ID}`;
+      const { clientSecret, providerRef } = await createElementsCheckout(checkout, returnUrl);
+      if (providerRef) db.update(checkouts).set({ providerRef }).where(eq(checkouts.id, checkout.id)).run();
+      return jsonResponse(req, { clientSecret, publishableKey: config.stripe.publishableKey, handoffUrl });
+    }
     const { url, providerRef } = await provider.createCheckout({
       checkout,
-      successUrl: appUrl(`/api/auth/handoff?ref=${checkout.id}`),
+      successUrl: handoffUrl,
       cancelUrl: quizCancelUrl(),
     });
     if (providerRef) db.update(checkouts).set({ providerRef }).where(eq(checkouts.id, checkout.id)).run();
