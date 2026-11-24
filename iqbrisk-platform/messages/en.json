@@ -27,7 +27,10 @@
     "downloadReport": "Download PDF report",
     "unlockReport": "Get the detailed report",
     "showResult": "Show my result",
-    "noResult": "We couldn't find a completed test for your account yet."
+    "noResult": "We couldn't find a completed test for your account yet.",
+    "reportReadyTitle": "Your detailed report is ready",
+    "reportReadyBody": "Thanks for getting the full report. Download the PDF here.",
+    "reportReadyClose": "Close"
   },
   "result": {
     "title": "Your result is ready",

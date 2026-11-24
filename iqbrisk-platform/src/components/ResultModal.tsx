@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { markResultSeen } from "@/app/(platform)/dashboard/actions";
 import type { CertificateData } from "@/lib/certificate";
 import { CertificatePreview } from "./CertificatePreview";
@@ -12,17 +12,23 @@ type Props = {
   certificateUrl: string;
   openOnLoad: boolean;
   triggerLabel: string;
+  onClosed?: () => void;
 };
 
-export function ResultModal({ cert, certificateUrl, openOnLoad, triggerLabel }: Props) {
+export function ResultModal({ cert, certificateUrl, openOnLoad, triggerLabel, onClosed }: Props) {
   const t = useTranslations("result");
   const router = useRouter();
   const [open, setOpen] = useState(openOnLoad);
   const [copied, setCopied] = useState(false);
+  const closed = useRef(false);
 
-  function close() {
+  async function close() {
+    // One tap can hit both the close control and the backdrop.
+    if (closed.current) return;
+    closed.current = true;
     setOpen(false);
-    void markResultSeen();
+    await markResultSeen();
+    onClosed?.();
     router.replace("/dashboard", { scroll: false });
   }
 
@@ -43,7 +49,7 @@ export function ResultModal({ cert, certificateUrl, openOnLoad, triggerLabel }: 
 
   return (
     <>
-      <button type="button" onClick={() => setOpen(true)} className="btn btn-ghost">
+      <button type="button" onClick={() => { closed.current = false; setOpen(true); }} className="btn btn-ghost">
         {triggerLabel}
       </button>
 
@@ -64,7 +70,14 @@ export function ResultModal({ cert, certificateUrl, openOnLoad, triggerLabel }: 
                 {copied ? t("copied") : t("share")}
               </button>
             </div>
-            <button type="button" onClick={close} className="mt-4 block w-full text-center text-sm font-semibold text-white">
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                void close();
+              }}
+              className="mt-4 block w-full text-center text-sm font-semibold text-white"
+            >
               {t("close")}
             </button>
           </div>

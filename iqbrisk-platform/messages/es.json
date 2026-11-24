@@ -27,7 +27,10 @@
     "downloadReport": "Descargar informe PDF",
     "unlockReport": "Obtener el informe detallado",
     "showResult": "Ver mi resultado",
-    "noResult": "Aún no hemos encontrado un test completado en tu cuenta."
+    "noResult": "Aún no hemos encontrado un test completado en tu cuenta.",
+    "reportReadyTitle": "Tu informe detallado está listo",
+    "reportReadyBody": "Gracias por obtener el informe completo. Descarga el PDF aquí.",
+    "reportReadyClose": "Cerrar"
   },
   "result": {
     "title": "Tu resultado está listo",

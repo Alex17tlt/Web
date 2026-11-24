@@ -17,10 +17,18 @@ const Body = z.object({
   locale: z.string().max(35).optional(),
 });
 
-function hasActiveMembership(email: string) {
-  const user = db.select({ id: users.id }).from(users).where(eq(users.email, email)).get();
+function activeMember(email: string) {
+  const user = db.select({ id: users.id, email: users.email }).from(users).where(eq(users.email, email)).get();
   const sub = user ? getLatestSubscription(user.id) : undefined;
-  return !!sub && hasAccess(sub);
+  return user && sub && hasAccess(sub) ? user : null;
+}
+
+/** Account email to prefill on the sign-in screen. Prefer the address they just typed when it is a real account. */
+function registeredLoginEmail(attemptUserId: string | null, typedEmail: string) {
+  const typed = db.select({ email: users.email }).from(users).where(eq(users.email, typedEmail)).get();
+  if (typed) return typed.email;
+  if (!attemptUserId) return null;
+  return db.select({ email: users.email }).from(users).where(eq(users.id, attemptUserId)).get()?.email ?? null;
 }
 
 export function OPTIONS(req: Request) {
@@ -41,8 +49,11 @@ export async function POST(req: Request) {
 
   // Never start a second subscription: attempt already paid for, or email already a member.
   // The quiz just follows checkoutUrl, so we send them to sign in instead of the payment page.
-  if (attempt.userId || hasActiveMembership(email)) {
-    return jsonResponse(req, { checkoutUrl: appUrl("/login?existing=1") });
+  if (attempt.userId || activeMember(email)) {
+    const params = new URLSearchParams({ existing: "1" });
+    const registered = registeredLoginEmail(attempt.userId, email);
+    if (registered) params.set("email", registered);
+    return jsonResponse(req, { checkoutUrl: appUrl(`/login?${params}`) });
   }
 
   const country = countryFrom(req.headers);

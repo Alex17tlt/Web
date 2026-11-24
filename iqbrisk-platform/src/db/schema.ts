@@ -101,6 +101,7 @@ export const reportPurchases = sqliteTable(
     amountCents: integer("amount_cents").notNull(),
     currency: text("currency").notNull(),
     refundedAt: integer("refunded_at", { mode: "timestamp_ms" }),
+    celebratedAt: integer("celebrated_at", { mode: "timestamp_ms" }), // set when the "report is ready" popup is closed
     createdAt: createdAt(),
   },
   (t) => [index("report_purchases_attempt_idx").on(t.attemptId)],

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { getFormatter, getTranslations } from "next-intl/server";
+import { DashboardPopups } from "@/components/DashboardPopups";
 import { DomainBars } from "@/components/DomainBars";
-import { ResultModal } from "@/components/ResultModal";
 import { ScoreRing } from "@/components/ScoreRing";
 import { requireMember } from "@/lib/auth/session";
 import { buildCertificate } from "@/lib/certificate";
@@ -49,7 +49,8 @@ export default async function DashboardPage({ searchParams }: Props) {
 
   if (!attempt) return <div className="card p-8 text-muted">{t("noResult")}</div>;
   const cert = await buildCertificate(user, attempt);
-  const ownsReport = !!getReportPurchase(attempt.id);
+  const report = getReportPurchase(attempt.id);
+  const ownsReport = !!report;
 
   return (
     <div className="space-y-8">
@@ -85,11 +86,13 @@ export default async function DashboardPage({ searchParams }: Props) {
                 {t("unlockReport")}
               </Link>
             )}
-            <ResultModal
+            <DashboardPopups
               cert={cert}
               certificateUrl={`/api/certificate/${attempt.id}`}
-              openOnLoad={welcome === "1" || !user.resultSeenAt}
               triggerLabel={t("showResult")}
+              showCertificate={welcome === "1" || !user.resultSeenAt}
+              showReport={!!report && !report.celebratedAt}
+              reportUrl={`/api/report/${attempt.id}`}
             />
           </div>
         </div>

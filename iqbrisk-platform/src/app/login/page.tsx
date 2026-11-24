@@ -1,13 +1,16 @@
 import { cookies } from "next/headers";
 import { getTranslations } from "next-intl/server";
 import { redirect } from "next/navigation";
+import { z } from "zod";
 import { Logo } from "@/components/Logo";
 import { LOGIN_EMAIL_COOKIE } from "@/lib/auth/login-codes";
 import { getCurrentUser } from "@/lib/auth/session";
 import { requestLoginLink, resendLoginCode, restartLogin, verifyLoginCode } from "./actions";
 
+const EmailParam = z.string().trim().toLowerCase().email().max(254);
+
 type Props = {
-  searchParams: Promise<{ sent?: string; resent?: string; error?: string; pending?: string; existing?: string }>;
+  searchParams: Promise<{ sent?: string; resent?: string; error?: string; pending?: string; existing?: string; email?: string }>;
 };
 
 export default async function LoginPage({ searchParams }: Props) {
@@ -22,14 +25,29 @@ export default async function LoginPage({ searchParams }: Props) {
         {pendingEmail ? (
           <CodeStep email={pendingEmail} invalid={sp.error === "code"} resent={!!sp.resent} />
         ) : (
-          <EmailStep pending={!!sp.pending} expired={!!sp.error} existing={!!sp.existing} />
+          <EmailStep
+            pending={!!sp.pending}
+            expired={!!sp.error}
+            existing={!!sp.existing}
+            email={sp.existing ? EmailParam.safeParse(sp.email).data : undefined}
+          />
         )}
       </div>
     </main>
   );
 }
 
-async function EmailStep({ pending, expired, existing }: { pending: boolean; expired: boolean; existing: boolean }) {
+async function EmailStep({
+  pending,
+  expired,
+  existing,
+  email,
+}: {
+  pending: boolean;
+  expired: boolean;
+  existing: boolean;
+  email?: string;
+}) {
   const t = await getTranslations("login");
   const tc = await getTranslations("loginCode");
   const notice = existing ? tc("existing") : pending ? t("pending") : expired ? t("expired") : null;
@@ -44,7 +62,16 @@ async function EmailStep({ pending, expired, existing }: { pending: boolean; exp
           <label htmlFor="email" className="block text-sm font-semibold">
             {t("emailLabel")}
           </label>
-          <input id="email" name="email" type="email" required autoComplete="email" placeholder="you@example.com" className="input" />
+          <input
+            id="email"
+            name="email"
+            type="email"
+            required
+            autoComplete="email"
+            placeholder="you@example.com"
+            defaultValue={email}
+            className="input"
+          />
         </div>
         <button className="btn btn-primary btn-block">{t("submit")}</button>
       </form>

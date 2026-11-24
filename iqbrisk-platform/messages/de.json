@@ -27,7 +27,10 @@
     "downloadReport": "PDF-Bericht herunterladen",
     "unlockReport": "Ausführlichen Bericht holen",
     "showResult": "Mein Ergebnis anzeigen",
-    "noResult": "Für dein Konto wurde noch kein abgeschlossener Test gefunden."
+    "noResult": "Für dein Konto wurde noch kein abgeschlossener Test gefunden.",
+    "reportReadyTitle": "Dein ausführlicher Bericht ist bereit",
+    "reportReadyBody": "Danke, dass du den vollständigen Bericht geholt hast. Lade das PDF hier herunter.",
+    "reportReadyClose": "Schließen"
   },
   "result": {
     "title": "Dein Ergebnis ist da",
