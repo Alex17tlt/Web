@@ -11,7 +11,7 @@ export function GET(req: Request) {
   const country = countryFrom(req.headers);
   const { trialDays, trialCents, monthlyCents } = config.pricing;
   return Response.json(
-    { country, currency: currencyFor(country), trialDays, trialCents, monthlyCents },
+    { country, currency: currencyFor(country), trialDays, trialCents, monthlyCents, skip: config.quizSkip },
     { headers: { ...corsHeaders(req), "Cache-Control": "private, no-store" } },
   );
 }

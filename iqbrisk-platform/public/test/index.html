@@ -360,7 +360,7 @@ h1 em{font-style:normal;color:var(--p)}
 <main id="app"></main>
 <div class="dev" id="dev"></div>
 <!-- Temporary testing control. Remove before launch. -->
-<button type="button" id="skiptest" style="position:fixed;left:12px;bottom:12px;z-index:40;border:0;border-radius:999px;padding:10px 14px;background:#17142B;color:#fff;font:700 13px/1 Manrope,Arial,sans-serif;box-shadow:0 8px 20px rgba(0,0,0,.2)">Skip to purchase</button>
+<button type="button" id="skiptest" hidden style="position:fixed;left:12px;bottom:12px;z-index:40;border:0;border-radius:999px;padding:10px 14px;background:#17142B;color:#fff;font:700 13px/1 Manrope,Arial,sans-serif;box-shadow:0 8px 20px rgba(0,0,0,.2)">Skip to purchase</button>
 
 <script src="config.js"></script>
 <script>
@@ -369,6 +369,7 @@ h1 em{font-style:normal;color:var(--p)}
 const QS_=new URLSearchParams(location.search);
 const MOCK = !API_BASE_URL || QS_.get('mock')==='1';   // mock mode: fake API responses (contract §1)
 const SHOW_DEV_MENU = MOCK || QS_.get('dev')==='1';  // "Screens" jump menu only in mock/dev mode
+let QUIZ_SKIP = false;  // set from QUIZ_SKIP in the platform env, via /api/pricing
 const TIMER_SECONDS = 900;
 const LEGAL = {terms:'/terms-of-use', privacy:'/privacy-policy', refund:'/refund-policy', company:'ADVERTEX ADVERTISING RESEARCHES AND CONSULTANCIES LLC', address:'P.O. Box 624937, Dubai, UAE', email:'support@iqbrisk.com'};
 const OFFER = {trialDays:3, trialPrice:0.99, oldPrice:6.99, monthly:39.99, promo:'IQBRISK86', support:'support@iqbrisk.com'};  // single plan: paid trial, then monthly. oldPrice = reference price shown crossed out
@@ -805,7 +806,7 @@ function render(){
   app.innerHTML=`<section class="scr${s.compact?' compact':''}">${R[s.type](s)}</section>`;
   bar.style.width=((i+1)/S.length*100)+'%';
   const late=['offer','done'].includes(s.id);
-  const skipTest=document.getElementById('skiptest'); if(skipTest)skipTest.hidden=late;
+  const skipTest=document.getElementById('skiptest'); if(skipTest)skipTest.hidden=!QUIZ_SKIP||late;
   cnt.textContent=late?'':`${i+1}/${S.length}`;
   back.hidden=i===0||['done','analyzing'].includes(s.id);
   window.scrollTo(0,0);
@@ -894,11 +895,11 @@ window.addEventListener('hashchange',render);
     S.forEach(s=>{if(s.type==='quiz'&&byId[s.id]){const q=byId[s.id];Object.assign(s,q,{opts:q.options.map(o=>o.label),optIds:q.options.map(o=>o.id)})}});
     QUIZ=S.filter(s=>s.type==='quiz'&&s.opts);
   }catch(e){app.innerHTML=`<div class="errbox" role="alert"><p>${CT.apiErr}</p><button class="btn" onclick="location.reload()">${CT.retry}</button></div>`;return}
-  if(!MOCK){try{const p=await fetch(API_BASE_URL+'/api/pricing').then(r=>r.json());CUR=p.currency;OFFER.trialDays=p.trialDays;OFFER.trialPrice=p.trialCents/100;OFFER.monthly=p.monthlyCents/100}catch(e){}}
+  if(!MOCK){try{const p=await fetch(API_BASE_URL+'/api/pricing').then(r=>r.json());CUR=p.currency;OFFER.trialDays=p.trialDays;OFFER.trialPrice=p.trialCents/100;OFFER.monthly=p.monthlyCents/100;QUIZ_SKIP=!!p.skip}catch(e){}}
   const co=QS_.get('checkout');
   if(co==='cancelled'&&getAttempt()){REOPEN=true;location.hash='offer'}      // contract §3.5: back from the payment page
   else if(co==='success'){location.hash='done'}                              // only reached in mock mode
-  document.getElementById('skiptest').onclick=async()=>{
+  if(QUIZ_SKIP)document.getElementById('skiptest').onclick=async()=>{
     QUIZ.forEach(q=>{if(st.ans[q.id]===undefined&&q.optIds)st.ans[q.id]=0});
     if(!st.startedAt)st.startedAt=new Date().toISOString();
     save();
