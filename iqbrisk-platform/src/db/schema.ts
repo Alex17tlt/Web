@@ -59,6 +59,7 @@ export const checkouts = sqliteTable("checkouts", {
   locale: text("locale").notNull(),
   provider: text("provider").notNull(),
   providerRef: text("provider_ref"),
+  kind: text("kind", { enum: ["subscription", "report"] }).notNull().default("subscription"),
   status: text("status", { enum: ["pending", "paid", "fulfilled"] }).notNull().default("pending"),
   amountCents: integer("amount_cents").notNull(),
   currency: text("currency").notNull(),
@@ -87,6 +88,22 @@ export const subscriptions = sqliteTable(
     createdAt: createdAt(),
   },
   (t) => [index("subscriptions_user_idx").on(t.userId)],
+);
+
+export const reportPurchases = sqliteTable(
+  "report_purchases",
+  {
+    id: text("id").primaryKey(),
+    userId: text("user_id").notNull().references(() => users.id),
+    attemptId: text("attempt_id").notNull().references(() => quizAttempts.id),
+    checkoutId: text("checkout_id").notNull().references(() => checkouts.id),
+    providerPaymentId: text("provider_payment_id"),
+    amountCents: integer("amount_cents").notNull(),
+    currency: text("currency").notNull(),
+    refundedAt: integer("refunded_at", { mode: "timestamp_ms" }),
+    createdAt: createdAt(),
+  },
+  (t) => [index("report_purchases_attempt_idx").on(t.attemptId)],
 );
 
 export const cancellations = sqliteTable("cancellations", {
@@ -127,5 +144,6 @@ export type User = typeof users.$inferSelect;
 export type LoginCode = typeof loginCodes.$inferSelect;
 export type QuizAttempt = typeof quizAttempts.$inferSelect;
 export type Checkout = typeof checkouts.$inferSelect;
+export type ReportPurchase = typeof reportPurchases.$inferSelect;
 export type Subscription = typeof subscriptions.$inferSelect;
 export type GameResult = typeof gameResults.$inferSelect;

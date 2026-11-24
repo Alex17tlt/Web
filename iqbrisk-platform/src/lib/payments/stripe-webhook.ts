@@ -1,7 +1,7 @@
 import { desc, eq, sql } from "drizzle-orm";
 import type Stripe from "stripe";
 import { db } from "@/db";
-import { subscriptions, users } from "@/db/schema";
+import { reportPurchases, subscriptions, users } from "@/db/schema";
 import { sendPaymentFailedEmail, sendRenewalReceiptEmail } from "@/lib/email";
 import { fulfillCheckout } from "@/lib/fulfillment";
 import { idOf, localStatus, periodEnd, stripe } from "./stripe";
@@ -22,6 +22,7 @@ export async function handleStripeEvent(event: Stripe.Event) {
       return;
     case "charge.refunded": {
       const charge = event.data.object;
+      if (await refundReportCharge(charge)) return; // the $9.99 report only; membership stays
       if (charge.refunded) await revokeCustomer(idOf(charge.customer)); // full refunds only
       return;
     }
@@ -29,6 +30,7 @@ export async function handleStripeEvent(event: Stripe.Event) {
       const chargeId = idOf(event.data.object.charge);
       if (!chargeId) return;
       const charge = await stripe().charges.retrieve(chargeId);
+      if (await refundReportCharge(charge, true)) return;
       await revokeCustomer(idOf(charge.customer));
       return;
     }
@@ -61,6 +63,18 @@ async function syncSubscription(stripeSubId: string) {
     })
     .where(eq(subscriptions.id, local.id))
     .run();
+}
+
+/** A report charge locks only the report. Returns true when this charge is that purchase. */
+async function refundReportCharge(charge: Stripe.Charge, force = false) {
+  const paymentId = idOf(charge.payment_intent);
+  if (!paymentId) return false;
+  const purchase = db.select().from(reportPurchases).where(eq(reportPurchases.providerPaymentId, paymentId)).get();
+  if (!purchase) return false;
+  if ((force || charge.refunded) && !purchase.refundedAt) {
+    db.update(reportPurchases).set({ refundedAt: new Date() }).where(eq(reportPurchases.id, purchase.id)).run();
+  }
+  return true;
 }
 
 /** Full refund or chargeback: cancel now, end access, invalidate every session + email link. */

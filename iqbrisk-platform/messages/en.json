@@ -25,6 +25,7 @@
     "profileTitle": "Your cognitive profile",
     "viewCertificate": "View certificate",
     "downloadReport": "Download PDF report",
+    "unlockReport": "Get the detailed report",
     "showResult": "Show my result",
     "noResult": "We couldn't find a completed test for your account yet."
   },
@@ -38,9 +39,19 @@
     "shareText": "I scored {iq} on the IQBrisk test. Can you beat it?",
     "close": "Go to my dashboard"
   },
+  "upsell": {
+    "eyebrow": "Detailed report",
+    "title": "Get your full cognitive report",
+    "body": "A 4–5 page PDF with your IQ-style score, how you compare, and what your results mean across each skill.",
+    "priceNote": "One-time purchase. Your monthly membership stays the same.",
+    "buy": "Get the report for {price}",
+    "skip": "No thanks, continue",
+    "error": "We couldn't start the payment. Please try again."
+  },
   "inactive": {
     "title": "Your membership isn't active",
-    "body": "Your subscription has ended, so platform access is paused. Need help? Contact us at {email}."
+    "body": "Your subscription has ended, so platform access is paused. Need help? Contact us at {email}.",
+    "downloadReport": "Download your detailed report"
   },
   "email": {
     "greeting": "Hi {name},",
@@ -57,7 +68,7 @@
     "welcome": {
       "subject": "Your IQ result is ready",
       "intro": "Welcome to IQBrisk! Your IQ-style score is:",
-      "body": "Your full cognitive profile, certificate, detailed report, courses and brain games are waiting for you on the platform.",
+      "body": "Your cognitive profile, certificate, courses and brain games are waiting for you on the platform.",
       "cta": "Open my IQBrisk platform",
       "linkNote": "This personal link signs you in automatically and is valid for 30 days. After that, sign in at {url} with your email address."
     },

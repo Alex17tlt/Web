@@ -13,6 +13,8 @@ export type VerifiedPayment =
       currentPeriodEnd: Date;
       amountCents?: number; // what was actually charged (Stripe may pick EUR)
       currency?: string;
+      /** Set for a one-time report payment. */
+      paymentIntentId?: string | null;
     };
 
 export type RetentionOffer = { percentOff: number; months: number };

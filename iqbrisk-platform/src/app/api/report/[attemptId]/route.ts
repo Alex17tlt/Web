@@ -1,16 +1,17 @@
-import { requireMember } from "@/lib/auth/session";
+import { requireUser } from "@/lib/auth/session";
 import { getOwnedAttempt } from "@/lib/certificate";
 import { renderReportPdf } from "@/lib/pdf/report";
+import { getReportPurchase } from "@/lib/queries";
 import { buildReport } from "@/lib/report";
 
 type Ctx = { params: Promise<{ attemptId: string }> };
 
-/** Private: members can only download reports for their own attempts. */
+/** The detailed report is a one-time purchase. Membership is not required, so it survives cancellation. */
 export async function GET(_req: Request, { params }: Ctx) {
-  const { user } = await requireMember();
+  const user = await requireUser();
   const { attemptId } = await params;
   const attempt = getOwnedAttempt(user.id, attemptId);
-  if (!attempt) return new Response("Not found", { status: 404 });
+  if (!attempt || !getReportPurchase(attempt.id)) return new Response("Not found", { status: 404 });
 
   const data = await buildReport(user, attempt);
   const pdf = await renderReportPdf(data);

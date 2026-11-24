@@ -1,6 +1,6 @@
 import { eq } from "drizzle-orm";
 import { db } from "@/db";
-import { checkouts, quizAttempts, subscriptions, users } from "@/db/schema";
+import { checkouts, quizAttempts, reportPurchases, subscriptions, users } from "@/db/schema";
 import { defaultAvatarFor, defaultUsernameFor } from "@/lib/avatars";
 import { sendReceiptEmail, sendWelcomeEmail } from "@/lib/email";
 import { getPaymentProvider } from "@/lib/payments";
@@ -14,6 +14,7 @@ export type FulfillResult = { status: "not_found" } | { status: "unpaid" } | { s
 export async function fulfillCheckout(checkoutId: string): Promise<FulfillResult> {
   const checkout = db.select().from(checkouts).where(eq(checkouts.id, checkoutId)).get();
   if (!checkout) return { status: "not_found" };
+  if (checkout.kind === "report") return fulfillReport(checkoutId);
   if (checkout.status === "fulfilled" && checkout.userId) return { status: "ok", userId: checkout.userId };
 
   const payment = await getPaymentProvider(checkout.provider).verifyCheckout(checkout);
@@ -80,4 +81,42 @@ export async function fulfillCheckout(checkoutId: string): Promise<FulfillResult
   }
 
   return { status: "ok", userId: outcome.userId };
+}
+
+/** One-time detailed-report purchase. Does not create a subscription. */
+async function fulfillReport(checkoutId: string): Promise<FulfillResult> {
+  const checkout = db.select().from(checkouts).where(eq(checkouts.id, checkoutId)).get();
+  if (!checkout) return { status: "not_found" };
+  if (checkout.status === "fulfilled" && checkout.userId) return { status: "ok", userId: checkout.userId };
+
+  const payment = await getPaymentProvider(checkout.provider).verifyCheckout(checkout);
+  if (!payment.paid || !checkout.userId) return { status: "unpaid" };
+  const amountCents = payment.amountCents ?? checkout.amountCents;
+  const currency = (payment.currency ?? checkout.currency).toUpperCase();
+  const userId = checkout.userId;
+
+  db.transaction((tx) => {
+    const fresh = tx.select().from(checkouts).where(eq(checkouts.id, checkoutId)).get()!;
+    if (fresh.status === "fulfilled") return;
+    const existing = tx.select().from(reportPurchases).where(eq(reportPurchases.checkoutId, fresh.id)).get();
+    if (!existing) {
+      tx.insert(reportPurchases)
+        .values({
+          id: crypto.randomUUID(),
+          userId,
+          attemptId: fresh.attemptId,
+          checkoutId: fresh.id,
+          providerPaymentId: payment.paymentIntentId ?? null,
+          amountCents,
+          currency,
+        })
+        .run();
+    }
+    tx.update(checkouts)
+      .set({ status: "fulfilled", fulfilledAt: new Date(), amountCents, currency })
+      .where(eq(checkouts.id, fresh.id))
+      .run();
+  });
+
+  return { status: "ok", userId };
 }

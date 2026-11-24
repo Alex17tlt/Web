@@ -25,7 +25,8 @@ export async function GET(req: NextRequest) {
   const checkout = db.select().from(checkouts).where(eq(checkouts.id, ref)).get();
   const user = db.select().from(users).where(eq(users.id, result.userId)).get();
   const isFresh = !!checkout?.fulfilledAt && Date.now() - checkout.fulfilledAt.getTime() < config.auth.handoffWindowMs;
-  if (!user || !isFresh) return NextResponse.redirect(appUrl("/login"));
+  if (!checkout || !user || !isFresh) return NextResponse.redirect(appUrl("/login"));
 
-  return attachSession(NextResponse.redirect(appUrl("/dashboard?welcome=1")), user);
+  const next = checkout.kind === "report" ? "/dashboard" : "/upsell";
+  return attachSession(NextResponse.redirect(appUrl(next)), user);
 }

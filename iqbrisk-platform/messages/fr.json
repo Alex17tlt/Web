@@ -25,6 +25,7 @@
     "profileTitle": "Votre profil cognitif",
     "viewCertificate": "Voir le certificat",
     "downloadReport": "Télécharger le rapport PDF",
+    "unlockReport": "Obtenir le rapport détaillé",
     "showResult": "Afficher mon résultat",
     "noResult": "Nous n'avons pas encore trouvé de test terminé pour votre compte."
   },
@@ -38,9 +39,19 @@
     "shareText": "J'ai obtenu {iq} au test IQBrisk. Saurez-vous faire mieux ?",
     "close": "Accéder à mon tableau de bord"
   },
+  "upsell": {
+    "eyebrow": "Rapport détaillé",
+    "title": "Obtenez votre rapport cognitif complet",
+    "body": "Un PDF de 4 à 5 pages avec votre score de QI, votre comparaison et ce que vos résultats signifient pour chaque compétence.",
+    "priceNote": "Achat unique. Votre abonnement mensuel reste inchangé.",
+    "buy": "Obtenir le rapport pour {price}",
+    "skip": "Non merci, continuer",
+    "error": "Le paiement n'a pas pu démarrer. Veuillez réessayer."
+  },
   "inactive": {
     "title": "Votre abonnement n'est pas actif",
-    "body": "Votre abonnement a pris fin, l'accès à la plateforme est donc suspendu. Besoin d'aide ? Contactez-nous à {email}."
+    "body": "Votre abonnement a pris fin, l'accès à la plateforme est donc suspendu. Besoin d'aide ? Contactez-nous à {email}.",
+    "downloadReport": "Télécharger votre rapport détaillé"
   },
   "email": {
     "greeting": "Bonjour {name},",
@@ -57,7 +68,7 @@
     "welcome": {
       "subject": "Votre résultat de QI est prêt",
       "intro": "Bienvenue sur IQBrisk ! Votre score de QI :",
-      "body": "Votre profil cognitif complet, votre certificat, votre rapport détaillé, des cours et des jeux cérébraux vous attendent sur la plateforme.",
+      "body": "Votre profil cognitif, votre certificat, des cours et des jeux cérébraux vous attendent sur la plateforme.",
       "cta": "Ouvrir ma plateforme IQBrisk",
       "linkNote": "Ce lien personnel vous connecte automatiquement et reste valable 30 jours. Ensuite, connectez-vous sur {url} avec votre adresse e-mail."
     },

@@ -25,6 +25,7 @@
     "profileTitle": "Dein kognitives Profil",
     "viewCertificate": "Zertifikat ansehen",
     "downloadReport": "PDF-Bericht herunterladen",
+    "unlockReport": "Ausführlichen Bericht holen",
     "showResult": "Mein Ergebnis anzeigen",
     "noResult": "Für dein Konto wurde noch kein abgeschlossener Test gefunden."
   },
@@ -38,9 +39,19 @@
     "shareText": "Ich habe beim IQBrisk-Test {iq} Punkte erreicht. Schaffst du mehr?",
     "close": "Zu meiner Übersicht"
   },
+  "upsell": {
+    "eyebrow": "Ausführlicher Bericht",
+    "title": "Hol dir deinen vollständigen Bericht",
+    "body": "Ein PDF mit 4–5 Seiten: dein IQ-Testergebnis, der Vergleich mit anderen und was deine Ergebnisse in jedem Bereich bedeuten.",
+    "priceNote": "Einmaliger Kauf. Deine monatliche Mitgliedschaft bleibt unverändert.",
+    "buy": "Bericht für {price} holen",
+    "skip": "Nein danke, weiter",
+    "error": "Die Zahlung konnte nicht gestartet werden. Bitte versuche es erneut."
+  },
   "inactive": {
     "title": "Deine Mitgliedschaft ist nicht aktiv",
-    "body": "Dein Abonnement ist beendet, daher ist der Zugang pausiert. Brauchst du Hilfe? Schreib uns an {email}."
+    "body": "Dein Abonnement ist beendet, daher ist der Zugang pausiert. Brauchst du Hilfe? Schreib uns an {email}.",
+    "downloadReport": "Ausführlichen Bericht herunterladen"
   },
   "email": {
     "greeting": "Hallo {name},",
@@ -57,7 +68,7 @@
     "welcome": {
       "subject": "Dein IQ-Ergebnis ist da",
       "intro": "Willkommen bei IQBrisk! Dein IQ-Testergebnis:",
-      "body": "Dein vollständiges kognitives Profil, dein Zertifikat, ein ausführlicher Bericht, Kurse und Denkspiele warten auf der Plattform auf dich.",
+      "body": "Dein kognitives Profil, dein Zertifikat, Kurse und Denkspiele warten auf der Plattform auf dich.",
       "cta": "Meine IQBrisk-Plattform öffnen",
       "linkNote": "Dieser persönliche Link meldet dich automatisch an und ist 30 Tage gültig. Danach kannst du dich unter {url} mit deiner E-Mail-Adresse anmelden."
     },

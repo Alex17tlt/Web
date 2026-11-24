@@ -11,6 +11,16 @@ export const fakeProvider: PaymentProvider = {
 
   async verifyCheckout(checkout) {
     if (checkout.status === "pending") return { paid: false };
+    if (checkout.kind === "report") {
+      return {
+        paid: true as const,
+        customerId: null,
+        subscriptionId: null,
+        paymentIntentId: `fake_pi_${checkout.id}`,
+        status: "active" as const,
+        currentPeriodEnd: new Date(),
+      };
+    }
     return {
       paid: true,
       customerId: `fake_cus_${checkout.id}`,

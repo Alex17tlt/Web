@@ -52,6 +52,26 @@ export const stripeProvider: PaymentProvider = {
   name: "stripe",
 
   async createCheckout({ checkout, successUrl, cancelUrl }) {
+    if (checkout.kind === "report") {
+      if (!config.stripe.priceReport) throw new Error("STRIPE_PRICE_REPORT is missing");
+      const session = await stripe().checkout.sessions.create({
+        mode: "payment",
+        line_items: [{ price: config.stripe.priceReport, quantity: 1 }],
+        client_reference_id: checkout.id,
+        metadata: { checkoutId: checkout.id, kind: "report" },
+        payment_intent_data: { metadata: { checkoutId: checkout.id, kind: "report" } },
+        customer_email: checkout.email,
+        locale: checkout.locale as Stripe.Checkout.SessionCreateParams.Locale,
+        adaptive_pricing: { enabled: false },
+        currency: checkout.currency.toLowerCase(),
+        automatic_tax: { enabled: config.stripe.automaticTax },
+        success_url: successUrl,
+        cancel_url: cancelUrl,
+      });
+      if (!session.url) throw new Error("Stripe returned no checkout URL");
+      return { url: session.url, providerRef: session.id };
+    }
+
     if (!config.stripe.priceMonthly || !config.stripe.priceTrial) throw new Error("STRIPE_PRICE_* env vars are missing");
     const { t } = await translatorFor(checkout.locale);
 
@@ -84,6 +104,22 @@ export const stripeProvider: PaymentProvider = {
 
   async verifyCheckout(checkout): Promise<VerifiedPayment> {
     if (!checkout.providerRef) return { paid: false };
+    if (checkout.kind === "report") {
+      const session = await stripe().checkout.sessions.retrieve(checkout.providerRef);
+      const paid = session.status === "complete" && session.payment_status === "paid";
+      if (!paid) return { paid: false };
+      return {
+        paid: true,
+        customerId: idOf(session.customer),
+        subscriptionId: null,
+        paymentIntentId: idOf(session.payment_intent),
+        status: "active",
+        currentPeriodEnd: new Date(),
+        amountCents: session.amount_total ?? undefined,
+        currency: session.currency?.toUpperCase(),
+      };
+    }
+
     const session = await stripe().checkout.sessions.retrieve(checkout.providerRef, { expand: ["subscription"] });
 
     const paid =

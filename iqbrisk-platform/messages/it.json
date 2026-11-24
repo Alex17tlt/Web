@@ -25,6 +25,7 @@
     "profileTitle": "Il tuo profilo cognitivo",
     "viewCertificate": "Vedi certificato",
     "downloadReport": "Scarica il report PDF",
+    "unlockReport": "Ottieni il report dettagliato",
     "showResult": "Mostra il mio risultato",
     "noResult": "Non abbiamo ancora trovato un test completato per il tuo account."
   },
@@ -38,9 +39,19 @@
     "shareText": "Ho totalizzato {iq} al test di IQBrisk. Riesci a battermi?",
     "close": "Vai alla mia dashboard"
   },
+  "upsell": {
+    "eyebrow": "Report dettagliato",
+    "title": "Ottieni il tuo report cognitivo completo",
+    "body": "Un PDF di 4–5 pagine con il tuo punteggio QI, il confronto e il significato dei risultati per ogni abilità.",
+    "priceNote": "Acquisto una tantum. L'abbonamento mensile resta invariato.",
+    "buy": "Ottieni il report a {price}",
+    "skip": "No grazie, continua",
+    "error": "Non è stato possibile avviare il pagamento. Riprova."
+  },
   "inactive": {
     "title": "Il tuo abbonamento non è attivo",
-    "body": "Il tuo abbonamento è terminato, quindi l'accesso è sospeso. Hai bisogno di aiuto? Scrivici a {email}."
+    "body": "Il tuo abbonamento è terminato, quindi l'accesso è sospeso. Hai bisogno di aiuto? Scrivici a {email}.",
+    "downloadReport": "Scarica il tuo report dettagliato"
   },
   "email": {
     "greeting": "Ciao {name},",
@@ -57,7 +68,7 @@
     "welcome": {
       "subject": "Il tuo risultato QI è pronto",
       "intro": "Ti diamo il benvenuto su IQBrisk! Il tuo punteggio QI è:",
-      "body": "Il tuo profilo cognitivo completo, il certificato, il report dettagliato, i corsi e i giochi per la mente ti aspettano sulla piattaforma.",
+      "body": "Il tuo profilo cognitivo, il certificato, i corsi e i giochi per la mente ti aspettano sulla piattaforma.",
       "cta": "Apri la mia piattaforma IQBrisk",
       "linkNote": "Questo link personale ti fa accedere automaticamente ed è valido per 30 giorni. Dopo, accedi su {url} con il tuo indirizzo email."
     },

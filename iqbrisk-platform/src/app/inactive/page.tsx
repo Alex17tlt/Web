@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { Logo } from "@/components/Logo";
 import { requireUser } from "@/lib/auth/session";
 import { config } from "@/lib/config";
-import { getLatestSubscription, hasAccess } from "@/lib/queries";
+import { getLatestAttempt, getLatestSubscription, getReportPurchase, hasAccess } from "@/lib/queries";
 
 export default async function InactivePage() {
   const user = await requireUser();
@@ -12,6 +12,8 @@ export default async function InactivePage() {
 
   const t = await getTranslations("inactive");
   const tc = await getTranslations("common");
+  const attempt = getLatestAttempt(user.id);
+  const report = attempt ? getReportPurchase(attempt.id) : undefined;
 
   return (
     <main className="flex min-h-screen flex-col items-center justify-center px-5 py-12">
@@ -19,6 +21,11 @@ export default async function InactivePage() {
       <div className="card mt-8 w-full max-w-md p-8 text-center">
         <h1 className="text-xl font-extrabold">{t("title")}</h1>
         <p className="mt-3 text-muted">{t("body", { email: config.supportEmail })}</p>
+        {report && attempt && (
+          <a href={`/api/report/${attempt.id}`} className="btn btn-primary mt-6">
+            {t("downloadReport")}
+          </a>
+        )}
         <form action="/api/auth/logout" method="post" className="mt-6">
           <button className="btn btn-secondary btn-sm">{tc("logout")}</button>
         </form>

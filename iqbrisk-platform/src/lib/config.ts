@@ -18,6 +18,7 @@ export const config = {
     currency: "USD", // default; Stripe may charge EUR instead (same amounts)
     trialCents: 99,
     monthlyCents: 3999,
+    reportCents: 999,
     trialDays: Number(process.env.TRIAL_DAYS ?? 3),
   },
   stripe: {
@@ -25,6 +26,7 @@ export const config = {
     webhookSecret: process.env.STRIPE_WEBHOOK_SECRET ?? "",
     priceMonthly: process.env.STRIPE_PRICE_MONTHLY ?? "",
     priceTrial: process.env.STRIPE_PRICE_TRIAL ?? "",
+    priceReport: process.env.STRIPE_PRICE_REPORT ?? "",
     automaticTax: process.env.STRIPE_AUTOMATIC_TAX === "true",
   },
   auth: {

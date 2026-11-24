@@ -26,7 +26,7 @@ export default async function FakeCheckoutPage({ searchParams }: Props) {
             Simulate successful payment
           </button>
         </form>
-        <a href={quizCancelUrl()} className="mt-4 block text-center text-sm text-slate-500 underline">
+        <a href={checkout.kind === "report" ? "/upsell" : quizCancelUrl()} className="mt-4 block text-center text-sm text-slate-500 underline">
           Cancel and return to the quiz
         </a>
       </div>

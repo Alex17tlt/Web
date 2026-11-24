@@ -33,6 +33,15 @@ const trial = await ensurePrice("iqb_trial", {
   product_data: { name: "IQBrisk trial access" },
 });
 
+const report = await ensurePrice("iqb_report", {
+  currency: "usd",
+  unit_amount: 999,
+  tax_behavior: "inclusive",
+  currency_options: eur(999),
+  product_data: { name: "IQBrisk detailed report" },
+});
+
 console.log("Paste into .env.local:");
 console.log(`STRIPE_PRICE_MONTHLY=${monthly.id}`);
 console.log(`STRIPE_PRICE_TRIAL=${trial.id}`);
+console.log(`STRIPE_PRICE_REPORT=${report.id}`);

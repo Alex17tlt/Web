@@ -5,7 +5,7 @@ import { ResultModal } from "@/components/ResultModal";
 import { ScoreRing } from "@/components/ScoreRing";
 import { requireMember } from "@/lib/auth/session";
 import { buildCertificate } from "@/lib/certificate";
-import { getLatestAttempt } from "@/lib/queries";
+import { getLatestAttempt, getReportPurchase } from "@/lib/queries";
 
 type Props = { searchParams: Promise<{ welcome?: string; existing?: string }> };
 
@@ -49,6 +49,7 @@ export default async function DashboardPage({ searchParams }: Props) {
 
   if (!attempt) return <div className="card p-8 text-muted">{t("noResult")}</div>;
   const cert = await buildCertificate(user, attempt);
+  const ownsReport = !!getReportPurchase(attempt.id);
 
   return (
     <div className="space-y-8">
@@ -75,9 +76,15 @@ export default async function DashboardPage({ searchParams }: Props) {
             <Link href="/result" className="btn btn-primary">
               {t("viewCertificate")}
             </Link>
-            <a href={`/api/report/${attempt.id}`} className="btn btn-secondary">
-              {t("downloadReport")}
-            </a>
+            {ownsReport ? (
+              <a href={`/api/report/${attempt.id}`} className="btn btn-secondary">
+                {t("downloadReport")}
+              </a>
+            ) : (
+              <Link href="/upsell" className="btn btn-secondary">
+                {t("unlockReport")}
+              </Link>
+            )}
             <ResultModal
               cert={cert}
               certificateUrl={`/api/certificate/${attempt.id}`}
