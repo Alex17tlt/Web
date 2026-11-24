@@ -919,7 +919,8 @@ function bind(s){
     function clearStripe(){if(stripeCheckout&&stripeCheckout.destroy){try{stripeCheckout.destroy()}catch(e){}}stripeCheckout=null;payMounted=false;handoffUrl='';redirectUrl='';
       const w=app.querySelector('#coWallets'),p=app.querySelector('#coPay');w.classList.remove('on');w.innerHTML='';p.classList.remove('on');p.innerHTML='';
       app.querySelector('#coApple').hidden=false;app.querySelector('#coGoogle').hidden=false;app.querySelector('#coOr').hidden=false;app.querySelector('#coFields').hidden=false}
-    function mountPay(){if(payMounted||!stripeCheckout)return;app.querySelector('#coFields').hidden=true;stripeCheckout.createPaymentElement().mount('#coPay');payMounted=true;app.querySelector('#coPay').classList.add('on')}
+    // Card fields only. The quiz already has the email, so Stripe's optional contact block (email, mobile, name) stays hidden. Address fields appear only when the card network requires them.
+    function mountPay(){if(payMounted||!stripeCheckout)return;app.querySelector('#coFields').hidden=true;stripeCheckout.createPaymentElement({fields:{billingDetails:{name:'never',email:'never',phone:'never',address:'if_required'}}}).mount('#coPay');payMounted=true;app.querySelector('#coPay').classList.add('on')}
     function mountWallets(){const w=app.querySelector('#coWallets');let ex;try{ex=stripeCheckout.createExpressCheckoutElement({buttonHeight:55,paymentMethods:{applePay:'always',googlePay:'always',link:'never'}})}catch(e){ex=stripeCheckout.createExpressCheckoutElement()}
       ex.mount(w);w.classList.add('on');
       ex.on('ready',ev=>{const m=ev&&ev.availablePaymentMethods;if(m&&!m.applePay&&!m.googlePay){w.classList.remove('on');app.querySelector('#coOr').hidden=true}});
@@ -927,7 +928,7 @@ function bind(s){
     async function confirmPay(expressEvent){if(paying||!stripeCheckout)return;if(!payMounted&&!expressEvent)mountPay();
       const loaded=await stripeCheckout.loadActions();if(loaded.type==='error'){er.textContent=(loaded.error&&loaded.error.message)||CT.apiErr;return}
       paying=true;cardBtn.disabled=true;cardBtn.textContent=CT.wait;er.textContent='';
-      try{const opts={redirect:'if_required'};if(expressEvent)opts.expressCheckoutConfirmEvent=expressEvent;
+      try{const opts={redirect:'if_required'};const em=currentEmail();if(emailOk(em))opts.email=em.replace(/[<>&"]/g,'');if(expressEvent)opts.expressCheckoutConfirmEvent=expressEvent;
         const result=await loaded.actions.confirm(opts);
         if(result.type==='error'){paying=false;cardBtn.disabled=false;cardBtn.textContent=cardLabel;er.textContent=(result.error&&result.error.message)||CT.apiErr;return}
         if(result.type==='success'&&handoffUrl)window.location.href=handoffUrl}
