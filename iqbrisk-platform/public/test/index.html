@@ -340,6 +340,7 @@ html.quizfit .compact .pick{margin-bottom:8px}
 #coWallets.on{display:grid}
 #coPay{display:none;margin-bottom:12px}
 #coPay.on{display:block}
+#coFields[hidden]{display:none!important}
 .mockb{margin:0 0 10px;padding:8px 10px;border-radius:10px;background:#FFF6DB;color:#8A6A00;font-size:12.5px;font-weight:700;text-align:center}
 .errbox{margin:18px 0;padding:16px;border-radius:16px;background:#FFF1F3;border:1px solid #F7C9D2;text-align:center}.errbox p{margin:0 0 4px;color:#9B1C36;font-weight:600}
 .tz{text-align:center}
@@ -918,7 +919,7 @@ function bind(s){
     function clearStripe(){if(stripeCheckout&&stripeCheckout.destroy){try{stripeCheckout.destroy()}catch(e){}}stripeCheckout=null;payMounted=false;handoffUrl='';redirectUrl='';
       const w=app.querySelector('#coWallets'),p=app.querySelector('#coPay');w.classList.remove('on');w.innerHTML='';p.classList.remove('on');p.innerHTML='';
       app.querySelector('#coApple').hidden=false;app.querySelector('#coGoogle').hidden=false;app.querySelector('#coOr').hidden=false;app.querySelector('#coFields').hidden=false}
-    function mountPay(){if(payMounted||!stripeCheckout)return;stripeCheckout.createPaymentElement().mount('#coPay');payMounted=true;app.querySelector('#coPay').classList.add('on')}
+    function mountPay(){if(payMounted||!stripeCheckout)return;app.querySelector('#coFields').hidden=true;stripeCheckout.createPaymentElement().mount('#coPay');payMounted=true;app.querySelector('#coPay').classList.add('on')}
     function mountWallets(){const w=app.querySelector('#coWallets');let ex;try{ex=stripeCheckout.createExpressCheckoutElement({buttonHeight:55,paymentMethods:{applePay:'always',googlePay:'always',link:'never'}})}catch(e){ex=stripeCheckout.createExpressCheckoutElement()}
       ex.mount(w);w.classList.add('on');
       ex.on('ready',ev=>{const m=ev&&ev.availablePaymentMethods;if(m&&!m.applePay&&!m.googlePay){w.classList.remove('on');app.querySelector('#coOr').hidden=true}});
