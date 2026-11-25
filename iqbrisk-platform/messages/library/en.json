@@ -37,7 +37,17 @@
     "title": "Courses",
     "subtitle": "Short, practical lessons to understand and train how you think.",
     "soon": "Our first courses are being prepared and will appear here soon.",
-    "cta": "Train with brain games meanwhile"
+    "cta": "Train with brain games meanwhile",
+    "open": "Open",
+    "lessons": "{n, plural, one {# lesson} other {# lessons}}",
+    "beyondIq": {
+      "name": "Beyond IQ: Your Thinking Profile",
+      "description": "Seven lessons on how you think: personality, emotions, reasoning, and decisions. Your profile comes together in the last lesson."
+    },
+    "sharpMind": {
+      "name": "Sharp Mind Foundations",
+      "description": "Six lessons of practical memory, logic, and focus training, with an exercise in every lesson."
+    }
   },
   "tests": {
     "title": "Tests",

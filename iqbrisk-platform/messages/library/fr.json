@@ -37,7 +37,17 @@
     "title": "Cours",
     "subtitle": "De courtes leçons pratiques pour comprendre et entraîner votre façon de penser.",
     "soon": "Nos premiers cours sont en préparation et apparaîtront bientôt ici.",
-    "cta": "Entraînez-vous avec les jeux cérébraux en attendant"
+    "cta": "Entraînez-vous avec les jeux cérébraux en attendant",
+    "open": "Ouvrir",
+    "lessons": "{n, plural, one {# leçon} other {# leçons}}",
+    "beyondIq": {
+      "name": "Beyond IQ: Your Thinking Profile",
+      "description": "Sept leçons sur votre façon de penser : personnalité, émotions, raisonnement et décisions. Votre profil se construit dans la dernière leçon."
+    },
+    "sharpMind": {
+      "name": "Sharp Mind Foundations",
+      "description": "Six leçons pratiques sur la mémoire, la logique et la concentration, avec un exercice dans chaque leçon."
+    }
   },
   "tests": {
     "title": "Tests",

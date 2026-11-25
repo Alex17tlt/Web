@@ -37,7 +37,17 @@
     "title": "Corsi",
     "subtitle": "Lezioni brevi e pratiche per capire e allenare il tuo modo di pensare.",
     "soon": "Stiamo preparando i nostri primi corsi: arriveranno qui a breve.",
-    "cta": "Nel frattempo allenati con i giochi per la mente"
+    "cta": "Nel frattempo allenati con i giochi per la mente",
+    "open": "Apri",
+    "lessons": "{n, plural, one {# lezione} other {# lezioni}}",
+    "beyondIq": {
+      "name": "Beyond IQ: Your Thinking Profile",
+      "description": "Sette lezioni su come pensi: personalità, emozioni, ragionamento e decisioni. Il profilo si compone nell'ultima lezione."
+    },
+    "sharpMind": {
+      "name": "Sharp Mind Foundations",
+      "description": "Sei lezioni pratiche su memoria, logica e concentrazione, con un esercizio in ogni lezione."
+    }
   },
   "tests": {
     "title": "Test",
