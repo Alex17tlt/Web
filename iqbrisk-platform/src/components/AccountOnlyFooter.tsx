@@ -11,7 +11,7 @@ type Props = {
   terms: string;
   privacy: string;
   refund: string;
-  cancel: string;
+  cancel: string | null;
   disclaimer: string;
   siteUrl: string;
 };
@@ -61,12 +61,14 @@ export function AccountOnlyFooter({
             {refund}
           </a>
         </nav>
-        <button type="button" onClick={() => setCancelOpen(true)} className="text-muted-2 hover:text-ink md:ml-auto">
-          {cancel}
-        </button>
+        {cancel && (
+          <button type="button" onClick={() => setCancelOpen(true)} className="text-muted-2 hover:text-ink md:ml-auto">
+            {cancel}
+          </button>
+        )}
       </div>
       <p className="mx-auto max-w-6xl px-5 pb-8 text-xs text-muted-2">{disclaimer}</p>
-      {cancelOpen && <CancelIntentModal supportEmail={supportEmail} onClose={() => setCancelOpen(false)} />}
+      {cancel && cancelOpen && <CancelIntentModal supportEmail={supportEmail} onClose={() => setCancelOpen(false)} />}
     </footer>
   );
 }
