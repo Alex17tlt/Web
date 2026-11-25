@@ -20,6 +20,13 @@ export type VerifiedPayment =
 /** `priceCents` is what the member pays each month for `months`, then the regular price resumes. */
 export type RetentionOffer = { priceCents: number; months: number };
 
+/** Card label, invoice number, and statement text for a receipt inside a customer email. */
+export type PaymentSummary = {
+  card: string | null;
+  invoiceId: string;
+  statementDescriptor: string;
+};
+
 /** Result of charging the card already saved on the customer. `unavailable` means there is no card to charge. */
 export type SavedCharge =
   | { status: "paid"; providerRef: string; amountCents?: number; currency?: string }
@@ -41,6 +48,8 @@ export interface PaymentProvider {
   /** One-click charge of the card saved during the subscription checkout. */
   chargeSavedPaymentMethod(input: SavedChargeInput): Promise<SavedCharge>;
   verifyCheckout(checkout: Checkout): Promise<VerifiedPayment>;
+  /** Best-effort receipt details. Never throws; missing fields come back empty. */
+  paymentSummary(checkout: Checkout): Promise<PaymentSummary>;
   cancelAtPeriodEnd(providerSubscriptionId: string): Promise<void>;
   applyRetentionOffer(providerSubscriptionId: string, offer: RetentionOffer): Promise<void>;
   /** Hosted page where the member updates their card. */

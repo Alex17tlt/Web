@@ -47,4 +47,12 @@ export const fakeProvider: PaymentProvider = {
     console.log("[fake-payments] card update requested");
     return returnUrl;
   },
+
+  async paymentSummary(checkout) {
+    return {
+      card: "Visa •••• 4242",
+      invoiceId: checkout.id.slice(0, 8).toUpperCase(),
+      statementDescriptor: "IQBRISK",
+    };
+  },
 };

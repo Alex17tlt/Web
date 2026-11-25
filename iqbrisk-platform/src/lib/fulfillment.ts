@@ -2,14 +2,14 @@ import { eq } from "drizzle-orm";
 import { db } from "@/db";
 import { checkouts, quizAttempts, reportPurchases, subscriptions, users } from "@/db/schema";
 import { defaultAvatarFor, defaultUsernameFor } from "@/lib/avatars";
-import { sendReceiptEmail, sendReportPdfEmail, sendReportReceiptEmail, sendWelcomeEmail } from "@/lib/email";
+import { sendPackEmail, sendWelcomeEmail } from "@/lib/email";
 import { readBrainBoosterPack, PACK_FILENAME } from "@/lib/pack";
 import { getPaymentProvider } from "@/lib/payments";
 
 export type FulfillResult = { status: "not_found" } | { status: "unpaid" } | { status: "ok"; userId: string };
 
 /**
- * Turns a paid checkout into: user + subscription + linked quiz attempt + 2 emails.
+ * Turns a paid checkout into: user + subscription + linked quiz attempt + one welcome email.
  * Idempotent: the webhook and the handoff redirect can both call it safely.
  */
 export async function fulfillCheckout(checkoutId: string): Promise<FulfillResult> {
@@ -72,10 +72,8 @@ export async function fulfillCheckout(checkoutId: string): Promise<FulfillResult
   if (outcome.isNew) {
     const user = db.select().from(users).where(eq(users.id, outcome.userId)).get()!;
     const paidCheckout = db.select().from(checkouts).where(eq(checkouts.id, checkoutId)).get()!;
-    const attempt = db.select().from(quizAttempts).where(eq(quizAttempts.id, checkout.attemptId)).get()!;
     try {
-      await sendReceiptEmail(user, paidCheckout, currentPeriodEnd);
-      await sendWelcomeEmail(user, attempt);
+      await sendWelcomeEmail(user, paidCheckout, currentPeriodEnd);
     } catch (err) {
       console.error("[fulfillment] email failed", err);
     }
@@ -126,10 +124,9 @@ async function fulfillReport(checkoutId: string): Promise<FulfillResult> {
     const paidCheckout = db.select().from(checkouts).where(eq(checkouts.id, checkoutId)).get();
     if (user && paidCheckout) {
       try {
-        await sendReportReceiptEmail(user, paidCheckout);
         const pack = await readBrainBoosterPack();
-        if (pack) await sendReportPdfEmail(user, pack, PACK_FILENAME);
-        else console.error("[fulfillment] Brain Booster Pack file missing; receipt sent without the file");
+        if (!pack) console.error("[fulfillment] Brain Booster Pack file missing; email sent without the file");
+        await sendPackEmail(user, paidCheckout, pack ? { filename: PACK_FILENAME, content: pack } : null);
       } catch (err) {
         console.error("[fulfillment] report email failed", err);
       }

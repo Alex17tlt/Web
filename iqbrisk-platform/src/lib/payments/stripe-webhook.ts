@@ -140,7 +140,7 @@ type InvoiceShape = {
 
 async function onInvoice(invoice: Stripe.Invoice, kind: "paid" | "failed") {
   const inv = invoice as unknown as InvoiceShape;
-  // Only monthly charges; the first $0.99 invoice is covered by our receipt at fulfillment
+  // Only monthly charges; the trial charge is covered by the welcome email at fulfillment
   if (inv.billing_reason !== "subscription_cycle") return;
 
   const subId = idOf(inv.subscription ?? inv.parent?.subscription_details?.subscription ?? null);

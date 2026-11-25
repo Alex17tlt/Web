@@ -80,36 +80,59 @@
   "email": {
     "greeting": "Ciao {name},",
     "footer": "Domande? Scrivici a {email}.",
-    "receipt": {
-      "subject": "La tua ricevuta IQBrisk",
-      "intro": "Grazie per il pagamento. Ecco i dettagli della ricevuta:",
-      "item": "Prova IQBrisk ({days} giorni)",
-      "amount": "Importo pagato",
-      "date": "Data",
-      "order": "ID ordine",
-      "renewal": "Al termine della prova, il tuo abbonamento si rinnoverà automaticamente a {price} al mese a partire dal {date}, fino alla disdetta. Puoi disdire in qualsiasi momento dalla pagina del tuo account."
-    },
-    "reportReceipt": {
-      "subject": "La tua ricevuta del Brain Booster Pack IQBrisk",
-      "intro": "Grazie per il pagamento. Ecco i dettagli della ricevuta:",
-      "item": "IQBrisk Brain Booster Pack",
-      "amount": "Importo pagato",
-      "date": "Data",
-      "order": "ID ordine",
-      "note": "È un acquisto una tantum. Non modifica il tuo abbonamento mensile."
-    },
-    "reportDelivery": {
-      "subject": "Il tuo Brain Booster Pack IQBrisk",
-      "intro": "Il tuo Brain Booster Pack è allegato a questa email.",
-      "body": "Puoi anche scaricarlo in qualsiasi momento dalla tua dashboard IQBrisk.",
-      "cta": "Apri la mia dashboard"
-    },
+    "cardFallback": "Carta",
     "welcome": {
-      "subject": "Il tuo risultato QI è pronto",
-      "intro": "Ti diamo il benvenuto su IQBrisk! Il tuo punteggio QI è:",
-      "body": "Il tuo profilo cognitivo, il certificato, i corsi e i giochi per la mente ti aspettano sulla piattaforma.",
-      "cta": "Apri la mia piattaforma IQBrisk",
-      "linkNote": "Questo link personale ti fa accedere automaticamente ed è valido per 30 giorni. Dopo, accedi su {url} con il tuo indirizzo email."
+      "subject": "I tuoi risultati IQBrisk sono pronti",
+      "preheader": "Guarda il tuo punteggio QI, ottieni il certificato e inizia il tuo piano di allenamento personale.",
+      "greeting": "Ciao,",
+      "intro": "Hai completato il test QI. Ora guarda com'è andata e metti i risultati al lavoro. I risultati completi, il certificato QI personale e il piano di allenamento per la mente sono pronti nel tuo account IQBrisk.",
+      "cta": "Vedi i miei risultati QI",
+      "planLead": "Con il tuo piano IQBrisk puoi:",
+      "benefits": {
+        "resultsTitle": "Esplorare i risultati.",
+        "results": "Rivedi tutti i risultati del test QI e accedi al tuo certificato personale.",
+        "practiceTitle": "Allenare una capacità diversa ogni giorno.",
+        "practice": "Gioca a partite brevi che mettono alla prova memoria, logica e concentrazione.",
+        "progressTitle": "Vedere i tuoi progressi.",
+        "progress": "Segui i punteggi dei giochi nel tempo e scopri in quali esercizi stai migliorando."
+      },
+      "nudge": "Hai 10 minuti oggi? Prova la tua prima sessione di allenamento e crea una base da confrontare con i punteggi futuri.",
+      "summaryTitle": "Riepilogo dell'ordine",
+      "trial": "Prova",
+      "trialValue": "{days} giorni",
+      "paidToday": "Pagato oggi",
+      "method": "Metodo di pagamento",
+      "invoice": "Fattura n.",
+      "renewal": "Il tuo abbonamento si rinnoverà automaticamente a {price} al {period} a partire dal {date}. Puoi gestire o annullare l'abbonamento nel tuo account IQBrisk prima di quella data per evitare l'addebito.",
+      "period": "mese",
+      "questions": "Se hai domande sui tuoi risultati, sul piano o sulla fatturazione, scrivici a {email}.",
+      "signoff": "Ci vediamo all'allenamento,",
+      "team": "Il team IQBrisk"
+    },
+    "pack": {
+      "subject": "Il tuo Brain Boost Pack IQBrisk è pronto",
+      "preheader": "Scopri i tuoi punti di forza cognitivi, scarica il certificato QI e accedi in anteprima ai nuovi giochi.",
+      "greeting": "Ciao,",
+      "intro": "Il tuo Brain Boost Pack IQBrisk è attivo. Guarda più da vicino le capacità dietro il tuo punteggio QI e prova nuove sfide appena saranno disponibili.",
+      "benefits": {
+        "analysisTitle": "Report di analisi esteso.",
+        "analysis": "Vedi come sei andato nelle diverse capacità cognitive e scopri dove hai ottenuto il punteggio più alto.",
+        "certificateTitle": "Certificato QI personalizzato.",
+        "certificate": "Scarica un certificato con il tuo nome, da conservare o condividere.",
+        "gamesTitle": "Accesso anticipato ai nuovi giochi.",
+        "games": "Sii tra i primi a giocare alle nuove sfide IQBrisk."
+      },
+      "cta": "Esplora il mio report QI",
+      "receiptTitle": "La tua ricevuta",
+      "purchase": "Acquisto",
+      "item": "IQBrisk Brain Boost Pack",
+      "amount": "Importo pagato",
+      "date": "Data di pagamento",
+      "method": "Metodo di pagamento",
+      "invoice": "Fattura n.",
+      "note": "Brain Boost Pack è un acquisto una tantum, senza rinnovo automatico. L'addebito comparirà sull'estratto conto come {descriptor}.",
+      "signoff": "Grazie,",
+      "team": "Il team IQBrisk"
     },
     "login": {
       "subject": "Il tuo link di accesso a IQBrisk",

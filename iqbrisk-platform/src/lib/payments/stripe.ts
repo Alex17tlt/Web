@@ -2,7 +2,7 @@ import Stripe from "stripe";
 import { translatorFor } from "@/i18n/translator";
 import { config } from "@/lib/config";
 import type { Checkout } from "@/db/schema";
-import type { PaymentProvider, SavedCharge, SavedChargeInput, VerifiedPayment } from "./index";
+import type { PaymentProvider, PaymentSummary, SavedCharge, SavedChargeInput, VerifiedPayment } from "./index";
 
 let client: Stripe | null = null;
 
@@ -289,6 +289,123 @@ async function verifyReportInvoice(invoiceId: string): Promise<VerifiedPayment> 
   };
 }
 
+const CARD_BRANDS: Record<string, string> = {
+  visa: "Visa",
+  mastercard: "Mastercard",
+  amex: "American Express",
+  discover: "Discover",
+  diners: "Diners Club",
+  jcb: "JCB",
+  unionpay: "UnionPay",
+};
+
+const STATEMENT_FALLBACK = "IQBRISK";
+
+function fallbackSummary(checkout: Checkout): PaymentSummary {
+  return { card: null, invoiceId: checkout.id.slice(0, 8).toUpperCase(), statementDescriptor: STATEMENT_FALLBACK };
+}
+
+function cardBrand(brand: string | null | undefined) {
+  if (!brand) return "Card";
+  return CARD_BRANDS[brand] ?? brand.charAt(0).toUpperCase() + brand.slice(1);
+}
+
+function labelCard(card: { brand?: string | null; last4?: string | null; wallet?: { type?: string | null } | null } | null | undefined) {
+  if (!card || (!card.brand && !card.last4)) return null;
+  const brand = cardBrand(card.brand);
+  const labeled = card.last4 ? `${brand} •••• ${card.last4}` : brand;
+  if (card.wallet?.type === "apple_pay") return card.last4 ? `Apple Pay · ${labeled}` : "Apple Pay";
+  if (card.wallet?.type === "google_pay") return card.last4 ? `Google Pay · ${labeled}` : "Google Pay";
+  return labeled;
+}
+
+function labelFromMethod(pm: Stripe.PaymentMethod | string | null | undefined) {
+  if (!pm || typeof pm === "string" || !pm.card) return null;
+  return labelCard(pm.card);
+}
+
+function labelFromCharge(charge: Stripe.Charge | string | null | undefined) {
+  if (!charge || typeof charge === "string") return null;
+  return labelCard(charge.payment_method_details?.card);
+}
+
+function descriptorOf(charge: Stripe.Charge | string | null | undefined) {
+  if (!charge || typeof charge === "string") return null;
+  return charge.calculated_statement_descriptor?.trim() || null;
+}
+
+async function cardLabel(pm: Stripe.PaymentMethod | string | null | undefined) {
+  const direct = labelFromMethod(pm);
+  if (direct) return direct;
+  if (typeof pm !== "string") return null;
+  const loaded = await stripe().paymentMethods.retrieve(pm);
+  return labelFromMethod(loaded);
+}
+
+async function resolveInvoiceNumber(invoice: Stripe.Invoice | string | null | undefined, fallback: string) {
+  if (!invoice) return fallback;
+  const loaded = typeof invoice === "string" ? await stripe().invoices.retrieve(invoice) : invoice;
+  return loaded.number || loaded.id || fallback;
+}
+
+async function summaryFromIntent(paymentIntentId: string, fallback: PaymentSummary): Promise<PaymentSummary> {
+  const pi = await stripe().paymentIntents.retrieve(paymentIntentId, { expand: ["payment_method", "latest_charge"] });
+  const charge = pi.latest_charge;
+  const card = labelFromMethod(pi.payment_method) ?? labelFromCharge(charge) ?? (await cardLabel(typeof pi.payment_method === "string" ? pi.payment_method : null));
+  const chargeInvoice = charge && typeof charge !== "string" ? (charge as { invoice?: string | Stripe.Invoice | null }).invoice : null;
+  return {
+    card: card ?? fallback.card,
+    invoiceId: await resolveInvoiceNumber(chargeInvoice, fallback.invoiceId),
+    statementDescriptor: descriptorOf(charge) ?? fallback.statementDescriptor,
+  };
+}
+
+async function summaryFromInvoice(invoiceId: string, fallback: PaymentSummary): Promise<PaymentSummary> {
+  const invoice = await stripe().invoices.retrieve(invoiceId, { expand: ["payments.data.payment.payment_intent"] });
+  const piId = invoicePaymentIntentId(invoice);
+  const fromIntent = piId ? await summaryFromIntent(piId, fallback) : fallback;
+  return { ...fromIntent, invoiceId: invoice.number || invoice.id || fallback.invoiceId };
+}
+
+async function subscriptionSummary(checkout: Checkout): Promise<PaymentSummary> {
+  const fallback = fallbackSummary(checkout);
+  if (!checkout.providerRef) return fallback;
+  const session = await stripe().checkout.sessions.retrieve(checkout.providerRef, {
+    expand: ["invoice", "subscription.default_payment_method"],
+  });
+  const sub = session.subscription;
+  const pm = sub && typeof sub !== "string" ? sub.default_payment_method : null;
+  return {
+    card: await cardLabel(pm),
+    invoiceId: await resolveInvoiceNumber(session.invoice, fallback.invoiceId),
+    statementDescriptor: fallback.statementDescriptor,
+  };
+}
+
+async function reportSummary(checkout: Checkout): Promise<PaymentSummary> {
+  const fallback = fallbackSummary(checkout);
+  if (!checkout.providerRef) return fallback;
+  const ref = checkout.providerRef;
+  if (ref.startsWith("pi_")) return summaryFromIntent(ref, fallback);
+  if (ref.startsWith("in_")) return summaryFromInvoice(ref, fallback);
+  const session = await stripe().checkout.sessions.retrieve(ref, {
+    expand: ["invoice", "payment_intent.payment_method", "payment_intent.latest_charge"],
+  });
+  const pi = session.payment_intent;
+  if (pi && typeof pi !== "string") {
+    const charge = pi.latest_charge;
+    const card = labelFromMethod(pi.payment_method) ?? labelFromCharge(charge);
+    return {
+      card: card ?? (await cardLabel(typeof pi.payment_method === "string" ? pi.payment_method : null)) ?? fallback.card,
+      invoiceId: await resolveInvoiceNumber(session.invoice, fallback.invoiceId),
+      statementDescriptor: descriptorOf(charge) ?? fallback.statementDescriptor,
+    };
+  }
+  const invoiceId = await resolveInvoiceNumber(session.invoice, fallback.invoiceId);
+  if (typeof pi === "string") return summaryFromIntent(pi, { ...fallback, invoiceId });
+  return { ...fallback, invoiceId };
+}
+
 export const stripeProvider: PaymentProvider = {
   name: "stripe",
 
@@ -407,5 +524,14 @@ export const stripeProvider: PaymentProvider = {
       flow_data: { type: "payment_method_update" },
     });
     return portal.url;
+  },
+
+  async paymentSummary(checkout) {
+    try {
+      return checkout.kind === "report" ? await reportSummary(checkout) : await subscriptionSummary(checkout);
+    } catch (err) {
+      console.error("[stripe] payment summary failed", err);
+      return fallbackSummary(checkout);
+    }
   },
 };

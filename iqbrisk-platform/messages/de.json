@@ -80,36 +80,59 @@
   "email": {
     "greeting": "Hallo {name},",
     "footer": "Fragen? Schreib uns an {email}.",
-    "receipt": {
-      "subject": "Dein IQBrisk-Zahlungsbeleg",
-      "intro": "Vielen Dank für deine Zahlung. Hier sind die Details:",
-      "item": "IQBrisk-Testphase ({days} Tage)",
-      "amount": "Bezahlter Betrag",
-      "date": "Datum",
-      "order": "Bestellnummer",
-      "renewal": "Nach der Testphase verlängert sich dein Abonnement automatisch ab dem {date} zum Preis von {price} pro Monat, bis du kündigst. Du kannst jederzeit in deinem Konto kündigen."
-    },
-    "reportReceipt": {
-      "subject": "Dein Beleg für das IQBrisk Brain Booster Pack",
-      "intro": "Vielen Dank für deine Zahlung. Hier sind die Details:",
-      "item": "IQBrisk Brain Booster Pack",
-      "amount": "Bezahlter Betrag",
-      "date": "Datum",
-      "order": "Bestellnummer",
-      "note": "Das ist ein einmaliger Kauf. Deine monatliche Mitgliedschaft ändert sich dadurch nicht."
-    },
-    "reportDelivery": {
-      "subject": "Dein IQBrisk Brain Booster Pack",
-      "intro": "Dein Brain Booster Pack ist dieser E-Mail angehängt.",
-      "body": "Du kannst es jederzeit in deiner IQBrisk-Übersicht herunterladen.",
-      "cta": "Meine Übersicht öffnen"
-    },
+    "cardFallback": "Karte",
     "welcome": {
-      "subject": "Dein IQ-Ergebnis ist da",
-      "intro": "Willkommen bei IQBrisk! Dein IQ-Testergebnis:",
-      "body": "Dein kognitives Profil, dein Zertifikat, Kurse und Denkspiele warten auf der Plattform auf dich.",
-      "cta": "Meine IQBrisk-Plattform öffnen",
-      "linkNote": "Dieser persönliche Link meldet dich automatisch an und ist 30 Tage gültig. Danach kannst du dich unter {url} mit deiner E-Mail-Adresse anmelden."
+      "subject": "Deine IQBrisk-Ergebnisse sind da",
+      "preheader": "Sieh dir deinen IQ-Wert an, hol dir dein Zertifikat und starte deinen persönlichen Trainingsplan.",
+      "greeting": "Hallo,",
+      "intro": "Du hast den IQ-Test abgeschlossen. Sieh dir jetzt an, wie du abgeschnitten hast, und setze deine Ergebnisse um. Deine vollständigen Ergebnisse, dein persönliches IQ-Zertifikat und dein Gehirntrainingsplan liegen in deinem IQBrisk-Konto bereit.",
+      "cta": "Meine IQ-Ergebnisse ansehen",
+      "planLead": "Mit deinem IQBrisk-Plan kannst du:",
+      "benefits": {
+        "resultsTitle": "Ergebnisse entdecken.",
+        "results": "Sieh dir deine vollständigen IQ-Testergebnisse an und öffne dein persönliches Zertifikat.",
+        "practiceTitle": "Jeden Tag eine andere Fähigkeit üben.",
+        "practice": "Spiele kurze Spiele, die dein Gedächtnis, dein logisches Denken und deinen Fokus fordern.",
+        "progressTitle": "Deinen Fortschritt sehen.",
+        "progress": "Verfolge deine Spielergebnisse und sieh, bei welchen Übungen du besser wirst."
+      },
+      "nudge": "Hast du heute 10 Minuten? Starte deine erste Trainingseinheit und schaffe eine Vergleichsbasis für spätere Ergebnisse.",
+      "summaryTitle": "Deine Bestellübersicht",
+      "trial": "Testphase",
+      "trialValue": "{days} Tage",
+      "paidToday": "Heute bezahlt",
+      "method": "Zahlungsmethode",
+      "invoice": "Rechnung Nr.",
+      "renewal": "Dein Abonnement verlängert sich automatisch am {date} zum Preis von {price} pro {period}. Du kannst dein Abonnement vor diesem Datum in deinem IQBrisk-Konto verwalten oder kündigen, damit keine Verlängerung abgebucht wird.",
+      "period": "Monat",
+      "questions": "Wenn du Fragen zu deinen Ergebnissen, deinem Plan oder zur Abrechnung hast, schreib uns an {email}.",
+      "signoff": "Bis zum Training,",
+      "team": "Das IQBrisk-Team"
+    },
+    "pack": {
+      "subject": "Dein IQBrisk Brain Boost Pack ist da",
+      "preheader": "Entdecke deine kognitiven Stärken, lade dein IQ-Zertifikat herunter und erhalte frühen Zugang zu neuen Spielen.",
+      "greeting": "Hallo,",
+      "intro": "Dein IQBrisk Brain Boost Pack ist aktiv. Sieh dir die Fähigkeiten hinter deinem IQ-Wert genauer an und probiere neue Herausforderungen, sobald sie verfügbar sind.",
+      "benefits": {
+        "analysisTitle": "Erweiterter Analysebericht.",
+        "analysis": "Sieh, wie du bei den einzelnen kognitiven Fähigkeiten abgeschnitten hast, und entdecke, wo du am höchsten punktest.",
+        "certificateTitle": "Persönliches IQ-Zertifikat.",
+        "certificate": "Lade ein Zertifikat mit deinem Namen herunter, zum Behalten oder Teilen.",
+        "gamesTitle": "Früher Zugang zu neuen Spielen.",
+        "games": "Gehöre zu den Ersten, die neue IQBrisk-Herausforderungen spielen."
+      },
+      "cta": "Meinen IQ-Bericht ansehen",
+      "receiptTitle": "Dein Beleg",
+      "purchase": "Kauf",
+      "item": "IQBrisk Brain Boost Pack",
+      "amount": "Bezahlter Betrag",
+      "date": "Zahlungsdatum",
+      "method": "Zahlungsmethode",
+      "invoice": "Rechnung Nr.",
+      "note": "Das Brain Boost Pack ist ein einmaliger Kauf ohne automatische Verlängerung. Die Abbuchung erscheint auf deiner Abrechnung als {descriptor}.",
+      "signoff": "Danke,",
+      "team": "Das IQBrisk-Team"
     },
     "login": {
       "subject": "Dein IQBrisk-Anmeldelink",

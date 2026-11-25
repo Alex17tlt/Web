@@ -931,9 +931,12 @@ function bind(s){
     let stripeCheckout=null,sessionEmail='',handoffUrl='',redirectUrl='',starting=null,pendingEmail='',paying=false,payMounted=false,gen=0;
     const currentEmail=()=>{const editing=ce.querySelector('#em4');return (editing?editing.value:st.email||'').trim()};
     function loadStripeJs(){if(window.Stripe)return Promise.resolve();return new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://js.stripe.com/clover/stripe.js';s.onload=()=>res();s.onerror=()=>rej(new Error('stripe'));document.head.appendChild(s)})}
+    function walletChoice(){const ua=navigator.userAgent||'';const iOS=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);const android=/Android/i.test(ua);
+      if(iOS&&!android)return{applePay:'always',googlePay:'never'};if(android)return{applePay:'never',googlePay:'always'};return{applePay:'always',googlePay:'always'}}
+    function applyWalletPlaceholders(){const m=walletChoice();app.querySelector('#coApple').hidden=m.applePay==='never';app.querySelector('#coGoogle').hidden=m.googlePay==='never';app.querySelector('#coOr').hidden=m.applePay==='never'&&m.googlePay==='never'}
     function clearStripe(){if(stripeCheckout&&stripeCheckout.destroy){try{stripeCheckout.destroy()}catch(e){}}stripeCheckout=null;payMounted=false;handoffUrl='';redirectUrl='';
       const w=app.querySelector('#coWallets'),p=app.querySelector('#coPay');w.classList.remove('on');w.innerHTML='';p.classList.remove('on');p.innerHTML='';
-      app.querySelector('#coApple').hidden=false;app.querySelector('#coGoogle').hidden=false;app.querySelector('#coOr').hidden=false;app.querySelector('#coFields').hidden=false}
+      applyWalletPlaceholders();app.querySelector('#coFields').hidden=false}
     // Card fields only. The quiz already has the email, so Stripe's optional contact block (email, mobile, name) stays hidden. Address fields appear only when the card network requires them.
     // Temporary: the red line shows the provider's own message, code, and the step that failed.
     function payMessage(err){const parts=[];const add=v=>{const s=v==null?'':String(v);if(s&&parts.indexOf(s)<0)parts.push(s)};
@@ -949,7 +952,7 @@ function bind(s){
       el.on('loaderror',ev=>showPayError('element',ev&&(ev.error||ev)));
       el.mount('#coPay');payMounted=true;app.querySelector('#coPay').classList.add('on')}
     function showCardFields(){app.querySelector('#cocard').classList.add('open');requestAnimationFrame(()=>requestAnimationFrame(mountPay))}
-    function mountWallets(){const w=app.querySelector('#coWallets');try{let ex;try{ex=stripeCheckout.createExpressCheckoutElement({buttonHeight:55,paymentMethods:{applePay:'always',googlePay:'always',link:'never'}})}catch(e){ex=stripeCheckout.createExpressCheckoutElement()}
+    function mountWallets(){const w=app.querySelector('#coWallets');try{let ex;try{ex=stripeCheckout.createExpressCheckoutElement({buttonHeight:55,paymentMethods:Object.assign({link:'never'},walletChoice())})}catch(e){ex=stripeCheckout.createExpressCheckoutElement()}
       ex.mount(w);w.classList.add('on');
       ex.on('ready',ev=>{const m=ev&&ev.availablePaymentMethods;if(m&&!m.applePay&&!m.googlePay){w.classList.remove('on');app.querySelector('#coOr').hidden=true}});
       ex.on('confirm',event=>confirmPay(event))}catch(e){showPayError('wallets',e);w.classList.remove('on');app.querySelector('#coOr').hidden=true}}

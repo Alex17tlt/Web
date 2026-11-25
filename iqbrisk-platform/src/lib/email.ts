@@ -1,10 +1,11 @@
 import { createTranslator } from "next-intl";
-import type { Checkout, QuizAttempt, Subscription, User } from "@/db/schema";
+import type { Checkout, Subscription, User } from "@/db/schema";
 import { DEFAULT_LOCALE, normalizeLocale } from "@/i18n/locales";
 import { loadMessages } from "@/i18n/messages";
 import { signToken } from "@/lib/auth/tokens";
 import { appUrl, config } from "@/lib/config";
 import { formatDate, formatMoney } from "@/lib/format";
+import { getPaymentProvider } from "@/lib/payments";
 
 const BRAND = "#315cff";
 
@@ -22,15 +23,20 @@ function formatDateTime(date: Date, locale: string) {
 const esc = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
-function layout(content: string, footer: string) {
+function layout(content: string, footer: string, preview = "") {
+  const hidden = preview
+    ? `<div style="display:none;max-height:0;overflow:hidden;mso-hide:all;font-size:1px;line-height:1px;color:#f7f9fd">${esc(preview)}&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;</div>`
+    : "";
+  const foot = footer ? `<p style="font-size:12px;color:#7a8797;margin-top:16px">${footer}</p>` : "";
   return `<!doctype html><html><body style="margin:0;background:#f7f9fd;font-family:Inter,Arial,Helvetica,sans-serif;color:#101827">
+${hidden}
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:32px 16px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border:1px solid #e6edf8;border-radius:20px">
 <tr><td style="padding:32px;font-size:15px;line-height:1.6">
 <div style="font-size:20px;font-weight:800;color:${BRAND};margin-bottom:24px">IQBrisk</div>
 ${content}
 </td></tr></table>
-<p style="font-size:12px;color:#7a8797;margin-top:16px">${footer}</p>
+${foot}
 </td></tr></table></body></html>`;
 }
 
@@ -49,6 +55,18 @@ function table(rows: [string, string][]) {
 }
 
 const small = (s: string) => `<p style="font-size:13px;color:#5e6b7d">${esc(s)}</p>`;
+const feature = (title: string, body: string) => `<p style="margin:0 0 12px"><strong>${esc(title)}</strong> ${esc(body)}</p>`;
+const heading = (text: string) => `<p style="font-weight:800;margin:28px 0 8px">${esc(text)}</p>`;
+const signoff = (line: string, team: string) => `<p style="margin-top:28px">${esc(line)}<br>${esc(team)}</p>`;
+
+async function paymentFacts(checkout: Checkout) {
+  try {
+    return await getPaymentProvider(checkout.provider).paymentSummary(checkout);
+  } catch (err) {
+    console.error("[email] payment summary failed", err);
+    return { card: null as string | null, invoiceId: checkout.id.slice(0, 8).toUpperCase(), statementDescriptor: "IQBRISK" };
+  }
+}
 
 type Attachment = { filename: string; content: Uint8Array };
 
@@ -76,76 +94,117 @@ async function sendEmail(to: string, subject: string, html: string, text: string
   if (!res.ok) throw new Error(`Resend error ${res.status}: ${await res.text()}`);
 }
 
-export async function sendReceiptEmail(user: User, checkout: Checkout, renewalDate: Date) {
+/** After the quiz: one email with the score withheld, a sign-in button, and the trial receipt. */
+export async function sendWelcomeEmail(user: User, checkout: Checkout, trialEnds: Date) {
   const { locale, t } = await translator(user.locale);
-  const amount = formatMoney(checkout.amountCents, checkout.currency, locale);
+  const facts = await paymentFacts(checkout);
+  const token = await signToken(user.id, user.tokenVersion, "login", config.auth.welcomeLinkTtl);
+  const link = appUrl(`/api/auth/enter?token=${encodeURIComponent(token)}`);
+  const paid = formatMoney(checkout.amountCents, checkout.currency, locale);
   const price = formatMoney(config.pricing.monthlyCents, checkout.currency, locale);
-  const greeting = t("email.greeting", { name: user.username });
-  const footer = t("email.footer", { email: config.supportEmail });
-  const renewal = t("email.receipt.renewal", { price, date: formatDate(renewalDate, locale) });
+  const when = formatDate(trialEnds, locale);
+  const greeting = t("email.welcome.greeting");
+  const intro = t("email.welcome.intro");
+  const cta = t("email.welcome.cta");
+  const plan = t("email.welcome.planLead");
+  const results = [t("email.welcome.benefits.resultsTitle"), t("email.welcome.benefits.results")] as const;
+  const practice = [t("email.welcome.benefits.practiceTitle"), t("email.welcome.benefits.practice")] as const;
+  const progress = [t("email.welcome.benefits.progressTitle"), t("email.welcome.benefits.progress")] as const;
+  const nudge = t("email.welcome.nudge");
+  const summary = t("email.welcome.summaryTitle");
+  const renewal = t("email.welcome.renewal", { price, period: t("email.welcome.period"), date: when });
+  const questions = t("email.welcome.questions", { email: config.supportEmail });
+  const closing = t("email.welcome.signoff");
+  const team = t("email.welcome.team");
   const rows: [string, string][] = [
-    [t("email.receipt.item", { days: config.pricing.trialDays }), amount],
-    [t("email.receipt.amount"), amount],
-    [t("email.receipt.date"), formatDate(new Date(), locale)],
-    [t("email.receipt.order"), checkout.id],
+    [t("email.welcome.trial"), t("email.welcome.trialValue", { days: config.pricing.trialDays })],
+    [t("email.welcome.paidToday"), paid],
+    [t("email.welcome.method"), facts.card ?? t("email.cardFallback")],
+    [t("email.welcome.invoice"), facts.invoiceId],
   ];
-
-  const html = layout(`<p>${esc(greeting)}</p><p>${esc(t("email.receipt.intro"))}</p>${table(rows)}${small(renewal)}`, esc(footer));
-  const text = [greeting, "", t("email.receipt.intro"), ...rows.map(([k, v]) => `${k}: ${v}`), "", renewal, "", footer].join("\n");
-  await sendEmail(user.email, t("email.receipt.subject"), html, text);
-}
-
-/** One-time upsell receipt. No renewal line: the report does not change the membership. */
-export async function sendReportReceiptEmail(user: User, checkout: Checkout) {
-  const { locale, t } = await translator(user.locale);
-  const amount = formatMoney(checkout.amountCents, checkout.currency, locale);
-  const greeting = t("email.greeting", { name: user.username });
-  const footer = t("email.footer", { email: config.supportEmail });
-  const note = t("email.reportReceipt.note");
-  const rows: [string, string][] = [
-    [t("email.reportReceipt.item"), amount],
-    [t("email.reportReceipt.amount"), amount],
-    [t("email.reportReceipt.date"), formatDate(new Date(), locale)],
-    [t("email.reportReceipt.order"), checkout.id],
-  ];
-
-  const html = layout(`<p>${esc(greeting)}</p><p>${esc(t("email.reportReceipt.intro"))}</p>${table(rows)}${small(note)}`, esc(footer));
-  const text = [greeting, "", t("email.reportReceipt.intro"), ...rows.map(([k, v]) => `${k}: ${v}`), "", note, "", footer].join("\n");
-  await sendEmail(user.email, t("email.reportReceipt.subject"), html, text);
-}
-
-/** The Brain Booster Pack file, attached. A sign-in link opens the dashboard copy as well. */
-export async function sendReportPdfEmail(user: User, pdf: Uint8Array, filename: string) {
-  const { t } = await translator(user.locale);
-  const token = await signToken(user.id, user.tokenVersion, "login", config.auth.welcomeLinkTtl);
-  const link = appUrl(`/api/auth/enter?token=${encodeURIComponent(token)}`);
-  const greeting = t("email.greeting", { name: user.username });
-  const footer = t("email.footer", { email: config.supportEmail });
-  const intro = t("email.reportDelivery.intro");
-  const body = t("email.reportDelivery.body");
-  const cta = t("email.reportDelivery.cta");
-
-  const html = layout(`<p>${esc(greeting)}</p><p>${esc(intro)}</p><p>${esc(body)}</p>${button(link, cta)}`, esc(footer));
-  const text = [greeting, "", intro, "", body, "", `${cta}: ${link}`, "", footer].join("\n");
-  await sendEmail(user.email, t("email.reportDelivery.subject"), html, text, [{ filename, content: pdf }]);
-}
-
-export async function sendWelcomeEmail(user: User, attempt: QuizAttempt) {
-  const { t } = await translator(user.locale);
-  const token = await signToken(user.id, user.tokenVersion, "login", config.auth.welcomeLinkTtl);
-  const link = appUrl(`/api/auth/enter?token=${encodeURIComponent(token)}`);
-  const greeting = t("email.greeting", { name: user.username });
-  const note = t("email.welcome.linkNote", { url: appUrl("/login") });
-  const footer = t("email.footer", { email: config.supportEmail });
 
   const html = layout(
-    `<p>${esc(greeting)}</p><p>${esc(t("email.welcome.intro"))}</p>
-<div style="font-size:56px;font-weight:800;color:${BRAND};margin:8px 0 16px">${attempt.iqScore}</div>
-<p>${esc(t("email.welcome.body"))}</p>${button(link, t("email.welcome.cta"))}${small(note)}`,
-    esc(footer),
+    `<p>${esc(greeting)}</p><p>${esc(intro)}</p>${button(link, cta)}<p>${esc(plan)}</p>${feature(...results)}${feature(...practice)}${feature(...progress)}<p>${esc(nudge)}</p>${heading(summary)}${table(rows)}<p>${esc(renewal)}</p><p>${esc(questions)}</p>${signoff(closing, team)}`,
+    "",
+    t("email.welcome.preheader"),
   );
-  const text = [greeting, "", t("email.welcome.intro"), String(attempt.iqScore), "", t("email.welcome.body"), "", `${t("email.welcome.cta")}: ${link}`, "", note, "", footer].join("\n");
+  const text = [
+    greeting,
+    "",
+    intro,
+    "",
+    `${cta}: ${link}`,
+    "",
+    plan,
+    `- ${results.join(" ")}`,
+    `- ${practice.join(" ")}`,
+    `- ${progress.join(" ")}`,
+    "",
+    nudge,
+    "",
+    summary,
+    ...rows.map(([k, v]) => `${k}: ${v}`),
+    "",
+    renewal,
+    "",
+    questions,
+    "",
+    closing,
+    team,
+  ].join("\n");
   await sendEmail(user.email, t("email.welcome.subject"), html, text);
+}
+
+/** One-time Brain Boost Pack email. The file is attached when we have it; the receipt is always in the body. */
+export async function sendPackEmail(user: User, checkout: Checkout, attachment: { filename: string; content: Uint8Array } | null) {
+  const { locale, t } = await translator(user.locale);
+  const facts = await paymentFacts(checkout);
+  const token = await signToken(user.id, user.tokenVersion, "login", config.auth.welcomeLinkTtl);
+  const link = appUrl(`/api/auth/enter?token=${encodeURIComponent(token)}`);
+  const paid = formatMoney(checkout.amountCents, checkout.currency, locale);
+  const paidOn = formatDate(checkout.fulfilledAt ?? new Date(), locale);
+  const greeting = t("email.pack.greeting");
+  const intro = t("email.pack.intro");
+  const cta = t("email.pack.cta");
+  const analysis = [t("email.pack.benefits.analysisTitle"), t("email.pack.benefits.analysis")] as const;
+  const certificate = [t("email.pack.benefits.certificateTitle"), t("email.pack.benefits.certificate")] as const;
+  const games = [t("email.pack.benefits.gamesTitle"), t("email.pack.benefits.games")] as const;
+  const receipt = t("email.pack.receiptTitle");
+  const note = t("email.pack.note", { descriptor: facts.statementDescriptor });
+  const closing = t("email.pack.signoff");
+  const team = t("email.pack.team");
+  const rows: [string, string][] = [
+    [t("email.pack.purchase"), t("email.pack.item")],
+    [t("email.pack.amount"), paid],
+    [t("email.pack.date"), paidOn],
+    [t("email.pack.method"), facts.card ?? t("email.cardFallback")],
+    [t("email.pack.invoice"), facts.invoiceId],
+  ];
+
+  const html = layout(
+    `<p>${esc(greeting)}</p><p>${esc(intro)}</p>${feature(...analysis)}${feature(...certificate)}${feature(...games)}${button(link, cta)}${heading(receipt)}${table(rows)}<p>${esc(note)}</p>${signoff(closing, team)}`,
+    "",
+    t("email.pack.preheader"),
+  );
+  const text = [
+    greeting,
+    "",
+    intro,
+    `- ${analysis.join(" ")}`,
+    `- ${certificate.join(" ")}`,
+    `- ${games.join(" ")}`,
+    "",
+    `${cta}: ${link}`,
+    "",
+    receipt,
+    ...rows.map(([k, v]) => `${k}: ${v}`),
+    "",
+    note,
+    "",
+    closing,
+    team,
+  ].join("\n");
+  await sendEmail(user.email, t("email.pack.subject"), html, text, attachment ? [attachment] : []);
 }
 
 /** Sign-in email: 6-digit code (primary) + 1-hour magic link (fallback). */

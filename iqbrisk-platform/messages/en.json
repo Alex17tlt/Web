@@ -80,36 +80,59 @@
   "email": {
     "greeting": "Hi {name},",
     "footer": "Questions? Contact us at {email}.",
-    "receipt": {
-      "subject": "Your IQBrisk receipt",
-      "intro": "Thank you for your payment. Here are your receipt details:",
-      "item": "IQBrisk trial ({days} days)",
-      "amount": "Amount paid",
-      "date": "Date",
-      "order": "Order ID",
-      "renewal": "After your trial, your subscription renews automatically at {price} per month starting {date}, until you cancel. You can cancel anytime from your account page."
-    },
-    "reportReceipt": {
-      "subject": "Your IQBrisk Brain Booster Pack receipt",
-      "intro": "Thank you for your payment. Here are your receipt details:",
-      "item": "IQBrisk Brain Booster Pack",
-      "amount": "Amount paid",
-      "date": "Date",
-      "order": "Order ID",
-      "note": "This is a one-time purchase. It does not change your monthly membership."
-    },
-    "reportDelivery": {
-      "subject": "Your IQBrisk Brain Booster Pack",
-      "intro": "Your Brain Booster Pack is attached to this email.",
-      "body": "You can also download it anytime from your IQBrisk dashboard.",
-      "cta": "Open my dashboard"
-    },
+    "cardFallback": "Card",
     "welcome": {
-      "subject": "Your IQ result is ready",
-      "intro": "Welcome to IQBrisk! Your IQ-style score is:",
-      "body": "Your cognitive profile, certificate, courses and brain games are waiting for you on the platform.",
-      "cta": "Open my IQBrisk platform",
-      "linkNote": "This personal link signs you in automatically and is valid for 30 days. After that, sign in at {url} with your email address."
+      "subject": "Your IQBrisk results are ready",
+      "preheader": "See your IQ score, get your certificate, and start your personal training plan.",
+      "greeting": "Hi there,",
+      "intro": "You've finished the IQ test. Now see how you did and put your results to work. Your full results, personal IQ certificate, and brain training plan are ready in your IQBrisk account.",
+      "cta": "View my IQ results",
+      "planLead": "With your IQBrisk plan, you can:",
+      "benefits": {
+        "resultsTitle": "Explore your results.",
+        "results": "Review your full IQ test results and access your personal certificate.",
+        "practiceTitle": "Practice a different skill each day.",
+        "practice": "Play short games that challenge your memory, logic, and focus.",
+        "progressTitle": "See how you're progressing.",
+        "progress": "Track your game scores over time and see which exercises you're getting better at."
+      },
+      "nudge": "Have 10 minutes today? Try your first training session and get a baseline you can compare with future scores.",
+      "summaryTitle": "Your order summary",
+      "trial": "Trial",
+      "trialValue": "{days} days",
+      "paidToday": "Paid today",
+      "method": "Payment method",
+      "invoice": "Invoice #",
+      "renewal": "Your subscription will automatically renew at {price} per {period} starting {date}. You can manage or cancel your subscription in your IQBrisk account before that date to avoid the renewal charge.",
+      "period": "month",
+      "questions": "If you have questions about your results, your plan, or billing, email us at {email}.",
+      "signoff": "See you in training,",
+      "team": "The IQBrisk Team"
+    },
+    "pack": {
+      "subject": "Your IQBrisk Brain Boost Pack is ready",
+      "preheader": "Explore your cognitive strengths, download your IQ certificate, and get early access to new games.",
+      "greeting": "Hi there,",
+      "intro": "Your IQBrisk Brain Boost Pack is active. Take a closer look at the skills behind your IQ score and try new challenges as they become available.",
+      "benefits": {
+        "analysisTitle": "Extended Analysis Report.",
+        "analysis": "See how you performed across cognitive skills and discover where you scored highest.",
+        "certificateTitle": "Personalized IQ Certificate.",
+        "certificate": "Download a certificate with your name on it to keep or share.",
+        "gamesTitle": "Early Access to New Games.",
+        "games": "Be among the first to play new IQBrisk challenges."
+      },
+      "cta": "Explore my IQ report",
+      "receiptTitle": "Your receipt",
+      "purchase": "Purchase",
+      "item": "IQBrisk Brain Boost Pack",
+      "amount": "Amount paid",
+      "date": "Payment date",
+      "method": "Payment method",
+      "invoice": "Invoice #",
+      "note": "Brain Boost Pack is a one-time purchase with no automatic renewal. The charge will appear on your statement as {descriptor}.",
+      "signoff": "Thanks,",
+      "team": "The IQBrisk Team"
     },
     "login": {
       "subject": "Your IQBrisk sign-in link",
