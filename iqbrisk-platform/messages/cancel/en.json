@@ -6,6 +6,18 @@
     "back": "Back",
     "skip": "Skip questions",
     "keep": "Keep my membership",
+    "intent": {
+      "title": "Are you sure you want to leave?",
+      "body": "We'll email you a link to manage your subscription and finish canceling.",
+      "yes": "Yes, I'm leaving",
+      "stay": "No, I'll stay",
+      "sending": "Sending…",
+      "sentTitle": "Check your email",
+      "sentBody": "We sent you instructions for canceling your subscription.",
+      "alreadyTitle": "Already canceled",
+      "alreadyBody": "Your subscription is already canceled. You keep access until the end of the current period.",
+      "close": "Close"
+    },
     "reason": {
       "title": "Why do you want to cancel?",
       "subtitle": "Optional. Your answer helps us improve.",
@@ -25,11 +37,12 @@
     },
     "offer": {
       "title": "Before you go",
-      "body": "Stay with IQBrisk and get {percent}% off for the next {months, plural, one {month} other {# months}}.",
+      "headline": "{monthly} a month",
+      "body": "Stay for the next {months} months at {monthly} a month. That's {total} in total. After that, your membership returns to the regular price.",
       "accept": "Accept offer",
-      "decline": "No thanks, continue",
+      "decline": "No thanks, cancel subscription",
       "accepted": "Offer applied",
-      "acceptedBody": "Thanks for staying with us! Your discount will apply to your next payments."
+      "acceptedBody": "Thanks for staying with us! You'll pay {monthly} a month for the next {months} months ({total} total). After that, your regular price returns."
     },
     "confirm": {
       "title": "Confirm cancellation",
@@ -50,7 +63,13 @@
       "access": "You won't be charged again. You keep full access to the platform until {date}.",
       "date": "Canceled on",
       "reference": "Cancellation reference",
-      "changedMind": "Changed your mind? Write to us at {email} and we'll restore your membership."
+      "changedMind": "Changed your mind? Write to us at {email} and we'll restore your membership.",
+      "leaving": {
+        "subject": "We're sorry to see you leave",
+        "intro": "We're sorry to see you go.",
+        "body": "Use the button below to manage your subscription. You can tell us why you're leaving and finish canceling from there.",
+        "cta": "Manage my subscription"
+      }
     }
   }
 }

@@ -6,6 +6,18 @@
     "back": "Zurück",
     "skip": "Fragen überspringen",
     "keep": "Mitgliedschaft behalten",
+    "intent": {
+      "title": "Möchtest du wirklich gehen?",
+      "body": "Wir schicken dir eine E-Mail mit einem Link, über den du dein Abonnement verwalten und die Kündigung abschließen kannst.",
+      "yes": "Ja, ich gehe",
+      "stay": "Nein, ich bleibe",
+      "sending": "Wird gesendet…",
+      "sentTitle": "Prüfe dein Postfach",
+      "sentBody": "Wir haben dir eine Anleitung zur Kündigung geschickt.",
+      "alreadyTitle": "Bereits gekündigt",
+      "alreadyBody": "Dein Abonnement ist bereits gekündigt. Du behältst den Zugang bis zum Ende des aktuellen Zeitraums.",
+      "close": "Schließen"
+    },
     "reason": {
       "title": "Warum möchtest du kündigen?",
       "subtitle": "Optional. Deine Antwort hilft uns, besser zu werden.",
@@ -25,11 +37,12 @@
     },
     "offer": {
       "title": "Bevor du gehst",
-      "body": "Bleib bei IQBrisk und erhalte {percent} % Rabatt für {months, plural, one {den nächsten Monat} other {die nächsten # Monate}}.",
+      "headline": "{monthly} pro Monat",
+      "body": "Bleib die nächsten {months} Monate für {monthly} pro Monat. Das sind insgesamt {total}. Danach gilt wieder der reguläre Preis.",
       "accept": "Angebot annehmen",
-      "decline": "Nein danke, weiter",
+      "decline": "Nein danke, Abonnement kündigen",
       "accepted": "Angebot aktiviert",
-      "acceptedBody": "Schön, dass du bleibst! Der Rabatt gilt für deine nächsten Zahlungen."
+      "acceptedBody": "Schön, dass du bleibst! Du zahlst {monthly} pro Monat für die nächsten {months} Monate (insgesamt {total}). Danach gilt wieder der reguläre Preis."
     },
     "confirm": {
       "title": "Kündigung bestätigen",
@@ -50,7 +63,13 @@
       "access": "Es erfolgen keine weiteren Abbuchungen. Du hast vollen Zugang zur Plattform bis zum {date}.",
       "date": "Kündigung eingegangen am",
       "reference": "Kündigungsnummer",
-      "changedMind": "Du hast es dir anders überlegt? Schreib uns an {email} und wir stellen deine Mitgliedschaft wieder her."
+      "changedMind": "Du hast es dir anders überlegt? Schreib uns an {email} und wir stellen deine Mitgliedschaft wieder her.",
+      "leaving": {
+        "subject": "Schade, dass du gehst",
+        "intro": "Schade, dass du IQBrisk verlassen möchtest.",
+        "body": "Über den Button unten kannst du dein Abonnement verwalten, uns sagen, warum du gehst, und die Kündigung abschließen.",
+        "cta": "Abonnement verwalten"
+      }
     }
   }
 }

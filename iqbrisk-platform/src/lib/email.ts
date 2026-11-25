@@ -213,6 +213,21 @@ async function loginLink(user: User, ttl: string, next?: string) {
 
 const para = (s: string) => `<p>${esc(s)}</p>`;
 
+/** Member confirmed they want to leave. The link opens the cancellation screens; nothing is canceled yet. */
+export async function sendCancelInstructionsEmail(user: User) {
+  const { t } = await translator(user.locale);
+  const link = await loginLink(user, config.auth.reminderLinkTtl, "/account/cancel");
+  const greeting = t("email.greeting", { name: user.username });
+  const footer = t("email.footer", { email: config.supportEmail });
+  const intro = t("cancel.email.leaving.intro");
+  const body = t("cancel.email.leaving.body");
+  const cta = t("cancel.email.leaving.cta");
+
+  const html = layout(`${para(greeting)}${para(intro)}${para(body)}${button(link, cta)}`, esc(footer));
+  const text = [greeting, "", intro, "", body, "", `${cta}: ${link}`, "", footer].join("\n");
+  await sendEmail(user.email, t("cancel.email.leaving.subject"), html, text);
+}
+
 /** ~24h before the first full charge: date, amount, and one-click cancel (card-network + consumer-law expectation). */
 export async function sendTrialReminderEmail(user: User, sub: Subscription) {
   const { locale, t } = await translator(user.locale);

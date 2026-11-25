@@ -8,7 +8,7 @@ import { db } from "@/db";
 import { cancellations, subscriptions } from "@/db/schema";
 import { requireMember } from "@/lib/auth/session";
 import { CANCEL_REASONS } from "@/lib/cancel";
-import { sendCancellationEmail } from "@/lib/email";
+import { sendCancellationEmail, sendCancelInstructionsEmail } from "@/lib/email";
 import { getPaymentProvider } from "@/lib/payments";
 import { availableOffer } from "@/lib/retention";
 
@@ -95,4 +95,18 @@ export async function acceptRetentionOffer(raw: unknown): Promise<Result> {
     .run();
 
   redirect("/account/cancel/done?offer=1");
+}
+
+/** Footer popup: email a login link to the cancellation screens. Does not cancel anything. */
+export async function requestCancellationEmail(): Promise<{ status: "sent" | "already" | "error" }> {
+  const { user, subscription } = await requireMember();
+  if (subscription.status === "canceling" || subscription.status === "canceled") return { status: "already" };
+
+  try {
+    await sendCancelInstructionsEmail(user);
+    return { status: "sent" };
+  } catch (err) {
+    console.error("[cancel] instructions email failed", err);
+    return { status: "error" };
+  }
 }

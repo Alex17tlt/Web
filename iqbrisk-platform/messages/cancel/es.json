@@ -6,6 +6,18 @@
     "back": "Atrás",
     "skip": "Saltar preguntas",
     "keep": "Mantener mi suscripción",
+    "intent": {
+      "title": "¿Seguro que quieres irte?",
+      "body": "Te enviaremos un correo con un enlace para gestionar tu suscripción y completar la cancelación.",
+      "yes": "Sí, me voy",
+      "stay": "No, me quedo",
+      "sending": "Enviando…",
+      "sentTitle": "Revisa tu correo",
+      "sentBody": "Te hemos enviado las instrucciones para cancelar tu suscripción.",
+      "alreadyTitle": "Ya está cancelada",
+      "alreadyBody": "Tu suscripción ya está cancelada. Mantienes el acceso hasta el final del periodo actual.",
+      "close": "Cerrar"
+    },
     "reason": {
       "title": "¿Por qué quieres cancelar?",
       "subtitle": "Opcional. Tu respuesta nos ayuda a mejorar.",
@@ -25,11 +37,12 @@
     },
     "offer": {
       "title": "Antes de irte",
-      "body": "Quédate en IQBrisk y obtén un {percent} % de descuento {months, plural, one {el próximo mes} other {durante los próximos # meses}}.",
+      "headline": "{monthly} al mes",
+      "body": "Quédate los próximos {months} meses por {monthly} al mes. Son {total} en total. Después, tu suscripción vuelve al precio habitual.",
       "accept": "Aceptar oferta",
-      "decline": "No, gracias, continuar",
+      "decline": "No, gracias, cancelar suscripción",
       "accepted": "Oferta aplicada",
-      "acceptedBody": "¡Gracias por quedarte! El descuento se aplicará a tus próximos pagos."
+      "acceptedBody": "¡Gracias por quedarte! Pagarás {monthly} al mes durante los próximos {months} meses ({total} en total). Después volverá el precio habitual."
     },
     "confirm": {
       "title": "Confirmar cancelación",
@@ -50,7 +63,13 @@
       "access": "No se te volverá a cobrar. Mantienes el acceso completo a la plataforma hasta el {date}.",
       "date": "Fecha de cancelación",
       "reference": "Referencia de cancelación",
-      "changedMind": "¿Has cambiado de opinión? Escríbenos a {email} y restableceremos tu suscripción."
+      "changedMind": "¿Has cambiado de opinión? Escríbenos a {email} y restableceremos tu suscripción.",
+      "leaving": {
+        "subject": "Sentimos que te vayas",
+        "intro": "Sentimos que quieras dejar IQBrisk.",
+        "body": "Usa el botón de abajo para gestionar tu suscripción. Desde ahí puedes contarnos por qué te vas y completar la cancelación.",
+        "cta": "Gestionar mi suscripción"
+      }
     }
   }
 }

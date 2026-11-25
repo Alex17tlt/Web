@@ -6,6 +6,18 @@
     "back": "Retour",
     "skip": "Passer les questions",
     "keep": "Garder mon abonnement",
+    "intent": {
+      "title": "Voulez-vous vraiment partir ?",
+      "body": "Nous vous enverrons un e-mail avec un lien pour gérer votre abonnement et terminer la résiliation.",
+      "yes": "Oui, je pars",
+      "stay": "Non, je reste",
+      "sending": "Envoi…",
+      "sentTitle": "Consultez votre e-mail",
+      "sentBody": "Nous vous avons envoyé les instructions pour résilier votre abonnement.",
+      "alreadyTitle": "Déjà résilié",
+      "alreadyBody": "Votre abonnement est déjà résilié. Vous conservez l'accès jusqu'à la fin de la période en cours.",
+      "close": "Fermer"
+    },
     "reason": {
       "title": "Pourquoi souhaitez-vous résilier ?",
       "subtitle": "Facultatif. Votre réponse nous aide à nous améliorer.",
@@ -25,11 +37,12 @@
     },
     "offer": {
       "title": "Avant de partir",
-      "body": "Restez sur IQBrisk et profitez de {percent} % de réduction {months, plural, one {le mois prochain} other {pendant les # prochains mois}}.",
+      "headline": "{monthly} par mois",
+      "body": "Restez pendant {months} mois à {monthly} par mois. Cela fait {total} au total. Ensuite, votre abonnement revient au prix habituel.",
       "accept": "Accepter l'offre",
-      "decline": "Non merci, continuer",
+      "decline": "Non merci, résilier l'abonnement",
       "accepted": "Offre appliquée",
-      "acceptedBody": "Merci de rester avec nous ! La réduction s'appliquera à vos prochains paiements."
+      "acceptedBody": "Merci de rester avec nous ! Vous paierez {monthly} par mois pendant {months} mois ({total} au total). Ensuite, le prix habituel s'appliquera de nouveau."
     },
     "confirm": {
       "title": "Confirmer la résiliation",
@@ -50,7 +63,13 @@
       "access": "Vous ne serez plus débité. Vous conservez un accès complet à la plateforme jusqu'au {date}.",
       "date": "Date de résiliation",
       "reference": "Référence de résiliation",
-      "changedMind": "Vous avez changé d'avis ? Écrivez-nous à {email} et nous rétablirons votre abonnement."
+      "changedMind": "Vous avez changé d'avis ? Écrivez-nous à {email} et nous rétablirons votre abonnement.",
+      "leaving": {
+        "subject": "Nous sommes désolés de vous voir partir",
+        "intro": "Nous sommes désolés que vous souhaitiez quitter IQBrisk.",
+        "body": "Utilisez le bouton ci-dessous pour gérer votre abonnement. Vous pourrez nous dire pourquoi vous partez et terminer la résiliation.",
+        "cta": "Gérer mon abonnement"
+      }
     }
   }
 }

@@ -40,7 +40,7 @@ export const fakeProvider: PaymentProvider = {
   },
 
   async applyRetentionOffer(subscriptionId, offer) {
-    console.log(`[fake-payments] offer on ${subscriptionId}: ${offer.percentOff}% off for ${offer.months} month(s)`);
+    console.log(`[fake-payments] offer on ${subscriptionId}: ${offer.priceCents} cents/month for ${offer.months} month(s)`);
   },
 
   async cardUpdateUrl(_customerId, returnUrl) {

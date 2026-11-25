@@ -43,10 +43,10 @@ export const config = {
     loginCodeMaxAttempts: 5,
     loginCodeMaxPerHour: 5,
   },
-  /** Counter-offer in the cancel flow: always shown. Terms adjustable via env. */
+  /** Counter-offer in the cancel flow: $1 a month for 3 months ($3 total), then the regular price. */
   cancelOffer: {
-    percentOff: Number(process.env.CANCEL_OFFER_PERCENT ?? 50),
-    months: Number(process.env.CANCEL_OFFER_MONTHS ?? 1),
+    priceCents: 100,
+    months: 3,
   },
 };
 

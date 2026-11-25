@@ -1,7 +1,8 @@
 "use client";
 
-import Link from "next/link";
+import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
+import { CancelIntentModal } from "@/components/CancelIntentModal";
 
 type Props = {
   supportLabel: string;
@@ -28,7 +29,14 @@ export function AccountOnlyFooter({
   siteUrl,
 }: Props) {
   const pathname = usePathname();
-  if (pathname !== "/account") return null;
+  const [cancelOpen, setCancelOpen] = useState(false);
+  const onAccount = pathname === "/account";
+
+  useEffect(() => {
+    if (!onAccount) setCancelOpen(false);
+  }, [onAccount]);
+
+  if (!onAccount) return null;
 
   return (
     <footer className="border-t border-line bg-surface/60">
@@ -53,11 +61,12 @@ export function AccountOnlyFooter({
             {refund}
           </a>
         </nav>
-        <Link href="/account/cancel" className="text-muted-2 hover:text-ink md:ml-auto">
+        <button type="button" onClick={() => setCancelOpen(true)} className="text-muted-2 hover:text-ink md:ml-auto">
           {cancel}
-        </Link>
+        </button>
       </div>
       <p className="mx-auto max-w-6xl px-5 pb-8 text-xs text-muted-2">{disclaimer}</p>
+      {cancelOpen && <CancelIntentModal supportEmail={supportEmail} onClose={() => setCancelOpen(false)} />}
     </footer>
   );
 }

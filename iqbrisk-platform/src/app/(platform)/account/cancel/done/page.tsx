@@ -1,7 +1,9 @@
 import Link from "next/link";
-import { getFormatter, getTranslations } from "next-intl/server";
+import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import { redirect } from "next/navigation";
 import { requireMember } from "@/lib/auth/session";
+import { config } from "@/lib/config";
+import { formatMoney } from "@/lib/format";
 
 type Props = { searchParams: Promise<{ offer?: string }> };
 
@@ -12,7 +14,17 @@ export default async function CancelDonePage({ searchParams }: Props) {
   const format = await getFormatter();
 
   if (offer === "1") {
-    return <Panel title={t("offer.accepted")} lines={[t("offer.acceptedBody")]} cta={t("done.cta")} />;
+    const locale = await getLocale();
+    const currency = subscription.currency ?? config.pricing.currency;
+    const monthly = formatMoney(config.cancelOffer.priceCents, currency, locale);
+    const total = formatMoney(config.cancelOffer.priceCents * config.cancelOffer.months, currency, locale);
+    return (
+      <Panel
+        title={t("offer.accepted")}
+        lines={[t("offer.acceptedBody", { monthly, total, months: config.cancelOffer.months })]}
+        cta={t("done.cta")}
+      />
+    );
   }
 
   if (subscription.status !== "canceling") redirect("/account");

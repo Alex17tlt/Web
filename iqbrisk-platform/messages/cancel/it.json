@@ -6,6 +6,18 @@
     "back": "Indietro",
     "skip": "Salta le domande",
     "keep": "Mantieni il mio abbonamento",
+    "intent": {
+      "title": "Vuoi davvero andare via?",
+      "body": "Ti invieremo un'email con un link per gestire l'abbonamento e completare la disdetta.",
+      "yes": "Sì, vado via",
+      "stay": "No, resto",
+      "sending": "Invio…",
+      "sentTitle": "Controlla la tua email",
+      "sentBody": "Ti abbiamo inviato le istruzioni per disdire l'abbonamento.",
+      "alreadyTitle": "Già disdetto",
+      "alreadyBody": "Il tuo abbonamento è già disdetto. Mantieni l'accesso fino alla fine del periodo in corso.",
+      "close": "Chiudi"
+    },
     "reason": {
       "title": "Perché vuoi disdire?",
       "subtitle": "Facoltativo. La tua risposta ci aiuta a migliorare.",
@@ -25,11 +37,12 @@
     },
     "offer": {
       "title": "Prima di andare",
-      "body": "Resta su IQBrisk e ottieni il {percent}% di sconto {months, plural, one {per il prossimo mese} other {per i prossimi # mesi}}.",
+      "headline": "{monthly} al mese",
+      "body": "Resta per i prossimi {months} mesi a {monthly} al mese. Sono {total} in totale. Poi l'abbonamento torna al prezzo normale.",
       "accept": "Accetta l'offerta",
-      "decline": "No grazie, continua",
+      "decline": "No grazie, disdici abbonamento",
       "accepted": "Offerta applicata",
-      "acceptedBody": "Grazie per aver scelto di restare! Lo sconto verrà applicato ai tuoi prossimi pagamenti."
+      "acceptedBody": "Grazie per essere rimasto! Pagherai {monthly} al mese per i prossimi {months} mesi ({total} in totale). Poi tornerà il prezzo normale."
     },
     "confirm": {
       "title": "Conferma la disdetta",
@@ -50,7 +63,13 @@
       "access": "Non riceverai altri addebiti. Mantieni l'accesso completo alla piattaforma fino al {date}.",
       "date": "Data della disdetta",
       "reference": "Riferimento della disdetta",
-      "changedMind": "Hai cambiato idea? Scrivici a {email} e ripristineremo il tuo abbonamento."
+      "changedMind": "Hai cambiato idea? Scrivici a {email} e ripristineremo il tuo abbonamento.",
+      "leaving": {
+        "subject": "Ci dispiace vederti andare via",
+        "intro": "Ci dispiace che tu voglia lasciare IQBrisk.",
+        "body": "Usa il pulsante qui sotto per gestire il tuo abbonamento. Da lì puoi dirci perché te ne vai e completare la disdetta.",
+        "cta": "Gestisci il mio abbonamento"
+      }
     }
   }
 }

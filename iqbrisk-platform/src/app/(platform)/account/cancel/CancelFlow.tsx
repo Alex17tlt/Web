@@ -6,18 +6,18 @@ import { useState, useTransition } from "react";
 import { CANCEL_REASONS, type CancelReason } from "@/lib/cancel";
 import { acceptRetentionOffer, confirmCancellation } from "./actions";
 
-type Offer = { percentOff: number; months: number } | null;
-type Step = "reason" | "feedback" | "offer" | "confirm";
+type Offer = { monthly: string; total: string; months: number } | null;
+type Step = "reason" | "feedback" | "offer";
 type Props = { accessUntil: string; offer: Offer; supportEmail: string };
 
 export function CancelFlow({ accessUntil, offer, supportEmail }: Props) {
   const t = useTranslations("cancel");
-  const steps: Step[] = offer ? ["reason", "feedback", "offer", "confirm"] : ["reason", "feedback", "confirm"];
+  const steps: Step[] = offer ? ["reason", "feedback", "offer"] : ["reason", "feedback"];
   const [step, setStep] = useState<Step>("reason");
   const [reason, setReason] = useState<CancelReason>();
   const [feedback, setFeedback] = useState("");
-  const [offerShown, setOfferShown] = useState(false);
   const [error, setError] = useState(false);
+  const [pendingKind, setPendingKind] = useState<"cancel" | "keep" | null>(null);
   const [pending, startTransition] = useTransition();
 
   const index = steps.indexOf(step);
@@ -25,21 +25,24 @@ export function CancelFlow({ accessUntil, offer, supportEmail }: Props) {
   const prevStep = steps[index - 1];
 
   function goTo(next: Step) {
-    if (next === "offer") setOfferShown(true);
     setError(false);
     setStep(next);
   }
 
-  function run(action: () => Promise<{ error: true } | undefined>) {
+  function run(kind: "cancel" | "keep", action: () => Promise<{ error: true } | undefined>) {
     setError(false);
+    setPendingKind(kind);
     startTransition(async () => {
       const res = await action();
-      if (res?.error) setError(true);
+      if (res?.error) {
+        setError(true);
+        setPendingKind(null);
+      }
     });
   }
 
-  const cancelNow = () => run(() => confirmCancellation({ reason, feedback, offerShown }));
-  const keepWithOffer = () => run(() => acceptRetentionOffer({ reason, feedback }));
+  const cancelNow = (shown: boolean) => run("cancel", () => confirmCancellation({ reason, feedback, offerShown: shown }));
+  const keepWithOffer = () => run("keep", () => acceptRetentionOffer({ reason, feedback }));
 
   return (
     <div className="mx-auto max-w-2xl">
@@ -84,10 +87,12 @@ export function CancelFlow({ accessUntil, offer, supportEmail }: Props) {
               ))}
             </div>
             <div className="mt-8 flex flex-wrap gap-3">
-              <button type="button" onClick={() => goTo(nextStep)} className="btn btn-primary">
-                {t("continue")}
-              </button>
-              <button type="button" onClick={() => goTo(offer ? "offer" : "confirm")} className="btn btn-secondary">
+              {nextStep && (
+                <button type="button" onClick={() => nextStep && goTo(nextStep)} className="btn btn-primary">
+                  {t("continue")}
+                </button>
+              )}
+              <button type="button" onClick={() => goTo(offer ? "offer" : "feedback")} className="btn btn-secondary">
                 {t("skip")}
               </button>
             </div>
@@ -107,44 +112,43 @@ export function CancelFlow({ accessUntil, offer, supportEmail }: Props) {
               className="input mt-6 min-h-32 py-3"
             />
             <div className="mt-8 flex flex-wrap gap-3">
-              <button type="button" onClick={() => goTo(nextStep)} className="btn btn-primary">
-                {t("continue")}
-              </button>
-              <button type="button" onClick={() => goTo(prevStep)} className="btn btn-ghost">
-                {t("back")}
-              </button>
+              {offer && nextStep ? (
+                <button type="button" onClick={() => nextStep && goTo(nextStep)} className="btn btn-primary">
+                  {t("continue")}
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  disabled={pending}
+                  onClick={() => cancelNow(false)}
+                  className="btn bg-danger text-white"
+                >
+                  {pending && pendingKind === "cancel" ? t("confirm.working") : t("confirm.button")}
+                </button>
+              )}
+              {prevStep && (
+                <button type="button" disabled={pending} onClick={() => prevStep && goTo(prevStep)} className="btn btn-ghost">
+                  {t("back")}
+                </button>
+              )}
             </div>
+            {!offer && <p className="mt-4 text-sm text-muted">{t("confirm.body", { date: accessUntil })}</p>}
           </section>
         )}
 
         {step === "offer" && offer && (
           <section className="mt-6 text-center">
             <h1 className="text-2xl font-extrabold">{t("offer.title")}</h1>
-            <p className="mt-6 text-6xl font-extrabold text-brand">−{offer.percentOff}%</p>
+            <p className="mt-6 text-4xl font-extrabold text-brand">{t("offer.headline", { monthly: offer.monthly })}</p>
             <p className="mx-auto mt-4 max-w-md text-muted">
-              {t("offer.body", { percent: offer.percentOff, months: offer.months })}
+              {t("offer.body", { monthly: offer.monthly, total: offer.total, months: offer.months })}
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">
               <button type="button" disabled={pending} onClick={keepWithOffer} className="btn btn-primary">
                 {t("offer.accept")}
               </button>
-              <button type="button" disabled={pending} onClick={() => goTo("confirm")} className="btn btn-secondary">
-                {t("offer.decline")}
-              </button>
-            </div>
-          </section>
-        )}
-
-        {step === "confirm" && (
-          <section className="mt-6">
-            <h1 className="text-2xl font-extrabold">{t("confirm.title")}</h1>
-            <p className="mt-3 text-muted">{t("confirm.body", { date: accessUntil })}</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <button type="button" disabled={pending} onClick={cancelNow} className="btn bg-danger text-white">
-                {pending ? t("confirm.working") : t("confirm.button")}
-              </button>
-              <button type="button" disabled={pending} onClick={() => goTo(prevStep)} className="btn btn-ghost">
-                {t("back")}
+              <button type="button" disabled={pending} onClick={() => cancelNow(true)} className="btn btn-secondary">
+                {pending && pendingKind === "cancel" ? t("confirm.working") : t("offer.decline")}
               </button>
             </div>
           </section>

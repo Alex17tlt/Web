@@ -17,7 +17,8 @@ export type VerifiedPayment =
       paymentIntentId?: string | null;
     };
 
-export type RetentionOffer = { percentOff: number; months: number };
+/** `priceCents` is what the member pays each month for `months`, then the regular price resumes. */
+export type RetentionOffer = { priceCents: number; months: number };
 
 /** Result of charging the card already saved on the customer. `unavailable` means there is no card to charge. */
 export type SavedCharge =

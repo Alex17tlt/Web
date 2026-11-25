@@ -372,14 +372,27 @@ export const stripeProvider: PaymentProvider = {
   },
 
   async applyRetentionOffer(subscriptionId, offer) {
-    const couponId = `iqb-retention-${offer.percentOff}-${offer.months}`;
+    const sub = await stripe().subscriptions.retrieve(subscriptionId);
+    const monthly = sub.items.data.reduce<{ unitAmount: number; currency: string } | undefined>((best, item) => {
+      const price = item.price;
+      if (typeof price === "string" || price.recurring?.interval !== "month" || typeof price.unit_amount !== "number") return best;
+      if (!best || price.unit_amount > best.unitAmount) return { unitAmount: price.unit_amount, currency: price.currency };
+      return best;
+    }, undefined);
+    const unitAmount = monthly?.unitAmount ?? config.pricing.monthlyCents;
+    const currency = (monthly?.currency ?? sub.currency).toLowerCase();
+    const amountOff = unitAmount - offer.priceCents;
+    if (amountOff <= 0) throw new Error(`Retention price is not below the monthly amount (${unitAmount})`);
+
+    const couponId = `iqb-retain-${offer.priceCents}x${offer.months}-${amountOff}-${currency}`;
     try {
       await stripe().coupons.retrieve(couponId);
     } catch {
       await stripe().coupons.create({
         id: couponId,
-        name: `Retention ${offer.percentOff}% x ${offer.months} mo`,
-        percent_off: offer.percentOff,
+        name: `Retention ${offer.priceCents / 100}/mo x ${offer.months}`,
+        amount_off: amountOff,
+        currency,
         duration: "repeating",
         duration_in_months: offer.months,
       });

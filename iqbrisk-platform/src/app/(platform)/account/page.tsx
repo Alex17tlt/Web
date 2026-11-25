@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import { Avatar } from "@/components/Avatar";
 import { LOCALES, type Locale } from "@/i18n/locales";
@@ -181,19 +180,6 @@ export default async function AccountPage({ searchParams }: Props) {
           </a>
         </section>
       </div>
-
-      {/* Cancel: kept at the bottom */}
-      <section className="card border-dashed p-6 md:p-8">
-        <h2 className="text-lg font-bold">{t("danger.title")}</h2>
-        <p className="mt-2 text-sm text-muted">{t("danger.body")}</p>
-        {subscription.status === "canceling" ? (
-          <p className="notice mt-5">{t("danger.alreadyCanceled")}</p>
-        ) : (
-          <Link href="/account/cancel" className="btn btn-secondary mt-5">
-            {t("danger.cta")}
-          </Link>
-        )}
-      </section>
     </div>
   );
 }
