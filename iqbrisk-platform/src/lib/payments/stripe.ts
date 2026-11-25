@@ -80,6 +80,9 @@ export async function createElementsCheckout(checkout: Checkout, returnUrl: stri
     ui_mode: "elements",
     return_url: returnUrl,
     allowed_payment_method_types: ["card"],
+    // The quiz already collected the email. Don't ask for name, phone, or email again.
+    phone_number_collection: { enabled: false },
+    name_collection: { individual: { enabled: false }, business: { enabled: false } },
   });
   if (!session.client_secret) throw new Error("Stripe returned no client secret");
   return { clientSecret: session.client_secret, providerRef: session.id };

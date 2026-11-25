@@ -928,12 +928,13 @@ function bind(s){
       ex.on('confirm',event=>confirmPay(event))}
     async function confirmPay(expressEvent){if(paying||!stripeCheckout)return;if(!payMounted&&!expressEvent)mountPay();
       const loaded=await stripeCheckout.loadActions();if(loaded.type==='error'){er.textContent=(loaded.error&&loaded.error.message)||CT.apiErr;return}
+      const actions=loaded.actions||loaded;if(!actions||typeof actions.confirm!=='function'){er.textContent=CT.apiErr;return}
       paying=true;cardBtn.disabled=true;cardBtn.textContent=CT.wait;er.textContent='';
-      try{const opts={redirect:'if_required'};const em=currentEmail();if(emailOk(em))opts.email=em.replace(/[<>&"]/g,'');if(expressEvent)opts.expressCheckoutConfirmEvent=expressEvent;
-        const result=await loaded.actions.confirm(opts);
+      try{const opts={};const em=currentEmail();if(emailOk(em))opts.email=em.replace(/[<>&"]/g,'');if(expressEvent)opts.expressCheckoutConfirmEvent=expressEvent;
+        const result=await actions.confirm(opts);
         if(result.type==='error'){paying=false;cardBtn.disabled=false;cardBtn.textContent=cardLabel;er.textContent=(result.error&&result.error.message)||CT.apiErr;return}
         if(result.type==='success'&&handoffUrl)window.location.href=handoffUrl}
-      catch(e){paying=false;cardBtn.disabled=false;cardBtn.textContent=cardLabel;er.textContent=CT.apiErr}}
+      catch(e){console.error('[checkout-confirm]',e);paying=false;cardBtn.disabled=false;cardBtn.textContent=cardLabel;er.textContent=(e&&e.message)||CT.apiErr}}
     async function ensureSession(){const v=currentEmail();if(!emailOk(v))return;const email=v.replace(/[<>&"]/g,'');
       if(sessionEmail===email&&(stripeCheckout||redirectUrl))return;if(starting&&pendingEmail===email)return starting;
       let id=getAttempt();if(!id&&MOCK){id='mock-'+Date.now().toString(36);setAttempt(id)}if(!id){er.textContent=CT.noAttempt;return}
