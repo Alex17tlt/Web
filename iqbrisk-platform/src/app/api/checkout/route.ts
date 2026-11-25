@@ -95,6 +95,7 @@ export async function POST(req: Request) {
     return jsonResponse(req, { checkoutUrl: url });
   } catch (err) {
     console.error("[checkout]", err);
-    return jsonError(req, 502, "payment_unavailable", describePaymentError(err));
+    // 4xx so Cloudflare does not replace the body. A 502 here becomes "Failed to fetch" in the quiz.
+    return jsonError(req, 422, "payment_unavailable", describePaymentError(err));
   }
 }
