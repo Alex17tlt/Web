@@ -405,7 +405,7 @@ const SHOW_DEV_MENU = MOCK || QS_.get('dev')==='1';  // "Screens" jump menu only
 let QUIZ_SKIP = false;  // set from QUIZ_SKIP in the platform env, via /api/pricing
 const TIMER_SECONDS = 900;
 const LEGAL = {terms:'/terms-of-use', privacy:'/privacy-policy', refund:'/refund-policy', company:'ADVERTEX ADVERTISING RESEARCHES AND CONSULTANCIES LLC', address:'P.O. Box 624937, Dubai, UAE', email:'support@iqbrisk.com'};
-const OFFER = {trialDays:3, trialPrice:0.99, oldPrice:6.99, monthly:39.99, promo:'IQBRISK86', support:'support@iqbrisk.com'};  // single plan: paid trial, then monthly. oldPrice = reference price shown crossed out
+const OFFER = {trialDays:3, trialPrice:0.99, oldPrice:6.99, monthly:41.99, promo:'IQBRISK86', support:'support@iqbrisk.com'};  // fallback until /api/pricing loads. oldPrice = reference price shown crossed out
 const PLANS = [                  // placeholder prices, edit freely
   {id:'w1', name:'1-week trial', old:'$17.77', price:6.93, days:7},
   {id:'w4', name:'4-week plan', old:'$38.95', price:15.19, days:28, pop:true},

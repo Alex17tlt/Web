@@ -3,7 +3,7 @@ import type { Checkout, Subscription, User } from "@/db/schema";
 import { DEFAULT_LOCALE, normalizeLocale } from "@/i18n/locales";
 import { loadMessages } from "@/i18n/messages";
 import { signToken } from "@/lib/auth/tokens";
-import { appUrl, config } from "@/lib/config";
+import { appUrl, config, offerFor } from "@/lib/config";
 import { formatDate, formatMoney } from "@/lib/format";
 import { getPaymentProvider } from "@/lib/payments";
 
@@ -101,7 +101,7 @@ export async function sendWelcomeEmail(user: User, checkout: Checkout, trialEnds
   const token = await signToken(user.id, user.tokenVersion, "login", config.auth.welcomeLinkTtl);
   const link = appUrl(`/api/auth/enter?token=${encodeURIComponent(token)}`);
   const paid = formatMoney(checkout.amountCents, checkout.currency, locale);
-  const price = formatMoney(config.pricing.monthlyCents, checkout.currency, locale);
+  const price = formatMoney(offerFor(checkout.currency).monthlyCents, checkout.currency, locale);
   const when = formatDate(trialEnds, locale);
   const greeting = t("email.welcome.greeting");
   const intro = t("email.welcome.intro");
@@ -290,7 +290,7 @@ export async function sendCancelInstructionsEmail(user: User) {
 /** ~24h before the first full charge: date, amount, and one-click cancel (card-network + consumer-law expectation). */
 export async function sendTrialReminderEmail(user: User, sub: Subscription) {
   const { locale, t } = await translator(user.locale);
-  const price = formatMoney(config.pricing.monthlyCents, sub.currency ?? config.pricing.currency, locale);
+  const price = formatMoney(offerFor(sub.currency ?? config.pricing.currency).monthlyCents, sub.currency ?? config.pricing.currency, locale);
   const when = formatDateTime(sub.currentPeriodEnd, locale);
   const manage = await loginLink(user, config.auth.reminderLinkTtl, "/account");
   const cancel = await loginLink(user, config.auth.reminderLinkTtl, "/account/cancel");

@@ -3,7 +3,7 @@ import { Avatar } from "@/components/Avatar";
 import { LOCALES, type Locale } from "@/i18n/locales";
 import { requireMember } from "@/lib/auth/session";
 import { AVATARS } from "@/lib/avatars";
-import { config } from "@/lib/config";
+import { config, offerFor } from "@/lib/config";
 import { formatMoney } from "@/lib/format";
 import { openCardUpdate, updateLanguage, updateProfile } from "./actions";
 
@@ -34,7 +34,8 @@ export default async function AccountPage({ searchParams }: Props) {
   const format = await getFormatter();
   const locale = await getLocale();
 
-  const price = formatMoney(config.pricing.monthlyCents, subscription.currency ?? config.pricing.currency, locale);
+  const currency = subscription.currency ?? config.pricing.currency;
+  const price = formatMoney(offerFor(currency).monthlyCents, currency, locale);
   const date = format.dateTime(subscription.currentPeriodEnd, { dateStyle: "long" });
   const statusLine =
     subscription.status === "trialing"

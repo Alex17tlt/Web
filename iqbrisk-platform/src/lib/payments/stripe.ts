@@ -1,6 +1,6 @@
 import Stripe from "stripe";
 import { translatorFor } from "@/i18n/translator";
-import { config } from "@/lib/config";
+import { config, offerFor } from "@/lib/config";
 import type { Checkout } from "@/db/schema";
 import type { PaymentProvider, PaymentSummary, SavedCharge, SavedChargeInput, VerifiedPayment } from "./index";
 
@@ -49,14 +49,15 @@ export function localStatus(sub: Stripe.Subscription): LocalStatus | null {
   }
 }
 
-/** Shared subscription checkout: $39.99/month after the trial, plus the $0.99 charge today. */
+/** Shared subscription checkout: monthly membership after the trial, plus the trial charge today. */
 function subscriptionSession(checkout: Checkout): Stripe.Checkout.SessionCreateParams {
-  if (!config.stripe.priceMonthly || !config.stripe.priceTrial) throw new Error("STRIPE_PRICE_* env vars are missing");
+  const offer = offerFor(checkout.currency);
+  if (!offer.priceMonthly || !offer.priceTrial) throw new Error("STRIPE_PRICE_* env vars are missing");
   return {
     mode: "subscription",
     line_items: [
-      { price: config.stripe.priceMonthly, quantity: 1 },
-      { price: config.stripe.priceTrial, quantity: 1 },
+      { price: offer.priceMonthly, quantity: 1 },
+      { price: offer.priceTrial, quantity: 1 },
     ],
     subscription_data: {
       trial_period_days: config.pricing.trialDays,
@@ -67,7 +68,7 @@ function subscriptionSession(checkout: Checkout): Stripe.Checkout.SessionCreateP
     customer_email: checkout.email,
     locale: checkout.locale as Stripe.Checkout.SessionCreateParams.Locale,
     adaptive_pricing: { enabled: false },
-    ...(checkout.country ? { currency: checkout.currency.toLowerCase() } : {}),
+    currency: offer.currency.toLowerCase(),
     automatic_tax: { enabled: config.stripe.automaticTax },
   };
 }
@@ -166,7 +167,8 @@ function paidInvoice(invoice: Stripe.Invoice): SavedCharge {
 
 /** Same Price as hosted Checkout, so Stripe Tax still applies. The card is confirmed with our return URL. */
 async function chargeTaxedInvoice(input: SavedChargeInput, paymentMethodId: string): Promise<SavedCharge> {
-  if (!config.stripe.priceReport) throw new Error("STRIPE_PRICE_REPORT is missing");
+  const offer = offerFor(input.checkout.currency);
+  if (!offer.priceReport) throw new Error("STRIPE_PRICE_REPORT_USD / STRIPE_PRICE_REPORT_EUR is missing");
   const metadata = reportMetadata(input.checkout.id);
   const invoice = await stripe().invoices.create(
     {
@@ -175,7 +177,7 @@ async function chargeTaxedInvoice(input: SavedChargeInput, paymentMethodId: stri
       auto_advance: false,
       pending_invoice_items_behavior: "exclude",
       automatic_tax: { enabled: true },
-      currency: input.checkout.currency.toLowerCase(),
+      currency: offer.currency.toLowerCase(),
       metadata,
       payment_settings: { payment_method_types: ["card"] },
     },
@@ -185,7 +187,7 @@ async function chargeTaxedInvoice(input: SavedChargeInput, paymentMethodId: stri
   try {
     await stripe().invoices.addLines(
       invoice.id,
-      { lines: [{ pricing: { price: config.stripe.priceReport }, quantity: 1 }] },
+      { lines: [{ pricing: { price: offer.priceReport }, quantity: 1 }] },
       { idempotencyKey: `report_lines_${input.checkout.id}` },
     );
     const finalized = await stripe().invoices.finalizeInvoice(
@@ -415,17 +417,18 @@ export const stripeProvider: PaymentProvider = {
 
   async createCheckout({ checkout, successUrl, cancelUrl }) {
     if (checkout.kind === "report") {
-      if (!config.stripe.priceReport) throw new Error("STRIPE_PRICE_REPORT is missing");
+      const offer = offerFor(checkout.currency);
+      if (!offer.priceReport) throw new Error("STRIPE_PRICE_REPORT_USD / STRIPE_PRICE_REPORT_EUR is missing");
       const session = await stripe().checkout.sessions.create({
         mode: "payment",
-        line_items: [{ price: config.stripe.priceReport, quantity: 1 }],
+        line_items: [{ price: offer.priceReport, quantity: 1 }],
         client_reference_id: checkout.id,
         metadata: { checkoutId: checkout.id, kind: "report" },
         payment_intent_data: { metadata: { checkoutId: checkout.id, kind: "report" } },
         customer_email: checkout.email,
         locale: checkout.locale as Stripe.Checkout.SessionCreateParams.Locale,
         adaptive_pricing: { enabled: false },
-        currency: checkout.currency.toLowerCase(),
+        currency: offer.currency.toLowerCase(),
         automatic_tax: { enabled: config.stripe.automaticTax },
         success_url: successUrl,
         cancel_url: cancelUrl,
@@ -496,8 +499,8 @@ export const stripeProvider: PaymentProvider = {
       if (!best || price.unit_amount > best.unitAmount) return { unitAmount: price.unit_amount, currency: price.currency };
       return best;
     }, undefined);
-    const unitAmount = monthly?.unitAmount ?? config.pricing.monthlyCents;
     const currency = (monthly?.currency ?? sub.currency).toLowerCase();
+    const unitAmount = monthly?.unitAmount ?? offerFor(currency).monthlyCents;
     const amountOff = unitAmount - offer.priceCents;
     if (amountOff <= 0) throw new Error(`Retention price is not below the monthly amount (${unitAmount})`);
 

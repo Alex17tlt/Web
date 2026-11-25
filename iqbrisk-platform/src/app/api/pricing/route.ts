@@ -1,4 +1,4 @@
-import { config } from "@/lib/config";
+import { config, offerFor } from "@/lib/config";
 import { corsHeaders, preflight } from "@/lib/cors";
 import { countryFrom, currencyFor } from "@/lib/geo";
 
@@ -9,9 +9,10 @@ export function OPTIONS(req: Request) {
 /** The quiz shows these numbers, so they always match what checkout charges. */
 export function GET(req: Request) {
   const country = countryFrom(req.headers);
-  const { trialDays, trialCents, monthlyCents } = config.pricing;
+  const currency = currencyFor(country);
+  const offer = offerFor(currency);
   return Response.json(
-    { country, currency: currencyFor(country), trialDays, trialCents, monthlyCents, skip: config.quizSkip },
+    { country, currency, trialDays: config.pricing.trialDays, trialCents: offer.trialCents, monthlyCents: offer.monthlyCents, skip: config.quizSkip },
     { headers: { ...corsHeaders(req), "Cache-Control": "private, no-store" } },
   );
 }

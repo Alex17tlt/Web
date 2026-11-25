@@ -19,19 +19,21 @@ export const config = {
     trialHoursBefore: Number(process.env.TRIAL_REMINDER_HOURS ?? 24),
   },
   pricing: {
-    currency: "USD", // default; Stripe may charge EUR instead (same amounts)
-    trialCents: 99,
-    monthlyCents: 3999,
-    reportCents: 999,
+    currency: "USD", // default; eurozone visitors are charged the EUR prices
+    trialCents: 99, // $0.99 and €0.99
+    reportCents: 999, // $9.99 and €9.99
     trialDays: Number(process.env.TRIAL_DAYS ?? 3),
   },
   stripe: {
     secretKey: process.env.STRIPE_SECRET_KEY ?? "",
     publishableKey: process.env.STRIPE_PUBLISHABLE_KEY ?? "",
     webhookSecret: process.env.STRIPE_WEBHOOK_SECRET ?? "",
-    priceMonthly: process.env.STRIPE_PRICE_MONTHLY ?? "",
-    priceTrial: process.env.STRIPE_PRICE_TRIAL ?? "",
-    priceReport: process.env.STRIPE_PRICE_REPORT ?? "",
+    priceMonthlyUsd: process.env.STRIPE_PRICE_MONTHLY_USD ?? "",
+    priceMonthlyEur: process.env.STRIPE_PRICE_MONTHLY_EUR ?? "",
+    priceTrialUsd: process.env.STRIPE_PRICE_TRIAL_USD ?? "",
+    priceTrialEur: process.env.STRIPE_PRICE_TRIAL_EUR ?? "",
+    priceReportUsd: process.env.STRIPE_PRICE_REPORT_USD ?? "",
+    priceReportEur: process.env.STRIPE_PRICE_REPORT_EUR ?? "",
     automaticTax: process.env.STRIPE_AUTOMATIC_TAX === "true",
   },
   auth: {
@@ -51,6 +53,20 @@ export const config = {
     months: 3,
   },
 };
+
+/** Price IDs and the membership amount for a checkout currency. Anything other than EUR uses USD. */
+export function offerFor(currency: string) {
+  const eur = currency.toUpperCase() === "EUR";
+  return {
+    currency: eur ? "EUR" : "USD",
+    trialCents: config.pricing.trialCents,
+    monthlyCents: eur ? 3999 : 4199, // €39.99 or $41.99
+    reportCents: config.pricing.reportCents,
+    priceMonthly: eur ? config.stripe.priceMonthlyEur : config.stripe.priceMonthlyUsd,
+    priceTrial: eur ? config.stripe.priceTrialEur : config.stripe.priceTrialUsd,
+    priceReport: eur ? config.stripe.priceReportEur : config.stripe.priceReportUsd,
+  };
+}
 
 export function appUrl(path = "/") {
   return new URL(path, config.appUrl).toString();

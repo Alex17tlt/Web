@@ -7,41 +7,56 @@ if (!key) {
 }
 const stripe = new Stripe(key);
 
-// USD is the default currency; EUR is shown to eurozone customers. Amounts in cents.
-const eur = (cents) => ({ eur: { unit_amount: cents, tax_behavior: "inclusive" } });
-
+// Separate Price per currency. Do not run this against the live account: those prices already exist.
 async function ensurePrice(lookupKey, params) {
   const found = await stripe.prices.list({ lookup_keys: [lookupKey], limit: 1 });
   if (found.data[0]) return found.data[0];
   return stripe.prices.create({ ...params, lookup_key: lookupKey });
 }
 
-const monthly = await ensurePrice("iqb_monthly", {
+const monthlyUsd = await ensurePrice("iqb_monthly_usd", {
   currency: "usd",
+  unit_amount: 4199,
+  recurring: { interval: "month" },
+  tax_behavior: "inclusive",
+  product_data: { name: "IQBrisk membership" },
+});
+const monthlyEur = await ensurePrice("iqb_monthly_eur", {
+  currency: "eur",
   unit_amount: 3999,
   recurring: { interval: "month" },
   tax_behavior: "inclusive",
-  currency_options: eur(3999),
   product_data: { name: "IQBrisk membership" },
 });
-
-const trial = await ensurePrice("iqb_trial", {
+const trialUsd = await ensurePrice("iqb_trial_usd", {
   currency: "usd",
   unit_amount: 99,
   tax_behavior: "inclusive",
-  currency_options: eur(99),
   product_data: { name: "IQBrisk trial access" },
 });
-
-const report = await ensurePrice("iqb_report", {
+const trialEur = await ensurePrice("iqb_trial_eur", {
+  currency: "eur",
+  unit_amount: 99,
+  tax_behavior: "inclusive",
+  product_data: { name: "IQBrisk trial access" },
+});
+const reportUsd = await ensurePrice("iqb_report_usd", {
   currency: "usd",
   unit_amount: 999,
   tax_behavior: "inclusive",
-  currency_options: eur(999),
+  product_data: { name: "IQBrisk detailed report" },
+});
+const reportEur = await ensurePrice("iqb_report_eur", {
+  currency: "eur",
+  unit_amount: 999,
+  tax_behavior: "inclusive",
   product_data: { name: "IQBrisk detailed report" },
 });
 
 console.log("Paste into .env.local:");
-console.log(`STRIPE_PRICE_MONTHLY=${monthly.id}`);
-console.log(`STRIPE_PRICE_TRIAL=${trial.id}`);
-console.log(`STRIPE_PRICE_REPORT=${report.id}`);
+console.log(`STRIPE_PRICE_MONTHLY_USD=${monthlyUsd.id}`);
+console.log(`STRIPE_PRICE_MONTHLY_EUR=${monthlyEur.id}`);
+console.log(`STRIPE_PRICE_TRIAL_USD=${trialUsd.id}`);
+console.log(`STRIPE_PRICE_TRIAL_EUR=${trialEur.id}`);
+console.log(`STRIPE_PRICE_REPORT_USD=${reportUsd.id}`);
+console.log(`STRIPE_PRICE_REPORT_EUR=${reportEur.id}`);
