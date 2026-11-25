@@ -24,12 +24,13 @@
     "takenOn": "Test terminé le {date}",
     "profileTitle": "Votre profil cognitif",
     "viewCertificate": "Voir le certificat",
-    "downloadReport": "Télécharger le rapport PDF",
-    "unlockReport": "Obtenir le rapport détaillé",
+    "downloadReport": "Télécharger le Brain Booster Pack",
+    "unlockReport": "Obtenir le Brain Booster Pack",
     "showResult": "Afficher mon résultat",
     "noResult": "Nous n'avons pas encore trouvé de test terminé pour votre compte.",
-    "reportReadyTitle": "Votre rapport détaillé est prêt",
-    "reportReadyBody": "Merci d'avoir pris le rapport complet. Téléchargez le PDF ici.",
+    "purchaseError": "Le paiement n'a pas abouti. Veuillez réessayer.",
+    "reportReadyTitle": "Votre Brain Booster Pack est prêt",
+    "reportReadyBody": "Merci d'avoir pris le Brain Booster Pack. Téléchargez-le ici.",
     "reportReadyClose": "Fermer"
   },
   "result": {
@@ -74,7 +75,7 @@
   "inactive": {
     "title": "Votre abonnement n'est pas actif",
     "body": "Votre abonnement a pris fin, l'accès à la plateforme est donc suspendu. Besoin d'aide ? Contactez-nous à {email}.",
-    "downloadReport": "Télécharger votre rapport détaillé"
+    "downloadReport": "Télécharger le Brain Booster Pack"
   },
   "email": {
     "greeting": "Bonjour {name},",
@@ -89,17 +90,17 @@
       "renewal": "À la fin de votre essai, votre abonnement sera renouvelé automatiquement au prix de {price} par mois à partir du {date}, jusqu'à résiliation. Vous pouvez résilier à tout moment depuis votre page de compte."
     },
     "reportReceipt": {
-      "subject": "Votre reçu du rapport IQBrisk",
+      "subject": "Votre reçu du Brain Booster Pack IQBrisk",
       "intro": "Merci pour votre paiement. Voici le détail de votre reçu :",
-      "item": "Rapport détaillé IQBrisk",
+      "item": "IQBrisk Brain Booster Pack",
       "amount": "Montant payé",
       "date": "Date",
       "order": "N° de commande",
       "note": "Il s'agit d'un achat unique. Il ne modifie pas votre abonnement mensuel."
     },
     "reportDelivery": {
-      "subject": "Votre rapport IQBrisk",
-      "intro": "Votre rapport cognitif détaillé est joint à cet e-mail au format PDF.",
+      "subject": "Votre Brain Booster Pack IQBrisk",
+      "intro": "Votre Brain Booster Pack est joint à cet e-mail.",
       "body": "Vous pouvez aussi le télécharger à tout moment depuis votre tableau de bord IQBrisk.",
       "cta": "Ouvrir mon tableau de bord"
     },

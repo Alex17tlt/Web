@@ -3,8 +3,7 @@ import { db } from "@/db";
 import { checkouts, quizAttempts, reportPurchases, subscriptions, users } from "@/db/schema";
 import { defaultAvatarFor, defaultUsernameFor } from "@/lib/avatars";
 import { sendReceiptEmail, sendReportPdfEmail, sendReportReceiptEmail, sendWelcomeEmail } from "@/lib/email";
-import { renderReportPdf } from "@/lib/pdf/report";
-import { buildReport } from "@/lib/report";
+import { readBrainBoosterPack, PACK_FILENAME } from "@/lib/pack";
 import { getPaymentProvider } from "@/lib/payments";
 
 export type FulfillResult = { status: "not_found" } | { status: "unpaid" } | { status: "ok"; userId: string };
@@ -85,7 +84,7 @@ export async function fulfillCheckout(checkoutId: string): Promise<FulfillResult
   return { status: "ok", userId: outcome.userId };
 }
 
-/** One-time detailed-report purchase. Does not create a subscription. */
+/** One-time Brain Booster Pack purchase. Does not create a subscription. */
 async function fulfillReport(checkoutId: string): Promise<FulfillResult> {
   const checkout = db.select().from(checkouts).where(eq(checkouts.id, checkoutId)).get();
   if (!checkout) return { status: "not_found" };
@@ -124,14 +123,13 @@ async function fulfillReport(checkoutId: string): Promise<FulfillResult> {
 
   if (fulfilledNow) {
     const user = db.select().from(users).where(eq(users.id, userId)).get();
-    const attempt = db.select().from(quizAttempts).where(eq(quizAttempts.id, checkout.attemptId)).get();
     const paidCheckout = db.select().from(checkouts).where(eq(checkouts.id, checkoutId)).get();
-    if (user && attempt && paidCheckout) {
+    if (user && paidCheckout) {
       try {
         await sendReportReceiptEmail(user, paidCheckout);
-        const report = await buildReport(user, attempt);
-        const pdf = await renderReportPdf(report);
-        await sendReportPdfEmail(user, pdf, `IQBrisk-report-${report.code}.pdf`);
+        const pack = await readBrainBoosterPack();
+        if (pack) await sendReportPdfEmail(user, pack, PACK_FILENAME);
+        else console.error("[fulfillment] Brain Booster Pack file missing; receipt sent without the file");
       } catch (err) {
         console.error("[fulfillment] report email failed", err);
       }

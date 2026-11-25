@@ -4,11 +4,12 @@ import { DashboardPopups } from "@/components/DashboardPopups";
 import { DomainBars } from "@/components/DomainBars";
 import { MetaPurchase } from "@/components/MetaPurchase";
 import { ScoreRing } from "@/components/ScoreRing";
+import { buyReport } from "@/app/(offer)/upsell/actions";
 import { requireMember } from "@/lib/auth/session";
 import { buildCertificate } from "@/lib/certificate";
 import { getLatestAttempt, getPaidCheckout, getReportPurchase } from "@/lib/queries";
 
-type Props = { searchParams: Promise<{ welcome?: string; existing?: string; report?: string }> };
+type Props = { searchParams: Promise<{ welcome?: string; existing?: string; report?: string; error?: string }> };
 
 const EXPLORE = [
   { href: "/courses", key: "courses" },
@@ -41,7 +42,7 @@ const ICONS: Record<(typeof EXPLORE)[number]["key"], React.ReactNode> = {
 
 export default async function DashboardPage({ searchParams }: Props) {
   const { user } = await requireMember(); // also checked per page: layouts don't re-run on client navigation
-  const { welcome, existing, report: reportId } = await searchParams;
+  const { welcome, existing, report: reportId, error } = await searchParams;
   const paidReport = reportId ? getPaidCheckout(reportId, user.id, "report") : undefined;
   const tb = await getTranslations("billing");
   const attempt = getLatestAttempt(user.id);
@@ -61,7 +62,7 @@ export default async function DashboardPage({ searchParams }: Props) {
           value={paidReport.amountCents / 100}
           currency={paidReport.currency.toUpperCase()}
           eventId={paidReport.id}
-          contentName="Detailed report"
+          contentName="Brain Booster Pack"
         />
       )}
       <div>
@@ -70,6 +71,9 @@ export default async function DashboardPage({ searchParams }: Props) {
       </div>
 
       {existing && <p className="notice">{tb("alreadyMember")}</p>}
+      {error && (
+        <p className="notice bg-red-50 text-red-800">{error === "1" ? t("purchaseError") : error}</p>
+      )}
 
       <section className="grid gap-6 lg:grid-cols-2">
         <div className="card card-glow p-6 md:p-8">
@@ -92,9 +96,12 @@ export default async function DashboardPage({ searchParams }: Props) {
                 {t("downloadReport")}
               </a>
             ) : (
-              <Link href="/upsell" className="btn btn-secondary">
-                {t("unlockReport")}
-              </Link>
+              <form action={buyReport}>
+                <input type="hidden" name="from" value="dashboard" />
+                <button className="btn btn-secondary" type="submit">
+                  {t("unlockReport")}
+                </button>
+              </form>
             )}
             <DashboardPopups
               cert={cert}

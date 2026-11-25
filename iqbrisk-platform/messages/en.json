@@ -24,12 +24,13 @@
     "takenOn": "Test completed on {date}",
     "profileTitle": "Your cognitive profile",
     "viewCertificate": "View certificate",
-    "downloadReport": "Download PDF report",
-    "unlockReport": "Get the detailed report",
+    "downloadReport": "Download the Brain Booster Pack",
+    "unlockReport": "Get the Brain Booster Pack",
     "showResult": "Show my result",
     "noResult": "We couldn't find a completed test for your account yet.",
-    "reportReadyTitle": "Your detailed report is ready",
-    "reportReadyBody": "Thanks for getting the full report. Download the PDF here.",
+    "purchaseError": "We couldn't complete the payment. Please try again.",
+    "reportReadyTitle": "Your Brain Booster Pack is ready",
+    "reportReadyBody": "Thanks for getting the Brain Booster Pack. Download it here.",
     "reportReadyClose": "Close"
   },
   "result": {
@@ -74,7 +75,7 @@
   "inactive": {
     "title": "Your membership isn't active",
     "body": "Your subscription has ended, so platform access is paused. Need help? Contact us at {email}.",
-    "downloadReport": "Download your detailed report"
+    "downloadReport": "Download the Brain Booster Pack"
   },
   "email": {
     "greeting": "Hi {name},",
@@ -89,17 +90,17 @@
       "renewal": "After your trial, your subscription renews automatically at {price} per month starting {date}, until you cancel. You can cancel anytime from your account page."
     },
     "reportReceipt": {
-      "subject": "Your IQBrisk report receipt",
+      "subject": "Your IQBrisk Brain Booster Pack receipt",
       "intro": "Thank you for your payment. Here are your receipt details:",
-      "item": "IQBrisk detailed report",
+      "item": "IQBrisk Brain Booster Pack",
       "amount": "Amount paid",
       "date": "Date",
       "order": "Order ID",
       "note": "This is a one-time purchase. It does not change your monthly membership."
     },
     "reportDelivery": {
-      "subject": "Your IQBrisk report",
-      "intro": "Your detailed cognitive report is attached to this email as a PDF.",
+      "subject": "Your IQBrisk Brain Booster Pack",
+      "intro": "Your Brain Booster Pack is attached to this email.",
       "body": "You can also download it anytime from your IQBrisk dashboard.",
       "cta": "Open my dashboard"
     },

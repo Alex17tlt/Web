@@ -114,7 +114,7 @@ export async function sendReportReceiptEmail(user: User, checkout: Checkout) {
   await sendEmail(user.email, t("email.reportReceipt.subject"), html, text);
 }
 
-/** The detailed report PDF, attached. A sign-in link opens the dashboard copy as well. */
+/** The Brain Booster Pack file, attached. A sign-in link opens the dashboard copy as well. */
 export async function sendReportPdfEmail(user: User, pdf: Uint8Array, filename: string) {
   const { t } = await translator(user.locale);
   const token = await signToken(user.id, user.tokenVersion, "login", config.auth.welcomeLinkTtl);

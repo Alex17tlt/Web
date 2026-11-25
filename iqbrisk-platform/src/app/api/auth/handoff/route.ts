@@ -31,6 +31,7 @@ export async function GET(req: NextRequest) {
   const params = new URLSearchParams();
   params.set(checkout.kind === "report" ? "report" : "trial", checkout.id);
   if (fbclid && /^[A-Za-z0-9_-]{1,200}$/.test(fbclid)) params.set("fbclid", fbclid);
-  const next = checkout.kind === "report" ? `/ready?${params}` : `/upsell?${params}`;
+  const reportHome = req.nextUrl.searchParams.get("next") === "dashboard" ? "/dashboard" : "/ready";
+  const next = checkout.kind === "report" ? `${reportHome}?${params}` : `/upsell?${params}`;
   return attachSession(NextResponse.redirect(appUrl(next)), user);
 }

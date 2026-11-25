@@ -241,7 +241,7 @@ async function chargeSavedCard(input: SavedChargeInput): Promise<SavedCharge> {
         confirm: true,
         off_session: false,
         return_url: input.returnUrl,
-        description: "IQBrisk detailed report",
+        description: "IQBrisk Brain Booster Pack",
         metadata: reportMetadata(input.checkout.id),
         allowed_payment_method_types: ["card"],
       },

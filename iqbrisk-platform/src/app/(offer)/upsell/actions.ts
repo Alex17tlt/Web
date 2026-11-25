@@ -12,9 +12,10 @@ import { getLatestAttempt, getLatestSubscription, getReportPurchase } from "@/li
 
 const SAFE_ID = /^[A-Za-z0-9-]{1,80}$/;
 
-function reportErrorPath(err: unknown, trial = "") {
+function reportErrorPath(err: unknown, trial = "", dashboard = false) {
   const q = new URLSearchParams();
   q.set("error", describePaymentError(err).slice(0, 500));
+  if (dashboard) return `/dashboard?${q}`;
   if (trial) q.set("trial", trial);
   return `/upsell?${q}`;
 }
@@ -22,12 +23,13 @@ function reportErrorPath(err: unknown, trial = "") {
 /** Charges the card saved on the $0.99 subscription. Hosted Checkout is only the fallback. */
 export async function buyReport(formData: FormData) {
   const funnel = formData.get("funnel") === "1";
+  const dashboard = formData.get("from") === "dashboard";
   const trialRaw = formData.get("trial");
   const trial = funnel && typeof trialRaw === "string" && SAFE_ID.test(trialRaw) ? trialRaw : "";
   const { user } = await requireMember();
   const attempt = getLatestAttempt(user.id);
   if (!attempt) redirect("/dashboard");
-  if (getReportPurchase(attempt.id)) redirect("/ready");
+  if (getReportPurchase(attempt.id)) redirect(dashboard ? "/dashboard" : "/ready");
 
   const sub = getLatestSubscription(user.id);
   const provider = getPaymentProvider(sub?.provider);
@@ -48,13 +50,21 @@ export async function buyReport(formData: FormData) {
     .returning()
     .get();
 
-  const handoff = appUrl(`/api/auth/handoff?ref=${checkout.id}${trial ? "&next=ready" : ""}`);
+  const handoff = appUrl(`/api/auth/handoff?ref=${checkout.id}${dashboard ? "&next=dashboard" : ""}`);
   let destination: string;
   try {
-    destination = await placeReportCharge(checkout, provider, sub?.providerCustomerId ?? null, sub?.providerSubscriptionId ?? null, handoff, trial);
+    destination = await placeReportCharge(
+      checkout,
+      provider,
+      sub?.providerCustomerId ?? null,
+      sub?.providerSubscriptionId ?? null,
+      handoff,
+      trial,
+      dashboard,
+    );
   } catch (err) {
     console.error("[report-checkout]", err);
-    redirect(reportErrorPath(err, trial));
+    redirect(reportErrorPath(err, trial, dashboard));
   }
   redirect(destination);
 }
@@ -66,17 +76,18 @@ async function placeReportCharge(
   subscriptionId: string | null,
   handoff: string,
   trial: string,
+  dashboard: boolean,
 ) {
   if (customerId) {
     const charge = await provider.chargeSavedPaymentMethod({ checkout, customerId, subscriptionId, returnUrl: handoff });
-    if (charge.status === "failed") return reportErrorPath(charge.message || "Payment failed", trial);
-    if (charge.status !== "unavailable") return finishSavedCharge(checkout, provider.name, charge, handoff);
+    if (charge.status === "failed") return reportErrorPath(charge.message || "Payment failed", trial, dashboard);
+    if (charge.status !== "unavailable") return finishSavedCharge(checkout, provider.name, charge, handoff, dashboard);
   }
 
   const created = await provider.createCheckout({
     checkout,
     successUrl: handoff,
-    cancelUrl: appUrl(trial ? `/upsell?trial=${encodeURIComponent(trial)}` : "/upsell"),
+    cancelUrl: appUrl(dashboard ? "/dashboard" : trial ? `/upsell?trial=${encodeURIComponent(trial)}` : "/upsell"),
   });
   if (created.providerRef) db.update(checkouts).set({ providerRef: created.providerRef }).where(eq(checkouts.id, checkout.id)).run();
   return created.url;
@@ -87,6 +98,7 @@ async function finishSavedCharge(
   providerName: string,
   charge: Exclude<SavedCharge, { status: "unavailable" | "failed" }>,
   handoff: string,
+  dashboard: boolean,
 ) {
   db.update(checkouts)
     .set({
@@ -104,7 +116,7 @@ async function finishSavedCharge(
     }
     // Relative page redirect. An absolute hop through the handoff route makes Next
     // re-render /upsell, and that page sends an existing purchase to the dashboard.
-    return `/ready?report=${encodeURIComponent(checkout.id)}`;
+    return `${dashboard ? "/dashboard" : "/ready"}?report=${encodeURIComponent(checkout.id)}`;
   }
   if (charge.status === "action_required") return charge.url;
   return handoff;
