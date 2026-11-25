@@ -13,6 +13,8 @@ export const config = {
   geoHeader: process.env.GEO_COUNTRY_HEADER ?? "cloudfront-viewer-country",
   devCountry: process.env.NODE_ENV !== "production" ? (process.env.DEV_COUNTRY ?? "") : "",
   cronSecret: process.env.CRON_SECRET ?? "",
+  /** Password for the private /funnel drop-off page. Empty in local dev leaves the page open. */
+  analyticsSecret: process.env.ANALYTICS_SECRET ?? "",
   reminders: {
     trialHoursBefore: Number(process.env.TRIAL_REMINDER_HOURS ?? 24),
   },

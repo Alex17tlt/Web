@@ -127,6 +127,18 @@ export const cancellations = sqliteTable("cancellations", {
   createdAt: createdAt(),
 });
 
+/** One row per visitor per quiz step. No email, answers, or score. */
+export const funnelEvents = sqliteTable(
+  "funnel_events",
+  {
+    id: text("id").primaryKey(),
+    sessionId: text("session_id").notNull(),
+    step: text("step").notNull(),
+    createdAt: createdAt(),
+  },
+  (t) => [uniqueIndex("funnel_events_session_step_idx").on(t.sessionId, t.step)],
+);
+
 export const webhookEvents = sqliteTable("webhook_events", {
   id: text("id").primaryKey(), // the provider's event id → prevents double processing
   provider: text("provider").notNull(),
@@ -158,3 +170,4 @@ export type Checkout = typeof checkouts.$inferSelect;
 export type ReportPurchase = typeof reportPurchases.$inferSelect;
 export type Subscription = typeof subscriptions.$inferSelect;
 export type GameResult = typeof gameResults.$inferSelect;
+export type FunnelEvent = typeof funnelEvents.$inferSelect;

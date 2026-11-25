@@ -817,6 +817,8 @@ info2(s){const pc=Math.round((cur+1)/S.length*100);  // share of the whole funne
 /* ===== PLATFORM API (see QUIZ_API_CONTRACT.md) ===== */
 let qT0=0, REOPEN=false;
 const getAttempt=()=>{try{return localStorage.getItem('iqb_attempt_id')||''}catch(e){return ''}};
+function funnelId(){try{let id=localStorage.getItem('iqb_sid');if(id)return id;id=(crypto.randomUUID?crypto.randomUUID():(Date.now().toString(36)+Math.random().toString(36).slice(2))).slice(0,80);localStorage.setItem('iqb_sid',id);return id}catch(e){return ''}}
+function reach(step){if(MOCK||!step)return;const sessionId=funnelId();if(!sessionId)return;try{fetch(API_BASE_URL+'/api/quiz/step',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sessionId,step}),keepalive:true}).catch(function(){})}catch(e){}}
 const META='2619855165180420';
 function fbclid(){try{const q=QS_.get('fbclid');if(q)sessionStorage.setItem('iqb_fbclid',q);return q||sessionStorage.getItem('iqb_fbclid')||''}catch(e){return ''}}
 function withFb(url){const fb=fbclid();if(!fb)return url;try{const u=new URL(url);if(!u.searchParams.has('fbclid'))u.searchParams.set('fbclid',fb);return u.toString()}catch(e){return url}}
@@ -889,6 +891,7 @@ function render(){
   window.scrollTo(0,0);
   if(s.type==='quiz'){qT0=performance.now();if(!st.startedAt){st.startedAt=new Date().toISOString();save()}}
   bind(s); renderDev(); fitQuiz();
+  reach(s.id);
 }
 function bind(s){
   // no <form>: sandboxed frames block form submission, so the button and Enter key call the handler directly
@@ -923,7 +926,7 @@ function bind(s){
       const ok=()=>{const v=i.value.trim();if(!emailOk(v)){i.style.borderColor='#D93A5B';er.textContent=T2.bad;return}const prev=st.email;st.email=v.replace(/[<>&"]/g,'');save();er.textContent='';drawCoEm();if(st.email!==prev)ensureSession()};
       ce.querySelector('#emOk2').onclick=ok;i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();ok()}}};}
     let checkoutTracked=false;
-    const openCo=()=>{cov.classList.add('on');document.body.style.overflow='hidden';drawCoEm();app.querySelector('#coApple').hidden=true;app.querySelector('#coGoogle').hidden=true;if(!checkoutTracked){checkoutTracked=true;fbMatch(st.email);fbTrack('InitiateCheckout',{value:OFFER.trialPrice,currency:CUR,content_name:'IQ trial'})}ensureSession()},closeCo=()=>{cov.classList.remove('on');document.body.style.overflow=''};
+    const openCo=()=>{cov.classList.add('on');document.body.style.overflow='hidden';drawCoEm();app.querySelector('#coApple').hidden=true;app.querySelector('#coGoogle').hidden=true;if(!checkoutTracked){checkoutTracked=true;fbMatch(st.email);fbTrack('InitiateCheckout',{value:OFFER.trialPrice,currency:CUR,content_name:'IQ trial'});reach('checkout')}ensureSession()},closeCo=()=>{cov.classList.remove('on');document.body.style.overflow=''};
     ['#getnow','#getnow3'].forEach(q=>app.querySelector(q).onclick=openCo); app.querySelector('#offbtn').onclick=go2('.price');
     app.querySelector('#cox').onclick=closeCo; cov.onclick=e=>{if(e.target===cov)closeCo()}; const esc=e=>{if(e.key==='Escape')closeCo()};document.addEventListener('keydown',esc);timers.push({c:()=>{document.removeEventListener('keydown',esc);document.body.style.overflow=''}});
     // Checkout stays on this sheet. Stripe confirms the card here. A checkoutUrl response (mock, fake provider, already a member) still redirects.
