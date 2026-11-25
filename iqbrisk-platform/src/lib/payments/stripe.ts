@@ -2,7 +2,7 @@ import Stripe from "stripe";
 import { translatorFor } from "@/i18n/translator";
 import { config } from "@/lib/config";
 import type { Checkout } from "@/db/schema";
-import type { PaymentProvider, VerifiedPayment } from "./index";
+import type { PaymentProvider, SavedCharge, SavedChargeInput, VerifiedPayment } from "./index";
 
 let client: Stripe | null = null;
 
@@ -72,7 +72,7 @@ function subscriptionSession(checkout: Checkout): Stripe.Checkout.SessionCreateP
   };
 }
 
-/** Quiz sheet: card and wallets confirm on the page. Upsell keeps the hosted page from createCheckout. */
+/** Quiz sheet: card and wallets confirm on the page. */
 export async function createElementsCheckout(checkout: Checkout, returnUrl: string) {
   if (!config.stripe.publishableKey) throw new Error("STRIPE_PUBLISHABLE_KEY is missing");
   const session = await stripe().checkout.sessions.create({
@@ -85,8 +85,214 @@ export async function createElementsCheckout(checkout: Checkout, returnUrl: stri
   return { clientSecret: session.client_secret, providerRef: session.id };
 }
 
+const reportMetadata = (checkoutId: string) => ({ checkoutId, kind: "report" });
+
+function cardWasDeclined(err: unknown) {
+  if (typeof err !== "object" || err === null) return false;
+  const e = err as { type?: string; code?: string };
+  return e.type === "StripeCardError" || e.code === "card_declined";
+}
+
+function paymentIntentFromError(err: unknown): Stripe.PaymentIntent | null {
+  if (typeof err !== "object" || err === null) return null;
+  const pi = (err as { payment_intent?: Stripe.PaymentIntent }).payment_intent;
+  return pi && typeof pi === "object" && "id" in pi ? pi : null;
+}
+
+function fromIntent(pi: Stripe.PaymentIntent): SavedCharge {
+  if (pi.status === "succeeded") {
+    return {
+      status: "paid",
+      providerRef: pi.id,
+      amountCents: pi.amount_received || pi.amount,
+      currency: pi.currency.toUpperCase(),
+    };
+  }
+  const url = pi.next_action?.redirect_to_url?.url;
+  if ((pi.status === "requires_action" || pi.status === "requires_confirmation") && url) {
+    return { status: "action_required", providerRef: pi.id, url };
+  }
+  if (pi.status === "processing") return { status: "processing", providerRef: pi.id };
+  return { status: "failed" };
+}
+
+type InvoicePaymentShape = {
+  payments?: { data?: { payment?: { payment_intent?: string | { id: string } | null } }[] };
+};
+
+function invoicePaymentIntentId(invoice: InvoicePaymentShape) {
+  for (const row of invoice.payments?.data ?? []) {
+    const id = idOf(row.payment?.payment_intent);
+    if (id) return id;
+  }
+  return null;
+}
+
+/** Subscription default, then the customer's default, then the newest saved card. */
+async function savedCardId(customerId: string, subscriptionId: string | null) {
+  if (subscriptionId) {
+    const sub = await stripe().subscriptions.retrieve(subscriptionId);
+    const pm = idOf((sub as { default_payment_method?: string | { id: string } | null }).default_payment_method);
+    if (pm) return pm;
+  }
+  const customer = await stripe().customers.retrieve(customerId);
+  if (customer.deleted) return null;
+  const fromSettings = idOf(customer.invoice_settings?.default_payment_method);
+  if (fromSettings) return fromSettings;
+  const list = await stripe().paymentMethods.list({ customer: customerId, type: "card", limit: 1 });
+  return list.data[0]?.id ?? null;
+}
+
+async function voidOpenInvoice(invoiceId: string) {
+  try {
+    const invoice = await stripe().invoices.retrieve(invoiceId);
+    if (invoice.status === "open") await stripe().invoices.voidInvoice(invoiceId);
+  } catch (err) {
+    console.warn("[stripe] void report invoice failed", err);
+  }
+}
+
+function paidInvoice(invoice: Stripe.Invoice): SavedCharge {
+  const piId = invoicePaymentIntentId(invoice);
+  return {
+    status: "paid",
+    providerRef: piId ?? invoice.id,
+    amountCents: invoice.amount_paid,
+    currency: invoice.currency?.toUpperCase(),
+  };
+}
+
+/** Same Price as hosted Checkout, so Stripe Tax still applies. The card is confirmed with our return URL. */
+async function chargeTaxedInvoice(input: SavedChargeInput, paymentMethodId: string): Promise<SavedCharge> {
+  if (!config.stripe.priceReport) throw new Error("STRIPE_PRICE_REPORT is missing");
+  const metadata = reportMetadata(input.checkout.id);
+  const invoice = await stripe().invoices.create(
+    {
+      customer: input.customerId,
+      collection_method: "charge_automatically",
+      auto_advance: false,
+      pending_invoice_items_behavior: "exclude",
+      automatic_tax: { enabled: true },
+      currency: input.checkout.currency.toLowerCase(),
+      metadata,
+      payment_settings: { payment_method_types: ["card"] },
+    },
+    { idempotencyKey: `report_inv_${input.checkout.id}` },
+  );
+
+  try {
+    await stripe().invoices.addLines(
+      invoice.id,
+      { lines: [{ pricing: { price: config.stripe.priceReport }, quantity: 1 }] },
+      { idempotencyKey: `report_lines_${input.checkout.id}` },
+    );
+    const finalized = await stripe().invoices.finalizeInvoice(
+      invoice.id,
+      { expand: ["payments.data.payment.payment_intent"] },
+      { idempotencyKey: `report_fin_${input.checkout.id}` },
+    );
+    if (finalized.status === "paid") return paidInvoice(finalized);
+
+    const piId = invoicePaymentIntentId(finalized);
+    if (!piId) throw new Error("Stripe invoice has no payment intent");
+    try {
+      await stripe().paymentIntents.update(piId, { metadata });
+    } catch (err) {
+      console.warn("[stripe] could not tag report payment intent", err);
+    }
+
+    const existing = await stripe().paymentIntents.retrieve(piId);
+    const ready = fromIntent(existing);
+    if (ready.status !== "failed") return ready;
+
+    const confirmed = await stripe().paymentIntents.confirm(
+      piId,
+      { payment_method: paymentMethodId, return_url: input.returnUrl, off_session: false },
+      { idempotencyKey: `report_confirm_${input.checkout.id}` },
+    );
+    const result = fromIntent(confirmed);
+    if (result.status === "failed") await voidOpenInvoice(invoice.id);
+    return result;
+  } catch (err) {
+    const pi = paymentIntentFromError(err);
+    if (pi) {
+      const result = fromIntent(pi);
+      if (result.status !== "failed") return result;
+    }
+    await voidOpenInvoice(invoice.id);
+    throw err;
+  }
+}
+
+async function chargeSavedCard(input: SavedChargeInput): Promise<SavedCharge> {
+  const paymentMethodId = await savedCardId(input.customerId, input.subscriptionId);
+  if (!paymentMethodId) return { status: "unavailable" };
+
+  try {
+    if (config.stripe.automaticTax) return await chargeTaxedInvoice(input, paymentMethodId);
+    const pi = await stripe().paymentIntents.create(
+      {
+        amount: input.checkout.amountCents,
+        currency: input.checkout.currency.toLowerCase(),
+        customer: input.customerId,
+        payment_method: paymentMethodId,
+        confirm: true,
+        off_session: false,
+        return_url: input.returnUrl,
+        description: "IQBrisk detailed report",
+        metadata: reportMetadata(input.checkout.id),
+        allowed_payment_method_types: ["card"],
+      },
+      { idempotencyKey: `report_${input.checkout.id}` },
+    );
+    return fromIntent(pi);
+  } catch (err) {
+    const pi = paymentIntentFromError(err);
+    if (pi) {
+      const result = fromIntent(pi);
+      if (result.status !== "failed") return result;
+    }
+    if (cardWasDeclined(err)) return { status: "failed" };
+    throw err;
+  }
+}
+
+async function verifyReportIntent(paymentIntentId: string): Promise<VerifiedPayment> {
+  const pi = await stripe().paymentIntents.retrieve(paymentIntentId);
+  if (pi.status !== "succeeded") return { paid: false };
+  return {
+    paid: true,
+    customerId: idOf(pi.customer),
+    subscriptionId: null,
+    paymentIntentId: pi.id,
+    status: "active",
+    currentPeriodEnd: new Date(),
+    amountCents: pi.amount_received || pi.amount,
+    currency: pi.currency.toUpperCase(),
+  };
+}
+
+async function verifyReportInvoice(invoiceId: string): Promise<VerifiedPayment> {
+  const invoice = await stripe().invoices.retrieve(invoiceId, { expand: ["payments.data.payment.payment_intent"] });
+  if (invoice.status !== "paid") return { paid: false };
+  return {
+    paid: true,
+    customerId: idOf(invoice.customer),
+    subscriptionId: null,
+    paymentIntentId: invoicePaymentIntentId(invoice),
+    status: "active",
+    currentPeriodEnd: new Date(),
+    amountCents: invoice.amount_paid,
+    currency: invoice.currency?.toUpperCase(),
+  };
+}
+
 export const stripeProvider: PaymentProvider = {
   name: "stripe",
+
+  async chargeSavedPaymentMethod(input) {
+    return chargeSavedCard(input);
+  },
 
   async createCheckout({ checkout, successUrl, cancelUrl }) {
     if (checkout.kind === "report") {
@@ -124,6 +330,8 @@ export const stripeProvider: PaymentProvider = {
   async verifyCheckout(checkout): Promise<VerifiedPayment> {
     if (!checkout.providerRef) return { paid: false };
     if (checkout.kind === "report") {
+      if (checkout.providerRef.startsWith("pi_")) return verifyReportIntent(checkout.providerRef);
+      if (checkout.providerRef.startsWith("in_")) return verifyReportInvoice(checkout.providerRef);
       const session = await stripe().checkout.sessions.retrieve(checkout.providerRef);
       const paid = session.status === "complete" && session.payment_status === "paid";
       if (!paid) return { paid: false };

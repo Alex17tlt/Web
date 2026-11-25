@@ -6,17 +6,18 @@ import { db } from "@/db";
 import { checkouts } from "@/db/schema";
 import { requireMember } from "@/lib/auth/session";
 import { appUrl, config } from "@/lib/config";
-import { getPaymentProvider } from "@/lib/payments";
+import { fulfillCheckout } from "@/lib/fulfillment";
+import { getPaymentProvider, type SavedCharge } from "@/lib/payments";
 import { getLatestAttempt, getLatestSubscription, getReportPurchase } from "@/lib/queries";
 
-/** Starts the one-time Stripe Checkout for the detailed report. */
+/** Charges the card saved on the $0.99 subscription. Hosted Checkout is only the fallback. */
 export async function buyReport() {
   const { user } = await requireMember();
   const attempt = getLatestAttempt(user.id);
   if (!attempt || getReportPurchase(attempt.id)) redirect("/dashboard");
 
   const sub = getLatestSubscription(user.id);
-  const provider = getPaymentProvider();
+  const provider = getPaymentProvider(sub?.provider);
   const checkout = db
     .insert(checkouts)
     .values({
@@ -34,18 +35,61 @@ export async function buyReport() {
     .returning()
     .get();
 
-  let url: string;
+  const handoff = appUrl(`/api/auth/handoff?ref=${checkout.id}`);
+  let destination: string;
   try {
-    const created = await provider.createCheckout({
-      checkout,
-      successUrl: appUrl(`/api/auth/handoff?ref=${checkout.id}`),
-      cancelUrl: appUrl("/upsell"),
-    });
-    if (created.providerRef) db.update(checkouts).set({ providerRef: created.providerRef }).where(eq(checkouts.id, checkout.id)).run();
-    url = created.url;
+    destination = await placeReportCharge(checkout, provider, sub?.providerCustomerId ?? null, sub?.providerSubscriptionId ?? null, handoff);
   } catch (err) {
     console.error("[report-checkout]", err);
     redirect("/upsell?error=1");
   }
-  redirect(url);
+  redirect(destination);
+}
+
+async function placeReportCharge(
+  checkout: typeof checkouts.$inferSelect,
+  provider: ReturnType<typeof getPaymentProvider>,
+  customerId: string | null,
+  subscriptionId: string | null,
+  handoff: string,
+) {
+  if (customerId) {
+    const charge = await provider.chargeSavedPaymentMethod({ checkout, customerId, subscriptionId, returnUrl: handoff });
+    if (charge.status === "failed") return "/upsell?error=1";
+    if (charge.status !== "unavailable") return finishSavedCharge(checkout, provider.name, charge, handoff);
+  }
+
+  const created = await provider.createCheckout({
+    checkout,
+    successUrl: handoff,
+    cancelUrl: appUrl("/upsell"),
+  });
+  if (created.providerRef) db.update(checkouts).set({ providerRef: created.providerRef }).where(eq(checkouts.id, checkout.id)).run();
+  return created.url;
+}
+
+async function finishSavedCharge(
+  checkout: typeof checkouts.$inferSelect,
+  providerName: string,
+  charge: Exclude<SavedCharge, { status: "unavailable" | "failed" }>,
+  handoff: string,
+) {
+  db.update(checkouts)
+    .set({
+      providerRef: charge.providerRef,
+      ...(providerName === "fake" && charge.status === "paid" ? { status: "paid" as const } : {}),
+    })
+    .where(eq(checkouts.id, checkout.id))
+    .run();
+
+  if (charge.status === "paid") {
+    try {
+      await fulfillCheckout(checkout.id);
+    } catch (err) {
+      console.error("[report-checkout] fulfill failed", err);
+    }
+    return handoff;
+  }
+  if (charge.status === "action_required") return charge.url;
+  return handoff;
 }

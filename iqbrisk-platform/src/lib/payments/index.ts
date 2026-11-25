@@ -19,9 +19,26 @@ export type VerifiedPayment =
 
 export type RetentionOffer = { percentOff: number; months: number };
 
+/** Result of charging the card already saved on the customer. `unavailable` means there is no card to charge. */
+export type SavedCharge =
+  | { status: "paid"; providerRef: string; amountCents?: number; currency?: string }
+  | { status: "action_required"; providerRef: string; url: string }
+  | { status: "processing"; providerRef: string }
+  | { status: "unavailable" }
+  | { status: "failed" };
+
+export type SavedChargeInput = {
+  checkout: Checkout;
+  customerId: string;
+  subscriptionId: string | null;
+  returnUrl: string;
+};
+
 export interface PaymentProvider {
   name: string;
   createCheckout(input: { checkout: Checkout; successUrl: string; cancelUrl: string }): Promise<{ url: string; providerRef?: string }>;
+  /** One-click charge of the card saved during the subscription checkout. */
+  chargeSavedPaymentMethod(input: SavedChargeInput): Promise<SavedCharge>;
   verifyCheckout(checkout: Checkout): Promise<VerifiedPayment>;
   cancelAtPeriodEnd(providerSubscriptionId: string): Promise<void>;
   applyRetentionOffer(providerSubscriptionId: string, offer: RetentionOffer): Promise<void>;

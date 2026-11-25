@@ -9,6 +9,11 @@ export const fakeProvider: PaymentProvider = {
     return { url: appUrl(`/fake-checkout?ref=${checkout.id}`), providerRef: `fake_${checkout.id}` };
   },
 
+  async chargeSavedPaymentMethod({ checkout, customerId }) {
+    if (!customerId) return { status: "unavailable" as const };
+    return { status: "paid" as const, providerRef: `fake_pi_${checkout.id}` };
+  },
+
   async verifyCheckout(checkout) {
     if (checkout.status === "pending") return { paid: false };
     if (checkout.kind === "report") {

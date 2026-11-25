@@ -34,9 +34,22 @@ export async function handleStripeEvent(event: Stripe.Event) {
       await revokeCustomer(idOf(charge.customer));
       return;
     }
-    case "invoice.paid":
-      await onInvoice(event.data.object, "paid");
+    case "payment_intent.succeeded": {
+      const pi = event.data.object;
+      const checkoutId = pi.metadata?.checkoutId;
+      if (pi.metadata?.kind === "report" && checkoutId) await fulfillCheckout(checkoutId);
       return;
+    }
+    case "invoice.paid": {
+      const invoice = event.data.object;
+      const checkoutId = invoice.metadata?.checkoutId;
+      if (invoice.metadata?.kind === "report" && checkoutId) {
+        await fulfillCheckout(checkoutId);
+        return;
+      }
+      await onInvoice(invoice, "paid");
+      return;
+    }
     case "invoice.payment_failed":
       await onInvoice(event.data.object, "failed");
       return;
