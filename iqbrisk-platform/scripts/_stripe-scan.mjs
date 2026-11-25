@@ -1,7 +1,12 @@
 import fs from "node:fs";
 const t = fs.readFileSync(process.argv[2], "utf8");
-for (const s of ["this.message=", "prototype.name=", "IntegrationError", "checkout_error"]) {
-  console.log(s, t.split(s).length - 1);
+const s = process.argv[3];
+let i = 0;
+let c = 0;
+console.log("count", t.split(s).length - 1);
+while ((i = t.indexOf(s, i)) >= 0 && c < 4) {
+  console.log(t.slice(Math.max(0, i - 160), i + 320));
+  console.log("---");
+  i += s.length;
+  c++;
 }
-const i = t.indexOf("this.message=");
-console.log(i >= 0 ? t.slice(i - 200, i + 300) : "none");

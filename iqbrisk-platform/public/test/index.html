@@ -909,7 +909,7 @@ function bind(s){
     function drawCoEm(){ce.innerHTML=`<span>${st.email||''}</span><button class="edb" type="button" id="coEd" aria-label="${T2.edit}">${PEN}</button>`;ce.querySelector('#coEd').onclick=()=>{er.textContent='';ce.innerHTML=`<span class="edf"><input id="em4" type="text" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" value="${st.email}" aria-label="Email"><button type="button" id="emOk2">${T2.saveBtn}</button></span>`;const i=ce.querySelector('#em4');i.focus();
       const ok=()=>{const v=i.value.trim();if(!emailOk(v)){i.style.borderColor='#D93A5B';er.textContent=T2.bad;return}const prev=st.email;st.email=v.replace(/[<>&"]/g,'');save();er.textContent='';drawCoEm();if(st.email!==prev)ensureSession()};
       ce.querySelector('#emOk2').onclick=ok;i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();ok()}}};}
-    const openCo=()=>{cov.classList.add('on');document.body.style.overflow='hidden';drawCoEm();ensureSession()},closeCo=()=>{cov.classList.remove('on');document.body.style.overflow=''};
+    const openCo=()=>{cov.classList.add('on');document.body.style.overflow='hidden';drawCoEm();app.querySelector('#coApple').hidden=true;app.querySelector('#coGoogle').hidden=true;ensureSession()},closeCo=()=>{cov.classList.remove('on');document.body.style.overflow=''};
     ['#getnow','#getnow3'].forEach(q=>app.querySelector(q).onclick=openCo); app.querySelector('#offbtn').onclick=go2('.price');
     app.querySelector('#cox').onclick=closeCo; cov.onclick=e=>{if(e.target===cov)closeCo()}; const esc=e=>{if(e.key==='Escape')closeCo()};document.addEventListener('keydown',esc);timers.push({c:()=>{document.removeEventListener('keydown',esc);document.body.style.overflow=''}});
     // Checkout stays on this sheet. Stripe confirms the card here. A checkoutUrl response (mock, fake provider, already a member) still redirects.
@@ -929,11 +929,12 @@ function bind(s){
       return parts.join(' | ')||CT.apiErr}
     function showPayError(where,err){console.error('[checkout-'+where+']',err);er.textContent=where+': '+payMessage(err)}
     let payReady=Promise.resolve();
-    function mountPay(){if(payMounted||!stripeCheckout)return;app.querySelector('#coFields').hidden=true;
-      const el=stripeCheckout.createPaymentElement({fields:{billingDetails:{name:'never',email:'never',phone:'never',address:'if_required'}}});
+    function mountPay(){if(payMounted||!stripeCheckout)return;const box=app.querySelector('#cocard');if(!box.classList.contains('open'))return;app.querySelector('#coFields').hidden=true;
+      const el=stripeCheckout.createPaymentElement({fields:{billingDetails:'never'},wallets:{applePay:'never',googlePay:'never',link:'never'}});
       payReady=new Promise(resolve=>{let done=false;const finish=()=>{if(!done){done=true;resolve()}};el.on('ready',finish);setTimeout(finish,8000)});
       el.on('loaderror',ev=>showPayError('element',ev&&(ev.error||ev)));
       el.mount('#coPay');payMounted=true;app.querySelector('#coPay').classList.add('on')}
+    function showCardFields(){app.querySelector('#cocard').classList.add('open');requestAnimationFrame(()=>requestAnimationFrame(mountPay))}
     function mountWallets(){const w=app.querySelector('#coWallets');try{let ex;try{ex=stripeCheckout.createExpressCheckoutElement({buttonHeight:55,paymentMethods:{applePay:'always',googlePay:'always',link:'never'}})}catch(e){ex=stripeCheckout.createExpressCheckoutElement()}
       ex.mount(w);w.classList.add('on');
       ex.on('ready',ev=>{const m=ev&&ev.availablePaymentMethods;if(m&&!m.applePay&&!m.googlePay){w.classList.remove('on');app.querySelector('#coOr').hidden=true}});
@@ -960,14 +961,14 @@ function bind(s){
       const job=(async()=>{const r=await api('/api/checkout',{attemptId:id,email,consent:true});if(ticket!==gen)return;sessionEmail=email;
         if(r.clientSecret){await loadStripeJs();if(ticket!==gen)return;const stripe=window.Stripe(r.publishableKey);const init=stripe.initCheckout||stripe.initCheckoutElementsSdk;
           stripeCheckout=init.call(stripe,{clientSecret:r.clientSecret,elementsOptions:{appearance:{theme:'stripe',variables:{colorPrimary:'#6D3DF2',colorBackground:'#ffffff',colorText:'#17142B',colorDanger:'#D93A5B',fontFamily:'Manrope, sans-serif',borderRadius:'12px'}}}});
-          handoffUrl=r.handoffUrl;app.querySelector('#coApple').hidden=true;app.querySelector('#coGoogle').hidden=true;app.querySelector('#coFields').hidden=true;mountWallets();if(app.querySelector('#cocard').classList.contains('open'))mountPay()}
+          handoffUrl=r.handoffUrl;app.querySelector('#coApple').hidden=true;app.querySelector('#coGoogle').hidden=true;app.querySelector('#coFields').hidden=true;mountWallets();if(app.querySelector('#cocard').classList.contains('open'))showCardFields()}
         else if(r.checkoutUrl)redirectUrl=r.checkoutUrl;else throw new Error('checkout')})();
       starting=job;try{await job}catch(e){if(ticket===gen){sessionEmail='';clearStripe();showPayError('session',e)}}finally{if(starting===job)starting=null}}
-    app.querySelector('#cocard>button').onclick=()=>{const box=app.querySelector('#cocard');box.classList.toggle('open');if(box.classList.contains('open'))mountPay()};
+    app.querySelector('#cocard>button').onclick=()=>{const box=app.querySelector('#cocard');if(!payMounted||!box.classList.contains('open'))showCardFields();else box.classList.remove('open')};
     const useRedirect=async()=>{const v=currentEmail();if(!emailOk(v)){er.textContent=CT.badEmail;const ed=ce.querySelector('#em4')||ce.querySelector('#coEd');if(ed)ed.focus();return}await ensureSession();if(redirectUrl)window.location.href=redirectUrl};
     app.querySelector('#coApple').onclick=useRedirect;app.querySelector('#coGoogle').onclick=useRedirect;
     cardBtn.onclick=async()=>{if(paying)return;const editing=ce.querySelector('#em4');const v=currentEmail();if(!emailOk(v)){er.textContent=CT.badEmail;if(editing){editing.style.borderColor='#D93A5B';editing.focus()}else ce.querySelector('#coEd').focus();return}
-      if(editing){st.email=v.replace(/[<>&"]/g,'');save();drawCoEm()}await ensureSession();if(redirectUrl){window.location.href=redirectUrl;return}if(stripeCheckout){app.querySelector('#cocard').classList.add('open');mountPay();confirmPay()}};
+      if(editing){st.email=v.replace(/[<>&"]/g,'');save();drawCoEm()}await ensureSession();if(redirectUrl){window.location.href=redirectUrl;return}if(stripeCheckout){showCardFields();confirmPay()}};
     drawCoEm();
     if(REOPEN){REOPEN=false;openCo()}
     // sticky "Get now" bar: visible while neither the main button nor the checkout is on screen
