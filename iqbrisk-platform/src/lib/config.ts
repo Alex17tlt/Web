@@ -3,7 +3,7 @@ export const config = {
   siteUrl: process.env.SITE_URL ?? "https://iqbrisk.com", // landing page (legal pages live there)
   quizUrl: process.env.QUIZ_URL ?? "http://localhost:3000/test/index.html",
   quizOrigins: (process.env.QUIZ_ORIGINS ?? "").split(",").map((s) => s.trim()).filter(Boolean),
-  /** Temporary quiz "Skip to purchase" button. Off unless QUIZ_SKIP=true. Bracket access so a restart picks up a change without a rebuild. */
+  /** Temporary quiz "Skip to email" button. Off unless QUIZ_SKIP=true. Bracket access so a restart picks up a change without a rebuild. */
   quizSkip: process.env["QUIZ_SKIP"] === "true",
   supportEmail: process.env.SUPPORT_EMAIL ?? "support@iqbrisk.com",
   emailFrom: process.env.EMAIL_FROM ?? "IQBrisk <hello@iqbrisk.com>",

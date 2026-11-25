@@ -386,7 +386,7 @@ html.quizfit .compact .pick{margin-bottom:8px}
 <main id="app"></main>
 <div class="dev" id="dev"></div>
 <!-- Temporary testing control. Remove before launch. -->
-<button type="button" id="skiptest" hidden style="position:fixed;left:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:40;border:0;border-radius:999px;padding:10px 14px;background:#17142B;color:#fff;font:700 13px/1 Manrope,Arial,sans-serif;box-shadow:0 8px 20px rgba(0,0,0,.2)">Skip to purchase</button>
+<button type="button" id="skiptest" hidden style="position:fixed;left:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:40;border:0;border-radius:999px;padding:10px 14px;background:#17142B;color:#fff;font:700 13px/1 Manrope,Arial,sans-serif;box-shadow:0 8px 20px rgba(0,0,0,.2)">Skip to email</button>
 
 <script src="config.js"></script>
 <script>
@@ -869,7 +869,8 @@ function render(){
   app.innerHTML=`<section class="scr${s.compact?' compact':''}">${R[s.type](s)}</section>`;
   bar.style.width=((i+1)/S.length*100)+'%';
   const late=['offer','done'].includes(s.id);
-  const skipTest=document.getElementById('skiptest'); if(skipTest)skipTest.hidden=!QUIZ_SKIP||late;
+  const emailAt=S.findIndex(x=>x.id==='email');
+  const skipTest=document.getElementById('skiptest'); if(skipTest)skipTest.hidden=!QUIZ_SKIP||(emailAt>=0&&i>=emailAt);
   document.documentElement.classList.toggle('hasskip',s.type==='quiz'&&!!skipTest&&!skipTest.hidden);
   cnt.textContent=late?'':`${i+1}/${S.length}`;
   back.hidden=i===0||['done','analyzing'].includes(s.id);
@@ -1008,11 +1009,11 @@ window.addEventListener('hashchange',render);
   const co=QS_.get('checkout');
   if(co==='cancelled'&&getAttempt()){REOPEN=true;location.hash='offer'}      // contract §3.5: back from the payment page
   else if(co==='success'){location.hash='done'}                              // only reached in mock mode
-  if(QUIZ_SKIP)document.getElementById('skiptest').onclick=async()=>{
+  if(QUIZ_SKIP)document.getElementById('skiptest').onclick=()=>{
     QUIZ.forEach(q=>{if(st.ans[q.id]===undefined&&q.optIds)st.ans[q.id]=0});
     if(!st.startedAt)st.startedAt=new Date().toISOString();
     save();
-    try{await submitAnswers();location.hash='offer'}catch(e){alert(e.message||'Could not skip')}
+    location.hash='email';
   };
   render();
 })();
