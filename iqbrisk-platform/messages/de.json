@@ -43,13 +43,33 @@
     "close": "Zu meiner Übersicht"
   },
   "upsell": {
-    "eyebrow": "Ausführlicher Bericht",
-    "title": "Hol dir deinen vollständigen Bericht",
-    "body": "Ein PDF mit 4–5 Seiten: dein IQ-Testergebnis, der Vergleich mit anderen und was deine Ergebnisse in jedem Bereich bedeuten.",
-    "priceNote": "Einmaliger Kauf. Deine monatliche Mitgliedschaft bleibt unverändert.",
-    "buy": "Bericht für {price} holen",
-    "skip": "Nein danke, weiter",
+    "chip": "Einmaliges Angebot",
+    "title": "Brain Boost Pack",
+    "subtitle": "Schneller denken, mehr behalten.",
+    "promo": "<b>{code}</b> Promo-Code angewendet: {pct}% Rabatt",
+    "benefits": {
+      "guide": "Memory Mastery: Ratgeber, 36 Seiten",
+      "workouts": "30 Tage mit 10-Minuten-Training",
+      "price": "Einmaliger Preis: {price}"
+    },
+    "cards": ["Memory Mastery", "Tagesübungen", "Logikdrills", "Schnelllesen", "Rätselbuch", "Fokusplan"],
+    "buy": "Weiter",
+    "skip": "Nein, danke",
+    "note": "Tippe auf Weiter für sofortigen Zugang. Das ist eine einmalige Zahlung, kein Abo.",
+    "close": "Schließen",
     "error": "Die Zahlung konnte nicht abgeschlossen werden. Bitte versuche es erneut."
+  },
+  "ready": {
+    "title": "Du bist <em>startklar!</em>",
+    "subtitle": "Dein IQ-Bericht und dein persönlicher Plan liegen in deinem IQBrisk-Konto bereit.",
+    "steps": {
+      "tap": "Tippe auf den Button „Zu IQBrisk“",
+      "login": "Melde dich mit <b>{email}</b> an",
+      "score": "Sieh dir deinen IQ-Wert an und starte das Training"
+    },
+    "open": "Zu IQBrisk",
+    "tip": "Tipp: Setze ein Lesezeichen, damit du mit einem Tipp zum Training zurückkehrst.",
+    "help": "Brauchst du Hilfe? Schreib an"
   },
   "inactive": {
     "title": "Deine Mitgliedschaft ist nicht aktiv",

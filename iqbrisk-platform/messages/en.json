@@ -43,13 +43,33 @@
     "close": "Go to my dashboard"
   },
   "upsell": {
-    "eyebrow": "Detailed report",
-    "title": "Get your full cognitive report",
-    "body": "A 4–5 page PDF with your IQ-style score, how you compare, and what your results mean across each skill.",
-    "priceNote": "One-time purchase. Your monthly membership stays the same.",
-    "buy": "Get the report for {price}",
-    "skip": "No thanks, continue",
+    "chip": "One-time offer",
+    "title": "Brain Boost Pack",
+    "subtitle": "Think faster, remember more.",
+    "promo": "<b>{code}</b> promo code applied: {pct}% off",
+    "benefits": {
+      "guide": "Memory Mastery: 36-page guide",
+      "workouts": "30 days of 10-minute brain workouts",
+      "price": "One-time price: {price}"
+    },
+    "cards": ["Memory Mastery", "Daily workouts", "Logic drills", "Speed reading", "Puzzle book", "Focus plan"],
+    "buy": "Continue",
+    "skip": "No, thanks",
+    "note": "Tap Continue to get instant access. This is a one-time payment, not a subscription.",
+    "close": "Close",
     "error": "We couldn't complete the payment. Please try again."
+  },
+  "ready": {
+    "title": "You're <em>all set!</em>",
+    "subtitle": "Your IQ report and personal plan are ready in your IQBrisk account.",
+    "steps": {
+      "tap": "Tap the “Go to IQBrisk” button",
+      "login": "Log in with <b>{email}</b>",
+      "score": "See your IQ score and start training"
+    },
+    "open": "Go to IQBrisk",
+    "tip": "Tip: bookmark the site to get back to your training in one tap.",
+    "help": "Need help? Write to"
   },
   "inactive": {
     "title": "Your membership isn't active",

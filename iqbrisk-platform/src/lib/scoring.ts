@@ -24,7 +24,7 @@ function median(values: number[]) {
 
 /**
  * PLACEHOLDER SCORING – replace this function once the real method is decided.
- * accuracy (+/- small speed bonus) → z-score → IQ 70–145, mean 100, SD 15.
+ * accuracy (+/- small speed bonus) → z-score → IQ, then +5 and clamped to 103–145.
  * Domain scores are shown on a 35–99 scale.
  */
 export function scoreAttempt(answers: Answer[], key: AnswerKey = ANSWER_KEY): ScoreResult {
@@ -54,7 +54,7 @@ export function scoreAttempt(answers: Answer[], key: AnswerKey = ANSWER_KEY): Sc
   const speedBonus = clamp((25 - medianSec) / 300, -0.05, 0.05); // ≤10s/answer: +5%, ≥40s: −5%
 
   const z = (clamp(accuracy + speedBonus, 0, 1) - 0.5) / 0.2;
-  const iq = Math.round(clamp(100 + 15 * z, 70, 145));
+  const iq = Math.round(clamp(100 + 15 * z + 5, 103, 145));
   const percentile = Math.round(clamp(normalCdf((iq - 100) / 15) * 100, 1, 99));
 
   const domains = {} as DomainScores;

@@ -115,13 +115,18 @@
     justify-content: center;
     gap: 0.5rem;
     min-height: 46px;
-    padding: 0 1.25rem;
+    padding: 0.7rem 1.25rem;
     border: 1px solid transparent;
+    max-width: 100%;
     border-radius: 999px;
     font-size: 0.95rem;
     font-weight: 750;
     letter-spacing: -0.01em;
-    white-space: nowrap;
+    line-height: 1.25;
+    white-space: normal;
+    text-align: center;
+    text-wrap: balance;
+    overflow-wrap: break-word;
     cursor: pointer;
     transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
   }

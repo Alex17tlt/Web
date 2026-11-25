@@ -43,13 +43,33 @@
     "close": "Accéder à mon tableau de bord"
   },
   "upsell": {
-    "eyebrow": "Rapport détaillé",
-    "title": "Obtenez votre rapport cognitif complet",
-    "body": "Un PDF de 4 à 5 pages avec votre score de QI, votre comparaison et ce que vos résultats signifient pour chaque compétence.",
-    "priceNote": "Achat unique. Votre abonnement mensuel reste inchangé.",
-    "buy": "Obtenir le rapport pour {price}",
-    "skip": "Non merci, continuer",
+    "chip": "Offre unique",
+    "title": "Brain Boost Pack",
+    "subtitle": "Pensez plus vite, retenez davantage.",
+    "promo": "<b>{code}</b> code promo appliqué : {pct} % de réduction",
+    "benefits": {
+      "guide": "Memory Mastery : guide de 36 pages",
+      "workouts": "30 jours d'exercices de 10 minutes",
+      "price": "Prix unique : {price}"
+    },
+    "cards": ["Memory Mastery", "Exercices", "Logique", "Lecture rapide", "Énigmes", "Plan focus"],
+    "buy": "Continuer",
+    "skip": "Non, merci",
+    "note": "Appuyez sur Continuer pour un accès immédiat. Paiement unique, pas un abonnement.",
+    "close": "Fermer",
     "error": "Le paiement n'a pas pu aboutir. Veuillez réessayer."
+  },
+  "ready": {
+    "title": "Tout est <em>prêt !</em>",
+    "subtitle": "Votre rapport de QI et votre plan personnel sont prêts dans votre compte IQBrisk.",
+    "steps": {
+      "tap": "Appuyez sur le bouton « Aller sur IQBrisk »",
+      "login": "Connectez-vous avec <b>{email}</b>",
+      "score": "Consultez votre score de QI et commencez l'entraînement"
+    },
+    "open": "Aller sur IQBrisk",
+    "tip": "Astuce : ajoutez le site en favori pour retrouver votre entraînement en un geste.",
+    "help": "Besoin d'aide ? Écrivez à"
   },
   "inactive": {
     "title": "Votre abonnement n'est pas actif",

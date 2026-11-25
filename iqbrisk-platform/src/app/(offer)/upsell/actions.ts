@@ -10,12 +10,20 @@ import { fulfillCheckout } from "@/lib/fulfillment";
 import { describePaymentError, getPaymentProvider, type SavedCharge } from "@/lib/payments";
 import { getLatestAttempt, getLatestSubscription, getReportPurchase } from "@/lib/queries";
 
-function reportErrorPath(err: unknown) {
-  return `/upsell?error=${encodeURIComponent(describePaymentError(err).slice(0, 500))}`;
+const SAFE_ID = /^[A-Za-z0-9-]{1,80}$/;
+
+function reportErrorPath(err: unknown, trial = "") {
+  const q = new URLSearchParams();
+  q.set("error", describePaymentError(err).slice(0, 500));
+  if (trial) q.set("trial", trial);
+  return `/upsell?${q}`;
 }
 
 /** Charges the card saved on the $0.99 subscription. Hosted Checkout is only the fallback. */
-export async function buyReport() {
+export async function buyReport(formData: FormData) {
+  const funnel = formData.get("funnel") === "1";
+  const trialRaw = formData.get("trial");
+  const trial = funnel && typeof trialRaw === "string" && SAFE_ID.test(trialRaw) ? trialRaw : "";
   const { user } = await requireMember();
   const attempt = getLatestAttempt(user.id);
   if (!attempt || getReportPurchase(attempt.id)) redirect("/dashboard");
@@ -39,13 +47,13 @@ export async function buyReport() {
     .returning()
     .get();
 
-  const handoff = appUrl(`/api/auth/handoff?ref=${checkout.id}`);
+  const handoff = appUrl(`/api/auth/handoff?ref=${checkout.id}${trial ? "&next=ready" : ""}`);
   let destination: string;
   try {
-    destination = await placeReportCharge(checkout, provider, sub?.providerCustomerId ?? null, sub?.providerSubscriptionId ?? null, handoff);
+    destination = await placeReportCharge(checkout, provider, sub?.providerCustomerId ?? null, sub?.providerSubscriptionId ?? null, handoff, trial);
   } catch (err) {
     console.error("[report-checkout]", err);
-    redirect(reportErrorPath(err));
+    redirect(reportErrorPath(err, trial));
   }
   redirect(destination);
 }
@@ -56,17 +64,18 @@ async function placeReportCharge(
   customerId: string | null,
   subscriptionId: string | null,
   handoff: string,
+  trial: string,
 ) {
   if (customerId) {
     const charge = await provider.chargeSavedPaymentMethod({ checkout, customerId, subscriptionId, returnUrl: handoff });
-    if (charge.status === "failed") return reportErrorPath(charge.message || "Payment failed");
+    if (charge.status === "failed") return reportErrorPath(charge.message || "Payment failed", trial);
     if (charge.status !== "unavailable") return finishSavedCharge(checkout, provider.name, charge, handoff);
   }
 
   const created = await provider.createCheckout({
     checkout,
     successUrl: handoff,
-    cancelUrl: appUrl("/upsell"),
+    cancelUrl: appUrl(trial ? `/upsell?trial=${encodeURIComponent(trial)}` : "/upsell"),
   });
   if (created.providerRef) db.update(checkouts).set({ providerRef: created.providerRef }).where(eq(checkouts.id, checkout.id)).run();
   return created.url;

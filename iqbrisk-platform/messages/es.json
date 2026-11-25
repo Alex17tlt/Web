@@ -43,13 +43,33 @@
     "close": "Ir a mi panel"
   },
   "upsell": {
-    "eyebrow": "Informe detallado",
-    "title": "Consigue tu informe cognitivo completo",
-    "body": "Un PDF de 4 a 5 páginas con tu puntuación de CI, tu comparación y lo que significan tus resultados en cada habilidad.",
-    "priceNote": "Compra única. Tu suscripción mensual no cambia.",
-    "buy": "Obtener el informe por {price}",
-    "skip": "No, gracias, continuar",
+    "chip": "Oferta única",
+    "title": "Brain Boost Pack",
+    "subtitle": "Piensa más rápido, recuerda más.",
+    "promo": "<b>{code}</b> código promocional aplicado: {pct}% de descuento",
+    "benefits": {
+      "guide": "Memory Mastery: guía de 36 páginas",
+      "workouts": "30 días de ejercicios de 10 minutos",
+      "price": "Precio único: {price}"
+    },
+    "cards": ["Memory Mastery", "Ejercicio diario", "Lógica", "Lectura rápida", "Puzles", "Plan de foco"],
+    "buy": "Continuar",
+    "skip": "No, gracias",
+    "note": "Toca Continuar para acceder al instante. Es un pago único, no una suscripción.",
+    "close": "Cerrar",
     "error": "No pudimos completar el pago. Inténtalo de nuevo."
+  },
+  "ready": {
+    "title": "¡Ya está <em>todo listo!</em>",
+    "subtitle": "Tu informe de CI y tu plan personal están listos en tu cuenta de IQBrisk.",
+    "steps": {
+      "tap": "Toca el botón “Ir a IQBrisk”",
+      "login": "Inicia sesión con <b>{email}</b>",
+      "score": "Consulta tu puntuación de CI y empieza a entrenar"
+    },
+    "open": "Ir a IQBrisk",
+    "tip": "Consejo: guarda el sitio en favoritos para volver a tu entrenamiento con un toque.",
+    "help": "¿Necesitas ayuda? Escribe a"
   },
   "inactive": {
     "title": "Tu suscripción no está activa",
