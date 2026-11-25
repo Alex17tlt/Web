@@ -6,7 +6,7 @@ import { DEFAULT_LOCALE, localeFromAcceptLanguage, normalizeLocale } from "@/i18
 import { appUrl, config, quizCancelUrl } from "@/lib/config";
 import { jsonError, jsonResponse, preflight } from "@/lib/cors";
 import { countryFrom, currencyFor } from "@/lib/geo";
-import { getPaymentProvider } from "@/lib/payments";
+import { describePaymentError, getPaymentProvider } from "@/lib/payments";
 import { createElementsCheckout } from "@/lib/payments/stripe";
 import { getLatestSubscription, hasAccess } from "@/lib/queries";
 
@@ -95,6 +95,6 @@ export async function POST(req: Request) {
     return jsonResponse(req, { checkoutUrl: url });
   } catch (err) {
     console.error("[checkout]", err);
-    return jsonError(req, 502, "payment_unavailable", "Could not start checkout. Please try again.");
+    return jsonError(req, 502, "payment_unavailable", describePaymentError(err));
   }
 }

@@ -7,8 +7,12 @@ import { checkouts } from "@/db/schema";
 import { requireMember } from "@/lib/auth/session";
 import { appUrl, config } from "@/lib/config";
 import { fulfillCheckout } from "@/lib/fulfillment";
-import { getPaymentProvider, type SavedCharge } from "@/lib/payments";
+import { describePaymentError, getPaymentProvider, type SavedCharge } from "@/lib/payments";
 import { getLatestAttempt, getLatestSubscription, getReportPurchase } from "@/lib/queries";
+
+function reportErrorPath(err: unknown) {
+  return `/upsell?error=${encodeURIComponent(describePaymentError(err).slice(0, 500))}`;
+}
 
 /** Charges the card saved on the $0.99 subscription. Hosted Checkout is only the fallback. */
 export async function buyReport() {
@@ -41,7 +45,7 @@ export async function buyReport() {
     destination = await placeReportCharge(checkout, provider, sub?.providerCustomerId ?? null, sub?.providerSubscriptionId ?? null, handoff);
   } catch (err) {
     console.error("[report-checkout]", err);
-    redirect("/upsell?error=1");
+    redirect(reportErrorPath(err));
   }
   redirect(destination);
 }
@@ -55,7 +59,7 @@ async function placeReportCharge(
 ) {
   if (customerId) {
     const charge = await provider.chargeSavedPaymentMethod({ checkout, customerId, subscriptionId, returnUrl: handoff });
-    if (charge.status === "failed") return "/upsell?error=1";
+    if (charge.status === "failed") return reportErrorPath(charge.message || "Payment failed");
     if (charge.status !== "unavailable") return finishSavedCharge(checkout, provider.name, charge, handoff);
   }
 

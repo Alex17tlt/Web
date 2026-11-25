@@ -333,7 +333,7 @@ html.quizfit .compact .pick{margin-bottom:8px}
 .fl{display:block;margin:6px 0 6px;font-size:13px;font-weight:700;color:var(--mut)}
 .ck{display:flex;gap:10px;align-items:flex-start;margin:12px 0 4px;font-size:14px;line-height:1.4;font-weight:600;cursor:pointer}.ck input{flex:none;width:20px;height:20px;margin-top:1px;accent-color:#6D3DF2}
 .cklinks{margin:2px 0 0 30px;font-size:12.5px;color:var(--mut);line-height:1.45}.cklinks a{color:var(--p)}
-.coerr{min-height:20px;margin:8px 0 2px;color:#D93A5B;font-size:13.5px;font-weight:600}
+.coerr{min-height:20px;margin:8px 0 2px;color:#D93A5B;font-size:13px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
 #coSubmit{margin-top:4px}#coSubmit:disabled,.paybtn:disabled{opacity:.6}
 #coErr:empty{min-height:0;margin:0}
 #coWallets{display:none;gap:8px}
@@ -921,20 +921,38 @@ function bind(s){
       const w=app.querySelector('#coWallets'),p=app.querySelector('#coPay');w.classList.remove('on');w.innerHTML='';p.classList.remove('on');p.innerHTML='';
       app.querySelector('#coApple').hidden=false;app.querySelector('#coGoogle').hidden=false;app.querySelector('#coOr').hidden=false;app.querySelector('#coFields').hidden=false}
     // Card fields only. The quiz already has the email, so Stripe's optional contact block (email, mobile, name) stays hidden. Address fields appear only when the card network requires them.
-    function mountPay(){if(payMounted||!stripeCheckout)return;app.querySelector('#coFields').hidden=true;stripeCheckout.createPaymentElement({fields:{billingDetails:{name:'never',email:'never',phone:'never',address:'if_required'}}}).mount('#coPay');payMounted=true;app.querySelector('#coPay').classList.add('on')}
-    function mountWallets(){const w=app.querySelector('#coWallets');let ex;try{ex=stripeCheckout.createExpressCheckoutElement({buttonHeight:55,paymentMethods:{applePay:'always',googlePay:'always',link:'never'}})}catch(e){ex=stripeCheckout.createExpressCheckoutElement()}
+    // Temporary: the red line shows the provider's own message, code, and the step that failed.
+    function payMessage(err){const parts=[];const add=v=>{const s=v==null?'':String(v);if(s&&parts.indexOf(s)<0)parts.push(s)};
+      const walk=o=>{if(!o||typeof o!=='object')return;add(o.message);add(o.code);add(o.type);add(o.decline_code);add(o.param);if(o.error&&o.error!==o)walk(o.error)};
+      if(typeof err==='string')add(err);else walk(err);
+      if(!parts.length){try{const seen=[];add(JSON.stringify(err,(k,v)=>{if(v&&typeof v==='object'){if(seen.indexOf(v)>=0)return;seen.push(v)}if(typeof v==='function')return;return v}).slice(0,700))}catch(e){add(err==null?CT.apiErr:String(err))}}
+      return parts.join(' | ')||CT.apiErr}
+    function showPayError(where,err){console.error('[checkout-'+where+']',err);er.textContent=where+': '+payMessage(err)}
+    let payReady=Promise.resolve();
+    function mountPay(){if(payMounted||!stripeCheckout)return;app.querySelector('#coFields').hidden=true;
+      const el=stripeCheckout.createPaymentElement({fields:{billingDetails:{name:'never',email:'never',phone:'never',address:'if_required'}}});
+      payReady=new Promise(resolve=>{let done=false;const finish=()=>{if(!done){done=true;resolve()}};el.on('ready',finish);setTimeout(finish,8000)});
+      el.on('loaderror',ev=>showPayError('element',ev&&(ev.error||ev)));
+      el.mount('#coPay');payMounted=true;app.querySelector('#coPay').classList.add('on')}
+    function mountWallets(){const w=app.querySelector('#coWallets');try{let ex;try{ex=stripeCheckout.createExpressCheckoutElement({buttonHeight:55,paymentMethods:{applePay:'always',googlePay:'always',link:'never'}})}catch(e){ex=stripeCheckout.createExpressCheckoutElement()}
       ex.mount(w);w.classList.add('on');
       ex.on('ready',ev=>{const m=ev&&ev.availablePaymentMethods;if(m&&!m.applePay&&!m.googlePay){w.classList.remove('on');app.querySelector('#coOr').hidden=true}});
-      ex.on('confirm',event=>confirmPay(event))}
+      ex.on('confirm',event=>confirmPay(event))}catch(e){showPayError('wallets',e);w.classList.remove('on');app.querySelector('#coOr').hidden=true}}
     async function confirmPay(expressEvent){if(paying||!stripeCheckout)return;if(!payMounted&&!expressEvent)mountPay();
-      const loaded=await stripeCheckout.loadActions();if(loaded.type==='error'){er.textContent=(loaded.error&&loaded.error.message)||CT.apiErr;return}
-      const actions=loaded.actions||loaded;if(!actions||typeof actions.confirm!=='function'){er.textContent=CT.apiErr;return}
       paying=true;cardBtn.disabled=true;cardBtn.textContent=CT.wait;er.textContent='';
-      try{const opts={};const em=currentEmail();if(emailOk(em))opts.email=em.replace(/[<>&"]/g,'');if(expressEvent)opts.expressCheckoutConfirmEvent=expressEvent;
-        const result=await actions.confirm(opts);
-        if(result.type==='error'){paying=false;cardBtn.disabled=false;cardBtn.textContent=cardLabel;er.textContent=(result.error&&result.error.message)||CT.apiErr;return}
-        if(result.type==='success'&&handoffUrl)window.location.href=handoffUrl}
-      catch(e){console.error('[checkout-confirm]',e);paying=false;cardBtn.disabled=false;cardBtn.textContent=cardLabel;er.textContent=(e&&e.message)||CT.apiErr}}
+      try{if(!expressEvent)await payReady;
+        const loaded=await stripeCheckout.loadActions();
+        if(!loaded||loaded.type==='error'){paying=false;cardBtn.disabled=false;cardBtn.textContent=cardLabel;showPayError('load',(loaded&&loaded.error)||loaded);return}
+        const actions=loaded.actions&&typeof loaded.actions.confirm==='function'?loaded.actions:(typeof loaded.confirm==='function'?loaded:null);
+        if(!actions){paying=false;cardBtn.disabled=false;cardBtn.textContent=cardLabel;showPayError('load',loaded);return}
+        // customer_email is already on the Checkout Session. Passing email again is rejected, and the default redirect leaves the page before we can show a result.
+        const session=typeof actions.getSession==='function'?actions.getSession():null;
+        if(session){void session.currency;void session.minorUnitsAmountDivisor;const tot=session.total&&session.total.total;if(tot){void tot.amount;void tot.minorUnitsAmount}}
+        const result=await actions.confirm(expressEvent?{redirect:'if_required',expressCheckoutConfirmEvent:expressEvent}:{redirect:'if_required'});
+        if(result&&result.type==='error'){paying=false;cardBtn.disabled=false;cardBtn.textContent=cardLabel;showPayError('confirm',result.error||result);return}
+        if(result&&result.type==='success'&&handoffUrl){window.location.href=handoffUrl;return}
+        paying=false;cardBtn.disabled=false;cardBtn.textContent=cardLabel;showPayError('confirm',result||'empty result')}
+      catch(e){paying=false;cardBtn.disabled=false;cardBtn.textContent=cardLabel;showPayError('confirm',e)}}
     async function ensureSession(){const v=currentEmail();if(!emailOk(v))return;const email=v.replace(/[<>&"]/g,'');
       if(sessionEmail===email&&(stripeCheckout||redirectUrl))return;if(starting&&pendingEmail===email)return starting;
       let id=getAttempt();if(!id&&MOCK){id='mock-'+Date.now().toString(36);setAttempt(id)}if(!id){er.textContent=CT.noAttempt;return}
@@ -944,7 +962,7 @@ function bind(s){
           stripeCheckout=init.call(stripe,{clientSecret:r.clientSecret,elementsOptions:{appearance:{theme:'stripe',variables:{colorPrimary:'#6D3DF2',colorBackground:'#ffffff',colorText:'#17142B',colorDanger:'#D93A5B',fontFamily:'Manrope, sans-serif',borderRadius:'12px'}}}});
           handoffUrl=r.handoffUrl;app.querySelector('#coApple').hidden=true;app.querySelector('#coGoogle').hidden=true;app.querySelector('#coFields').hidden=true;mountWallets();if(app.querySelector('#cocard').classList.contains('open'))mountPay()}
         else if(r.checkoutUrl)redirectUrl=r.checkoutUrl;else throw new Error('checkout')})();
-      starting=job;try{await job}catch(e){if(ticket===gen){sessionEmail='';er.textContent=CT.apiErr}}finally{if(starting===job)starting=null}}
+      starting=job;try{await job}catch(e){if(ticket===gen){sessionEmail='';clearStripe();showPayError('session',e)}}finally{if(starting===job)starting=null}}
     app.querySelector('#cocard>button').onclick=()=>{const box=app.querySelector('#cocard');box.classList.toggle('open');if(box.classList.contains('open'))mountPay()};
     const useRedirect=async()=>{const v=currentEmail();if(!emailOk(v)){er.textContent=CT.badEmail;const ed=ce.querySelector('#em4')||ce.querySelector('#coEd');if(ed)ed.focus();return}await ensureSession();if(redirectUrl)window.location.href=redirectUrl};
     app.querySelector('#coApple').onclick=useRedirect;app.querySelector('#coGoogle').onclick=useRedirect;

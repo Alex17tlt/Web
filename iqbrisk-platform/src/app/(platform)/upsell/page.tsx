@@ -27,7 +27,7 @@ export default async function UpsellPage({ searchParams }: Props) {
       <div className="card mt-8 p-6 md:p-8">
         <p className="text-3xl font-extrabold">{price}</p>
         <p className="mt-2 text-sm text-muted">{t("priceNote")}</p>
-        {error && <p className="notice mt-4 bg-red-50 text-red-800">{t("error")}</p>}
+        {error && <p className="notice mt-4 bg-red-50 text-red-800">{error === "1" ? t("error") : error}</p>}
         <form action={buyReport} className="mt-6">
           <button className="btn btn-primary btn-block">{t("buy", { price })}</button>
         </form>

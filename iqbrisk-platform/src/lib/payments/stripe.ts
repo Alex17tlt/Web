@@ -116,7 +116,7 @@ function fromIntent(pi: Stripe.PaymentIntent): SavedCharge {
     return { status: "action_required", providerRef: pi.id, url };
   }
   if (pi.status === "processing") return { status: "processing", providerRef: pi.id };
-  return { status: "failed" };
+  return { status: "failed", message: pi.last_payment_error?.message || undefined };
 }
 
 type InvoicePaymentShape = {
@@ -255,7 +255,7 @@ async function chargeSavedCard(input: SavedChargeInput): Promise<SavedCharge> {
       const result = fromIntent(pi);
       if (result.status !== "failed") return result;
     }
-    if (cardWasDeclined(err)) return { status: "failed" };
+    if (cardWasDeclined(err)) return { status: "failed", message: err instanceof Error ? err.message : undefined };
     throw err;
   }
 }

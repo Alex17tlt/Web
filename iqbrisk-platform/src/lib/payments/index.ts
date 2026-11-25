@@ -25,7 +25,7 @@ export type SavedCharge =
   | { status: "action_required"; providerRef: string; url: string }
   | { status: "processing"; providerRef: string }
   | { status: "unavailable" }
-  | { status: "failed" };
+  | { status: "failed"; message?: string };
 
 export type SavedChargeInput = {
   checkout: Checkout;
@@ -44,6 +44,15 @@ export interface PaymentProvider {
   applyRetentionOffer(providerSubscriptionId: string, offer: RetentionOffer): Promise<void>;
   /** Hosted page where the member updates their card. */
   cardUpdateUrl(providerCustomerId: string, returnUrl: string): Promise<string>;
+}
+
+/** Temporary checkout debugging: message, type, code, and param from a provider error. */
+export function describePaymentError(err: unknown) {
+  if (typeof err === "string" && err) return err;
+  if (typeof err !== "object" || err === null) return "Could not start checkout.";
+  const e = err as { message?: unknown; type?: unknown; code?: unknown; param?: unknown; decline_code?: unknown };
+  const parts = [e.message, e.type, e.code, e.decline_code, e.param].filter((v): v is string => typeof v === "string" && v.length > 0);
+  return parts.join(" | ") || "Could not start checkout.";
 }
 
 /** Pass the provider stored on a subscription/checkout; defaults to PAYMENT_PROVIDER for new checkouts. */
