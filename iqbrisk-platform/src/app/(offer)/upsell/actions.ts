@@ -26,7 +26,8 @@ export async function buyReport(formData: FormData) {
   const trial = funnel && typeof trialRaw === "string" && SAFE_ID.test(trialRaw) ? trialRaw : "";
   const { user } = await requireMember();
   const attempt = getLatestAttempt(user.id);
-  if (!attempt || getReportPurchase(attempt.id)) redirect("/dashboard");
+  if (!attempt) redirect("/dashboard");
+  if (getReportPurchase(attempt.id)) redirect("/ready");
 
   const sub = getLatestSubscription(user.id);
   const provider = getPaymentProvider(sub?.provider);
@@ -101,7 +102,9 @@ async function finishSavedCharge(
     } catch (err) {
       console.error("[report-checkout] fulfill failed", err);
     }
-    return handoff;
+    // Relative page redirect. An absolute hop through the handoff route makes Next
+    // re-render /upsell, and that page sends an existing purchase to the dashboard.
+    return `/ready?report=${encodeURIComponent(checkout.id)}`;
   }
   if (charge.status === "action_required") return charge.url;
   return handoff;

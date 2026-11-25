@@ -48,7 +48,8 @@ type Props = { searchParams: Promise<{ error?: string; trial?: string }> };
 export default async function UpsellPage({ searchParams }: Props) {
   const { user } = await requireMember();
   const attempt = getLatestAttempt(user.id);
-  if (!attempt || getReportPurchase(attempt.id)) redirect("/dashboard");
+  if (!attempt) redirect("/dashboard");
+  if (getReportPurchase(attempt.id)) redirect("/ready");
 
   const { error, trial } = await searchParams;
   const paidTrial = trial ? getPaidCheckout(trial, user.id, "subscription") : undefined;
