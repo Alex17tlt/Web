@@ -88,6 +88,21 @@
       "order": "N.º de pedido",
       "renewal": "Al finalizar la prueba, tu suscripción se renovará automáticamente por {price} al mes a partir del {date}, hasta que la canceles. Puedes cancelarla en cualquier momento desde tu cuenta."
     },
+    "reportReceipt": {
+      "subject": "Tu recibo del informe IQBrisk",
+      "intro": "Gracias por tu pago. Estos son los detalles de tu recibo:",
+      "item": "Informe detallado de IQBrisk",
+      "amount": "Importe pagado",
+      "date": "Fecha",
+      "order": "N.º de pedido",
+      "note": "Es una compra única. No cambia tu suscripción mensual."
+    },
+    "reportDelivery": {
+      "subject": "Tu informe de IQBrisk",
+      "intro": "Tu informe cognitivo detallado va adjunto a este correo en PDF.",
+      "body": "También puedes descargarlo cuando quieras desde tu panel de IQBrisk.",
+      "cta": "Abrir mi panel"
+    },
     "welcome": {
       "subject": "Tu resultado de CI está listo",
       "intro": "¡Te damos la bienvenida a IQBrisk! Tu puntuación de CI es:",

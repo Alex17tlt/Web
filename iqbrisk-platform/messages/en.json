@@ -88,6 +88,21 @@
       "order": "Order ID",
       "renewal": "After your trial, your subscription renews automatically at {price} per month starting {date}, until you cancel. You can cancel anytime from your account page."
     },
+    "reportReceipt": {
+      "subject": "Your IQBrisk report receipt",
+      "intro": "Thank you for your payment. Here are your receipt details:",
+      "item": "IQBrisk detailed report",
+      "amount": "Amount paid",
+      "date": "Date",
+      "order": "Order ID",
+      "note": "This is a one-time purchase. It does not change your monthly membership."
+    },
+    "reportDelivery": {
+      "subject": "Your IQBrisk report",
+      "intro": "Your detailed cognitive report is attached to this email as a PDF.",
+      "body": "You can also download it anytime from your IQBrisk dashboard.",
+      "cta": "Open my dashboard"
+    },
     "welcome": {
       "subject": "Your IQ result is ready",
       "intro": "Welcome to IQBrisk! Your IQ-style score is:",

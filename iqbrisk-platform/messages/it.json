@@ -88,6 +88,21 @@
       "order": "ID ordine",
       "renewal": "Al termine della prova, il tuo abbonamento si rinnoverà automaticamente a {price} al mese a partire dal {date}, fino alla disdetta. Puoi disdire in qualsiasi momento dalla pagina del tuo account."
     },
+    "reportReceipt": {
+      "subject": "La tua ricevuta del report IQBrisk",
+      "intro": "Grazie per il pagamento. Ecco i dettagli della ricevuta:",
+      "item": "Report dettagliato IQBrisk",
+      "amount": "Importo pagato",
+      "date": "Data",
+      "order": "ID ordine",
+      "note": "È un acquisto una tantum. Non modifica il tuo abbonamento mensile."
+    },
+    "reportDelivery": {
+      "subject": "Il tuo report IQBrisk",
+      "intro": "Il tuo report cognitivo dettagliato è allegato a questa email in PDF.",
+      "body": "Puoi anche scaricarlo in qualsiasi momento dalla tua dashboard IQBrisk.",
+      "cta": "Apri la mia dashboard"
+    },
     "welcome": {
       "subject": "Il tuo risultato QI è pronto",
       "intro": "Ti diamo il benvenuto su IQBrisk! Il tuo punteggio QI è:",

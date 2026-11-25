@@ -88,6 +88,21 @@
       "order": "N° de commande",
       "renewal": "À la fin de votre essai, votre abonnement sera renouvelé automatiquement au prix de {price} par mois à partir du {date}, jusqu'à résiliation. Vous pouvez résilier à tout moment depuis votre page de compte."
     },
+    "reportReceipt": {
+      "subject": "Votre reçu du rapport IQBrisk",
+      "intro": "Merci pour votre paiement. Voici le détail de votre reçu :",
+      "item": "Rapport détaillé IQBrisk",
+      "amount": "Montant payé",
+      "date": "Date",
+      "order": "N° de commande",
+      "note": "Il s'agit d'un achat unique. Il ne modifie pas votre abonnement mensuel."
+    },
+    "reportDelivery": {
+      "subject": "Votre rapport IQBrisk",
+      "intro": "Votre rapport cognitif détaillé est joint à cet e-mail au format PDF.",
+      "body": "Vous pouvez aussi le télécharger à tout moment depuis votre tableau de bord IQBrisk.",
+      "cta": "Ouvrir mon tableau de bord"
+    },
     "welcome": {
       "subject": "Votre résultat de QI est prêt",
       "intro": "Bienvenue sur IQBrisk ! Votre score de QI :",

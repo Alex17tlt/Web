@@ -88,6 +88,21 @@
       "order": "Bestellnummer",
       "renewal": "Nach der Testphase verlängert sich dein Abonnement automatisch ab dem {date} zum Preis von {price} pro Monat, bis du kündigst. Du kannst jederzeit in deinem Konto kündigen."
     },
+    "reportReceipt": {
+      "subject": "Dein IQBrisk-Beleg für den Bericht",
+      "intro": "Vielen Dank für deine Zahlung. Hier sind die Details:",
+      "item": "Ausführlicher IQBrisk-Bericht",
+      "amount": "Bezahlter Betrag",
+      "date": "Datum",
+      "order": "Bestellnummer",
+      "note": "Das ist ein einmaliger Kauf. Deine monatliche Mitgliedschaft ändert sich dadurch nicht."
+    },
+    "reportDelivery": {
+      "subject": "Dein IQBrisk-Bericht",
+      "intro": "Dein ausführlicher Bericht ist dieser E-Mail als PDF angehängt.",
+      "body": "Du kannst ihn auch jederzeit in deiner IQBrisk-Übersicht herunterladen.",
+      "cta": "Meine Übersicht öffnen"
+    },
     "welcome": {
       "subject": "Dein IQ-Ergebnis ist da",
       "intro": "Willkommen bei IQBrisk! Dein IQ-Testergebnis:",

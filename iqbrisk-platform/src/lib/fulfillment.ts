@@ -2,7 +2,9 @@ import { eq } from "drizzle-orm";
 import { db } from "@/db";
 import { checkouts, quizAttempts, reportPurchases, subscriptions, users } from "@/db/schema";
 import { defaultAvatarFor, defaultUsernameFor } from "@/lib/avatars";
-import { sendReceiptEmail, sendWelcomeEmail } from "@/lib/email";
+import { sendReceiptEmail, sendReportPdfEmail, sendReportReceiptEmail, sendWelcomeEmail } from "@/lib/email";
+import { renderReportPdf } from "@/lib/pdf/report";
+import { buildReport } from "@/lib/report";
 import { getPaymentProvider } from "@/lib/payments";
 
 export type FulfillResult = { status: "not_found" } | { status: "unpaid" } | { status: "ok"; userId: string };
@@ -95,6 +97,7 @@ async function fulfillReport(checkoutId: string): Promise<FulfillResult> {
   const currency = (payment.currency ?? checkout.currency).toUpperCase();
   const userId = checkout.userId;
 
+  let fulfilledNow = false;
   db.transaction((tx) => {
     const fresh = tx.select().from(checkouts).where(eq(checkouts.id, checkoutId)).get()!;
     if (fresh.status === "fulfilled") return;
@@ -116,7 +119,24 @@ async function fulfillReport(checkoutId: string): Promise<FulfillResult> {
       .set({ status: "fulfilled", fulfilledAt: new Date(), amountCents, currency })
       .where(eq(checkouts.id, fresh.id))
       .run();
+    fulfilledNow = true;
   });
+
+  if (fulfilledNow) {
+    const user = db.select().from(users).where(eq(users.id, userId)).get();
+    const attempt = db.select().from(quizAttempts).where(eq(quizAttempts.id, checkout.attemptId)).get();
+    const paidCheckout = db.select().from(checkouts).where(eq(checkouts.id, checkoutId)).get();
+    if (user && attempt && paidCheckout) {
+      try {
+        await sendReportReceiptEmail(user, paidCheckout);
+        const report = await buildReport(user, attempt);
+        const pdf = await renderReportPdf(report);
+        await sendReportPdfEmail(user, pdf, `IQBrisk-report-${report.code}.pdf`);
+      } catch (err) {
+        console.error("[fulfillment] report email failed", err);
+      }
+    }
+  }
 
   return { status: "ok", userId };
 }

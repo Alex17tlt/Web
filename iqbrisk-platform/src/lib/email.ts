@@ -50,15 +50,28 @@ function table(rows: [string, string][]) {
 
 const small = (s: string) => `<p style="font-size:13px;color:#5e6b7d">${esc(s)}</p>`;
 
-async function sendEmail(to: string, subject: string, html: string, text: string) {
+type Attachment = { filename: string; content: Uint8Array };
+
+async function sendEmail(to: string, subject: string, html: string, text: string, attachments: Attachment[] = []) {
   if (!config.resendApiKey) {
-    console.log(`\n──── [email:dev] ────\nTo: ${to}\nSubject: ${subject}\n\n${text}\n─────────────────────\n`);
+    const files = attachments.map((a) => `${a.filename} (${a.content.byteLength} bytes)`).join(", ");
+    console.log(`\n──── [email:dev] ────\nTo: ${to}\nSubject: ${subject}\n${files ? `Attachments: ${files}\n` : ""}\n${text}\n─────────────────────\n`);
     return;
   }
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${config.resendApiKey}`, "Content-Type": "application/json" },
-        body: JSON.stringify({ from: config.emailFrom, to: [to], reply_to: config.supportEmail, subject, html, text }),
+    body: JSON.stringify({
+      from: config.emailFrom,
+      to: [to],
+      reply_to: config.supportEmail,
+      subject,
+      html,
+      text,
+      ...(attachments.length
+        ? { attachments: attachments.map((a) => ({ filename: a.filename, content: Buffer.from(a.content).toString("base64") })) }
+        : {}),
+    }),
   });
   if (!res.ok) throw new Error(`Resend error ${res.status}: ${await res.text()}`);
 }
@@ -80,6 +93,41 @@ export async function sendReceiptEmail(user: User, checkout: Checkout, renewalDa
   const html = layout(`<p>${esc(greeting)}</p><p>${esc(t("email.receipt.intro"))}</p>${table(rows)}${small(renewal)}`, esc(footer));
   const text = [greeting, "", t("email.receipt.intro"), ...rows.map(([k, v]) => `${k}: ${v}`), "", renewal, "", footer].join("\n");
   await sendEmail(user.email, t("email.receipt.subject"), html, text);
+}
+
+/** One-time upsell receipt. No renewal line: the report does not change the membership. */
+export async function sendReportReceiptEmail(user: User, checkout: Checkout) {
+  const { locale, t } = await translator(user.locale);
+  const amount = formatMoney(checkout.amountCents, checkout.currency, locale);
+  const greeting = t("email.greeting", { name: user.username });
+  const footer = t("email.footer", { email: config.supportEmail });
+  const note = t("email.reportReceipt.note");
+  const rows: [string, string][] = [
+    [t("email.reportReceipt.item"), amount],
+    [t("email.reportReceipt.amount"), amount],
+    [t("email.reportReceipt.date"), formatDate(new Date(), locale)],
+    [t("email.reportReceipt.order"), checkout.id],
+  ];
+
+  const html = layout(`<p>${esc(greeting)}</p><p>${esc(t("email.reportReceipt.intro"))}</p>${table(rows)}${small(note)}`, esc(footer));
+  const text = [greeting, "", t("email.reportReceipt.intro"), ...rows.map(([k, v]) => `${k}: ${v}`), "", note, "", footer].join("\n");
+  await sendEmail(user.email, t("email.reportReceipt.subject"), html, text);
+}
+
+/** The detailed report PDF, attached. A sign-in link opens the dashboard copy as well. */
+export async function sendReportPdfEmail(user: User, pdf: Uint8Array, filename: string) {
+  const { t } = await translator(user.locale);
+  const token = await signToken(user.id, user.tokenVersion, "login", config.auth.welcomeLinkTtl);
+  const link = appUrl(`/api/auth/enter?token=${encodeURIComponent(token)}`);
+  const greeting = t("email.greeting", { name: user.username });
+  const footer = t("email.footer", { email: config.supportEmail });
+  const intro = t("email.reportDelivery.intro");
+  const body = t("email.reportDelivery.body");
+  const cta = t("email.reportDelivery.cta");
+
+  const html = layout(`<p>${esc(greeting)}</p><p>${esc(intro)}</p><p>${esc(body)}</p>${button(link, cta)}`, esc(footer));
+  const text = [greeting, "", intro, "", body, "", `${cta}: ${link}`, "", footer].join("\n");
+  await sendEmail(user.email, t("email.reportDelivery.subject"), html, text, [{ filename, content: pdf }]);
 }
 
 export async function sendWelcomeEmail(user: User, attempt: QuizAttempt) {
