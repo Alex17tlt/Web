@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>IQBrisk: IQ Test</title>
+<!-- Meta Pixel 2619855165180420 -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','2619855165180420');
+fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=2619855165180420&ev=PageView&noscript=1" alt=""></noscript>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -810,6 +817,11 @@ info2(s){const pc=Math.round((cur+1)/S.length*100);  // share of the whole funne
 /* ===== PLATFORM API (see QUIZ_API_CONTRACT.md) ===== */
 let qT0=0, REOPEN=false;
 const getAttempt=()=>{try{return localStorage.getItem('iqb_attempt_id')||''}catch(e){return ''}};
+const META='2619855165180420';
+function fbclid(){try{const q=QS_.get('fbclid');if(q)sessionStorage.setItem('iqb_fbclid',q);return q||sessionStorage.getItem('iqb_fbclid')||''}catch(e){return ''}}
+function withFb(url){const fb=fbclid();if(!fb)return url;try{const u=new URL(url);if(!u.searchParams.has('fbclid'))u.searchParams.set('fbclid',fb);return u.toString()}catch(e){return url}}
+function fbMatch(email){if(typeof fbq==='function'&&email)fbq('init',META,{em:email})}
+function fbTrack(event,params,eventId){if(typeof fbq!=='function')return;fbq('track',event,params||{},eventId?{eventID:eventId}:undefined)}
 const setAttempt=id=>{try{localStorage.setItem('iqb_attempt_id',id)}catch(e){}};
 async function api(path,body){
   if(MOCK){await new Promise(r=>setTimeout(r,500));
@@ -898,6 +910,7 @@ function bind(s){
     const email=v.replace(/[<>&"]/g,''); st.email=email; save();
     try{const body={email}; if(st.utm)body.utm=st.utm; await api('/api/quiz/lead',body)}
     catch(e){saving=false; if(btn){btn.disabled=false;btn.textContent='See my results'} er.textContent=CT.apiErr; return}
+    fbMatch(email);fbTrack('Lead');
     next();
   })}
   if(s.type==='name')onSubmit(()=>{const v=app.querySelector('#nm').value.trim();if(!v){app.querySelector('#er').textContent='Please enter your name';return}st.name=v.replace(/[<>&"]/g,'').slice(0,30);save();next()});
@@ -909,7 +922,8 @@ function bind(s){
     function drawCoEm(){ce.innerHTML=`<span>${st.email||''}</span><button class="edb" type="button" id="coEd" aria-label="${T2.edit}">${PEN}</button>`;ce.querySelector('#coEd').onclick=()=>{er.textContent='';ce.innerHTML=`<span class="edf"><input id="em4" type="text" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" value="${st.email}" aria-label="Email"><button type="button" id="emOk2">${T2.saveBtn}</button></span>`;const i=ce.querySelector('#em4');i.focus();
       const ok=()=>{const v=i.value.trim();if(!emailOk(v)){i.style.borderColor='#D93A5B';er.textContent=T2.bad;return}const prev=st.email;st.email=v.replace(/[<>&"]/g,'');save();er.textContent='';drawCoEm();if(st.email!==prev)ensureSession()};
       ce.querySelector('#emOk2').onclick=ok;i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();ok()}}};}
-    const openCo=()=>{cov.classList.add('on');document.body.style.overflow='hidden';drawCoEm();app.querySelector('#coApple').hidden=true;app.querySelector('#coGoogle').hidden=true;ensureSession()},closeCo=()=>{cov.classList.remove('on');document.body.style.overflow=''};
+    let checkoutTracked=false;
+    const openCo=()=>{cov.classList.add('on');document.body.style.overflow='hidden';drawCoEm();app.querySelector('#coApple').hidden=true;app.querySelector('#coGoogle').hidden=true;if(!checkoutTracked){checkoutTracked=true;fbMatch(st.email);fbTrack('InitiateCheckout',{value:OFFER.trialPrice,currency:CUR,content_name:'IQ trial'})}ensureSession()},closeCo=()=>{cov.classList.remove('on');document.body.style.overflow=''};
     ['#getnow','#getnow3'].forEach(q=>app.querySelector(q).onclick=openCo); app.querySelector('#offbtn').onclick=go2('.price');
     app.querySelector('#cox').onclick=closeCo; cov.onclick=e=>{if(e.target===cov)closeCo()}; const esc=e=>{if(e.key==='Escape')closeCo()};document.addEventListener('keydown',esc);timers.push({c:()=>{document.removeEventListener('keydown',esc);document.body.style.overflow=''}});
     // Checkout stays on this sheet. Stripe confirms the card here. A checkoutUrl response (mock, fake provider, already a member) still redirects.
@@ -951,24 +965,24 @@ function bind(s){
         if(session){void session.currency;void session.minorUnitsAmountDivisor;const tot=session.total&&session.total.total;if(tot){void tot.amount;void tot.minorUnitsAmount}}
         const result=await actions.confirm(expressEvent?{redirect:'if_required',expressCheckoutConfirmEvent:expressEvent}:{redirect:'if_required'});
         if(result&&result.type==='error'){paying=false;cardBtn.disabled=false;cardBtn.textContent=cardLabel;showPayError('confirm',result.error||result);return}
-        if(result&&result.type==='success'&&handoffUrl){window.location.href=handoffUrl;return}
+        if(result&&result.type==='success'&&handoffUrl){let ref='';try{ref=new URL(handoffUrl).searchParams.get('ref')||''}catch(e){}fbMatch(sessionEmail||st.email);fbTrack('Purchase',{value:OFFER.trialPrice,currency:CUR,content_name:'IQ trial'},ref);window.location.href=withFb(handoffUrl);return}
         paying=false;cardBtn.disabled=false;cardBtn.textContent=cardLabel;showPayError('confirm',result||'empty result')}
       catch(e){paying=false;cardBtn.disabled=false;cardBtn.textContent=cardLabel;showPayError('confirm',e)}}
     async function ensureSession(){const v=currentEmail();if(!emailOk(v))return;const email=v.replace(/[<>&"]/g,'');
       if(sessionEmail===email&&(stripeCheckout||redirectUrl))return;if(starting&&pendingEmail===email)return starting;
       let id=getAttempt();if(!id&&MOCK){id='mock-'+Date.now().toString(36);setAttempt(id)}if(!id){er.textContent=CT.noAttempt;return}
       const ticket=++gen;pendingEmail=email;if(sessionEmail&&sessionEmail!==email){clearStripe();sessionEmail=''}
-      const job=(async()=>{const r=await api('/api/checkout',{attemptId:id,email,consent:true});if(ticket!==gen)return;sessionEmail=email;
+      const job=(async()=>{const body={attemptId:id,email,consent:true};const fb=fbclid();if(fb)body.fbclid=fb;const r=await api('/api/checkout',body);if(ticket!==gen)return;sessionEmail=email;
         if(r.clientSecret){await loadStripeJs();if(ticket!==gen)return;const stripe=window.Stripe(r.publishableKey);const init=stripe.initCheckout||stripe.initCheckoutElementsSdk;
           stripeCheckout=init.call(stripe,{clientSecret:r.clientSecret,elementsOptions:{appearance:{theme:'stripe',variables:{colorPrimary:'#6D3DF2',colorBackground:'#ffffff',colorText:'#17142B',colorDanger:'#D93A5B',fontFamily:'Manrope, sans-serif',borderRadius:'12px'}}}});
           handoffUrl=r.handoffUrl;app.querySelector('#coApple').hidden=true;app.querySelector('#coGoogle').hidden=true;app.querySelector('#coFields').hidden=true;mountWallets();if(app.querySelector('#cocard').classList.contains('open'))showCardFields()}
         else if(r.checkoutUrl)redirectUrl=r.checkoutUrl;else throw new Error('checkout')})();
       starting=job;try{await job}catch(e){if(ticket===gen){sessionEmail='';clearStripe();showPayError('session',e)}}finally{if(starting===job)starting=null}}
     app.querySelector('#cocard>button').onclick=()=>{const box=app.querySelector('#cocard');if(!payMounted||!box.classList.contains('open'))showCardFields();else box.classList.remove('open')};
-    const useRedirect=async()=>{const v=currentEmail();if(!emailOk(v)){er.textContent=CT.badEmail;const ed=ce.querySelector('#em4')||ce.querySelector('#coEd');if(ed)ed.focus();return}await ensureSession();if(redirectUrl)window.location.href=redirectUrl};
+    const useRedirect=async()=>{const v=currentEmail();if(!emailOk(v)){er.textContent=CT.badEmail;const ed=ce.querySelector('#em4')||ce.querySelector('#coEd');if(ed)ed.focus();return}await ensureSession();if(redirectUrl)window.location.href=withFb(redirectUrl)};
     app.querySelector('#coApple').onclick=useRedirect;app.querySelector('#coGoogle').onclick=useRedirect;
     cardBtn.onclick=async()=>{if(paying)return;const editing=ce.querySelector('#em4');const v=currentEmail();if(!emailOk(v)){er.textContent=CT.badEmail;if(editing){editing.style.borderColor='#D93A5B';editing.focus()}else ce.querySelector('#coEd').focus();return}
-      if(editing){st.email=v.replace(/[<>&"]/g,'');save();drawCoEm()}await ensureSession();if(redirectUrl){window.location.href=redirectUrl;return}if(stripeCheckout){showCardFields();confirmPay()}};
+      if(editing){st.email=v.replace(/[<>&"]/g,'');save();drawCoEm()}await ensureSession();if(redirectUrl){window.location.href=withFb(redirectUrl);return}if(stripeCheckout){showCardFields();confirmPay()}};
     drawCoEm();
     if(REOPEN){REOPEN=false;openCo()}
     // sticky "Get now" bar: visible while neither the main button nor the checkout is on screen
@@ -1018,6 +1032,7 @@ if(window.visualViewport)visualViewport.addEventListener('resize',syncViewport);
 if(document.fonts)document.fonts.ready.then(()=>{if(document.documentElement.classList.contains('quizfit'))fitQuiz()});
 window.addEventListener('hashchange',render);
 (async function boot(){
+  fbclid();
   const u={source:QS_.get('utm_source'),medium:QS_.get('utm_medium'),campaign:QS_.get('utm_campaign')};
   if(u.source||u.medium||u.campaign){st.utm=Object.fromEntries(Object.entries(u).filter(([,v])=>v));save()}
   try{const data=await fetch('questions.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()});

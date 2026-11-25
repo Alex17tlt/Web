@@ -1,6 +1,6 @@
 import { and, desc, eq, isNull } from "drizzle-orm";
 import { db } from "@/db";
-import { quizAttempts, reportPurchases, subscriptions, type Subscription } from "@/db/schema";
+import { checkouts, quizAttempts, reportPurchases, subscriptions, type Subscription } from "@/db/schema";
 
 export function getLatestSubscription(userId: string) {
   return db
@@ -24,6 +24,18 @@ export function getReportPurchase(attemptId: string) {
     .from(reportPurchases)
     .where(and(eq(reportPurchases.attemptId, attemptId), isNull(reportPurchases.refundedAt)))
     .get();
+}
+
+/** A checkout this member already paid for. Used to fire one Meta Purchase for that charge. */
+export function getPaidCheckout(id: string, userId: string, kind: "subscription" | "report") {
+  if (!/^[0-9a-f-]{36}$/i.test(id)) return undefined;
+  const row = db
+    .select()
+    .from(checkouts)
+    .where(and(eq(checkouts.id, id), eq(checkouts.userId, userId), eq(checkouts.kind, kind)))
+    .get();
+  if (!row || row.status === "pending") return undefined;
+  return row;
 }
 
 export function getLatestAttempt(userId: string) {

@@ -2,12 +2,13 @@ import Link from "next/link";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { DashboardPopups } from "@/components/DashboardPopups";
 import { DomainBars } from "@/components/DomainBars";
+import { MetaPurchase } from "@/components/MetaPurchase";
 import { ScoreRing } from "@/components/ScoreRing";
 import { requireMember } from "@/lib/auth/session";
 import { buildCertificate } from "@/lib/certificate";
-import { getLatestAttempt, getReportPurchase } from "@/lib/queries";
+import { getLatestAttempt, getPaidCheckout, getReportPurchase } from "@/lib/queries";
 
-type Props = { searchParams: Promise<{ welcome?: string; existing?: string }> };
+type Props = { searchParams: Promise<{ welcome?: string; existing?: string; report?: string }> };
 
 const EXPLORE = [
   { href: "/courses", key: "courses" },
@@ -40,7 +41,8 @@ const ICONS: Record<(typeof EXPLORE)[number]["key"], React.ReactNode> = {
 
 export default async function DashboardPage({ searchParams }: Props) {
   const { user } = await requireMember(); // also checked per page: layouts don't re-run on client navigation
-  const { welcome, existing } = await searchParams;
+  const { welcome, existing, report: reportId } = await searchParams;
+  const paidReport = reportId ? getPaidCheckout(reportId, user.id, "report") : undefined;
   const tb = await getTranslations("billing");
   const attempt = getLatestAttempt(user.id);
   const t = await getTranslations("dashboard");
@@ -54,6 +56,14 @@ export default async function DashboardPage({ searchParams }: Props) {
 
   return (
     <div className="space-y-8">
+      {paidReport && (
+        <MetaPurchase
+          value={paidReport.amountCents / 100}
+          currency={paidReport.currency.toUpperCase()}
+          eventId={paidReport.id}
+          contentName="Detailed report"
+        />
+      )}
       <div>
         <span className="eyebrow">{tn("dashboard")}</span>
         <h1 className="mt-4 text-3xl font-extrabold md:text-4xl">{t("greeting", { name: user.username })}</h1>

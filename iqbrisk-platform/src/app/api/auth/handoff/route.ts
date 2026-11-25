@@ -27,6 +27,10 @@ export async function GET(req: NextRequest) {
   const isFresh = !!checkout?.fulfilledAt && Date.now() - checkout.fulfilledAt.getTime() < config.auth.handoffWindowMs;
   if (!checkout || !user || !isFresh) return NextResponse.redirect(appUrl("/login"));
 
-  const next = checkout.kind === "report" ? "/dashboard" : "/upsell";
+  const fbclid = req.nextUrl.searchParams.get("fbclid");
+  const params = new URLSearchParams();
+  params.set(checkout.kind === "report" ? "report" : "trial", checkout.id);
+  if (fbclid && /^[A-Za-z0-9_-]{1,200}$/.test(fbclid)) params.set("fbclid", fbclid);
+  const next = checkout.kind === "report" ? `/dashboard?${params}` : `/upsell?${params}`;
   return attachSession(NextResponse.redirect(appUrl(next)), user);
 }

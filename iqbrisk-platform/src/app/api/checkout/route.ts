@@ -16,6 +16,7 @@ const Body = z.object({
   consent: z.literal(true),
   withdrawalConsent: z.boolean().optional(),
   locale: z.string().max(35).optional(),
+  fbclid: z.string().regex(/^[A-Za-z0-9_-]{1,200}$/).optional(),
 });
 
 function activeMember(email: string) {
@@ -77,7 +78,7 @@ export async function POST(req: Request) {
     .returning()
     .get();
 
-  const handoffUrl = appUrl(`/api/auth/handoff?ref=${checkout.id}`);
+  const handoffUrl = appUrl(`/api/auth/handoff?ref=${checkout.id}${parsed.data.fbclid ? `&fbclid=${parsed.data.fbclid}` : ""}`);
   try {
     if (provider.name === "stripe") {
       // Stripe replaces this token only when a bank page has to send the browser back.
