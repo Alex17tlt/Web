@@ -6,7 +6,7 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { db } from "@/db";
 import { users } from "@/db/schema";
-import { consumeLoginCode, issueLoginCode, LOGIN_EMAIL_COOKIE } from "@/lib/auth/login-codes";
+import { consumeLoginCode, issueLoginCode, LOGIN_EMAIL_COOKIE, LOGIN_NEXT_COOKIE, readDashboardReturn } from "@/lib/auth/login-codes";
 import { startSession } from "@/lib/auth/session";
 import { sendLoginEmail } from "@/lib/email";
 
@@ -55,8 +55,10 @@ export async function verifyLoginCode(formData: FormData) {
   if (!user || !ok) redirect("/login?sent=1&error=code");
 
   store.delete(LOGIN_EMAIL_COOKIE);
+  const next = readDashboardReturn(store.get(LOGIN_NEXT_COOKIE)?.value);
+  store.delete(LOGIN_NEXT_COOKIE);
   await startSession(user);
-  redirect("/dashboard");
+  redirect(next ?? "/dashboard");
 }
 
 export async function resendLoginCode() {
@@ -68,6 +70,8 @@ export async function resendLoginCode() {
 }
 
 export async function restartLogin() {
-  (await cookies()).delete(LOGIN_EMAIL_COOKIE);
+  const store = await cookies();
+  store.delete(LOGIN_EMAIL_COOKIE);
+  store.delete(LOGIN_NEXT_COOKIE);
   redirect("/login");
 }

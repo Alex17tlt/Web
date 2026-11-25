@@ -7,6 +7,34 @@ import { config } from "@/lib/config";
 /** Remembers which email is mid-login, so the code step knows who to check. */
 export const LOGIN_EMAIL_COOKIE = "iqb_login_email";
 
+/** Where to send the member after the code from the all-set screen. */
+export const LOGIN_NEXT_COOKIE = "iqb_login_next";
+
+const REPORT_ID = /^[A-Za-z0-9-]{1,80}$/;
+const FBCLID = /^[A-Za-z0-9_-]{1,200}$/;
+
+/** Only /dashboard, with a report id and fbclid when those values are safe. */
+export function dashboardReturnPath(report?: string | null, fbclid?: string | null): string {
+  const params = new URLSearchParams();
+  if (report && REPORT_ID.test(report)) params.set("report", report);
+  if (fbclid && FBCLID.test(fbclid)) params.set("fbclid", fbclid);
+  const query = params.toString();
+  return query ? `/dashboard?${query}` : "/dashboard";
+}
+
+/** Rebuilds a stored return path. Anything that is not the dashboard is dropped. */
+export function readDashboardReturn(value: string | undefined): string | null {
+  if (!value || !value.startsWith("/dashboard") || value.includes("\\") || value.includes("//")) return null;
+  let url: URL;
+  try {
+    url = new URL(value, "http://local");
+  } catch {
+    return null;
+  }
+  if (url.pathname !== "/dashboard") return null;
+  return dashboardReturnPath(url.searchParams.get("report"), url.searchParams.get("fbclid"));
+}
+
 const HOUR_MS = 60 * 60 * 1000;
 
 function hashCode(userId: string, code: string) {

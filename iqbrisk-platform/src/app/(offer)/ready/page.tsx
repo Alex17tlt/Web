@@ -1,7 +1,7 @@
-import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { requireMember } from "@/lib/auth/session";
 import { config } from "@/lib/config";
+import { continueFromReady } from "./actions";
 import styles from "../upsell/upsell.module.css";
 
 const ID = /^[A-Za-z0-9-]{1,80}$/;
@@ -13,10 +13,6 @@ export default async function ReadyPage({ searchParams }: Props) {
   const { user } = await requireMember();
   const { report, fbclid } = await searchParams;
   const t = await getTranslations("ready");
-  const next = new URLSearchParams();
-  if (report && ID.test(report)) next.set("report", report);
-  if (fbclid && FBCLID.test(fbclid)) next.set("fbclid", fbclid);
-  const href = next.size ? `/dashboard?${next}` : "/dashboard";
 
   return (
     <div className={styles.appw}>
@@ -62,9 +58,13 @@ export default async function ReadyPage({ searchParams }: Props) {
           <p>{t("steps.score")}</p>
         </li>
       </ol>
-      <Link href={href} className={styles.open}>
-        {t("open")}
-      </Link>
+      <form action={continueFromReady}>
+        {report && ID.test(report) && <input type="hidden" name="report" value={report} />}
+        {fbclid && FBCLID.test(fbclid) && <input type="hidden" name="fbclid" value={fbclid} />}
+        <button type="submit" className={styles.open}>
+          {t("open")}
+        </button>
+      </form>
       <p className={`${styles.small} ${styles.tip}`}>{t("tip")}</p>
       <p className={`${styles.small} ${styles.help}`}>
         {t("help")}{" "}

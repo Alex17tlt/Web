@@ -149,10 +149,14 @@ export async function sendWelcomeEmail(user: User, attempt: QuizAttempt) {
 }
 
 /** Sign-in email: 6-digit code (primary) + 1-hour magic link (fallback). */
-export async function sendLoginEmail(user: User, code: string) {
+export async function sendLoginEmail(user: User, code: string, nextPath?: string) {
   const { t } = await translator(user.locale);
   const token = await signToken(user.id, user.tokenVersion, "login", config.auth.loginLinkTtl);
-  const link = appUrl(`/api/auth/enter?token=${encodeURIComponent(token)}`);
+  const params = new URLSearchParams({ token });
+  if (nextPath && nextPath.startsWith("/dashboard") && !nextPath.includes("\\") && !nextPath.includes("//")) {
+    params.set("next", nextPath);
+  }
+  const link = appUrl(`/api/auth/enter?${params}`);
   const footer = t("email.footer", { email: config.supportEmail });
   const codeNote = t("loginCode.email.codeNote", { minutes: config.auth.loginCodeTtlMinutes });
 
