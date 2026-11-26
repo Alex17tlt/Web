@@ -14,8 +14,8 @@ import { getPaymentProvider } from "@/lib/payments";
 
 // Letters in any language (José, Müller), digits, spaces, . _ -
 const USERNAME_RE = /^[\p{L}\p{N} ._-]{2,24}$/u;
-// Real names: letters incl. accents/combining marks, spaces, . ' ’ - (O'Brien, Jean-Luc, Zoë)
-const CERTIFICATE_NAME_RE = /^[\p{L}\p{M} .'’-]{2,60}$/u;
+// Real names: letters incl. accents/combining marks, spaces, . ' ’ - and the Japanese middle dot (ジョン・スミス)
+const CERTIFICATE_NAME_RE = /^[\p{L}\p{M} .'’・･-]{2,60}$/u;
 
 const clean = (v: FormDataEntryValue | null) => String(v ?? "").trim().replace(/\s+/g, " ");
 

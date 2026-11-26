@@ -4,8 +4,8 @@ import { redirect } from "next/navigation";
 import type { ReactNode } from "react";
 import { MetaPurchase } from "@/components/MetaPurchase";
 import { requireMember } from "@/lib/auth/session";
-import { config } from "@/lib/config";
-import { formatMoney } from "@/lib/format";
+import { config, offerFor } from "@/lib/config";
+import { formatMoney, majorAmount } from "@/lib/format";
 import { getLatestAttempt, getLatestSubscription, getPaidCheckout, getReportPurchase } from "@/lib/queries";
 import { buyReport } from "./actions";
 import styles from "./upsell.module.css";
@@ -55,7 +55,8 @@ export default async function UpsellPage({ searchParams }: Props) {
   const paidTrial = trial ? getPaidCheckout(trial, user.id, "subscription") : undefined;
   const t = await getTranslations("upsell");
   const sub = getLatestSubscription(user.id);
-  const price = formatMoney(config.pricing.reportCents, sub?.currency ?? config.pricing.currency, user.locale);
+  const currency = (sub?.currency ?? config.pricing.currency).toUpperCase();
+  const price = formatMoney(offerFor(currency).reportCents, currency, user.locale);
   const pct = Math.round((1 - REFERENCE.price / REFERENCE.old) * 100);
   const cards = t.raw("cards") as string[];
   const leave = trial ? "/ready" : "/dashboard";
@@ -64,7 +65,7 @@ export default async function UpsellPage({ searchParams }: Props) {
     <section className={styles.scr}>
       {paidTrial && (
         <MetaPurchase
-          value={paidTrial.amountCents / 100}
+          value={majorAmount(paidTrial.amountCents, paidTrial.currency)}
           currency={paidTrial.currency.toUpperCase()}
           eventId={paidTrial.id}
           contentName="IQ trial"

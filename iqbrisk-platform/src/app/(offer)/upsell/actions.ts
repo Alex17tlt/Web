@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { db } from "@/db";
 import { checkouts } from "@/db/schema";
 import { requireMember } from "@/lib/auth/session";
-import { appUrl, config } from "@/lib/config";
+import { appUrl, offerFor } from "@/lib/config";
 import { fulfillCheckout } from "@/lib/fulfillment";
 import { describePaymentError, getPaymentProvider, type SavedCharge } from "@/lib/payments";
 import { getLatestAttempt, getLatestSubscription, getReportPurchase } from "@/lib/queries";
@@ -33,6 +33,7 @@ export async function buyReport(formData: FormData) {
 
   const sub = getLatestSubscription(user.id);
   const provider = getPaymentProvider(sub?.provider);
+  const currency = (sub?.currency ?? "USD").toUpperCase();
   const checkout = db
     .insert(checkouts)
     .values({
@@ -42,8 +43,8 @@ export async function buyReport(formData: FormData) {
       locale: user.locale,
       provider: provider.name,
       kind: "report",
-      amountCents: config.pricing.reportCents,
-      currency: (sub?.currency ?? config.pricing.currency).toUpperCase(),
+      amountCents: offerFor(currency).reportCents,
+      currency,
       userId: user.id,
       consentAt: new Date(),
     })

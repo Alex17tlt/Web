@@ -15,8 +15,9 @@ const packs = {
   fr: JSON.parse(fs.readFileSync(new URL("../public/test/i18n/fr.json", import.meta.url), "utf8")),
   es: JSON.parse(fs.readFileSync(new URL("../public/test/i18n/es.json", import.meta.url), "utf8")),
   it: JSON.parse(fs.readFileSync(new URL("../public/test/i18n/it.json", import.meta.url), "utf8")),
+  ja: JSON.parse(fs.readFileSync(new URL("../public/test/i18n/ja.json", import.meta.url), "utf8")),
 };
-const intl = { en: "en-US", de: "de-DE", fr: "fr-FR", es: "es-ES", it: "it-IT" };
+const intl = { en: "en-US", de: "de-DE", fr: "fr-FR", es: "es-ES", it: "it-IT", ja: "ja-JP" };
 for (const [name, p] of Object.entries(packs)) {
   if (p.intl !== intl[name] || p.offer.locale !== intl[name]) throw new Error("locale " + name);
   const shown = p.screens.mword.word.toLocaleLowerCase(p.intl);
@@ -31,3 +32,4 @@ if (packs.de.questions.q22) {
 }
 if (packs.en.questions.q22 && packs.en.questions.q22.options) throw new Error("q22 options should stay in questions.json");
 console.log("ok", packs.de.chrome.qCounter, "|", packs.fr.screens.mword.word, "|", packs.es.questions.q33.options.d);
+execFileSync(process.execPath, [fileURLToPath(new URL("./check-ja.mjs", import.meta.url))], { stdio: "inherit" });

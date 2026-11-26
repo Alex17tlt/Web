@@ -7,6 +7,7 @@ import { ScoreRing } from "@/components/ScoreRing";
 import { buyReport } from "@/app/(offer)/upsell/actions";
 import { requireMember } from "@/lib/auth/session";
 import { buildCertificate } from "@/lib/certificate";
+import { majorAmount } from "@/lib/format";
 import { getLatestAttempt, getPaidCheckout, getReportPurchase } from "@/lib/queries";
 
 type Props = { searchParams: Promise<{ welcome?: string; existing?: string; report?: string; error?: string }> };
@@ -59,7 +60,7 @@ export default async function DashboardPage({ searchParams }: Props) {
     <div className="space-y-8">
       {paidReport && (
         <MetaPurchase
-          value={paidReport.amountCents / 100}
+          value={majorAmount(paidReport.amountCents, paidReport.currency)}
           currency={paidReport.currency.toUpperCase()}
           eventId={paidReport.id}
           contentName="Brain Booster Pack"

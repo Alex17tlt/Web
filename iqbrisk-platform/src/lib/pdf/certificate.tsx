@@ -43,9 +43,12 @@ const s = StyleSheet.create({
 
 function CertificateDocument(c: CertificateData & { qr: string }) {
   const nameSize = c.name.length > 32 ? 24 : c.name.length > 22 ? 30 : 36;
+  const ja = c.locale === "ja";
+  const page = ja ? [s.page, { fontFamily: "NotoSansJP" }] : s.page;
+  const quiet = ja ? { letterSpacing: 0, textTransform: "none" as const } : {};
   return (
     <Document title={`IQBrisk – ${c.labels.title} – ${c.name}`} author="IQBrisk" language={c.locale}>
-      <Page size="A4" orientation="landscape" style={s.page} wrap={false}>
+      <Page size="A4" orientation="landscape" style={page} wrap={false}>
         <View style={s.frame}>
           <View style={s.bar}>
             <View style={{ flex: 1, backgroundColor: BRAND }} />
@@ -64,8 +67,8 @@ function CertificateDocument(c: CertificateData & { qr: string }) {
             </View>
 
             <View style={s.center}>
-              <Text style={s.title}>{c.labels.title}</Text>
-              <Text style={s.subtitle}>{c.labels.subtitle}</Text>
+              <Text style={[s.title, quiet]}>{c.labels.title}</Text>
+              <Text style={[s.subtitle, quiet]}>{c.labels.subtitle}</Text>
               <Text style={s.certifies}>{c.labels.certifies}</Text>
               <Text style={[s.name, { fontSize: nameSize }]}>{c.name}</Text>
               <View style={s.rule} />
@@ -78,15 +81,15 @@ function CertificateDocument(c: CertificateData & { qr: string }) {
 
             <View style={s.footer}>
               <View style={s.col}>
-                <Text style={s.label}>{c.labels.date}</Text>
+                <Text style={[s.label, quiet]}>{c.labels.date}</Text>
                 <Text style={s.value}>{c.date}</Text>
               </View>
               <View style={s.col}>
-                <Text style={s.label}>{c.labels.id}</Text>
+                <Text style={[s.label, quiet]}>{c.labels.id}</Text>
                 <Text style={s.value}>{c.code}</Text>
               </View>
               <View style={s.col}>
-                <Text style={s.label}>{c.labels.verify}</Text>
+                <Text style={[s.label, quiet]}>{c.labels.verify}</Text>
                 <Link src={c.verifyUrl} style={s.value}>
                   {c.verifyUrlShort}
                 </Link>

@@ -27,7 +27,7 @@ if (!inserted) throw new Error("string consts not found");
 html = kept.join("\n");
 
 const helpers = `
-function normLang(v){if(!v)return null;const b=String(v).trim().toLowerCase().split(/[-_]/)[0];return ['en','de','fr','es','it'].includes(b)?b:null}
+function normLang(v){if(!v)return null;const b=String(v).trim().toLowerCase().split(/[-_]/)[0];return ['en','de','fr','es','it','ja'].includes(b)?b:null}
 function cookieLocale(){const m=document.cookie.match(/(?:^|; )NEXT_LOCALE=([^;]*)/);try{return m?normLang(decodeURIComponent(m[1])):null}catch(e){return null}}
 function pickLocale(){const list=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language];return normLang(QS_.get('lang'))||cookieLocale()||list.map(normLang).find(Boolean)||'en'}
 function fill(s,m){return String(s==null?'':s).replace(/\\{(\\w+)\\}/g,function(_,k){return m[k]==null?'':m[k]})}

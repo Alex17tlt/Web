@@ -1,0 +1,67 @@
+{
+  "games": {
+    "title": "脳トレゲーム",
+    "subtitle": "集中力と記憶力を鍛える、毎日の短いエクササイズ。ベスト記録は保存されます。",
+    "play": "プレイ",
+    "back": "すべてのゲーム",
+    "best": "ベスト: {score}",
+    "noBest": "未プレイ",
+    "start": "スタート",
+    "again": "もう一度プレイ",
+    "level": "レベル",
+    "time": "タイム",
+    "mistakes": "ミス",
+    "newBest": "自己ベスト更新!",
+    "yourBest": "自己ベスト: {score}",
+    "recent": "最近の結果",
+    "noRecent": "ここに結果が表示されます。",
+    "schulte": {
+      "name": "シュルテ表",
+      "description": "数字を順番にできるだけ速く見つけます。集中力と視覚的な探索力を鍛えます。",
+      "instructions": "1から{max}までの数字を順番にタップしてください。視線は表の中央に置くようにしましょう。",
+      "levelLabel": "{size} × {size}",
+      "next": "探す数字",
+      "done": "{time}で完了しました。ミス: {mistakes, plural, =0 {なし} other {#回}}。"
+    },
+    "nback": {
+      "name": "N-back",
+      "description": "次々に表示される文字を覚えます。ワーキングメモリを鍛えます。",
+      "instructions": "文字が1つずつ表示されます。{n, plural, =1 {直前の文字} other {#つ前の文字}}と同じ文字が出たら「一致」(またはスペースキー)を押してください。",
+      "levelLabel": "{n}-back",
+      "match": "一致",
+      "trial": "{total}文字中{current}文字目",
+      "done": "正答率 {accuracy}: 正解 {hits}、見逃し {misses}、誤反応 {falseAlarms}。"
+    }
+  },
+  "courses": {
+    "title": "コース",
+    "subtitle": "自分の考え方を理解し、鍛えるための、短くて実践的なレッスン。",
+    "soon": "最初のコースを準備中です。近日中にここに表示されます。",
+    "cta": "それまでは脳トレゲームでトレーニング",
+    "open": "開く",
+    "lessons": "{n, plural, other {#レッスン}}",
+    "beyondIq": {
+      "name": "Beyond IQ: あなたの思考プロフィール",
+      "description": "性格、感情、推論、意思決定など、あなたの考え方を探る7つのレッスン。最後のレッスンで、あなたのプロフィールが完成します。"
+    },
+    "sharpMind": {
+      "name": "Sharp Mind Foundations",
+      "description": "記憶、論理、集中のための実践的なトレーニングを学ぶ6つのレッスン。各レッスンにエクササイズ付き。"
+    }
+  },
+  "tests": {
+    "title": "テスト",
+    "subtitle": "あなたの思考のさまざまな側面を探る、その他のテスト。",
+    "open": "開く",
+    "meta": "{questions}問 · {minutes}分",
+    "quickIq": {
+      "name": "クイックIQテスト",
+      "description": "パターン、論理、数字、言葉、図形に関する15問。あなたのレベルと最も得意な分野を、短時間で推定します。"
+    },
+    "spatial": {
+      "name": "空間思考テスト",
+      "description": "頭の中で物体を回転させたり、立方体や紙を折りたたんだり、構造を別の角度から思い描いたりします。"
+    }
+  },
+  "legal": { "terms": "利用規約", "privacy": "プライバシーポリシー", "refund": "返金ポリシー" }
+}

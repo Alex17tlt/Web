@@ -127,11 +127,14 @@ function Footer({ r }: { r: ReportData }) {
 function ReportDocument({ r, qr }: { r: ReportData; qr: string }) {
   const l = r.labels;
   const markX = xOf(r.iq);
+  const ja = r.locale === "ja";
+  const page = ja ? [s.page, { fontFamily: "NotoSansJP" }] : s.page;
+  const quiet = ja ? { letterSpacing: 0, textTransform: "none" as const } : {};
 
   return (
     <Document title={`IQBrisk – ${l.title} – ${r.name}`} author="IQBrisk" language={r.locale}>
       {/* 1. Summary */}
-      <Page size="A4" style={s.page}>
+      <Page size="A4" style={page}>
         <ColorBar />
         <View style={s.header}>
           <View style={s.brand}>
@@ -140,18 +143,18 @@ function ReportDocument({ r, qr }: { r: ReportData; qr: string }) {
             </View>
             <Text style={s.brandText}>IQBrisk</Text>
           </View>
-          <Text style={s.kicker}>{l.title}</Text>
+          <Text style={[s.kicker, quiet]}>{l.title}</Text>
         </View>
 
-        <Text style={s.prepared}>{l.preparedFor}</Text>
+        <Text style={[s.prepared, quiet]}>{l.preparedFor}</Text>
         <Text style={s.name}>{r.name}</Text>
         <View style={s.metaRow}>
           <View style={s.metaCol}>
-            <Text style={s.metaLabel}>{l.date}</Text>
+            <Text style={[s.metaLabel, quiet]}>{l.date}</Text>
             <Text style={s.metaValue}>{r.date}</Text>
           </View>
           <View style={s.metaCol}>
-            <Text style={s.metaLabel}>{l.id}</Text>
+            <Text style={[s.metaLabel, quiet]}>{l.id}</Text>
             <Text style={s.metaValue}>{r.code}</Text>
           </View>
           <PdfImage src={qr} style={s.qr} />
@@ -161,7 +164,7 @@ function ReportDocument({ r, qr }: { r: ReportData; qr: string }) {
         <View style={s.scoreRow}>
           <View style={s.ring}>
             <Text style={s.ringScore}>{r.iq}</Text>
-            <Text style={s.ringLabel}>{l.score}</Text>
+            <Text style={[s.ringLabel, quiet]}>{l.score}</Text>
           </View>
           <View style={s.scoreText}>
             <Text style={s.bandLabel}>{r.band.label}</Text>
@@ -195,7 +198,7 @@ function ReportDocument({ r, qr }: { r: ReportData; qr: string }) {
       </Page>
 
       {/* 2. Profile + area details (wraps onto further pages as needed) */}
-      <Page size="A4" style={s.page}>
+      <Page size="A4" style={page}>
         <ColorBar />
         <Text style={[s.h1, { marginTop: 0 }]}>{l.profileTitle}</Text>
         <Text style={s.muted}>{l.profileIntro}</Text>
@@ -213,13 +216,13 @@ function ReportDocument({ r, qr }: { r: ReportData; qr: string }) {
         </View>
         <View style={s.twoCol}>
           <View style={s.box}>
-            <Text style={[s.boxTitle, { color: "#065f46" }]}>{l.strengths}</Text>
+            <Text style={[s.boxTitle, { color: "#065f46" }, quiet]}>{l.strengths}</Text>
             {r.strengths.map((x) => (
               <Text key={x}>• {x}</Text>
             ))}
           </View>
           <View style={s.box}>
-            <Text style={[s.boxTitle, { color: "#92400e" }]}>{l.focus}</Text>
+            <Text style={[s.boxTitle, { color: "#92400e" }, quiet]}>{l.focus}</Text>
             {r.focus.map((x) => (
               <Text key={x}>• {x}</Text>
             ))}
@@ -235,11 +238,11 @@ function ReportDocument({ r, qr }: { r: ReportData; qr: string }) {
                 {d.levelLabel} · {d.score}
               </Text>
             </View>
-            <Text style={s.small}>{l.about}</Text>
+            <Text style={[s.small, quiet]}>{l.about}</Text>
             <Text>{d.about}</Text>
-            <Text style={s.small}>{l.result}</Text>
+            <Text style={[s.small, quiet]}>{l.result}</Text>
             <Text>{d.meaning}</Text>
-            <Text style={s.small}>{l.tips}</Text>
+            <Text style={[s.small, quiet]}>{l.tips}</Text>
             {d.tips.map((tip) => (
               <Text key={tip} style={s.bullet}>
                 • {tip}
@@ -251,7 +254,7 @@ function ReportDocument({ r, qr }: { r: ReportData; qr: string }) {
       </Page>
 
       {/* 3. How to read + disclaimer */}
-      <Page size="A4" style={s.page}>
+      <Page size="A4" style={page}>
         <ColorBar />
         <Text style={[s.h1, { marginTop: 0 }]}>{l.readTitle}</Text>
         {l.read.map((p) => (

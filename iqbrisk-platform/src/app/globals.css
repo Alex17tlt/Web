@@ -278,3 +278,15 @@
 @media (prefers-reduced-motion: reduce) {
   .iq-fade, .iq-pop, .fill { animation: none; }
 }
+
+/* Japanese has no case and no word spaces. System fonts cover the glyphs Inter does not. */
+:lang(ja) body {
+  font-family: var(--font-inter), "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", sans-serif;
+  line-break: strict;
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+:lang(ja) :is(h1, h2, h3, .eyebrow, .uppercase) {
+  letter-spacing: normal;
+  text-transform: none;
+}

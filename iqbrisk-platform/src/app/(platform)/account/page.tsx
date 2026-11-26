@@ -14,6 +14,7 @@ const LANGUAGE_NAMES: Record<Locale, string> = {
   fr: "Français",
   es: "Español",
   it: "Italiano",
+  ja: "日本語",
 };
 
 const STATUS_BADGE: Record<string, string> = {

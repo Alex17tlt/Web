@@ -18,6 +18,9 @@ export function countryFrom(headers: Headers): string | null {
   return null;
 }
 
-export function currencyFor(country: string | null): "EUR" | "USD" {
+export type Currency = "EUR" | "USD" | "JPY";
+
+export function currencyFor(country: string | null): Currency {
+  if (country === "JP") return "JPY";
   return country && EURO_COUNTRIES.has(country) ? "EUR" : "USD";
 }

@@ -1,6 +1,7 @@
 import Stripe from "stripe";
 import { translatorFor } from "@/i18n/translator";
 import { config, offerFor } from "@/lib/config";
+import { majorAmount } from "@/lib/format";
 import type { Checkout } from "@/db/schema";
 import type { PaymentProvider, PaymentSummary, SavedCharge, SavedChargeInput, VerifiedPayment } from "./index";
 
@@ -52,7 +53,7 @@ export function localStatus(sub: Stripe.Subscription): LocalStatus | null {
 /** Shared subscription checkout: monthly membership after the trial, plus the trial charge today. */
 function subscriptionSession(checkout: Checkout): Stripe.Checkout.SessionCreateParams {
   const offer = offerFor(checkout.currency);
-  if (!offer.priceMonthly || !offer.priceTrial) throw new Error("STRIPE_PRICE_* env vars are missing");
+  if (!offer.priceMonthly || !offer.priceTrial) throw new Error(`STRIPE_PRICE_MONTHLY_${offer.currency} / STRIPE_PRICE_TRIAL_${offer.currency} is missing`);
   return {
     mode: "subscription",
     line_items: [
@@ -168,7 +169,7 @@ function paidInvoice(invoice: Stripe.Invoice): SavedCharge {
 /** Same Price as hosted Checkout, so Stripe Tax still applies. The card is confirmed with our return URL. */
 async function chargeTaxedInvoice(input: SavedChargeInput, paymentMethodId: string): Promise<SavedCharge> {
   const offer = offerFor(input.checkout.currency);
-  if (!offer.priceReport) throw new Error("STRIPE_PRICE_REPORT_USD / STRIPE_PRICE_REPORT_EUR is missing");
+  if (!offer.priceReport) throw new Error(`STRIPE_PRICE_REPORT_${offer.currency} is missing`);
   const metadata = reportMetadata(input.checkout.id);
   const invoice = await stripe().invoices.create(
     {
@@ -418,7 +419,7 @@ export const stripeProvider: PaymentProvider = {
   async createCheckout({ checkout, successUrl, cancelUrl }) {
     if (checkout.kind === "report") {
       const offer = offerFor(checkout.currency);
-      if (!offer.priceReport) throw new Error("STRIPE_PRICE_REPORT_USD / STRIPE_PRICE_REPORT_EUR is missing");
+      if (!offer.priceReport) throw new Error(`STRIPE_PRICE_REPORT_${offer.currency} is missing`);
       const session = await stripe().checkout.sessions.create({
         mode: "payment",
         line_items: [{ price: offer.priceReport, quantity: 1 }],
@@ -510,7 +511,7 @@ export const stripeProvider: PaymentProvider = {
     } catch {
       await stripe().coupons.create({
         id: couponId,
-        name: `Retention ${offer.priceCents / 100}/mo x ${offer.months}`,
+        name: `Retention ${majorAmount(offer.priceCents, currency)}/mo x ${offer.months}`,
         amount_off: amountOff,
         currency,
         duration: "repeating",

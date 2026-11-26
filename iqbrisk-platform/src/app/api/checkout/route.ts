@@ -4,7 +4,7 @@ import { z } from "zod";
 import { db } from "@/db";
 import { checkouts, quizAttempts, users } from "@/db/schema";
 import { DEFAULT_LOCALE, localeFromAcceptLanguage, normalizeLocale } from "@/i18n/locales";
-import { appUrl, config, quizCancelUrl } from "@/lib/config";
+import { appUrl, config, offerFor, quizCancelUrl } from "@/lib/config";
 import { jsonError, jsonResponse, preflight } from "@/lib/cors";
 import { countryFrom, currencyFor } from "@/lib/geo";
 import { describePaymentError, getPaymentProvider } from "@/lib/payments";
@@ -71,6 +71,8 @@ export async function POST(req: Request) {
   }
 
   const country = countryFrom(req.headers);
+  const currency = currencyFor(country);
+  const trialMinor = offerFor(currency).trialCents;
   const now = new Date();
   const checkoutLocale = normalizeLocale(locale) ?? localeFromAcceptLanguage(req.headers.get("accept-language")) ?? DEFAULT_LOCALE;
 
@@ -87,8 +89,8 @@ export async function POST(req: Request) {
         provider: "fake",
         providerRef: `fake_${id}`,
         status: "paid",
-        amountCents: config.pricing.trialCents,
-        currency: currencyFor(country),
+        amountCents: trialMinor,
+        currency,
         country,
         consentAt: now,
         withdrawalWaiverAt: withdrawalConsent ? now : null,
@@ -107,8 +109,8 @@ export async function POST(req: Request) {
       email,
       locale: checkoutLocale,
       provider: provider.name,
-      amountCents: config.pricing.trialCents,
-      currency: currencyFor(country),
+      amountCents: trialMinor,
+      currency,
       country,
       consentAt: now,
       withdrawalWaiverAt: withdrawalConsent ? now : null,

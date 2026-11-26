@@ -21,9 +21,9 @@ export const config = {
     trialHoursBefore: Number(process.env.TRIAL_REMINDER_HOURS ?? 24),
   },
   pricing: {
-    currency: "USD", // default; eurozone visitors are charged the EUR prices
-    trialCents: 99, // $0.99 and €0.99
-    reportCents: 999, // $9.99 and €9.99
+    currency: "USD", // default; eurozone visitors are charged EUR, Japan is charged JPY
+    trialCents: 99, // $0.99, €0.99, and ¥99
+    reportCents: 999, // $9.99, €9.99, and ¥999
     trialDays: Number(process.env.TRIAL_DAYS ?? 3),
   },
   stripe: {
@@ -36,6 +36,9 @@ export const config = {
     priceTrialEur: process.env.STRIPE_PRICE_TRIAL_EUR ?? "",
     priceReportUsd: process.env.STRIPE_PRICE_REPORT_USD ?? "",
     priceReportEur: process.env.STRIPE_PRICE_REPORT_EUR ?? "",
+    priceMonthlyYen: process.env.STRIPE_PRICE_MONTHLY_YEN ?? "",
+    priceTrialYen: process.env.STRIPE_PRICE_TRIAL_YEN ?? "",
+    priceReportYen: process.env.STRIPE_PRICE_REPORT_YEN ?? "",
     automaticTax: process.env.STRIPE_AUTOMATIC_TAX === "true",
   },
   auth: {
@@ -56,17 +59,46 @@ export const config = {
   },
 };
 
-/** Price IDs and the membership amount for a checkout currency. Anything other than EUR uses USD. */
+/**
+ * Price IDs and amounts for a checkout currency. Amounts are Stripe minor units:
+ * cents for USD/EUR, whole yen for JPY (¥99, ¥4,199, ¥999 — the USD figures with the decimal removed).
+ * `oldCents` is the crossed-out quiz price (86% off the trial). Anything else uses USD.
+ */
 export function offerFor(currency: string) {
-  const eur = currency.toUpperCase() === "EUR";
+  const code = currency.toUpperCase();
+  if (code === "EUR") {
+    return {
+      currency: "EUR" as const,
+      trialCents: config.pricing.trialCents,
+      monthlyCents: 3999, // €39.99
+      reportCents: config.pricing.reportCents,
+      oldCents: 699,
+      priceMonthly: config.stripe.priceMonthlyEur,
+      priceTrial: config.stripe.priceTrialEur,
+      priceReport: config.stripe.priceReportEur,
+    };
+  }
+  if (code === "JPY") {
+    return {
+      currency: "JPY" as const,
+      trialCents: config.pricing.trialCents, // ¥99
+      monthlyCents: 4199, // ¥4,199
+      reportCents: config.pricing.reportCents, // ¥999
+      oldCents: 699, // ¥699
+      priceMonthly: config.stripe.priceMonthlyYen,
+      priceTrial: config.stripe.priceTrialYen,
+      priceReport: config.stripe.priceReportYen,
+    };
+  }
   return {
-    currency: eur ? "EUR" : "USD",
+    currency: "USD" as const,
     trialCents: config.pricing.trialCents,
-    monthlyCents: eur ? 3999 : 4199, // €39.99 or $41.99
+    monthlyCents: 4199, // $41.99
     reportCents: config.pricing.reportCents,
-    priceMonthly: eur ? config.stripe.priceMonthlyEur : config.stripe.priceMonthlyUsd,
-    priceTrial: eur ? config.stripe.priceTrialEur : config.stripe.priceTrialUsd,
-    priceReport: eur ? config.stripe.priceReportEur : config.stripe.priceReportUsd,
+    oldCents: 699,
+    priceMonthly: config.stripe.priceMonthlyUsd,
+    priceTrial: config.stripe.priceTrialUsd,
+    priceReport: config.stripe.priceReportUsd,
   };
 }
 

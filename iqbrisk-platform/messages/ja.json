@@ -1,0 +1,145 @@
+{
+  "common": {
+    "brand": "IQBrisk",
+    "support": "サポート",
+    "logout": "ログアウト",
+    "cancelSubscription": "サブスクリプションを解約",
+    "disclaimer": "教育および自己理解を目的としたものです。医学的・心理学的な評価や診断ではありません。"
+  },
+  "nav": { "dashboard": "ダッシュボード", "courses": "コース", "tests": "テスト", "games": "ゲーム", "account": "アカウント" },
+  "domains": { "reasoning": "推論力", "memory": "記憶力", "attention": "注意力", "speed": "処理速度", "flexibility": "柔軟性" },
+  "login": {
+    "title": "IQBriskにサインイン",
+    "subtitle": "ご購入時に使用したメールアドレスを入力してください。サインイン用のリンクをお送りします。",
+    "emailLabel": "メールアドレス",
+    "submit": "サインインリンクを送信",
+    "sent": "このメールアドレスのアカウントが存在する場合、サインインリンクを送信しました。受信トレイをご確認ください。",
+    "expired": "このリンクは有効期限が切れているか、無効です。下から新しいリンクをリクエストしてください。",
+    "pending": "お支払いを確認中です。アクセス用リンクがまもなくメールで届きます。または、下からサインインリンクをリクエストしてください。"
+  },
+  "dashboard": {
+    "greeting": "ようこそ、{name}さん",
+    "yourScore": "あなたのIQ相当スコア",
+    "percentile": "推定パーセンタイル: {percentile}",
+    "takenOn": "テスト完了日: {date}",
+    "profileTitle": "あなたの認知プロフィール",
+    "viewCertificate": "証明書を見る",
+    "downloadReport": "Brain Booster Packをダウンロード",
+    "unlockReport": "Brain Booster Packを入手",
+    "showResult": "結果を表示",
+    "noResult": "お客様のアカウントでは、完了したテストがまだ見つかりませんでした。",
+    "purchaseError": "お支払いを完了できませんでした。もう一度お試しください。",
+    "reportReadyTitle": "Brain Booster Packの準備ができました",
+    "reportReadyBody": "Brain Booster Packをご購入いただきありがとうございます。こちらからダウンロードできます。",
+    "reportReadyClose": "閉じる"
+  },
+  "result": {
+    "title": "結果の準備ができました",
+    "subtitle": "あなたのIQ相当スコア",
+    "percentile": "推定パーセンタイル: {percentile}",
+    "download": "証明書をダウンロード",
+    "share": "結果をシェア",
+    "copied": "リンクをコピーしました!",
+    "shareText": "IQBriskのテストでIQ {iq}を獲得しました。あなたは超えられますか?",
+    "close": "ダッシュボードへ",
+    "dismiss": "閉じる"
+  },
+  "upsell": {
+    "chip": "今だけの特別オファー",
+    "title": "Brain Boost Pack",
+    "subtitle": "より速く考え、より多く覚える。",
+    "promo": "プロモコード <b>{code}</b> を適用しました: {pct}%オフ",
+    "benefits": {
+      "guide": "Memory Mastery: 66ページのガイド",
+      "workouts": "10分間の脳トレ30日分",
+      "price": "買い切り価格: {price}"
+    },
+    "cards": ["Memory Mastery", "毎日のトレーニング", "ロジックドリル", "速読", "パズルブック", "集中プラン"],
+    "buy": "続ける",
+    "skip": "いいえ、結構です",
+    "note": "「続ける」をタップすると、すぐにご利用いただけます。1回限りのお支払いで、サブスクリプションではありません。",
+    "close": "閉じる",
+    "error": "お支払いを完了できませんでした。もう一度お試しください。"
+  },
+  "ready": {
+    "title": "<em>準備完了です!</em>",
+    "subtitle": "IQレポートとパーソナルプランが、IQBriskのアカウントに用意されています。",
+    "steps": {
+      "tap": "「IQBriskへ進む」ボタンをタップ",
+      "login": "<b>{email}</b>でログイン",
+      "score": "IQスコアを確認して、トレーニングを開始"
+    },
+    "open": "IQBriskへ進む",
+    "tip": "ヒント: サイトをブックマークしておくと、ワンタップでトレーニングに戻れます。",
+    "help": "お困りの場合はこちらまでご連絡ください:"
+  },
+  "inactive": {
+    "title": "メンバーシップが有効ではありません",
+    "body": "サブスクリプションが終了したため、プラットフォームへのアクセスは一時停止されています。お困りの場合は {email} までご連絡ください。",
+    "downloadReport": "Brain Booster Packをダウンロード"
+  },
+  "email": {
+    "greeting": "{name}さん、こんにちは。",
+    "footer": "ご不明な点は {email} までお問い合わせください。",
+    "cardFallback": "カード",
+    "welcome": {
+      "subject": "IQBriskの結果の準備ができました",
+      "preheader": "IQスコアを確認し、証明書を入手して、あなた専用のトレーニングプランを始めましょう。",
+      "greeting": "こんにちは。",
+      "intro": "IQテストを完了しました。結果を確認して、活用しましょう。詳細な結果、個人用のIQ証明書、脳トレーニングプランが、IQBriskのアカウントに用意されています。",
+      "cta": "IQの結果を見る",
+      "planLead": "IQBriskのプランでできること:",
+      "benefits": {
+        "resultsTitle": "結果を詳しく見る。",
+        "results": "IQテストの詳細な結果を確認し、個人用の証明書を入手できます。",
+        "practiceTitle": "毎日違うスキルを練習する。",
+        "practice": "記憶、論理、集中力に挑戦する短いゲームで遊べます。",
+        "progressTitle": "成長を確認する。",
+        "progress": "ゲームのスコアの推移を追跡し、どのエクササイズが上達しているかを確認できます。"
+      },
+      "nudge": "今日、10分ありますか?最初のトレーニングを試して、今後のスコアと比較できる基準値を作りましょう。",
+      "summaryTitle": "ご注文内容",
+      "trial": "トライアル",
+      "trialValue": "{days}日間",
+      "paidToday": "本日のお支払い",
+      "method": "お支払い方法",
+      "invoice": "請求書番号",
+      "renewal": "サブスクリプションは{date}から、{period}あたり{price}で自動更新されます。更新料金の請求を避けるには、この日までにIQBriskのアカウントでサブスクリプションの管理または解約を行ってください。",
+      "period": "月",
+      "questions": "結果、プラン、お支払いについてご不明な点がございましたら、{email}までメールでお問い合わせください。",
+      "signoff": "それでは、トレーニングでお会いしましょう。",
+      "team": "IQBriskチーム"
+    },
+    "pack": {
+      "subject": "IQBrisk Brain Boost Packの準備ができました",
+      "preheader": "認知面の強みを探り、IQ証明書をダウンロードして、新しいゲームに先行アクセスしましょう。",
+      "greeting": "こんにちは。",
+      "intro": "IQBrisk Brain Boost Packが有効になりました。IQスコアの背景にあるスキルを詳しく確認し、新しい課題が公開され次第チャレンジしましょう。",
+      "benefits": {
+        "analysisTitle": "拡張分析レポート。",
+        "analysis": "認知スキルごとの成績を確認し、最もスコアが高かった分野を見つけましょう。",
+        "certificateTitle": "パーソナライズIQ証明書。",
+        "certificate": "あなたの名前入りの証明書をダウンロードして、保存したり共有したりできます。",
+        "gamesTitle": "新ゲームへの先行アクセス。",
+        "games": "IQBriskの新しい課題を、いち早く体験できます。"
+      },
+      "cta": "IQレポートを見る",
+      "receiptTitle": "領収書",
+      "purchase": "ご購入内容",
+      "item": "IQBrisk Brain Boost Pack",
+      "amount": "お支払い金額",
+      "date": "お支払い日",
+      "method": "お支払い方法",
+      "invoice": "請求書番号",
+      "note": "Brain Boost Packは買い切りで、自動更新はありません。ご利用明細には {descriptor} と表示されます。",
+      "signoff": "ありがとうございます。",
+      "team": "IQBriskチーム"
+    },
+    "login": {
+      "subject": "IQBriskのサインインリンク",
+      "intro": "下のボタンをクリックしてサインインしてください。このリンクは1時間有効です。",
+      "cta": "サインイン",
+      "ignore": "このメールに心当たりがない場合は、無視していただいて問題ありません。"
+    }
+  }
+}

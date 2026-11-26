@@ -13,10 +13,12 @@ export default async function Image({ params }: { params: Promise<{ code: string
   await connection(); // render on each request: names can change, don't cache at build time
   const { code } = await params;
   const found = findCertificate(code);
+  const ja = found?.user.locale === "ja";
+  const family = ja ? "NotoSansJP" : "Inter";
   const { t } = await translatorFor(found?.user.locale);
   const [bold, extraBold] = await Promise.all([
-    readFile(fontPath(FONT_FILES.bold)),
-    readFile(fontPath(FONT_FILES.extraBold)),
+    readFile(fontPath(ja ? FONT_FILES.jpBold : FONT_FILES.bold)),
+    readFile(fontPath(ja ? FONT_FILES.jpBlack : FONT_FILES.extraBold)),
   ]);
 
   const name = found ? displayName(found.user) : "IQBrisk";
@@ -33,7 +35,7 @@ export default async function Image({ params }: { params: Promise<{ code: string
           justifyContent: "space-between",
           padding: 64,
           background: "linear-gradient(135deg, #f7f9fd 0%, #e6edf8 100%)",
-          fontFamily: "Inter",
+          fontFamily: family,
           fontWeight: 700,
           color: "#101827",
         }}
@@ -109,8 +111,8 @@ export default async function Image({ params }: { params: Promise<{ code: string
     {
       ...size,
       fonts: [
-        { name: "Inter", data: bold, weight: 700, style: "normal" },
-        { name: "Inter", data: extraBold, weight: 800, style: "normal" },
+        { name: family, data: bold, weight: 700, style: "normal" },
+        { name: family, data: extraBold, weight: 800, style: "normal" },
       ],
     },
   );

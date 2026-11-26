@@ -654,7 +654,7 @@ addEventListener('resize',syncViewport);
 if(window.visualViewport)visualViewport.addEventListener('resize',syncViewport);
 if(document.fonts)document.fonts.ready.then(()=>{if(document.documentElement.classList.contains('quizfit'))fitQuiz()});
 
-function normLang(v){if(!v)return null;const b=String(v).trim().toLowerCase().split(/[-_]/)[0];return ['en','de','fr','es','it'].includes(b)?b:null}
+function normLang(v){if(!v)return null;const b=String(v).trim().toLowerCase().split(/[-_]/)[0];return ['en','de','fr','es','it','ja'].includes(b)?b:null}
 function cookieLocale(){const m=document.cookie.match(/(?:^|; )NEXT_LOCALE=([^;]*)/);try{return m?normLang(decodeURIComponent(m[1])):null}catch(e){return null}}
 function pickLocale(){const list=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language];return normLang(QS_.get('lang'))||cookieLocale()||list.map(normLang).find(Boolean)||'en'}
 function fill(s,m){return String(s==null?'':s).replace(/\{(\w+)\}/g,function(_,k){return m[k]==null?'':m[k]})}
@@ -672,7 +672,7 @@ async function loadPack(){QUIZ_LOCALE=pickLocale();const en=await fetch('i18n/en
     S.forEach(s=>{if(s.type==='quiz'&&byId[s.id]){const q=byId[s.id];Object.assign(s,q,{opts:q.options.map(o=>o.label),optIds:q.options.map(o=>o.id)})}});
     QUIZ=S.filter(s=>s.type==='quiz'&&s.opts);
   }catch(e){app.innerHTML=`<div class="errbox" role="alert"><p>${CT.apiErr}</p><button class="btn" onclick="location.reload()">${CT.retry}</button></div>`;return}
-  if(!MOCK){try{const p=await fetch(API_BASE_URL+'/api/pricing').then(r=>r.json());CUR=p.currency;OFFER.trialDays=p.trialDays;OFFER.trialPrice=p.trialCents/100;OFFER.monthly=p.monthlyCents/100;QUIZ_SKIP=!!p.skip}catch(e){}}
+  if(!MOCK){try{const p=await fetch(API_BASE_URL+'/api/pricing').then(r=>r.json());const d=p.minor||100;CUR=p.currency;OFFER.trialDays=p.trialDays;OFFER.trialPrice=p.trialCents/d;OFFER.monthly=p.monthlyCents/d;if(p.oldCents!=null)OFFER.oldPrice=p.oldCents/d;QUIZ_SKIP=!!p.skip}catch(e){}}
   const co=QS_.get('checkout');
   if(co==='cancelled'&&getAttempt()){REOPEN=true;location.hash='offer'}      // contract §3.5: back from the payment page
   else if(co==='success'){location.hash='done'}                              // only reached in mock mode

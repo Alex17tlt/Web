@@ -28,7 +28,7 @@ function layout(content: string, footer: string, preview = "") {
     ? `<div style="display:none;max-height:0;overflow:hidden;mso-hide:all;font-size:1px;line-height:1px;color:#f7f9fd">${esc(preview)}&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;</div>`
     : "";
   const foot = footer ? `<p style="font-size:12px;color:#7a8797;margin-top:16px">${footer}</p>` : "";
-  return `<!doctype html><html><body style="margin:0;background:#f7f9fd;font-family:Inter,Arial,Helvetica,sans-serif;color:#101827">
+  return `<!doctype html><html><body style="margin:0;background:#f7f9fd;font-family:Inter,'Hiragino Sans','Yu Gothic','Meiryo',Arial,Helvetica,sans-serif;color:#101827">
 ${hidden}
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:32px 16px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border:1px solid #e6edf8;border-radius:20px">

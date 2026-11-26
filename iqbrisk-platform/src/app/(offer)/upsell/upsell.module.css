@@ -322,6 +322,11 @@ body:has(.ups) {
   filter: brightness(1.06);
 }
 
+:global(:lang(ja)) .cta {
+  letter-spacing: normal;
+  text-transform: none;
+}
+
 .cta:focus-visible,
 .upx:focus-visible,
 .upno:focus-visible {

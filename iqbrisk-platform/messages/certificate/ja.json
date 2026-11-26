@@ -1,0 +1,45 @@
+{
+  "certificate": {
+    "pdf": {
+      "title": "証明書",
+      "subtitle": "認知能力アセスメント",
+      "certifies": "ここに証明します。",
+      "completed": "は、IQBrisk認知能力アセスメントを修了し、IQ相当スコアを達成しました:",
+      "percentile": "推定パーセンタイル: {percentile}",
+      "date": "日付",
+      "id": "証明書ID",
+      "verify": "検証はこちら:"
+    },
+    "page": {
+      "eyebrow": "証明書",
+      "title": "あなたの証明書",
+      "subtitle": "証明書をPDFでダウンロードするか、認証済みの結果を共有できます。",
+      "download": "PDFをダウンロード",
+      "viewPublic": "公開ページを見る",
+      "nameHint": "証明書に記載される名前: {name}",
+      "editName": "アカウントで変更する"
+    },
+    "verify": {
+      "verified": "認証済みの証明書",
+      "body": "{date}にIQBrisk認知能力アセスメントを修了しました。",
+      "score": "IQ相当スコア",
+      "percentile": "推定パーセンタイル: {percentile}",
+      "id": "証明書ID: {code}",
+      "notFound": "証明書が見つかりません",
+      "notFoundBody": "このIDの証明書は見つかりませんでした。入力内容が正しいかご確認ください。",
+      "cta": "IQBriskのテストを受ける",
+      "metaTitle": "{name}さんがIQBriskのテストでIQ {iq}を獲得しました"
+    },
+    "og": {
+      "verified": "認証済みの結果",
+      "scored": "のIQ相当スコア:",
+      "percentile": "推定パーセンタイル: {percentile}"
+    },
+    "account": {
+      "title": "証明書に記載する名前",
+      "hint": "任意です。証明書と公開の認証ページに表示されます。空欄の場合はユーザー名が使用されます。",
+      "placeholder": "例: 山田 花子",
+      "error": "証明書の名前は2〜60文字で、文字、スペース、ピリオド、アポストロフィ、ハイフン、中黒(・)が使用できます。"
+    }
+  }
+}
