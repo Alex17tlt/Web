@@ -1,3 +1,4 @@
+import { createHash, timingSafeEqual } from "node:crypto";
 import { eq } from "drizzle-orm";
 import { z } from "zod";
 import { db } from "@/db";
@@ -17,7 +18,17 @@ const Body = z.object({
   withdrawalConsent: z.boolean().optional(),
   locale: z.string().max(35).optional(),
   fbclid: z.string().regex(/^[A-Za-z0-9_-]{1,200}$/).optional(),
+  devBypass: z.string().max(200).optional(),
 });
+
+/** True only when DEV_CHECKOUT_SECRET is set and the quiz sent that exact value. */
+function devBypassOk(given: string) {
+  const secret = config.devCheckoutSecret;
+  if (!secret || !given) return false;
+  const a = createHash("sha256").update(secret).digest();
+  const b = createHash("sha256").update(given).digest();
+  return timingSafeEqual(a, b);
+}
 
 function activeMember(email: string) {
   const user = db.select({ id: users.id, email: users.email }).from(users).where(eq(users.email, email)).get();
@@ -42,6 +53,7 @@ export async function POST(req: Request) {
   if (!parsed.success) return jsonError(req, 400, "invalid_body", "Invalid email or missing consent.");
 
   const { attemptId, email, locale, withdrawalConsent } = parsed.data;
+  const devBypass = parsed.data.devBypass?.trim() ?? "";
   const attempt = db
     .select({ id: quizAttempts.id, userId: quizAttempts.userId })
     .from(quizAttempts)
@@ -59,15 +71,41 @@ export async function POST(req: Request) {
   }
 
   const country = countryFrom(req.headers);
-  const provider = getPaymentProvider();
   const now = new Date();
+  const checkoutLocale = normalizeLocale(locale) ?? localeFromAcceptLanguage(req.headers.get("accept-language")) ?? DEFAULT_LOCALE;
+
+  // Dev-only: the quiz sends this from ?bypass=. A wrong or unset secret never starts Stripe.
+  if (devBypass) {
+    if (!devBypassOk(devBypass)) return jsonError(req, 403, "dev_checkout_unavailable", "Dev checkout is not available.");
+    const id = crypto.randomUUID();
+    db.insert(checkouts)
+      .values({
+        id,
+        attemptId,
+        email,
+        locale: checkoutLocale,
+        provider: "fake",
+        providerRef: `fake_${id}`,
+        status: "paid",
+        amountCents: config.pricing.trialCents,
+        currency: currencyFor(country),
+        country,
+        consentAt: now,
+        withdrawalWaiverAt: withdrawalConsent ? now : null,
+      })
+      .run();
+    const fbclid = parsed.data.fbclid ? `&fbclid=${parsed.data.fbclid}` : "";
+    return jsonResponse(req, { checkoutUrl: appUrl(`/api/auth/handoff?ref=${id}${fbclid}`) });
+  }
+
+  const provider = getPaymentProvider();
   const checkout = db
     .insert(checkouts)
     .values({
       id: crypto.randomUUID(),
       attemptId,
       email,
-      locale: normalizeLocale(locale) ?? localeFromAcceptLanguage(req.headers.get("accept-language")) ?? DEFAULT_LOCALE,
+      locale: checkoutLocale,
       provider: provider.name,
       amountCents: config.pricing.trialCents,
       currency: currencyFor(country),

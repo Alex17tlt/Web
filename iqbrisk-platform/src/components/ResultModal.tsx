@@ -60,26 +60,41 @@ export function ResultModal({ cert, certificateUrl, openOnLoad, triggerLabel, on
           onClick={close}
           className="iq-fade fixed inset-0 z-50 overflow-y-auto bg-[#101827]/55 p-4 backdrop-blur-sm"
         >
-          <div onClick={(e) => e.stopPropagation()} className="iq-pop mx-auto w-full max-w-3xl py-4">
-            <CertificatePreview cert={cert} />
-            <div className="mt-4 flex flex-wrap justify-center gap-3">
-              <a href={certificateUrl} className="btn btn-primary">
-                {t("download")}
-              </a>
-              <button type="button" onClick={share} className="btn btn-secondary">
-                {copied ? t("copied") : t("share")}
-              </button>
-            </div>
+          <div className="mx-auto w-full max-w-3xl py-4">
             <button
               type="button"
+              aria-label={t("dismiss")}
               onClick={(e) => {
                 e.stopPropagation();
                 void close();
               }}
-              className="mt-4 block w-full text-center text-sm font-semibold text-white"
+              className="sticky top-[max(0.75rem,env(safe-area-inset-top))] z-10 mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-surface text-ink shadow-soft"
             >
-              {t("close")}
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
             </button>
+            <div onClick={(e) => e.stopPropagation()} className="iq-pop">
+              <CertificatePreview cert={cert} />
+              <div className="mt-4 flex flex-wrap justify-center gap-3">
+                <a href={certificateUrl} className="btn btn-primary">
+                  {t("download")}
+                </a>
+                <button type="button" onClick={share} className="btn btn-secondary">
+                  {copied ? t("copied") : t("share")}
+                </button>
+              </div>
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  void close();
+                }}
+                className="mt-4 block w-full text-center text-sm font-semibold text-white"
+              >
+                {t("close")}
+              </button>
+            </div>
           </div>
         </div>
       )}

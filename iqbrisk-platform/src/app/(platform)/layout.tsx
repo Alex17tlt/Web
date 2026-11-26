@@ -8,7 +8,7 @@ import { requireMember } from "@/lib/auth/session";
 import { config } from "@/lib/config";
 
 export default async function PlatformLayout({ children }: { children: React.ReactNode }) {
-  const { user, subscription } = await requireMember();
+  const { user } = await requireMember();
   const t = await getTranslations("nav");
   const tc = await getTranslations("common");
   const tl = await getTranslations("legal");
@@ -46,7 +46,6 @@ export default async function PlatformLayout({ children }: { children: React.Rea
         terms={tl("terms")}
         privacy={tl("privacy")}
         refund={tl("refund")}
-        cancel={subscription.status === "canceling" || subscription.status === "canceled" ? null : tc("cancelSubscription")}
         disclaimer={tc("disclaimer")}
         siteUrl={config.siteUrl}
       />

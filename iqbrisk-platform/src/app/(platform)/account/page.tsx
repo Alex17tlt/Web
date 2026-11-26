@@ -1,5 +1,6 @@
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import { Avatar } from "@/components/Avatar";
+import { CancelMembershipButton } from "@/components/CancelMembershipButton";
 import { LOCALES, type Locale } from "@/i18n/locales";
 import { requireMember } from "@/lib/auth/session";
 import { AVATARS } from "@/lib/avatars";
@@ -29,6 +30,7 @@ export default async function AccountPage({ searchParams }: Props) {
   const { user, subscription } = await requireMember();
   const sp = await searchParams;
   const t = await getTranslations("account");
+  const tc = await getTranslations("common");
   const tcert = await getTranslations("certificate.account");
   const tb = await getTranslations("billing");
   const format = await getFormatter();
@@ -46,6 +48,7 @@ export default async function AccountPage({ searchParams }: Props) {
           ? tb("pastDue")
           : t("membership.renews", { date });
   const canUpdateCard = !!subscription.providerCustomerId && subscription.status !== "canceled";
+  const canCancel = subscription.status !== "canceling" && subscription.status !== "canceled";
 
   return (
     <div className="space-y-8">
@@ -169,6 +172,7 @@ export default async function AccountPage({ searchParams }: Props) {
               </button>
             </form>
           )}
+          {canCancel && <CancelMembershipButton label={tc("cancelSubscription")} supportEmail={config.supportEmail} />}
         </section>
 
         {/* Support */}

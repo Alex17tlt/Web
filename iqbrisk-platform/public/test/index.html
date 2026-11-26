@@ -797,6 +797,7 @@ offer(){const T=OFFER_TXT,O=OFFER,pct=Math.round((1-O.trialPrice/O.oldPrice)*100
    <button class="btn paybtn gpb" id="coGoogle" type="button">${T.payWith} <span class="gp"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.7-2 5-4.4 6.6v5.5h7.1c4.2-3.9 6.5-9.6 6.5-16.1z"/><path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.4l-7.1-5.5c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.5-3.8-12.2-9H4.5v5.7C8.1 41 15.5 46 24 46z"/><path fill="#FBBC05" d="M11.8 28.2c-.4-1.3-.7-2.7-.7-4.2s.3-2.9.7-4.2v-5.7H4.5C3 17.1 2 20.4 2 24s1 6.9 2.5 9.9l7.3-5.7z"/><path fill="#EA4335" d="M24 10.8c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3C34.9 4.2 29.9 2 24 2 15.5 2 8.1 7 4.5 14.1l7.3 5.7c1.7-5.2 6.5-9 12.2-9z"/></svg> Pay</span></button>
    <div class="coor" id="coOr">${T.orL}</div>
    <div class="cocard" id="cocard"><button type="button"><svg width="30" height="22" viewBox="0 0 30 22"><rect width="30" height="22" rx="4" fill="#6D3DF2"/><rect y="5" width="30" height="4" fill="#3E1FB5"/><rect x="4" y="14" width="10" height="3" rx="1.5" fill="#fff" opacity=".8"/></svg>${T.payCard}<i></i></button><div class="pmb"><div class="cform" id="coFields" aria-label="Card form"><div class="cf full" id="card-number"><span>${T.cn}</span><svg width="22" height="16" viewBox="0 0 22 16" fill="none" stroke="#B7B0CC" stroke-width="1.6"><rect x="1" y="1" width="20" height="14" rx="2.5"/><path d="M1 5.5h20"/></svg></div><div class="cf" id="card-expiry"><span>${T.ce}</span></div><div class="cf" id="card-cvc"><span>${T.cc}</span></div></div><div id="coPay"></div><p class="coerr" id="coFieldErr" role="alert"></p><button class="btn" id="coCardPay" type="button">${fill(T.cardPay,{tp:money(O.trialPrice)})}</button><p class="ssl">${T.ssl}</p></div></div>
+   <button class="btn" id="coDevPay" type="button" style="display:none;background:#fff;color:#17142B;box-shadow:none;border:1.5px solid #D9D4E8">Continue without payment</button>
    <p class="terms4">${fill(T.disc2,{t:LEGAL.terms,r:LEGAL.refund,d:O.trialDays,tp:money(O.trialPrice),mp:money(O.monthly),sup:LEGAL.email,date:new Date(Date.now()+O.trialDays*864e5).toLocaleDateString(T.locale,{year:'numeric',month:'long',day:'numeric'})})}</p>
   </div></div>
   <div class="fbar on" id="fbar"><div><button class="btn" id="getnow3">${T.getnow}</button></div></div>
@@ -997,6 +998,16 @@ function bind(s){
     app.querySelector('#coApple').onclick=useRedirect;app.querySelector('#coGoogle').onclick=useRedirect;
     cardBtn.onclick=async()=>{if(paying)return;const editing=ce.querySelector('#em4');const v=currentEmail();if(!emailOk(v)){er.textContent=CT.badEmail;if(editing){editing.style.borderColor='#D93A5B';editing.focus()}else ce.querySelector('#coEd').focus();return}
       if(editing){st.email=v.replace(/[<>&"]/g,'');save();drawCoEm()}await ensureSession();if(redirectUrl){window.location.href=withFb(redirectUrl);return}if(stripeCheckout){showCardFields();confirmPay()}};
+    const devBypass=QS_.get('bypass')||'';
+    const devBtn=app.querySelector('#coDevPay');
+    if(devBtn&&devBypass){devBtn.style.display='block';
+      devBtn.onclick=async()=>{if(paying)return;const editing=ce.querySelector('#em4');const v=currentEmail();if(!emailOk(v)){er.textContent=CT.badEmail;if(editing){editing.style.borderColor='#D93A5B';editing.focus()}else{const ed=ce.querySelector('#coEd');if(ed)ed.focus()}return}
+        if(editing){st.email=v.replace(/[<>&"]/g,'');save();drawCoEm()}
+        const id=getAttempt();if(!id){er.textContent=CT.noAttempt;return}
+        paying=true;devBtn.disabled=true;const devLabel=devBtn.textContent;devBtn.textContent=CT.wait;er.textContent='';
+        try{const body={attemptId:id,email:st.email.replace(/[<>&"]/g,''),consent:true,devBypass};const fb=fbclid();if(fb)body.fbclid=fb;const r=await api('/api/checkout',body);
+          if(!r||!r.checkoutUrl)throw new Error('checkout');window.location.href=withFb(r.checkoutUrl)}
+        catch(e){paying=false;devBtn.disabled=false;devBtn.textContent=devLabel;showPayError('dev',e)}};}
     drawCoEm();
     if(REOPEN){REOPEN=false;openCo()}
     // sticky "Get now" bar: visible while neither the main button nor the checkout is on screen

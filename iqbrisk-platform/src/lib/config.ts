@@ -5,6 +5,8 @@ export const config = {
   quizOrigins: (process.env.QUIZ_ORIGINS ?? "").split(",").map((s) => s.trim()).filter(Boolean),
   /** Temporary quiz "Skip to email" button. Off unless QUIZ_SKIP=true. Bracket access so a restart picks up a change without a rebuild. */
   quizSkip: process.env["QUIZ_SKIP"] === "true",
+  /** Quiz URL `?bypass=<secret>` completes checkout without Stripe. Empty = off. Bracket access so a restart picks it up. */
+  devCheckoutSecret: process.env["DEV_CHECKOUT_SECRET"] ?? "",
   supportEmail: process.env.SUPPORT_EMAIL ?? "support@iqbrisk.com",
   emailFrom: process.env.EMAIL_FROM ?? "IQBrisk <hello@iqbrisk.com>",
   resendApiKey: process.env.RESEND_API_KEY ?? "",

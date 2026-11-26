@@ -6,7 +6,7 @@ import { requestCancellationEmail } from "@/app/(platform)/account/cancel/action
 
 type Step = "ask" | "sent" | "already";
 
-/** Two-step gate on the account footer: confirm leaving, then tell them the email went out. */
+/** Two-step gate on the membership card: confirm leaving, then tell them the email went out. */
 export function CancelIntentModal({ supportEmail, onClose }: { supportEmail: string; onClose: () => void }) {
   const t = useTranslations("cancel");
   const [step, setStep] = useState<Step>("ask");
