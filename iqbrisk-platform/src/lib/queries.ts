@@ -1,4 +1,4 @@
-import { and, desc, eq, isNull } from "drizzle-orm";
+import { and, desc, eq, isNotNull, isNull } from "drizzle-orm";
 import { db } from "@/db";
 import { checkouts, quizAttempts, reportPurchases, subscriptions, type Subscription } from "@/db/schema";
 
@@ -36,6 +36,19 @@ export function getPaidCheckout(id: string, userId: string, kind: "subscription"
     .get();
   if (!row || row.status === "pending") return undefined;
   return row;
+}
+
+/** Quiz browser id from this member's latest checkout that came through the funnel. */
+export function getFunnelSessionForUser(userId: string) {
+  return (
+    db
+      .select({ funnelSessionId: checkouts.funnelSessionId })
+      .from(checkouts)
+      .where(and(eq(checkouts.userId, userId), isNotNull(checkouts.funnelSessionId)))
+      .orderBy(desc(checkouts.createdAt))
+      .limit(1)
+      .get()?.funnelSessionId ?? null
+  );
 }
 
 export function getLatestAttempt(userId: string) {

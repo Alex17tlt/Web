@@ -45,7 +45,7 @@ export default async function FunnelPage({ searchParams }: { searchParams: Promi
     <main className="mx-auto max-w-3xl px-5 py-10">
       <h1 className="text-2xl font-extrabold">Quiz funnel</h1>
       <p className="mt-2 text-sm text-muted">
-        People who reached each step. Dropped is how many of the previous step did not reach this one. The last step is opening the payment sheet.
+        People who reached each step. Dropped is how many of the previous step did not reach this one. Bought the trial and Bought the upsell count completed payments. Logged into the dashboard is the last step.
       </p>
       <nav className="mt-4 flex gap-4 text-sm">
         {RANGES.map((item) => (

@@ -4,6 +4,7 @@ import { checkouts, quizAttempts, reportPurchases, subscriptions, users } from "
 import { defaultAvatarFor, defaultUsernameFor } from "@/lib/avatars";
 import { sendPackEmail, sendWelcomeEmail } from "@/lib/email";
 import { readBrainBoosterPack, PACK_FILENAME } from "@/lib/pack";
+import { recordFunnelStep } from "@/lib/funnel";
 import { getPaymentProvider } from "@/lib/payments";
 
 export type FulfillResult = { status: "not_found" } | { status: "unpaid" } | { status: "ok"; userId: string };
@@ -70,6 +71,7 @@ export async function fulfillCheckout(checkoutId: string): Promise<FulfillResult
   });
 
   if (outcome.isNew) {
+    recordPaidStep(checkout.funnelSessionId, "trial");
     const user = db.select().from(users).where(eq(users.id, outcome.userId)).get()!;
     const paidCheckout = db.select().from(checkouts).where(eq(checkouts.id, checkoutId)).get()!;
     try {
@@ -120,6 +122,7 @@ async function fulfillReport(checkoutId: string): Promise<FulfillResult> {
   });
 
   if (fulfilledNow) {
+    recordPaidStep(checkout.funnelSessionId, "upsell");
     const user = db.select().from(users).where(eq(users.id, userId)).get();
     const paidCheckout = db.select().from(checkouts).where(eq(checkouts.id, checkoutId)).get();
     if (user && paidCheckout) {
@@ -134,4 +137,14 @@ async function fulfillReport(checkoutId: string): Promise<FulfillResult> {
   }
 
   return { status: "ok", userId };
+}
+
+/** A failed analytics write must not undo a payment that already succeeded. */
+function recordPaidStep(sessionId: string | null, step: "trial" | "upsell") {
+  if (!sessionId) return;
+  try {
+    recordFunnelStep(sessionId, step);
+  } catch (err) {
+    console.error("[fulfillment] funnel step failed", err);
+  }
 }

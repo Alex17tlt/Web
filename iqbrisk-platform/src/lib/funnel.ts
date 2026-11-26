@@ -2,7 +2,7 @@ import { count, gte } from "drizzle-orm";
 import { db } from "@/db";
 import { funnelEvents } from "@/db/schema";
 
-/** Quiz screen order, then the payment sheet. Ids match `S` in public/test/index.html. */
+/** Quiz screen order, then the payment sheet and completed payments. Ids match `S` in public/test/index.html. */
 export const FUNNEL_STEPS: { id: string; label: string }[] = [
   { id: "q01", label: "Question 1" },
   { id: "mword", label: "Remember a word" },
@@ -56,13 +56,20 @@ export const FUNNEL_STEPS: { id: string; label: string }[] = [
   { id: "analyzing", label: "Analyzing" },
   { id: "offer", label: "Offer" },
   { id: "checkout", label: "Opened payment" },
+  { id: "trial", label: "Bought the trial" },
+  { id: "upsell", label: "Bought the upsell" },
+  { id: "dashboard", label: "Logged into the dashboard" },
 ];
 
 const STEP = /^[a-z0-9_-]{1,40}$/;
 const SESSION = /^[A-Za-z0-9-]{8,80}$/;
 
+export function funnelSessionOk(sessionId: string) {
+  return SESSION.test(sessionId);
+}
+
 export function funnelStepOk(sessionId: string, step: string) {
-  return SESSION.test(sessionId) && STEP.test(step);
+  return funnelSessionOk(sessionId) && STEP.test(step);
 }
 
 /** First time this browser reaches this step. Repeats are ignored. */

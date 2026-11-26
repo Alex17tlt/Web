@@ -9,6 +9,7 @@ import { jsonError, jsonResponse, preflight } from "@/lib/cors";
 import { countryFrom, currencyFor } from "@/lib/geo";
 import { describePaymentError, getPaymentProvider } from "@/lib/payments";
 import { createElementsCheckout } from "@/lib/payments/stripe";
+import { funnelSessionOk } from "@/lib/funnel";
 import { getLatestSubscription, hasAccess } from "@/lib/queries";
 
 const Body = z.object({
@@ -19,6 +20,7 @@ const Body = z.object({
   locale: z.string().max(35).optional(),
   fbclid: z.string().regex(/^[A-Za-z0-9_-]{1,200}$/).optional(),
   devBypass: z.string().max(200).optional(),
+  sessionId: z.string().max(80).optional(),
 });
 
 /** True only when DEV_CHECKOUT_SECRET is set and the quiz sent that exact value. */
@@ -53,6 +55,8 @@ export async function POST(req: Request) {
   if (!parsed.success) return jsonError(req, 400, "invalid_body", "Invalid email or missing consent.");
 
   const { attemptId, email, locale, withdrawalConsent } = parsed.data;
+  const sessionId = parsed.data.sessionId?.trim() ?? "";
+  const funnelSessionId = funnelSessionOk(sessionId) ? sessionId : null;
   const devBypass = parsed.data.devBypass?.trim() ?? "";
   const attempt = db
     .select({ id: quizAttempts.id, userId: quizAttempts.userId })
@@ -94,6 +98,7 @@ export async function POST(req: Request) {
         country,
         consentAt: now,
         withdrawalWaiverAt: withdrawalConsent ? now : null,
+        funnelSessionId,
       })
       .run();
     const fbclid = parsed.data.fbclid ? `&fbclid=${parsed.data.fbclid}` : "";
@@ -114,6 +119,7 @@ export async function POST(req: Request) {
       country,
       consentAt: now,
       withdrawalWaiverAt: withdrawalConsent ? now : null,
+      funnelSessionId,
     })
     .returning()
     .get();

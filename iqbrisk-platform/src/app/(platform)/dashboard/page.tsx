@@ -8,7 +8,8 @@ import { buyReport } from "@/app/(offer)/upsell/actions";
 import { requireMember } from "@/lib/auth/session";
 import { buildCertificate } from "@/lib/certificate";
 import { majorAmount } from "@/lib/format";
-import { getLatestAttempt, getPaidCheckout, getReportPurchase } from "@/lib/queries";
+import { recordFunnelStep } from "@/lib/funnel";
+import { getFunnelSessionForUser, getLatestAttempt, getPaidCheckout, getReportPurchase } from "@/lib/queries";
 
 type Props = { searchParams: Promise<{ welcome?: string; existing?: string; report?: string; error?: string }> };
 
@@ -43,6 +44,14 @@ const ICONS: Record<(typeof EXPLORE)[number]["key"], React.ReactNode> = {
 
 export default async function DashboardPage({ searchParams }: Props) {
   const { user } = await requireMember(); // also checked per page: layouts don't re-run on client navigation
+  const funnelSessionId = getFunnelSessionForUser(user.id);
+  if (funnelSessionId) {
+    try {
+      recordFunnelStep(funnelSessionId, "dashboard");
+    } catch (err) {
+      console.error("[dashboard] funnel step failed", err);
+    }
+  }
   const { welcome, existing, report: reportId, error } = await searchParams;
   const paidReport = reportId ? getPaidCheckout(reportId, user.id, "report") : undefined;
   const tb = await getTranslations("billing");

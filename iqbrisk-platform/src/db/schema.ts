@@ -77,6 +77,7 @@ export const checkouts = sqliteTable("checkouts", {
   consentAt: integer("consent_at", { mode: "timestamp_ms" }).notNull(),
   withdrawalWaiverAt: integer("withdrawal_waiver_at", { mode: "timestamp_ms" }),
   fulfilledAt: integer("fulfilled_at", { mode: "timestamp_ms" }),
+  funnelSessionId: text("funnel_session_id"), // quiz browser session; null when the charge is outside the funnel
   createdAt: createdAt(),
 });
 

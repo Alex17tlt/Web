@@ -8,7 +8,7 @@ import { requireMember } from "@/lib/auth/session";
 import { appUrl, offerFor } from "@/lib/config";
 import { fulfillCheckout } from "@/lib/fulfillment";
 import { describePaymentError, getPaymentProvider, type SavedCharge } from "@/lib/payments";
-import { getLatestAttempt, getLatestSubscription, getReportPurchase } from "@/lib/queries";
+import { getLatestAttempt, getLatestSubscription, getPaidCheckout, getReportPurchase } from "@/lib/queries";
 
 const SAFE_ID = /^[A-Za-z0-9-]{1,80}$/;
 
@@ -34,6 +34,7 @@ export async function buyReport(formData: FormData) {
   const sub = getLatestSubscription(user.id);
   const provider = getPaymentProvider(sub?.provider);
   const currency = (sub?.currency ?? "USD").toUpperCase();
+  const paidTrial = trial ? getPaidCheckout(trial, user.id, "subscription") : undefined;
   const checkout = db
     .insert(checkouts)
     .values({
@@ -47,6 +48,7 @@ export async function buyReport(formData: FormData) {
       currency,
       userId: user.id,
       consentAt: new Date(),
+      funnelSessionId: paidTrial?.funnelSessionId ?? null,
     })
     .returning()
     .get();

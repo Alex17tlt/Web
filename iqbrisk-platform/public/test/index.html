@@ -987,7 +987,7 @@ function bind(s){
       if(sessionEmail===email&&(stripeCheckout||redirectUrl))return;if(starting&&pendingEmail===email)return starting;
       let id=getAttempt();if(!id&&MOCK){id='mock-'+Date.now().toString(36);setAttempt(id)}if(!id){er.textContent=CT.noAttempt;return}
       const ticket=++gen;pendingEmail=email;if(sessionEmail&&sessionEmail!==email){clearStripe();sessionEmail=''}
-      const job=(async()=>{const body={attemptId:id,email,consent:true,locale:QUIZ_LOCALE};const fb=fbclid();if(fb)body.fbclid=fb;const r=await api('/api/checkout',body);if(ticket!==gen)return;sessionEmail=email;
+      const job=(async()=>{const body={attemptId:id,email,consent:true,locale:QUIZ_LOCALE};const sid=funnelId();if(sid)body.sessionId=sid;const fb=fbclid();if(fb)body.fbclid=fb;const r=await api('/api/checkout',body);if(ticket!==gen)return;sessionEmail=email;
         if(r.clientSecret){await loadStripeJs();if(ticket!==gen)return;const stripe=window.Stripe(r.publishableKey);const init=stripe.initCheckout||stripe.initCheckoutElementsSdk;
           stripeCheckout=init.call(stripe,{clientSecret:r.clientSecret,elementsOptions:{appearance:{theme:'stripe',variables:{colorPrimary:'#6D3DF2',colorBackground:'#ffffff',colorText:'#17142B',colorDanger:'#D93A5B',fontFamily:'Manrope, sans-serif',borderRadius:'12px'},rules:{'.Error':{color:'#ffffff',fontSize:'0px',lineHeight:'0px'}}}}});
           handoffUrl=r.handoffUrl;app.querySelector('#coApple').hidden=true;app.querySelector('#coGoogle').hidden=true;app.querySelector('#coFields').hidden=true;mountWallets();if(app.querySelector('#cocard').classList.contains('open'))showCardFields()}
@@ -1005,7 +1005,7 @@ function bind(s){
         if(editing){st.email=v.replace(/[<>&"]/g,'');save();drawCoEm()}
         const id=getAttempt();if(!id){er.textContent=CT.noAttempt;return}
         paying=true;devBtn.disabled=true;const devLabel=devBtn.textContent;devBtn.textContent=CT.wait;er.textContent='';
-        try{const body={attemptId:id,email:st.email.replace(/[<>&"]/g,''),consent:true,locale:QUIZ_LOCALE,devBypass};const fb=fbclid();if(fb)body.fbclid=fb;const r=await api('/api/checkout',body);
+        try{const body={attemptId:id,email:st.email.replace(/[<>&"]/g,''),consent:true,locale:QUIZ_LOCALE,devBypass};const sid=funnelId();if(sid)body.sessionId=sid;const fb=fbclid();if(fb)body.fbclid=fb;const r=await api('/api/checkout',body);
           if(!r||!r.checkoutUrl)throw new Error('checkout');window.location.href=withFb(r.checkoutUrl)}
         catch(e){paying=false;devBtn.disabled=false;devBtn.textContent=devLabel;showPayError('dev',e)}};}
     drawCoEm();
