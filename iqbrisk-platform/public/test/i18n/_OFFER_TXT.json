@@ -1,0 +1,218 @@
+{
+  "h1": "Your IQ result is <em>ready!</em>",
+  "calc": "Calculated from your <b>{n}</b> answers",
+  "avg": "Average",
+  "you": "You",
+  "gen": "Genius",
+  "promo": "<b>{code}</b> promo code applied: {pct}% off",
+  "left": "Reserved for",
+  "trial": "{d}-day trial",
+  "due": "Total due today",
+  "save": "Save {pct}%",
+  "cta": "Reveal my IQ",
+  "saved": "Your result is saved to <b>{email}</b>",
+  "savedNo": "Your result is saved to your email",
+  "trust": [
+    "Secure checkout",
+    "Cancel anytime",
+    "Friendly support"
+  ],
+  "payH": "Choose a payment method",
+  "methods": [
+    "Apple Pay",
+    "Google Pay",
+    "Credit or debit card"
+  ],
+  "mb": [
+    "Fast one-tap checkout",
+    "Your card details are protected with encryption"
+  ],
+  "btn": [
+    "Continue with Apple Pay",
+    "Continue with Google Pay",
+    "Continue with card"
+  ],
+  "payph": "Payment provider (Stripe, Paddle, Solidgate) connects here",
+  "getH": "What you get",
+  "get": [
+    "Check out your detailed results and see where you rank among all participants",
+    "Find out where you shine: logic, speed or memory",
+    "Discover what sets your mindset apart from the rest",
+    "Unlock practical tips to sharpen your cognitive abilities"
+  ],
+  "planH": "Your personal <em>4-week plan</em>",
+  "planSub": "Built around your goals and {t} a day",
+  "weeks": [
+    "Today",
+    "Week 1",
+    "Week 2",
+    "Week 3",
+    "Week 4"
+  ],
+  "illus": "Illustrative projection with daily training",
+  "defGoal": "Think faster",
+  "defTime": "10 minutes",
+  "daily": "Daily {t} workouts with games and puzzles",
+  "terms": "By tapping the button and completing your purchase, you agree to a paid subscription with automatic renewal. You will be charged {tp} today for a {d}-day trial period. After the trial ends, your subscription automatically renews at {mp}/month until cancelled. You can cancel anytime in your account settings. Support: {sup}",
+  "links": [
+    "Terms of Use",
+    "Privacy Policy",
+    "Subscription Terms",
+    "Refund Policy"
+  ],
+  "cmpH": "How you compare",
+  "scale": "IQ scale",
+  "names": [
+    "Below average",
+    "Average",
+    "You",
+    "Smart",
+    "Genius"
+  ],
+  "legend": "% = share of people with a lower score",
+  "exp": "Your discount expires in",
+  "off": "{pct}% OFF",
+  "lbl": [
+    "IQ 132",
+    "You",
+    "IQ 160"
+  ],
+  "profH": "Your IQ profile",
+  "prof1": "Your strongest area is <b>{cat}</b> with <b>{p}%</b>. Your <b>{cat2}</b> may hold a hidden edge.",
+  "prof2": "Your full cognitive profile shows how your strengths work together. Unlock it to see the complete breakdown.",
+  "lbl5": [
+    "Da Vinci",
+    "Marie Curie",
+    "You",
+    "Einstein",
+    "Tesla"
+  ],
+  "prof1b": "We analysed 5 areas of your thinking. Your standout strength is <b>{cat}</b>.",
+  "prof2b": "Unlock the full report to see your exact score in every area.",
+  "top": "Top strength",
+  "lockt": "Score hidden",
+  "getnow": "Get now",
+  "discH": "Discover your <em>IQ</em>",
+  "discS": "Unlock your complete cognitive profile.",
+  "pills": [
+    "Memory",
+    "Numbers",
+    "Visual",
+    "Logic"
+  ],
+  "pmA": [
+    "Easy and private payments with Face ID or Touch ID",
+    "Keeps your financial info safe with end-to-end encryption",
+    "Protected by Apple Pay's unique device account number"
+  ],
+  "pmG": [
+    "Fast checkout with the cards saved in your Google account",
+    "Your card number is never shared with us",
+    "Protected by Google security"
+  ],
+  "cont": "Continue with",
+  "ssl": "Your payment information is secure with SSL/TLS encryption",
+  "cardBtn": "Pay with card",
+  "cardNote": "The secure card form from your payment provider opens here",
+  "cardL": "Credit or debit card",
+  "revH": "What our users say",
+  "revs": [
+    {
+      "t": "More than a number",
+      "x": "The breakdown helped me understand my results beyond a single IQ score.",
+      "n": "<b>Emily Carter</b>"
+    },
+    {
+      "t": "Clear and easy to follow",
+      "x": "I liked having my results explained simply, with everything in one visual profile.",
+      "n": "<b>James Wilson</b>"
+    },
+    {
+      "t": "An interesting perspective",
+      "x": "I came for my IQ score and stayed to explore the different ways I think.",
+      "n": "<b>Sophie Bennett</b>"
+    }
+  ],
+  "revNote": "Sample reviews: replace with real customer reviews before launch",
+  "faqH": "Frequently asked questions",
+  "faq": [
+    [
+      "Why is this IQ test unlike others you find online?",
+      "It mixes memory, logic, number and visual tasks in one short session, and your report breaks the result down by area instead of giving you a single number."
+    ],
+    [
+      "Does this IQ test give accurate results?",
+      "You get a solid estimate based on your answers. Like any online test, it is not a clinical assessment, but it is a great way to see your strengths and weak spots."
+    ],
+    [
+      "Are my results kept private?",
+      "Yes. Your results are personal and are not shown to anyone else. You can read the details in our Privacy Policy."
+    ],
+    [
+      "Can I retake the test later?",
+      "Yes. You can take it again any time and compare how your result changes."
+    ],
+    [
+      "What will I find in my IQ report?",
+      "Your IQ score, a breakdown across memory, logic, numbers and visual perception, and tips on where you can improve the most."
+    ],
+    [
+      "Will this help me sharpen my mind?",
+      "Yes. Your plan includes short daily exercises that focus on the areas where you have the most room to grow."
+    ]
+  ],
+  "up": {
+    "h": "Brain Boost Pack",
+    "s": "Think faster, remember more.",
+    "b": [
+      "Memory Mastery: 66-page guide",
+      "30 days of 10-minute brain workouts",
+      "One-time price: {price}"
+    ],
+    "btn": "Continue",
+    "note": "Tap Continue to get instant access. This is a one-time payment, not a subscription.",
+    "cards": [
+      "Memory Mastery",
+      "Daily workouts",
+      "Logic drills",
+      "Speed reading",
+      "Puzzle book",
+      "Focus plan"
+    ]
+  },
+  "termsLinks": "See our <a href=\"{t}\" target=\"_blank\" rel=\"noopener\">Terms of Use</a>, <a href=\"{t}\" target=\"_blank\" rel=\"noopener\">Subscription Terms</a> and <a href=\"{r}\" target=\"_blank\" rel=\"noopener\">Refund Policy</a>.",
+  "edit": "Change email",
+  "bad": "Please enter a valid email",
+  "applyBtn": "Pay with Apple Pay",
+  "saveBtn": "Save",
+  "disc2": "By continuing I confirm that I have read and agree to the <a href=\"{t}\" target=\"_blank\" rel=\"noopener\">Terms of Use</a>, <a href=\"{t}\" target=\"_blank\" rel=\"noopener\">Billing Terms</a> and <a href=\"{r}\" target=\"_blank\" rel=\"noopener\">Refund Policy</a>. Start your {d}-day trial for {tp}. After the trial, you'll be charged {mp} every month starting from {date} until canceled. By completing your purchase, you consent to us securely storing your payment details for future charges. No refunds for partial periods. You can cancel your subscription anytime via account settings or by contacting support at <a href=\"mailto:{sup}\">{sup}</a>.",
+  "cn": "Card number",
+  "ce": "MM / YY",
+  "cc": "CVC",
+  "cardPay": "Pay {tp}",
+  "locale": "en-US",
+  "up2": {
+    "chip": "One-time offer",
+    "was": "Regular price",
+    "now": "Today",
+    "save": "Save {pct}%",
+    "no": "No, thanks",
+    "ico": [
+      "book",
+      "cal",
+      "tag"
+    ]
+  },
+  "coH": "Your IQ report is <em>one step away</em>",
+  "secure": "Secure payment",
+  "item": "IQ Test",
+  "discL": "{pct}% introductory discount",
+  "saveL": "You just saved {amt} ({pct}% off)",
+  "emailL": "Email:",
+  "payWith": "Pay with",
+  "orL": "or",
+  "payCard": "Pay with card",
+  "reserved": "Your discount is reserved for",
+  "min": "min",
+  "close": "Close"
+}

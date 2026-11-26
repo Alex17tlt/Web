@@ -1,0 +1,16 @@
+{
+  "y": "Yes",
+  "n": "No",
+  "q": [
+    {
+      "chip": "To refine your plan",
+      "q": "Do you usually finish what you start?",
+      "hint": "Your answer helps us set the right pace for your training"
+    },
+    {
+      "chip": "Almost there",
+      "q": "Do you often notice details that others miss?",
+      "hint": "This helps us personalise your report"
+    }
+  ]
+}

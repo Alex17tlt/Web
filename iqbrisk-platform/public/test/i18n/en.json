@@ -1,0 +1,543 @@
+{
+  "intl": "en-US",
+  "chrome": {
+    "back": "Back",
+    "skip": "Skip to email",
+    "qCounter": "Question {n} of {total}",
+    "pick": "Pick your answer:",
+    "cardDeclined": "Your card was declined.",
+    "continueNoPay": "Continue without payment",
+    "email": "Email",
+    "cardForm": "Card form"
+  },
+  "half": {
+    "title": "You're <em>halfway</em> there!",
+    "sub": "You've answered {nb} of {total} questions. The next {na} focus on logic, numbers and shapes.",
+    "tips": [
+      "Answer instinctively. Your first thought is often right",
+      "There's no time limit, but speed counts toward your score",
+      "Your full report is ready right after the test"
+    ],
+    "btn": "Continue"
+  },
+  "email": {
+    "title": "Enter your email to get your <em>IQ results</em>",
+    "sub": "We'll send your report and personal plan there",
+    "privacy": "We respect your privacy and never share your email. See our <a href=\"{privacy}\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--p)\">Privacy Policy</a>.",
+    "btn": "See my results"
+  },
+  "loader": {
+    "title": "Analysing your <em>answers</em>",
+    "sub": "Comparing your results with thousands of test takers",
+    "steps": [
+      "Checking answers",
+      "Calculating your IQ score",
+      "Building your training plan"
+    ],
+    "tips": [
+      "Your IQ score with a detailed breakdown",
+      "Strengths across 4 cognitive areas",
+      "A personal plan to train every day"
+    ]
+  },
+  "screens": {
+    "mword": {
+      "title": "Remember this <em>word</em>",
+      "sub": "You'll need it later",
+      "word": "STATION"
+    },
+    "mnum1": {
+      "title": "Remember the <em>numbers</em>",
+      "sub": "You'll be asked about them on the next screen"
+    },
+    "lk1": {
+      "title": "I have a good memory for symbols and their order"
+    },
+    "mnum2": {
+      "title": "Remember the <em>numbers</em>",
+      "sub": "You'll be asked about them on the next screen"
+    },
+    "lk2": {
+      "title": "I easily match and identify shapes"
+    },
+    "mshp": {
+      "title": "Remember the <em>shapes</em> and their order",
+      "sub": "You'll be asked about them on the next screen"
+    },
+    "form": {
+      "title": "Your thinking pattern is <em>taking shape</em>",
+      "text": "Each answer refines your cognitive portrait: how you think, remember and handle pressure. Just a few more and your analysis will be ready."
+    },
+    "mnum3": {
+      "title": "Remember the <em>numbers</em>",
+      "sub": "You'll be asked about them on the next screen"
+    },
+    "almost": {
+      "title": "Almost <em>there!</em>",
+      "text": "{pc}% complete. A few more answers and your full IQ profile is ready."
+    },
+    "lk3": {
+      "title": "You don't need to be a natural genius. Steady practice is what really develops your mind"
+    },
+    "lk4": {
+      "title": "I often compare my performance with people around me"
+    },
+    "edu": {
+      "title": "What's your <em>education</em> level?",
+      "sub": "We use it to compare you with people like you",
+      "opts": [
+        "Some secondary education",
+        "High school graduate",
+        "College or vocational school",
+        "Bachelor's degree",
+        "Master's degree or PhD"
+      ]
+    },
+    "confirm": {
+      "title": "Confirm your <em>answers?</em>",
+      "text": "After this point, your answers can't be changed.",
+      "btn": "Confirm and continue"
+    }
+  },
+  "questions": {
+    "q01": {
+      "title": "Can you see the <em>right number</em>?",
+      "sub": "See how you measure up against others"
+    },
+    "q02": {
+      "title": "How many <em>triangles</em> can you find?",
+      "sub": "Count triangles of every size"
+    },
+    "q03": {
+      "title": "Read <em>carefully</em>",
+      "sub": "Sophia has 12 balloons. All but 5 fly away. How many balloons remain?"
+    },
+    "q04": {
+      "title": "Which <em>number</em> is hidden?",
+      "sub": "Focus on the dots of a different colour"
+    },
+    "q05": {
+      "title": "What comes <em>next</em>?",
+      "sub": "Find the rule behind the sequence"
+    },
+    "q06": {
+      "title": "What was the <em>last digit</em>?",
+      "sub": "From memory"
+    },
+    "q07": {
+      "title": "Choose the missing <em>fragment</em>",
+      "sub": "Look at the picture as a whole"
+    },
+    "q08": {
+      "title": "Pick the missing <em>piece</em>",
+      "sub": "Look at the rows and the columns"
+    },
+    "q09": {
+      "title": "Complete the <em>pattern</em>",
+      "sub": "Which shape replaces the question mark?"
+    },
+    "q10": {
+      "title": "Which item <em>doesn't belong</em>?",
+      "sub": "Look at all the pictures",
+      "options": {
+        "a": "Galaxy",
+        "b": "Asteroid",
+        "c": "Star",
+        "d": "Moon",
+        "e": "Comet",
+        "f": "Submarine"
+      }
+    },
+    "q11": {
+      "title": "Find the <em>missing number</em>",
+      "sub": "Look at the step between numbers"
+    },
+    "q12": {
+      "title": "Can you see the <em>number</em>?",
+      "sub": "Take your time"
+    },
+    "q13": {
+      "title": "How many <em>shapes</em> do you see?",
+      "sub": "Count every circle, triangle and square"
+    },
+    "q14": {
+      "title": "What was the <em>4th digit</em>?",
+      "sub": "From memory"
+    },
+    "q15": {
+      "title": "Which letter comes <em>next</em>?",
+      "sub": "Look at the gaps between letters"
+    },
+    "q16": {
+      "title": "How many <em>purple triangles</em>?",
+      "sub": "Count only the triangles that are purple"
+    },
+    "q17": {
+      "title": "How many <em>faces</em> does a cube have?",
+      "sub": "Picture it in your mind"
+    },
+    "q18": {
+      "title": "Pick the missing <em>piece</em>",
+      "sub": "Look at the rows and the columns"
+    },
+    "q19": {
+      "title": "Can you see the <em>right number</em>?",
+      "sub": "This one is a bit trickier"
+    },
+    "q20": {
+      "title": "Find the <em>missing number</em>",
+      "sub": "Each row follows the same rule"
+    },
+    "q21": {
+      "title": "Which shape was <em>3rd</em>?",
+      "sub": "From memory"
+    },
+    "q22": {
+      "title": "Spot the hidden <em>letters</em>",
+      "sub": "3 letters, left to right"
+    },
+    "q23": {
+      "title": "Think it <em>through</em>",
+      "sub": "You overtake the runner in 3rd place. What place are you in now?",
+      "options": {
+        "a": "1st",
+        "b": "2nd",
+        "c": "3rd",
+        "d": "4th"
+      }
+    },
+    "q24": {
+      "title": "What comes <em>next</em>?",
+      "sub": "Each number depends on the two before it"
+    },
+    "q25": {
+      "title": "How many <em>digits</em> do you see?",
+      "sub": "Count only the numbers"
+    },
+    "q26": {
+      "title": "Find the <em>missing figure</em>",
+      "sub": "Each row and column has every shape and every colour once"
+    },
+    "q27": {
+      "title": "What belongs in the <em>blank</em>?",
+      "sub": "Find the rule"
+    },
+    "q28": {
+      "title": "What was the <em>2nd digit</em>?",
+      "sub": "From memory"
+    },
+    "q29": {
+      "title": "Complete the <em>pattern</em>",
+      "sub": "Which piece fits the gap?"
+    },
+    "q30": {
+      "title": "Complete the <em>pattern</em>",
+      "sub": "Each row follows the same rule"
+    },
+    "q31": {
+      "title": "What comes <em>next</em>?",
+      "sub": "Watch how the gap changes"
+    },
+    "q32": {
+      "title": "Find the <em>hidden number</em>",
+      "sub": "Take a close look"
+    },
+    "q33": {
+      "title": "Which <em>word</em> did we ask you to remember?",
+      "sub": "From memory",
+      "options": {
+        "a": "Mushroom",
+        "b": "Horse",
+        "c": "Riding",
+        "d": "Station",
+        "e": "Door",
+        "f": "Computer"
+      }
+    },
+    "q34": {
+      "title": "What is the <em>angle</em>?",
+      "sub": "Between the clock hands at 3:00"
+    }
+  },
+  "loaderQ": {
+    "y": "Yes",
+    "n": "No",
+    "q": [
+      {
+        "chip": "To refine your plan",
+        "q": "Do you usually finish what you start?",
+        "hint": "Your answer helps us set the right pace for your training"
+      },
+      {
+        "chip": "Almost there",
+        "q": "Do you often notice details that others miss?",
+        "hint": "This helps us personalise your report"
+      }
+    ]
+  },
+  "ui2": {
+    "memChip": "Memory task",
+    "ready": "I'm ready",
+    "agree": "How much do you agree?",
+    "lo": "Not at all",
+    "hi": "Completely agree",
+    "cont": "Continue"
+  },
+  "ct": {
+    "teaserH": "Your result is <em>ready</em>",
+    "teaserS": "We analysed your {n} answers. Your IQ score and full cognitive profile are waiting for you.",
+    "teaserDom": [
+      "Reasoning",
+      "Memory",
+      "Attention",
+      "Speed",
+      "Flexibility"
+    ],
+    "teaserBtn": "See my result",
+    "locked": "Locked",
+    "emailL": "Email for your results",
+    "emailPh": "your@email.com",
+    "consent": "I agree to a {tp} trial that renews at {mp}/month until cancelled.",
+    "links": "Read the <a href=\"/terms-of-use\" target=\"_blank\" rel=\"noopener\">Terms of Use</a>, <a href=\"/privacy-policy\" target=\"_blank\" rel=\"noopener\">Privacy Policy</a> and <a href=\"/refund-policy\" target=\"_blank\" rel=\"noopener\">Refund Policy</a>.",
+    "submit": "Continue to payment",
+    "wait": "Please wait",
+    "retry": "Try again",
+    "badEmail": "Please enter a valid email",
+    "needConsent": "Please tick the box to agree to the terms",
+    "apiErr": "Something went wrong. Please try again.",
+    "noAttempt": "Please complete the test first.",
+    "secureNext": "You will finish the payment on a secure page",
+    "mock": "Test mode: no real payment",
+    "saveErr": "We couldn't save your answers. Please check your connection and try again.",
+    "saving": "Saving your answers",
+    "doneH": "Payment completed <em>(test mode)</em>",
+    "doneS": "In live mode the payment page sends the user straight to the IQBrisk platform.",
+    "half": "You've answered ${nb} of ${QUIZ.length} questions. The next ${na} focus on logic, numbers and shapes."
+  },
+  "offer": {
+    "h1": "Your IQ result is <em>ready!</em>",
+    "calc": "Calculated from your <b>{n}</b> answers",
+    "avg": "Average",
+    "you": "You",
+    "gen": "Genius",
+    "promo": "<b>{code}</b> promo code applied: {pct}% off",
+    "left": "Reserved for",
+    "trial": "{d}-day trial",
+    "due": "Total due today",
+    "save": "Save {pct}%",
+    "cta": "Reveal my IQ",
+    "saved": "Your result is saved to <b>{email}</b>",
+    "savedNo": "Your result is saved to your email",
+    "trust": [
+      "Secure checkout",
+      "Cancel anytime",
+      "Friendly support"
+    ],
+    "payH": "Choose a payment method",
+    "methods": [
+      "Apple Pay",
+      "Google Pay",
+      "Credit or debit card"
+    ],
+    "mb": [
+      "Fast one-tap checkout",
+      "Your card details are protected with encryption"
+    ],
+    "btn": [
+      "Continue with Apple Pay",
+      "Continue with Google Pay",
+      "Continue with card"
+    ],
+    "payph": "Payment provider (Stripe, Paddle, Solidgate) connects here",
+    "getH": "What you get",
+    "get": [
+      "Check out your detailed results and see where you rank among all participants",
+      "Find out where you shine: logic, speed or memory",
+      "Discover what sets your mindset apart from the rest",
+      "Unlock practical tips to sharpen your cognitive abilities"
+    ],
+    "planH": "Your personal <em>4-week plan</em>",
+    "planSub": "Built around your goals and {t} a day",
+    "weeks": [
+      "Today",
+      "Week 1",
+      "Week 2",
+      "Week 3",
+      "Week 4"
+    ],
+    "illus": "Illustrative projection with daily training",
+    "defGoal": "Think faster",
+    "defTime": "10 minutes",
+    "daily": "Daily {t} workouts with games and puzzles",
+    "terms": "By tapping the button and completing your purchase, you agree to a paid subscription with automatic renewal. You will be charged {tp} today for a {d}-day trial period. After the trial ends, your subscription automatically renews at {mp}/month until cancelled. You can cancel anytime in your account settings. Support: {sup}",
+    "links": [
+      "Terms of Use",
+      "Privacy Policy",
+      "Subscription Terms",
+      "Refund Policy"
+    ],
+    "cmpH": "How you compare",
+    "scale": "IQ scale",
+    "names": [
+      "Below average",
+      "Average",
+      "You",
+      "Smart",
+      "Genius"
+    ],
+    "legend": "% = share of people with a lower score",
+    "exp": "Your discount expires in",
+    "off": "{pct}% OFF",
+    "lbl": [
+      "IQ 132",
+      "You",
+      "IQ 160"
+    ],
+    "profH": "Your IQ profile",
+    "prof1": "Your strongest area is <b>{cat}</b> with <b>{p}%</b>. Your <b>{cat2}</b> may hold a hidden edge.",
+    "prof2": "Your full cognitive profile shows how your strengths work together. Unlock it to see the complete breakdown.",
+    "lbl5": [
+      "Da Vinci",
+      "Marie Curie",
+      "You",
+      "Einstein",
+      "Tesla"
+    ],
+    "prof1b": "We analysed 5 areas of your thinking. Your standout strength is <b>{cat}</b>.",
+    "prof2b": "Unlock the full report to see your exact score in every area.",
+    "top": "Top strength",
+    "lockt": "Score hidden",
+    "getnow": "Get now",
+    "discH": "Discover your <em>IQ</em>",
+    "discS": "Unlock your complete cognitive profile.",
+    "pills": [
+      "Memory",
+      "Numbers",
+      "Visual",
+      "Logic"
+    ],
+    "pmA": [
+      "Easy and private payments with Face ID or Touch ID",
+      "Keeps your financial info safe with end-to-end encryption",
+      "Protected by Apple Pay's unique device account number"
+    ],
+    "pmG": [
+      "Fast checkout with the cards saved in your Google account",
+      "Your card number is never shared with us",
+      "Protected by Google security"
+    ],
+    "cont": "Continue with",
+    "ssl": "Your payment information is secure with SSL/TLS encryption",
+    "cardBtn": "Pay with card",
+    "cardNote": "The secure card form from your payment provider opens here",
+    "cardL": "Credit or debit card",
+    "revH": "What our users say",
+    "revs": [
+      {
+        "t": "More than a number",
+        "x": "The breakdown helped me understand my results beyond a single IQ score.",
+        "n": "<b>Emily Carter</b>"
+      },
+      {
+        "t": "Clear and easy to follow",
+        "x": "I liked having my results explained simply, with everything in one visual profile.",
+        "n": "<b>James Wilson</b>"
+      },
+      {
+        "t": "An interesting perspective",
+        "x": "I came for my IQ score and stayed to explore the different ways I think.",
+        "n": "<b>Sophie Bennett</b>"
+      }
+    ],
+    "revNote": "Sample reviews: replace with real customer reviews before launch",
+    "faqH": "Frequently asked questions",
+    "faq": [
+      [
+        "Why is this IQ test unlike others you find online?",
+        "It mixes memory, logic, number and visual tasks in one short session, and your report breaks the result down by area instead of giving you a single number."
+      ],
+      [
+        "Does this IQ test give accurate results?",
+        "You get a solid estimate based on your answers. Like any online test, it is not a clinical assessment, but it is a great way to see your strengths and weak spots."
+      ],
+      [
+        "Are my results kept private?",
+        "Yes. Your results are personal and are not shown to anyone else. You can read the details in our Privacy Policy."
+      ],
+      [
+        "Can I retake the test later?",
+        "Yes. You can take it again any time and compare how your result changes."
+      ],
+      [
+        "What will I find in my IQ report?",
+        "Your IQ score, a breakdown across memory, logic, numbers and visual perception, and tips on where you can improve the most."
+      ],
+      [
+        "Will this help me sharpen my mind?",
+        "Yes. Your plan includes short daily exercises that focus on the areas where you have the most room to grow."
+      ]
+    ],
+    "up": {
+      "h": "Brain Boost Pack",
+      "s": "Think faster, remember more.",
+      "b": [
+        "Memory Mastery: 66-page guide",
+        "30 days of 10-minute brain workouts",
+        "One-time price: {price}"
+      ],
+      "btn": "Continue",
+      "note": "Tap Continue to get instant access. This is a one-time payment, not a subscription.",
+      "cards": [
+        "Memory Mastery",
+        "Daily workouts",
+        "Logic drills",
+        "Speed reading",
+        "Puzzle book",
+        "Focus plan"
+      ]
+    },
+    "termsLinks": "See our <a href=\"{t}\" target=\"_blank\" rel=\"noopener\">Terms of Use</a>, <a href=\"{t}\" target=\"_blank\" rel=\"noopener\">Subscription Terms</a> and <a href=\"{r}\" target=\"_blank\" rel=\"noopener\">Refund Policy</a>.",
+    "edit": "Change email",
+    "bad": "Please enter a valid email",
+    "applyBtn": "Pay with Apple Pay",
+    "saveBtn": "Save",
+    "disc2": "By continuing I confirm that I have read and agree to the <a href=\"{t}\" target=\"_blank\" rel=\"noopener\">Terms of Use</a>, <a href=\"{t}\" target=\"_blank\" rel=\"noopener\">Billing Terms</a> and <a href=\"{r}\" target=\"_blank\" rel=\"noopener\">Refund Policy</a>. Start your {d}-day trial for {tp}. After the trial, you'll be charged {mp} every month starting from {date} until canceled. By completing your purchase, you consent to us securely storing your payment details for future charges. No refunds for partial periods. You can cancel your subscription anytime via account settings or by contacting support at <a href=\"mailto:{sup}\">{sup}</a>.",
+    "cn": "Card number",
+    "ce": "MM / YY",
+    "cc": "CVC",
+    "cardPay": "Pay {tp}",
+    "locale": "en-US",
+    "up2": {
+      "chip": "One-time offer",
+      "was": "Regular price",
+      "now": "Today",
+      "save": "Save {pct}%",
+      "no": "No, thanks",
+      "ico": [
+        "book",
+        "cal",
+        "tag"
+      ]
+    },
+    "coH": "Your IQ report is <em>one step away</em>",
+    "secure": "Secure payment",
+    "item": "IQ Test",
+    "discL": "{pct}% introductory discount",
+    "saveL": "You just saved {amt} ({pct}% off)",
+    "emailL": "Email:",
+    "payWith": "Pay with",
+    "orL": "or",
+    "payCard": "Pay with card",
+    "reserved": "Your discount is reserved for",
+    "min": "min",
+    "close": "Close",
+    "payWord": "Pay"
+  },
+  "cats": {
+    "vis": "Visual perception",
+    "pat": "Pattern recognition",
+    "log": "Logical reasoning",
+    "num": "Numerical ability",
+    "mem": "Working memory"
+  }
+}

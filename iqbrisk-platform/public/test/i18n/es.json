@@ -1,0 +1,543 @@
+{
+  "intl": "es-ES",
+  "chrome": {
+    "back": "Atrás",
+    "skip": "Saltar al correo",
+    "qCounter": "Pregunta {n} de {total}",
+    "pick": "Elige tu respuesta:",
+    "cardDeclined": "Tu tarjeta ha sido rechazada.",
+    "continueNoPay": "Continuar sin pago",
+    "email": "Correo",
+    "cardForm": "Formulario de tarjeta"
+  },
+  "half": {
+    "title": "¡Vas por la <em>mitad</em>!",
+    "sub": "Has respondido {nb} de {total} preguntas. Las siguientes {na} tratan de lógica, números y formas.",
+    "tips": [
+      "Responde por instinto. La primera idea suele ser la correcta",
+      "No hay límite de tiempo, pero la rapidez cuenta para tu puntuación",
+      "Tu informe completo está listo justo después del test"
+    ],
+    "btn": "Continuar"
+  },
+  "email": {
+    "title": "Introduce tu correo para recibir tus <em>resultados de CI</em>",
+    "sub": "Te enviaremos allí tu informe y tu plan personal",
+    "privacy": "Respetamos tu privacidad y nunca compartimos tu correo. Consulta nuestra <a href=\"{privacy}\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--p)\">Política de privacidad</a>.",
+    "btn": "Ver mis resultados"
+  },
+  "loader": {
+    "title": "Analizando tus <em>respuestas</em>",
+    "sub": "Comparamos tus resultados con miles de participantes",
+    "steps": [
+      "Comprobando respuestas",
+      "Calculando tu puntuación de CI",
+      "Creando tu plan de entrenamiento"
+    ],
+    "tips": [
+      "Tu puntuación de CI con un desglose detallado",
+      "Fortalezas en 4 áreas cognitivas",
+      "Un plan personal para entrenar cada día"
+    ]
+  },
+  "screens": {
+    "mword": {
+      "title": "Recuerda esta <em>palabra</em>",
+      "sub": "La necesitarás más adelante",
+      "word": "ESTACIÓN"
+    },
+    "mnum1": {
+      "title": "Recuerda los <em>números</em>",
+      "sub": "Te preguntaremos por ellos en la siguiente pantalla"
+    },
+    "lk1": {
+      "title": "Recuerdo bien los símbolos y su orden"
+    },
+    "mnum2": {
+      "title": "Recuerda los <em>números</em>",
+      "sub": "Te preguntaremos por ellos en la siguiente pantalla"
+    },
+    "lk2": {
+      "title": "Identifico y emparejo formas con facilidad"
+    },
+    "mshp": {
+      "title": "Recuerda las <em>formas</em> y su orden",
+      "sub": "Te preguntaremos por ellos en la siguiente pantalla"
+    },
+    "form": {
+      "title": "Tu forma de pensar <em>va tomando forma</em>",
+      "text": "Cada respuesta afina tu retrato cognitivo: cómo piensas, recuerdas y gestionas la presión. Unas pocas más y tu análisis estará listo."
+    },
+    "mnum3": {
+      "title": "Recuerda los <em>números</em>",
+      "sub": "Te preguntaremos por ellos en la siguiente pantalla"
+    },
+    "almost": {
+      "title": "¡Ya <em>casi</em>!",
+      "text": "{pc} % completado. Unas respuestas más y tu perfil de CI completo estará listo."
+    },
+    "lk3": {
+      "title": "No hace falta ser un genio nato. La práctica constante es lo que de verdad desarrolla la mente"
+    },
+    "lk4": {
+      "title": "A menudo comparo mi rendimiento con el de la gente a mi alrededor"
+    },
+    "edu": {
+      "title": "¿Cuál es tu nivel de <em>estudios</em>?",
+      "sub": "Lo usamos para compararte con personas como tú",
+      "opts": [
+        "Educación secundaria incompleta",
+        "Bachillerato",
+        "Formación profesional o universidad",
+        "Grado universitario",
+        "Máster o doctorado"
+      ]
+    },
+    "confirm": {
+      "title": "¿Confirmas tus <em>respuestas?</em>",
+      "text": "A partir de aquí no podrás cambiar tus respuestas.",
+      "btn": "Confirmar y continuar"
+    }
+  },
+  "questions": {
+    "q01": {
+      "title": "¿Ves el <em>número correcto</em>?",
+      "sub": "Mira cómo te comparas con los demás"
+    },
+    "q02": {
+      "title": "¿Cuántos <em>triángulos</em> encuentras?",
+      "sub": "Cuenta triángulos de todos los tamaños"
+    },
+    "q03": {
+      "title": "Lee <em>con atención</em>",
+      "sub": "Sophia tiene 12 globos. Todos salen volando menos 5. ¿Cuántos quedan?"
+    },
+    "q04": {
+      "title": "¿Qué <em>número</em> está escondido?",
+      "sub": "Fíjate en los puntos de otro color"
+    },
+    "q05": {
+      "title": "¿Qué viene <em>después</em>?",
+      "sub": "Encuentra la regla de la secuencia"
+    },
+    "q06": {
+      "title": "¿Cuál era el <em>último dígito</em>?",
+      "sub": "De memoria"
+    },
+    "q07": {
+      "title": "Elige el <em>fragmento</em> que falta",
+      "sub": "Mira la imagen en conjunto"
+    },
+    "q08": {
+      "title": "Elige la <em>pieza</em> que falta",
+      "sub": "Mira las filas y las columnas"
+    },
+    "q09": {
+      "title": "Completa el <em>patrón</em>",
+      "sub": "¿Qué forma sustituye al signo de interrogación?"
+    },
+    "q10": {
+      "title": "¿Qué elemento <em>no encaja</em>?",
+      "sub": "Mira todas las imágenes",
+      "options": {
+        "a": "Galaxia",
+        "b": "Asteroide",
+        "c": "Estrella",
+        "d": "Luna",
+        "e": "Cometa",
+        "f": "Submarino"
+      }
+    },
+    "q11": {
+      "title": "Encuentra el <em>número que falta</em>",
+      "sub": "Mira el salto entre los números"
+    },
+    "q12": {
+      "title": "¿Ves el <em>número</em>?",
+      "sub": "Tómate tu tiempo"
+    },
+    "q13": {
+      "title": "¿Cuántas <em>formas</em> ves?",
+      "sub": "Cuenta cada círculo, triángulo y cuadrado"
+    },
+    "q14": {
+      "title": "¿Cuál era el <em>4.º dígito</em>?",
+      "sub": "De memoria"
+    },
+    "q15": {
+      "title": "¿Qué letra viene <em>después</em>?",
+      "sub": "Mira los huecos entre las letras"
+    },
+    "q16": {
+      "title": "¿Cuántos <em>triángulos morados</em>?",
+      "sub": "Cuenta solo los triángulos que son morados"
+    },
+    "q17": {
+      "title": "¿Cuántas <em>caras</em> tiene un cubo?",
+      "sub": "Imagínalo"
+    },
+    "q18": {
+      "title": "Elige la <em>pieza</em> que falta",
+      "sub": "Mira las filas y las columnas"
+    },
+    "q19": {
+      "title": "¿Ves el <em>número correcto</em>?",
+      "sub": "Esta es un poco más difícil"
+    },
+    "q20": {
+      "title": "Encuentra el <em>número que falta</em>",
+      "sub": "Cada fila sigue la misma regla"
+    },
+    "q21": {
+      "title": "¿Qué forma era la <em>3.ª</em>?",
+      "sub": "De memoria"
+    },
+    "q22": {
+      "title": "Encuentra las <em>letras</em> escondidas",
+      "sub": "3 letras, de izquierda a derecha"
+    },
+    "q23": {
+      "title": "Piénsalo <em>bien</em>",
+      "sub": "Adelantas a quien va en 3.er puesto. ¿En qué puesto estás ahora?",
+      "options": {
+        "a": "1.º",
+        "b": "2.º",
+        "c": "3.º",
+        "d": "4.º"
+      }
+    },
+    "q24": {
+      "title": "¿Qué viene <em>después</em>?",
+      "sub": "Cada número depende de los dos anteriores"
+    },
+    "q25": {
+      "title": "¿Cuántos <em>dígitos</em> ves?",
+      "sub": "Cuenta solo los números"
+    },
+    "q26": {
+      "title": "Encuentra la <em>figura que falta</em>",
+      "sub": "Cada fila y cada columna tiene cada forma y cada color una sola vez"
+    },
+    "q27": {
+      "title": "¿Qué va en el <em>hueco</em>?",
+      "sub": "Encuentra la regla"
+    },
+    "q28": {
+      "title": "¿Cuál era el <em>2.º dígito</em>?",
+      "sub": "De memoria"
+    },
+    "q29": {
+      "title": "Completa el <em>patrón</em>",
+      "sub": "¿Qué pieza encaja en el hueco?"
+    },
+    "q30": {
+      "title": "Completa el <em>patrón</em>",
+      "sub": "Cada fila sigue la misma regla"
+    },
+    "q31": {
+      "title": "¿Qué viene <em>después</em>?",
+      "sub": "Fíjate en cómo cambia el hueco"
+    },
+    "q32": {
+      "title": "Encuentra el <em>número escondido</em>",
+      "sub": "Mira con atención"
+    },
+    "q33": {
+      "title": "¿Qué <em>palabra</em> te pedimos recordar?",
+      "sub": "De memoria",
+      "options": {
+        "a": "Seta",
+        "b": "Caballo",
+        "c": "Equitación",
+        "d": "Estación",
+        "e": "Puerta",
+        "f": "Ordenador"
+      }
+    },
+    "q34": {
+      "title": "¿Cuál es el <em>ángulo</em>?",
+      "sub": "Entre las manecillas del reloj a las 3:00"
+    }
+  },
+  "loaderQ": {
+    "y": "Sí",
+    "n": "No",
+    "q": [
+      {
+        "chip": "Para afinar tu plan",
+        "q": "¿Sueles terminar lo que empiezas?",
+        "hint": "Tu respuesta nos ayuda a marcar el ritmo adecuado para tu entrenamiento"
+      },
+      {
+        "chip": "Ya casi",
+        "q": "¿Sueles notar detalles que a otros se les escapan?",
+        "hint": "Esto nos ayuda a personalizar tu informe"
+      }
+    ]
+  },
+  "ui2": {
+    "memChip": "Tarea de memoria",
+    "ready": "Estoy listo",
+    "agree": "¿Cuánto estás de acuerdo?",
+    "lo": "Nada",
+    "hi": "Totalmente de acuerdo",
+    "cont": "Continuar"
+  },
+  "ct": {
+    "teaserH": "Tu resultado está <em>listo</em>",
+    "teaserS": "Hemos analizado tus {n} respuestas. Tu puntuación de CI y tu perfil cognitivo completo te esperan.",
+    "teaserDom": [
+      "Razonamiento",
+      "Memoria",
+      "Atención",
+      "Velocidad",
+      "Flexibilidad"
+    ],
+    "teaserBtn": "Ver mi resultado",
+    "locked": "Bloqueado",
+    "emailL": "Correo para tus resultados",
+    "emailPh": "your@email.com",
+    "consent": "Acepto una prueba de {tp} que se renueva a {mp}/mes hasta que la cancele.",
+    "links": "Lee los <a href=\"/terms-of-use\" target=\"_blank\" rel=\"noopener\">Términos de uso</a>, la <a href=\"/privacy-policy\" target=\"_blank\" rel=\"noopener\">Política de privacidad</a> y la <a href=\"/refund-policy\" target=\"_blank\" rel=\"noopener\">Política de reembolso</a>.",
+    "submit": "Continuar al pago",
+    "wait": "Espera, por favor",
+    "retry": "Intentar de nuevo",
+    "badEmail": "Introduce un correo válido",
+    "needConsent": "Marca la casilla para aceptar las condiciones",
+    "apiErr": "Algo ha salido mal. Inténtalo de nuevo.",
+    "noAttempt": "Completa primero el test.",
+    "secureNext": "Terminarás el pago en una página segura",
+    "mock": "Modo de prueba: ningún pago real",
+    "saveErr": "No hemos podido guardar tus respuestas. Comprueba tu conexión e inténtalo de nuevo.",
+    "saving": "Guardando tus respuestas",
+    "doneH": "Pago completado <em>(modo de prueba)</em>",
+    "doneS": "En el modo real, la página de pago lleva directamente a la plataforma IQBrisk.",
+    "half": "Has respondido ${nb} de ${QUIZ.length} preguntas. Las siguientes ${na} tratan de lógica, números y formas."
+  },
+  "offer": {
+    "h1": "¡Tu resultado de CI está <em>listo!</em>",
+    "calc": "Calculado a partir de tus <b>{n}</b> respuestas",
+    "avg": "Media",
+    "you": "Tú",
+    "gen": "Genio",
+    "promo": "Código <b>{code}</b> aplicado: {pct} % de descuento",
+    "left": "Reservado durante",
+    "trial": "Prueba de {d} días",
+    "due": "Total a pagar hoy",
+    "save": "Ahorra un {pct} %",
+    "cta": "Ver mi CI",
+    "saved": "Tu resultado está guardado en <b>{email}</b>",
+    "savedNo": "Tu resultado está guardado en tu correo",
+    "trust": [
+      "Pago seguro",
+      "Cancela cuando quieras",
+      "Soporte cercano"
+    ],
+    "payH": "Elige un método de pago",
+    "methods": [
+      "Apple Pay",
+      "Google Pay",
+      "Tarjeta de crédito o débito"
+    ],
+    "mb": [
+      "Pago rápido con un toque",
+      "Los datos de tu tarjeta están protegidos con cifrado"
+    ],
+    "btn": [
+      "Continuar con Apple Pay",
+      "Continuar con Google Pay",
+      "Continuar con tarjeta"
+    ],
+    "payph": "El proveedor de pago (Stripe, Paddle, Solidgate) se conecta aquí",
+    "getH": "Lo que obtienes",
+    "get": [
+      "Consulta tus resultados detallados y mira dónde quedas entre todos los participantes",
+      "Descubre dónde destacas: lógica, velocidad o memoria",
+      "Descubre qué diferencia tu forma de pensar del resto",
+      "Desbloquea consejos prácticos para afinar tus capacidades cognitivas"
+    ],
+    "planH": "Tu <em>plan de 4 semanas</em> personal",
+    "planSub": "Creado según tus objetivos y {t} al día",
+    "weeks": [
+      "Hoy",
+      "Semana 1",
+      "Semana 2",
+      "Semana 3",
+      "Semana 4"
+    ],
+    "illus": "Proyección ilustrativa con entrenamiento diario",
+    "defGoal": "Pensar más rápido",
+    "defTime": "10 minutos",
+    "daily": "Entrenamientos diarios de {t} con juegos y puzles",
+    "terms": "Al pulsar el botón y completar la compra, aceptas una suscripción de pago con renovación automática. Hoy se te cobrará {tp} por una prueba de {d} días. Después, la suscripción se renueva sola a {mp}/mes hasta que la canceles. Puedes cancelar cuando quieras en los ajustes de la cuenta. Soporte: {sup}",
+    "links": [
+      "Términos de uso",
+      "Política de privacidad",
+      "Condiciones de suscripción",
+      "Política de reembolso"
+    ],
+    "cmpH": "Cómo te comparas",
+    "scale": "Escala de CI",
+    "names": [
+      "Por debajo de la media",
+      "Media",
+      "Tú",
+      "Ágil",
+      "Genio"
+    ],
+    "legend": "% = parte de las personas con una puntuación más baja",
+    "exp": "Tu descuento caduca en",
+    "off": "{pct} % DTO.",
+    "lbl": [
+      "IQ 132",
+      "Tú",
+      "IQ 160"
+    ],
+    "profH": "Tu perfil de CI",
+    "prof1": "Tu área más fuerte es <b>{cat}</b> con un <b>{p} %</b>. Tu <b>{cat2}</b> puede esconder una ventaja.",
+    "prof2": "Tu perfil cognitivo completo muestra cómo trabajan juntas tus fortalezas. Desbloquéalo para ver el desglose entero.",
+    "lbl5": [
+      "Da Vinci",
+      "Marie Curie",
+      "Tú",
+      "Einstein",
+      "Tesla"
+    ],
+    "prof1b": "Hemos analizado 5 áreas de tu pensamiento. Tu punto fuerte destacado es <b>{cat}</b>.",
+    "prof2b": "Desbloquea el informe completo para ver tu puntuación exacta en cada área.",
+    "top": "Mayor fortaleza",
+    "lockt": "Puntuación oculta",
+    "getnow": "Conseguir ahora",
+    "discH": "Descubre tu <em>CI</em>",
+    "discS": "Desbloquea tu perfil cognitivo completo.",
+    "pills": [
+      "Memoria",
+      "Números",
+      "Visual",
+      "Lógica"
+    ],
+    "pmA": [
+      "Pagos fáciles y privados con Face ID o Touch ID",
+      "Mantiene tus datos financieros a salvo con cifrado de extremo a extremo",
+      "Protegido por el número de cuenta de dispositivo único de Apple Pay"
+    ],
+    "pmG": [
+      "Pago rápido con las tarjetas guardadas en tu cuenta de Google",
+      "Tu número de tarjeta nunca se comparte con nosotros",
+      "Protegido por la seguridad de Google"
+    ],
+    "cont": "Continuar con",
+    "ssl": "Tu información de pago está protegida con cifrado SSL/TLS",
+    "cardBtn": "Pagar con tarjeta",
+    "cardNote": "El formulario seguro de tu proveedor de pago se abre aquí",
+    "cardL": "Tarjeta de crédito o débito",
+    "revH": "Lo que dicen nuestros usuarios",
+    "revs": [
+      {
+        "t": "Más que un número",
+        "x": "El desglose me ayudó a entender mis resultados más allá de una sola puntuación de CI.",
+        "n": "<b>Emily Carter</b>"
+      },
+      {
+        "t": "Claro y fácil de seguir",
+        "x": "Me gustó que mis resultados se explicaran de forma sencilla, todo en un perfil visual.",
+        "n": "<b>James Wilson</b>"
+      },
+      {
+        "t": "Una perspectiva interesante",
+        "x": "Entré por mi puntuación de CI y me quedé para explorar las distintas formas en que pienso.",
+        "n": "<b>Sophie Bennett</b>"
+      }
+    ],
+    "revNote": "Reseñas de ejemplo: sustitúyelas por opiniones reales antes del lanzamiento",
+    "faqH": "Preguntas frecuentes",
+    "faq": [
+      [
+        "¿Por qué este test de CI es distinto de otros que hay en internet?",
+        "Mezcla memoria, lógica, números y tareas visuales en una sesión corta, y tu informe desglosa el resultado por áreas en lugar de darte un solo número."
+      ],
+      [
+        "¿Este test de CI da resultados precisos?",
+        "Obtienes una estimación sólida a partir de tus respuestas. Como cualquier test en línea, no es una evaluación clínica, pero es una buena forma de ver tus fortalezas y puntos débiles."
+      ],
+      [
+        "¿Mis resultados se mantienen en privado?",
+        "Sí. Tus resultados son personales y no se muestran a nadie más. Puedes leer los detalles en nuestra política de privacidad."
+      ],
+      [
+        "¿Puedo repetir el test más adelante?",
+        "Sí. Puedes hacerlo de nuevo cuando quieras y comparar cómo cambia tu resultado."
+      ],
+      [
+        "¿Qué encontraré en mi informe de CI?",
+        "Tu puntuación de CI, un desglose de memoria, lógica, números y percepción visual, y consejos sobre dónde puedes mejorar más."
+      ],
+      [
+        "¿Esto me ayudará a afinar la mente?",
+        "Sí. Tu plan incluye ejercicios diarios breves centrados en las áreas donde más puedes crecer."
+      ]
+    ],
+    "up": {
+      "h": "Brain Boost Pack",
+      "s": "Piensa más rápido, recuerda más.",
+      "b": [
+        "Memory Mastery: guía de 66 páginas",
+        "30 días de entrenamientos cerebrales de 10 minutos",
+        "Precio único: {price}"
+      ],
+      "btn": "Continuar",
+      "note": "Pulsa Continuar para acceder al instante. Es un pago único, no una suscripción.",
+      "cards": [
+        "Memory Mastery",
+        "Entrenamientos diarios",
+        "Ejercicios de lógica",
+        "Lectura rápida",
+        "Libro de puzles",
+        "Plan de foco"
+      ]
+    },
+    "termsLinks": "Consulta nuestros <a href=\"{t}\" target=\"_blank\" rel=\"noopener\">Términos de uso</a>, las <a href=\"{t}\" target=\"_blank\" rel=\"noopener\">Condiciones de suscripción</a> y la <a href=\"{r}\" target=\"_blank\" rel=\"noopener\">Política de reembolso</a>.",
+    "edit": "Cambiar el correo",
+    "bad": "Introduce un correo válido",
+    "applyBtn": "Pagar con Apple Pay",
+    "saveBtn": "Guardar",
+    "disc2": "Al continuar confirmo que he leído y acepto los <a href=\"{t}\" target=\"_blank\" rel=\"noopener\">Términos de uso</a>, las <a href=\"{t}\" target=\"_blank\" rel=\"noopener\">Condiciones de facturación</a> y la <a href=\"{r}\" target=\"_blank\" rel=\"noopener\">Política de reembolso</a>. Empieza tu prueba de {d} días por {tp}. Después se te cobrará {mp} cada mes a partir del {date} hasta que canceles. Al completar la compra, aceptas que guardemos de forma segura tus datos de pago para cargos futuros. No hay reembolsos por periodos parciales. Puedes cancelar la suscripción cuando quieras en los ajustes de la cuenta o escribiendo a <a href=\"mailto:{sup}\">{sup}</a>.",
+    "cn": "Número de tarjeta",
+    "ce": "MM / YY",
+    "cc": "CVC",
+    "cardPay": "Pagar {tp}",
+    "locale": "es-ES",
+    "up2": {
+      "chip": "Oferta única",
+      "was": "Precio habitual",
+      "now": "Hoy",
+      "save": "Ahorra un {pct} %",
+      "no": "No, gracias",
+      "ico": [
+        "book",
+        "cal",
+        "tag"
+      ]
+    },
+    "coH": "Tu informe de CI está a <em>un paso</em>",
+    "secure": "Pago seguro",
+    "item": "Test de CI",
+    "discL": "{pct} % de descuento de bienvenida",
+    "saveL": "Acabas de ahorrar {amt} ({pct} % de descuento)",
+    "emailL": "Correo:",
+    "payWith": "Pagar con",
+    "orL": "o",
+    "payCard": "Pagar con tarjeta",
+    "reserved": "Tu descuento está reservado durante",
+    "min": "min",
+    "close": "Cerrar",
+    "payWord": ""
+  },
+  "cats": {
+    "vis": "Percepción visual",
+    "pat": "Reconocimiento de patrones",
+    "log": "Razonamiento lógico",
+    "num": "Habilidad numérica",
+    "mem": "Memoria de trabajo"
+  }
+}
