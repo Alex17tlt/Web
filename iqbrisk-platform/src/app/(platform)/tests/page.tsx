@@ -1,7 +1,56 @@
-import { ComingSoon } from "@/components/ComingSoon";
+import { getTranslations } from "next-intl/server";
 import { requireMember } from "@/lib/auth/session";
+import { TESTS } from "@/lib/tests";
+
+const ICONS: Record<(typeof TESTS)[number]["slug"], React.ReactNode> = {
+  "quick-iq": (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <polyline points="12 7 12 12 15 14" />
+    </>
+  ),
+  "spatial-thinking": (
+    <>
+      <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+      <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+      <line x1="12" y1="22.08" x2="12" y2="12" />
+    </>
+  ),
+};
 
 export default async function TestsPage() {
   await requireMember();
-  return <ComingSoon section="tests" />;
+  const t = await getTranslations("tests");
+  const tn = await getTranslations("nav");
+
+  return (
+    <div className="space-y-8">
+      <div>
+        <span className="eyebrow">{tn("tests")}</span>
+        <h1 className="mt-4 text-3xl font-extrabold md:text-4xl">{t("title")}</h1>
+        <p className="mt-2 text-muted">{t("subtitle")}</p>
+      </div>
+
+      <div className="grid gap-4 sm:gap-6 md:grid-cols-2">
+        {TESTS.map((test) => (
+          // Full HTML document. A client-side link would request an app payload instead of the test.
+          <a
+            key={test.slug}
+            href={`/tests/${test.slug}/index.html`}
+            className="card flex flex-col p-5 sm:p-6 md:p-8"
+          >
+            <span className="icon-tile">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                {ICONS[test.slug]}
+              </svg>
+            </span>
+            <h2 className="mt-4 text-xl font-extrabold">{t(`${test.msg}.name`)}</h2>
+            <p className="mt-2 flex-1 text-muted">{t(`${test.msg}.description`)}</p>
+            <p className="mt-4 text-sm font-semibold">{t("meta", { questions: test.questions, minutes: test.minutes })}</p>
+            <span className="btn btn-primary btn-block mt-5 sm:w-auto sm:self-start">{t("open")}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  );
 }

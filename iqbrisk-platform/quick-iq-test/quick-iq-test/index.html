@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quick IQ Test · IQBrisk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#17142B;--mut:#6E6A85;--line:#E8E5F3;--soft:#F6F4FD;--p:#6D3DF2;--p2:#5A2FD6;--g:#17C3A2;--bad:#E5484D;--grad:linear-gradient(115deg,#6D3DF2 0%,#5D49EE 55%,#17C3A2 100%)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 Manrope,system-ui,-apple-system,Segoe UI,Arial,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid rgba(109,61,242,.45);outline-offset:2px}
+em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+#app{max-width:600px;margin:0 auto;padding:0 18px 110px;min-height:100vh}
+.hd{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);margin:0 -18px;padding:12px 18px}
+.hdi{display:flex;align-items:center;gap:12px}
+.logo{display:flex;gap:8px;align-items:center;font-weight:800;font-size:19px;letter-spacing:-.02em}
+.logo b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pbar{flex:1;height:7px;border-radius:9px;background:var(--line);overflow:hidden}.pbar i{display:block;height:100%;background:var(--grad);transition:width .3s}
+.tm{font-weight:800;font-variant-numeric:tabular-nums;font-size:14px;color:var(--p);background:#F1ECFF;border-radius:99px;padding:5px 10px;white-space:nowrap}
+.tm.low{color:#C22F3A;background:#FFF0F1}
+h1{font-size:clamp(30px,7vw,40px);line-height:1.08;letter-spacing:-.025em;margin:8px 0 12px;font-weight:800;text-wrap:balance}
+h2{font-size:22px;letter-spacing:-.02em;margin:0 0 10px;line-height:1.2}
+.mut{color:var(--mut)}
+.btn{display:block;width:100%;min-height:56px;border:0;border-radius:16px;background:var(--grad);color:#fff;font-weight:800;font-size:17px;box-shadow:0 10px 24px rgba(109,61,242,.28)}
+.btn.ghost{background:#fff;color:var(--p);border:1.5px solid var(--line);box-shadow:none}
+.link{background:none;border:0;color:var(--mut);font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:3px;padding:8px}
+.hero{border-radius:24px;padding:24px 20px;background:linear-gradient(160deg,#F3EEFF 0%,#EEF9F6 100%);margin:10px 0 18px;position:relative;overflow:hidden}
+.hero .tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--p);background:#fff;border-radius:99px;padding:5px 10px}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0}
+.meta div{background:#fff;border-radius:14px;padding:12px;text-align:center}.meta b{display:block;font-size:22px;letter-spacing:-.02em}.meta span{font-size:12.5px;color:var(--mut);font-weight:700}
+.rules{list-style:none;padding:0;margin:0 0 18px}
+.rules li{position:relative;padding:0 0 10px 30px;font-weight:600}
+.rules li::before{content:"";position:absolute;left:0;top:3px;width:20px;height:20px;border-radius:50%;background:#17C3A2 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/12px no-repeat}
+.note{font-size:13px;color:var(--mut);line-height:1.5;margin:14px 2px 0}
+.qk{font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--p);margin:16px 0 6px}
+.qt{font-size:19px;font-weight:800;line-height:1.35;letter-spacing:-.01em;margin:0 0 14px}
+.seq{font-size:clamp(24px,6vw,30px);font-weight:800;letter-spacing:.05em;text-align:center;padding:20px 10px;border-radius:18px;background:var(--soft);margin:0 0 16px;font-variant-numeric:tabular-nums}
+.box{padding:16px;border-radius:16px;background:var(--soft);margin:0 0 16px;font-weight:600;font-size:16.5px}
+.opts{display:grid;gap:10px}
+.opts.g2{grid-template-columns:1fr 1fr}
+.opts.g4{grid-template-columns:repeat(4,1fr)}
+.opt{min-height:56px;border:1.5px solid var(--line);background:#fff;border-radius:14px;font-weight:700;font-size:16px;padding:12px 14px;text-align:left;display:flex;align-items:center;gap:10px;transition:border-color .15s,background .15s}
+.opt i{flex:none;width:26px;height:26px;border-radius:8px;background:var(--soft);display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:800;color:var(--p)}
+.opts.g2 .opt{justify-content:center;font-size:19px}
+.opts.g4 .opt{flex-direction:column;justify-content:center;padding:8px 6px 10px;gap:6px}
+.opts.g4 svg{display:block;width:100%;max-width:96px;height:auto;flex:none}
+.opt:hover{border-color:#CFC4FA}
+.opt.sel{border-color:var(--p);background:#F1ECFF}
+.mx{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:300px;margin:0 auto 16px;padding:8px;border-radius:18px;background:var(--soft)}
+.mx div{aspect-ratio:1;background:#fff;border-radius:12px;display:grid;place-items:center}
+.mx div.q{border:2px dashed #C5B8F7;color:var(--p);font-size:30px;font-weight:800}
+.mx svg{width:84%;height:84%}
+.ng{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:240px;margin:0 auto 16px}
+.ng div{aspect-ratio:1;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-size:24px;font-weight:800}
+.ng div.q{background:#fff;border:2px dashed #C5B8F7;color:var(--p)}
+.foot{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(to top,#fff 70%,rgba(255,255,255,0));padding:16px 18px calc(14px + env(safe-area-inset-bottom));z-index:6}
+.foot .in{max-width:600px;margin:0 auto;display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center}
+.foot .in.one{grid-template-columns:1fr}
+.score{text-align:center;padding:26px 18px 18px;border-radius:24px;background:linear-gradient(160deg,#F3EEFF 0%,#EEF9F6 100%);margin:10px 0 14px}
+.score .big{font-size:clamp(64px,18vw,88px);font-weight:800;line-height:1;letter-spacing:-.04em;margin:8px 0 6px}
+.score .rng{font-weight:700;color:var(--mut)}
+.lvl{display:inline-block;margin-top:10px;font-weight:800;color:#fff;background:var(--grad);border-radius:99px;padding:6px 14px}
+.fig{position:relative;height:150px;margin:6px 0 4px}.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.card{border:1.5px solid var(--line);border-radius:20px;padding:18px;background:#fff;margin:0 0 12px}
+.stat{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-weight:700}.stat:last-child{border-bottom:0}.stat span{color:var(--mut);font-weight:600}
+.dbar{margin:12px 0}.dbar .h{display:flex;justify-content:space-between;font-weight:700;font-size:15px}.dbar .h span{color:var(--mut)}
+.dbar .t{height:10px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:6px}.dbar .t i{display:block;height:100%;border-radius:9px;background:var(--grad);transition:width .8s}
+.rv{border-top:1px solid var(--line);padding:12px 0}.rv:first-of-type{border-top:0}
+.rv .h{display:flex;gap:10px;align-items:flex-start;font-weight:700}
+.rv .d{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:12px;font-weight:800}
+.rv p{margin:6px 0 0 34px;font-size:14.5px;color:#3A3652}
+details summary{cursor:pointer;font-weight:800;color:var(--p);list-style:none;padding:4px 0}
+details summary::-webkit-details-marker{display:none}
+.copied{font-size:13px;color:#0F9C81;font-weight:700;text-align:center;min-height:20px;margin-top:6px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+{
+const T = {"ui": {"tag": "12 minutes", "title": "Quick <em>IQ</em> test", "sub": "15 questions on patterns, logic, numbers, words and shapes. Get an estimate of your IQ level and a profile of your strengths.", "questions": "questions", "minutes": "minutes", "areas": "skill areas", "start": "Start the test", "rules": ["Questions get harder as you go.", "Work alone, without a calculator.", "You can skip a question, but you cannot go back.", "When the timer reaches zero, the test ends."], "disclaimer": "This quick test gives an approximate estimate on a scale where 100 is average. It is not a standardised or clinical IQ assessment and has not been normed on a large population. Take it as a quick snapshot for practice.", "domains": {"num": "Numbers", "logic": "Logic", "verb": "Words", "vis": "Visual reasoning"}, "skip": "Skip", "next": "Next", "finish": "See my result", "timeout": "Time is up. Here is your result for the questions you answered.", "yourIQ": "Your estimated IQ", "range": "Likely range: {lo}–{hi}", "higher": "Higher than about {p}% of people on this scale", "levels": [[130, "Very high"], [115, "High"], [100, "Above average"], [85, "Average"], [0, "Below average"]], "correct": "Correct answers", "time": "Time", "strongest": "Strongest area", "profile": "Your profile", "review": "Review the answers", "answer": "Answer", "skipped": "skipped", "again": "Retake", "share": "Share result", "shareText": "I scored an estimated IQ of {iq} on the IQBrisk quick test. Can you beat it? iqbrisk.com", "copied": "Copied to clipboard"}, "q": [{"d": "num", "w": 1, "q": "Which number comes next?", "seq": "5, 11, 17, 23, ?", "opts": ["27", "28", "29", "31"], "a": 2, "why": "+6 each time."}, {"d": "verb", "w": 1, "q": "Pilot is to plane as captain is to …", "opts": ["ship", "sea", "crew", "uniform"], "a": 0, "why": "A pilot commands a plane; a captain commands a ship."}, {"d": "verb", "w": 1, "q": "Which word does not belong?", "opts": ["copper", "iron", "silver", "marble"], "a": 3, "why": "Copper, iron and silver are metals; marble is a stone."}, {"d": "num", "w": 1, "q": "A recipe for 4 people uses 300 g of flour. How much flour is needed for 10 people?", "opts": ["600 g", "700 g", "750 g", "800 g"], "a": 2, "why": "75 g per person × 10 = 750 g."}, {"d": "logic", "w": 1, "q": "Box A is heavier than box B but lighter than box C. Box D is lighter than box B. Which box is the lightest?", "opts": ["A", "B", "C", "D"], "a": 3, "why": "Order from heaviest: C, A, B, D."}, {"d": "num", "w": 2, "type": "grid", "q": "Which number replaces the question mark?", "cells": ["3", "5", "8", "4", "6", "10", "7", "2", "?"], "opts": ["5", "9", "11", "14"], "a": 1, "why": "In each row, the first two numbers add up to the third: 7 + 2 = 9."}, {"d": "vis", "w": 2, "type": "clock", "q": "Which option completes the grid?", "why": "In every row the hand turns 45° clockwise from cell to cell. The bottom row starts pointing left, so the last cell points straight up."}, {"d": "logic", "w": 2, "q": "All zemps are lirps. Some lirps are blue. No blue thing is round. Which statement must be true?", "opts": ["No zemp is round", "Some lirps are not round", "Some zemps are blue", "All lirps are round"], "a": 1, "why": "The blue lirps cannot be round, so at least some lirps are not round. Nothing tells us whether any zemp is blue or round."}, {"d": "num", "w": 2, "q": "Which number comes next?", "seq": "2, 5, 11, 23, 47, ?", "opts": ["71", "94", "95", "96"], "a": 2, "why": "Double the number and add 1: 47 × 2 + 1 = 95."}, {"d": "num", "w": 2, "q": "A phone loses 10% of its value every year. It is worth $500 today. What will it be worth in two years?", "opts": ["$400", "$405", "$410", "$450"], "a": 1, "why": "After one year: $450. After two: 90% of $450 = $405. The loss is taken from the new value each time."}, {"d": "vis", "w": 2, "type": "odd", "q": "Three of these are the same shape, only turned. Which one is different?", "why": "It is a mirror image of the others. No turn can produce it."}, {"d": "vis", "w": 3, "type": "xor", "q": "Which option completes the grid?", "why": "In each row, the third square shows the dots that appear in exactly one of the first two squares. Dots that appear in both cancel out."}, {"d": "num", "w": 3, "q": "What is the angle between the hour and minute hands of a clock at 9:30?", "opts": ["90°", "100°", "105°", "120°"], "a": 2, "why": "At 9:30 the minute hand points at 6 (180°) and the hour hand is halfway between 9 and 10 (285°). 285 − 180 = 105°."}, {"d": "num", "w": 3, "q": "Which number comes next?", "seq": "8, 12, 10, 15, 12, 18, ?", "opts": ["14", "16", "20", "21"], "a": 0, "why": "Two sequences take turns: 8, 10, 12, 14 (+2) and 12, 15, 18 (+3). The next number belongs to the first one."}, {"d": "logic", "w": 3, "q": "Anna is twice as old as Ben was when Anna was as old as Ben is now. Anna is 40. How old is Ben?", "opts": ["20", "25", "30", "35"], "a": 2, "why": "If Ben is 30, then 10 years ago Anna was 30 and Ben was 20. Anna is now 40 = 2 × 20."}]};
+const U = T.ui, Q = T.q;
+const app = document.getElementById('app');
+const LOGO = `<svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6D3DF2"/><stop offset="1" stop-color="#17C3A2"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#lg)"/><path d="M18 6l-8 11h6l-2 9 8-11h-6z" fill="#fff"/></svg>`;
+const TOTAL = 12 * 60;
+let st = {i:0, ans:[], t0:0, end:0, timer:null};
+
+/* ---------- visual generators (deterministic) ---------- */
+function rng(seed){ let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+function clock(deg, tone){
+  const r = deg * Math.PI / 180, x = 42 + Math.sin(r) * 26, y = 42 - Math.cos(r) * 26;
+  const c = tone ? '#17C3A2' : '#6D3DF2';
+  return `<svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="34" fill="#fff" stroke="#DCD3FB" stroke-width="3"/><line x1="42" y1="42" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${c}" stroke-width="5" stroke-linecap="round"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6" fill="${c}"/><circle cx="42" cy="42" r="4" fill="#17142B"/></svg>`;
+}
+function dots(mask){
+  let b = '';
+  for(let k = 0; k < 9; k++){ const x = 18 + (k % 3) * 24, y = 18 + Math.floor(k / 3) * 24; b += `<circle cx="${x}" cy="${y}" r="8" fill="${mask >> k & 1 ? '#6D3DF2' : '#fff'}" stroke="${mask >> k & 1 ? '#6D3DF2' : '#DCD3FB'}" stroke-width="2.4"/>`; }
+  return `<svg viewBox="0 0 84 84">${b}</svg>`;
+}
+function poly(cells){
+  const xs = cells.map(c => c[0]), ys = cells.map(c => c[1]), w = Math.max(...xs) - Math.min(...xs) + 1, h = Math.max(...ys) - Math.min(...ys) + 1, u = 72 / Math.max(w, h, 3);
+  const ox = (84 - w * u) / 2 - Math.min(...xs) * u, oy = (84 - h * u) / 2 - Math.min(...ys) * u;
+  return `<svg viewBox="0 0 84 84">${cells.map(([x, y]) => `<rect x="${(ox + x * u).toFixed(1)}" y="${(oy + y * u).toFixed(1)}" width="${u.toFixed(1)}" height="${u.toFixed(1)}" fill="#6D3DF2" fill-opacity=".2" stroke="#6D3DF2" stroke-width="2.4"/>`).join('')}</svg>`;
+}
+const norm = c => { const mx = Math.min(...c.map(p => p[0])), my = Math.min(...c.map(p => p[1])); return c.map(([x, y]) => [x - mx, y - my]).sort((a, b) => a[0] - b[0] || a[1] - b[1]); };
+const rot = c => norm(c.map(([x, y]) => [-y, x])), mir = c => norm(c.map(([x, y]) => [-x, y]));
+const key = c => JSON.stringify(norm(c));
+
+function build(q){
+  if(q.type === 'clock'){
+    const st0 = [45, 180, 270], cellA = (r, c) => st0[r] + 45 * c;
+    const grid = [0, 1, 2].map(r => [0, 1, 2].map(c => r === 2 && c === 2 ? '<div class="q">?</div>' : `<div>${clock(cellA(r, c))}</div>`).join('')).join('');
+    const ans = cellA(2, 2) % 360, cand = [ans, (ans + 45) % 360, (ans + 315) % 360, (ans + 180) % 360];
+    const order = [2, 0, 3, 1];
+    q.vis = `<div class="mx">${grid}</div>`; q.optsH = order.map(k => clock(cand[k])); q.a = order.indexOf(0); q.cls = 'g4';
+  }
+  if(q.type === 'xor'){
+    const R = rng(7), pick = () => { let m = 0; while(true){ m = 0; for(let k = 0; k < 9; k++) if(R() < .45) m |= 1 << k; const n = m.toString(2).split('1').length - 1; if(n >= 3 && n <= 5) return m; } };
+    const rows = [0, 1, 2].map(() => { const a = pick(), b = pick(); return [a, b, a ^ b]; });
+    const grid = rows.map((r, ri) => r.map((m, ci) => ri === 2 && ci === 2 ? '<div class="q">?</div>' : `<div>${dots(m)}</div>`).join('')).join('');
+    const [a, b, c] = rows[2]; let flip = c ^ (1 << 4); const cand = [c, a | b, a & b, flip];
+    const uniq = new Set(cand); if(uniq.size < 4) cand[3] = c ^ 1;
+    const order = [1, 3, 0, 2];
+    q.vis = `<div class="mx">${grid}</div>`; q.optsH = order.map(k => dots(cand[k])); q.a = order.indexOf(0); q.cls = 'g4';
+  }
+  if(q.type === 'odd'){
+    const base = [[0, 0], [1, 0], [1, 1], [1, 2], [2, 1]];
+    const r1 = rot(base), r2 = rot(r1), m = rot(mir(base));
+    const cand = [m, norm(base), r1, r2];
+    if(new Set(cand.map(key)).size < 4) throw new Error('odd ambiguous');
+    const order = [1, 2, 0, 3];
+    q.optsH = order.map(k => poly(cand[k])); q.a = order.indexOf(0); q.cls = 'g4';
+  }
+  if(q.type === 'grid'){
+    q.vis = `<div class="ng">${q.cells.map(v => v === '?' ? '<div class="q">?</div>' : `<div>${v}</div>`).join('')}</div>`;
+  }
+  if(!q.optsH) q.optsH = q.opts;
+  if(!q.cls) q.cls = q.opts && q.opts.every(o => String(o).length < 7) ? 'g2' : '';
+}
+Q.forEach(build);
+
+/* ---------- screens ---------- */
+const fmt = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+function header(inner){ return `<header class="hd"><div class="hdi">${inner}</div></header>`; }
+function intro(){
+  clearInterval(st.timer);
+  app.innerHTML = header(`<div class="logo">${LOGO}<span>IQ<b>Brisk</b></span></div>`) + `
+  <section class="hero"><span class="tag">${U.tag}</span><h1>${U.title}</h1><p class="mut" style="margin:0">${U.sub}</p>
+  <div class="meta"><div><b>${Q.length}</b><span>${U.questions}</span></div><div><b>12</b><span>${U.minutes}</span></div><div><b>4</b><span>${U.areas}</span></div></div>
+  <ul class="rules">${U.rules.map(r => `<li>${r}</li>`).join('')}</ul>
+  <button class="btn" id="go">${U.start}</button></section>
+  <p class="note">${U.disclaimer}</p>`;
+  app.querySelector('#go').onclick = start;
+}
+function start(){
+  st = {i:0, ans:Q.map(() => null), times:Q.map(() => 0), t0:Date.now(), qT:Date.now(), end:Date.now() + TOTAL * 1000, timer:null};
+  st.timer = setInterval(tick, 500); question();
+}
+function tick(){
+  const left = Math.max(0, Math.round((st.end - Date.now()) / 1000)), el = document.getElementById('tm');
+  if(el){ el.textContent = fmt(left); el.classList.toggle('low', left <= 60); }
+  if(left <= 0){ clearInterval(st.timer); result(true); }
+}
+function question(){
+  const q = Q[st.i], left = Math.max(0, Math.round((st.end - Date.now()) / 1000));
+  st.qT = Date.now();
+  app.innerHTML = header(`<span class="mut" style="font-weight:800;font-size:14px">${st.i + 1}/${Q.length}</span><div class="pbar"><i style="width:${st.i / Q.length * 100}%"></i></div><span class="tm${left <= 60 ? ' low' : ''}" id="tm">${fmt(left)}</span>`) + `
+  <div class="qk">${U.domains[q.d]}</div><p class="qt">${q.q}</p>${q.seq ? `<div class="seq">${q.seq}</div>` : ''}${q.box ? `<div class="box">${q.box}</div>` : ''}${q.vis || ''}
+  <div class="opts ${q.cls}">${q.optsH.map((o, k) => `<button class="opt${st.ans[st.i] === k ? ' sel' : ''}" data-k="${k}">${q.cls === 'g2' ? '' : `<i>${'ABCD'[k]}</i>`}${o}</button>`).join('')}</div>`
+  + `<div class="foot"><div class="in"><button class="link" id="sk">${U.skip}</button><button class="btn" id="nx" ${st.ans[st.i] === null ? 'disabled style="opacity:.4"' : ''}>${st.i === Q.length - 1 ? U.finish : U.next}</button></div></div>`;
+  app.querySelectorAll('.opt').forEach(b => b.onclick = () => { st.ans[st.i] = +b.dataset.k; app.querySelectorAll('.opt').forEach(x => x.classList.toggle('sel', x === b)); const nx = app.querySelector('#nx'); nx.disabled = false; nx.style.opacity = ''; });
+  const go = () => { st.times[st.i] += Date.now() - st.qT; if(st.i === Q.length - 1){ clearInterval(st.timer); result(false); } else { st.i++; question(); } };
+  app.querySelector('#nx').onclick = go;
+  app.querySelector('#sk').onclick = () => { st.ans[st.i] = null; go(); };
+  window.scrollTo(0, 0);
+}
+/* Estimated IQ: the weighted share of correct answers is mapped onto a scale with mean 100 and SD 15.
+   This quick test is not normed on a population, so the page presents the number as an estimate. */
+function estimate(p){ const iq = p <= .45 ? 70 + 30 * (p / .45) : 100 + 45 * ((p - .45) / .55); return Math.round(iq); }
+function erf(x){ const t = 1 / (1 + .3275911 * Math.abs(x)), y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - .284496736) * t + .254829592) * t * Math.exp(-x * x); return x >= 0 ? y : -y; }
+const pct = iq => Math.max(1, Math.min(99, Math.round(50 * (1 + erf((iq - 100) / 15 / Math.SQRT2)))));
+function curve(iq){
+  const W = 560, H = 150, X = v => 20 + (v - 55) / 90 * (W - 40), Y = v => 128 - 104 * Math.exp(-(((v - 100) / 15) ** 2) / 2);
+  let d = ''; for(let v = 55; v <= 145; v += 1) d += (v === 55 ? 'M' : 'L') + X(v).toFixed(1) + ' ' + Y(v).toFixed(1);
+  const cx = X(Math.min(145, Math.max(55, iq)));
+  let fill = 'M' + X(55) + ' 128'; for(let v = 55; v <= Math.min(145, iq); v++) fill += 'L' + X(v).toFixed(1) + ' ' + Y(v).toFixed(1); fill += `L${cx.toFixed(1)} 128Z`;
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><defs><linearGradient id="cg" x1="0" x2="1"><stop offset="0" stop-color="#6D3DF2" stop-opacity=".18"/><stop offset="1" stop-color="#17C3A2" stop-opacity=".35"/></linearGradient></defs><path d="${fill}" fill="url(#cg)"/><path d="${d}" fill="none" stroke="#6D3DF2" stroke-width="3"/><line x1="20" y1="128" x2="${W - 20}" y2="128" stroke="#C9C3E0"/>${[70, 85, 100, 115, 130].map(v => `<text x="${X(v)}" y="146" text-anchor="middle" font-size="13" font-weight="700" fill="#6E6A85">${v}</text>`).join('')}<line x1="${cx}" y1="${Y(iq) - 6}" x2="${cx}" y2="128" stroke="#17142B" stroke-width="2.5" stroke-dasharray="4 3"/><circle cx="${cx}" cy="${Y(iq)}" r="7" fill="#fff" stroke="#17142B" stroke-width="3"/></svg>`;
+}
+function result(timeout){
+  const W = Q.reduce((m, q) => m + q.w, 0), got = Q.reduce((m, q, k) => m + (st.ans[k] === q.a ? q.w : 0), 0), right = Q.filter((q, k) => st.ans[k] === q.a).length;
+  const p = got / W, iq = estimate(p), lo = Math.max(70, iq - 6), hi = Math.min(145, iq + 6), per = pct(iq);
+  const lvl = U.levels.find(l => iq >= l[0])[1];
+  const secs = Math.round((Date.now() - st.t0) / 1000);
+  const doms = Object.keys(U.domains).map(d => { const qs = Q.filter(q => q.d === d), ok = qs.filter(q => st.ans[Q.indexOf(q)] === q.a).length; return {d, ok, n:qs.length}; });
+  const best = doms.slice().sort((a, b) => b.ok / b.n - a.ok / a.n)[0];
+  app.innerHTML = header(`<div class="logo">${LOGO}<span>IQ<b>Brisk</b></span></div>`) + `
+  ${timeout ? `<p class="box" style="margin-top:14px">${U.timeout}</p>` : ''}
+  <section class="score"><div class="qk" style="margin:0">${U.yourIQ}</div><div class="big"><em>${iq}</em></div><div class="rng">${U.range.replace('{lo}', lo).replace('{hi}', hi)}</div><div class="lvl">${lvl}</div>
+  <div class="fig">${curve(iq)}</div><p style="margin:0;font-weight:700">${U.higher.replace('{p}', per)}</p></section>
+  <div class="card"><div class="stat">${U.correct}<b>${right} / ${Q.length}</b></div><div class="stat">${U.time}<b>${fmt(secs)}</b></div><div class="stat">${U.strongest}<b>${U.domains[best.d]}</b></div></div>
+  <div class="card"><h2>${U.profile}</h2>${doms.map(x => `<div class="dbar"><div class="h">${U.domains[x.d]}<span>${x.ok}/${x.n}</span></div><div class="t"><i style="width:${Math.max(4, x.ok / x.n * 100)}%"></i></div></div>`).join('')}</div>
+  <div class="card"><details><summary>${U.review} ↓</summary>${Q.map((q, k) => { const ok = st.ans[k] === q.a, sk = st.ans[k] === null; return `<div class="rv"><div class="h"><span class="d" style="background:${ok ? '#17C3A2' : sk ? '#B9B4CC' : '#E5484D'}">${k + 1}</span><span>${q.q.replace(/<[^>]+>/g, '')}${q.seq ? ' ' + q.seq : ''}</span></div><p><b>${U.answer}: ${'ABCD'[q.a]}${q.opts ? ' · ' + q.opts[q.a] : ''}</b>${sk ? ' · ' + U.skipped : ''}<br>${q.why}</p></div>`; }).join('')}</details></div>
+  <p class="note">${U.disclaimer}</p>
+  <div class="foot"><div class="in"><button class="btn ghost" id="again" style="padding:0 18px">${U.again}</button><button class="btn" id="share">${U.share}</button></div><div class="copied" id="cp" style="max-width:600px;margin:6px auto 0"></div></div>`;
+  app.querySelector('#again').onclick = intro;
+  app.querySelector('#share').onclick = async () => { const txt = U.shareText.replace('{iq}', iq); try{ await navigator.clipboard.writeText(txt); document.getElementById('cp').textContent = U.copied; }catch(e){ document.getElementById('cp').textContent = txt; } };
+  window.scrollTo(0, 0);
+}
+intro();
+}
+</script>
+</body>
+</html>

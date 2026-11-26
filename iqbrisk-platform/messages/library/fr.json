@@ -52,8 +52,16 @@
   "tests": {
     "title": "Tests",
     "subtitle": "D'autres tests pour explorer différentes facettes de votre réflexion.",
-    "soon": "De nouveaux tests sont en préparation et apparaîtront bientôt ici.",
-    "cta": "Entraînez-vous avec les jeux cérébraux en attendant"
+    "open": "Ouvrir",
+    "meta": "{questions} questions · {minutes} min",
+    "quickIq": {
+      "name": "Quick IQ test",
+      "description": "Quinze questions sur les suites, la logique, les nombres, les mots et les formes. Une estimation rapide de votre niveau et de vos points forts."
+    },
+    "spatial": {
+      "name": "Spatial thinking test",
+      "description": "Faites tourner des objets dans votre tête, pliez des cubes et du papier, et imaginez des structures sous un autre angle."
+    }
   },
   "legal": { "terms": "Conditions d'utilisation", "privacy": "Politique de confidentialité", "refund": "Politique de remboursement" }
 }

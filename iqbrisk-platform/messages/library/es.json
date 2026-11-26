@@ -52,8 +52,16 @@
   "tests": {
     "title": "Tests",
     "subtitle": "Más tests para explorar distintas facetas de tu forma de pensar.",
-    "soon": "Estamos preparando nuevos tests y aparecerán aquí muy pronto.",
-    "cta": "Mientras tanto, entrena con los juegos mentales"
+    "open": "Abrir",
+    "meta": "{questions} preguntas · {minutes} min",
+    "quickIq": {
+      "name": "Quick IQ test",
+      "description": "Quince preguntas de patrones, lógica, números, palabras y formas. Una estimación breve de tu nivel y de tus puntos fuertes."
+    },
+    "spatial": {
+      "name": "Spatial thinking test",
+      "description": "Gira objetos mentalmente, pliega cubos y papel, e imagina estructuras desde otro ángulo."
+    }
   },
   "legal": { "terms": "Condiciones de uso", "privacy": "Política de privacidad", "refund": "Política de reembolso" }
 }

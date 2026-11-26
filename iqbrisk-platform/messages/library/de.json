@@ -52,8 +52,16 @@
   "tests": {
     "title": "Tests",
     "subtitle": "Weitere Tests, um verschiedene Seiten deines Denkens zu entdecken.",
-    "soon": "Neue Tests werden gerade vorbereitet und erscheinen bald hier.",
-    "cta": "Trainiere bis dahin mit Denkspielen"
+    "open": "Öffnen",
+    "meta": "{questions} Fragen · {minutes} Min.",
+    "quickIq": {
+      "name": "Quick IQ test",
+      "description": "Fünfzehn Fragen zu Mustern, Logik, Zahlen, Wörtern und Formen. Eine kurze Schätzung deines Niveaus und deiner Stärken."
+    },
+    "spatial": {
+      "name": "Spatial thinking test",
+      "description": "Drehe Objekte im Kopf, falte Würfel und Papier und stelle dir Bauwerke von einer anderen Seite vor."
+    }
   },
   "legal": { "terms": "Nutzungsbedingungen", "privacy": "Datenschutzerklärung", "refund": "Erstattungsrichtlinie" }
 }

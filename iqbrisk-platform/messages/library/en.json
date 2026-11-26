@@ -52,8 +52,16 @@
   "tests": {
     "title": "Tests",
     "subtitle": "More tests to explore different sides of your thinking.",
-    "soon": "New tests are being prepared and will appear here soon.",
-    "cta": "Train with brain games meanwhile"
+    "open": "Open",
+    "meta": "{questions} questions · {minutes} min",
+    "quickIq": {
+      "name": "Quick IQ test",
+      "description": "Fifteen questions on patterns, logic, numbers, words and shapes. A short estimate of your level and where you are strongest."
+    },
+    "spatial": {
+      "name": "Spatial thinking test",
+      "description": "Turn objects in your mind, fold cubes and paper, and picture structures from another side."
+    }
   },
   "legal": { "terms": "Terms of Use", "privacy": "Privacy Policy", "refund": "Refund Policy" }
 }
