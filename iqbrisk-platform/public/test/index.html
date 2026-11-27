@@ -350,7 +350,7 @@ html.quizfit .compact .pick{margin-bottom:8px}
 #coWallets.on{display:grid}
 #coPay{display:none;margin-bottom:12px}
 #coPay.on{display:block}
-#coFields[hidden],#coApple[hidden],#coGoogle[hidden],#coOr[hidden]{display:none!important}
+#coFields[hidden]{display:none!important}
 .mockb{margin:0 0 10px;padding:8px 10px;border-radius:10px;background:#FFF6DB;color:#8A6A00;font-size:12.5px;font-weight:700;text-align:center}
 .errbox{margin:18px 0;padding:16px;border-radius:16px;background:#FFF1F3;border:1px solid #F7C9D2;text-align:center}.errbox p{margin:0 0 4px;color:#9B1C36;font-weight:600}
 .tz{text-align:center}
@@ -793,9 +793,9 @@ offer(){const T=OFFER_TXT,O=OFFER,pct=Math.round((1-O.trialPrice/O.oldPrice)*100
    <div class="coem"><b>${T.emailL}</b><span class="r" id="coem"></span></div>
    <p class="coerr" id="coErr" role="alert"></p>
    <div id="coWallets"></div>
-   <button class="btn paybtn ap applebtn" id="coApple" type="button" hidden aria-label="${T.applyBtn}">${T.payWith} <svg width="17" height="20" viewBox="0 0 24 28" fill="currentColor" aria-hidden="true"><path d="M19.6 14.8c0-3.2 2.6-4.7 2.7-4.8-1.5-2.2-3.8-2.5-4.6-2.5-2-.2-3.8 1.2-4.8 1.2-1 0-2.5-1.1-4.1-1.1-2.1 0-4.1 1.2-5.2 3.1-2.2 3.8-.6 9.5 1.6 12.6 1.1 1.5 2.3 3.2 3.9 3.2 1.6-.1 2.2-1 4.1-1s2.4 1 4.1 1c1.7 0 2.8-1.5 3.8-3.1 1.2-1.7 1.7-3.4 1.7-3.5-.1 0-3.2-1.2-3.2-5.1zM16.5 5.4c.9-1.1 1.5-2.6 1.3-4.1-1.3.1-2.8.9-3.7 1.9-.8.9-1.5 2.5-1.3 3.9 1.4.1 2.8-.7 3.7-1.7z"/></svg> ${T.payWord}</button>
-   <button class="btn paybtn gpb" id="coGoogle" type="button" hidden>${T.payWith} <span class="gp"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.7-2 5-4.4 6.6v5.5h7.1c4.2-3.9 6.5-9.6 6.5-16.1z"/><path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.4l-7.1-5.5c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.5-3.8-12.2-9H4.5v5.7C8.1 41 15.5 46 24 46z"/><path fill="#FBBC05" d="M11.8 28.2c-.4-1.3-.7-2.7-.7-4.2s.3-2.9.7-4.2v-5.7H4.5C3 17.1 2 20.4 2 24s1 6.9 2.5 9.9l7.3-5.7z"/><path fill="#EA4335" d="M24 10.8c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3C34.9 4.2 29.9 2 24 2 15.5 2 8.1 7 4.5 14.1l7.3 5.7c1.7-5.2 6.5-9 12.2-9z"/></svg> ${T.payWord}</span></button>
-   <div class="coor" id="coOr" hidden>${T.orL}</div>
+   <button class="btn paybtn ap applebtn" id="coApple" type="button" aria-label="${T.applyBtn}">${T.payWith} <svg width="17" height="20" viewBox="0 0 24 28" fill="currentColor" aria-hidden="true"><path d="M19.6 14.8c0-3.2 2.6-4.7 2.7-4.8-1.5-2.2-3.8-2.5-4.6-2.5-2-.2-3.8 1.2-4.8 1.2-1 0-2.5-1.1-4.1-1.1-2.1 0-4.1 1.2-5.2 3.1-2.2 3.8-.6 9.5 1.6 12.6 1.1 1.5 2.3 3.2 3.9 3.2 1.6-.1 2.2-1 4.1-1s2.4 1 4.1 1c1.7 0 2.8-1.5 3.8-3.1 1.2-1.7 1.7-3.4 1.7-3.5-.1 0-3.2-1.2-3.2-5.1zM16.5 5.4c.9-1.1 1.5-2.6 1.3-4.1-1.3.1-2.8.9-3.7 1.9-.8.9-1.5 2.5-1.3 3.9 1.4.1 2.8-.7 3.7-1.7z"/></svg> ${T.payWord}</button>
+   <button class="btn paybtn gpb" id="coGoogle" type="button">${T.payWith} <span class="gp"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.7-2 5-4.4 6.6v5.5h7.1c4.2-3.9 6.5-9.6 6.5-16.1z"/><path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.4l-7.1-5.5c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.5-3.8-12.2-9H4.5v5.7C8.1 41 15.5 46 24 46z"/><path fill="#FBBC05" d="M11.8 28.2c-.4-1.3-.7-2.7-.7-4.2s.3-2.9.7-4.2v-5.7H4.5C3 17.1 2 20.4 2 24s1 6.9 2.5 9.9l7.3-5.7z"/><path fill="#EA4335" d="M24 10.8c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3C34.9 4.2 29.9 2 24 2 15.5 2 8.1 7 4.5 14.1l7.3 5.7c1.7-5.2 6.5-9 12.2-9z"/></svg> ${T.payWord}</span></button>
+   <div class="coor" id="coOr">${T.orL}</div>
    <div class="cocard" id="cocard"><button type="button"><svg width="30" height="22" viewBox="0 0 30 22"><rect width="30" height="22" rx="4" fill="#6D3DF2"/><rect y="5" width="30" height="4" fill="#3E1FB5"/><rect x="4" y="14" width="10" height="3" rx="1.5" fill="#fff" opacity=".8"/></svg>${T.payCard}<i></i></button><div class="pmb"><div class="cform" id="coFields" aria-label="${CHROME.cardForm}"><div class="cf full" id="card-number"><span>${T.cn}</span><svg width="22" height="16" viewBox="0 0 22 16" fill="none" stroke="#B7B0CC" stroke-width="1.6"><rect x="1" y="1" width="20" height="14" rx="2.5"/><path d="M1 5.5h20"/></svg></div><div class="cf" id="card-expiry"><span>${T.ce}</span></div><div class="cf" id="card-cvc"><span>${T.cc}</span></div></div><div id="coPay"></div><p class="coerr" id="coFieldErr" role="alert"></p><button class="btn" id="coCardPay" type="button">${fill(T.cardPay,{tp:money(O.trialPrice)})}</button><p class="ssl">${T.ssl}</p></div></div>
    <button class="btn" id="coDevPay" type="button" style="display:none;background:#fff;color:#17142B;box-shadow:none;border:1.5px solid #D9D4E8">${CHROME.continueNoPay}</button>
    <p class="terms4">${fill(T.disc2,{t:LEGAL.terms,r:LEGAL.refund,d:O.trialDays,tp:money(O.trialPrice),mp:money(O.monthly),sup:LEGAL.email,date:new Date(Date.now()+O.trialDays*864e5).toLocaleDateString(T.locale,{year:'numeric',month:'long',day:'numeric'})})}</p>
@@ -935,9 +935,12 @@ function bind(s){
     let stripeCheckout=null,sessionEmail='',handoffUrl='',redirectUrl='',starting=null,pendingEmail='',paying=false,payMounted=false,gen=0;
     const currentEmail=()=>{const editing=ce.querySelector('#em4');return (editing?editing.value:st.email||'').trim()};
     function loadStripeJs(){if(window.Stripe)return Promise.resolve();return new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://js.stripe.com/clover/stripe.js';s.onload=()=>res();s.onerror=()=>rej(new Error('stripe'));document.head.appendChild(s)})}
+    function walletChoice(){const ua=navigator.userAgent||'';const iOS=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);const android=/Android/i.test(ua);
+      if(iOS&&!android)return{applePay:'always',googlePay:'never'};if(android)return{applePay:'never',googlePay:'always'};return{applePay:'always',googlePay:'always'}}
+    function applyWalletPlaceholders(){const m=walletChoice();app.querySelector('#coApple').hidden=m.applePay==='never';app.querySelector('#coGoogle').hidden=m.googlePay==='never';app.querySelector('#coOr').hidden=m.applePay==='never'&&m.googlePay==='never'}
     function clearStripe(){if(stripeCheckout&&stripeCheckout.destroy){try{stripeCheckout.destroy()}catch(e){}}stripeCheckout=null;payMounted=false;handoffUrl='';redirectUrl='';
       const w=app.querySelector('#coWallets'),p=app.querySelector('#coPay');w.classList.remove('on');w.innerHTML='';p.classList.remove('on');p.innerHTML='';
-      app.querySelector('#coApple').hidden=true;app.querySelector('#coGoogle').hidden=true;app.querySelector('#coOr').hidden=true;app.querySelector('#coFields').hidden=false}
+      applyWalletPlaceholders();app.querySelector('#coFields').hidden=false}
     // Card fields only. The quiz already has the email, so Stripe's optional contact block (email, mobile, name) stays hidden. Address fields appear only when the card network requires them.
     // Customers see the decline itself. Stripe's test-card note, step name, and error code stay in the console.
     function payErrorParts(err){
@@ -961,10 +964,10 @@ function bind(s){
       el.on('change',ev=>{const field=app.querySelector('#coFieldErr');if(!field)return;const parts=ev&&ev.error?payErrorParts(ev.error):null;field.textContent=parts&&/incomplete|is invalid|in the past/i.test(parts.message)?parts.message:''});
       el.mount('#coPay');payMounted=true;app.querySelector('#coPay').classList.add('on')}
     function showCardFields(){app.querySelector('#cocard').classList.add('open');requestAnimationFrame(()=>requestAnimationFrame(mountPay))}
-    function mountWallets(){const w=app.querySelector('#coWallets'),or=app.querySelector('#coOr');try{let ex;try{ex=stripeCheckout.createExpressCheckoutElement({buttonHeight:55,paymentMethods:{applePay:'auto',googlePay:'auto',link:'never'}})}catch(e){ex=stripeCheckout.createExpressCheckoutElement()}
-      ex.mount(w);
-      ex.on('ready',ev=>{const m=ev&&ev.availablePaymentMethods;const show=!!(m&&(m.applePay||m.googlePay));w.classList.toggle('on',show);or.hidden=!show});
-      ex.on('confirm',event=>confirmPay(event))}catch(e){showPayError('wallets',e);w.classList.remove('on');or.hidden=true}}
+    function mountWallets(){const w=app.querySelector('#coWallets');try{let ex;try{ex=stripeCheckout.createExpressCheckoutElement({buttonHeight:55,paymentMethods:Object.assign({link:'never'},walletChoice())})}catch(e){ex=stripeCheckout.createExpressCheckoutElement()}
+      ex.mount(w);w.classList.add('on');
+      ex.on('ready',ev=>{const m=ev&&ev.availablePaymentMethods;if(m&&!m.applePay&&!m.googlePay){w.classList.remove('on');app.querySelector('#coOr').hidden=true}});
+      ex.on('confirm',event=>confirmPay(event))}catch(e){showPayError('wallets',e);w.classList.remove('on');app.querySelector('#coOr').hidden=true}}
     async function confirmPay(expressEvent){if(paying||!stripeCheckout)return;if(!payMounted&&!expressEvent)mountPay();
       paying=true;cardBtn.disabled=true;cardBtn.textContent=CT.wait;er.textContent='';const fieldErr=app.querySelector('#coFieldErr');if(fieldErr)fieldErr.textContent='';
       try{if(!expressEvent)await payReady;
