@@ -52,7 +52,7 @@ export default async function FunnelPage({ searchParams }: { searchParams: Promi
     <main className="mx-auto max-w-3xl px-5 py-10">
       <h1 className="text-2xl font-extrabold">Quiz funnel</h1>
       <p className="mt-2 text-sm text-muted">
-        People who reached each step. Continued is the share of the first step, and the bar shows that same share. Dropped is how many of the previous step did not reach this one. Bought the trial and Bought the upsell count completed payments. Logged into the dashboard is the last step.
+        People who reached each step. Continued is the share of the first step, and the bar shows that same share. Bought the trial and Bought the upsell count completed payments. Logged into the dashboard is the last step.
       </p>
       <nav className="mt-4 flex gap-4 text-sm">
         {RANGES.map((item) => (
@@ -65,10 +65,9 @@ export default async function FunnelPage({ searchParams }: { searchParams: Promi
         <table className="w-full table-fixed text-left text-sm">
           <thead className="text-muted">
             <tr>
-              <th className="w-[52%] px-4 py-3 font-semibold">Step</th>
+              <th className="w-[68%] px-4 py-3 font-semibold">Step</th>
               <th className="px-4 py-3 text-right font-semibold">Reached</th>
               <th className="px-4 py-3 text-right font-semibold">Continued</th>
-              <th className="px-4 py-3 text-right font-semibold">Dropped</th>
             </tr>
           </thead>
           <tbody>
@@ -88,7 +87,6 @@ export default async function FunnelPage({ searchParams }: { searchParams: Promi
                   </td>
                   <td className="px-4 py-2.5 text-right tabular-nums">{row.people}</td>
                   <td className="px-4 py-2.5 text-right tabular-nums">{continuedLabel(row.continued)}</td>
-                  <td className="px-4 py-2.5 text-right tabular-nums">{row.dropped === null ? "—" : row.dropped}</td>
                 </tr>
               );
             })}
