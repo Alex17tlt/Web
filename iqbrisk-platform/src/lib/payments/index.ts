@@ -20,6 +20,9 @@ export type VerifiedPayment =
 /** `priceCents` is what the member pays each month for `months`, then the regular price resumes. */
 export type RetentionOffer = { priceCents: number; months: number };
 
+/** How the customer paid. A typed card has no wallet. */
+export type PayKind = "apple" | "google" | "card";
+
 /** Card label, invoice number, and statement text for a receipt inside a customer email. */
 export type PaymentSummary = {
   card: string | null;
@@ -48,6 +51,8 @@ export interface PaymentProvider {
   /** One-click charge of the card saved during the subscription checkout. */
   chargeSavedPaymentMethod(input: SavedChargeInput): Promise<SavedCharge>;
   verifyCheckout(checkout: Checkout): Promise<VerifiedPayment>;
+  /** Wallet that paid this checkout. Null when the provider has nothing to read. Never throws. */
+  paymentMethodKind(checkout: Checkout): Promise<PayKind | null>;
   /** Best-effort receipt details. Never throws; missing fields come back empty. */
   paymentSummary(checkout: Checkout): Promise<PaymentSummary>;
   cancelAtPeriodEnd(providerSubscriptionId: string): Promise<void>;

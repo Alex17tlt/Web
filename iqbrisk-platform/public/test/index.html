@@ -901,7 +901,7 @@ function bind(s){
     function drawCoEm(){ce.innerHTML=`<span>${st.email||''}</span><button class="edb" type="button" id="coEd" aria-label="${T2.edit}">${PEN}</button>`;ce.querySelector('#coEd').onclick=()=>{er.textContent='';ce.innerHTML=`<span class="edf"><input id="em4" type="text" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" value="${st.email}" aria-label="${CHROME.email}"><button type="button" id="emOk2">${T2.saveBtn}</button></span>`;const i=ce.querySelector('#em4');i.focus();
       const ok=()=>{const v=i.value.trim();if(!emailOk(v)){i.style.borderColor='#D93A5B';er.textContent=T2.bad;return}const prev=st.email;st.email=v.replace(/[<>&"]/g,'');save();er.textContent='';drawCoEm();if(st.email!==prev)ensureSession()};
       ce.querySelector('#emOk2').onclick=ok;i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();ok()}}};}
-    let checkoutTracked=false;
+    let checkoutTracked=false,cardClickTracked=false;
     const openCo=()=>{cov.classList.add('on');document.body.style.overflow='hidden';drawCoEm();if(!checkoutTracked){checkoutTracked=true;fbMatch(st.email);fbTrack('InitiateCheckout',{value:OFFER.trialPrice,currency:CUR,content_name:'IQ trial'});reach('checkout')}ensureSession()},closeCo=()=>{cov.classList.remove('on');document.body.style.overflow=''};
     ['#getnow','#getnow3'].forEach(q=>app.querySelector(q).onclick=openCo); app.querySelector('#offbtn').onclick=go2('.price');
     app.querySelector('#cox').onclick=closeCo; cov.onclick=e=>{if(e.target===cov)closeCo()}; const esc=e=>{if(e.key==='Escape')closeCo()};document.addEventListener('keydown',esc);timers.push({c:()=>{document.removeEventListener('keydown',esc);document.body.style.overflow=''}});
@@ -937,10 +937,11 @@ function bind(s){
       el.on('loaderror',ev=>showPayError('element',ev&&(ev.error||ev)));
       el.on('change',ev=>{const field=app.querySelector('#coFieldErr');if(!field)return;const parts=ev&&ev.error?payErrorParts(ev.error):null;field.textContent=parts&&/incomplete|is invalid|in the past/i.test(parts.message)?parts.message:''});
       el.mount('#coPay');payMounted=true;app.querySelector('#coPay').classList.add('on')}
-    function showCardFields(){app.querySelector('#cocard').classList.add('open');requestAnimationFrame(()=>requestAnimationFrame(mountPay))}
+    function showCardFields(){app.querySelector('#cocard').classList.add('open');if(!cardClickTracked){cardClickTracked=true;reach('pay_click_card')}requestAnimationFrame(()=>requestAnimationFrame(mountPay))}
     function mountWallets(){const w=app.querySelector('#coWallets'),or=app.querySelector('#coOr');try{let ex;try{ex=stripeCheckout.createExpressCheckoutElement({buttonHeight:55,paymentMethods:Object.assign({link:'never'},walletChoice())})}catch(e){ex=stripeCheckout.createExpressCheckoutElement()}
       ex.mount(w);w.classList.add('on');or.hidden=false;
       ex.on('ready',ev=>{const m=ev&&ev.availablePaymentMethods;if(m&&!m.applePay&&!m.googlePay){w.classList.remove('on');or.hidden=true}});
+      ex.on('click',ev=>{try{const t=ev&&ev.expressPaymentType;if(t==='apple_pay')reach('pay_click_apple');else if(t==='google_pay')reach('pay_click_google')}catch(e){}if(ev&&typeof ev.resolve==='function')ev.resolve()});
       ex.on('confirm',event=>confirmPay(event))}catch(e){showPayError('wallets',e);w.classList.remove('on');or.hidden=true}}
     async function confirmPay(expressEvent){if(paying||!stripeCheckout)return;if(!payMounted&&!expressEvent)mountPay();
       paying=true;cardBtn.disabled=true;cardBtn.textContent=CT.wait;er.textContent='';const fieldErr=app.querySelector('#coFieldErr');if(fieldErr)fieldErr.textContent='';

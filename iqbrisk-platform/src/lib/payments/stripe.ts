@@ -3,7 +3,7 @@ import { translatorFor } from "@/i18n/translator";
 import { config, offerFor } from "@/lib/config";
 import { majorAmount } from "@/lib/format";
 import type { Checkout } from "@/db/schema";
-import type { PaymentProvider, PaymentSummary, SavedCharge, SavedChargeInput, VerifiedPayment } from "./index";
+import type { PayKind, PaymentProvider, PaymentSummary, SavedCharge, SavedChargeInput, VerifiedPayment } from "./index";
 
 let client: Stripe | null = null;
 
@@ -409,6 +409,78 @@ async function reportSummary(checkout: Checkout): Promise<PaymentSummary> {
   return { ...fallback, invoiceId };
 }
 
+type WalletCard = { brand?: string | null; last4?: string | null; wallet?: { type?: string | null } | null } | null | undefined;
+
+function payKindFromCard(card: WalletCard): PayKind | null {
+  if (!card) return null;
+  const wallet = card.wallet?.type;
+  if (wallet === "apple_pay") return "apple";
+  if (wallet === "google_pay") return "google";
+  if (wallet) return null;
+  if (card.brand || card.last4) return "card";
+  return null;
+}
+
+function payKindFromMethod(pm: Stripe.PaymentMethod | string | null | undefined): PayKind | null {
+  if (!pm || typeof pm === "string" || !pm.card) return null;
+  return payKindFromCard(pm.card);
+}
+
+function payKindFromCharge(charge: Stripe.Charge | string | null | undefined): PayKind | null {
+  if (!charge || typeof charge === "string") return null;
+  return payKindFromCard(charge.payment_method_details?.card);
+}
+
+async function kindFromPaymentMethod(pm: Stripe.PaymentMethod | string | null | undefined): Promise<PayKind | null> {
+  if (!pm) return null;
+  if (typeof pm !== "string") return payKindFromMethod(pm);
+  const loaded = await stripe().paymentMethods.retrieve(pm);
+  return payKindFromMethod(loaded);
+}
+
+async function kindFromExpandedIntent(pi: Stripe.PaymentIntent): Promise<PayKind | null> {
+  const direct = payKindFromMethod(pi.payment_method) ?? payKindFromCharge(pi.latest_charge);
+  if (direct) return direct;
+  return kindFromPaymentMethod(typeof pi.payment_method === "string" ? pi.payment_method : null);
+}
+
+async function kindFromIntent(paymentIntentId: string): Promise<PayKind | null> {
+  const pi = await stripe().paymentIntents.retrieve(paymentIntentId, { expand: ["payment_method", "latest_charge"] });
+  return kindFromExpandedIntent(pi);
+}
+
+async function kindFromSubscriptionSession(sessionId: string): Promise<PayKind | null> {
+  const session = await stripe().checkout.sessions.retrieve(sessionId, {
+    expand: ["subscription.default_payment_method", "payment_intent.payment_method", "payment_intent.latest_charge"],
+  });
+  const sub = session.subscription;
+  const pm = sub && typeof sub !== "string" ? sub.default_payment_method : null;
+  const fromSub = await kindFromPaymentMethod(pm);
+  if (fromSub) return fromSub;
+  const pi = session.payment_intent;
+  if (typeof pi === "string") return kindFromIntent(pi);
+  if (pi && typeof pi !== "string") return kindFromExpandedIntent(pi);
+  return null;
+}
+
+async function kindFromReport(checkout: Checkout): Promise<PayKind | null> {
+  const ref = checkout.providerRef;
+  if (!ref) return null;
+  if (ref.startsWith("pi_")) return kindFromIntent(ref);
+  if (ref.startsWith("in_")) {
+    const invoice = await stripe().invoices.retrieve(ref, { expand: ["payments.data.payment.payment_intent"] });
+    const piId = invoicePaymentIntentId(invoice);
+    return piId ? kindFromIntent(piId) : null;
+  }
+  const session = await stripe().checkout.sessions.retrieve(ref, {
+    expand: ["payment_intent.payment_method", "payment_intent.latest_charge"],
+  });
+  const pi = session.payment_intent;
+  if (typeof pi === "string") return kindFromIntent(pi);
+  if (pi && typeof pi !== "string") return kindFromExpandedIntent(pi);
+  return null;
+}
+
 export const stripeProvider: PaymentProvider = {
   name: "stripe",
 
@@ -528,6 +600,16 @@ export const stripeProvider: PaymentProvider = {
       flow_data: { type: "payment_method_update" },
     });
     return portal.url;
+  },
+
+  async paymentMethodKind(checkout) {
+    try {
+      if (!checkout.providerRef) return null;
+      return checkout.kind === "report" ? await kindFromReport(checkout) : await kindFromSubscriptionSession(checkout.providerRef);
+    } catch (err) {
+      console.error("[stripe] payment method kind failed", err);
+      return null;
+    }
   },
 
   async paymentSummary(checkout) {

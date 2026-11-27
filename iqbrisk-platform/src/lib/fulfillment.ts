@@ -1,6 +1,6 @@
 import { eq } from "drizzle-orm";
 import { db } from "@/db";
-import { checkouts, quizAttempts, reportPurchases, subscriptions, users } from "@/db/schema";
+import { checkouts, quizAttempts, reportPurchases, subscriptions, users, type Checkout } from "@/db/schema";
 import { defaultAvatarFor, defaultUsernameFor } from "@/lib/avatars";
 import { sendPackEmail, sendWelcomeEmail } from "@/lib/email";
 import { readBrainBoosterPack, PACK_FILENAME } from "@/lib/pack";
@@ -71,7 +71,7 @@ export async function fulfillCheckout(checkoutId: string): Promise<FulfillResult
   });
 
   if (outcome.isNew) {
-    recordPaidStep(checkout.funnelSessionId, "trial");
+    await recordPaidStep(checkout, "trial");
     const user = db.select().from(users).where(eq(users.id, outcome.userId)).get()!;
     const paidCheckout = db.select().from(checkouts).where(eq(checkouts.id, checkoutId)).get()!;
     try {
@@ -122,7 +122,7 @@ async function fulfillReport(checkoutId: string): Promise<FulfillResult> {
   });
 
   if (fulfilledNow) {
-    recordPaidStep(checkout.funnelSessionId, "upsell");
+    await recordPaidStep(checkout, "upsell");
     const user = db.select().from(users).where(eq(users.id, userId)).get();
     const paidCheckout = db.select().from(checkouts).where(eq(checkouts.id, checkoutId)).get();
     if (user && paidCheckout) {
@@ -140,10 +140,13 @@ async function fulfillReport(checkoutId: string): Promise<FulfillResult> {
 }
 
 /** A failed analytics write must not undo a payment that already succeeded. */
-function recordPaidStep(sessionId: string | null, step: "trial" | "upsell") {
+async function recordPaidStep(checkout: Checkout, step: "trial" | "upsell") {
+  const sessionId = checkout.funnelSessionId;
   if (!sessionId) return;
   try {
     recordFunnelStep(sessionId, step);
+    const kind = await getPaymentProvider(checkout.provider).paymentMethodKind(checkout);
+    if (kind) recordFunnelStep(sessionId, `${step}_${kind}`);
   } catch (err) {
     console.error("[fulfillment] funnel step failed", err);
   }

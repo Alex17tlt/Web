@@ -60,6 +60,22 @@ export const FUNNEL_STEPS: { id: string; label: string }[] = (() => {
 const STEP = /^[a-z0-9_-]{1,40}$/;
 const SESSION = /^[A-Za-z0-9-]{8,80}$/;
 
+const PAY_METHODS = [
+  { id: "apple", label: "Apple Pay" },
+  { id: "google", label: "Google Pay" },
+  { id: "card", label: "Card" },
+] as const;
+
+function stepCounts(since: Date | null) {
+  const query = db.select({ step: funnelEvents.step, people: count() }).from(funnelEvents);
+  const counts = (since ? query.where(gte(funnelEvents.createdAt, since)) : query).groupBy(funnelEvents.step).all();
+  return new Map(counts.map((row) => [row.step, row.people]));
+}
+
+function shareOf(people: number, baseline: number): number | null {
+  return baseline === 0 ? null : (people / baseline) * 100;
+}
+
 export function funnelSessionOk(sessionId: string) {
   return SESSION.test(sessionId);
 }
@@ -84,29 +100,64 @@ export type FunnelRow = {
   continued: number | null;
 };
 
+/** Current quiz order only. A question taken out of `order` is not listed, even if older visits stored it. */
 export function funnelReport(since: Date | null): FunnelRow[] {
-  const query = db.select({ step: funnelEvents.step, people: count() }).from(funnelEvents);
-  const counts = (since ? query.where(gte(funnelEvents.createdAt, since)) : query).groupBy(funnelEvents.step).all();
-  const byStep = new Map(counts.map((row) => [row.step, row.people]));
-
-  const known = new Set(FUNNEL_STEPS.map((step) => step.id));
-  const ordered = [
-    ...FUNNEL_STEPS.map((step) => ({ id: step.id, label: step.label })),
-    ...counts
-      .map((row) => row.step)
-      .filter((step) => !known.has(step))
-      .sort()
-      .map((step) => ({ id: step, label: step })),
-  ];
-
-  const baseline = ordered.length ? (byStep.get(ordered[0].id) ?? 0) : 0;
-  return ordered.map((step) => {
+  const byStep = stepCounts(since);
+  const baseline = FUNNEL_STEPS.length ? (byStep.get(FUNNEL_STEPS[0].id) ?? 0) : 0;
+  return FUNNEL_STEPS.map((step) => {
     const people = byStep.get(step.id) ?? 0;
     return {
       id: step.id,
       label: step.label,
       people,
-      continued: baseline === 0 ? null : (people / baseline) * 100,
+      continued: shareOf(people, baseline),
     };
   });
+}
+
+export type PaymentMethodGroup = {
+  id: string;
+  title: string;
+  note: string;
+  rows: FunnelRow[];
+};
+
+function methodRows(prefix: string, byStep: Map<string, number>, baseline: number, withGap: boolean): FunnelRow[] {
+  const rows = PAY_METHODS.map((method) => {
+    const people = byStep.get(`${prefix}_${method.id}`) ?? 0;
+    return { id: `${prefix}_${method.id}`, label: method.label, people, continued: shareOf(people, baseline) };
+  });
+  if (!withGap) return rows;
+  const known = rows.reduce((sum, row) => sum + row.people, 0);
+  const missing = baseline - known;
+  if (missing <= 0) return rows;
+  return [...rows, { id: `${prefix}_unrecorded`, label: "Not recorded", people: missing, continued: shareOf(missing, baseline) }];
+}
+
+/** Clicks, then the method Stripe charged for the trial and the upsell. */
+export function paymentMethodReport(since: Date | null): PaymentMethodGroup[] {
+  const byStep = stepCounts(since);
+  const opened = byStep.get("checkout") ?? 0;
+  const trial = byStep.get("trial") ?? 0;
+  const upsell = byStep.get("upsell") ?? 0;
+  return [
+    {
+      id: "clicks",
+      title: "Clicked a method",
+      note: "Share of people who opened payment",
+      rows: methodRows("pay_click", byStep, opened, false),
+    },
+    {
+      id: "trial",
+      title: "Bought the trial with",
+      note: "Share of people who bought the trial",
+      rows: methodRows("trial", byStep, trial, true),
+    },
+    {
+      id: "upsell",
+      title: "Bought the upsell with",
+      note: "Share of people who bought the upsell",
+      rows: methodRows("upsell", byStep, upsell, true),
+    },
+  ];
 }

@@ -48,6 +48,10 @@ export const fakeProvider: PaymentProvider = {
     return returnUrl;
   },
 
+  async paymentMethodKind() {
+    return null;
+  },
+
   async paymentSummary(checkout) {
     return {
       card: "Visa •••• 4242",
