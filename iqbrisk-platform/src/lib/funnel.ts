@@ -122,16 +122,11 @@ export type PaymentMethodGroup = {
   rows: FunnelRow[];
 };
 
-function methodRows(prefix: string, byStep: Map<string, number>, baseline: number, withGap: boolean): FunnelRow[] {
-  const rows = PAY_METHODS.map((method) => {
+function methodRows(prefix: string, byStep: Map<string, number>, baseline: number): FunnelRow[] {
+  return PAY_METHODS.map((method) => {
     const people = byStep.get(`${prefix}_${method.id}`) ?? 0;
     return { id: `${prefix}_${method.id}`, label: method.label, people, continued: shareOf(people, baseline) };
   });
-  if (!withGap) return rows;
-  const known = rows.reduce((sum, row) => sum + row.people, 0);
-  const missing = baseline - known;
-  if (missing <= 0) return rows;
-  return [...rows, { id: `${prefix}_unrecorded`, label: "Not recorded", people: missing, continued: shareOf(missing, baseline) }];
 }
 
 /** Clicks, then the method Stripe charged for the trial and the upsell. */
@@ -145,19 +140,19 @@ export function paymentMethodReport(since: Date | null): PaymentMethodGroup[] {
       id: "clicks",
       title: "Clicked a method",
       note: "Share of people who opened payment",
-      rows: methodRows("pay_click", byStep, opened, false),
+      rows: methodRows("pay_click", byStep, opened),
     },
     {
       id: "trial",
       title: "Bought the trial with",
       note: "Share of people who bought the trial",
-      rows: methodRows("trial", byStep, trial, true),
+      rows: methodRows("trial", byStep, trial),
     },
     {
       id: "upsell",
       title: "Bought the upsell with",
       note: "Share of people who bought the upsell",
-      rows: methodRows("upsell", byStep, upsell, true),
+      rows: methodRows("upsell", byStep, upsell),
     },
   ];
 }

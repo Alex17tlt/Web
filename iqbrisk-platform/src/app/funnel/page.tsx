@@ -114,7 +114,7 @@ export default async function FunnelPage({ searchParams }: { searchParams: Promi
       </div>
       <h2 className="mt-10 text-xl font-extrabold">Payment methods</h2>
       <p className="mt-2 text-sm text-muted">
-        Clicked a method counts the button press, including people who left without paying. Bought the trial with and Bought the upsell with are the method Stripe charged. Not recorded is older payments, and charges where the method could not be read.
+        Clicked a method counts the button press, including people who left without paying. Bought the trial with and Bought the upsell with are the method Stripe charged.
       </p>
       <div className="card mt-6 overflow-x-auto">
         <table className="w-full table-fixed text-left text-sm">
