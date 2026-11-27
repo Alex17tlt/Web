@@ -45,6 +45,9 @@ h1{font-size:clamp(24px,6.4vw,30px);line-height:1.12;letter-spacing:-.02em;text-
 h1 em{font-style:normal;color:var(--p)}
 .sub{text-align:center;color:var(--mut);margin:0 0 18px;text-wrap:balance}
 .vis{margin:0 auto 18px;display:grid;place-items:center}
+.sqband{position:relative;width:min(358px,100%);aspect-ratio:358/210;border-radius:22px;background:linear-gradient(90deg,#1E1D26 0%,#5A5560 35%,#B9B2AA 70%,#F4EEE6 100%);box-shadow:0 12px 28px rgba(23,20,43,.16)}
+.sqband i{position:absolute;top:29%;width:24.6%;aspect-ratio:1;border-radius:12px;background:#8E8882}
+.sqband i:first-child{left:10%}.sqband i:last-child{right:10%}
 .plate{width:min(250px,64vw);aspect-ratio:1;border-radius:50%;box-shadow:0 10px 30px rgba(109,61,242,.18)}
 .cardsvg{width:100%;border-radius:18px;display:block;box-shadow:0 10px 30px rgba(109,61,242,.15)}
 .seq{width:100%;background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:34px 12px;text-align:center;font-size:clamp(26px,8vw,36px);font-weight:800;letter-spacing:.04em}
@@ -536,6 +539,7 @@ function rnd(seed){let s=0;for(const c of String(seed))s=(s*31+c.charCodeAt(0))>
 
 function visual(v){
   if(!v)return '';
+  if(v.k==='squares')return `<div class="vis"><div class="sqband" role="img" aria-label="A band fading from dark to light with a grey square on each end"><i></i><i></i></div></div>`;
   if(v.k==='plate')return `<div class="vis"><canvas class="plate" data-val="${v.val}" data-anim="${v.anim?1:0}" data-easy="${v.easy?1:0}" role="img" aria-label="Dot plate with a hidden number"></canvas></div>`;
   if(v.k==='hidden'){const n=v.chars.length,r=rnd(v.chars.join('')),op=v.hard?.085:.14;
     // hard: fainter characters + faint distracting strokes
@@ -705,7 +709,7 @@ const optHTML=(o,big)=>o.startsWith('T:')?(([x,y,m])=>`<svg width="62" height="6
 /* ===== SCREEN RENDERERS ===== */
 const R={
 quiz(s){
-  const n=QUIZ.indexOf(s)+1, big=s.bigOpts||(s.v&&s.v.k==='shapeseq'), cls=(s.c1?'c1':s.c2?'txt':(s.opts.length===6||s.opts.length===3&&!s.c1?'c3':''))+(big?' big':'');
+  const n=QUIZ.indexOf(s)+1, big=s.bigOpts||(s.v&&s.v.k==='shapeseq'), cls=(s.c1?'c1':s.c3?'c3':s.c2?'':(s.opts.length===6||s.opts.length===3?'c3':''))+(s.c2?' txt':'')+(big?' big':'');
   return `${s.intro?'':`<div class="qn">${fill(CHROME.qCounter,{n:n,total:QUIZ.length})}</div>`}<h1>${s.title}</h1><p class="sub">${s.sub}</p>${visual(s.v)}
   <p class="pick">${CHROME.pick}</p><div class="opts ${cls}">${s.opts.map((o,i)=>`<button class="opt${st.ans[s.id]===i?' sel':''}" data-i="${i}">${optHTML(o,big)}</button>`).join('')}</div>`;
 },

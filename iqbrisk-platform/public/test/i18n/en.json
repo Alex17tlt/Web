@@ -100,8 +100,9 @@
   },
   "questions": {
     "q01": {
-      "title": "Can you see the <em>right number</em>?",
-      "sub": "See how you measure up against others"
+      "title": "Which square is <em>darker</em>?",
+      "sub": "Take a close look before you answer",
+      "options": { "a": "Left", "b": "Right", "c": "Same" }
     },
     "q02": {
       "title": "How many <em>triangles</em> can you find?",

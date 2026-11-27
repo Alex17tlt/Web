@@ -100,8 +100,9 @@
   },
   "questions": {
     "q01": {
-      "title": "¿Ves el <em>número correcto</em>?",
-      "sub": "Mira cómo te comparas con los demás"
+      "title": "¿Qué cuadrado es <em>más oscuro</em>?",
+      "sub": "Míralo de cerca antes de responder",
+      "options": { "a": "Izquierda", "b": "Derecha", "c": "Igual" }
     },
     "q02": {
       "title": "¿Cuántos <em>triángulos</em> encuentras?",

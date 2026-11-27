@@ -100,8 +100,9 @@
   },
   "questions": {
     "q01": {
-      "title": "Vedi il <em>numero giusto</em>?",
-      "sub": "Guarda come ti confronti con gli altri"
+      "title": "Quale quadrato è <em>più scuro</em>?",
+      "sub": "Osserva bene prima di rispondere",
+      "options": { "a": "Sinistra", "b": "Destra", "c": "Uguale" }
     },
     "q02": {
       "title": "Quanti <em>triangoli</em> trovi?",

@@ -100,8 +100,9 @@
   },
   "questions": {
     "q01": {
-      "title": "Voyez-vous le <em>bon nombre</em> ?",
-      "sub": "Voyez comment vous vous situez par rapport aux autres"
+      "title": "Quel carré est <em>plus foncé</em> ?",
+      "sub": "Regardez bien avant de répondre",
+      "options": { "a": "Gauche", "b": "Droite", "c": "Pareil" }
     },
     "q02": {
       "title": "Combien de <em>triangles</em> trouvez-vous ?",

@@ -100,8 +100,9 @@
   },
   "questions": {
     "q01": {
-      "title": "Siehst du die <em>richtige Zahl</em>?",
-      "sub": "Sieh, wie du im Vergleich zu anderen liegst"
+      "title": "Welches Quadrat ist <em>dunkler</em>?",
+      "sub": "Schau genau hin, bevor du antwortest",
+      "options": { "a": "Links", "b": "Rechts", "c": "Gleich" }
     },
     "q02": {
       "title": "Wie viele <em>Dreiecke</em> findest du?",
