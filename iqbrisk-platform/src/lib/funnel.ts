@@ -1,4 +1,4 @@
-import { count, gte } from "drizzle-orm";
+import { and, count, gte, lt } from "drizzle-orm";
 import { db } from "@/db";
 import { funnelEvents } from "@/db/schema";
 import quizFile from "../../content/quiz.json";
@@ -66,9 +66,13 @@ const PAY_METHODS = [
   { id: "card", label: "Card" },
 ] as const;
 
-function stepCounts(since: Date | null) {
+function stepCounts(since: Date | null, until: Date | null) {
   const query = db.select({ step: funnelEvents.step, people: count() }).from(funnelEvents);
-  const counts = (since ? query.where(gte(funnelEvents.createdAt, since)) : query).groupBy(funnelEvents.step).all();
+  const bounds = [
+    since ? gte(funnelEvents.createdAt, since) : null,
+    until ? lt(funnelEvents.createdAt, until) : null,
+  ].filter((bound) => bound !== null);
+  const counts = (bounds.length ? query.where(and(...bounds)) : query).groupBy(funnelEvents.step).all();
   return new Map(counts.map((row) => [row.step, row.people]));
 }
 
@@ -101,8 +105,8 @@ export type FunnelRow = {
 };
 
 /** Current quiz order only. A question taken out of `order` is not listed, even if older visits stored it. */
-export function funnelReport(since: Date | null): FunnelRow[] {
-  const byStep = stepCounts(since);
+export function funnelReport(since: Date | null, until: Date | null = null): FunnelRow[] {
+  const byStep = stepCounts(since, until);
   const baseline = FUNNEL_STEPS.length ? (byStep.get(FUNNEL_STEPS[0].id) ?? 0) : 0;
   return FUNNEL_STEPS.map((step) => {
     const people = byStep.get(step.id) ?? 0;
@@ -130,8 +134,8 @@ function methodRows(prefix: string, byStep: Map<string, number>, baseline: numbe
 }
 
 /** Clicks, then the method Stripe charged for the trial and the upsell. */
-export function paymentMethodReport(since: Date | null): PaymentMethodGroup[] {
-  const byStep = stepCounts(since);
+export function paymentMethodReport(since: Date | null, until: Date | null = null): PaymentMethodGroup[] {
+  const byStep = stepCounts(since, until);
   const opened = byStep.get("checkout") ?? 0;
   const trial = byStep.get("trial") ?? 0;
   const upsell = byStep.get("upsell") ?? 0;

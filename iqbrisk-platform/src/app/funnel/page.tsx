@@ -14,6 +14,31 @@ function rangeOf(value: string | undefined): Range {
   return value === "7" || value === "30" ? value : "all";
 }
 
+const DAY = /^(\d{4})-(\d{2})-(\d{2})$/;
+
+/** Midnight UTC of a real calendar day. Invalid dates are ignored. */
+function utcDay(value: string | undefined): Date | null {
+  if (!value) return null;
+  const match = DAY.exec(value);
+  if (!match) return null;
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  const date = new Date(Date.UTC(year, month - 1, day));
+  if (date.getUTCFullYear() !== year || date.getUTCMonth() !== month - 1 || date.getUTCDate() !== day) return null;
+  return date;
+}
+
+function dayKey(date: Date) {
+  const month = String(date.getUTCMonth() + 1).padStart(2, "0");
+  const day = String(date.getUTCDate()).padStart(2, "0");
+  return `${date.getUTCFullYear()}-${month}-${day}`;
+}
+
+function nextUtcDay(date: Date) {
+  return new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate() + 1));
+}
+
 /** Share of the comparison step. Sub-1% stays visible instead of rounding to 0%. */
 function continuedLabel(value: number | null) {
   if (value === null) return "—";
@@ -57,7 +82,7 @@ function PaymentGroups({ groups }: { groups: PaymentMethodGroup[] }) {
   ));
 }
 
-export default async function FunnelPage({ searchParams }: { searchParams: Promise<{ range?: string; error?: string }> }) {
+export default async function FunnelPage({ searchParams }: { searchParams: Promise<{ range?: string; error?: string; from?: string; to?: string }> }) {
   const sp = await searchParams;
   if (!(await hasFunnelAccess())) {
     return (
@@ -80,10 +105,14 @@ export default async function FunnelPage({ searchParams }: { searchParams: Promi
     );
   }
 
-  const range = rangeOf(sp.range);
-  const since = range === "all" ? null : new Date(Date.now() - Number(range) * 86_400_000);
-  const rows = funnelReport(since);
-  const methods = paymentMethodReport(since);
+  const fromDay = utcDay(sp.from);
+  const toDay = utcDay(sp.to);
+  const custom = fromDay && toDay ? (fromDay.getTime() <= toDay.getTime() ? { from: fromDay, to: toDay } : { from: toDay, to: fromDay }) : null;
+  const range = custom ? null : rangeOf(sp.range);
+  const since = custom ? custom.from : range === "all" ? null : new Date(Date.now() - Number(range) * 86_400_000);
+  const until = custom ? nextUtcDay(custom.to) : null;
+  const rows = funnelReport(since, until);
+  const methods = paymentMethodReport(since, until);
 
   return (
     <main className="mx-auto max-w-3xl px-5 py-10">
@@ -98,6 +127,18 @@ export default async function FunnelPage({ searchParams }: { searchParams: Promi
           </a>
         ))}
       </nav>
+      <form action="/funnel" className="mt-4 flex flex-wrap items-end gap-3 text-sm">
+        <label className="flex flex-col gap-1 text-muted">
+          From
+          <input type="date" name="from" defaultValue={custom ? dayKey(custom.from) : ""} className="rounded-xl border border-line bg-white px-3 py-2 text-ink" />
+        </label>
+        <label className="flex flex-col gap-1 text-muted">
+          To
+          <input type="date" name="to" defaultValue={custom ? dayKey(custom.to) : ""} className="rounded-xl border border-line bg-white px-3 py-2 text-ink" />
+        </label>
+        <button className="btn btn-primary">Show</button>
+      </form>
+      <p className="mt-2 text-xs text-muted">Days run from midnight to midnight UTC. The same date in both fields is that one day.</p>
       <div className="card mt-6 overflow-x-auto">
         <table className="w-full table-fixed text-left text-sm">
           <thead className="text-muted">
