@@ -43,8 +43,7 @@
   "screens": {
     "mword": {
       "title": "Remember this <em>word</em>",
-      "sub": "You'll need it later",
-      "word": "STATION"
+      "sub": "You'll need it later"
     },
     "mnum1": {
       "title": "Remember the <em>numbers</em>",
@@ -244,15 +243,7 @@
     },
     "q33": {
       "title": "Which <em>word</em> did we ask you to remember?",
-      "sub": "From memory",
-      "options": {
-        "a": "Mushroom",
-        "b": "Horse",
-        "c": "Riding",
-        "d": "Station",
-        "e": "Door",
-        "f": "Computer"
-      }
+      "sub": "From memory"
     },
     "q34": {
       "title": "What is the <em>angle</em>?",

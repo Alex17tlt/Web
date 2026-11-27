@@ -1,8 +1,33 @@
-import answerKeyJson from "../../content/answer-key.json";
+import quizFile from "../../content/quiz.json";
 import { DOMAINS, type Answer, type Domain, type DomainScores } from "./types";
 
 type AnswerKey = Record<string, { correct: string; domain: Domain }>;
-const ANSWER_KEY = answerKeyJson as unknown as AnswerKey;
+
+type QuizQuestion = { id: string; correct?: string; domain?: string; options?: { id: string }[] };
+type QuizFile = { order?: string[]; questions?: QuizQuestion[] };
+const QUIZ_FILE = quizFile as QuizFile;
+const DOMAIN_SET = new Set<string>(DOMAINS);
+
+/** Correct answers for questions still listed in content/quiz.json `order`. */
+function answerKeyFromQuiz(file: QuizFile = QUIZ_FILE): AnswerKey {
+  const byId = new Map((file.questions ?? []).map((q) => [q.id, q]));
+  const seen = new Set<string>();
+  const key: AnswerKey = {};
+  for (const id of file.order ?? []) {
+    if (seen.has(id)) continue;
+    seen.add(id);
+    const q = byId.get(id);
+    if (!q) continue;
+    const optionIds = new Set((q.options ?? []).map((o) => o.id));
+    if (!q.correct || !optionIds.has(q.correct) || !q.domain || !DOMAIN_SET.has(q.domain)) {
+      throw new Error(`content/quiz.json: ${id} has no valid correct option`);
+    }
+    key[id] = { correct: q.correct, domain: q.domain as Domain };
+  }
+  return key;
+}
+
+const ANSWER_KEY = answerKeyFromQuiz();
 
 export type ScoreResult = { iq: number; percentile: number; domains: DomainScores };
 
@@ -29,7 +54,7 @@ function median(values: number[]) {
  */
 export function scoreAttempt(answers: Answer[], key: AnswerKey = ANSWER_KEY): ScoreResult {
   const questionIds = Object.keys(key);
-  if (questionIds.length === 0) throw new Error("content/answer-key.json is empty");
+  if (questionIds.length === 0) throw new Error("content/quiz.json has no scored questions");
 
   const given = new Map(answers.map((a) => [a.questionId, a.answerId]));
   const perDomain = Object.fromEntries(DOMAINS.map((d) => [d, { total: 0, correct: 0 }])) as Record<

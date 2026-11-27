@@ -43,8 +43,7 @@
   "screens": {
     "mword": {
       "title": "Merk dir dieses <em>Wort</em>",
-      "sub": "Du brauchst es später",
-      "word": "BAHNHOF"
+      "sub": "Du brauchst es später"
     },
     "mnum1": {
       "title": "Merk dir die <em>Zahlen</em>",
@@ -244,15 +243,7 @@
     },
     "q33": {
       "title": "Welches <em>Wort</em> solltest du dir merken?",
-      "sub": "Aus dem Gedächtnis",
-      "options": {
-        "a": "Pilz",
-        "b": "Pferd",
-        "c": "Reiten",
-        "d": "Bahnhof",
-        "e": "Tür",
-        "f": "Computer"
-      }
+      "sub": "Aus dem Gedächtnis"
     },
     "q34": {
       "title": "Wie groß ist der <em>Winkel</em>?",

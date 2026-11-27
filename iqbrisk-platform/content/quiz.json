@@ -1,0 +1,1161 @@
+{
+ "note": "Reorder or delete ids in order. Edit wording and options on the question. correct is the right option id. prompts are what the memory screens show. Keep mnum1 before q06, mnum2 before q14, mshp before q21, mnum3 before q28, and mword before q33.",
+ "quizVersion": "v1",
+ "order": [
+  "q01",
+  "mword",
+  "q02",
+  "q03",
+  "q04",
+  "mnum1",
+  "q06",
+  "q07",
+  "q08",
+  "lk1",
+  "q09",
+  "q10",
+  "q11",
+  "q12",
+  "q13",
+  "mnum2",
+  "q14",
+  "q15",
+  "q16",
+  "q17",
+  "q18",
+  "half",
+  "q19",
+  "lk2",
+  "q20",
+  "mshp",
+  "q21",
+  "q22",
+  "q23",
+  "q24",
+  "q25",
+  "q26",
+  "form",
+  "q27",
+  "mnum3",
+  "q28",
+  "q29",
+  "q30",
+  "q31",
+  "q32",
+  "q33",
+  "q34",
+  "almost",
+  "lk3",
+  "lk4",
+  "edu",
+  "confirm"
+ ],
+ "prompts": {
+  "mword": {
+   "word": "LANTERN"
+  },
+  "mnum1": {
+   "digits": "8 3 9 7"
+  },
+  "mnum2": {
+   "digits": "9 3 6 8 9"
+  },
+  "mnum3": {
+   "digits": "4 3 8 2 7 6"
+  },
+  "mshp": {
+   "shapes": [
+    "star.v",
+    "circ.m",
+    "tri.l",
+    "sq.v"
+   ]
+  }
+ },
+ "questions": [
+  {
+   "id": "q01",
+   "correct": "b",
+   "domain": "speed",
+   "title": "Can you see the <em>right number</em>?",
+   "sub": "See how you measure up against others",
+   "v": {
+    "k": "plate",
+    "val": "74",
+    "anim": 1
+   },
+   "options": [
+    {
+     "id": "a",
+     "label": "71"
+    },
+    {
+     "id": "b",
+     "label": "74"
+    },
+    {
+     "id": "c",
+     "label": "21"
+    },
+    {
+     "id": "d",
+     "label": "47"
+    }
+   ],
+   "intro": true
+  },
+  {
+   "id": "q02",
+   "correct": "c",
+   "domain": "attention",
+   "title": "How many <em>triangles</em> can you find?",
+   "sub": "Count triangles of every size",
+   "v": {
+    "k": "tricount",
+    "n": 3
+   },
+   "options": [
+    {
+     "id": "a",
+     "label": "9"
+    },
+    {
+     "id": "b",
+     "label": "11"
+    },
+    {
+     "id": "c",
+     "label": "13"
+    },
+    {
+     "id": "d",
+     "label": "15"
+    }
+   ],
+   "compact": 1
+  },
+  {
+   "id": "q03",
+   "correct": "b",
+   "domain": "reasoning",
+   "title": "Read <em>carefully</em>",
+   "sub": "Which animal is hiding in the word SCATTER?",
+   "v": null,
+   "options": [
+    {
+     "id": "a",
+     "label": "Rat"
+    },
+    {
+     "id": "b",
+     "label": "Cat"
+    },
+    {
+     "id": "c",
+     "label": "Bat"
+    },
+    {
+     "id": "d",
+     "label": "Fox"
+    }
+   ],
+   "c1": 1
+  },
+  {
+   "id": "q04",
+   "correct": "a",
+   "domain": "speed",
+   "title": "Which <em>number</em> is hidden?",
+   "sub": "Focus on the dots of a different colour",
+   "v": {
+    "k": "plate",
+    "val": "385",
+    "anim": 1,
+    "easy": 1
+   },
+   "options": [
+    {
+     "id": "a",
+     "label": "385"
+    },
+    {
+     "id": "b",
+     "label": "365"
+    },
+    {
+     "id": "c",
+     "label": "885"
+    },
+    {
+     "id": "d",
+     "label": "395"
+    }
+   ]
+  },
+  {
+   "id": "q05",
+   "correct": "b",
+   "domain": "reasoning",
+   "title": "What comes <em>next</em>?",
+   "sub": "Find the rule behind the sequence",
+   "v": {
+    "k": "seq",
+    "text": "2, 6, 12, 20, 30, <span>?</span>"
+   },
+   "options": [
+    {
+     "id": "a",
+     "label": "40"
+    },
+    {
+     "id": "b",
+     "label": "42"
+    },
+    {
+     "id": "c",
+     "label": "44"
+    },
+    {
+     "id": "d",
+     "label": "36"
+    }
+   ]
+  },
+  {
+   "id": "q06",
+   "correct": "a",
+   "domain": "memory",
+   "title": "What was the <em>last digit</em>?",
+   "sub": "From memory",
+   "v": null,
+   "options": [
+    {
+     "id": "a",
+     "label": "7"
+    },
+    {
+     "id": "b",
+     "label": "2"
+    },
+    {
+     "id": "c",
+     "label": "5"
+    },
+    {
+     "id": "d",
+     "label": "9"
+    }
+   ]
+  },
+  {
+   "id": "q07",
+   "correct": "c",
+   "domain": "flexibility",
+   "title": "Choose the missing <em>fragment</em>",
+   "sub": "Look at the picture as a whole",
+   "v": {
+    "k": "frag",
+    "rows": [
+     [
+      "tl",
+      "br",
+      "bl",
+      "tr"
+     ],
+     [
+      "br",
+      "tl",
+      "tr",
+      "bl"
+     ],
+     [
+      "tr",
+      "bl",
+      "br",
+      null
+     ]
+    ]
+   },
+   "options": [
+    {
+     "id": "a",
+     "label": "#br"
+    },
+    {
+     "id": "b",
+     "label": "#tr"
+    },
+    {
+     "id": "c",
+     "label": "#tl"
+    },
+    {
+     "id": "d",
+     "label": "#bl"
+    }
+   ],
+   "compact": 1
+  },
+  {
+   "id": "q08",
+   "correct": "d",
+   "domain": "flexibility",
+   "title": "Pick the missing <em>piece</em>",
+   "sub": "Look at the rows and the columns",
+   "v": {
+    "k": "spiral",
+    "cells": [
+     "1,0",
+     "1,45",
+     "1,90",
+     "2,0",
+     "2,45",
+     "2,90",
+     "3,0",
+     "3,45",
+     null
+    ]
+   },
+   "options": [
+    {
+     "id": "a",
+     "label": "%3,45"
+    },
+    {
+     "id": "b",
+     "label": "%3,90,m"
+    },
+    {
+     "id": "c",
+     "label": "%2,90"
+    },
+    {
+     "id": "d",
+     "label": "%3,90"
+    }
+   ],
+   "compact": 1
+  },
+  {
+   "id": "q09",
+   "correct": "b",
+   "domain": "flexibility",
+   "title": "Complete the <em>pattern</em>",
+   "sub": "Which shape replaces the question mark?",
+   "v": {
+    "k": "matrix",
+    "cells": [
+     "@circ",
+     "@sq",
+     "@tri",
+     "@sq",
+     "@tri",
+     "@circ",
+     "@tri",
+     "@circ",
+     null
+    ]
+   },
+   "options": [
+    {
+     "id": "a",
+     "label": "@circ"
+    },
+    {
+     "id": "b",
+     "label": "@sq"
+    },
+    {
+     "id": "c",
+     "label": "@tri"
+    },
+    {
+     "id": "d",
+     "label": "@star"
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "correct": "f",
+   "domain": "reasoning",
+   "title": "Which item <em>doesn't belong</em>?",
+   "sub": "Look at all the pictures",
+   "v": {
+    "k": "space"
+   },
+   "options": [
+    {
+     "id": "a",
+     "label": "Galaxy"
+    },
+    {
+     "id": "b",
+     "label": "Asteroid"
+    },
+    {
+     "id": "c",
+     "label": "Star"
+    },
+    {
+     "id": "d",
+     "label": "Moon"
+    },
+    {
+     "id": "e",
+     "label": "Comet"
+    },
+    {
+     "id": "f",
+     "label": "Submarine"
+    }
+   ],
+   "compact": 1,
+   "c2": 1
+  },
+  {
+   "id": "q11",
+   "correct": "b",
+   "domain": "reasoning",
+   "title": "Find the <em>missing number</em>",
+   "sub": "Look at the step between numbers",
+   "v": {
+    "k": "seq",
+    "text": "6, 10, 14, <span>?</span>, 22"
+   },
+   "options": [
+    {
+     "id": "a",
+     "label": "16"
+    },
+    {
+     "id": "b",
+     "label": "18"
+    },
+    {
+     "id": "c",
+     "label": "20"
+    },
+    {
+     "id": "d",
+     "label": "12"
+    }
+   ]
+  },
+  {
+   "id": "q12",
+   "correct": "b",
+   "domain": "speed",
+   "title": "Can you see the <em>number</em>?",
+   "sub": "Take your time",
+   "v": {
+    "k": "plate",
+    "val": "29",
+    "anim": 1
+   },
+   "options": [
+    {
+     "id": "a",
+     "label": "20"
+    },
+    {
+     "id": "b",
+     "label": "29"
+    },
+    {
+     "id": "c",
+     "label": "79"
+    },
+    {
+     "id": "d",
+     "label": "26"
+    }
+   ]
+  },
+  {
+   "id": "q13",
+   "correct": "c",
+   "domain": "attention",
+   "title": "How many <em>shapes</em> do you see?",
+   "sub": "Count every circle, triangle and square",
+   "v": {
+    "k": "overlap"
+   },
+   "options": [
+    {
+     "id": "a",
+     "label": "4"
+    },
+    {
+     "id": "b",
+     "label": "5"
+    },
+    {
+     "id": "c",
+     "label": "6"
+    },
+    {
+     "id": "d",
+     "label": "7"
+    }
+   ],
+   "compact": 1
+  },
+  {
+   "id": "q14",
+   "correct": "d",
+   "domain": "memory",
+   "title": "What was the <em>4th digit</em>?",
+   "sub": "From memory",
+   "v": null,
+   "options": [
+    {
+     "id": "a",
+     "label": "6"
+    },
+    {
+     "id": "b",
+     "label": "3"
+    },
+    {
+     "id": "c",
+     "label": "7"
+    },
+    {
+     "id": "d",
+     "label": "8"
+    }
+   ]
+  },
+  {
+   "id": "q15",
+   "correct": "b",
+   "domain": "flexibility",
+   "title": "Which letter comes <em>next</em>?",
+   "sub": "Look at the gaps between letters",
+   "v": {
+    "k": "seq",
+    "text": "A, C, F, J, O, <span>?</span>"
+   },
+   "options": [
+    {
+     "id": "a",
+     "label": "T"
+    },
+    {
+     "id": "b",
+     "label": "U"
+    },
+    {
+     "id": "c",
+     "label": "V"
+    },
+    {
+     "id": "d",
+     "label": "S"
+    }
+   ]
+  },
+  {
+   "id": "q16",
+   "correct": "b",
+   "domain": "attention",
+   "title": "How many <em>purple triangles</em>?",
+   "sub": "Count only the triangles that are purple",
+   "v": {
+    "k": "count"
+   },
+   "options": [
+    {
+     "id": "a",
+     "label": "5"
+    },
+    {
+     "id": "b",
+     "label": "6"
+    },
+    {
+     "id": "c",
+     "label": "7"
+    },
+    {
+     "id": "d",
+     "label": "8"
+    }
+   ]
+  },
+  {
+   "id": "q17",
+   "correct": "b",
+   "domain": "reasoning",
+   "title": "How many <em>faces</em> does a cube have?",
+   "sub": "Picture it in your mind",
+   "v": null,
+   "options": [
+    {
+     "id": "a",
+     "label": "4"
+    },
+    {
+     "id": "b",
+     "label": "6"
+    },
+    {
+     "id": "c",
+     "label": "8"
+    },
+    {
+     "id": "d",
+     "label": "12"
+    }
+   ]
+  },
+  {
+   "id": "q18",
+   "correct": "d",
+   "domain": "flexibility",
+   "title": "Pick the missing <em>piece</em>",
+   "sub": "Look at the rows and the columns",
+   "v": {
+    "k": "pencils",
+    "cells": [
+     "1,0",
+     "1,-90",
+     "1,-45",
+     "2,0",
+     "2,-90",
+     "2,-45",
+     "3,0",
+     "3,-90",
+     null
+    ]
+   },
+   "options": [
+    {
+     "id": "a",
+     "label": "!5,-45"
+    },
+    {
+     "id": "b",
+     "label": "!4,-45"
+    },
+    {
+     "id": "c",
+     "label": "!3,-90"
+    },
+    {
+     "id": "d",
+     "label": "!3,-45"
+    }
+   ],
+   "compact": 1
+  },
+  {
+   "id": "q19",
+   "correct": "c",
+   "domain": "speed",
+   "title": "Can you see the <em>right number</em>?",
+   "sub": "This one is a bit trickier",
+   "v": {
+    "k": "plate",
+    "val": "56",
+    "anim": 1
+   },
+   "options": [
+    {
+     "id": "a",
+     "label": "36"
+    },
+    {
+     "id": "b",
+     "label": "58"
+    },
+    {
+     "id": "c",
+     "label": "56"
+    },
+    {
+     "id": "d",
+     "label": "86"
+    }
+   ]
+  },
+  {
+   "id": "q20",
+   "correct": "c",
+   "domain": "reasoning",
+   "title": "Find the <em>missing number</em>",
+   "sub": "Each row follows the same rule",
+   "v": {
+    "k": "matrix",
+    "cells": [
+     "2",
+     "4",
+     "8",
+     "3",
+     "9",
+     "27",
+     "4",
+     "16",
+     null
+    ]
+   },
+   "options": [
+    {
+     "id": "a",
+     "label": "32"
+    },
+    {
+     "id": "b",
+     "label": "48"
+    },
+    {
+     "id": "c",
+     "label": "64"
+    },
+    {
+     "id": "d",
+     "label": "20"
+    }
+   ]
+  },
+  {
+   "id": "q21",
+   "correct": "b",
+   "domain": "memory",
+   "title": "Which shape was <em>3rd</em>?",
+   "sub": "From memory",
+   "v": null,
+   "options": [
+    {
+     "id": "a",
+     "label": "@sq.v"
+    },
+    {
+     "id": "b",
+     "label": "@tri.l"
+    },
+    {
+     "id": "c",
+     "label": "@circ.m"
+    },
+    {
+     "id": "d",
+     "label": "@star.v"
+    }
+   ],
+   "bigOpts": 1
+  },
+  {
+   "id": "q22",
+   "correct": "a",
+   "domain": "attention",
+   "title": "Spot the hidden <em>letters</em>",
+   "sub": "3 letters, left to right",
+   "v": {
+    "k": "hidden",
+    "chars": [
+     "M",
+     "W",
+     "N"
+    ],
+    "bg": "#A9B4EE",
+    "hard": 1
+   },
+   "options": [
+    {
+     "id": "a",
+     "label": "MWN"
+    },
+    {
+     "id": "b",
+     "label": "NWM"
+    },
+    {
+     "id": "c",
+     "label": "MVN"
+    },
+    {
+     "id": "d",
+     "label": "HWN"
+    }
+   ]
+  },
+  {
+   "id": "q23",
+   "correct": "c",
+   "domain": "reasoning",
+   "title": "Think it <em>through</em>",
+   "sub": "You overtake the runner in 3rd place. What place are you in now?",
+   "v": null,
+   "options": [
+    {
+     "id": "a",
+     "label": "1st"
+    },
+    {
+     "id": "b",
+     "label": "2nd"
+    },
+    {
+     "id": "c",
+     "label": "3rd"
+    },
+    {
+     "id": "d",
+     "label": "4th"
+    }
+   ],
+   "c1": 1
+  },
+  {
+   "id": "q24",
+   "correct": "c",
+   "domain": "reasoning",
+   "title": "What comes <em>next</em>?",
+   "sub": "Each number depends on the two before it",
+   "v": {
+    "k": "seq",
+    "text": "1, 1, 2, 3, 5, 8, <span>?</span>"
+   },
+   "options": [
+    {
+     "id": "a",
+     "label": "11"
+    },
+    {
+     "id": "b",
+     "label": "12"
+    },
+    {
+     "id": "c",
+     "label": "13"
+    },
+    {
+     "id": "d",
+     "label": "16"
+    }
+   ]
+  },
+  {
+   "id": "q25",
+   "correct": "c",
+   "domain": "attention",
+   "title": "How many <em>digits</em> do you see?",
+   "sub": "Count only the numbers",
+   "v": {
+    "k": "glyphs",
+    "g": [
+     "A",
+     "7",
+     "K",
+     "3",
+     "M",
+     "9",
+     "R",
+     "2",
+     "T",
+     "5",
+     "X",
+     "8",
+     "H",
+     "1",
+     "P",
+     "W"
+    ]
+   },
+   "options": [
+    {
+     "id": "a",
+     "label": "5"
+    },
+    {
+     "id": "b",
+     "label": "6"
+    },
+    {
+     "id": "c",
+     "label": "7"
+    },
+    {
+     "id": "d",
+     "label": "8"
+    }
+   ],
+   "compact": 1
+  },
+  {
+   "id": "q26",
+   "correct": "a",
+   "domain": "flexibility",
+   "title": "Find the <em>missing figure</em>",
+   "sub": "Each row and column has every shape and every colour once",
+   "v": {
+    "k": "matrix",
+    "cells": [
+     "@circ.r",
+     "@sq.b",
+     "@tri.g",
+     "@sq.g",
+     "@tri.r",
+     "@circ.b",
+     "@tri.b",
+     "@circ.g",
+     null
+    ]
+   },
+   "options": [
+    {
+     "id": "a",
+     "label": "@sq.r"
+    },
+    {
+     "id": "b",
+     "label": "@sq.b"
+    },
+    {
+     "id": "c",
+     "label": "@tri.r"
+    },
+    {
+     "id": "d",
+     "label": "@circ.r"
+    }
+   ],
+   "compact": 1
+  },
+  {
+   "id": "q27",
+   "correct": "b",
+   "domain": "reasoning",
+   "title": "What belongs in the <em>blank</em>?",
+   "sub": "Find the rule",
+   "v": {
+    "k": "seq",
+    "text": "18, 24, <span>?</span>, 36, 42"
+   },
+   "options": [
+    {
+     "id": "a",
+     "label": "28"
+    },
+    {
+     "id": "b",
+     "label": "30"
+    },
+    {
+     "id": "c",
+     "label": "32"
+    },
+    {
+     "id": "d",
+     "label": "25"
+    }
+   ]
+  },
+  {
+   "id": "q28",
+   "correct": "b",
+   "domain": "memory",
+   "title": "What was the <em>2nd digit</em>?",
+   "sub": "From memory",
+   "v": null,
+   "options": [
+    {
+     "id": "a",
+     "label": "1"
+    },
+    {
+     "id": "b",
+     "label": "3"
+    },
+    {
+     "id": "c",
+     "label": "4"
+    },
+    {
+     "id": "d",
+     "label": "9"
+    }
+   ]
+  },
+  {
+   "id": "q29",
+   "correct": "b",
+   "domain": "attention",
+   "title": "Complete the <em>pattern</em>",
+   "sub": "Which piece fits the gap?",
+   "v": {
+    "k": "tunnel",
+    "gap": [
+     225,
+     15
+    ]
+   },
+   "options": [
+    {
+     "id": "a",
+     "label": "T:115,215"
+    },
+    {
+     "id": "b",
+     "label": "T:225,15"
+    },
+    {
+     "id": "c",
+     "label": "T:20,20"
+    },
+    {
+     "id": "d",
+     "label": "T:225,15,m"
+    }
+   ],
+   "compact": 1
+  },
+  {
+   "id": "q30",
+   "correct": "c",
+   "domain": "flexibility",
+   "title": "Complete the <em>pattern</em>",
+   "sub": "Each row follows the same rule",
+   "v": {
+    "k": "tri2",
+    "cells": [
+     "sr",
+     "sl",
+     "vtr",
+     null
+    ]
+   },
+   "options": [
+    {
+     "id": "a",
+     "label": "^sl"
+    },
+    {
+     "id": "b",
+     "label": "^htl"
+    },
+    {
+     "id": "c",
+     "label": "^vtl"
+    },
+    {
+     "id": "d",
+     "label": "^vtr"
+    }
+   ],
+   "compact": 1
+  },
+  {
+   "id": "q31",
+   "correct": "d",
+   "domain": "reasoning",
+   "title": "What comes <em>next</em>?",
+   "sub": "Watch how the gap changes",
+   "v": {
+    "k": "seq",
+    "text": "134, 125, 117, 110, 104, <span>?</span>"
+   },
+   "options": [
+    {
+     "id": "a",
+     "label": "100"
+    },
+    {
+     "id": "b",
+     "label": "103"
+    },
+    {
+     "id": "c",
+     "label": "98"
+    },
+    {
+     "id": "d",
+     "label": "99"
+    }
+   ]
+  },
+  {
+   "id": "q32",
+   "correct": "c",
+   "domain": "speed",
+   "title": "Find the <em>hidden number</em>",
+   "sub": "Take a close look",
+   "v": {
+    "k": "plate",
+    "val": "93",
+    "anim": 1
+   },
+   "options": [
+    {
+     "id": "a",
+     "label": "98"
+    },
+    {
+     "id": "b",
+     "label": "33"
+    },
+    {
+     "id": "c",
+     "label": "93"
+    },
+    {
+     "id": "d",
+     "label": "63"
+    }
+   ]
+  },
+  {
+   "id": "q33",
+   "correct": "b",
+   "domain": "memory",
+   "title": "Which <em>word</em> did we ask you to remember?",
+   "sub": "From memory",
+   "v": null,
+   "options": [
+    {
+     "id": "a",
+     "label": "Blanket Dolphin"
+    },
+    {
+     "id": "b",
+     "label": "Walnut Lantern"
+    },
+    {
+     "id": "c",
+     "label": "Ticket Ladder"
+    }
+   ],
+   "c2": 1
+  },
+  {
+   "id": "q34",
+   "correct": "b",
+   "domain": "reasoning",
+   "title": "What is the <em>angle</em>?",
+   "sub": "Between the clock hands at 3:00",
+   "v": {
+    "k": "clock"
+   },
+   "options": [
+    {
+     "id": "a",
+     "label": "60°"
+    },
+    {
+     "id": "b",
+     "label": "90°"
+    },
+    {
+     "id": "c",
+     "label": "120°"
+    },
+    {
+     "id": "d",
+     "label": "180°"
+    }
+   ]
+  }
+ ]
+}

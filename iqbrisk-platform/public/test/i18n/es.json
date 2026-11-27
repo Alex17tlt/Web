@@ -43,8 +43,7 @@
   "screens": {
     "mword": {
       "title": "Recuerda esta <em>palabra</em>",
-      "sub": "La necesitarás más adelante",
-      "word": "ESTACIÓN"
+      "sub": "La necesitarás más adelante"
     },
     "mnum1": {
       "title": "Recuerda los <em>números</em>",
@@ -244,15 +243,7 @@
     },
     "q33": {
       "title": "¿Qué <em>palabra</em> te pedimos recordar?",
-      "sub": "De memoria",
-      "options": {
-        "a": "Seta",
-        "b": "Caballo",
-        "c": "Equitación",
-        "d": "Estación",
-        "e": "Puerta",
-        "f": "Ordenador"
-      }
+      "sub": "De memoria"
     },
     "q34": {
       "title": "¿Cuál es el <em>ángulo</em>?",

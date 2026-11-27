@@ -2,7 +2,7 @@ import fs from "fs";
 
 const dir = new URL("../public/test/i18n/", import.meta.url);
 const read = (name) => JSON.parse(fs.readFileSync(new URL(name, dir), "utf8"));
-const questions = JSON.parse(fs.readFileSync(new URL("../public/test/questions.json", import.meta.url), "utf8"));
+const questions = JSON.parse(fs.readFileSync(new URL("../content/quiz.json", import.meta.url), "utf8"));
 
 const offer = read("_OFFER_TXT.json");
 offer.payWord = "Pay";
@@ -10,7 +10,7 @@ offer.payWord = "Pay";
 const qOut = {};
 for (const item of questions.questions) {
   const entry = { title: item.title, sub: item.sub };
-  if (["q10", "q23", "q33"].includes(item.id)) {
+  if (["q10", "q23"].includes(item.id)) {
     entry.options = {};
     for (const o of item.options) entry.options[o.id] = o.label;
   }
@@ -56,7 +56,7 @@ const en = {
     ],
   },
   screens: {
-    mword: { title: "Remember this <em>word</em>", sub: "You'll need it later", word: "STATION" },
+    mword: { title: "Remember this <em>word</em>", sub: "You'll need it later" },
     mnum1: { title: "Remember the <em>numbers</em>", sub: "You'll be asked about them on the next screen" },
     lk1: { title: "I have a good memory for symbols and their order" },
     mnum2: { title: "Remember the <em>numbers</em>", sub: "You'll be asked about them on the next screen" },
@@ -158,12 +158,6 @@ for (const [enText, row] of Object.entries(map)) {
 fs.writeFileSync(new URL("en.json", dir), JSON.stringify(en, null, 2) + "\n");
 for (const lang of ["de", "fr", "es", "it"]) {
   const pack = translate(structuredClone(en), lang);
-  const shown = pack.screens.mword.word.toLocaleLowerCase(pack.intl);
-  const option = pack.questions.q33.options.d.toLocaleLowerCase(pack.intl);
-  if (shown !== option) {
-    console.error("MEMORY WORD", lang, shown, option);
-    process.exit(1);
-  }
   if (pack.questions.q10.options.f === "Submarine") {
     console.error("ODD ONE OUT", lang);
     process.exit(1);

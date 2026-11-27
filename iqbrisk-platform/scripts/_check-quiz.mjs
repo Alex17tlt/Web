@@ -20,9 +20,6 @@ const packs = {
 const intl = { en: "en-US", de: "de-DE", fr: "fr-FR", es: "es-ES", it: "it-IT", ja: "ja-JP" };
 for (const [name, p] of Object.entries(packs)) {
   if (p.intl !== intl[name] || p.offer.locale !== intl[name]) throw new Error("locale " + name);
-  const shown = p.screens.mword.word.toLocaleLowerCase(p.intl);
-  const option = p.questions.q33.options.d.toLocaleLowerCase(p.intl);
-  if (shown !== option) throw new Error("memory " + name + " " + shown + " " + option);
   if (!p.offer.up.b[0].includes("66")) throw new Error("pages " + name);
   if (!String(p.questions.q03.sub).includes("12")) throw new Error("puzzle " + name);
 }
@@ -31,5 +28,5 @@ if (packs.de.questions.q22) {
   // letter answers stay on the base question file, not in the overlay options
 }
 if (packs.en.questions.q22 && packs.en.questions.q22.options) throw new Error("q22 options should stay in questions.json");
-console.log("ok", packs.de.chrome.qCounter, "|", packs.fr.screens.mword.word, "|", packs.es.questions.q33.options.d);
+console.log("ok", packs.de.chrome.qCounter, "|", packs.fr.screens.mword.title);
 execFileSync(process.execPath, [fileURLToPath(new URL("./check-ja.mjs", import.meta.url))], { stdio: "inherit" });

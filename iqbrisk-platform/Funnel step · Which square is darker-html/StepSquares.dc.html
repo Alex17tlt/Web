@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Funnel screen: Which square is darker?</title>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff;color:#17142B;font:16px/1.5 Manrope,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+.hd{background:rgba(255,255,255,.94)}
+.hdi{max-width:480px;margin:0 auto;padding:12px 16px 10px;display:grid;grid-template-columns:44px 1fr 44px;align-items:center}
+.back{width:44px;height:44px;border:0;background:none;border-radius:12px;display:grid;place-items:center;cursor:pointer}
+.logo{display:flex;gap:8px;align-items:center;justify-content:center;font-weight:800;font-size:20px;letter-spacing:-.02em}
+.logo b{background:linear-gradient(115deg,#6D3DF2 0%,#5D49EE 55%,#17C3A2 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cnt{text-align:right;font-size:14px;font-weight:700;color:#6E6A85}
+.bar{max-width:448px;margin:0 auto;height:6px;border-radius:9px;background:#E8E5F3;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(115deg,#6D3DF2 0%,#5D49EE 55%,#17C3A2 100%);border-radius:9px}
+main{max-width:480px;margin:0 auto;padding:18px 16px 40px}
+h1{font-size:26px;line-height:1.12;letter-spacing:-.02em;text-align:center;margin:0 0 8px;text-wrap:balance}
+h1 em{font-style:normal;color:#6D3DF2}
+.sub{text-align:center;color:#6E6A85;margin:0 0 12px;text-wrap:balance}
+.vis{margin:0 auto 14px;display:grid;place-items:center}
+.pick{text-align:center;font-weight:800;margin:0 0 12px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opts.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.opt{min-height:60px;border:1.5px solid #E8E5F3;background:#fff;border-radius:14px;font-family:inherit;font-weight:800;font-size:18px;letter-spacing:.14em;color:#17142B;padding:10px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(23,20,43,.04);cursor:pointer}
+.opts.txt .opt{letter-spacing:0;font-size:17px}
+.opt:hover{border-color:#C9BBFA}
+.opt.sel{border-color:#6D3DF2;background:#F3EEFF}
+</style>
+</helmet>
+<div style="width: 390px; min-height: 844px; background: #fff">
+<header class="hd"><div class="hdi"><button type="button" class="back" aria-label="Back" style="visibility: hidden"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#17142B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></button><div class="logo"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6D3DF2"></stop><stop offset=".6" stop-color="#5D49EE"></stop><stop offset="1" stop-color="#17C3A2"></stop></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#lg)"></rect><path d="M18 6l-8 11h6l-2 9 8-11h-6z" fill="#fff"></path></svg><span>IQ<b>Brisk</b></span></div><div class="cnt">1/53</div></div><div class="bar"><i style="width: 1.9%"></i></div></header>
+<main><section>
+<h1>Which square is <em>darker</em>?</h1>
+<p class="sub">Take a close look before you answer</p>
+<div class="vis"><div role="img" aria-label="A band fading from dark to light with a grey square on each end" style="position: relative; width: 358px; height: 210px; border-radius: 22px; background: linear-gradient(90deg, #1E1D26 0%, #5A5560 35%, #B9B2AA 70%, #F4EEE6 100%); box-shadow: 0 12px 28px rgba(23, 20, 43, 0.16)">
+<div style="position: absolute; left: 36px; top: 61px; width: 88px; height: 88px; border-radius: 12px; background: #8E8882"></div>
+<div style="position: absolute; right: 36px; top: 61px; width: 88px; height: 88px; border-radius: 12px; background: #8E8882"></div>
+</div></div>
+<p class="pick">Pick your answer:</p>
+<div class="opts c3 txt" data-q="which-square-is-darker"><button type="button" class="opt" data-a="left">Left</button><button type="button" class="opt" data-a="right">Right</button><button type="button" class="opt" data-a="same">Same</button></div>
+</section></main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

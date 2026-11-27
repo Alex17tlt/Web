@@ -43,8 +43,7 @@
   "screens": {
     "mword": {
       "title": "Retenez ce <em>mot</em>",
-      "sub": "Vous en aurez besoin plus tard",
-      "word": "GARE"
+      "sub": "Vous en aurez besoin plus tard"
     },
     "mnum1": {
       "title": "Retenez les <em>nombres</em>",
@@ -244,15 +243,7 @@
     },
     "q33": {
       "title": "Quel <em>mot</em> vous avons-nous demandé de retenir ?",
-      "sub": "De mémoire",
-      "options": {
-        "a": "Champignon",
-        "b": "Cheval",
-        "c": "Équitation",
-        "d": "Gare",
-        "e": "Porte",
-        "f": "Ordinateur"
-      }
+      "sub": "De mémoire"
     },
     "q34": {
       "title": "Quel est l'<em>angle</em> ?",

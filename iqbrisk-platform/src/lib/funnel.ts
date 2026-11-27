@@ -1,65 +1,61 @@
 import { count, gte } from "drizzle-orm";
 import { db } from "@/db";
 import { funnelEvents } from "@/db/schema";
+import quizFile from "../../content/quiz.json";
 
-/** Quiz screen order, then the payment sheet and completed payments. Ids match `S` in public/test/index.html. */
-export const FUNNEL_STEPS: { id: string; label: string }[] = [
-  { id: "q01", label: "Question 1" },
-  { id: "mword", label: "Remember a word" },
-  { id: "q02", label: "Question 2" },
-  { id: "q03", label: "Question 3" },
-  { id: "q04", label: "Question 4" },
-  { id: "q05", label: "Question 5" },
-  { id: "mnum1", label: "Remember numbers" },
-  { id: "q06", label: "Question 6" },
-  { id: "q07", label: "Question 7" },
-  { id: "q08", label: "Question 8" },
-  { id: "lk1", label: "Agreement" },
-  { id: "q09", label: "Question 9" },
-  { id: "q10", label: "Question 10" },
-  { id: "q11", label: "Question 11" },
-  { id: "q12", label: "Question 12" },
-  { id: "q13", label: "Question 13" },
-  { id: "mnum2", label: "Remember numbers (2)" },
-  { id: "q14", label: "Question 14" },
-  { id: "q15", label: "Question 15" },
-  { id: "q16", label: "Question 16" },
-  { id: "q17", label: "Question 17" },
-  { id: "q18", label: "Question 18" },
-  { id: "half", label: "Halfway" },
-  { id: "q19", label: "Question 19" },
-  { id: "lk2", label: "Agreement (2)" },
-  { id: "q20", label: "Question 20" },
-  { id: "mshp", label: "Remember shapes" },
-  { id: "q21", label: "Question 21" },
-  { id: "q22", label: "Question 22" },
-  { id: "q23", label: "Question 23" },
-  { id: "q24", label: "Question 24" },
-  { id: "q25", label: "Question 25" },
-  { id: "q26", label: "Question 26" },
-  { id: "form", label: "Profile taking shape" },
-  { id: "q27", label: "Question 27" },
-  { id: "mnum3", label: "Remember numbers (3)" },
-  { id: "q28", label: "Question 28" },
-  { id: "q29", label: "Question 29" },
-  { id: "q30", label: "Question 30" },
-  { id: "q31", label: "Question 31" },
-  { id: "q32", label: "Question 32" },
-  { id: "q33", label: "Question 33" },
-  { id: "q34", label: "Question 34" },
-  { id: "almost", label: "Almost there" },
-  { id: "lk3", label: "Agreement (3)" },
-  { id: "lk4", label: "Agreement (4)" },
-  { id: "edu", label: "Education" },
-  { id: "confirm", label: "Confirm answers" },
-  { id: "email", label: "Email" },
-  { id: "analyzing", label: "Analyzing" },
-  { id: "offer", label: "Offer" },
-  { id: "checkout", label: "Opened payment" },
-  { id: "trial", label: "Bought the trial" },
-  { id: "upsell", label: "Bought the upsell" },
-  { id: "dashboard", label: "Logged into the dashboard" },
-];
+const SCREEN_LABELS: Record<string, string> = {
+  mword: "Remember a word",
+  mnum1: "Remember numbers",
+  lk1: "Agreement",
+  mnum2: "Remember numbers (2)",
+  half: "Halfway",
+  lk2: "Agreement (2)",
+  mshp: "Remember shapes",
+  form: "Profile taking shape",
+  mnum3: "Remember numbers (3)",
+  almost: "Almost there",
+  lk3: "Agreement (3)",
+  lk4: "Agreement (4)",
+  edu: "Education",
+  confirm: "Confirm answers",
+  email: "Email",
+  analyzing: "Analyzing",
+  offer: "Offer",
+  checkout: "Opened payment",
+  trial: "Bought the trial",
+  upsell: "Bought the upsell",
+  dashboard: "Logged into the dashboard",
+};
+
+/** Always after the quiz, even though they are not in content/quiz.json `order`. */
+const AFTER_QUIZ = ["email", "analyzing", "offer", "checkout", "trial", "upsell", "dashboard"];
+
+type QuizFile = { order?: string[]; questions?: { id: string }[] };
+const QUIZ_FILE = quizFile as QuizFile;
+
+/** Screen order from content/quiz.json, then the payment steps. */
+export const FUNNEL_STEPS: { id: string; label: string }[] = (() => {
+  const questions = new Set((QUIZ_FILE.questions ?? []).map((q) => q.id));
+  const seen = new Set<string>();
+  const steps: { id: string; label: string }[] = [];
+  let n = 0;
+  for (const id of QUIZ_FILE.order ?? []) {
+    if (seen.has(id)) continue;
+    seen.add(id);
+    if (questions.has(id)) {
+      n += 1;
+      steps.push({ id, label: `Question ${n}` });
+    } else {
+      steps.push({ id, label: SCREEN_LABELS[id] ?? id });
+    }
+  }
+  for (const id of AFTER_QUIZ) {
+    if (seen.has(id)) continue;
+    seen.add(id);
+    steps.push({ id, label: SCREEN_LABELS[id] ?? id });
+  }
+  return steps;
+})();
 
 const STEP = /^[a-z0-9_-]{1,40}$/;
 const SESSION = /^[A-Za-z0-9-]{8,80}$/;

@@ -38,9 +38,6 @@ for (const [enF, jaF] of files) {
 }
 // quiz-specific
 const q = read("public/test/i18n/ja.json");
-const shown = q.screens.mword.word.toLocaleLowerCase(q.intl);
-const opt = q.questions.q33.options.d.toLocaleLowerCase(q.intl);
-if (shown !== opt) { console.error("MEMORY WORD mismatch", shown, opt); errors++; }
 if (q.intl !== "ja-JP" || q.offer.locale !== "ja-JP") { console.error("intl/locale must be ja-JP"); errors++; }
 if (q.questions.q10.options.f === "Submarine") { console.error("ODD ONE OUT untranslated"); errors++; }
 console.log(`done: ${errors} error(s), ${reviews} review item(s)`);
