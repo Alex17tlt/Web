@@ -1,0 +1,183 @@
+{
+  "ui": {
+    "tag": "12 minutos",
+    "title": "Test rápido de <em>CI</em>",
+    "sub": "15 preguntas sobre patrones, lógica, números, palabras y formas. Obtén una estimación de tu cociente intelectual y un desglose de tus puntos fuertes.",
+    "questions": "preguntas",
+    "minutes": "minutos",
+    "areas": "áreas de habilidad",
+    "start": "Comenzar el test",
+    "rules": [
+      "Las preguntas aumentan de dificultad según avanzas.",
+      "Hazlo de forma individual, sin calculadora.",
+      "Puedes saltar una pregunta, pero no podrás retroceder.",
+      "Cuando el temporizador llegue a cero, el test finalizará."
+    ],
+    "disclaimer": "Este test rápido proporciona una estimación aproximada en una escala donde 100 es el promedio. No es una evaluación de CI clínica ni estandarizada, ni ha sido baremada sobre una muestra masiva. Tómalo como una práctica orientativa.",
+    "domains": {
+      "num": "Números",
+      "logic": "Lógica",
+      "verb": "Palabras",
+      "vis": "Razonamiento visual"
+    },
+    "skip": "Saltar",
+    "next": "Siguiente",
+    "finish": "Ver mi resultado",
+    "timeout": "Se acabó el tiempo. Aquí tienes el resultado de las preguntas respondidas.",
+    "yourIQ": "Tu CI estimado",
+    "range": "Rango probable: {lo}–{hi}",
+    "higher": "Superior a alrededor del {p}% de las personas en esta escala",
+    "levels": [
+      "Muy alto",
+      "Alto",
+      "Por encima de la media",
+      "Promedio",
+      "Por debajo de la media"
+    ],
+    "correct": "Respuestas correctas",
+    "time": "Tiempo",
+    "strongest": "Área más fuerte",
+    "profile": "Tu perfil",
+    "review": "Revisar respuestas",
+    "answer": "Respuesta",
+    "skipped": "omitida",
+    "again": "Repetir",
+    "share": "Compartir resultado",
+    "shareText": "He obtenido un CI estimado de {iq} en el test rápido de IQBrisk. ¿Puedes superarlo? iqbrisk.com",
+    "copied": "Copiado al portapapeles"
+  },
+  "q": [
+    {
+      "q": "¿Qué número sigue?",
+      "why": "+6 cada vez.",
+      "opts": [
+        "27",
+        "28",
+        "29",
+        "31"
+      ]
+    },
+    {
+      "q": "Piloto es a avión lo que capitán es a …",
+      "why": "Un piloto está al mando de un avión; un capitán está al mando de un barco.",
+      "opts": [
+        "barco",
+        "mar",
+        "tripulación",
+        "uniforme"
+      ]
+    },
+    {
+      "q": "¿Qué palabra no pertenece al grupo?",
+      "why": "El cobre, el hierro y la plata son metales; el mármol es una roca.",
+      "opts": [
+        "cobre",
+        "hierro",
+        "plata",
+        "mármol"
+      ]
+    },
+    {
+      "q": "Una receta para 4 personas necesita 300 g de harina. ¿Cuánta harina se necesita para 10 personas?",
+      "why": "75 g por persona × 10 = 750 g.",
+      "opts": [
+        "600 g",
+        "700 g",
+        "750 g",
+        "800 g"
+      ]
+    },
+    {
+      "q": "La caja A es más pesada que la caja B pero más ligera que la caja C. La caja D es más ligera que la caja B. ¿Cuál es la caja más ligera?",
+      "why": "Orden de más pesada a más ligera: C, A, B, D.",
+      "opts": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "q": "¿Qué número sustituye al signo de interrogación?",
+      "why": "En cada fila, la suma de los dos primeros números da el tercero: 7 + 2 = 9.",
+      "opts": [
+        "5",
+        "9",
+        "11",
+        "14"
+      ]
+    },
+    {
+      "q": "¿Qué opción completa la cuadrícula?",
+      "why": "En cada fila, la manecilla gira 45° en el sentido de las agujas del reloj de una casilla a otra. La última fila empieza apuntando hacia la izquierda, por lo que la última casilla apunta hacia arriba."
+    },
+    {
+      "q": "Todos los zemp son lirp. Algunos lirp son azules. Nada que sea azul es redondo. ¿Qué afirmación debe ser cierta?",
+      "why": "Los lirp azules no pueden ser redondos, por lo que al menos algunos lirp no son redondos. No se puede determinar si algún zemp es azul o redondo.",
+      "opts": [
+        "Ningún zemp es redondo",
+        "Algunos lirp no son redondos",
+        "Algunos zemp son azules",
+        "Todos los lirp son redondos"
+      ]
+    },
+    {
+      "q": "¿Qué número sigue?",
+      "why": "Duplica el número y suma 1: 47 × 2 + 1 = 95.",
+      "opts": [
+        "71",
+        "94",
+        "95",
+        "96"
+      ]
+    },
+    {
+      "q": "Un teléfono pierde el 10% de su valor cada año. Hoy vale $500. ¿Cuánto valdrá dentro de dos años?",
+      "why": "Tras un año: $450. Tras dos: 90% de $450 = $405. La depreciación se aplica siempre sobre el valor restante.",
+      "opts": [
+        "$400",
+        "$405",
+        "$410",
+        "$450"
+      ]
+    },
+    {
+      "q": "Tres de estas figuras son idénticas y solo están giradas. ¿Cuál es diferente?",
+      "why": "Es la imagen especular de las demás. Ninguna rotación puede generarla."
+    },
+    {
+      "q": "¿Qué opción completa la cuadrícula?",
+      "why": "En cada fila, el tercer cuadrado muestra los puntos que aparecen en exactamente uno de los dos primeros. Los puntos que coinciden en ambos se anulan."
+    },
+    {
+      "q": "¿Cuál es el ángulo formado entre las manecillas de las horas y los minutos a las 9:30?",
+      "why": "A las 9:30 el minutero apunta al 6 (180°) y la aguja horaria se encuentra a medio camino entre el 9 y el 10 (285°). 285 − 180 = 105°.",
+      "opts": [
+        "90°",
+        "100°",
+        "105°",
+        "120°"
+      ]
+    },
+    {
+      "q": "¿Qué número sigue?",
+      "why": "Se alternan dos series: 8, 10, 12, 14 (+2) y 12, 15, 18 (+3). El siguiente número corresponde a la primera.",
+      "opts": [
+        "14",
+        "16",
+        "20",
+        "21"
+      ]
+    },
+    {
+      "q": "Anna tiene el doble de la edad que tenía Ben cuando Anna tenía la edad que tiene Ben ahora. Anna tiene 40 años. ¿Qué edad tiene Ben?",
+      "why": "Si Ben tiene 30 años, hace 10 años Anna tenía 30 y Ben 20. La edad actual de Anna es 40 = 2 × 20.",
+      "opts": [
+        "20",
+        "25",
+        "30",
+        "35"
+      ]
+    }
+  ]
+}

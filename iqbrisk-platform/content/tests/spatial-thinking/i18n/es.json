@@ -1,0 +1,119 @@
+{
+  "ui": {
+    "tag": "Razonamiento espacial · 14 minutos",
+    "title": "Test de <em>razonamiento espacial</em>",
+    "sub": "Gira objetos en tu mente, pliega cubos y papel, e imagina estructuras desde otras perspectivas. Obtén tu puntuación espacial y tu perfil en cuatro habilidades.",
+    "questions": "preguntas",
+    "minutes": "minutos",
+    "areas": "áreas de habilidad",
+    "start": "Comenzar el test",
+    "rules": [
+      "Las preguntas aumentan de dificultad según avanzas.",
+      "Resuelve mentalmente, sin modelos de papel.",
+      "Puedes saltar una pregunta, pero no podrás retroceder.",
+      "Cuando el temporizador llegue a cero, el test finalizará."
+    ],
+    "disclaimer": "Tu puntuación espacial representa el porcentaje de puntos obtenidos; las preguntas más difíciles suman más. Es una herramienta de práctica, no un diagnóstico clínico ni estandarizado.",
+    "domains": {
+      "rot": "Rotación mental",
+      "net": "Desarrollo de cubos",
+      "paper": "Doblado de papel",
+      "view": "Puntos de vista"
+    },
+    "tips": {
+      "rot": "Para la rotación mental, elige un detalle característico del objeto y sigue únicamente esa parte mientras gira.",
+      "net": "En los desarrollos de cubos, halla primero los pares de caras opuestas: van separadas por un cuadrado en línea recta y nunca son visibles al mismo tiempo.",
+      "paper": "Al doblar papel, desdobla paso a paso en tu mente e invierte los agujeros primero respecto al último pliegue.",
+      "view": "Para las perspectivas, sitúate imaginariamente en el punto de la flecha y cuenta solo la columna más alta de cada fila."
+    },
+    "skip": "Saltar",
+    "next": "Siguiente",
+    "finish": "Ver mi resultado",
+    "timeout": "Se acabó el tiempo. Aquí tienes el resultado de las preguntas respondidas.",
+    "yourScore": "Tu puntuación espacial",
+    "levels": [
+      {
+        "label": "Excepcional",
+        "text": "Rotas, pliegas y alternas ángulos de visión con total facilidad."
+      },
+      {
+        "label": "Avanzado",
+        "text": "Tus habilidades espaciales superan ampliamente los fundamentos básicos. Las rotaciones complejas son tu siguiente reto."
+      },
+      {
+        "label": "Sólido",
+        "text": "Resuelves la mayoría de los ejercicios. Practicar con regularidad rotaciones y desarrollos te impulsará con rapidez."
+      },
+      {
+        "label": "En desarrollo",
+        "text": "La visión espacial progresa rápido con entrenamiento. Empieza centrándote en los ejercicios de perspectiva y doblado."
+      }
+    ],
+    "correct": "Respuestas correctas",
+    "time": "Tiempo",
+    "strongest": "Habilidad más fuerte",
+    "profile": "Tu perfil",
+    "review": "Revisar respuestas",
+    "answer": "Respuesta",
+    "skipped": "omitida",
+    "again": "Repetir"
+  },
+  "q": [
+    {
+      "q": "La flecha verde indica desde dónde estás mirando. ¿Qué opción muestra la vista desde ese lado?",
+      "why": "Desde ese lado ves la columna más alta de cada fila de cubos. Leyendo de izquierda a derecha, las alturas son 1, 1, 2."
+    },
+    {
+      "q": "El papel se dobla según se indica y luego se perfora atravesando todas las capas. ¿Cómo queda al desdoblarlo?",
+      "why": "Al desdoblar, cada perforación se proyecta simétricamente sobre cada línea de pliegue, dejando el papel con 2 orificios."
+    },
+    {
+      "q": "¿Qué opción corresponde al mismo objeto ilustrado, simplemente girado en el espacio?",
+      "why": "Esta opción es el mismo objeto rotado. Las otras tres son imágenes especulares: ningún giro las igualaría con el original."
+    },
+    {
+      "q": "¿Qué cubo se puede formar a partir de este desarrollo?",
+      "why": "Al plegar el desarrollo, el anillo puede quedar arriba, la cara violeta a la izquierda y el punto a la derecha. El anillo y la cara rosa son opuestos, por lo que nunca se ven juntos; las otras opciones incorrectas muestran las caras correctas en orden especular."
+    },
+    {
+      "q": "La flecha verde indica desde dónde estás mirando. ¿Qué opción muestra la vista desde ese lado?",
+      "why": "Desde ese lado ves la columna más alta de cada fila de cubos. Leyendo de izquierda a derecha, las alturas son 3, 2, 1."
+    },
+    {
+      "q": "El papel se dobla según se indica y luego se perfora atravesando todas las capas. ¿Cómo queda al desdoblarlo?",
+      "why": "Al desdoblar, cada perforación se proyecta simétricamente sobre cada línea de pliegue, dejando el papel con 4 orificios."
+    },
+    {
+      "q": "¿Qué opción corresponde al mismo objeto ilustrado, simplemente girado en el espacio?",
+      "why": "Esta opción es el mismo objeto rotado. Las otras tres son imágenes especulares: ningún giro las igualaría con el original."
+    },
+    {
+      "q": "¿Qué cubo se puede formar a partir de este desarrollo?",
+      "why": "Al plegar el desarrollo, la cara rosa puede quedar arriba, los cuatro puntos a la izquierda y la cara violeta a la derecha. La cara rosa y el punto son opuestos y nunca se aprecian a la vez; las otras opciones erróneas presentan las caras invertidas en espejo."
+    },
+    {
+      "q": "La flecha verde indica desde dónde estás mirando. ¿Qué opción muestra la vista desde ese lado?",
+      "why": "Desde ese lado ves la columna más alta de cada fila de cubos. Leyendo de izquierda a derecha, las alturas son 2, 2, 3."
+    },
+    {
+      "q": "¿Qué opción corresponde al mismo objeto ilustrado, simplemente girado en el espacio?",
+      "why": "Esta opción es el mismo objeto rotado. Las otras tres son imágenes especulares: ningún giro las igualaría con el original."
+    },
+    {
+      "q": "¿Qué cubo se puede formar a partir de este desarrollo?",
+      "why": "Al plegar el desarrollo, la cara menta puede quedar arriba, la cara rosa a la izquierda y el anillo a la derecha. El anillo y los cuatro puntos son caras opuestas, por lo que nunca se ven juntas; las demás opciones erróneas muestran las caras invertidas."
+    },
+    {
+      "q": "El papel se dobla según se indica y luego se perfora atravesando todas las capas. ¿Cómo queda al desdoblarlo?",
+      "why": "Al desdoblar, cada perforación se proyecta simétricamente sobre cada línea de pliegue, dejando el papel con 8 orificios."
+    },
+    {
+      "q": "¿Qué opción corresponde al mismo objeto ilustrado, simplemente girado en el espacio?",
+      "why": "Esta opción es el mismo objeto rotado. Las otras tres son imágenes especulares: ningún giro las igualaría con el original."
+    },
+    {
+      "q": "¿Qué cubo se puede formar a partir de este desarrollo?",
+      "why": "Al plegar el desarrollo, la cara violeta puede quedar arriba, los cuatro puntos a la izquierda y el anillo a la derecha. La cara rosa y el anillo son caras opuestas, por lo que nunca se ven a la vez; las demás opciones erróneas muestran las caras en disposición especular."
+    }
+  ]
+}

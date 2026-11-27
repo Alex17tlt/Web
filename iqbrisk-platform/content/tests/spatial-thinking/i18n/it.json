@@ -1,0 +1,119 @@
+{
+  "ui": {
+    "tag": "Pensiero spaziale · 14 minuti",
+    "title": "Test di <em>pensiero spaziale</em>",
+    "sub": "Ruota gli oggetti mentalmente, piega cubi e fogli di carta e immagina strutture da prospettive diverse. Scopri il tuo punteggio spaziale e un profilo su quattro abilità.",
+    "questions": "domande",
+    "minutes": "minuti",
+    "areas": "aree di competenza",
+    "start": "Inizia il test",
+    "rules": [
+      "Le domande diventano più difficili man mano che si procede.",
+      "Risolvi a mente, senza modelli di carta.",
+      "Puoi saltare una domanda, ma non puoi tornare indietro.",
+      "Quando il timer raggiunge lo zero, il test termina."
+    ],
+    "disclaimer": "Il tuo punteggio spaziale indica la percentuale di punti ottenuti; le domande più difficili hanno un peso maggiore. È una misura di allenamento, non una valutazione clinica o standardizzata.",
+    "domains": {
+      "rot": "Rotazione mentale",
+      "net": "Sviluppo di cubi",
+      "paper": "Piegatura della carta",
+      "view": "Punti di vista"
+    },
+    "tips": {
+      "rot": "Per migliorare nella rotazione mentale, individua un dettaglio distintivo dell'oggetto e concentrati solo su quello mentre ruota.",
+      "net": "Nello sviluppo del cubo, individua prima le coppie di facce opposte: sono separate da un quadrato in linea retta e non possono mai essere visibili insieme.",
+      "paper": "Per la piegatura della carta, procedi a ritroso un passaggio alla volta e rifletti i fori prima lungo l'ultima piega.",
+      "view": "Per i punti di vista, immagina di trovarti nel punto indicato dalla freccia e conta solo la colonna più alta in ogni fila."
+    },
+    "skip": "Salta",
+    "next": "Avanti",
+    "finish": "Visualizza il risultato",
+    "timeout": "Tempo scaduto. Ecco il risultato per le domande a cui hai risposto.",
+    "yourScore": "Il tuo punteggio spaziale",
+    "levels": [
+      {
+        "label": "Eccezionale",
+        "text": "Ruoti, pieghi e cambi punto di vista con estrema facilità."
+      },
+      {
+        "label": "Forte",
+        "text": "Le tue abilità spaziali superano di gran lunga il livello base. Le rotazioni più complesse sono il tuo prossimo obiettivo."
+      },
+      {
+        "label": "Solido",
+        "text": "Gestisci bene la maggior parte dei quesiti. L'allenamento costante con rotazioni e sviluppi ti farà progredire rapidamente."
+      },
+      {
+        "label": "In fase di sviluppo",
+        "text": "Il pensiero spaziale migliora rapidamente con la pratica. Inizia con gli esercizi sui punti di vista e sulla carta piegata."
+      }
+    ],
+    "correct": "Risposte corrette",
+    "time": "Tempo",
+    "strongest": "Abilità più forte",
+    "profile": "Il tuo profilo",
+    "review": "Rivedi le risposte",
+    "answer": "Risposta",
+    "skipped": "saltata",
+    "again": "Ripeti"
+  },
+  "q": [
+    {
+      "q": "La freccia verde indica il punto di osservazione. Quale opzione rappresenta la vista da quel lato?",
+      "why": "Da quel lato vedi la colonna più alta in ogni fila di cubi. Da sinistra a destra, le altezze sono 1, 1, 2."
+    },
+    {
+      "q": "Il foglio viene piegato come mostrato, quindi viene praticato un foro attraverso tutti gli strati. Come appare una volta aperto?",
+      "why": "Riaprendo il foglio ogni foro si riflette lungo ogni linea di piega, per un totale di 2 fori disposti simmetricamente rispetto alle pieghe."
+    },
+    {
+      "q": "Quale opzione mostra lo stesso oggetto illustrato, semplicemente ruotato nello spazio?",
+      "why": "Questa opzione è lo stesso oggetto ruotato. Le altre tre sono immagini speculari: nessuna rotazione potrebbe produrle a partire dall'originale."
+    },
+    {
+      "q": "Quale cubo si può formare piegando questo sviluppo piano?",
+      "why": "Ripiegando lo sviluppo, l'anello può trovarsi in alto con la faccia viola a sinistra e il punto a destra. L'anello e la faccia rosa sono facce opposte, quindi non sono mai visibili contemporaneamente; le altre opzioni errate mostrano le facce giuste ma speculari."
+    },
+    {
+      "q": "La freccia verde indica il punto di osservazione. Quale opzione rappresenta la vista da quel lato?",
+      "why": "Da quel lato vedi la colonna più alta in ogni fila di cubi. Da sinistra a destra, le altezze sono 3, 2, 1."
+    },
+    {
+      "q": "Il foglio viene piegato come mostrato, quindi viene praticato un foro attraverso tutti gli strati. Come appare una volta aperto?",
+      "why": "Riaprendo il foglio ogni foro si riflette lungo ogni linea di piega, per un totale di 4 fori disposti simmetricamente rispetto alle pieghe."
+    },
+    {
+      "q": "Quale opzione mostra lo stesso oggetto illustrato, semplicemente ruotato nello spazio?",
+      "why": "Questa opzione è lo stesso oggetto ruotato. Le altre tre sono immagini speculari: nessuna rotazione potrebbe produrle a partire dall'originale."
+    },
+    {
+      "q": "Quale cubo si può formare piegando questo sviluppo piano?",
+      "why": "Ripiegando lo sviluppo, la faccia rosa può trovarsi in alto con i quattro punti a sinistra e la faccia viola a destra. La faccia rosa e il punto sono opposti, quindi non sono mai visibili contemporaneamente; le altre opzioni errate mostrano le facce giuste ma speculari."
+    },
+    {
+      "q": "La freccia verde indica il punto di osservazione. Quale opzione rappresenta la vista da quel lato?",
+      "why": "Da quel lato vedi la colonna più alta in ogni fila di cubi. Da sinistra a destra, le altezze sono 2, 2, 3."
+    },
+    {
+      "q": "Quale opzione mostra lo stesso oggetto illustrato, semplicemente ruotato nello spazio?",
+      "why": "Questa opzione è lo stesso oggetto ruotato. Le altre tre sono immagini speculari: nessuna rotazione potrebbe produrle a partire dall'originale."
+    },
+    {
+      "q": "Quale cubo si può formare piegando questo sviluppo piano?",
+      "why": "Ripiegando lo sviluppo, la faccia verde menta può trovarsi in alto con la faccia rosa a sinistra e l'anello a destra. L'anello e i quattro punti sono opposti, quindi non sono mai visibili insieme; le altre opzioni errate mostrano le facce corrette ma speculari."
+    },
+    {
+      "q": "Il foglio viene piegato come mostrato, quindi viene praticato un foro attraverso tutti gli strati. Come appare una volta aperto?",
+      "why": "Riaprendo il foglio ogni foro si riflette lungo ogni linea di piega, per un totale di 8 fori disposti simmetricamente rispetto alle pieghe."
+    },
+    {
+      "q": "Quale opzione mostra lo stesso oggetto illustrato, semplicemente ruotato nello spazio?",
+      "why": "Questa opzione è lo stesso oggetto ruotato. Le altre tre sono immagini speculari: nessuna rotazione potrebbe produrle a partire dall'originale."
+    },
+    {
+      "q": "Quale cubo si può formare piegando questo sviluppo piano?",
+      "why": "Ripiegando lo sviluppo, la faccia viola può trovarsi in alto con i quattro punti a sinistra e l'anello a destra. La faccia rosa e l'anello sono opposti, quindi non sono mai visibili contemporaneamente; le altre opzioni errate mostrano le facce corrette ma speculari."
+    }
+  ]
+}

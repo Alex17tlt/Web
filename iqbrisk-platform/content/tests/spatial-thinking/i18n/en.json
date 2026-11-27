@@ -1,0 +1,119 @@
+{
+  "ui": {
+    "tag": "Spatial thinking · 14 minutes",
+    "title": "Spatial <em>thinking</em> test",
+    "sub": "Turn objects in your mind, fold cubes and paper, and picture structures from another side. Get your spatial score and a profile across four skills.",
+    "questions": "questions",
+    "minutes": "minutes",
+    "areas": "skill areas",
+    "start": "Start the test",
+    "rules": [
+      "Questions get harder as you go.",
+      "Solve in your head, without paper models.",
+      "You can skip a question, but you cannot go back.",
+      "When the timer reaches zero, the test ends."
+    ],
+    "disclaimer": "Your spatial score shows the share of points you earned, with harder questions counting more. It is a training measure, not a standardised or clinical assessment.",
+    "domains": {
+      "rot": "Mental rotation",
+      "net": "Cube folding",
+      "paper": "Paper folding",
+      "view": "Viewpoints"
+    },
+    "tips": {
+      "rot": "To improve mental rotation, pick one distinctive part of the object and follow only that part as it turns.",
+      "net": "For cube nets, first find the pairs of opposite faces: they are separated by one square in a straight line and can never be seen together.",
+      "paper": "For paper folding, unfold one step at a time and mirror the holes across the last fold first.",
+      "view": "For viewpoints, imagine standing where the arrow starts and count only the tallest column in each line."
+    },
+    "skip": "Skip",
+    "next": "Next",
+    "finish": "See my result",
+    "timeout": "Time is up. Here is your result for the questions you answered.",
+    "yourScore": "Your spatial score",
+    "levels": [
+      {
+        "label": "Exceptional",
+        "text": "You turn, fold and switch viewpoints with ease."
+      },
+      {
+        "label": "Strong",
+        "text": "Your spatial skills are well above the basics. The hardest rotations are your next step."
+      },
+      {
+        "label": "Solid",
+        "text": "You handle most tasks. Regular practice with rotations and nets will move you up quickly."
+      },
+      {
+        "label": "Developing",
+        "text": "Spatial thinking improves fast with practice. Start with the viewpoint and paper tasks."
+      }
+    ],
+    "correct": "Correct answers",
+    "time": "Time",
+    "strongest": "Strongest skill",
+    "profile": "Your profile",
+    "review": "Review the answers",
+    "answer": "Answer",
+    "skipped": "skipped",
+    "again": "Retake"
+  },
+  "q": [
+    {
+      "q": "The green arrow shows where you are looking from. Which option is the view from that side?",
+      "why": "From that side you see the tallest column in each line of cubes. Reading left to right, the heights are 1, 1, 2."
+    },
+    {
+      "q": "The paper is folded as shown, then a hole is punched through all layers. What does it look like when unfolded?",
+      "why": "Unfolding mirrors every hole across each fold line, so the paper ends up with 2 holes placed symmetrically about the folds."
+    },
+    {
+      "q": "Which option is the same object as the one shown, just turned in space?",
+      "why": "This option is the same object turned. The other three are mirror images of it: no rotation can turn them into the original."
+    },
+    {
+      "q": "Which cube can be folded from this net?",
+      "why": "When the net is folded, the ring can sit on top with the violet face on the left and the dot on the right. The ring and the pink face are opposite faces, so they are never visible together; the other wrong options show the right faces in mirrored order."
+    },
+    {
+      "q": "The green arrow shows where you are looking from. Which option is the view from that side?",
+      "why": "From that side you see the tallest column in each line of cubes. Reading left to right, the heights are 3, 2, 1."
+    },
+    {
+      "q": "The paper is folded as shown, then a hole is punched through all layers. What does it look like when unfolded?",
+      "why": "Unfolding mirrors every hole across each fold line, so the paper ends up with 4 holes placed symmetrically about the folds."
+    },
+    {
+      "q": "Which option is the same object as the one shown, just turned in space?",
+      "why": "This option is the same object turned. The other three are mirror images of it: no rotation can turn them into the original."
+    },
+    {
+      "q": "Which cube can be folded from this net?",
+      "why": "When the net is folded, the pink face can sit on top with the four dots on the left and the violet face on the right. The pink face and the dot are opposite faces, so they are never visible together; the other wrong options show the right faces in mirrored order."
+    },
+    {
+      "q": "The green arrow shows where you are looking from. Which option is the view from that side?",
+      "why": "From that side you see the tallest column in each line of cubes. Reading left to right, the heights are 2, 2, 3."
+    },
+    {
+      "q": "Which option is the same object as the one shown, just turned in space?",
+      "why": "This option is the same object turned. The other three are mirror images of it: no rotation can turn them into the original."
+    },
+    {
+      "q": "Which cube can be folded from this net?",
+      "why": "When the net is folded, the mint face can sit on top with the pink face on the left and the ring on the right. The ring and the four dots are opposite faces, so they are never visible together; the other wrong options show the right faces in mirrored order."
+    },
+    {
+      "q": "The paper is folded as shown, then a hole is punched through all layers. What does it look like when unfolded?",
+      "why": "Unfolding mirrors every hole across each fold line, so the paper ends up with 8 holes placed symmetrically about the folds."
+    },
+    {
+      "q": "Which option is the same object as the one shown, just turned in space?",
+      "why": "This option is the same object turned. The other three are mirror images of it: no rotation can turn them into the original."
+    },
+    {
+      "q": "Which cube can be folded from this net?",
+      "why": "When the net is folded, the violet face can sit on top with the four dots on the left and the ring on the right. The pink face and the ring are opposite faces, so they are never visible together; the other wrong options show the right faces in mirrored order."
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "ui": {
+    "tag": "Räumliches Denken · 14 Minuten",
+    "title": "Test zum <em>räumlichen</em> Denken",
+    "sub": "Drehe Objekte im Kopf, falte Würfel und Papier und stelle dir Strukturen aus einer anderen Perspektive vor. Erhalte deinen Raumsinn-Score und ein Profil über vier Fähigkeiten.",
+    "questions": "Fragen",
+    "minutes": "Minuten",
+    "areas": "Kompetenzbereiche",
+    "start": "Test starten",
+    "rules": [
+      "Die Fragen werden im Verlauf schwieriger.",
+      "Löse die Aufgaben im Kopf, ohne Papiermodelle.",
+      "Du kannst eine Frage überspringen, aber nicht zurückgehen.",
+      "Wenn der Timer null erreicht, endet der Test."
+    ],
+    "disclaimer": "Dein Ergebnis beim räumlichen Denken zeigt den Anteil der erreichten Punkte, wobei schwerere Fragen mehr zählen. Es handelt sich um ein Übungsergebnis, nicht um eine standardisierte oder klinische Diagnostik.",
+    "domains": {
+      "rot": "Mentale Rotation",
+      "net": "Würfelnetze",
+      "paper": "Papierfalten",
+      "view": "Blickwinkel"
+    },
+    "tips": {
+      "rot": "Um die mentale Rotation zu verbessern, wähle ein markantes Merkmal des Objekts und verfolge beim Drehen nur diesen Teil.",
+      "net": "Finde bei Würfelnetzen zuerst die gegenüberliegenden Flächenpaare: Sie liegen auf einer geraden Linie durch ein Quadrat getrennt und können nie gleichzeitig sichtbar sein.",
+      "paper": "Falte das Papier beim Papierfalten Schritt für Schritt im Kopf zurück und spiegle die Löcher zuerst an der letzten Faltkante.",
+      "view": "Stelle dir bei Blickwinkeln vor, an der Pfeilposition zu stehen, und zähle in jeder Reihe nur die jeweils höchste Säule."
+    },
+    "skip": "Überspringen",
+    "next": "Weiter",
+    "finish": "Mein Ergebnis anzeigen",
+    "timeout": "Die Zeit ist abgelaufen. Hier ist dein Ergebnis für die beantworteten Fragen.",
+    "yourScore": "Dein Ergebnis für räumliches Denken",
+    "levels": [
+      {
+        "label": "Außergewöhnlich",
+        "text": "Du drehst, faltest und wechselst Blickwinkel mit Leichtigkeit."
+      },
+      {
+        "label": "Stark",
+        "text": "Deine räumlichen Fähigkeiten liegen deutlich über den Grundlagen. Die anspruchsvollsten Rotationen sind dein nächster Schritt."
+      },
+      {
+        "label": "Solide",
+        "text": "Du meisterst die meisten Aufgaben. Regelmäßiges Üben von Rotationen und Würfelnetzen bringt dich schnell voran."
+      },
+      {
+        "label": "Entwicklungsfähig",
+        "text": "Räumliches Denken verbessert sich durch Übung schnell. Beginne am besten mit den Blickwinkel- und Papierfalt-Aufgaben."
+      }
+    ],
+    "correct": "Richtige Antworten",
+    "time": "Zeit",
+    "strongest": "Stärkste Fähigkeit",
+    "profile": "Dein Profil",
+    "review": "Antworten überprüfen",
+    "answer": "Antwort",
+    "skipped": "übersprungen",
+    "again": "Wiederholen"
+  },
+  "q": [
+    {
+      "q": "Der grüne Pfeil zeigt, von wo aus du blickst. Welche Option zeigt die Ansicht von dieser Seite?",
+      "why": "Von dieser Seite aus siehst du die jeweils höchste Säule in jeder Würfelreihe. Von links nach rechts gelesen sind die Höhen 1, 1, 2."
+    },
+    {
+      "q": "Das Papier wird wie dargestellt gefaltet, dann wird ein Loch durch alle Lagen gestanzt. Wie sieht es aufgefaltet aus?",
+      "why": "Beim Auffalten spiegelt sich jedes Loch an jeder Faltlinie, sodass das Papier am Ende 2 symmetrisch zu den Faltungen angeordnete Löcher aufweist."
+    },
+    {
+      "q": "Welche Option zeigt dasselbe Objekt wie abgebildet, nur im Raum gedreht?",
+      "why": "Diese Option ist dasselbe gedrehte Objekt. Die anderen drei sind Spiegelbilder davon: Keine Drehung kann sie in das Original überführen."
+    },
+    {
+      "q": "Welcher Würfel lässt sich aus diesem Netz falten?",
+      "why": "Wird das Netz zusammengefaltet, kann der Ring oben liegen, die violette Fläche links und der Punkt rechts. Der Ring und die rosa Fläche liegen sich gegenüber und sind daher nie gleichzeitig sichtbar; die anderen falschen Optionen zeigen die richtigen Flächen in gespiegelter Reihenfolge."
+    },
+    {
+      "q": "Der grüne Pfeil zeigt, von wo aus du blickst. Welche Option zeigt die Ansicht von dieser Seite?",
+      "why": "Von dieser Seite aus siehst du die jeweils höchste Säule in jeder Würfelreihe. Von links nach rechts gelesen sind die Höhen 3, 2, 1."
+    },
+    {
+      "q": "Das Papier wird wie dargestellt gefaltet, dann wird ein Loch durch alle Lagen gestanzt. Wie sieht es aufgefaltet aus?",
+      "why": "Beim Auffalten spiegelt sich jedes Loch an jeder Faltlinie, sodass das Papier am Ende 4 symmetrisch zu den Faltungen angeordnete Löcher aufweist."
+    },
+    {
+      "q": "Welche Option zeigt dasselbe Objekt wie abgebildet, nur im Raum gedreht?",
+      "why": "Diese Option ist dasselbe gedrehte Objekt. Die anderen drei sind Spiegelbilder davon: Keine Drehung kann sie in das Original überführen."
+    },
+    {
+      "q": "Welcher Würfel lässt sich aus diesem Netz falten?",
+      "why": "Wird das Netz zusammengefaltet, kann die rosa Fläche oben liegen, die vier Punkte links und die violette Fläche rechts. Die rosa Fläche und der Punkt liegen sich gegenüber und sind daher nie gleichzeitig sichtbar; die anderen falschen Optionen zeigen die richtigen Flächen in gespiegelter Reihenfolge."
+    },
+    {
+      "q": "Der grüne Pfeil zeigt, von wo aus du blickst. Welche Option zeigt die Ansicht von dieser Seite?",
+      "why": "Von dieser Seite aus siehst du die jeweils höchste Säule in jeder Würfelreihe. Von links nach rechts gelesen sind die Höhen 2, 2, 3."
+    },
+    {
+      "q": "Welche Option zeigt dasselbe Objekt wie abgebildet, nur im Raum gedreht?",
+      "why": "Diese Option ist dasselbe gedrehte Objekt. Die anderen drei sind Spiegelbilder davon: Keine Drehung kann sie in das Original überführen."
+    },
+    {
+      "q": "Welcher Würfel lässt sich aus diesem Netz falten?",
+      "why": "Wird das Netz zusammengefaltet, kann die mintfarbene Fläche oben liegen, die rosa Fläche links und der Ring rechts. Der Ring und die vier Punkte liegen sich gegenüber und sind daher nie gleichzeitig sichtbar; die anderen falschen Optionen zeigen die richtigen Flächen in gespiegelter Reihenfolge."
+    },
+    {
+      "q": "Das Papier wird wie dargestellt gefaltet, dann wird ein Loch durch alle Lagen gestanzt. Wie sieht es aufgefaltet aus?",
+      "why": "Beim Auffalten spiegelt sich jedes Loch an jeder Faltlinie, sodass das Papier am Ende 8 symmetrisch zu den Faltungen angeordnete Löcher aufweist."
+    },
+    {
+      "q": "Welche Option zeigt dasselbe Objekt wie abgebildet, nur im Raum gedreht?",
+      "why": "Diese Option ist dasselbe gedrehte Objekt. Die anderen drei sind Spiegelbilder davon: Keine Drehung kann sie in das Original überführen."
+    },
+    {
+      "q": "Welcher Würfel lässt sich aus diesem Netz falten?",
+      "why": "Wird das Netz zusammengefaltet, kann die violette Fläche oben liegen, die vier Punkte links und der Ring rechts. Die rosa Fläche und der Ring liegen sich gegenüber und sind daher nie gleichzeitig sichtbar; die anderen falschen Optionen zeigen die richtigen Flächen in gespiegelter Reihenfolge."
+    }
+  ]
+}

@@ -523,7 +523,8 @@ function portraitView(el){
     return `<div class="psec"><div class="psh"><span class="pdot" style="background:${tc(x.topic).bg}"></span><h3>${x.title}</h3></div>${body}</div>`;
   };
   const secs = P.sections.map(sec).join('');
-  const date = new Date().toLocaleDateString(C.lang === 'ru' ? 'ru-RU' : 'en-GB', {day:'numeric', month:'long', year:'numeric'}).replace(/\s?г\.$/, '');
+  const dateLocale = C.lang === 'en' ? 'en-GB' : C.lang === 'ru' ? 'ru-RU' : C.lang;
+  const date = new Date().toLocaleDateString(dateLocale, {day:'numeric', month:'long', year:'numeric'}).replace(/\s?г\.$/, '');
   el.innerHTML = `<div class="phead"><div class="kicker">${P.kicker}</div><h1>${P.h}</h1><p class="mut" style="margin:8px 0 0">${fill(P.sub,{d:date, n:portraitCount(), t:P.sections.length})}</p></div>
     ${secs}
     ${strengths.length ? `<div class="psec"><div class="psh"><span class="pdot" style="background:#17C3A2"></span><h3>${P.strengthsH}</h3></div><ul class="axl">${strengths.map(t => `<li>${t}</li>`).join('')}</ul></div>` : ''}

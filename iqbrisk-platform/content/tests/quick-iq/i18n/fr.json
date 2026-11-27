@@ -1,0 +1,183 @@
+{
+  "ui": {
+    "tag": "12 minutes",
+    "title": "Test de <em>QI</em> rapide",
+    "sub": "15 questions sur les suites logiques, les nombres, les mots et les formes. Obtenez une estimation de votre QI et un aperçu de vos points forts.",
+    "questions": "questions",
+    "minutes": "minutes",
+    "areas": "domaines de compétences",
+    "start": "Commencer le test",
+    "rules": [
+      "Les questions deviennent de plus en plus difficiles.",
+      "Répondez seul, sans calculatrice.",
+      "Vous pouvez passer une question, mais vous ne pourrez pas revenir en arrière.",
+      "Le test se termine lorsque le chronomètre atteint zéro."
+    ],
+    "disclaimer": "Ce test rapide fournit une estimation approximative sur une échelle où 100 représente la moyenne. Il ne s'agit pas d'un bilan psychométrique standardisé ou clinique et il n'a pas été étalonné sur un large échantillon. Considérez-le comme un entraînement indicatif.",
+    "domains": {
+      "num": "Nombres",
+      "logic": "Logique",
+      "verb": "Mots",
+      "vis": "Raisonnement visuel"
+    },
+    "skip": "Passer",
+    "next": "Suivant",
+    "finish": "Voir mon résultat",
+    "timeout": "Temps écoulé. Voici votre résultat pour les questions traitées.",
+    "yourIQ": "Votre QI estimé",
+    "range": "Fourchette probable : {lo}–{hi}",
+    "higher": "Supérieur à environ {p} % de la population sur cette échelle",
+    "levels": [
+      "Très élevé",
+      "Élevé",
+      "Au-dessus de la moyenne",
+      "Dans la moyenne",
+      "En dessous de la moyenne"
+    ],
+    "correct": "Bonnes réponses",
+    "time": "Temps",
+    "strongest": "Point fort",
+    "profile": "Votre profil",
+    "review": "Revoir les réponses",
+    "answer": "Réponse",
+    "skipped": "ignorée",
+    "again": "Recommencer",
+    "share": "Partager le résultat",
+    "shareText": "J'ai obtenu une estimation de QI de {iq} au test rapide IQBrisk. Ferez-vous mieux ? iqbrisk.com",
+    "copied": "Copié dans le presse-papiers"
+  },
+  "q": [
+    {
+      "q": "Quel nombre vient ensuite ?",
+      "why": "+6 à chaque fois.",
+      "opts": [
+        "27",
+        "28",
+        "29",
+        "31"
+      ]
+    },
+    {
+      "q": "Pilote est à avion ce que capitaine est à …",
+      "why": "Un pilote commande un avion ; un capitaine commande un navire.",
+      "opts": [
+        "navire",
+        "mer",
+        "équipage",
+        "uniforme"
+      ]
+    },
+    {
+      "q": "Quel mot n'a pas sa place dans la liste ?",
+      "why": "Le cuivre, le fer et l'argent sont des métaux ; le marbre est une roche.",
+      "opts": [
+        "cuivre",
+        "fer",
+        "argent",
+        "marbre"
+      ]
+    },
+    {
+      "q": "Une recette pour 4 personnes nécessite 300 g de farine. Combien de farine faut-il pour 10 personnes ?",
+      "why": "75 g par personne × 10 = 750 g.",
+      "opts": [
+        "600 g",
+        "700 g",
+        "750 g",
+        "800 g"
+      ]
+    },
+    {
+      "q": "La boîte A est plus lourde que la boîte B mais plus légère que la boîte C. La boîte D est plus légère que la boîte B. Quelle boîte est la plus légère ?",
+      "why": "Ordre de la plus lourde à la plus légère : C, A, B, D.",
+      "opts": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "q": "Quel nombre remplace le point d'interrogation ?",
+      "why": "Sur chaque ligne, la somme des deux premiers nombres donne le troisième : 7 + 2 = 9.",
+      "opts": [
+        "5",
+        "9",
+        "11",
+        "14"
+      ]
+    },
+    {
+      "q": "Quelle option complète la grille ?",
+      "why": "Sur chaque ligne, l'aiguille tourne de 45° dans le sens des aiguilles d'une montre de case en case. La dernière ligne commence vers la gauche, la dernière case pointe donc vers le haut."
+    },
+    {
+      "q": "Tous les zemps sont des lirps. Certains lirps sont bleus. Rien de ce qui est bleu n'est rond. Quelle affirmation est nécessairement vraie ?",
+      "why": "Les lirps bleus ne peuvent pas être ronds, donc au moins certains lirps ne sont pas ronds. Rien n'indique si un zemp est bleu ou rond.",
+      "opts": [
+        "Aucun zemp n'est rond",
+        "Certains lirps ne sont pas ronds",
+        "Certains zemps sont bleus",
+        "Tous les lirps sont ronds"
+      ]
+    },
+    {
+      "q": "Quel nombre vient ensuite ?",
+      "why": "Multipliez par 2 et ajoutez 1 : 47 × 2 + 1 = 95.",
+      "opts": [
+        "71",
+        "94",
+        "95",
+        "96"
+      ]
+    },
+    {
+      "q": "Un téléphone perd 10 % de sa valeur chaque année. Il vaut 500 $ aujourd'hui. Quelle sera sa valeur dans deux ans ?",
+      "why": "Après un an : 450 $. Après deux ans : 90 % de 450 $ = 405 $. La dépréciation s'applique à chaque fois sur la nouvelle valeur.",
+      "opts": [
+        "400 $",
+        "405 $",
+        "410 $",
+        "450 $"
+      ]
+    },
+    {
+      "q": "Trois de ces figures sont identiques et simplement tournées. Laquelle est différente ?",
+      "why": "Elle est l'image miroir des autres. Aucune rotation ne permet de l'obtenir."
+    },
+    {
+      "q": "Quelle option complète la grille ?",
+      "why": "Dans chaque ligne, le troisième carré contient les points qui n'apparaissent que dans un seul des deux premiers carrés. Les points présents dans les deux s'annulent."
+    },
+    {
+      "q": "Quel est l'angle formé par les aiguilles d'une montre à 9 h 30 ?",
+      "why": "À 9 h 30, la grande aiguille pointe sur le 6 (180°) et la petite se trouve à mi-chemin entre 9 et 10 (285°). 285 − 180 = 105°.",
+      "opts": [
+        "90°",
+        "100°",
+        "105°",
+        "120°"
+      ]
+    },
+    {
+      "q": "Quel nombre vient ensuite ?",
+      "why": "Deux séries s'alternent : 8, 10, 12, 14 (+2) et 12, 15, 18 (+3). Le nombre suivant relève de la première série.",
+      "opts": [
+        "14",
+        "16",
+        "20",
+        "21"
+      ]
+    },
+    {
+      "q": "Anna a deux fois l'âge qu'avait Ben quand Anna avait l'âge qu'a Ben aujourd'hui. Anna a 40 ans. Quel âge a Ben ?",
+      "why": "Si Ben a 30 ans, alors il y a 10 ans Anna avait 30 ans et Ben en avait 20. Anna a aujourd'hui 40 ans = 2 × 20.",
+      "opts": [
+        "20",
+        "25",
+        "30",
+        "35"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,183 @@
+{
+  "ui": {
+    "tag": "12 minuti",
+    "title": "Test rapido del <em>QI</em>",
+    "sub": "15 domande su sequenze logiche, numeri, parole e forme. Ottieni una stima del tuo quoziente intellettivo e un profilo dei tuoi punti di forza.",
+    "questions": "domande",
+    "minutes": "minuti",
+    "areas": "aree di competenza",
+    "start": "Inizia il test",
+    "rules": [
+      "Le domande diventano più difficili man mano che si procede.",
+      "Lavora da solo, senza calcolatrice.",
+      "Puoi saltare una domanda, ma non puoi tornare indietro.",
+      "Quando il timer raggiunge lo zero, il test termina."
+    ],
+    "disclaimer": "Questo rapido test fornisce una stima approssimativa su una scala in cui 100 rappresenta la media. Non è una valutazione clinica o standardizzata del QI e non è stato calibrato su un ampio campione di popolazione. Consideralo come una rapida panoramica a scopo di esercizio.",
+    "domains": {
+      "num": "Numeri",
+      "logic": "Logica",
+      "verb": "Parole",
+      "vis": "Ragionamento visivo"
+    },
+    "skip": "Salta",
+    "next": "Avanti",
+    "finish": "Visualizza il risultato",
+    "timeout": "Tempo scaduto. Ecco il risultato per le domande a cui hai risposto.",
+    "yourIQ": "Il tuo QI stimato",
+    "range": "Intervallo probabile: {lo}–{hi}",
+    "higher": "Superiore a circa il {p}% delle persone su questa scala",
+    "levels": [
+      "Molto alto",
+      "Alto",
+      "Sopra la media",
+      "Nella media",
+      "Sotto la media"
+    ],
+    "correct": "Risposte corrette",
+    "time": "Tempo",
+    "strongest": "Area più forte",
+    "profile": "Il tuo profilo",
+    "review": "Rivedi le risposte",
+    "answer": "Risposta",
+    "skipped": "saltata",
+    "again": "Ripeti",
+    "share": "Condividi il risultato",
+    "shareText": "Ho ottenuto un QI stimato di {iq} nel test rapido IQBrisk. Riesci a fare di meglio? iqbrisk.com",
+    "copied": "Copiato negli appunti"
+  },
+  "q": [
+    {
+      "q": "Quale numero viene dopo?",
+      "why": "+6 ogni volta.",
+      "opts": [
+        "27",
+        "28",
+        "29",
+        "31"
+      ]
+    },
+    {
+      "q": "Il pilota sta all'aereo come il capitano sta a …",
+      "why": "Un pilota comanda un aereo; un capitano comanda una nave.",
+      "opts": [
+        "nave",
+        "mare",
+        "equipaggio",
+        "divisa"
+      ]
+    },
+    {
+      "q": "Quale parola non appartiene al gruppo?",
+      "why": "Rame, ferro e argento sono metalli; il marmo è una roccia.",
+      "opts": [
+        "rame",
+        "ferro",
+        "argento",
+        "marmo"
+      ]
+    },
+    {
+      "q": "Una ricetta per 4 persone richiede 300 g di farina. Quanta farina serve per 10 persone?",
+      "why": "75 g a persona × 10 = 750 g.",
+      "opts": [
+        "600 g",
+        "700 g",
+        "750 g",
+        "800 g"
+      ]
+    },
+    {
+      "q": "La scatola A è più pesante della scatola B ma più leggera della scatola C. La scatola D è più leggera della scatola B. Quale scatola è la più leggera?",
+      "why": "Ordine dalla più pesante: C, A, B, D.",
+      "opts": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "q": "Quale numero sostituisce il punto interrogativo?",
+      "why": "In ogni riga, la somma dei primi due numeri dà il terzo: 7 + 2 = 9.",
+      "opts": [
+        "5",
+        "9",
+        "11",
+        "14"
+      ]
+    },
+    {
+      "q": "Quale opzione completa la griglia?",
+      "why": "In ogni riga la lancetta ruota di 45° in senso orario da una casella all'altra. L'ultima riga inizia puntando a sinistra, quindi l'ultima casella punta dritta verso l'alto."
+    },
+    {
+      "q": "Tutti gli zemp sono lirp. Alcuni lirp sono blu. Nessuna cosa blu è rotonda. Quale affermazione deve essere vera?",
+      "why": "I lirp blu non possono essere rotondi, quindi almeno alcuni lirp non sono rotondi. Non vi sono informazioni sul fatto che gli zemp siano blu o rotondi.",
+      "opts": [
+        "Nessun zemp è rotondo",
+        "Alcuni lirp non sono rotondi",
+        "Alcuni zemp sono blu",
+        "Tutti i lirp sono rotondi"
+      ]
+    },
+    {
+      "q": "Quale numero viene dopo?",
+      "why": "Raddoppia il numero e aggiungi 1: 47 × 2 + 1 = 95.",
+      "opts": [
+        "71",
+        "94",
+        "95",
+        "96"
+      ]
+    },
+    {
+      "q": "Un telefono perde il 10% del suo valore ogni anno. Oggi vale 500 $. Quanto varrà tra due anni?",
+      "why": "Dopo un anno: 450 $. Dopo due anni: il 90% di 450 $ = 405 $. La perdita si calcola ogni volta sul nuovo valore.",
+      "opts": [
+        "400 $",
+        "405 $",
+        "410 $",
+        "450 $"
+      ]
+    },
+    {
+      "q": "Tre di queste figure sono identiche e solo ruotate. Quale è diversa?",
+      "why": "È l'immagine speculare delle altre. Nessuna rotazione può ricrearla."
+    },
+    {
+      "q": "Quale opzione completa la griglia?",
+      "why": "In ogni riga, il terzo quadrato mostra i punti che compaiono esattamente in uno solo dei primi due quadrati. I punti presenti in entrambi si annullano."
+    },
+    {
+      "q": "Qual è l'angolo tra le lancette delle ore e dei minuti di un orologio alle 9:30?",
+      "why": "Alle 9:30 la lancetta dei minuti punta sul 6 (180°) e quella delle ore è a metà tra il 9 e il 10 (285°). 285 − 180 = 105°.",
+      "opts": [
+        "90°",
+        "100°",
+        "105°",
+        "120°"
+      ]
+    },
+    {
+      "q": "Quale numero viene dopo?",
+      "why": "Si alternano due sequenze: 8, 10, 12, 14 (+2) e 12, 15, 18 (+3). Il numero successivo appartiene alla prima.",
+      "opts": [
+        "14",
+        "16",
+        "20",
+        "21"
+      ]
+    },
+    {
+      "q": "Anna ha il doppio degli anni che aveva Ben quando Anna aveva l'età che Ben ha adesso. Anna ha 40 anni. Quanti anni ha Ben?",
+      "why": "Se Ben ha 30 anni, 10 anni fa Anna ne aveva 30 e Ben 20. Anna ha ora 40 anni = 2 × 20.",
+      "opts": [
+        "20",
+        "25",
+        "30",
+        "35"
+      ]
+    }
+  ]
+}

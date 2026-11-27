@@ -1,0 +1,119 @@
+{
+  "ui": {
+    "tag": "Raisonnement spatial · 14 minutes",
+    "title": "Test de <em>raisonnement spatial</em>",
+    "sub": "Faites pivoter des objets mentalement, pliez des patrons de cubes et du papier, et observez des structures sous d'autres angles. Obtenez votre score spatial et un profil détaillé sur quatre compétences.",
+    "questions": "questions",
+    "minutes": "minutes",
+    "areas": "domaines de compétences",
+    "start": "Commencer le test",
+    "rules": [
+      "Les questions deviennent de plus en plus difficiles.",
+      "Résolvez mentalement, sans maquette papier.",
+      "Vous pouvez passer une question, mais vous ne pourrez pas revenir en arrière.",
+      "Le test se termine lorsque le chronomètre atteint zéro."
+    ],
+    "disclaimer": "Votre score spatial représente la part des points accumulés, les questions complexes rapportant davantage. Il s'agit d'un entraînement, et non d'une évaluation standardisée ou clinique.",
+    "domains": {
+      "rot": "Rotation mentale",
+      "net": "Patrons de cubes",
+      "paper": "Pliage de papier",
+      "view": "Points de vue"
+    },
+    "tips": {
+      "rot": "Pour réussir les rotations mentales, repérez un élément saillant de la forme et suivez uniquement sa position lors de la rotation.",
+      "net": "Pour les patrons de cubes, identifiez d'abord les paires de faces opposées : elles sont séparées par une case en ligne droite et ne se voient jamais ensemble.",
+      "paper": "Pour le pliage de papier, dépliez mentalement étape par étape en projetant les trous en miroir par rapport au dernier pli en premier.",
+      "view": "Pour les points de vue, projetez-vous à l'emplacement de la flèche et retenez seulement la colonne la plus haute de chaque rangée."
+    },
+    "skip": "Passer",
+    "next": "Suivant",
+    "finish": "Voir mon résultat",
+    "timeout": "Temps écoulé. Voici votre résultat pour les questions traitées.",
+    "yourScore": "Votre score spatial",
+    "levels": [
+      {
+        "label": "Exceptionnel",
+        "text": "Vous pivotez, pliez et changez de point de vue sans aucune difficulté."
+      },
+      {
+        "label": "Avancé",
+        "text": "Vos compétences spatiales dépassent largement les bases. Les rotations complexes représentent votre prochaine étape."
+      },
+      {
+        "label": "Solide",
+        "text": "Vous maîtrisez la majorité des situations. Une pratique régulière des rotations et patrons vous fera rapidement progresser."
+      },
+      {
+        "label": "En développement",
+        "text": "Le repérage spatial s'améliore très vite avec la pratique. Concentrez-vous d'abord sur les perspectives et le pliage de papier."
+      }
+    ],
+    "correct": "Bonnes réponses",
+    "time": "Temps",
+    "strongest": "Point fort",
+    "profile": "Votre profil",
+    "review": "Revoir les réponses",
+    "answer": "Réponse",
+    "skipped": "ignorée",
+    "again": "Recommencer"
+  },
+  "q": [
+    {
+      "q": "La flèche verte indique votre point de vue. Quelle option correspond à la vue depuis cette position ?",
+      "why": "Depuis cette position, vous voyez la colonne la plus haute de chaque ligne de cubes. De gauche à droite, les hauteurs sont 1, 1, 2."
+    },
+    {
+      "q": "La feuille est pliée comme illustré, puis un trou est perforé à travers toutes les épaisseurs. À quoi ressemble-t-elle une fois dépliée ?",
+      "why": "Le dépliage projette chaque perforation en miroir sur chaque pli, le papier comporte donc au final 2 trous disposés symétriquement."
+    },
+    {
+      "q": "Quelle option correspond au même objet que celui illustré, simplement tourné dans l'espace ?",
+      "why": "Cette option correspond au même objet après rotation. Les trois autres sont des images miroir : aucune rotation ne permet de les aligner."
+    },
+    {
+      "q": "Quel cube peut être formé en assemblant ce patron ?",
+      "why": "Lorsque le patron est assemblé, l'anneau peut se trouver sur le dessus avec la face violette à gauche et le point à droite. L'anneau et la face rose sont opposés, ils ne sont donc jamais visibles ensemble ; les autres options incorrectes affichent les bonnes faces mais inversées en miroir."
+    },
+    {
+      "q": "La flèche verte indique votre point de vue. Quelle option correspond à la vue depuis cette position ?",
+      "why": "Depuis cette position, vous voyez la colonne la plus haute de chaque ligne de cubes. De gauche à droite, les hauteurs sont 3, 2, 1."
+    },
+    {
+      "q": "La feuille est pliée comme illustré, puis un trou est perforé à travers toutes les épaisseurs. À quoi ressemble-t-elle une fois dépliée ?",
+      "why": "Le dépliage projette chaque perforation en miroir sur chaque pli, le papier comporte donc au final 4 trous disposés symétriquement."
+    },
+    {
+      "q": "Quelle option correspond au même objet que celui illustré, simplement tourné dans l'espace ?",
+      "why": "Cette option correspond au même objet après rotation. Les trois autres sont des images miroir : aucune rotation ne permet de les aligner."
+    },
+    {
+      "q": "Quel cube peut être formé en assemblant ce patron ?",
+      "why": "Lorsque le patron est assemblé, la face rose peut être en haut avec les quatre points à gauche et la face violette à droite. La face rose et le point unique sont opposés et ne sont jamais visibles ensemble ; les autres options incorrectes présentent les bonnes faces en miroir."
+    },
+    {
+      "q": "La flèche verte indique votre point de vue. Quelle option correspond à la vue depuis cette position ?",
+      "why": "Depuis cette position, vous voyez la colonne la plus haute de chaque ligne de cubes. De gauche à droite, les hauteurs sont 2, 2, 3."
+    },
+    {
+      "q": "Quelle option correspond au même objet que celui illustré, simplement tourné dans l'espace ?",
+      "why": "Cette option correspond au même objet après rotation. Les trois autres sont des images miroir : aucune rotation ne permet de les aligner."
+    },
+    {
+      "q": "Quel cube peut être formé en assemblant ce patron ?",
+      "why": "Lorsque le patron est assemblé, la face menthe peut être en haut avec la face rose à gauche et l'anneau à droite. L'anneau et les quatre points sont opposés et ne sont jamais visibles en même temps ; les autres options incorrectes présentent les faces inversées en miroir."
+    },
+    {
+      "q": "La feuille est pliée comme illustré, puis un trou est perforé à travers toutes les épaisseurs. À quoi ressemble-t-elle une fois dépliée ?",
+      "why": "Le dépliage projette chaque perforation en miroir sur chaque pli, le papier comporte donc au final 8 trous disposés symétriquement."
+    },
+    {
+      "q": "Quelle option correspond au même objet que celui illustré, simplement tourné dans l'espace ?",
+      "why": "Cette option correspond au même objet après rotation. Les trois autres sont des images miroir : aucune rotation ne permet de les aligner."
+    },
+    {
+      "q": "Quel cube peut être formé en assemblant ce patron ?",
+      "why": "Lorsque le patron est assemblé, la face violette peut être en haut avec les quatre points à gauche et l'anneau à droite. La face rose et l'anneau sont opposés et ne sont jamais visibles en même temps ; les autres options incorrectes présentent les bonnes faces en miroir."
+    }
+  ]
+}

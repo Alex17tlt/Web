@@ -1,5 +1,6 @@
-import { readFile } from "node:fs/promises";
+import { access, readFile } from "node:fs/promises";
 import path from "node:path";
+import { getLocale } from "next-intl/server";
 import { redirect } from "next/navigation";
 import { requireMember } from "@/lib/auth/session";
 import { getCourse } from "@/lib/courses";
@@ -16,6 +17,28 @@ const TYPES: Record<string, string> = {
   ".jpg": "image/jpeg",
   ".jpeg": "image/jpeg",
 };
+
+const EN_SCRIPTS = ["content-en.js", "portrait-en.js"];
+
+/** Point index.html at content-<locale>.js when that file exists. */
+async function localizeHtml(html: string, root: string, locale: string): Promise<string> {
+  if (locale === "en") return html;
+  let out = html;
+  let swapped = false;
+  for (const name of EN_SCRIPTS) {
+    const localized = name.replace("-en.js", `-${locale}.js`);
+    if (!out.includes(`src="${name}"`)) continue;
+    try {
+      await access(path.join(root, localized));
+    } catch {
+      continue;
+    }
+    out = out.replaceAll(`src="${name}"`, `src="${localized}"`);
+    swapped = true;
+  }
+  if (!swapped) return html;
+  return out.replace('<html lang="en">', `<html lang="${locale}">`);
+}
 
 type Ctx = { params: Promise<{ slug: string; path?: string[] }> };
 
@@ -42,6 +65,17 @@ export async function GET(_req: Request, { params }: Ctx) {
   if (!type) return new Response("Not found", { status: 404 });
 
   try {
+    if (path.extname(file).toLowerCase() === ".html") {
+      const html = await localizeHtml(await readFile(file, "utf8"), root, await getLocale());
+      return new Response(html, {
+        headers: {
+          "Content-Type": type,
+          "Cache-Control": "private, no-cache",
+          "Vary": "Cookie",
+          "X-Content-Type-Options": "nosniff",
+        },
+      });
+    }
     const data = await readFile(file);
     return new Response(new Uint8Array(data), {
       headers: {

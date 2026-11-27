@@ -1,0 +1,183 @@
+{
+  "ui": {
+    "tag": "12 Minuten",
+    "title": "Schneller <em>IQ</em>-Test",
+    "sub": "15 Fragen zu Mustern, Logik, Zahlen, Wörtern und Formen. Erhalte eine Einschätzung deines IQ-Werts und ein Profil deiner Stärken.",
+    "questions": "Fragen",
+    "minutes": "Minuten",
+    "areas": "Kompetenzbereiche",
+    "start": "Test starten",
+    "rules": [
+      "Die Fragen werden im Verlauf schwieriger.",
+      "Arbeite allein, ohne Taschenrechner.",
+      "Du kannst eine Frage überspringen, aber nicht zurückgehen.",
+      "Wenn der Timer null erreicht, endet der Test."
+    ],
+    "disclaimer": "Dieser Kurztest liefert eine ungefähre Einschätzung auf einer Skala, bei der 100 der Durchschnitt ist. Es handelt sich nicht um eine standardisierte oder klinische IQ-Diagnostik und er wurde nicht an einer großen Population normiert. Nutze ihn als kurze Momentaufnahme zur Übung.",
+    "domains": {
+      "num": "Zahlen",
+      "logic": "Logik",
+      "verb": "Wörter",
+      "vis": "Visuelles Denken"
+    },
+    "skip": "Überspringen",
+    "next": "Weiter",
+    "finish": "Mein Ergebnis anzeigen",
+    "timeout": "Die Zeit ist abgelaufen. Hier ist dein Ergebnis für die beantworteten Fragen.",
+    "yourIQ": "Dein geschätzter IQ",
+    "range": "Wahrscheinlicher Bereich: {lo}–{hi}",
+    "higher": "Höher als etwa {p} % der Menschen auf dieser Skala",
+    "levels": [
+      "Sehr hoch",
+      "Hoch",
+      "Überdurchschnittlich",
+      "Durchschnittlich",
+      "Unterdurchschnittlich"
+    ],
+    "correct": "Richtige Antworten",
+    "time": "Zeit",
+    "strongest": "Stärkster Bereich",
+    "profile": "Dein Profil",
+    "review": "Antworten überprüfen",
+    "answer": "Antwort",
+    "skipped": "übersprungen",
+    "again": "Wiederholen",
+    "share": "Ergebnis teilen",
+    "shareText": "Ich habe beim IQBrisk-Kurztest einen geschätzten IQ von {iq} erreicht. Schaffst du mehr? iqbrisk.com",
+    "copied": "In die Zwischenablage kopiert"
+  },
+  "q": [
+    {
+      "q": "Welche Zahl folgt als Nächstes?",
+      "why": "Jedes Mal +6.",
+      "opts": [
+        "27",
+        "28",
+        "29",
+        "31"
+      ]
+    },
+    {
+      "q": "Pilot verhält sich zu Flugzeug wie Kapitän zu …",
+      "why": "Ein Pilot steuert ein Flugzeug; ein Kapitän steuert ein Schiff.",
+      "opts": [
+        "Schiff",
+        "Meer",
+        "Besatzung",
+        "Uniform"
+      ]
+    },
+    {
+      "q": "Welches Wort passt nicht dazu?",
+      "why": "Kupfer, Eisen und Silber sind Metalle; Marmor ist ein Gestein.",
+      "opts": [
+        "Kupfer",
+        "Eisen",
+        "Silber",
+        "Marmor"
+      ]
+    },
+    {
+      "q": "Ein Rezept für 4 Personen benötigt 300 g Mehl. Wie viel Mehl wird für 10 Personen benötigt?",
+      "why": "75 g pro Person × 10 = 750 g.",
+      "opts": [
+        "600 g",
+        "700 g",
+        "750 g",
+        "800 g"
+      ]
+    },
+    {
+      "q": "Kiste A ist schwerer als Kiste B, aber leichter als Kiste C. Kiste D ist leichter als Kiste B. Welche Kiste ist die leichteste?",
+      "why": "Reihenfolge von schwer nach leicht: C, A, B, D.",
+      "opts": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "q": "Welche Zahl ersetzt das Fragezeichen?",
+      "why": "In jeder Zeile ergibt die Summe der ersten beiden Zahlen die dritte: 7 + 2 = 9.",
+      "opts": [
+        "5",
+        "9",
+        "11",
+        "14"
+      ]
+    },
+    {
+      "q": "Welche Option vervollständigt das Raster?",
+      "why": "In jeder Zeile dreht sich der Zeiger von Zelle zu Zelle um 45° im Uhrzeigersinn. Die unterste Zeile beginnt nach links zeigend, sodass die letzte Zelle gerade nach oben zeigt."
+    },
+    {
+      "q": "Alle Zemps sind Lirps. Einige Lirps sind blau. Kein blaues Ding ist rund. Welche Aussage muss wahr sein?",
+      "why": "Die blauen Lirps können nicht rund sein, daher sind zumindest einige Lirps nicht rund. Es gibt keinen Hinweis darauf, ob irgendein Zemp blau oder rund ist.",
+      "opts": [
+        "Kein Zemp ist rund",
+        "Einige Lirps sind nicht rund",
+        "Einige Zemps sind blau",
+        "Alle Lirps sind rund"
+      ]
+    },
+    {
+      "q": "Welche Zahl folgt als Nächstes?",
+      "why": "Die Zahl verdoppeln und 1 addieren: 47 × 2 + 1 = 95.",
+      "opts": [
+        "71",
+        "94",
+        "95",
+        "96"
+      ]
+    },
+    {
+      "q": "Ein Smartphone verliert jedes Jahr 10 % an Wert. Heute ist es 500 $ wert. Wie viel ist es in zwei Jahren wert?",
+      "why": "Nach einem Jahr: 450 $. Nach zwei Jahren: 90 % von 450 $ = 405 $. Der Wertverlust bezieht sich jedes Mal auf den neuen Wert.",
+      "opts": [
+        "400 $",
+        "405 $",
+        "410 $",
+        "450 $"
+      ]
+    },
+    {
+      "q": "Drei davon haben dieselbe Form und sind nur gedreht. Welche unterscheidet sich?",
+      "why": "Sie ist ein Spiegelbild der anderen. Keine Drehung kann sie erzeugen."
+    },
+    {
+      "q": "Welche Option vervollständigt das Raster?",
+      "why": "In jeder Zeile zeigt das dritte Quadrat die Punkte, die in genau einem der ersten beiden Quadrate vorkommen. Punkte, die in beiden vorkommen, heben sich auf."
+    },
+    {
+      "q": "Wie groß ist der Winkel zwischen dem Stunden- und dem Minutenzeiger einer Uhr um 9:30 Uhr?",
+      "why": "Um 9:30 Uhr zeigt der Minutenzeiger auf die 6 (180°) und der Stundenzeiger genau zwischen 9 und 10 (285°). 285 − 180 = 105°.",
+      "opts": [
+        "90°",
+        "100°",
+        "105°",
+        "120°"
+      ]
+    },
+    {
+      "q": "Welche Zahl folgt als Nächstes?",
+      "why": "Zwei Zahlenfolgen wechseln sich ab: 8, 10, 12, 14 (+2) und 12, 15, 18 (+3). Die nächste Zahl gehört zur ersten Folge.",
+      "opts": [
+        "14",
+        "16",
+        "20",
+        "21"
+      ]
+    },
+    {
+      "q": "Anna ist doppelt so alt wie Ben war, als Anna so alt war wie Ben heute ist. Anna ist 40. Wie alt ist Ben?",
+      "why": "Wenn Ben 30 ist, war Anna vor 10 Jahren 30 und Ben 20. Anna ist heute 40 = 2 × 20.",
+      "opts": [
+        "20",
+        "25",
+        "30",
+        "35"
+      ]
+    }
+  ]
+}
