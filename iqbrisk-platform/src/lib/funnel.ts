@@ -84,7 +84,7 @@ export type FunnelRow = {
   id: string;
   label: string;
   people: number;
-  /** Share of the previous step who also reached this one. Null on the first row. */
+  /** Share of the first step who reached this one, 0–100+. Null when nobody reached the first step. */
   continued: number | null;
   /** People on the previous step who never reached this one. Null on the first row. */
   dropped: number | null;
@@ -105,6 +105,7 @@ export function funnelReport(since: Date | null): FunnelRow[] {
       .map((step) => ({ id: step, label: step })),
   ];
 
+  const baseline = ordered.length ? (byStep.get(ordered[0].id) ?? 0) : 0;
   let previous: number | null = null;
   return ordered.map((step) => {
     const people = byStep.get(step.id) ?? 0;
@@ -112,7 +113,7 @@ export function funnelReport(since: Date | null): FunnelRow[] {
       id: step.id,
       label: step.label,
       people,
-      continued: previous === null || previous === 0 ? null : Math.round((people / previous) * 100),
+      continued: baseline === 0 ? null : (people / baseline) * 100,
       dropped: previous === null ? null : Math.max(0, previous - people),
     };
     previous = people;
