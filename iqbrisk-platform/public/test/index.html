@@ -302,13 +302,8 @@ html.quizfit .compact .pick{margin-bottom:8px}
 .upprice em{font-style:normal;background:#E4F7F1;color:#0E9C80;font-weight:800;font-size:13px;border-radius:99px;padding:6px 10px;white-space:nowrap}
 .upb{display:grid;gap:12px;padding:20px 20px 6px}.upi{display:flex;align-items:center;gap:12px;font-size:16px;font-weight:600}.upi span{flex:none;width:40px;height:40px;border-radius:12px;background:#F1ECFF;display:grid;place-items:center}
 .upno{display:block;margin:10px auto 0;border:0;background:none;color:var(--mut);font-weight:700;font-size:14px;text-decoration:underline;padding:6px}
-.cov{position:fixed;inset:0;z-index:40;background:rgba(23,20,43,.5);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:none;align-items:flex-end;justify-content:center}
-.cov.on{display:flex;animation:fade .2s ease}
-.cosh{position:relative;width:min(480px,100%);max-height:92vh;overflow-y:auto;background:#fff;border-radius:26px 26px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -12px 40px rgba(23,20,43,.2);animation:up .35s cubic-bezier(.2,.9,.3,1.1)}
-@media(min-width:600px){.cov{align-items:center}.cosh{border-radius:26px}}
-.cox{position:absolute;top:10px;right:10px;width:38px;height:38px;border:0;border-radius:50%;background:#F4F2F9;color:#8C86A3;font-size:24px;line-height:1}
-.cotm{display:flex;align-items:center;justify-content:center;gap:8px;margin:30px 0 14px;padding:10px;border-radius:12px;background:#F1ECFF;color:var(--p);font-size:14px;font-weight:600}.cotm b{font-variant-numeric:tabular-nums}
-.cosh h2{margin:0;text-align:center;font-size:clamp(22px,6.4vw,26px);line-height:1.2;letter-spacing:-.01em;text-wrap:balance}.cosh h2 em{font-style:normal;color:var(--p)}
+.paybox{scroll-margin-top:156px;margin-top:22px;border:1px solid #DCD0FF;border-radius:26px;padding:18px 16px 16px;background:linear-gradient(180deg,#FFFFFF,#F6F2FF);box-shadow:0 12px 30px rgba(109,61,242,.08)}
+.paybox h2{margin:0;text-align:center;font-size:clamp(22px,6.4vw,26px);line-height:1.2;letter-spacing:-.01em;text-wrap:balance}.paybox h2 em{font-style:normal;color:var(--p)}
 .cosec{display:flex;align-items:center;justify-content:center;gap:7px;margin:10px 0 14px;font-size:13.5px;color:var(--mut);font-weight:600}
 .cosum{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0}.cosum div{display:flex;justify-content:space-between;padding:4px 0;font-size:14px;color:var(--mut)}
 .cosum .tot{color:var(--ink);font-weight:800;font-size:15.5px}.cosum .neg{color:#0E9C80;font-weight:700}.cosum .svd{justify-content:flex-end;color:#0E9C80;font-weight:800;font-size:13.5px}
@@ -324,7 +319,7 @@ html.quizfit .compact .pick{margin-bottom:8px}
 .offend{height:120px}
 .rev span b{color:#5C5378}
 .upt p{font-size:13px;opacity:.85}
-.cosh .terms4{color:#BDB8CC}.cosh .terms4 a{color:#ABA5C0}
+.paybox .terms4{margin-top:14px}
 .upt p{font-size:11px!important;opacity:.6!important}
 .updisc{margin:16px 16px 0}
 .appw{text-align:center;padding-top:10px}
@@ -744,16 +739,7 @@ offer(){const T=OFFER_TXT,O=OFFER,pct=Math.round((1-O.trialPrice/O.oldPrice)*100
   <div class="trust">${[ico.lock,ico.cal,ico.chat].map((p,i)=>`<div>${svgI(p)}<span>${T.trust[i]}</span></div>`).join('')}</div>
   <h2 class="h2">${T.getH}</h2>
   <div class="gets">${T.get.map((g,i)=>`<div><span>${svgI(gico[i])}</span><p>${g}</p></div>`).join('')}</div>
-  <h2 class="h2">${T.revH}</h2>
-  <div class="revs" id="revs">${T.revs.map(r=>`<div class="rev"><div class="stars">★★★★★</div><b>${r.t}</b><p>${r.x}</p><span>${r.n}</span></div>`).join('')}</div>
-  <div class="rdots">${T.revs.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>
-  <h2 class="h2">${T.planH}</h2><p class="sub">${T.planSub.replace('{t}',t)}</p>
-  <div class="box fig"><svg viewBox="0 0 360 170" role="img" aria-label="${T.illus}"><defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6D3DF2" stop-opacity=".3"/><stop offset="1" stop-color="#17C3A2" stop-opacity="0"/></linearGradient></defs><path d="M20,130 C90,125 140,95 200,75 S300,30 340,24 L340,140 L20,140Z" fill="url(#pg)"/><path d="M20,130 C90,125 140,95 200,75 S300,30 340,24" fill="none" stroke="url(#lg)" stroke-width="4" stroke-linecap="round"/><circle cx="20" cy="130" r="6" fill="#6D3DF2"/><circle cx="340" cy="24" r="7" fill="#17C3A2" stroke="#fff" stroke-width="3"/>${T.weeks.map((w,i)=>`<text x="${20+i*80}" y="160" text-anchor="${i===0?'start':i===4?'end':'middle'}" font-size="11" fill="#6E6A85" font-family="Manrope,Arial,sans-serif">${w}</text>`).join('')}</svg><p class="small" style="margin:6px 0 0">${T.illus}</p></div>
-  <div class="box" style="margin-top:12px"><ul class="list">${goals.map(g=>`<li>${g}</li>`).join('')}<li>${T.daily.replace('{t}',t)}</li></ul></div>
-  <h2 class="h2">${T.faqH}</h2>
-  <div class="faq">${T.faq.map(([q,a])=>`<details><summary>${q}<i></i></summary><p>${a}</p></details>`).join('')}</div>
-  <div class="cov" id="cov" role="dialog" aria-modal="true" aria-labelledby="coh"><div class="cosh"><button class="cox" id="cox" aria-label="${T.close}">×</button>
-   <div class="cotm"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6D3DF2" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>${T.reserved} <b id="tm2">15:00</b> ${T.min}</div>
+  <section class="paybox" id="pay" aria-labelledby="coh">
    <h2 id="coh">${T.coH}</h2><div class="cosec"><svg width="18" height="18" viewBox="0 0 24 24" fill="#17C3A2"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>${T.secure}</div>
    <div class="cosum"><div><span>${T.item}</span><span>${money(O.oldPrice)}</span></div><div><span>${fill(T.discL,{pct})}</span><span class="neg">−${money(O.oldPrice-O.trialPrice)}</span></div><div class="tot"><span>${T.due}</span><span>${money(O.trialPrice)}</span></div><div class="svd">${fill(T.saveL,{amt:money(O.oldPrice-O.trialPrice),pct})}</div></div>
    ${MOCK?`<p class="mockb">${CT.mock}</p>`:''}
@@ -764,8 +750,16 @@ offer(){const T=OFFER_TXT,O=OFFER,pct=Math.round((1-O.trialPrice/O.oldPrice)*100
    <div class="cocard" id="cocard"><button type="button"><svg width="30" height="22" viewBox="0 0 30 22"><rect width="30" height="22" rx="4" fill="#6D3DF2"/><rect y="5" width="30" height="4" fill="#3E1FB5"/><rect x="4" y="14" width="10" height="3" rx="1.5" fill="#fff" opacity=".8"/></svg>${T.payCard}<i></i></button><div class="pmb"><div class="cform" id="coFields" aria-label="${CHROME.cardForm}"><div class="cf full" id="card-number"><span>${T.cn}</span><svg width="22" height="16" viewBox="0 0 22 16" fill="none" stroke="#B7B0CC" stroke-width="1.6"><rect x="1" y="1" width="20" height="14" rx="2.5"/><path d="M1 5.5h20"/></svg></div><div class="cf" id="card-expiry"><span>${T.ce}</span></div><div class="cf" id="card-cvc"><span>${T.cc}</span></div></div><div id="coPay"></div><p class="coerr" id="coFieldErr" role="alert"></p><button class="btn" id="coCardPay" type="button">${fill(T.cardPay,{tp:money(O.trialPrice)})}</button><p class="ssl">${T.ssl}</p></div></div>
    <button class="btn" id="coDevPay" type="button" style="display:none;background:#fff;color:#17142B;box-shadow:none;border:1.5px solid #D9D4E8">${CHROME.continueNoPay}</button>
    <p class="terms4">${fill(T.disc2,{t:LEGAL.terms,r:LEGAL.refund,d:O.trialDays,tp:money(O.trialPrice),mp:money(O.monthly),sup:LEGAL.email,date:new Date(Date.now()+O.trialDays*864e5).toLocaleDateString(T.locale,{year:'numeric',month:'long',day:'numeric'})})}</p>
-  </div></div>
-  <div class="fbar on" id="fbar"><div><button class="btn" id="getnow3">${T.getnow}</button></div></div>
+  </section>
+  <h2 class="h2">${T.revH}</h2>
+  <div class="revs" id="revs">${T.revs.map(r=>`<div class="rev"><div class="stars">★★★★★</div><b>${r.t}</b><p>${r.x}</p><span>${r.n}</span></div>`).join('')}</div>
+  <div class="rdots">${T.revs.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>
+  <h2 class="h2">${T.planH}</h2><p class="sub">${T.planSub.replace('{t}',t)}</p>
+  <div class="box fig"><svg viewBox="0 0 360 170" role="img" aria-label="${T.illus}"><defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6D3DF2" stop-opacity=".3"/><stop offset="1" stop-color="#17C3A2" stop-opacity="0"/></linearGradient></defs><path d="M20,130 C90,125 140,95 200,75 S300,30 340,24 L340,140 L20,140Z" fill="url(#pg)"/><path d="M20,130 C90,125 140,95 200,75 S300,30 340,24" fill="none" stroke="url(#lg)" stroke-width="4" stroke-linecap="round"/><circle cx="20" cy="130" r="6" fill="#6D3DF2"/><circle cx="340" cy="24" r="7" fill="#17C3A2" stroke="#fff" stroke-width="3"/>${T.weeks.map((w,i)=>`<text x="${20+i*80}" y="160" text-anchor="${i===0?'start':i===4?'end':'middle'}" font-size="11" fill="#6E6A85" font-family="Manrope,Arial,sans-serif">${w}</text>`).join('')}</svg><p class="small" style="margin:6px 0 0">${T.illus}</p></div>
+  <div class="box" style="margin-top:12px"><ul class="list">${goals.map(g=>`<li>${g}</li>`).join('')}<li>${T.daily.replace('{t}',t)}</li></ul></div>
+  <h2 class="h2">${T.faqH}</h2>
+  <div class="faq">${T.faq.map(([q,a])=>`<details><summary>${q}<i></i></summary><p>${a}</p></details>`).join('')}</div>
+  <div class="fbar" id="fbar"><div><button class="btn" id="getnow3">${T.getnow}</button></div></div>
   <nav class="ft">${T.links.map((l,i)=>`<a href="${[LEGAL.terms,LEGAL.privacy,LEGAL.terms,LEGAL.refund][i]}" target="_blank" rel="noopener">${l}</a>`).join('')}</nav>
   <p class="legal">${LEGAL.company}<br>${LEGAL.address}<br><a href="mailto:${LEGAL.email}">${LEGAL.email}</a> · © ${new Date().getFullYear()}</p>
   <div class="offend" aria-hidden="true"></div>`},
@@ -895,17 +889,24 @@ function bind(s){
   if(s.type==='name')onSubmit(()=>{const v=app.querySelector('#nm').value.trim();if(!v){app.querySelector('#er').textContent='Please enter your name';return}st.name=v.replace(/[<>&"]/g,'').slice(0,30);save();next()});
   if(s.type==='offer'){
     const go2=q=>()=>app.querySelector(q).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
-    const T2=OFFER_TXT,cov=app.querySelector('#cov'),er=app.querySelector('#coErr'),ce=app.querySelector('#coem');
+    const T2=OFFER_TXT,er=app.querySelector('#coErr'),ce=app.querySelector('#coem');
     const PEN='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#6D3DF2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>';
     const emailOk=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
     function drawCoEm(){ce.innerHTML=`<span>${st.email||''}</span><button class="edb" type="button" id="coEd" aria-label="${T2.edit}">${PEN}</button>`;ce.querySelector('#coEd').onclick=()=>{er.textContent='';ce.innerHTML=`<span class="edf"><input id="em4" type="text" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" value="${st.email}" aria-label="${CHROME.email}"><button type="button" id="emOk2">${T2.saveBtn}</button></span>`;const i=ce.querySelector('#em4');i.focus();
       const ok=()=>{const v=i.value.trim();if(!emailOk(v)){i.style.borderColor='#D93A5B';er.textContent=T2.bad;return}const prev=st.email;st.email=v.replace(/[<>&"]/g,'');save();er.textContent='';drawCoEm();if(st.email!==prev)ensureSession()};
       ce.querySelector('#emOk2').onclick=ok;i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();ok()}}};}
     let checkoutTracked=false,cardClickTracked=false;
-    const openCo=()=>{cov.classList.add('on');document.body.style.overflow='hidden';drawCoEm();if(!checkoutTracked){checkoutTracked=true;fbMatch(st.email);fbTrack('InitiateCheckout',{value:OFFER.trialPrice,currency:CUR,content_name:'IQ trial'});reach('checkout')}ensureSession()},closeCo=()=>{cov.classList.remove('on');document.body.style.overflow=''};
-    ['#getnow','#getnow3'].forEach(q=>app.querySelector(q).onclick=openCo); app.querySelector('#offbtn').onclick=go2('.price');
-    app.querySelector('#cox').onclick=closeCo; cov.onclick=e=>{if(e.target===cov)closeCo()}; const esc=e=>{if(e.key==='Escape')closeCo()};document.addEventListener('keydown',esc);timers.push({c:()=>{document.removeEventListener('keydown',esc);document.body.style.overflow=''}});
-    // Checkout stays on this sheet. Stripe confirms the card here. A checkoutUrl response (mock, fake provider, already a member) still redirects.
+    const trackCheckout=()=>{if(checkoutTracked)return;checkoutTracked=true;fbMatch(st.email);fbTrack('InitiateCheckout',{value:OFFER.trialPrice,currency:CUR,content_name:'IQ trial'});reach('checkout')};
+    const scrollPay=go2('#pay');
+    ['#getnow','#getnow3'].forEach(q=>app.querySelector(q).onclick=scrollPay); app.querySelector('#offbtn').onclick=go2('.price');
+    // sticky "Get now" bar: visible while neither the main button nor the payment block is on screen
+    const fbar=app.querySelector('#fbar'),payEl=app.querySelector('#pay'),mainBtn=app.querySelector('#getnow'),shown=new Set();
+    const io=new IntersectionObserver(entries=>{
+      entries.forEach(e=>{if(e.isIntersecting)shown.add(e.target);else shown.delete(e.target);if(e.target===payEl&&e.isIntersecting)trackCheckout()});
+      fbar.classList.toggle('on',shown.size===0);
+    },{threshold:0,rootMargin:'-148px 0px -88px 0px'});
+    io.observe(mainBtn);io.observe(payEl);timers.push({c:()=>io.disconnect()});
+    // Checkout stays on this page. Stripe confirms the card here. A checkoutUrl response (mock, fake provider, already a member) still redirects.
     const cardBtn=app.querySelector('#coCardPay'),cardLabel=cardBtn.textContent;
     let stripeCheckout=null,sessionEmail='',handoffUrl='',redirectUrl='',starting=null,pendingEmail='',paying=false,payMounted=false,gen=0,stripeJs=null;
     const currentEmail=()=>{const editing=ce.querySelector('#em4');return (editing?editing.value:st.email||'').trim()};
@@ -960,7 +961,7 @@ function bind(s){
       catch(e){paying=false;cardBtn.disabled=false;cardBtn.textContent=cardLabel;showPayError('confirm',e)}}
     async function ensureSession(){const v=currentEmail();if(!emailOk(v))return;const email=v.replace(/[<>&"]/g,'');
       if(sessionEmail===email&&(stripeCheckout||redirectUrl))return;if(starting&&pendingEmail===email)return starting;
-      let id=getAttempt();if(!id&&MOCK){id='mock-'+Date.now().toString(36);setAttempt(id)}if(!id){if(cov.classList.contains('on'))er.textContent=CT.noAttempt;return}
+      let id=getAttempt();if(!id&&MOCK){id='mock-'+Date.now().toString(36);setAttempt(id)}if(!id){er.textContent=CT.noAttempt;return}
       const ticket=++gen;pendingEmail=email;if(sessionEmail&&sessionEmail!==email){clearStripe();sessionEmail=''}
       const stripeReady=loadStripeJs();
       const job=(async()=>{const body={attemptId:id,email,consent:true,locale:QUIZ_LOCALE};const sid=funnelId();if(sid)body.sessionId=sid;const fb=fbclid();if(fb)body.fbclid=fb;const r=await api('/api/checkout',body);if(ticket!==gen)return;sessionEmail=email;
@@ -968,7 +969,7 @@ function bind(s){
           stripeCheckout=init.call(stripe,{clientSecret:r.clientSecret,elementsOptions:{appearance:{theme:'stripe',variables:{colorPrimary:'#6D3DF2',colorBackground:'#ffffff',colorText:'#17142B',colorDanger:'#D93A5B',fontFamily:'Manrope, sans-serif',borderRadius:'12px'},rules:{'.Error':{color:'#ffffff',fontSize:'0px',lineHeight:'0px'}}}}});
           handoffUrl=r.handoffUrl;app.querySelector('#coFields').hidden=true;mountWallets();if(app.querySelector('#cocard').classList.contains('open'))showCardFields()}
         else if(r.checkoutUrl)redirectUrl=r.checkoutUrl;else throw new Error('checkout')})();
-      starting=job;try{await job}catch(e){if(ticket===gen){sessionEmail='';clearStripe();if(cov.classList.contains('on'))showPayError('session',e)}}finally{if(starting===job)starting=null}}
+      starting=job;try{await job}catch(e){if(ticket===gen){sessionEmail='';clearStripe();showPayError('session',e)}}finally{if(starting===job)starting=null}}
     app.querySelector('#cocard>button').onclick=()=>{const box=app.querySelector('#cocard');if(!payMounted||!box.classList.contains('open'))showCardFields();else box.classList.remove('open')};
     cardBtn.onclick=async()=>{if(paying)return;const editing=ce.querySelector('#em4');const v=currentEmail();if(!emailOk(v)){er.textContent=CT.badEmail;if(editing){editing.style.borderColor='#D93A5B';editing.focus()}else ce.querySelector('#coEd').focus();return}
       if(editing){st.email=v.replace(/[<>&"]/g,'');save();drawCoEm()}await ensureSession();if(redirectUrl){window.location.href=withFb(redirectUrl);return}if(stripeCheckout){showCardFields();confirmPay()}};
@@ -985,14 +986,13 @@ function bind(s){
     drawCoEm();
     loadStripeJs();
     ensureSession();
-    if(REOPEN){REOPEN=false;openCo()}
-    // sticky "Get now" bar: visible while neither the main button nor the checkout is on screen
+    if(REOPEN){REOPEN=false;scrollPay()}
     // reviews carousel
     const rv=app.querySelector('#revs'),dots=[...app.querySelectorAll('.rdots i')];let ri=0;const show=i=>{ri=i;rv.scrollTo({left:rv.children[i].offsetLeft-rv.offsetLeft,behavior:'smooth'})};
     rv.addEventListener('scroll',()=>{const i=Math.round(rv.scrollLeft/rv.clientWidth);dots.forEach((d,k)=>d.classList.toggle('on',k===i))},{passive:true});
     dots.forEach((d,k)=>d.onclick=()=>show(k));timers.push(setInterval(()=>show((ri+1)%dots.length),4500));
     if(!st.timerEnd||st.timerEnd<Date.now())st.timerEnd=Date.now()+TIMER_SECONDS*1000,save();
-    const tm=app.querySelector('#tm'),tick=()=>{const l=Math.max(0,Math.round((st.timerEnd-Date.now())/1000));tm.textContent=String(l/60|0).padStart(2,'0')+':'+String(l%60).padStart(2,'0');const t2=app.querySelector('#tm2');if(t2)t2.textContent=tm.textContent};tick();timers.push(setInterval(tick,1000));
+    const tm=app.querySelector('#tm'),tick=()=>{const l=Math.max(0,Math.round((st.timerEnd-Date.now())/1000));tm.textContent=String(l/60|0).padStart(2,'0')+':'+String(l%60).padStart(2,'0')};tick();timers.push(setInterval(tick,1000));
   }
 }
 function runLoader(){
