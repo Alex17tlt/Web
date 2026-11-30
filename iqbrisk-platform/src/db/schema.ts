@@ -135,6 +135,8 @@ export const funnelEvents = sqliteTable(
     id: text("id").primaryKey(),
     sessionId: text("session_id").notNull(),
     step: text("step").notNull(),
+    /** Seconds on the checkout form for `checkout_time`. Null on every other step. */
+    value: integer("value"),
     createdAt: createdAt(),
   },
   (t) => [uniqueIndex("funnel_events_session_step_idx").on(t.sessionId, t.step)],

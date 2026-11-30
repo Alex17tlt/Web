@@ -6,12 +6,22 @@ import * as schema from "./schema";
 
 const file = process.env.DATABASE_PATH ?? "./data/app.db";
 
+/** Adds the duration column in place. Existing rows keep their step and timestamp, with value left null. */
+function addFunnelValueColumn(sqlite: Database.Database) {
+  const table = sqlite.prepare("SELECT 1 AS ok FROM sqlite_master WHERE type = 'table' AND name = 'funnel_events'").get();
+  if (!table) return;
+  const cols = sqlite.prepare("PRAGMA table_info(funnel_events)").all() as { name: string }[];
+  if (cols.some((col) => col.name === "value")) return;
+  sqlite.exec("ALTER TABLE funnel_events ADD COLUMN value integer");
+}
+
 function open() {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   const sqlite = new Database(file);
   sqlite.pragma("journal_mode = WAL");
   sqlite.pragma("foreign_keys = ON");
   sqlite.pragma("busy_timeout = 5000");
+  addFunnelValueColumn(sqlite);
   return drizzle(sqlite, { schema });
 }
 

@@ -1,4 +1,4 @@
-import { and, count, gte, lt } from "drizzle-orm";
+import { and, count, eq, gte, isNotNull, lt } from "drizzle-orm";
 import { db } from "@/db";
 import { funnelEvents } from "@/db/schema";
 import quizFile from "../../content/quiz.json";
@@ -60,6 +60,25 @@ export const FUNNEL_STEPS: { id: string; label: string }[] = (() => {
 const STEP = /^[a-z0-9_-]{1,40}$/;
 const SESSION = /^[A-Za-z0-9-]{8,80}$/;
 
+/** Duration row. Kept out of FUNNEL_STEPS so it does not change the main drop-off counts. */
+export const CHECKOUT_TIME_STEP = "checkout_time";
+export const MAX_CHECKOUT_SECONDS = 30 * 60;
+
+const TIME_BUCKETS: { id: string; label: string; from: number; to: number }[] = [
+  { id: "under10", label: "Under 10 seconds", from: 0, to: 10 },
+  { id: "s10", label: "10–30 seconds", from: 10, to: 30 },
+  { id: "s30", label: "30–60 seconds", from: 30, to: 60 },
+  { id: "m1", label: "1–3 minutes", from: 60, to: 181 },
+  { id: "over3", label: "Over 3 minutes", from: 181, to: MAX_CHECKOUT_SECONDS + 1 },
+];
+
+const FORM_CLICKS = [
+  { id: "pay_field_number", label: "Clicked card number" },
+  { id: "pay_field_expiry", label: "Clicked card date" },
+  { id: "pay_field_cvc", label: "Clicked card CVC" },
+  { id: "pay_click_submit", label: "Clicked Pay" },
+];
+
 const PAY_METHODS = [
   { id: "apple", label: "Apple Pay" },
   { id: "google", label: "Google Pay" },
@@ -88,11 +107,25 @@ export function funnelStepOk(sessionId: string, step: string) {
   return funnelSessionOk(sessionId) && STEP.test(step);
 }
 
-/** First time this browser reaches this step. Repeats are ignored. */
+/** First time this browser reaches this step. Repeats are ignored, and existing rows are left as they are. */
 export function recordFunnelStep(sessionId: string, step: string) {
+  if (step === CHECKOUT_TIME_STEP) return;
   db.insert(funnelEvents)
     .values({ id: crypto.randomUUID(), sessionId, step })
     .onConflictDoNothing({ target: [funnelEvents.sessionId, funnelEvents.step] })
+    .run();
+}
+
+/** Latest time this browser kept the checkout form open. Replaces only the checkout_time row. */
+export function recordCheckoutTime(sessionId: string, seconds: number) {
+  if (!Number.isInteger(seconds) || seconds < 0 || seconds > MAX_CHECKOUT_SECONDS) return;
+  const now = new Date();
+  db.insert(funnelEvents)
+    .values({ id: crypto.randomUUID(), sessionId, step: CHECKOUT_TIME_STEP, value: seconds, createdAt: now })
+    .onConflictDoUpdate({
+      target: [funnelEvents.sessionId, funnelEvents.step],
+      set: { value: seconds, createdAt: now },
+    })
     .run();
 }
 
@@ -131,6 +164,65 @@ function methodRows(prefix: string, byStep: Map<string, number>, baseline: numbe
     const people = byStep.get(`${prefix}_${method.id}`) ?? 0;
     return { id: `${prefix}_${method.id}`, label: method.label, people, continued: shareOf(people, baseline) };
   });
+}
+
+export type CheckoutFormReport = {
+  median: string;
+  buckets: FunnelRow[];
+  clicks: FunnelRow[];
+};
+
+function dateBounds(since: Date | null, until: Date | null) {
+  return [since ? gte(funnelEvents.createdAt, since) : null, until ? lt(funnelEvents.createdAt, until) : null].filter((bound) => bound !== null);
+}
+
+function formatDuration(seconds: number | null): string {
+  if (seconds == null) return "—";
+  const total = Math.round(seconds);
+  if (total < 60) return `${total} ${total === 1 ? "second" : "seconds"}`;
+  const minutes = Math.floor(total / 60);
+  const rem = total % 60;
+  const minuteLabel = `${minutes} ${minutes === 1 ? "minute" : "minutes"}`;
+  if (!rem) return minuteLabel;
+  return `${minuteLabel} ${rem} ${rem === 1 ? "second" : "seconds"}`;
+}
+
+function medianSeconds(values: number[]): number | null {
+  if (!values.length) return null;
+  const sorted = [...values].sort((a, b) => a - b);
+  const mid = Math.floor(sorted.length / 2);
+  return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+}
+
+/** Time on the checkout form, and clicks inside it. Older visits have neither, so they stay out of these counts. */
+export function checkoutFormReport(since: Date | null, until: Date | null = null): CheckoutFormReport {
+  const byStep = stepCounts(since, until);
+  const opened = byStep.get("checkout") ?? 0;
+  const bounds = dateBounds(since, until);
+  const filters = [eq(funnelEvents.step, CHECKOUT_TIME_STEP), isNotNull(funnelEvents.value), ...bounds];
+  const durations = db
+    .select({ value: funnelEvents.value })
+    .from(funnelEvents)
+    .where(and(...filters))
+    .all()
+    .map((row) => row.value)
+    .filter((value): value is number => typeof value === "number" && value >= 0 && value <= MAX_CHECKOUT_SECONDS);
+  const counted = new Map(TIME_BUCKETS.map((bucket) => [bucket.id, 0]));
+  for (const seconds of durations) {
+    const bucket = TIME_BUCKETS.find((item) => seconds >= item.from && seconds < item.to);
+    if (bucket) counted.set(bucket.id, (counted.get(bucket.id) ?? 0) + 1);
+  }
+  return {
+    median: formatDuration(medianSeconds(durations)),
+    buckets: TIME_BUCKETS.map((bucket) => {
+      const people = counted.get(bucket.id) ?? 0;
+      return { id: bucket.id, label: bucket.label, people, continued: shareOf(people, opened) };
+    }),
+    clicks: FORM_CLICKS.map((click) => {
+      const people = byStep.get(click.id) ?? 0;
+      return { id: click.id, label: click.label, people, continued: shareOf(people, opened) };
+    }),
+  };
 }
 
 /** Clicks, then the method Stripe charged for the trial and the upsell. */

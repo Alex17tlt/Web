@@ -1,6 +1,6 @@
 import { unlockFunnel } from "./actions";
 import { hasFunnelAccess } from "@/lib/funnel-access";
-import { funnelReport, paymentMethodReport, type FunnelRow, type PaymentMethodGroup } from "@/lib/funnel";
+import { checkoutFormReport, funnelReport, paymentMethodReport, type CheckoutFormReport, type FunnelRow, type PaymentMethodGroup } from "@/lib/funnel";
 
 type Range = "7" | "30" | "all";
 
@@ -68,6 +68,48 @@ function StepRows({ rows }: { rows: FunnelRow[] }) {
   });
 }
 
+function CheckoutForm({ report }: { report: CheckoutFormReport }) {
+  return (
+    <>
+      <h2 className="mt-10 text-xl font-extrabold">Checkout form</h2>
+      <p className="mt-2 text-sm text-muted">
+        Time the payment form stayed open, and whether someone clicked the card number, card date, card CVC, or Pay. Clicked Pay is the button press, whether or not the payment went through. Share is of people who opened payment. These rows start with this change, so earlier visits remain only in the tables above.
+      </p>
+      <p className="mt-3 text-sm">
+        Median time on the form: <span className="font-extrabold">{report.median}</span>
+      </p>
+      <div className="card mt-4 overflow-x-auto">
+        <table className="w-full table-fixed text-left text-sm">
+          <thead className="text-muted">
+            <tr>
+              <th className="w-[68%] px-4 py-3 font-semibold">Time on the form</th>
+              <th className="px-4 py-3 text-right font-semibold">People</th>
+              <th className="px-4 py-3 text-right font-semibold">Share</th>
+            </tr>
+          </thead>
+          <tbody>
+            <StepRows rows={report.buckets} />
+          </tbody>
+        </table>
+      </div>
+      <div className="card mt-4 overflow-x-auto">
+        <table className="w-full table-fixed text-left text-sm">
+          <thead className="text-muted">
+            <tr>
+              <th className="w-[68%] px-4 py-3 font-semibold">Click</th>
+              <th className="px-4 py-3 text-right font-semibold">People</th>
+              <th className="px-4 py-3 text-right font-semibold">Share</th>
+            </tr>
+          </thead>
+          <tbody>
+            <StepRows rows={report.clicks} />
+          </tbody>
+        </table>
+      </div>
+    </>
+  );
+}
+
 function PaymentGroups({ groups }: { groups: PaymentMethodGroup[] }) {
   return groups.map((group) => (
     <tbody key={group.id}>
@@ -113,6 +155,7 @@ export default async function FunnelPage({ searchParams }: { searchParams: Promi
   const until = custom ? nextUtcDay(custom.to) : null;
   const rows = funnelReport(since, until);
   const methods = paymentMethodReport(since, until);
+  const checkout = checkoutFormReport(since, until);
 
   return (
     <main className="mx-auto max-w-3xl px-5 py-10">
@@ -153,6 +196,7 @@ export default async function FunnelPage({ searchParams }: { searchParams: Promi
           </tbody>
         </table>
       </div>
+      <CheckoutForm report={checkout} />
       <h2 className="mt-10 text-xl font-extrabold">Payment methods</h2>
       <p className="mt-2 text-sm text-muted">
         Clicked a method counts the button press, including people who left without paying. Bought the trial with and Bought the upsell with are the method Stripe charged.
