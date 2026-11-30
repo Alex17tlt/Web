@@ -9,7 +9,7 @@ import { appUrl, offerFor } from "@/lib/config";
 import { fulfillCheckout } from "@/lib/fulfillment";
 import { recordFunnelStep } from "@/lib/funnel";
 import { describePaymentError, getPaymentProvider, type SavedCharge } from "@/lib/payments";
-import { getLatestAttempt, getLatestSubscription, getPaidCheckout, getReportPurchase } from "@/lib/queries";
+import { getFunnelSessionForUser, getLatestAttempt, getLatestSubscription, getPaidCheckout, getReportPurchase } from "@/lib/queries";
 
 const SAFE_ID = /^[A-Za-z0-9-]{1,80}$/;
 
@@ -59,7 +59,7 @@ export async function buyReport(formData: FormData) {
       currency,
       userId: user.id,
       consentAt: new Date(),
-      funnelSessionId: paidTrial?.funnelSessionId ?? null,
+      funnelSessionId: paidTrial?.funnelSessionId ?? getFunnelSessionForUser(user.id),
     })
     .returning()
     .get();
