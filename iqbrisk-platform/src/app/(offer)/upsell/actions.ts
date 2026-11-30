@@ -7,10 +7,21 @@ import { checkouts } from "@/db/schema";
 import { requireMember } from "@/lib/auth/session";
 import { appUrl, offerFor } from "@/lib/config";
 import { fulfillCheckout } from "@/lib/fulfillment";
+import { recordFunnelStep } from "@/lib/funnel";
 import { describePaymentError, getPaymentProvider, type SavedCharge } from "@/lib/payments";
 import { getLatestAttempt, getLatestSubscription, getPaidCheckout, getReportPurchase } from "@/lib/queries";
 
 const SAFE_ID = /^[A-Za-z0-9-]{1,80}$/;
+
+/** A failed analytics write must not change where the declined charge sends the member. */
+function recordUpsellDeclined(sessionId: string | null) {
+  if (!sessionId) return;
+  try {
+    recordFunnelStep(sessionId, "upsell_declined");
+  } catch (err) {
+    console.error("[report-checkout] funnel step failed", err);
+  }
+}
 
 function reportErrorPath(err: unknown, trial = "", dashboard = false) {
   const q = new URLSearchParams();
@@ -83,7 +94,10 @@ async function placeReportCharge(
 ) {
   if (customerId) {
     const charge = await provider.chargeSavedPaymentMethod({ checkout, customerId, subscriptionId, returnUrl: handoff });
-    if (charge.status === "failed") return reportErrorPath(charge.message || "Payment failed", trial, dashboard);
+    if (charge.status === "failed") {
+      recordUpsellDeclined(checkout.funnelSessionId);
+      return reportErrorPath(charge.message || "Payment failed", trial, dashboard);
+    }
     if (charge.status !== "unavailable") return finishSavedCharge(checkout, provider.name, charge, handoff, dashboard);
   }
 

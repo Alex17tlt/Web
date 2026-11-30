@@ -931,6 +931,16 @@ function bind(s){
       message=message.split(/(?<=[.!?])\s+/).filter(s=>s&&!/test card|live mode/i.test(s)).join(' ').trim();
       if(!message&&/declin|paymentFailed|card_declined|card_error/i.test(code))message=CHROME.cardDeclined;
       return {message:message||CT.apiErr,code}}
+    // A half-filled card and a closed wallet sheet are not a Stripe refusal. Issuer declines, Radar blocks, and a failed 3D Secure check are.
+    function refusedPay(err){
+      let code='',decline='',type='';
+      const walk=o=>{if(!o||typeof o!=='object')return;if(!code&&typeof o.code==='string')code=o.code;if(!decline&&typeof o.decline_code==='string')decline=o.decline_code;if(!type&&typeof o.type==='string')type=o.type;if(o.error&&o.error!==o)walk(o.error)};
+      if(err&&typeof err!=='string')walk(err);
+      if(decline)return true;
+      if(/^(card_declined|expired_card|incorrect_cvc|incorrect_number|incorrect_zip|processing_error|payment_intent_authentication_failure)$/.test(code))return true;
+      if(type==='validation_error'||type==='invalid_request_error')return false;
+      return type==='card_error'}
+    function reachDecline(expressEvent){reach('pay_declined');try{const t=expressEvent&&expressEvent.expressPaymentType;if(t==='apple_pay')reach('pay_declined_apple');else if(t==='google_pay')reach('pay_declined_google');else if(!expressEvent)reach('pay_declined_card')}catch(e){}}
     function showPayError(where,err){
       console.error('[checkout-'+where+']',err);
       const parts=payErrorParts(err),field=app.querySelector('#coFieldErr');
@@ -961,10 +971,10 @@ function bind(s){
         const session=typeof actions.getSession==='function'?actions.getSession():null;
         if(session){void session.currency;void session.minorUnitsAmountDivisor;const tot=session.total&&session.total.total;if(tot){void tot.amount;void tot.minorUnitsAmount}}
         const result=await actions.confirm(expressEvent?{redirect:'if_required',expressCheckoutConfirmEvent:expressEvent}:{redirect:'if_required'});
-        if(result&&result.type==='error'){paying=false;cardBtn.disabled=false;cardBtn.textContent=cardLabel;showPayError('confirm',result.error||result);return}
+        if(result&&result.type==='error'){paying=false;cardBtn.disabled=false;cardBtn.textContent=cardLabel;if(refusedPay(result.error||result))reachDecline(expressEvent);showPayError('confirm',result.error||result);return}
         if(result&&result.type==='success'&&handoffUrl){let ref='';try{ref=new URL(handoffUrl).searchParams.get('ref')||''}catch(e){}fbMatch(sessionEmail||st.email);fbTrack('Purchase',{value:OFFER.trialPrice,currency:CUR,content_name:'IQ trial'},ref);window.location.href=withFb(handoffUrl);return}
-        paying=false;cardBtn.disabled=false;cardBtn.textContent=cardLabel;showPayError('confirm',result||'empty result')}
-      catch(e){paying=false;cardBtn.disabled=false;cardBtn.textContent=cardLabel;showPayError('confirm',e)}}
+        paying=false;cardBtn.disabled=false;cardBtn.textContent=cardLabel;if(refusedPay(result))reachDecline(expressEvent);showPayError('confirm',result||'empty result')}
+      catch(e){paying=false;cardBtn.disabled=false;cardBtn.textContent=cardLabel;if(refusedPay(e))reachDecline(expressEvent);showPayError('confirm',e)}}
     async function ensureSession(){const v=currentEmail();if(!emailOk(v))return;const email=v.replace(/[<>&"]/g,'');
       if(sessionEmail===email&&(stripeCheckout||redirectUrl))return;if(starting&&pendingEmail===email)return starting;
       let id=getAttempt();if(!id&&MOCK){id='mock-'+Date.now().toString(36);setAttempt(id)}if(!id){er.textContent=CT.noAttempt;return}

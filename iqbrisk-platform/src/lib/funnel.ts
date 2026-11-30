@@ -153,10 +153,12 @@ export type PaymentMethodGroup = {
 };
 
 function methodRows(prefix: string, byStep: Map<string, number>, baseline: number): FunnelRow[] {
-  return PAY_METHODS.map((method) => {
-    const people = byStep.get(`${prefix}_${method.id}`) ?? 0;
-    return { id: `${prefix}_${method.id}`, label: method.label, people, continued: shareOf(people, baseline) };
-  });
+  return PAY_METHODS.map((method) => countRow(`${prefix}_${method.id}`, method.label, byStep, baseline));
+}
+
+function countRow(id: string, label: string, byStep: Map<string, number>, baseline: number): FunnelRow {
+  const people = byStep.get(id) ?? 0;
+  return { id, label, people, continued: shareOf(people, baseline) };
 }
 
 export type CheckoutFormReport = {
@@ -213,7 +215,7 @@ export function checkoutFormReport(since: Date | null, until: Date | null = null
   };
 }
 
-/** Clicks, then the method Stripe charged for the trial and the upsell. */
+/** Clicks, the method Stripe charged, then refusals of the trial and the upsell. */
 export function paymentMethodReport(since: Date | null, until: Date | null = null): PaymentMethodGroup[] {
   const byStep = stepCounts(since, until);
   const opened = byStep.get("checkout") ?? 0;
@@ -237,6 +239,18 @@ export function paymentMethodReport(since: Date | null, until: Date | null = nul
       title: "Bought the upsell with",
       note: "Share of people who bought the upsell",
       rows: methodRows("upsell", byStep, upsell),
+    },
+    {
+      id: "trial-declined",
+      title: "Trial declined or blocked",
+      note: "Share of people who opened payment. Counted once, including people who later paid.",
+      rows: [countRow("pay_declined", "Any method", byStep, opened), ...methodRows("pay_declined", byStep, opened)],
+    },
+    {
+      id: "upsell-declined",
+      title: "Upsell declined or blocked",
+      note: "Share of people who bought the trial. Counted once, including people who later bought the upsell.",
+      rows: [countRow("upsell_declined", "Card", byStep, trial)],
     },
   ];
 }

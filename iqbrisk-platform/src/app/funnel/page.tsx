@@ -185,7 +185,7 @@ export default async function FunnelPage({ searchParams }: { searchParams: Promi
       <CheckoutForm report={checkout} />
       <h2 className="mt-10 text-xl font-extrabold">Payment methods</h2>
       <p className="mt-2 text-sm text-muted">
-        Clicked a method counts the button press, including people who left without paying. Bought the trial with and Bought the upsell with are the method Stripe charged.
+        Clicked a method counts the button press, including people who left without paying. Bought the trial with and Bought the upsell with are the method Stripe charged. Trial declined or blocked and Upsell declined or blocked are Stripe refusals, counted once per person, including people who later paid.
       </p>
       <div className="card mt-6 overflow-x-auto">
         <table className="w-full table-fixed text-left text-sm">
