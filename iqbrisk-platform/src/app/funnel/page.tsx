@@ -73,7 +73,7 @@ function CheckoutForm({ report }: { report: CheckoutFormReport }) {
     <>
       <h2 className="mt-10 text-xl font-extrabold">Checkout form</h2>
       <p className="mt-2 text-sm text-muted">
-        Time the payment form stayed open, and whether someone clicked Pay. Clicked Pay is the button press, whether or not the payment went through. Share is of people who opened payment. These rows start with this change, so earlier visits remain only in the tables above.
+        How long the payment form stayed open. Share is of people who opened payment. These rows start with this change, so earlier visits remain only in the tables above.
       </p>
       <p className="mt-3 text-sm">
         Median time on the form: <span className="font-extrabold">{report.median}</span>
@@ -89,20 +89,6 @@ function CheckoutForm({ report }: { report: CheckoutFormReport }) {
           </thead>
           <tbody>
             <StepRows rows={report.buckets} />
-          </tbody>
-        </table>
-      </div>
-      <div className="card mt-4 overflow-x-auto">
-        <table className="w-full table-fixed text-left text-sm">
-          <thead className="text-muted">
-            <tr>
-              <th className="w-[68%] px-4 py-3 font-semibold">Click</th>
-              <th className="px-4 py-3 text-right font-semibold">People</th>
-              <th className="px-4 py-3 text-right font-semibold">Share</th>
-            </tr>
-          </thead>
-          <tbody>
-            <StepRows rows={report.clicks} />
           </tbody>
         </table>
       </div>

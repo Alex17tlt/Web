@@ -500,7 +500,7 @@ function bind(s){
     function drawCoEm(){ce.innerHTML=`<span>${st.email||''}</span><button class="edb" type="button" id="coEd" aria-label="${T2.edit}">${PEN}</button>`;ce.querySelector('#coEd').onclick=()=>{er.textContent='';ce.innerHTML=`<span class="edf"><input id="em4" type="text" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" value="${st.email}" aria-label="${CHROME.email}"><button type="button" id="emOk2">${T2.saveBtn}</button></span>`;const i=ce.querySelector('#em4');i.focus();
       const ok=()=>{const v=i.value.trim();if(!emailOk(v)){i.style.borderColor='#D93A5B';er.textContent=T2.bad;return}const prev=st.email;st.email=v.replace(/[<>&"]/g,'');save();er.textContent='';drawCoEm();if(st.email!==prev)ensureSession()};
       ce.querySelector('#emOk2').onclick=ok;i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();ok()}}};}
-    let checkoutTracked=false,cardClickTracked=false,payClickTracked=false;
+    let checkoutTracked=false,cardClickTracked=false;
     let coOn=false,coAt=0,coAcc=0,coSent=-1;
     const coSecs=()=>Math.min(1800,Math.max(0,Math.round((coAcc+(coAt?Date.now()-coAt:0))/1000)));
     function flushCo(){if(!coOn)return;const s=coSecs();if(s===coSent)return;coSent=s;reach('checkout_time',{seconds:s})}
@@ -585,7 +585,7 @@ function bind(s){
         else if(r.checkoutUrl)redirectUrl=r.checkoutUrl;else throw new Error('checkout')})();
       starting=job;try{await job}catch(e){if(ticket===gen){sessionEmail='';clearStripe();showPayError('session',e)}}finally{if(starting===job)starting=null}}
     app.querySelector('#cocard>button').onclick=()=>{const box=app.querySelector('#cocard');if(!payMounted||!box.classList.contains('open'))showCardFields();else box.classList.remove('open')};
-    cardBtn.onclick=async()=>{if(!payClickTracked){payClickTracked=true;reach('pay_click_submit')}if(paying)return;const editing=ce.querySelector('#em4');const v=currentEmail();if(!emailOk(v)){er.textContent=CT.badEmail;if(editing){editing.style.borderColor='#D93A5B';editing.focus()}else ce.querySelector('#coEd').focus();return}
+    cardBtn.onclick=async()=>{if(paying)return;const editing=ce.querySelector('#em4');const v=currentEmail();if(!emailOk(v)){er.textContent=CT.badEmail;if(editing){editing.style.borderColor='#D93A5B';editing.focus()}else ce.querySelector('#coEd').focus();return}
       if(editing){st.email=v.replace(/[<>&"]/g,'');save();drawCoEm()}await ensureSession();if(redirectUrl){window.location.href=withFb(redirectUrl);return}if(stripeCheckout){showCardFields();confirmPay()}};
     const devBypass=QS_.get('bypass')||'';
     const devBtn=app.querySelector('#coDevPay');

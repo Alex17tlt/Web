@@ -72,8 +72,6 @@ const TIME_BUCKETS: { id: string; label: string; from: number; to: number }[] = 
   { id: "over3", label: "Over 3 minutes", from: 181, to: MAX_CHECKOUT_SECONDS + 1 },
 ];
 
-const FORM_CLICKS = [{ id: "pay_click_submit", label: "Clicked Pay" }];
-
 const PAY_METHODS = [
   { id: "apple", label: "Apple Pay" },
   { id: "google", label: "Google Pay" },
@@ -164,7 +162,6 @@ function methodRows(prefix: string, byStep: Map<string, number>, baseline: numbe
 export type CheckoutFormReport = {
   median: string;
   buckets: FunnelRow[];
-  clicks: FunnelRow[];
 };
 
 function dateBounds(since: Date | null, until: Date | null) {
@@ -189,7 +186,7 @@ function medianSeconds(values: number[]): number | null {
   return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
 }
 
-/** Time on the checkout form, and the Pay click. Older visits have neither, so they stay out of these counts. */
+/** Time on the checkout form. Older visits have none, so they stay out of these counts. */
 export function checkoutFormReport(since: Date | null, until: Date | null = null): CheckoutFormReport {
   const byStep = stepCounts(since, until);
   const opened = byStep.get("checkout") ?? 0;
@@ -212,10 +209,6 @@ export function checkoutFormReport(since: Date | null, until: Date | null = null
     buckets: TIME_BUCKETS.map((bucket) => {
       const people = counted.get(bucket.id) ?? 0;
       return { id: bucket.id, label: bucket.label, people, continued: shareOf(people, opened) };
-    }),
-    clicks: FORM_CLICKS.map((click) => {
-      const people = byStep.get(click.id) ?? 0;
-      return { id: click.id, label: click.label, people, continued: shareOf(people, opened) };
     }),
   };
 }
