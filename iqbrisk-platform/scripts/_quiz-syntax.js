@@ -545,14 +545,12 @@ function bind(s){
       const nearField=field&&(where==='confirm'||where==='element')&&/incomplete|is invalid|in the past/i.test(parts.message);
       if(nearField){er.textContent='';field.textContent=parts.message;return}
       er.textContent=parts.message;if(field)field.textContent=''}
-    const fieldSeen={};
     let payReady=Promise.resolve();
     function mountPay(){if(payMounted||!stripeCheckout)return;const box=app.querySelector('#cocard');if(!box.classList.contains('open'))return;app.querySelector('#coFields').hidden=true;
       const el=stripeCheckout.createPaymentElement({fields:{billingDetails:'never'},wallets:{applePay:'never',googlePay:'never',link:'never'}});
       payReady=new Promise(resolve=>{let done=false;const finish=()=>{if(!done){done=true;resolve()}};el.on('ready',finish);setTimeout(finish,8000)});
       el.on('loaderror',ev=>showPayError('element',ev&&(ev.error||ev)));
       el.on('change',ev=>{const field=app.querySelector('#coFieldErr');if(!field)return;const parts=ev&&ev.error?payErrorParts(ev.error):null;field.textContent=parts&&/incomplete|is invalid|in the past/i.test(parts.message)?parts.message:''});
-      try{el.on('fieldchange',ev=>{if(!ev||ev.type!=='focused'||(ev.paymentMethodType&&ev.paymentMethodType!=='card'))return;const id=String(ev.fieldId||'').toLowerCase();const step=/cvc|cvv/.test(id)?'pay_field_cvc':/expir/.test(id)?'pay_field_expiry':/number|pan/.test(id)?'pay_field_number':'';if(!step||fieldSeen[step])return;fieldSeen[step]=1;reach(step)})}catch(e){}
       el.mount('#coPay');payMounted=true;app.querySelector('#coPay').classList.add('on')}
     function showCardFields(){app.querySelector('#cocard').classList.add('open');if(!cardClickTracked){cardClickTracked=true;reach('pay_click_card')}requestAnimationFrame(()=>requestAnimationFrame(mountPay))}
     function mountWallets(){const w=app.querySelector('#coWallets'),or=app.querySelector('#coOr');try{let ex;try{ex=stripeCheckout.createExpressCheckoutElement({buttonHeight:55,paymentMethods:Object.assign({link:'never'},walletChoice())})}catch(e){ex=stripeCheckout.createExpressCheckoutElement()}

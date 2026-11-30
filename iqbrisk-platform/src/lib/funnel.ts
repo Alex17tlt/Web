@@ -72,12 +72,7 @@ const TIME_BUCKETS: { id: string; label: string; from: number; to: number }[] = 
   { id: "over3", label: "Over 3 minutes", from: 181, to: MAX_CHECKOUT_SECONDS + 1 },
 ];
 
-const FORM_CLICKS = [
-  { id: "pay_field_number", label: "Clicked card number" },
-  { id: "pay_field_expiry", label: "Clicked card date" },
-  { id: "pay_field_cvc", label: "Clicked card CVC" },
-  { id: "pay_click_submit", label: "Clicked Pay" },
-];
+const FORM_CLICKS = [{ id: "pay_click_submit", label: "Clicked Pay" }];
 
 const PAY_METHODS = [
   { id: "apple", label: "Apple Pay" },
@@ -194,7 +189,7 @@ function medianSeconds(values: number[]): number | null {
   return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
 }
 
-/** Time on the checkout form, and clicks inside it. Older visits have neither, so they stay out of these counts. */
+/** Time on the checkout form, and the Pay click. Older visits have neither, so they stay out of these counts. */
 export function checkoutFormReport(since: Date | null, until: Date | null = null): CheckoutFormReport {
   const byStep = stepCounts(since, until);
   const opened = byStep.get("checkout") ?? 0;

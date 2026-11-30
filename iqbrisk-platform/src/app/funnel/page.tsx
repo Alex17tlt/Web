@@ -73,7 +73,7 @@ function CheckoutForm({ report }: { report: CheckoutFormReport }) {
     <>
       <h2 className="mt-10 text-xl font-extrabold">Checkout form</h2>
       <p className="mt-2 text-sm text-muted">
-        Time the payment form stayed open, and whether someone clicked the card number, card date, card CVC, or Pay. Clicked Pay is the button press, whether or not the payment went through. Share is of people who opened payment. These rows start with this change, so earlier visits remain only in the tables above.
+        Time the payment form stayed open, and whether someone clicked Pay. Clicked Pay is the button press, whether or not the payment went through. Share is of people who opened payment. These rows start with this change, so earlier visits remain only in the tables above.
       </p>
       <p className="mt-3 text-sm">
         Median time on the form: <span className="font-extrabold">{report.median}</span>
