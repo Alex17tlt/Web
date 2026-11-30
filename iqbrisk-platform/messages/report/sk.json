@@ -1,0 +1,114 @@
+{
+  "report": {
+    "title": "Kognitívna správa",
+    "preparedFor": "Pripravené pre",
+    "date": "Dátum testu",
+    "id": "ID certifikátu",
+    "page": "Strana {current} z {total}",
+    "summary": {
+      "title": "Váš výsledok v skratke",
+      "score": "Skóre typu IQ",
+      "percentile": "Dosiahli ste lepšie výsledky ako približne {percentile}% ľudí v referenčnej skupine.",
+      "above": "{points} bodov nad priemerom 100",
+      "below": "{points} bodov pod priemerom 100",
+      "average": "Presne na priemere 100"
+    },
+    "bands": {
+      "b1": {
+        "label": "Podpriemer",
+        "text": "Vaše skóre je pod priemerným rozsahom. Krátke online testy sú citlivé na únavu, vyrušovanie a neznáme typy otázok, preto to berte ako východiskový bod: cielený tréning často prináša jasné zlepšenia."
+      },
+      "b2": {
+        "label": "Nižší priemer",
+        "text": "Vaše skóre je v rámci širokého priemerného rozsahu, mierne pod stredom. Väčšina ľudí dosahuje skóre v tomto rozmedzí a cielený tréning v slabších oblastiach vás môže výrazne posunúť vyššie."
+      },
+      "b3": {
+        "label": "Vyšší priemer",
+        "text": "Vaše skóre je v rámci širokého priemerného rozsahu, na úrovni alebo nad stredom. Väčšinu každodenných úloh zvládate s ľahkosťou a máte solídny základ, na ktorom môžete stavať."
+      },
+      "b4": {
+        "label": "Nadpriemer",
+        "text": "Vaše skóre je jasne nadpriemerné. Rozpoznávate vzorce a riešite neznáme problémy rýchlejšie ako väčšina ľudí."
+      },
+      "b5": {
+        "label": "Veľmi vysoké",
+        "text": "Vaše skóre je vo veľmi vysokom rozsahu, ktorý dosahuje len malá časť testovaných. Kombinujete rýchle rozpoznávanie vzorcov so silným úsudkom."
+      }
+    },
+    "curve": {
+      "title": "Kde sa nachádzate",
+      "you": "Vy",
+      "caption": "Skóre typu IQ sleduje Gaussovu krivku s priemerom 100. Približne dve tretiny ľudí dosahujú skóre medzi 85 a 115."
+    },
+    "profile": {
+      "title": "Váš kognitívny profil",
+      "intro": "Vaše odpovede boli rozdelené do piatich oblastí myslenia. Každá oblasť je hodnotená od 35 do 99.",
+      "strengths": "Vaše najsilnejšie oblasti",
+      "focus": "Najväčší priestor na rast"
+    },
+    "levels": {
+      "strength": "Vaša sila",
+      "solid": "Solídne",
+      "grow": "Priestor na rast"
+    },
+    "details": {
+      "title": "Oblasť po oblasti",
+      "about": "Čo to meria",
+      "result": "Čo znamená váš výsledok",
+      "tips": "Ako to trénovať"
+    },
+    "domain": {
+      "reasoning": {
+        "about": "Riešenie problémov krok za krokom: číselné rady, logické hádanky a pozorné čítanie.",
+        "strength": "Rýchlo odhalíte pravidlo za problémom a málokedy naletíte na chytáky.",
+        "solid": "Väčšinu logických problémov riešite spoľahlivo; tie najťažšie viacstupňové vám zaberú viac času.",
+        "grow": "Viacstupňové problémy sú miestom, kde strácate najviac bodov. Spomalenie a kontrola každého kroku pomáha.",
+        "tip1": "Vyriešte jeden číselný rad alebo logickú hádanku denne a povedzte pravidlo nahlas.",
+        "tip2": "Pred odpovedaním si otázku raz prečítajte znova: mnohé chyby vznikajú rýchlym prezeraním."
+      },
+      "memory": {
+        "about": "Udržanie informácií v mysli na krátky čas: číslice, slová a tvary v poradí.",
+        "strength": "Udržíte v mysli niekoľko položiek naraz a presne si ich vybavíte.",
+        "solid": "Krátke sekvencie si pamätáte dobre; tie dlhšie začínajú vypadávať.",
+        "grow": "Udržanie viacerých položiek naraz je pre vás momentálne náročné, čo je veľmi dobre trénovateľná schopnosť.",
+        "tip1": "Hraj hru N-back niekoľko minút každý deň.",
+        "tip2": "Zoskupuj číslice do blokov (napr. 43 82 76) namiesto toho, aby si si ich pamätal po jednej."
+      },
+      "attention": {
+        "about": "Všímanie si detailov a presné počítanie, keď sa o tvoju pozornosť bije veľa podobných vecí.",
+        "strength": "Zostávaš sústredený na detaily a je ťažké ťa vyrušiť.",
+        "solid": "Väčšinu detailov zachytíš, ale zložité obrázky ťa niekedy stoja bod.",
+        "grow": "Pri zložitých a neprehľadných úlohách tvoja pozornosť klesá. Systematický prístup robí veľký rozdiel.",
+        "tip1": "Hraj Schulteho tabuľku: trénuje stabilné a sústredené skenovanie.",
+        "tip2": "Pri počítaní postupuj v pevnom poradí (zľava doprava, riadok po riadku) namiesto preskakovania."
+      },
+      "speed": {
+        "about": "Rýchlosť vizuálneho spracovania: rýchle vyhľadávanie tvarov a čísel v rušnom pozadí.",
+        "strength": "Tvary a čísla rozpoznávaš rýchlo, dokonca aj v zložitých obrázkoch.",
+        "solid": "Väčšinu tvarov rozpoznáš bežným tempom.",
+        "grow": "Vyhľadávanie tvarov v zložitých obrázkoch ti trvá dlhšie. (Niektoré z týchto úloh používajú farebné bodky, takže tvoje vnímanie farieb môže ovplyvniť toto skóre.)",
+        "tip1": "Krátke časované vizuálne hádanky vycibria tvoju rýchlosť skenovania.",
+        "tip2": "Testy rob, keď si oddýchnutý: rýchlosť je oblasť, ktorú únava ovplyvňuje najviac."
+      },
+      "flexibility": {
+        "about": "Hľadanie vzorcov v tvaroch a maticiach a prepínanie medzi rôznymi pravidlami.",
+        "strength": "Vidíš, ako sa tvary menia v riadkoch a stĺpcoch, a rýchlo sa prispôsobuješ novým pravidlám.",
+        "solid": "Vyriešiš väčšinu úloh so vzorcami; kombinácie dvoch pravidiel sú náročnejšie.",
+        "grow": "Vzorce s viac ako jedným pravidlom sú to, s čím bojuješ najviac. Pomáha kontrolovať riadky a stĺpce oddelene.",
+        "tip1": "Pri maticových hádankách najprv nájdi pravidlo pre riadky a potom pre stĺpce.",
+        "tip2": "Skúšaj hádanky s neznámymi pravidlami: rozmanitosť trénuje flexibilné myslenie."
+      }
+    },
+    "read": {
+      "title": "Ako čítať svoje skóre",
+      "p1": "Tvoje skóre v štýle IQ porovnáva tvoje odpovede s referenčnou skupinou. Stupnica je nastavená tak, že priemer je 100 a smerodajná odchýlka je 15.",
+      "p2": "Percentil ukazuje podiel ľudí v referenčnej skupine, ktorí dosiahli nižšie skóre ako ty. Percentil 75 znamená, že si dosiahol lepšie výsledky ako približne 75 zo 100 ľudí.",
+      "p3": "Každý krátky test má odchýlku. Spánok, stres, vyrušovanie a tvoje zariadenie môžu výsledok posunúť o niekoľko bodov, takže jedno skóre je len odhad, nie pevný fakt.",
+      "bands": "Rozsahy skóre"
+    },
+    "disclaimer": {
+      "title": "Dôležité",
+      "text": "Táto správa slúži len na vzdelávacie účely a sebapoznanie. Nie je to lekárske, psychologické ani diagnostické hodnotenie a nesmie sa používať na klinické, vzdelávacie alebo pracovné rozhodnutia."
+    }
+  }
+}

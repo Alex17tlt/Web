@@ -1,0 +1,164 @@
+{
+  "common": {
+    "brand": "IQBrisk",
+    "support": "Podpora",
+    "logout": "Odhlásiť sa",
+    "cancelSubscription": "Zrušiť predplatné",
+    "disclaimer": "Len na vzdelávacie účely a sebapoznanie. Nejde o lekárske, psychologické ani diagnostické posúdenie."
+  },
+  "nav": {
+    "dashboard": "Hlavný panel",
+    "courses": "Kurzy",
+    "tests": "Testy",
+    "games": "Hry",
+    "account": "Účet"
+  },
+  "domains": {
+    "reasoning": "Logika",
+    "memory": "Pamäť",
+    "attention": "Pozornosť",
+    "speed": "Rýchlosť",
+    "flexibility": "Flexibilita"
+  },
+  "login": {
+    "title": "Prihlásiť sa do IQBrisk",
+    "subtitle": "Zadaj e-mail, ktorý si použil pri platbe, a pošleme ti prihlasovací odkaz.",
+    "emailLabel": "E-mailová adresa",
+    "submit": "Poslať prihlasovací odkaz",
+    "sent": "Ak k tomuto e-mailu existuje účet, prihlasovací odkaz je na ceste. Skontroluj si schránku.",
+    "expired": "Tento odkaz vypršal alebo je neplatný. Vyžiadaj si nový nižšie.",
+    "pending": "Stále potvrdzujeme tvoju platbu. Prístupový odkaz ti čoskoro príde e-mailom, alebo si vyžiadaj prihlasovací odkaz nižšie."
+  },
+  "dashboard": {
+    "greeting": "Vitaj, {name}",
+    "yourScore": "Tvoje IQ skóre",
+    "percentile": "Odhadovaný percentil: {percentile}",
+    "takenOn": "Test dokončený {date}",
+    "profileTitle": "Tvoj kognitívny profil",
+    "viewCertificate": "Zobraziť certifikát",
+    "downloadReport": "Stiahnuť Brain Booster Pack",
+    "unlockReport": "Získať Brain Booster Pack",
+    "showResult": "Zobraziť môj výsledok",
+    "noResult": "Zatiaľ sme pre tvoj účet nenašli žiadny dokončený test.",
+    "purchaseError": "Platbu sa nepodarilo dokončiť. Skús to znova.",
+    "reportReadyTitle": "Tvoj Brain Booster Pack je pripravený",
+    "reportReadyBody": "Ďakujeme za zakúpenie Brain Booster Pack. Stiahni si ho tu.",
+    "reportReadyClose": "Zavrieť"
+  },
+  "result": {
+    "title": "Tvoj výsledok je pripravený",
+    "subtitle": "Tvoje IQ skóre",
+    "percentile": "Odhadovaný percentil: {percentile}",
+    "download": "Stiahnuť certifikát",
+    "share": "Zdieľať výsledok",
+    "copied": "Odkaz skopírovaný!",
+    "shareText": "V teste IQBrisk som dosiahol {iq}. Dokážeš ma prekonať?",
+    "close": "Prejsť na hlavný panel",
+    "dismiss": "Zavrieť"
+  },
+  "upsell": {
+    "chip": "Jednorazová ponuka",
+    "title": "Balík Brain Boost",
+    "subtitle": "Mysli rýchlejšie, pamätaj si viac.",
+    "promo": "Promo kód <b>{code}</b> bol uplatnený: zľava {pct} %",
+    "benefits": {
+      "guide": "Memory Mastery: 66-stranový sprievodca",
+      "workouts": "30 dní 10-minútových tréningov mozgu",
+      "price": "Jednorazová cena: {price}"
+    },
+    "cards": [
+      "Memory Mastery",
+      "Denné tréningy",
+      "Logické cvičenia",
+      "Rýchločítanie",
+      "Kniha hlavolamov",
+      "Plán sústredenia"
+    ],
+    "buy": "Pokračovať",
+    "skip": "Nie, ďakujem",
+    "note": "Ťuknite na Pokračovať pre okamžitý prístup. Ide o jednorazovú platbu, nie o predplatné.",
+    "close": "Zavrieť",
+    "error": "Platbu sa nepodarilo dokončiť. Skúste to znova."
+  },
+  "ready": {
+    "title": "Všetko je <em>pripravené!</em>",
+    "subtitle": "Váš IQ report a osobný plán sú pripravené vo vašom účte IQBrisk.",
+    "steps": {
+      "tap": "Ťuknite na tlačidlo „Prejsť na IQBrisk“",
+      "login": "Prihláste sa pomocou <b>{email}</b>",
+      "score": "Zistite svoje IQ skóre a začnite trénovať"
+    },
+    "open": "Prejsť na IQBrisk",
+    "tip": "Tip: uložte si stránku do záložiek, aby ste sa k tréningu vrátili jedným ťuknutím.",
+    "help": "Potrebujete pomoc? Napíšte na"
+  },
+  "inactive": {
+    "title": "Vaše členstvo nie je aktívne",
+    "body": "Vaše predplatné vypršalo, takže prístup k platforme je pozastavený. Potrebujete pomoc? Kontaktujte nás na {email}.",
+    "downloadReport": "Stiahnuť Brain Booster Pack"
+  },
+  "email": {
+    "greeting": "Ahoj {name},",
+    "footer": "Máte otázky? Kontaktujte nás na {email}.",
+    "cardFallback": "Karta",
+    "welcome": {
+      "subject": "Vaše výsledky IQBrisk sú pripravené",
+      "preheader": "Pozrite si svoje IQ skóre, získajte certifikát a začnite svoj osobný tréningový plán.",
+      "greeting": "Ahoj,",
+      "intro": "Dokončili ste IQ test. Teraz sa pozrite, ako ste dopadli, a využite svoje výsledky. Vaše kompletné výsledky, osobný IQ certifikát a tréningový plán sú pripravené vo vašom účte IQBrisk.",
+      "cta": "Zobraziť moje IQ výsledky",
+      "planLead": "S plánom IQBrisk môžete:",
+      "benefits": {
+        "resultsTitle": "Preskúmať svoje výsledky.",
+        "results": "Prezrite si kompletné výsledky IQ testu a získajte prístup k osobnému certifikátu.",
+        "practiceTitle": "Trénujte každý deň inú zručnosť.",
+        "practice": "Hrajte krátke hry, ktoré precvičia vašu pamäť, logiku a sústredenie.",
+        "progressTitle": "Sledujte svoj pokrok.",
+        "progress": "Sledujte svoje herné skóre v čase a zistite, v ktorých cvičeniach sa zlepšujete."
+      },
+      "nudge": "Máte dnes 10 minút? Vyskúšajte svoj prvý tréning a získajte východiskovú úroveň, ktorú môžete porovnávať s budúcimi výsledkami.",
+      "summaryTitle": "Zhrnutie vašej objednávky",
+      "trial": "Skúšobná verzia",
+      "trialValue": "{days} dní",
+      "paidToday": "Zaplatené dnes",
+      "method": "Spôsob platby",
+      "invoice": "Faktúra č.",
+      "renewal": "Tvoje predplatné sa automaticky obnoví za {price} na {period} počnúc {date}. Svoje predplatné môžeš spravovať alebo zrušiť vo svojom účte IQBrisk pred týmto dátumom, aby si sa vyhol poplatku za obnovenie.",
+      "period": "mesiac",
+      "questions": "Ak máš otázky týkajúce sa tvojich výsledkov, plánu alebo fakturácie, napíš nám na {email}.",
+      "signoff": "Uvidíme sa pri tréningu,",
+      "team": "Tím IQBrisk"
+    },
+    "pack": {
+      "subject": "Tvoj balíček IQBrisk Brain Boost Pack je pripravený",
+      "preheader": "Preskúmaj svoje kognitívne silné stránky, stiahni si certifikát IQ a získaj prednostný prístup k novým hrám.",
+      "greeting": "Ahoj,",
+      "intro": "Tvoj balíček IQBrisk Brain Boost Pack je aktívny. Pozri sa bližšie na zručnosti, ktoré stoja za tvojím IQ skóre, a vyskúšaj nové výzvy hneď, ako budú dostupné.",
+      "benefits": {
+        "analysisTitle": "Rozšírená správa o analýze.",
+        "analysis": "Pozri sa, ako si si počínal v jednotlivých kognitívnych zručnostiach a zisti, v čom si dosiahol najlepšie výsledky.",
+        "certificateTitle": "Personalizovaný certifikát IQ.",
+        "certificate": "Stiahni si certifikát so svojím menom, ktorý si môžeš nechať alebo zdieľať.",
+        "gamesTitle": "Prednostný prístup k novým hrám.",
+        "games": "Buď medzi prvými, ktorí si zahrajú nové výzvy IQBrisk."
+      },
+      "cta": "Preskúmať moju správu IQ",
+      "receiptTitle": "Tvoja účtenka",
+      "purchase": "Nákup",
+      "item": "IQBrisk Brain Boost Pack",
+      "amount": "Zaplatená suma",
+      "date": "Dátum platby",
+      "method": "Spôsob platby",
+      "invoice": "Faktúra č.",
+      "note": "Brain Boost Pack je jednorazový nákup bez automatického obnovenia. Poplatok sa na tvojom výpise zobrazí ako {descriptor}.",
+      "signoff": "Ďakujeme,",
+      "team": "Tím IQBrisk"
+    },
+    "login": {
+      "subject": "Tvoj prihlasovací odkaz do IQBrisk",
+      "intro": "Klikni na tlačidlo nižšie pre prihlásenie. Tento odkaz je platný 1 hodinu.",
+      "cta": "Prihlásiť sa",
+      "ignore": "Ak si tento e-mail nežiadal, môžeš ho pokojne ignorovať."
+    }
+  }
+}

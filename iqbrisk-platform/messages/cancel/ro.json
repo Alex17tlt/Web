@@ -1,0 +1,75 @@
+{
+  "cancel": {
+    "title": "Anulează abonamentul",
+    "stepOf": "Pasul {current} din {total}",
+    "continue": "Continuă",
+    "back": "Înapoi",
+    "skip": "Omite întrebările",
+    "keep": "Păstrează abonamentul",
+    "intent": {
+      "title": "Ești sigur că vrei să pleci?",
+      "body": "Îți vom trimite un link prin e-mail pentru a-ți gestiona abonamentul și a finaliza anularea.",
+      "yes": "Da, vreau să plec",
+      "stay": "Nu, rămân",
+      "sending": "Se trimite…",
+      "sentTitle": "Verifică-ți e-mailul",
+      "sentBody": "Ți-am trimis instrucțiuni pentru anularea abonamentului.",
+      "alreadyTitle": "Deja anulat",
+      "alreadyBody": "Abonamentul tău este deja anulat. Păstrezi accesul până la sfârșitul perioadei curente.",
+      "close": "Închide"
+    },
+    "reason": {
+      "title": "De ce vrei să anulezi?",
+      "subtitle": "Opțional. Răspunsul tău ne ajută să ne îmbunătățim.",
+      "options": {
+        "too_expensive": "Este prea scump",
+        "only_result": "Am vrut doar rezultatul testului",
+        "not_useful": "Conținutul nu îmi este util",
+        "no_time": "Nu am timp să îl folosesc",
+        "technical": "Am avut probleme tehnice",
+        "other": "Alt motiv"
+      }
+    },
+    "feedback": {
+      "title": "Ce am putea face mai bine?",
+      "subtitle": "Opțional. Spune-ne ce ar fi făcut ca IQBrisk să merite păstrat.",
+      "placeholder": "Sugestiile tale…"
+    },
+    "offer": {
+      "title": "Înainte să pleci",
+      "headline": "{monthly} pe lună",
+      "body": "Rămâi pentru următoarele {months} luni la {monthly} pe lună. Asta înseamnă {total} în total. După aceea, abonamentul revine la prețul obișnuit.",
+      "accept": "Acceptă oferta",
+      "decline": "Nu, mulțumesc, anulează abonamentul",
+      "accepted": "Ofertă aplicată",
+      "acceptedBody": "Mulțumim că rămâi cu noi! Vei plăti {monthly} pe lună pentru următoarele {months} luni ({total} în total). După aceea, revii la prețul obișnuit."
+    },
+    "confirm": {
+      "title": "Confirmă anularea",
+      "body": "Abonamentul tău nu se va reînnoi și nu vei mai fi taxat. Păstrezi accesul complet până la {date}.",
+      "button": "Anulează acum",
+      "working": "Se anulează…"
+    },
+    "error": "Ceva nu a funcționat. Te rugăm să încerci din nou sau să ne contactezi la {email}.",
+    "done": {
+      "title": "Abonamentul tău este anulat",
+      "body": "Nu vei mai fi taxat. Păstrezi accesul complet până la {date}.",
+      "emailSent": "O confirmare a fost trimisă la {email}.",
+      "cta": "Înapoi la panoul de control"
+    },
+    "email": {
+      "subject": "Abonamentul tău IQBrisk a fost anulat",
+      "intro": "Acest e-mail confirmă că abonamentul tău IQBrisk a fost anulat.",
+      "access": "Nu vei mai fi taxat. Păstrezi accesul complet la platformă până la {date}.",
+      "date": "Anulat la",
+      "reference": "Referință anulare",
+      "changedMind": "Te-ai răzgândit? Scrie-ne la {email} și îți vom reactiva abonamentul.",
+      "leaving": {
+        "subject": "Ne pare rău că pleci",
+        "intro": "Ne pare rău că ne părăsești.",
+        "body": "Folosește butonul de mai jos pentru a-ți gestiona abonamentul. Ne poți spune de ce pleci și poți finaliza anularea de acolo.",
+        "cta": "Gestionează abonamentul"
+      }
+    }
+  }
+}

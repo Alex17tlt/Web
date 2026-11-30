@@ -1,0 +1,119 @@
+{
+  "ui": {
+    "tag": "Priestorové myslenie · 14 minút",
+    "title": "Test <em>priestorového myslenia</em>",
+    "sub": "Otáčaj objekty v mysli, skladaj kocky a papier a predstavuj si štruktúry z iných uhlov. Získaj svoje priestorové skóre a profil v štyroch zručnostiach.",
+    "questions": "otázky",
+    "minutes": "minúty",
+    "areas": "oblasti zručností",
+    "start": "Spustiť test",
+    "rules": [
+      "Otázky sú postupne ťažšie.",
+      "Rieš v hlave, bez papierových modelov.",
+      "Otázku môžeš preskočiť, ale vrátiť sa už nedá.",
+      "Keď časovač dosiahne nulu, test končí."
+    ],
+    "disclaimer": "Tvoje priestorové skóre ukazuje podiel získaných bodov, pričom ťažšie otázky majú vyššiu hodnotu. Je to tréningová pomôcka, nie štandardizované alebo klinické hodnotenie.",
+    "domains": {
+      "rot": "Mentálna rotácia",
+      "net": "Skladanie kociek",
+      "paper": "Skladanie papiera",
+      "view": "Uhly pohľadu"
+    },
+    "tips": {
+      "rot": "Pre zlepšenie mentálnej rotácie si vyber jednu výraznú časť objektu a pri otáčaní sleduj iba tú.",
+      "net": "Pri sieťach kociek najprv nájdi páry protiľahlých stien: sú oddelené jedným štvorcom v priamke a nikdy ich nevidno naraz.",
+      "paper": "Pri skladaní papiera rozkladaj krok za krokom a najprv zrkadli dierky cez posledný záhyb.",
+      "view": "Pri uhloch pohľadu si predstav, že stojíš tam, kde začína šípka, a počítaj len najvyšší stĺpec v každom rade."
+    },
+    "skip": "Preskočiť",
+    "next": "Ďalej",
+    "finish": "Zobraziť výsledok",
+    "timeout": "Čas vypršal. Tu je tvoj výsledok pre otázky, na ktoré si odpovedal.",
+    "yourScore": "Tvoje priestorové skóre",
+    "levels": [
+      {
+        "label": "Výnimočné",
+        "text": "Otáčaš, skladáš a meníš uhly pohľadu s ľahkosťou."
+      },
+      {
+        "label": "Silné",
+        "text": "Tvoje priestorové zručnosti sú vysoko nad základom. Najťažšie rotácie sú tvoj ďalší krok."
+      },
+      {
+        "label": "Solídne",
+        "text": "Zvládaš väčšinu úloh. Pravidelný tréning rotácií a sietí ťa rýchlo posunie vpred."
+      },
+      {
+        "label": "Rozvíjajúce sa",
+        "text": "Priestorové myslenie sa tréningom rýchlo zlepšuje. Začni s úlohami na uhly pohľadu a papier."
+      }
+    ],
+    "correct": "Správne odpovede",
+    "time": "Čas",
+    "strongest": "Najsilnejšia zručnosť",
+    "profile": "Tvoj profil",
+    "review": "Skontrolovať odpovede",
+    "answer": "Odpoveď",
+    "skipped": "preskočené",
+    "again": "Zopakovať"
+  },
+  "q": [
+    {
+      "q": "Zelená šípka ukazuje, odkiaľ sa pozeráš. Ktorá možnosť je pohľad z tej strany?",
+      "why": "Z tej strany vidíš najvyšší stĺpec v každom rade kociek. Pri čítaní zľava doprava sú výšky 1, 1, 2."
+    },
+    {
+      "q": "Papier je zložený podľa obrázka a následne je cez všetky vrstvy prepichnutá dierka. Ako vyzerá po rozložení?",
+      "why": "Rozkladanie zrkadlí každú dierku cez líniu skladu, takže papier bude mať nakoniec 2 dierky umiestnené symetricky podľa skladov."
+    },
+    {
+      "q": "Ktorá možnosť predstavuje ten istý objekt ako na obrázku, len otočený v priestore?",
+      "why": "Táto možnosť je ten istý objekt, len otočený. Ostatné tri sú jeho zrkadlové obrazy: žiadna rotácia ich nedokáže zmeniť na pôvodný objekt."
+    },
+    {
+      "q": "Ktorú kocku možno zložiť z tejto siete?",
+      "why": "Po zložení siete môže byť krúžok navrchu, fialová stena vľavo a bodka vpravo. Krúžok a ružová stena sú protiľahlé, takže nikdy nie sú viditeľné spolu; ostatné nesprávne možnosti zobrazujú správne steny v zrkadlovom poradí."
+    },
+    {
+      "q": "Zelená šípka ukazuje, odkiaľ sa pozeráš. Ktorá možnosť predstavuje pohľad z tejto strany?",
+      "why": "Z tejto strany vidíš najvyšší stĺpec v každom rade kociek. Pri čítaní zľava doprava sú výšky 3, 2, 1."
+    },
+    {
+      "q": "Papier je zložený podľa obrázka a následne je cez všetky vrstvy vyrazená dierka. Ako vyzerá po rozložení?",
+      "why": "Rozkladanie zrkadlí každú dierku cez líniu skladu, takže papier má nakoniec 4 dierky umiestnené symetricky okolo skladov."
+    },
+    {
+      "q": "Ktorá možnosť predstavuje ten istý objekt ako na obrázku, len otočený v priestore?",
+      "why": "Táto možnosť je ten istý objekt, len otočený. Ostatné tri sú jeho zrkadlové obrazy: žiadna rotácia ich nedokáže zmeniť na pôvodný objekt."
+    },
+    {
+      "q": "Ktorú kocku možno zložiť z tejto siete?",
+      "why": "Po zložení siete môže byť ružová stena navrchu, štyri bodky vľavo a fialová stena vpravo. Ružová stena a bodka sú protiľahlé, takže nikdy nie sú viditeľné spolu; ostatné nesprávne možnosti zobrazujú správne steny v zrkadlovom poradí."
+    },
+    {
+      "q": "Zelená šípka ukazuje, odkiaľ sa pozeráš. Ktorá možnosť predstavuje pohľad z tejto strany?",
+      "why": "Z tejto strany vidíš najvyšší stĺpec v každom rade kociek. Pri čítaní zľava doprava sú výšky 2, 2, 3."
+    },
+    {
+      "q": "Ktorá možnosť predstavuje ten istý objekt ako na obrázku, len otočený v priestore?",
+      "why": "Táto možnosť je ten istý objekt, len otočený. Ostatné tri sú jeho zrkadlové obrazy: žiadna rotácia ich nedokáže zmeniť na pôvodný objekt."
+    },
+    {
+      "q": "Ktorú kocku možno zložiť z tejto siete?",
+      "why": "Po zložení siete môže byť mätová stena navrchu, ružová stena vľavo a krúžok vpravo. Krúžok a štyri bodky sú protiľahlé, takže nikdy nie sú viditeľné spolu; ostatné nesprávne možnosti zobrazujú správne steny v zrkadlovom poradí."
+    },
+    {
+      "q": "Papier je zložený podľa obrázka a následne je cez všetky vrstvy vyrazená dierka. Ako vyzerá po rozložení?",
+      "why": "Rozkladanie zrkadlí každú dierku cez líniu skladu, takže papier má nakoniec 8 dierok umiestnených symetricky okolo skladov."
+    },
+    {
+      "q": "Ktorá možnosť predstavuje ten istý objekt ako na obrázku, len otočený v priestore?",
+      "why": "Táto možnosť je ten istý objekt, len otočený. Ostatné tri sú jeho zrkadlové obrazy: žiadna rotácia ich nedokáže zmeniť na pôvodný objekt."
+    },
+    {
+      "q": "Ktorú kocku možno zložiť z tejto siete?",
+      "why": "Po zložení siete môže byť fialová stena navrchu, štyri bodky vľavo a krúžok vpravo. Ružová stena a krúžok sú protiľahlé, takže nikdy nie sú viditeľné spolu; ostatné nesprávne možnosti zobrazujú správne steny v zrkadlovom poradí."
+    }
+  ]
+}

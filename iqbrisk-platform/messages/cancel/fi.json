@@ -1,0 +1,75 @@
+{
+  "cancel": {
+    "title": "Peruuta tilaus",
+    "stepOf": "Vaihe {current}/{total}",
+    "continue": "Jatka",
+    "back": "Takaisin",
+    "skip": "Ohita kysymykset",
+    "keep": "Pidä jäsenyys",
+    "intent": {
+      "title": "Haluatko varmasti poistua?",
+      "body": "Lähetämme sinulle sähköpostitse linkin tilauksesi hallintaan ja peruutuksen viimeistelyyn.",
+      "yes": "Kyllä, haluan poistua",
+      "stay": "Ei, jään vielä",
+      "sending": "Lähetetään…",
+      "sentTitle": "Tarkista sähköpostisi",
+      "sentBody": "Lähetimme sinulle ohjeet tilauksen peruuttamiseen.",
+      "alreadyTitle": "Jo peruutettu",
+      "alreadyBody": "Tilauksesi on jo peruutettu. Sinulla on käyttöoikeus nykyisen tilausjakson loppuun asti.",
+      "close": "Sulje"
+    },
+    "reason": {
+      "title": "Miksi haluat peruuttaa?",
+      "subtitle": "Vapaaehtoinen. Vastauksesi auttaa meitä kehittymään.",
+      "options": {
+        "too_expensive": "Se on liian kallis",
+        "only_result": "Halusin vain testitulokseni",
+        "not_useful": "Sisältö ei ole minulle hyödyllistä",
+        "no_time": "Minulla ei ole aikaa käyttää sitä",
+        "technical": "Minulla oli teknisiä ongelmia",
+        "other": "Muu syy"
+      }
+    },
+    "feedback": {
+      "title": "Mitä voisimme tehdä paremmin?",
+      "subtitle": "Vapaaehtoinen. Kerro, mikä olisi tehnyt IQBrisk-palvelusta säilyttämisen arvoisen.",
+      "placeholder": "Ehdotuksesi…"
+    },
+    "offer": {
+      "title": "Ennen kuin lähdet",
+      "headline": "{monthly} kuukaudessa",
+      "body": "Jää seuraavaksi {months} kuukaudeksi hintaan {monthly} kuukaudessa. Se on yhteensä {total}. Tämän jälkeen jäsenyytesi palaa normaalihintaan.",
+      "accept": "Hyväksy tarjous",
+      "decline": "Ei kiitos, peruuta tilaus",
+      "accepted": "Tarjous otettu käyttöön",
+      "acceptedBody": "Kiitos, että jäit! Maksat {monthly} kuukaudessa seuraavat {months} kuukautta (yhteensä {total}). Tämän jälkeen palaat normaalihintaan."
+    },
+    "confirm": {
+      "title": "Vahvista peruutus",
+      "body": "Tilauksesi ei uusiudu, eikä sinua veloiteta enää. Sinulla on täysi käyttöoikeus {date} asti.",
+      "button": "Peruuta nyt",
+      "working": "Peruutetaan…"
+    },
+    "error": "Jokin meni vikaan. Yritä uudelleen tai ota meihin yhteyttä osoitteessa {email}.",
+    "done": {
+      "title": "Tilauksesi on peruutettu",
+      "body": "Sinua ei veloiteta enää. Sinulla on täysi käyttöoikeus {date} asti.",
+      "emailSent": "Vahvistus on lähetetty osoitteeseen {email}.",
+      "cta": "Takaisin hallintapaneeliin"
+    },
+    "email": {
+      "subject": "IQBrisk-tilauksesi on peruutettu",
+      "intro": "Tämä sähköposti vahvistaa, että IQBrisk-tilauksesi on peruutettu.",
+      "access": "Sinua ei veloiteta uudelleen. Säilytät täyden pääsyn alustalle {date} asti.",
+      "date": "Peruutettu",
+      "reference": "Peruutuksen viite",
+      "changedMind": "Muutitko mielesi? Kirjoita meille osoitteeseen {email}, niin palautamme jäsenyytesi.",
+      "leaving": {
+        "subject": "Harmi, että lähdet",
+        "intro": "Harmi, että lähdet.",
+        "body": "Käytä alla olevaa painiketta hallinnoidaksesi tilaustasi. Voit kertoa meille, miksi lähdet, ja viimeistellä peruutuksen sitä kautta.",
+        "cta": "Hallinnoi tilaustani"
+      }
+    }
+  }
+}

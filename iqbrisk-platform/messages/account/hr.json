@@ -1,0 +1,42 @@
+{
+  "account": {
+    "title": "Račun",
+    "subtitle": "Upravljaj svojim profilom, jezikom i članstvom.",
+    "saved": "Promjene su spremljene.",
+    "errorUsername": "Korisničko ime mora imati 2–24 znaka: slova, brojeve, razmake, točke, crtice ili donje crte.",
+    "profile": {
+      "title": "Profil",
+      "avatar": "Odaberi ikonu",
+      "username": "Korisničko ime",
+      "save": "Spremi profil"
+    },
+    "email": {
+      "title": "Adresa e-pošte",
+      "hint": "Ovo je adresa e-pošte koju si koristio/la pri naplati. Za promjenu kontaktiraj podršku."
+    },
+    "language": {
+      "title": "Jezik",
+      "save": "Spremi"
+    },
+    "membership": {
+      "title": "Članstvo",
+      "plan": "IQBrisk članstvo",
+      "price": "{price} / mjesečno",
+      "status": {
+        "trialing": "Probno razdoblje",
+        "active": "Aktivno",
+        "canceling": "Otkazano",
+        "canceled": "Završeno",
+        "past_due": "Problem s plaćanjem"
+      },
+      "trialEnds": "Tvoje probno razdoblje završava {date}. Nakon toga, tvoje se članstvo obnavlja po cijeni od {price} mjesečno.",
+      "renews": "Sljedeća obnova {date}.",
+      "accessUntil": "Imaš pristup do {date}. Više ti neće biti naplaćeno."
+    },
+    "support": {
+      "title": "Podrška",
+      "body": "Imaš pitanja o rezultatu, naplati ili pristupu? Rado ćemo pomoći.",
+      "cta": "Podrška putem e-pošte"
+    }
+  }
+}

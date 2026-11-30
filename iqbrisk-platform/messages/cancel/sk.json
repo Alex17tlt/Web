@@ -1,0 +1,75 @@
+{
+  "cancel": {
+    "title": "Zrušiť predplatné",
+    "stepOf": "Krok {current} z {total}",
+    "continue": "Pokračovať",
+    "back": "Späť",
+    "skip": "Preskočiť otázky",
+    "keep": "Ponechať si členstvo",
+    "intent": {
+      "title": "Naozaj chcete odísť?",
+      "body": "Pošleme vám e-mail s odkazom na správu predplatného a dokončenie zrušenia.",
+      "yes": "Áno, odchádzam",
+      "stay": "Nie, zostávam",
+      "sending": "Odosielam…",
+      "sentTitle": "Skontrolujte si e-mail",
+      "sentBody": "Poslali sme vám pokyny na zrušenie predplatného.",
+      "alreadyTitle": "Už zrušené",
+      "alreadyBody": "Vaše predplatné je už zrušené. Prístup vám zostáva do konca aktuálneho obdobia.",
+      "close": "Zavrieť"
+    },
+    "reason": {
+      "title": "Prečo chcete zrušiť predplatné?",
+      "subtitle": "Nepovinné. Vaša odpoveď nám pomôže zlepšovať sa.",
+      "options": {
+        "too_expensive": "Je to príliš drahé",
+        "only_result": "Chcel som len výsledok testu",
+        "not_useful": "Obsah pre mňa nie je užitočný",
+        "no_time": "Nemám čas to používať",
+        "technical": "Mal som technické problémy",
+        "other": "Iný dôvod"
+      }
+    },
+    "feedback": {
+      "title": "Čo by sme mohli robiť lepšie?",
+      "subtitle": "Nepovinné. Povedzte nám, čo by vás presvedčilo zostať v IQBrisk.",
+      "placeholder": "Vaše návrhy…"
+    },
+    "offer": {
+      "title": "Skôr než odídete",
+      "headline": "{monthly} mesačne",
+      "body": "Zostaňte ďalších {months} mesiacov za {monthly} mesačne. To je spolu {total}. Potom sa vaše členstvo vráti na bežnú cenu.",
+      "accept": "Prijať ponuku",
+      "decline": "Nie ďakujem, zrušiť predplatné",
+      "accepted": "Ponuka uplatnená",
+      "acceptedBody": "Ďakujeme, že zostávate s nami! Nasledujúcich {months} mesiacov budete platiť {monthly} mesačne (spolu {total}). Potom sa vráti vaša bežná cena."
+    },
+    "confirm": {
+      "title": "Potvrdiť zrušenie",
+      "body": "Vaše predplatné sa neobnoví a už vám nebudú účtované žiadne poplatky. Plný prístup vám zostáva do {date}.",
+      "button": "Zrušiť teraz",
+      "working": "Ruším…"
+    },
+    "error": "Niečo sa pokazilo. Skúste to znova alebo nás kontaktujte na {email}.",
+    "done": {
+      "title": "Vaše predplatné je zrušené",
+      "body": "Už vám nebudú účtované žiadne poplatky. Plný prístup vám zostáva do {date}.",
+      "emailSent": "Potvrdenie bolo odoslané na {email}.",
+      "cta": "Späť na prehľad"
+    },
+    "email": {
+      "subject": "Vaše predplatné IQBrisk bolo zrušené",
+      "intro": "Tento e-mail potvrdzuje, že vaše predplatné IQBrisk bolo zrušené.",
+      "access": "Nebudeme ti znova účtovať žiadne poplatky. K platforme budeš mať plný prístup až do {date}.",
+      "date": "Zrušené dňa",
+      "reference": "Referencia zrušenia",
+      "changedMind": "Zmenil si názor? Napíš nám na {email} a my ti členstvo obnovíme.",
+      "leaving": {
+        "subject": "Je nám ľúto, že odchádzaš",
+        "intro": "Je nám ľúto, že nás opúšťaš.",
+        "body": "Na správu svojho predplatného použi tlačidlo nižšie. Môžeš nám napísať, prečo odchádzaš, a dokončiť zrušenie.",
+        "cta": "Spravovať predplatné"
+      }
+    }
+  }
+}

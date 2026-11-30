@@ -1,0 +1,183 @@
+{
+  "ui": {
+    "tag": "12 minuuttia",
+    "title": "Nopea <em>älykkyystesti</em>",
+    "sub": "15 kysymystä kuvioista, logiikasta, numeroista, sanoista ja muodoista. Saat arvion älykkyysosamäärästäsi ja profiilin vahvuuksistasi.",
+    "questions": "kysymystä",
+    "minutes": "minuuttia",
+    "areas": "osa-alueet",
+    "start": "Aloita testi",
+    "rules": [
+      "Kysymykset vaikeutuvat edetessäsi.",
+      "Työskentele yksin, ilman laskinta.",
+      "Voit ohittaa kysymyksen, mutta et voi palata takaisin.",
+      "Kun ajastin nollautuu, testi päättyy."
+    ],
+    "disclaimer": "Tämä pikatesti antaa suuntaa-antavan arvion asteikolla, jossa 100 on keskiarvo. Se ei ole standardoitu tai kliininen älykkyystesti, eikä sitä ole normitettu suurella väestöllä. Käytä sitä nopeana harjoituksena.",
+    "domains": {
+      "num": "Numerot",
+      "logic": "Logiikka",
+      "verb": "Sanat",
+      "vis": "Visuaalinen päättely"
+    },
+    "skip": "Ohita",
+    "next": "Seuraava",
+    "finish": "Katso tulokseni",
+    "timeout": "Aika loppui. Tässä tuloksesi vastaamiisi kysymyksiin.",
+    "yourIQ": "Arvioitu ÄO",
+    "range": "Todennäköinen väli: {lo}–{hi}",
+    "higher": "Korkeampi kuin noin {p} % ihmisistä tällä asteikolla",
+    "levels": [
+      "Erittäin korkea",
+      "Korkea",
+      "Keskitasoa korkeampi",
+      "Keskitasoa",
+      "Keskitasoa alempi"
+    ],
+    "correct": "Oikeat vastaukset",
+    "time": "Aika",
+    "strongest": "Vahvin osa-alue",
+    "profile": "Profiilisi",
+    "review": "Tarkista vastaukset",
+    "answer": "Vastaus",
+    "skipped": "ohitettu",
+    "again": "Tee testi uudelleen",
+    "share": "Jaa tulos",
+    "shareText": "Sain arvioidun ÄO-tuloksen {iq} IQBrisk-pikatestissä. Pystytkö parempaan? iqbrisk.com",
+    "copied": "Kopioitu leikepöydälle"
+  },
+  "q": [
+    {
+      "q": "Mikä luku tulee seuraavaksi?",
+      "why": "+6 joka kerta.",
+      "opts": [
+        "27",
+        "28",
+        "29",
+        "31"
+      ]
+    },
+    {
+      "q": "Lentäjä on lentokoneelle kuin kapteeni on …",
+      "why": "Lentäjä ohjaa lentokonetta; kapteeni ohjaa laivaa.",
+      "opts": [
+        "laiva",
+        "meri",
+        "miehistö",
+        "univormu"
+      ]
+    },
+    {
+      "q": "Mikä sana ei kuulu joukkoon?",
+      "why": "Kupari, rauta ja hopea ovat metalleja; marmori on kivi.",
+      "opts": [
+        "kupari",
+        "rauta",
+        "hopea",
+        "marmori"
+      ]
+    },
+    {
+      "q": "Resepti 4 hengelle vaatii 300 g jauhoja. Kuinka paljon jauhoja tarvitaan 10 hengelle?",
+      "why": "75 g per henkilö × 10 = 750 g.",
+      "opts": [
+        "600 g",
+        "700 g",
+        "750 g",
+        "800 g"
+      ]
+    },
+    {
+      "q": "Laatikko A on painavampi kuin laatikko B, mutta kevyempi kuin laatikko C. Laatikko D on kevyempi kuin laatikko B. Mikä laatikko on kevyin?",
+      "why": "Järjestys painavimmasta: C, A, B, D.",
+      "opts": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "q": "Mikä luku korvaa kysymysmerkin?",
+      "why": "Jokaisella rivillä kaksi ensimmäistä lukua lasketaan yhteen: 7 + 2 = 9.",
+      "opts": [
+        "5",
+        "9",
+        "11",
+        "14"
+      ]
+    },
+    {
+      "q": "Mikä vaihtoehto täydentää ruudukon?",
+      "why": "Jokaisella rivillä käsi kääntyy 45° myötäpäivään solusta toiseen. Alarivi alkaa osoittamalla vasemmalle, joten viimeinen solu osoittaa suoraan ylös."
+    },
+    {
+      "q": "Kaikki zempit ovat lirppejä. Jotkut lirpit ovat sinisiä. Mikään sininen asia ei ole pyöreä. Mikä väite on välttämättä tosi?",
+      "why": "Siniset lirpit eivät voi olla pyöreitä, joten ainakin jotkut lirpit eivät ole pyöreitä. Mikään ei kerro, onko jokin zemppi sininen tai pyöreä.",
+      "opts": [
+        "Mikään zemppi ei ole pyöreä",
+        "Jotkut lirpit eivät ole pyöreitä",
+        "Jotkut zempit ovat sinisiä",
+        "Kaikki lirpit ovat pyöreitä"
+      ]
+    },
+    {
+      "q": "Mikä luku tulee seuraavaksi?",
+      "why": "Kerro luku kahdella ja lisää 1: 47 × 2 + 1 = 95.",
+      "opts": [
+        "71",
+        "94",
+        "95",
+        "96"
+      ]
+    },
+    {
+      "q": "Puhelimen arvo laskee 10 % joka vuosi. Sen arvo on tänään $500. Mikä sen arvo on kahden vuoden kuluttua?",
+      "why": "Vuoden kuluttua: $450. Kahden vuoden kuluttua: 90 % $450:stä = $405. Arvonlasku lasketaan aina uudesta arvosta.",
+      "opts": [
+        "$400",
+        "$405",
+        "$410",
+        "$450"
+      ]
+    },
+    {
+      "q": "Kolme näistä on samanmuotoisia, vain käännettyinä. Mikä niistä on erilainen?",
+      "why": "Se on muiden peilikuva. Mikään kääntö ei tuota sitä."
+    },
+    {
+      "q": "Mikä vaihtoehto täydentää ruudukon?",
+      "why": "Jokaisella rivillä kolmas ruutu näyttää pisteet, jotka esiintyvät täsmälleen yhdessä kahdesta ensimmäisestä ruudusta. Molemmissa esiintyvät pisteet kumoavat toisensa."
+    },
+    {
+      "q": "Mikä on kellon tunti- ja minuuttiviisarin välinen kulma kello 9:30?",
+      "why": "Kello 9:30 minuuttiviisari osoittaa kuutta (180°) ja tuntiviisari on yhdeksän ja kymmenen välissä (285°). 285 − 180 = 105°.",
+      "opts": [
+        "90°",
+        "100°",
+        "105°",
+        "120°"
+      ]
+    },
+    {
+      "q": "Mikä luku tulee seuraavaksi?",
+      "why": "Kaksi sarjaa vuorottelee: 8, 10, 12, 14 (+2) ja 12, 15, 18 (+3). Seuraava luku kuuluu ensimmäiseen sarjaan.",
+      "opts": [
+        "14",
+        "16",
+        "20",
+        "21"
+      ]
+    },
+    {
+      "q": "Anna on kaksi kertaa niin vanha kuin Ben oli silloin, kun Anna oli yhtä vanha kuin Ben on nyt. Anna on 40. Kuinka vanha Ben on?",
+      "why": "Jos Ben on 30, niin 10 vuotta sitten Anna oli 30 ja Ben oli 20. Anna on nyt 40 = 2 × 20.",
+      "opts": [
+        "20",
+        "25",
+        "30",
+        "35"
+      ]
+    }
+  ]
+}

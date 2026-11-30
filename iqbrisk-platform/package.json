@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "check:flows": "node scripts/check-flows.mjs",
     "db:push": "drizzle-kit push",
     "snapshot": "node scripts/export-snapshot.mjs"
   },

@@ -1,0 +1,164 @@
+{
+  "common": {
+    "brand": "IQBrisk",
+    "support": "Podrška",
+    "logout": "Odjava",
+    "cancelSubscription": "Otkaži pretplatu",
+    "disclaimer": "Samo za edukativne svrhe i samoprocjenu. Nije medicinska, psihološka ili dijagnostička procjena."
+  },
+  "nav": {
+    "dashboard": "Nadzorna ploča",
+    "courses": "Tečajevi",
+    "tests": "Testovi",
+    "games": "Igre",
+    "account": "Račun"
+  },
+  "domains": {
+    "reasoning": "Logika",
+    "memory": "Pamćenje",
+    "attention": "Pažnja",
+    "speed": "Brzina",
+    "flexibility": "Fleksibilnost"
+  },
+  "login": {
+    "title": "Prijava u IQBrisk",
+    "subtitle": "Unesi e-adresu koju si koristio/la pri kupnji i poslat ćemo ti poveznicu za prijavu.",
+    "emailLabel": "E-adresa",
+    "submit": "Pošalji poveznicu za prijavu",
+    "sent": "Ako za ovu e-adresu postoji račun, poveznica za prijavu je na putu. Provjeri svoju pristiglu poštu.",
+    "expired": "Ova poveznica je istekla ili nije valjana. Zatraži novu u nastavku.",
+    "pending": "Još uvijek potvrđujemo tvoju uplatu. Poveznica za pristup stići će e-poštom uskoro ili zatraži novu poveznicu u nastavku."
+  },
+  "dashboard": {
+    "greeting": "Dobrodošao/la, {name}",
+    "yourScore": "Tvoj IQ rezultat",
+    "percentile": "Procijenjeni percentil: {percentile}",
+    "takenOn": "Test završen {date}",
+    "profileTitle": "Tvoj kognitivni profil",
+    "viewCertificate": "Vidi certifikat",
+    "downloadReport": "Preuzmi Brain Booster Pack",
+    "unlockReport": "Nabavi Brain Booster Pack",
+    "showResult": "Prikaži moj rezultat",
+    "noResult": "Još nismo pronašli završen test za tvoj račun.",
+    "purchaseError": "Nismo uspjeli dovršiti uplatu. Molimo pokušaj ponovno.",
+    "reportReadyTitle": "Tvoj Brain Booster Pack je spreman",
+    "reportReadyBody": "Hvala što si nabavio/la Brain Booster Pack. Preuzmi ga ovdje.",
+    "reportReadyClose": "Zatvori"
+  },
+  "result": {
+    "title": "Tvoj rezultat je spreman",
+    "subtitle": "Tvoj IQ rezultat",
+    "percentile": "Procijenjeni percentil: {percentile}",
+    "download": "Preuzmi certifikat",
+    "share": "Podijeli rezultat",
+    "copied": "Poveznica kopirana!",
+    "shareText": "Ostvario/la sam {iq} na IQBrisk testu. Možeš li me nadmašiti?",
+    "close": "Idi na nadzornu ploču",
+    "dismiss": "Zatvori"
+  },
+  "upsell": {
+    "chip": "Jednokratna ponuda",
+    "title": "Brain Boost Pack",
+    "subtitle": "Razmišljaj brže, pamti više.",
+    "promo": "<b>{code}</b> promo kod primijenjen: {pct}% popusta",
+    "benefits": {
+      "guide": "Memory Mastery: vodič od 66 stranica",
+      "workouts": "30 dana desetominutnih treninga za mozak",
+      "price": "Jednokratna cijena: {price}"
+    },
+    "cards": [
+      "Memory Mastery",
+      "Dnevni treninzi",
+      "Logičke vježbe",
+      "Brzo čitanje",
+      "Knjiga zagonetki",
+      "Plan fokusa"
+    ],
+    "buy": "Nastavi",
+    "skip": "Ne, hvala",
+    "note": "Dodirni Nastavi za trenutni pristup. Ovo je jednokratno plaćanje, nije pretplata.",
+    "close": "Zatvori",
+    "error": "Nismo uspjeli dovršiti plaćanje. Molimo pokušaj ponovno."
+  },
+  "ready": {
+    "title": "Sve je <em>spremno!</em>",
+    "subtitle": "Tvoje IQ izvješće i osobni plan čekaju te na tvom IQBrisk računu.",
+    "steps": {
+      "tap": "Dodirni gumb „Idi na IQBrisk”",
+      "login": "Prijavi se s <b>{email}</b>",
+      "score": "Vidi svoj IQ rezultat i počni trenirati"
+    },
+    "open": "Idi na IQBrisk",
+    "tip": "Savjet: spremi stranicu u oznake kako bi se jednim dodirom vratio na trening.",
+    "help": "Trebaš pomoć? Piši nam na"
+  },
+  "inactive": {
+    "title": "Tvoje članstvo nije aktivno",
+    "body": "Tvoja pretplata je istekla, pa je pristup platformi pauziran. Trebaš pomoć? Kontaktiraj nas na {email}.",
+    "downloadReport": "Preuzmi Brain Booster Pack"
+  },
+  "email": {
+    "greeting": "Bok {name},",
+    "footer": "Imaš pitanja? Kontaktiraj nas na {email}.",
+    "cardFallback": "Kartica",
+    "welcome": {
+      "subject": "Tvoji IQBrisk rezultati su spremni",
+      "preheader": "Vidi svoj IQ rezultat, preuzmi certifikat i počni s osobnim planom treninga.",
+      "greeting": "Pozdrav,",
+      "intro": "Završio si IQ test. Sada vidi kako si prošao i iskoristi svoje rezultate. Tvoji potpuni rezultati, osobni IQ certifikat i plan treninga za mozak spremni su na tvom IQBrisk računu.",
+      "cta": "Vidi moje IQ rezultate",
+      "planLead": "Uz svoj IQBrisk plan možeš:",
+      "benefits": {
+        "resultsTitle": "Istraži svoje rezultate.",
+        "results": "Pregledaj potpune rezultate IQ testa i pristupi svom osobnom certifikatu.",
+        "practiceTitle": "Vježbaj drugu vještinu svaki dan.",
+        "practice": "Igraj kratke igre koje izazivaju tvoje pamćenje, logiku i fokus.",
+        "progressTitle": "Vidi kako napreduješ.",
+        "progress": "Prati svoje rezultate u igrama kroz vrijeme i vidi u kojim vježbama postaješ bolji."
+      },
+      "nudge": "Imaš 10 minuta danas? Isprobaj svoj prvi trening i postavi osnovnu razinu s kojom možeš uspoređivati buduće rezultate.",
+      "summaryTitle": "Sažetak tvoje narudžbe",
+      "trial": "Probno razdoblje",
+      "trialValue": "{days} dana",
+      "paidToday": "Plaćeno danas",
+      "method": "Način plaćanja",
+      "invoice": "Račun br.",
+      "renewal": "Tvoja pretplata će se automatski obnoviti po cijeni od {price} svakih {period} počevši od {date}. Svojom pretplatom možeš upravljati ili je otkazati na svom IQBrisk računu prije tog datuma kako bi izbjegao naplatu obnove.",
+      "period": "mjesec",
+      "questions": "Ako imaš pitanja o svojim rezultatima, planu ili naplati, pošalji nam e-poruku na {email}.",
+      "signoff": "Vidimo se na treningu,",
+      "team": "IQBrisk tim"
+    },
+    "pack": {
+      "subject": "Tvoj IQBrisk Brain Boost Pack je spreman",
+      "preheader": "Istraži svoje kognitivne snage, preuzmi svoj IQ certifikat i ostvari rani pristup novim igrama.",
+      "greeting": "Pozdrav,",
+      "intro": "Tvoj IQBrisk Brain Boost Pack je aktivan. Pobliže pogledaj vještine iza svog IQ rezultata i isprobaj nove izazove čim postanu dostupni.",
+      "benefits": {
+        "analysisTitle": "Prošireno izvješće o analizi.",
+        "analysis": "Pogledaj kako si se snašao u kognitivnim vještinama i otkrij u čemu si postigao najbolje rezultate.",
+        "certificateTitle": "Personalizirani IQ certifikat.",
+        "certificate": "Preuzmi certifikat sa svojim imenom koji možeš zadržati ili podijeliti.",
+        "gamesTitle": "Rani pristup novim igrama.",
+        "games": "Budi među prvima koji će zaigrati nove IQBrisk izazove."
+      },
+      "cta": "Istraži moje IQ izvješće",
+      "receiptTitle": "Tvoja potvrda o plaćanju",
+      "purchase": "Kupnja",
+      "item": "IQBrisk Brain Boost Pack",
+      "amount": "Plaćeni iznos",
+      "date": "Datum plaćanja",
+      "method": "Način plaćanja",
+      "invoice": "Račun br.",
+      "note": "Brain Boost Pack je jednokratna kupnja bez automatske obnove. Naplata će se na tvom izvodu pojaviti kao {descriptor}.",
+      "signoff": "Hvala,",
+      "team": "IQBrisk tim"
+    },
+    "login": {
+      "subject": "Tvoja poveznica za prijavu na IQBrisk",
+      "intro": "Klikni na gumb ispod za prijavu. Ova poveznica vrijedi 1 sat.",
+      "cta": "Prijavi se",
+      "ignore": "Ako nisi zatražio ovu e-poruku, možeš je slobodno zanemariti."
+    }
+  }
+}

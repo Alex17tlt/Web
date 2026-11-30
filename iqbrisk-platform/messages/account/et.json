@@ -1,0 +1,42 @@
+{
+  "account": {
+    "title": "Konto",
+    "subtitle": "Halda oma profiili, keelt ja liikmesust.",
+    "saved": "Muudatused salvestatud.",
+    "errorUsername": "Kasutajanimi peab olema 2–24 tähemärki: tähed, numbrid, tühikud, punktid, kriipsud või allkriipsud.",
+    "profile": {
+      "title": "Profiil",
+      "avatar": "Vali oma ikoon",
+      "username": "Kasutajanimi",
+      "save": "Salvesta profiil"
+    },
+    "email": {
+      "title": "E-posti aadress",
+      "hint": "See on e-posti aadress, mida kasutasid ostu sooritamisel. Selle muutmiseks võta ühendust klienditoega."
+    },
+    "language": {
+      "title": "Keel",
+      "save": "Salvesta"
+    },
+    "membership": {
+      "title": "Liikmesus",
+      "plan": "IQBrisk liikmesus",
+      "price": "{price} / kuu",
+      "status": {
+        "trialing": "Prooviperiood",
+        "active": "Aktiivne",
+        "canceling": "Tühistatud",
+        "canceled": "Lõppenud",
+        "past_due": "Makseprobleem"
+      },
+      "trialEnds": "Sinu prooviperiood lõpeb {date}. Seejärel uueneb liikmesus hinnaga {price} kuus.",
+      "renews": "Järgmine uuendamine {date}.",
+      "accessUntil": "Sul on ligipääs kuni {date}. Sinu kaardilt enam makseid ei võeta."
+    },
+    "support": {
+      "title": "Klienditugi",
+      "body": "Kas sul on küsimusi tulemuste, arvete või ligipääsu kohta? Aitame hea meelega.",
+      "cta": "Kirjuta klienditoele"
+    }
+  }
+}

@@ -1,0 +1,539 @@
+{
+  "intl": "lv-LV",
+  "chrome": {
+    "back": "Atpakaļ",
+    "skip": "Izlaist uz e-pastu",
+    "qCounter": "Jautājums {n} no {total}",
+    "pick": "Izvēlies atbildi:",
+    "cardDeclined": "Tava karte tika noraidīta.",
+    "continueNoPay": "Turpināt bez maksas",
+    "email": "E-pasts",
+    "cardForm": "Kartes dati"
+  },
+  "half": {
+    "title": "Esi <em>pusceļā</em>!",
+    "sub": "Esi atbildējis uz {nb} no {total} jautājumiem. Nākamie {na} ir vērsti uz loģiku, skaitļiem un formām.",
+    "tips": [
+      "Atbildi instinktīvi. Pirmā doma bieži vien ir pareizā",
+      "Laika limita nav, bet ātrums ietekmē tavu rezultātu",
+      "Tavs pilnais pārskats būs gatavs uzreiz pēc testa"
+    ],
+    "btn": "Turpināt"
+  },
+  "email": {
+    "title": "Ievadi e-pastu, lai saņemtu <em>IQ rezultātus</em>",
+    "sub": "Mēs nosūtīsim pārskatu un personīgo plānu uz to",
+    "privacy": "Mēs cienām tavu privātumu un nekad neizpaužam tavu e-pastu. Skatīt mūsu <a href=\"{privacy}\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--p)\">Privātuma politiku</a>.",
+    "btn": "Skatīt manus rezultātus"
+  },
+  "loader": {
+    "title": "Analizējam tavas <em>atbildes</em>",
+    "sub": "Salīdzinām tavus rezultātus ar tūkstošiem citu testētāju",
+    "steps": [
+      "Pārbaudām atbildes",
+      "Aprēķinām tavu IQ rezultātu",
+      "Izstrādājam tavu treniņu plānu"
+    ],
+    "tips": [
+      "Tavs IQ rezultāts ar detalizētu izklāstu",
+      "Stiprās puses 4 kognitīvajās jomās",
+      "Personīgais plāns ikdienas treniņiem"
+    ]
+  },
+  "screens": {
+    "mword": {
+      "title": "Atceries šo <em>vārdu</em>",
+      "sub": "Tas tev būs nepieciešams vēlāk"
+    },
+    "mnum1": {
+      "title": "Atceries <em>skaitļus</em>",
+      "sub": "Tev par tiem jautās nākamajā ekrānā"
+    },
+    "lk1": {
+      "title": "Man ir laba atmiņa simboliem un to secībai"
+    },
+    "mnum2": {
+      "title": "Atceries <em>skaitļus</em>",
+      "sub": "Tev par tiem jautās nākamajā ekrānā"
+    },
+    "lk2": {
+      "title": "Es viegli saskaņoju un atpazīstu formas"
+    },
+    "mshp": {
+      "title": "Atceries <em>formas</em> un to secību",
+      "sub": "Tev par tām jautās nākamajā ekrānā"
+    },
+    "form": {
+      "title": "Tavs domāšanas modelis <em>veidojas</em>",
+      "text": "Katra atbilde precizē tavu kognitīvo portretu: kā tu domā, atceries un tiec galā ar spiedienu. Vēl tikai daži jautājumi, un tava analīze būs gatava."
+    },
+    "mnum3": {
+      "title": "Atceries <em>skaitļus</em>",
+      "sub": "Tev par tiem jautās nākamajā ekrānā"
+    },
+    "almost": {
+      "title": "Gandrīz <em>gatavs!</em>",
+      "text": "{pc}% pabeigts. Vēl dažas atbildes, un tavs pilnais IQ profils būs gatavs."
+    },
+    "lk3": {
+      "title": "Tev nav jābūt ģēnijam. Regulāra prakse ir tas, kas patiesi attīsta prātu"
+    },
+    "lk4": {
+      "title": "Es bieži salīdzinu savu sniegumu ar apkārtējiem"
+    },
+    "edu": {
+      "title": "Kāds ir tavs <em>izglītības</em> līmenis?",
+      "sub": "Mēs to izmantojam, lai salīdzinātu tevi ar līdzīgiem cilvēkiem",
+      "opts": [
+        "Nepabeigta vidējā izglītība",
+        "Vidējā izglītība",
+        "Koledža vai arodskola",
+        "Bakalaura grāds",
+        "Maģistra vai doktora grāds"
+      ]
+    },
+    "confirm": {
+      "title": "Apstiprināt <em>atbildes?</em>",
+      "text": "Pēc šī punkta atbildes vairs nevarēs mainīt.",
+      "btn": "Apstiprināt un turpināt"
+    }
+  },
+  "questions": {
+    "q01": {
+      "title": "Kurš kvadrāts ir <em>tumšāks</em>?",
+      "sub": "Rūpīgi apskati pirms atbildēšanas",
+      "options": {
+        "a": "Pa kreisi",
+        "b": "Pa labi",
+        "c": "Vienādi"
+      }
+    },
+    "q02": {
+      "title": "Cik <em>trīsstūrus</em> vari atrast?",
+      "sub": "Saskaiti visu izmēru trīsstūrus"
+    },
+    "q03": {
+      "title": "Lasi <em>uzmanīgi</em>",
+      "sub": "Sofijai ir 12 baloni. Visi, izņemot 5, aizlido. Cik balonu paliek?"
+    },
+    "q04": {
+      "title": "Kurš <em>skaitlis</em> ir paslēpts?",
+      "sub": "Koncentrējies uz citas krāsas punktiem"
+    },
+    "q05": {
+      "title": "Kas seko <em>tālāk</em>?",
+      "sub": "Atrodi likumsakarību virknē"
+    },
+    "q06": {
+      "title": "Kāds bija <em>pēdējais cipars</em>?",
+      "sub": "Pēc atmiņas"
+    },
+    "q07": {
+      "title": "Izvēlies trūkstošo <em>fragmentu</em>",
+      "sub": "Aplūko attēlu kopumā"
+    },
+    "q08": {
+      "title": "Izvēlies trūkstošo <em>gabaliņu</em>",
+      "sub": "Aplūko rindas un kolonnas"
+    },
+    "q09": {
+      "title": "Pabeidz <em>rakstu</em>",
+      "sub": "Kura figūra aizstāj jautājuma zīmi?"
+    },
+    "q10": {
+      "title": "Kurš vienums <em>nepieder</em> grupai?",
+      "sub": "Aplūko visus attēlus",
+      "options": {
+        "a": "Galaktika",
+        "b": "Asteroīds",
+        "c": "Zvaigzne",
+        "d": "Mēness",
+        "e": "Komēta",
+        "f": "Zemūdene"
+      }
+    },
+    "q11": {
+      "title": "Atrodi <em>trūkstošo skaitli</em>",
+      "sub": "Aplūko soli starp skaitļiem"
+    },
+    "q12": {
+      "title": "Vai redzi <em>skaitli</em>?",
+      "sub": "Nesteidzies"
+    },
+    "q13": {
+      "title": "Cik <em>figūras</em> redzi?",
+      "sub": "Saskaiti katru apli, trīsstūri un kvadrātu"
+    },
+    "q14": {
+      "title": "Kāds bija <em>4. cipars</em>?",
+      "sub": "Pēc atmiņas"
+    },
+    "q15": {
+      "title": "Kurš burts seko <em>tālāk</em>?",
+      "sub": "Aplūko atstarpes starp burtiem"
+    },
+    "q16": {
+      "title": "Cik ir <em>purpursarkano trīsstūru</em>?",
+      "sub": "Saskaiti tikai purpursarkanos trīsstūrus"
+    },
+    "q17": {
+      "title": "Cik <em>skaldņu</em> ir kubam?",
+      "sub": "Iztēlojies to savā prātā"
+    },
+    "q18": {
+      "title": "Izvēlies trūkstošo <em>gabaliņu</em>",
+      "sub": "Aplūko rindas un kolonnas"
+    },
+    "q19": {
+      "title": "Vai redzi <em>īsto skaitli</em>?",
+      "sub": "Šis ir nedaudz āķīgāks"
+    },
+    "q20": {
+      "title": "Atrodi <em>trūkstošo skaitli</em>",
+      "sub": "Katra rinda atbilst vienam un tam pašam likumam"
+    },
+    "q21": {
+      "title": "Kura forma bija <em>3.</em>?",
+      "sub": "Pēc atmiņas"
+    },
+    "q22": {
+      "title": "Atrodi paslēptos <em>burtus</em>",
+      "sub": "3 burti, no kreisās uz labo"
+    },
+    "q23": {
+      "title": "Izdomā <em>līdz galam</em>",
+      "sub": "Tu apdzen skrējēju, kurš ir 3. vietā. Kādā vietā tu esi tagad?",
+      "options": {
+        "a": "1.",
+        "b": "2.",
+        "c": "3.",
+        "d": "4."
+      }
+    },
+    "q24": {
+      "title": "Kas seko <em>tālāk</em>?",
+      "sub": "Katrs skaitlis ir atkarīgs no diviem iepriekšējiem"
+    },
+    "q25": {
+      "title": "Cik <em>ciparus</em> tu redzi?",
+      "sub": "Saskaiti tikai skaitļus"
+    },
+    "q26": {
+      "title": "Atrodi <em>trūkstošo figūru</em>",
+      "sub": "Katrā rindā un kolonnā katra forma un krāsa ir pa vienai reizei"
+    },
+    "q27": {
+      "title": "Kas iederas <em>tukšajā vietā</em>?",
+      "sub": "Atrodi likumsakarību"
+    },
+    "q28": {
+      "title": "Kāds bija <em>2. cipars</em>?",
+      "sub": "Pēc atmiņas"
+    },
+    "q29": {
+      "title": "Pabeidz <em>rakstu</em>",
+      "sub": "Kurš gabaliņš aizpilda tukšumu?"
+    },
+    "q30": {
+      "title": "Pabeidz <em>rakstu</em>",
+      "sub": "Katra rinda atbilst vienam un tam pašam likumam"
+    },
+    "q31": {
+      "title": "Kas seko <em>tālāk</em>?",
+      "sub": "Vēro, kā mainās atstarpe"
+    },
+    "q32": {
+      "title": "Atrodi <em>paslēpto skaitli</em>",
+      "sub": "Aplūko uzmanīgi"
+    },
+    "q33": {
+      "title": "Kuru <em>vārdu</em> mēs lūdzām tev atcerēties?",
+      "sub": "Pēc atmiņas"
+    },
+    "q34": {
+      "title": "Kāds ir <em>leņķis</em>?",
+      "sub": "Starp pulksteņa rādītājiem plkst. 3:00"
+    }
+  },
+  "loaderQ": {
+    "y": "Jā",
+    "n": "Nē",
+    "q": [
+      {
+        "chip": "Lai precizētu tavu plānu",
+        "q": "Vai parasti pabeidz to, ko esi iesācis?",
+        "hint": "Tava atbilde palīdz mums noteikt pareizo treniņu tempu"
+      },
+      {
+        "chip": "Gandrīz klāt",
+        "q": "Vai bieži pamani detaļas, kuras citi palaiž garām?",
+        "hint": "Tas palīdz mums personalizēt tavu atskaiti"
+      }
+    ]
+  },
+  "ui2": {
+    "memChip": "Atmiņas uzdevums",
+    "ready": "Esmu gatavs",
+    "agree": "Cik lielā mērā tu piekrīti?",
+    "lo": "Nemaz",
+    "hi": "Pilnībā piekrītu",
+    "cont": "Turpināt"
+  },
+  "ct": {
+    "teaserH": "Tavs rezultāts ir <em>gatavs</em>",
+    "teaserS": "Mēs analizējām tavas {n} atbildes. Tavs IQ rezultāts un pilns kognitīvais profils tevi gaida.",
+    "teaserDom": [
+      "Loģika",
+      "Atmiņa",
+      "Uzmanība",
+      "Ātrums",
+      "Elastība"
+    ],
+    "teaserBtn": "Skatīt manu rezultātu",
+    "locked": "Bloķēts",
+    "emailL": "E-pasts rezultātu saņemšanai",
+    "emailPh": "your@email.com",
+    "consent": "Es piekrītu {tp} izmēģinājumam, kas atjaunojas par {mp}/mēnesī, līdz tas tiek atcelts.",
+    "links": "Izlasi <a href=\"/terms-of-use\" target=\"_blank\" rel=\"noopener\">Lietošanas noteikumus</a>, <a href=\"/privacy-policy\" target=\"_blank\" rel=\"noopener\">Privātuma politiku</a> un <a href=\"/refund-policy\" target=\"_blank\" rel=\"noopener\">Atmaksu politiku</a>.",
+    "submit": "Turpināt uz maksājumu",
+    "wait": "Lūdzu, uzgaidi",
+    "retry": "Mēģināt vēlreiz",
+    "badEmail": "Lūdzu, ievadi derīgu e-pastu",
+    "needConsent": "Lūdzu, atzīmē izvēles rūtiņu, lai piekristu noteikumiem",
+    "apiErr": "Kaut kas nogāja greizi. Lūdzu, mēģini vēlreiz.",
+    "noAttempt": "Lūdzu, vispirms izpildi testu.",
+    "secureNext": "Maksājumu pabeigsi drošā lapā",
+    "mock": "Testa režīms: īsts maksājums netiek veikts",
+    "saveErr": "Neizdevās saglabāt tavas atbildes. Lūdzu, pārbaudi savienojumu un mēģini vēlreiz.",
+    "saving": "Saglabājam tavas atbildes",
+    "doneH": "Maksājums pabeigts <em>(testa režīms)</em>",
+    "doneS": "Tiešsaistes režīmā maksājumu lapa novirza lietotāju tieši uz IQBrisk platformu.",
+    "half": "Esi atbildējis uz ${nb} no ${QUIZ.length} jautājumiem. Nākamie ${na} ir vērsti uz loģiku, skaitļiem un formām."
+  },
+  "offer": {
+    "h1": "Tavs IQ rezultāts ir <em>gatavs!</em>",
+    "calc": "Aprēķināts no tavām <b>{n}</b> atbildēm",
+    "avg": "Vidējs",
+    "you": "Tu",
+    "gen": "Ģēnijs",
+    "promo": "<b>{code}</b> atlaižu kods piemērots: {pct}% atlaide",
+    "left": "Rezervēts priekš",
+    "trial": "{d} dienu izmēģinājums",
+    "due": "Kopā jāmaksā šodien",
+    "save": "Ietaupi {pct}%",
+    "cta": "Atklāt manu IQ",
+    "saved": "Tavs rezultāts ir saglabāts <b>{email}</b>",
+    "savedNo": "Tavs rezultāts ir saglabāts tavā e-pastā",
+    "trust": [
+      "Droša norēķināšanās",
+      "Atcel jebkurā laikā",
+      "Draudzīgs atbalsts"
+    ],
+    "payH": "Izvēlies maksājuma veidu",
+    "methods": [
+      "Apple Pay",
+      "Google Pay",
+      "Kredītkarte vai debetkarte"
+    ],
+    "mb": [
+      "Ātra norēķināšanās ar vienu pieskārienu",
+      "Tavas kartes dati ir aizsargāti ar šifrēšanu"
+    ],
+    "btn": [
+      "Turpināt ar Apple Pay",
+      "Turpināt ar Google Pay",
+      "Turpināt ar karti"
+    ],
+    "payph": "Maksājumu nodrošinātājs (Stripe, Paddle, Solidgate) pieslēdzas šeit",
+    "getH": "Ko tu iegūsti",
+    "get": [
+      "Aplūko savus detalizētos rezultātus un uzzini savu vietu starp visiem dalībniekiem",
+      "Uzzini, kur tu izcelies: loģikā, ātrumā vai atmiņā",
+      "Atklāj, kas tavu domāšanu atšķir no citiem",
+      "Atbloķē praktiskus padomus savu kognitīvo spēju asināšanai"
+    ],
+    "planH": "Tavs personīgais <em>4 nedēļu plāns</em>",
+    "planSub": "Izstrādāts atbilstoši taviem mērķiem un {t} dienā",
+    "weeks": [
+      "Šodien",
+      "1. nedēļa",
+      "2. nedēļa",
+      "3. nedēļa",
+      "4. nedēļa"
+    ],
+    "illus": "Ilustratīva prognoze ar ikdienas treniņiem",
+    "defGoal": "Domā ātrāk",
+    "defTime": "10 minūtes",
+    "daily": "Ikdienas {t} treniņi ar spēlēm un mīklām",
+    "terms": "Pieskaroties pogai un pabeidzot pirkumu, tu piekrīti maksas abonementam ar automātisku atjaunošanu. Šodien no tevis tiks iekasēti {tp} par {d} dienu izmēģinājuma periodu. Pēc izmēģinājuma beigām abonements automātiski atjaunojas par {mp}/mēnesī, līdz tas tiek atcelts. Tu vari atcelt abonementu jebkurā laikā savos konta iestatījumos. Atbalsts: {sup}",
+    "links": [
+      "Lietošanas noteikumi",
+      "Privātuma politika",
+      "Abonēšanas noteikumi",
+      "Atmaksu politika"
+    ],
+    "cmpH": "Kā tu izskaties uz citu fona",
+    "scale": "IQ skala",
+    "names": [
+      "Zem vidējā",
+      "Vidēji",
+      "Tu",
+      "Gudrs",
+      "Ģēnijs"
+    ],
+    "legend": "% = to cilvēku daļa, kuriem ir zemāks rezultāts",
+    "exp": "Tava atlaide beidzas pēc",
+    "off": "{pct}% ATLAIDE",
+    "lbl": [
+      "IQ 132",
+      "Tu",
+      "IQ 160"
+    ],
+    "profH": "Tavs IQ profils",
+    "prof1": "Tava spēcīgākā joma ir <b>{cat}</b> ar <b>{p}%</b>. Tava <b>{cat2}</b> var slēpt neizmantotu potenciālu.",
+    "prof2": "Tavs pilnais kognitīvais profils parāda, kā tavas stiprās puses darbojas kopā. Atbloķē to, lai redzētu pilnu sadalījumu.",
+    "lbl5": [
+      "Da Vinci",
+      "Marie Curie",
+      "Tu",
+      "Einstein",
+      "Tesla"
+    ],
+    "prof1b": "Mēs analizējām 5 tavas domāšanas jomas. Tava izcilākā stiprā puse ir <b>{cat}</b>.",
+    "prof2b": "Atbloķē pilno atskaiti, lai redzētu savu precīzo rezultātu katrā jomā.",
+    "top": "Galvenā stiprā puse",
+    "lockt": "Rezultāts paslēpts",
+    "getnow": "Saņemt tūlīt",
+    "discH": "Atklāj savu <em>IQ</em>",
+    "discS": "Atbloķē savu pilno kognitīvo profilu.",
+    "pills": [
+      "Atmiņa",
+      "Skaitļi",
+      "Vizuālā",
+      "Loģika"
+    ],
+    "pmA": [
+      "Ērti un privāti maksājumi ar Face ID vai Touch ID",
+      "Glabā tavu finanšu informāciju drošībā ar pilnīgu šifrēšanu",
+      "Aizsargāts ar Apple Pay unikālo ierīces konta numuru"
+    ],
+    "pmG": [
+      "Ātra norēķināšanās ar Google kontā saglabātajām kartēm",
+      "Tavas kartes numurs nekad netiek kopīgots ar mums",
+      "Aizsargāts ar Google drošību"
+    ],
+    "cont": "Turpināt ar",
+    "ssl": "Tava maksājumu informācija ir drošībā ar SSL/TLS šifrēšanu",
+    "cardBtn": "Maksāt ar karti",
+    "cardNote": "Šeit atveras droša maksājumu veidlapa no tava pakalpojumu sniedzēja",
+    "cardL": "Kredītkarte vai debetkarte",
+    "revH": "Ko saka mūsu lietotāji",
+    "revs": [
+      {
+        "t": "Vairāk nekā tikai skaitlis",
+        "x": "Sadalījums man palīdzēja saprast rezultātus plašāk nekā tikai kā vienu IQ skaitli.",
+        "n": "<b>Emily Carter</b>"
+      },
+      {
+        "t": "Skaidrs un viegli saprotams",
+        "x": "Man patika, ka rezultāti bija izskaidroti vienkārši un viss bija apkopots vienā vizuālā profilā.",
+        "n": "<b>James Wilson</b>"
+      },
+      {
+        "t": "Interesants skatījums",
+        "x": "Atnācu pēc sava IQ rezultāta, bet paliku, lai izpētītu dažādus savas domāšanas veidus.",
+        "n": "<b>Sophie Bennett</b>"
+      }
+    ],
+    "revNote": "Atsauksmju paraugi: pirms palaišanas aizstāt ar īstām klientu atsauksmēm",
+    "faqH": "Biežāk uzdotie jautājumi",
+    "faq": [
+      [
+        "Kāpēc šis IQ tests atšķiras no citiem, ko var atrast tiešsaistē?",
+        "Tas apvieno atmiņas, loģikas, skaitļu un vizuālos uzdevumus vienā īsā sesijā, un tava atskaite sadala rezultātu pa jomām, nevis sniedz tikai vienu skaitli."
+      ],
+      [
+        "Vai šis IQ tests sniedz precīzus rezultātus?",
+        "Tu iegūsti pamatotu novērtējumu, balstoties uz savām atbildēm. Tāpat kā jebkurš tiešsaistes tests, tas nav klīnisks novērtējums, taču tas ir lielisks veids, kā redzēt savas stiprās un vājās puses."
+      ],
+      [
+        "Vai mani rezultāti ir konfidenciāli?",
+        "Jā. Tavi rezultāti ir personiski un netiek rādīti nevienam citam. Sīkāku informāciju vari izlasīt mūsu Privātuma politikā."
+      ],
+      [
+        "Vai es varu vēlāk atkārtot testu?",
+        "Jā. Vari to pildīt atkārtoti jebkurā laikā un salīdzināt, kā mainās tavs rezultāts."
+      ],
+      [
+        "Ko es atradīšu savā IQ pārskatā?",
+        "Tavu IQ rādītāju, sadalījumu pa atmiņas, loģikas, skaitļu un vizuālās uztveres prasmēm, kā arī ieteikumus, kur vari visvairāk pilnveidoties."
+      ],
+      [
+        "Vai tas palīdzēs man asināt prātu?",
+        "Jā. Tavs plāns ietver īsus ikdienas vingrinājumus, kas vērsti uz jomām, kurās tev ir vislielākais izaugsmes potenciāls."
+      ]
+    ],
+    "up": {
+      "h": "Brain Boost Pack",
+      "s": "Domā ātrāk, atceries vairāk.",
+      "b": [
+        "Memory Mastery: 66 lappušu rokasgrāmata",
+        "30 dienas pa 10 minūtēm smadzeņu treniņu",
+        "Vienreizēja maksa: {price}"
+      ],
+      "btn": "Turpināt",
+      "note": "Pieskaries Turpināt, lai iegūtu tūlītēju piekļuvi. Šis ir vienreizējs maksājums, nevis abonements.",
+      "cards": [
+        "Memory Mastery",
+        "Ikdienas treniņi",
+        "Loģikas uzdevumi",
+        "Ātrlasīšana",
+        "Puzļu grāmata",
+        "Fokusa plāns"
+      ]
+    },
+    "termsLinks": "Skati mūsu <a href=\"{t}\" target=\"_blank\" rel=\"noopener\">Lietošanas noteikumus</a>, <a href=\"{t}\" target=\"_blank\" rel=\"noopener\">Abonēšanas noteikumus</a> un <a href=\"{r}\" target=\"_blank\" rel=\"noopener\">Naudas atmaksas politiku</a>.",
+    "edit": "Mainīt e-pastu",
+    "bad": "Lūdzu, ievadi derīgu e-pastu",
+    "applyBtn": "Maksāt ar Apple Pay",
+    "saveBtn": "Saglabāt",
+    "disc2": "Turpinot, es apliecinu, ka esmu izlasījis un piekrītu <a href=\"{t}\" target=\"_blank\" rel=\"noopener\">Lietošanas noteikumiem</a>, <a href=\"{t}\" target=\"_blank\" rel=\"noopener\">Norēķinu noteikumiem</a> un <a href=\"{r}\" target=\"_blank\" rel=\"noopener\">Naudas atmaksas politikai</a>. Sāc savu {d} dienu izmēģinājumu par {tp}. Pēc izmēģinājuma beigām no tevis tiks iekasēti {mp} katru mēnesi, sākot no {date}, līdz brīdim, kad atcelsi abonementu. Veicot pirkumu, tu piekrīti, ka mēs droši uzglabājam tavus maksājuma datus turpmākiem norēķiniem. Par nepilniem periodiem nauda netiek atmaksāta. Abonementu vari atcelt jebkurā laikā konta iestatījumos vai sazinoties ar atbalsta dienestu pa e-pastu <a href=\"mailto:{sup}\">{sup}</a>.",
+    "cn": "Kartes numurs",
+    "ce": "MM / YY",
+    "cc": "CVC",
+    "cardPay": "Maksāt {tp}",
+    "locale": "lv-LV",
+    "up2": {
+      "chip": "Vienreizējs piedāvājums",
+      "was": "Standarta cena",
+      "now": "Šodien",
+      "save": "Ietaupi {pct}%",
+      "no": "Nē, paldies",
+      "ico": [
+        "book",
+        "cal",
+        "tag"
+      ]
+    },
+    "coH": "Tavs IQ pārskats ir <em>viena soļa attālumā</em>",
+    "secure": "Drošs maksājums",
+    "item": "IQ tests",
+    "discL": "{pct}% iepazīšanās atlaide",
+    "saveL": "Tu tikko ietaupīji {amt} ({pct}% atlaide)",
+    "emailL": "E-pasts:",
+    "payWith": "Maksāt ar",
+    "orL": "vai",
+    "payCard": "Maksāt ar karti",
+    "reserved": "Tava atlaide ir rezervēta uz",
+    "min": "min",
+    "close": "Aizvērt",
+    "payWord": "Pay"
+  },
+  "cats": {
+    "vis": "Vizuālā uztvere",
+    "pat": "Rakstu atpazīšana",
+    "log": "Loģiskā domāšana",
+    "num": "Skaitliskās spējas",
+    "mem": "Darba atmiņa"
+  }
+}

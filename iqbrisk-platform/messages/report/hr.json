@@ -1,0 +1,114 @@
+{
+  "report": {
+    "title": "Kognitivno izvješće",
+    "preparedFor": "Pripremljeno za",
+    "date": "Datum testiranja",
+    "id": "ID certifikata",
+    "page": "Stranica {current} od {total}",
+    "summary": {
+      "title": "Tvoj rezultat ukratko",
+      "score": "IQ rezultat",
+      "percentile": "Postigao si bolji rezultat od oko {percentile}% ljudi u referentnoj skupini.",
+      "above": "{points} bodova iznad prosjeka od 100",
+      "below": "{points} bodova ispod prosjeka od 100",
+      "average": "Točno na prosjeku od 100"
+    },
+    "bands": {
+      "b1": {
+        "label": "Ispod prosjeka",
+        "text": "Tvoj rezultat je ispod prosječnog raspona. Kratki online testovi osjetljivi su na umor, ometanja i nepoznate vrste pitanja, stoga ovo shvati kao početnu točku: fokusirana vježba često donosi jasne pomake."
+      },
+      "b2": {
+        "label": "Niži prosjek",
+        "text": "Tvoj rezultat je unutar šireg prosječnog raspona, malo ispod sredine. Većina ljudi postiže rezultat u ovom rasponu, a ciljana vježba na tvojim slabijim područjima može te znatno pomaknuti prema gore."
+      },
+      "b3": {
+        "label": "Viši prosjek",
+        "text": "Tvoj rezultat je unutar šireg prosječnog raspona, na ili iznad sredine. S lakoćom rješavaš većinu svakodnevnih zadataka zaključivanja i imaš čvrstu osnovu za daljnju nadogradnju."
+      },
+      "b4": {
+        "label": "Iznad prosjeka",
+        "text": "Tvoj rezultat je jasno iznad prosjeka. Prepoznaješ uzorke i rješavaš nepoznate probleme brže od većine ljudi."
+      },
+      "b5": {
+        "label": "Vrlo visoko",
+        "text": "Tvoj rezultat je u vrlo visokom rasponu, koji postiže samo mali udio ispitanika. Kombiniraš brzo prepoznavanje uzoraka s jakim zaključivanjem."
+      }
+    },
+    "curve": {
+      "title": "Gdje se nalaziš",
+      "you": "Ti",
+      "caption": "IQ rezultati prate krivulju zvona s prosjekom od 100. Oko dvije trećine ljudi postiže rezultat između 85 i 115."
+    },
+    "profile": {
+      "title": "Tvoj kognitivni profil",
+      "intro": "Tvoji odgovori su grupirani u pet područja razmišljanja. Svako područje se boduje od 35 do 99.",
+      "strengths": "Tvoja najjača područja",
+      "focus": "Najviše prostora za napredak"
+    },
+    "levels": {
+      "strength": "Tvoja snaga",
+      "solid": "Solidno",
+      "grow": "Prostor za napredak"
+    },
+    "details": {
+      "title": "Područje po područje",
+      "about": "Što mjeri",
+      "result": "Što tvoj rezultat znači",
+      "tips": "Kako trenirati"
+    },
+    "domain": {
+      "reasoning": {
+        "about": "Rješavanje problema korak po korak: nizovi brojeva, logičke zagonetke i pažljivo čitanje.",
+        "strength": "Brzo uočavaš pravilo iza problema i rijetko nasjedaš na trik pitanja.",
+        "solid": "Većinu logičkih problema rješavaš pouzdano; najteži zadaci s više koraka zahtijevaju više vremena.",
+        "grow": "Zadaci s više koraka su gdje gubiš najviše bodova. Usporavanje i provjera svakog koraka pomažu.",
+        "tip1": "Riješi jedan niz brojeva ili logičku zagonetku dnevno i izgovori pravilo naglas.",
+        "tip2": "Prije odgovaranja ponovno pročitaj pitanje: mnoge pogreške nastaju zbog površnog čitanja."
+      },
+      "memory": {
+        "about": "Zadržavanje informacija u mislima na kratko vrijeme: znamenke, riječi i oblici po redu.",
+        "strength": "Zadržavaš nekoliko stavki odjednom i točno ih se prisjećaš.",
+        "solid": "Dobro pamtiš kratke nizove; duži ti počinju izmicati.",
+        "grow": "Zadržavanje nekoliko stavki odjednom ti je trenutno izazovno, a to je vještina koja se jako dobro može trenirati.",
+        "tip1": "Igraj igru N-back nekoliko minuta svaki dan.",
+        "tip2": "Grupiraj znamenke u skupine (npr. 43 82 76) umjesto da ih pamtiš jednu po jednu."
+      },
+      "attention": {
+        "about": "Uočavanje detalja i točno brojanje kada se mnogo sličnih stvari natječe za tvoju pažnju.",
+        "strength": "Ostaješ usredotočen na detalje i teško te je omesti.",
+        "solid": "Uočavaš većinu detalja, ali te pretrpane slike ponekad koštaju boda.",
+        "grow": "Zadaci s puno detalja su mjesta gdje tvoja koncentracija pada. Sustavan rad čini veliku razliku.",
+        "tip1": "Igraj Schulteovu tablicu: ona trenira stabilno i usredotočeno skeniranje.",
+        "tip2": "Kada brojiš, idi fiksnim redoslijedom (slijeva nadesno, red po red) umjesto da skačeš uokolo."
+      },
+      "speed": {
+        "about": "Brzina vizualne obrade: brzo izdvajanje figura i brojeva iz pretrpane pozadine.",
+        "strength": "Brzo izdvajaš oblike i brojeve, čak i na pretrpanim slikama.",
+        "solid": "Prepoznaješ većinu figura normalnim tempom.",
+        "grow": "Izdvajanje figura iz pretrpanih slika traje ti dulje. (Neki od ovih zadataka koriste obojene točke, pa vid boja može utjecati na ovaj rezultat.)",
+        "tip1": "Kratke, vremenski ograničene vizualne zagonetke izoštravaju brzinu tvog skeniranja.",
+        "tip2": "Rješavaj testove kada si odmoran: umor najviše utječe na brzinu."
+      },
+      "flexibility": {
+        "about": "Pronalaženje uzorka u oblicima i matricama te prebacivanje između različitih pravila.",
+        "strength": "Vidiš kako se oblici mijenjaju kroz retke i stupce te se brzo prilagođavaš novim pravilima.",
+        "solid": "Rješavaš većinu zadataka s uzorcima; kombinacije dvaju pravila su teže.",
+        "grow": "Uzorci s više od jednog pravila su ono gdje se najviše mučiš. Provjera redaka i stupaca odvojeno pomaže.",
+        "tip1": "Za matrične zagonetke prvo pronađi pravilo za retke, a zatim za stupce.",
+        "tip2": "Isprobaj zagonetke s nepoznatim pravilima: raznolikost trenira fleksibilno razmišljanje."
+      }
+    },
+    "read": {
+      "title": "Kako čitati svoj rezultat",
+      "p1": "Tvoj rezultat u stilu IQ-a uspoređuje tvoje odgovore s onima referentne skupine. Ljestvica je postavljena tako da je prosjek 100, a standardna devijacija 15.",
+      "p2": "Percentil pokazuje udio ljudi u referentnoj skupini koji su postigli niži rezultat od tebe. Percentil od 75 znači da si postigao bolji rezultat od otprilike 75 od 100 ljudi.",
+      "p3": "Svaki kratki test ima marginu pogreške. San, stres, ometanja i tvoj uređaj mogu pomaknuti tvoj rezultat za nekoliko bodova, stoga je pojedinačni rezultat procjena, a ne fiksna činjenica.",
+      "bands": "Rasponi rezultata"
+    },
+    "disclaimer": {
+      "title": "Važno",
+      "text": "Ovo izvješće služi isključivo u obrazovne svrhe i za bolje razumijevanje samoga sebe. Ono nije medicinska, psihološka ili dijagnostička procjena i ne smije se koristiti za kliničke, obrazovne ili zaposleničke odluke."
+    }
+  }
+}

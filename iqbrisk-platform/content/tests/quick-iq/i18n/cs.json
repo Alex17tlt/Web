@@ -1,0 +1,183 @@
+{
+  "ui": {
+    "tag": "12 minut",
+    "title": "Rychlý <em>IQ</em> test",
+    "sub": "15 otázek zaměřených na vzorce, logiku, čísla, slova a tvary. Získej odhad svého IQ a profil svých silných stránek.",
+    "questions": "otázky",
+    "minutes": "minuty",
+    "areas": "dovednosti",
+    "start": "Spustit test",
+    "rules": [
+      "Otázky jsou postupně těžší.",
+      "Pracuj samostatně, bez kalkulačky.",
+      "Otázku můžeš přeskočit, ale nelze se k ní vrátit.",
+      "Jakmile časovač dosáhne nuly, test končí."
+    ],
+    "disclaimer": "Tento rychlý test poskytuje přibližný odhad na škále, kde 100 je průměr. Nejedná se o standardizované ani klinické IQ hodnocení a nebylo normováno na velké populaci. Ber to jako rychlý orientační snímek pro trénink.",
+    "domains": {
+      "num": "Čísla",
+      "logic": "Logika",
+      "verb": "Slova",
+      "vis": "Vizuální úvaha"
+    },
+    "skip": "Přeskočit",
+    "next": "Další",
+    "finish": "Zobrazit výsledek",
+    "timeout": "Čas vypršel. Zde je tvůj výsledek pro otázky, na které jsi odpověděl(a).",
+    "yourIQ": "Tvé odhadované IQ",
+    "range": "Pravděpodobný rozsah: {lo}–{hi}",
+    "higher": "Vyšší než u {p}% lidí na této škále",
+    "levels": [
+      "Velmi vysoké",
+      "Vysoké",
+      "Nadprůměrné",
+      "Průměrné",
+      "Podprůměrné"
+    ],
+    "correct": "Správné odpovědi",
+    "time": "Čas",
+    "strongest": "Nejsilnější oblast",
+    "profile": "Tvůj profil",
+    "review": "Zkontrolovat odpovědi",
+    "answer": "Odpověď",
+    "skipped": "přeskočeno",
+    "again": "Zkusit znovu",
+    "share": "Sdílet výsledek",
+    "shareText": "V rychlém testu IQBrisk jsem dosáhl(a) odhadovaného IQ {iq}. Dokážeš mě překonat? iqbrisk.com",
+    "copied": "Zkopírováno do schránky"
+  },
+  "q": [
+    {
+      "q": "Které číslo následuje?",
+      "why": "Pokaždé +6.",
+      "opts": [
+        "27",
+        "28",
+        "29",
+        "31"
+      ]
+    },
+    {
+      "q": "Pilot je k letadlu jako kapitán k …",
+      "why": "Pilot velí letadlu; kapitán velí lodi.",
+      "opts": [
+        "lodi",
+        "moři",
+        "posádka",
+        "uniforma"
+      ]
+    },
+    {
+      "q": "Které slovo mezi ostatní nepatří?",
+      "why": "Měď, železo a stříbro jsou kovy; mramor je kámen.",
+      "opts": [
+        "měď",
+        "železo",
+        "stříbro",
+        "mramor"
+      ]
+    },
+    {
+      "q": "Recept pro 4 osoby vyžaduje 300 g mouky. Kolik mouky je potřeba pro 10 osob?",
+      "why": "75 g na osobu × 10 = 750 g.",
+      "opts": [
+        "600 g",
+        "700 g",
+        "750 g",
+        "800 g"
+      ]
+    },
+    {
+      "q": "Krabice A je těžší než krabice B, ale lehčí než krabice C. Krabice D je lehčí než krabice B. Která krabice je nejlehčí?",
+      "why": "Pořadí od nejtěžší: C, A, B, D.",
+      "opts": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "q": "Které číslo nahrazuje otazník?",
+      "why": "V každém řádku součet prvních dvou čísel dává třetí: 7 + 2 = 9.",
+      "opts": [
+        "5",
+        "9",
+        "11",
+        "14"
+      ]
+    },
+    {
+      "q": "Která možnost doplňuje mřížku?",
+      "why": "V každém řádku se ručička posouvá o 45° po směru hodinových ručiček. Spodní řádek začíná směřováním doleva, takže poslední buňka směřuje přímo nahoru."
+    },
+    {
+      "q": "Všechny zempy jsou lirpy. Některé lirpy jsou modré. Žádná modrá věc není kulatá. Které tvrzení musí být pravdivé?",
+      "why": "Modré lirpy nemohou být kulaté, takže alespoň některé lirpy nejsou kulaté. Nic nám neříká, zda je nějaký zemp modrý nebo kulatý.",
+      "opts": [
+        "Žádný zemp není kulatý",
+        "Některé lirpy nejsou kulaté",
+        "Některé zempy jsou modré",
+        "Všechny lirpy jsou kulaté"
+      ]
+    },
+    {
+      "q": "Které číslo následuje?",
+      "why": "Číslo zdvojnásob a přičti 1: 47 × 2 + 1 = 95.",
+      "opts": [
+        "71",
+        "94",
+        "95",
+        "96"
+      ]
+    },
+    {
+      "q": "Telefon ztrácí každý rok 10 % své hodnoty. Dnes má hodnotu $500. Jakou bude mít hodnotu za dva roky?",
+      "why": "Po prvním roce: $450. Po druhém: 90 % z $450 = $405. Ztráta se pokaždé počítá z nové hodnoty.",
+      "opts": [
+        "$400",
+        "$405",
+        "$410",
+        "$450"
+      ]
+    },
+    {
+      "q": "Tři z těchto tvarů jsou stejné, pouze otočené. Který je jiný?",
+      "why": "Je to zrcadlový obraz ostatních. Žádným otočením ho nelze získat."
+    },
+    {
+      "q": "Která možnost doplňuje mřížku?",
+      "why": "V každém řádku třetí čtverec zobrazuje tečky, které se objevují právě v jednom z prvních dvou čtverců. Tečky, které jsou v obou, se vyruší."
+    },
+    {
+      "q": "Jaký je úhel mezi hodinovou a minutovou ručičkou v 9:30?",
+      "why": "V 9:30 minutová ručička ukazuje na 6 (180°) a hodinová je v polovině mezi 9 a 10 (285°). 285 − 180 = 105°.",
+      "opts": [
+        "90°",
+        "100°",
+        "105°",
+        "120°"
+      ]
+    },
+    {
+      "q": "Které číslo následuje?",
+      "why": "Dvě posloupnosti se střídají: 8, 10, 12, 14 (+2) a 12, 15, 18 (+3). Další číslo patří k té první.",
+      "opts": [
+        "14",
+        "16",
+        "20",
+        "21"
+      ]
+    },
+    {
+      "q": "Anna je dvakrát tak stará, jako byl Ben, když byla Anna tak stará, jako je Ben teď. Anně je 40. Kolik je Benovi?",
+      "why": "Pokud je Benovi 30, pak před 10 lety bylo Anně 30 a Benovi 20. Anně je nyní 40 = 2 × 20.",
+      "opts": [
+        "20",
+        "25",
+        "30",
+        "35"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "loginCode": {
+    "title": "Ellenőrizd a postafiókodat",
+    "existing": "Ez a teszt vagy e-mail cím már egy IQBrisk előfizetéshez tartozik. Jelentkezz be alább az eredményeid megtekintéséhez.",
+    "subtitle": "Ha létezik fiók a(z) {email} címhez, küldtünk egy 6-jegyű kódot és egy bejelentkezési linket. Add meg a kódot alább, vagy kattints az e-mailben található linkre.",
+    "codeLabel": "6-jegyű kód",
+    "submit": "Bejelentkezés",
+    "invalid": "A kód helytelen vagy lejárt. Ellenőrizd a legutóbbi e-mailt, vagy kérj új kódot.",
+    "resent": "Küldtünk egy új kódot.",
+    "resend": "Új kód küldése",
+    "changeEmail": "Másik e-mail cím használata",
+    "email": {
+      "subject": "A(z) {code} az IQBrisk bejelentkezési kódod",
+      "intro": "Használd ezt a kódot az IQBriskbe való bejelentkezéshez:",
+      "codeNote": "A kód {minutes} perc múlva lejár. Soha ne oszd meg senkivel.",
+      "linkIntro": "Vagy jelentkezz be egy kattintással. Ez a link 1 óráig érvényes:",
+      "cta": "Bejelentkezés",
+      "ignore": "Ha nem te kérted ezt az e-mailt, nyugodtan figyelmen kívül hagyhatod."
+    }
+  }
+}

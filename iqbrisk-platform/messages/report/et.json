@@ -1,0 +1,114 @@
+{
+  "report": {
+    "title": "Kognitiivne raport",
+    "preparedFor": "Koostatud kasutajale",
+    "date": "Testi kuupäev",
+    "id": "Sertifikaadi ID",
+    "page": "Lehekülg {current}/{total}",
+    "summary": {
+      "title": "Sinu tulemus lühidalt",
+      "score": "IQ-tüüpi skoor",
+      "percentile": "Sinu tulemus on parem kui umbes {percentile}% võrdlusgrupi inimestest.",
+      "above": "{points} punkti üle 100-punktise keskmise",
+      "below": "{points} punkti alla 100-punktise keskmise",
+      "average": "Täpselt 100-punktine keskmine"
+    },
+    "bands": {
+      "b1": {
+        "label": "Alla keskmise",
+        "text": "Sinu tulemus jääb alla keskmise. Lühikesed veebitestid on tundlikud väsimuse, segajate ja võõraste küsimusetüüpide suhtes, seega võta seda kui lähtepunkti: keskendunud harjutamine toob sageli märgatavaid tulemusi."
+      },
+      "b2": {
+        "label": "Keskmisest madalam",
+        "text": "Sinu tulemus on keskmises vahemikus, veidi alla keskpunkti. Enamik inimesi skoorib selles vahemikus ja sihipärane harjutamine nõrgemates valdkondades võib sind märgatavalt edasi aidata."
+      },
+      "b3": {
+        "label": "Keskmisest kõrgem",
+        "text": "Sinu tulemus on keskmises vahemikus, keskpunktis või sellest kõrgemal. Tuled enamiku igapäevaste arutlusülesannetega hõlpsasti toime ja sul on tugev vundament, millele ehitada."
+      },
+      "b4": {
+        "label": "Üle keskmise",
+        "text": "Sinu tulemus on selgelt üle keskmise. Märkad mustreid ja lahendad võõraid probleeme kiiremini kui enamik inimesi."
+      },
+      "b5": {
+        "label": "Väga kõrge",
+        "text": "Sinu tulemus on väga kõrges vahemikus, kuhu jõuab vaid väike osa testijatest. Ühendad kiire mustrituvastuse tugeva arutlusvõimega."
+      }
+    },
+    "curve": {
+      "title": "Kus sa asud",
+      "you": "Sina",
+      "caption": "IQ-tüüpi skoorid järgivad kellukujulist kõverat, mille keskmine on 100. Umbes kaks kolmandikku inimestest skoorib vahemikus 85–115."
+    },
+    "profile": {
+      "title": "Sinu kognitiivne profiil",
+      "intro": "Sinu vastused jagati viide mõtlemisvaldkonda. Iga valdkonna skoor on vahemikus 35–99.",
+      "strengths": "Sinu tugevaimad valdkonnad",
+      "focus": "Kõige rohkem arenguruumi"
+    },
+    "levels": {
+      "strength": "Sinu tugevus",
+      "solid": "Hea tase",
+      "grow": "Arenguruumi on"
+    },
+    "details": {
+      "title": "Valdkondade kaupa",
+      "about": "Mida see mõõdab",
+      "result": "Mida sinu tulemus tähendab",
+      "tips": "Kuidas seda treenida"
+    },
+    "domain": {
+      "reasoning": {
+        "about": "Probleemide samm-sammuline lahendamine: arvujadad, loogikamõistatused ja hoolikas lugemine.",
+        "strength": "Tabad probleemi taga oleva reegli kiiresti ja langeb harva kavalate küsimuste lõksu.",
+        "solid": "Lahendad enamiku loogikaülesannetest kindlalt; kõige raskemad mitmeetapilised ülesanded võtavad rohkem aega.",
+        "grow": "Mitmeetapilised probleemid on need, kus kaotad kõige rohkem punkte. Aeglustamine ja iga sammu kontrollimine aitab.",
+        "tip1": "Lahenda üks arvujada või loogikamõistatus päevas ja ütle reegel valjusti välja.",
+        "tip2": "Enne vastamist loe küsimus uuesti läbi: paljud vead tulevad pealiskaudsest lugemisest."
+      },
+      "memory": {
+        "about": "Teabe lühiajaline meelespidamine: numbrid, sõnad ja kujundid järjekorras.",
+        "strength": "Hoiad korraga meeles mitut elementi ja suudad neid täpselt meenutada.",
+        "solid": "Mäletad lühikesi jadasid hästi; pikemate puhul hakkab mälu alt vedama.",
+        "grow": "Mitme elemendi korraga meelespidamine on sinu jaoks praegu väljakutse, kuid see on väga hästi treenitav.",
+        "tip1": "Mängi N-back mängu iga päev mõni minut.",
+        "tip2": "Rühmita numbrid (nt 43 82 76), selle asemel et neid ükshaaval meelde jätta."
+      },
+      "attention": {
+        "about": "Detailide märkamine ja täpne loendamine, kui paljud sarnased asjad sinu tähelepanu hajutavad.",
+        "strength": "Püsid detailidele keskendununa ja sind on raske segada.",
+        "solid": "Märkad enamikku detaile, kuid keerulised pildid maksavad vahel mõne punkti.",
+        "grow": "Sinu tähelepanu hajub tihedate ja segaste ülesannete juures. Süsteemne tegutsemine aitab palju.",
+        "tip1": "Mängi Schulte tabelit: see treenib stabiilset ja keskendunud skaneerimist.",
+        "tip2": "Loendamisel kasuta kindlat järjekorda (vasakult paremale, reahaaval), selle asemel et hüplikult liikuda."
+      },
+      "speed": {
+        "about": "Visuaalne töötlemiskiirus: kujundite ja numbrite kiire eristamine segaselt taustalt.",
+        "strength": "Eristad kujundeid ja numbreid kiiresti, isegi keerulistel piltidel.",
+        "solid": "Tuvastad enamiku kujundeid tavapärases tempos.",
+        "grow": "Kujundite eristamine keerulistelt piltidelt võtab sul kauem aega. (Mõned neist ülesannetest kasutavad värvilisi täppe, seega võib värvinägemine seda tulemust mõjutada.)",
+        "tip1": "Lühikesed ajapiiranguga visuaalsed mõistatused teravdavad sinu skaneerimiskiirust.",
+        "tip2": "Tee teste puhanuna: väsimus mõjutab kiirust kõige enam."
+      },
+      "flexibility": {
+        "about": "Mustrite ja maatriksite leidmine ning erinevate reeglite vahel lülitumine.",
+        "strength": "Näed, kuidas kujundid ridades ja veergudes muutuvad, ning kohaned kiiresti uute reeglitega.",
+        "solid": "Lahendad enamiku mustriülesannetest; kahe reegli kombinatsioonid on raskemad.",
+        "grow": "Rohkem kui ühe reegliga mustrid on need, millega sul on kõige raskem. Ridade ja veergude eraldi kontrollimine aitab.",
+        "tip1": "Maatriksmõistatuste puhul leia esmalt ridade reegel, seejärel veergude oma.",
+        "tip2": "Proovi tundmatute reeglitega mõistatusi: vaheldus treenib paindlikku mõtlemist."
+      }
+    },
+    "read": {
+      "title": "Kuidas oma tulemust lugeda",
+      "p1": "Sinu IQ-tüüpi tulemus võrdleb sinu vastuseid võrdlusgrupi omadega. Skaala on seatud nii, et keskmine on 100 ja standardhälve 15.",
+      "p2": "Protsentiil näitab nende inimeste osakaalu võrdlusgrupis, kes said sinust madalama tulemuse. 75. protsentiil tähendab, et said parema tulemuse kui umbes 75 inimest 100-st.",
+      "p3": "Igal lühikesel testil on veapiir. Uni, stress, segajad ja sinu seade võivad tulemust mõne punkti võrra muuta, seega on üksik tulemus hinnang, mitte lõplik tõde.",
+      "bands": "Tulemuste vahemikud"
+    },
+    "disclaimer": {
+      "title": "Oluline",
+      "text": "See aruanne on mõeldud ainult hariduslikel ja enesearendamise eesmärkidel. See ei ole meditsiiniline, psühholoogiline ega diagnostiline hinnang ning seda ei tohi kasutada kliiniliste, hariduslike või tööalaste otsuste tegemiseks."
+    }
+  }
+}

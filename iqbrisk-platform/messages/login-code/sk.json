@@ -1,0 +1,21 @@
+{
+  "loginCode": {
+    "title": "Skontroluj si schránku",
+    "existing": "Tento test alebo e-mailová adresa je už prepojená s členstvom v IQBrisk. Prihlás sa nižšie a pozri si svoje výsledky.",
+    "subtitle": "Ak k e-mailu {email} existuje účet, poslali sme ti 6-miestny kód a prihlasovací odkaz. Zadaj kód nižšie alebo klikni na odkaz v e-maile.",
+    "codeLabel": "6-miestny kód",
+    "submit": "Prihlásiť sa",
+    "invalid": "Tento kód je nesprávny alebo vypršal. Skontroluj najnovší e-mail alebo si vyžiadaj nový kód.",
+    "resent": "Poslali sme ti nový kód.",
+    "resend": "Poslať nový kód",
+    "changeEmail": "Použiť iný e-mail",
+    "email": {
+      "subject": "{code} je tvoj prihlasovací kód do IQBrisk",
+      "intro": "Použi tento kód na prihlásenie do IQBrisk:",
+      "codeNote": "Kód vyprší o {minutes} minút. Nikdy ho nikomu neposkytuj.",
+      "linkIntro": "Alebo sa prihlás jedným kliknutím. Tento odkaz je platný 1 hodinu:",
+      "cta": "Prihlásiť sa",
+      "ignore": "Ak si tento e-mail nežiadal, môžeš ho pokojne ignorovať."
+    }
+  }
+}

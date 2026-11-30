@@ -1,0 +1,37 @@
+{
+  "billing": {
+    "alreadyMember": "Jau esi IQBrisk narys, todėl naujas mokėjimas nebuvo atliktas. Štai tavo rezultatai.",
+    "pastDue": "Paskutinis tavo mokėjimas nepavyko. Bandysime dar kartą automatiškai, o kol kas išsaugai prieigą. Prašome atnaujinti kortelę, kad jos neprarastum.",
+    "updateCard": "Atnaujinti mokėjimo kortelę",
+    "cardError": "Nepavyko atidaryti kortelės atnaujinimo puslapio. Bandyk dar kartą arba susisiek su mumis el. paštu {email}.",
+    "checkoutTerms": "Šiandien moki tik bandomąją kainą. Po {days} dienų narystė bus automatiškai pratęsta už aukščiau nurodytą mėnesinę kainą, kol atšauksi. Narystę gali atšaukti bet kada savo paskyroje.",
+    "email": {
+      "trialReminder": {
+        "subject": "Tavo IQBrisk bandomasis laikotarpis baigiasi {date}",
+        "intro": "Trumpas priminimas: tavo IQBrisk bandomasis laikotarpis netrukus baigiasi.",
+        "chargeDate": "Pirmas mėnesinis mokėjimas",
+        "amount": "Suma",
+        "body": "{date} narystė bus automatiškai pratęsta ir nuo tavęs bus nuskaityta {price}. Vėliau {price} bus nuskaitoma kas mėnesį, kol atšauksi.",
+        "manage": "Tvarkyti narystę",
+        "cancelNote": "Nenori tęsti? Atšauk iki {date} ir mokestis nebus nuskaičiuotas:",
+        "cancelLink": "Atšaukti prenumeratą"
+      },
+      "renewal": {
+        "subject": "Tavo IQBrisk mokėjimo kvitas",
+        "intro": "Ačiū! Tavo IQBrisk narystė sėkmingai pratęsta.",
+        "item": "IQBrisk narystė (1 mėnuo)",
+        "amount": "Sumokėta suma",
+        "date": "Data",
+        "invoice": "Sąskaitos numeris",
+        "viewInvoice": "Peržiūrėti sąskaitą",
+        "next": "Kitas pratęsimas bus {date}. Narystę gali atšaukti bet kada savo paskyroje."
+      },
+      "failed": {
+        "subject": "Reikalingi veiksmai: nepavyko atlikti IQBrisk mokėjimo",
+        "intro": "Nepavyko nuskaityti {amount} už tavo IQBrisk narystę.",
+        "body": "Artimiausiomis dienomis bandysime dar kartą, o kol kas išsaugai pilną prieigą. Kad neprarastum prieigos, prašome atnaujinti mokėjimo kortelę.",
+        "cta": "Atnaujinti mokėjimo kortelę"
+      }
+    }
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "ui": {
+    "tag": "Myślenie przestrzenne · 14 minut",
+    "title": "Test <em>myślenia</em> przestrzennego",
+    "sub": "Obracaj obiekty w myślach, składaj kostki i papier oraz wyobrażaj sobie struktury z innej perspektywy. Poznaj swój wynik przestrzenny i profil czterech umiejętności.",
+    "questions": "pytania",
+    "minutes": "minuty",
+    "areas": "obszary umiejętności",
+    "start": "Rozpocznij test",
+    "rules": [
+      "Pytania stają się trudniejsze w miarę postępów.",
+      "Rozwiązuj w pamięci, bez modeli z papieru.",
+      "Możesz pominąć pytanie, ale nie możesz wrócić do poprzednich.",
+      "Gdy licznik czasu osiągnie zero, test się kończy."
+    ],
+    "disclaimer": "Twój wynik przestrzenny pokazuje udział zdobytych punktów, przy czym trudniejsze pytania są wyżej punktowane. Jest to miara treningowa, a nie standaryzowana czy kliniczna ocena.",
+    "domains": {
+      "rot": "Rotacja mentalna",
+      "net": "Składanie kostek",
+      "paper": "Składanie papieru",
+      "view": "Perspektywy"
+    },
+    "tips": {
+      "rot": "Aby poprawić rotację mentalną, wybierz jeden charakterystyczny element obiektu i śledź tylko jego ruch podczas obrotu.",
+      "net": "W przypadku siatek kostek najpierw znajdź pary przeciwległych ścian: są one oddzielone jednym kwadratem w linii prostej i nigdy nie mogą być widoczne jednocześnie.",
+      "paper": "W przypadku składania papieru rozkładaj go krok po kroku i najpierw odbij lustrzanie otwory względem ostatniego zgięcia.",
+      "view": "W przypadku perspektyw wyobraź sobie, że stoisz tam, gdzie zaczyna się strzałka, i licz tylko najwyższą kolumnę w każdym rzędzie."
+    },
+    "skip": "Pomiń",
+    "next": "Dalej",
+    "finish": "Zobacz mój wynik",
+    "timeout": "Czas minął. Oto Twój wynik dla pytań, na które odpowiedziałeś.",
+    "yourScore": "Twój wynik przestrzenny",
+    "levels": [
+      {
+        "label": "Wybitny",
+        "text": "Z łatwością obracasz, składasz i zmieniasz perspektywy."
+      },
+      {
+        "label": "Silny",
+        "text": "Twoje umiejętności przestrzenne są znacznie powyżej podstaw. Najtrudniejsze rotacje to Twój kolejny krok."
+      },
+      {
+        "label": "Solidny",
+        "text": "Radzisz sobie z większością zadań. Regularne ćwiczenia z rotacjami i siatkami szybko podniosą Twój poziom."
+      },
+      {
+        "label": "Rozwijający się",
+        "text": "Myślenie przestrzenne szybko poprawia się dzięki praktyce. Zacznij od zadań z perspektywami i papierem."
+      }
+    ],
+    "correct": "Poprawne odpowiedzi",
+    "time": "Czas",
+    "strongest": "Najsilniejsza umiejętność",
+    "profile": "Twój profil",
+    "review": "Przejrzyj odpowiedzi",
+    "answer": "Odpowiedź",
+    "skipped": "pominięto",
+    "again": "Powtórz"
+  },
+  "q": [
+    {
+      "q": "Zielona strzałka pokazuje, skąd patrzysz. Która opcja przedstawia widok z tej strony?",
+      "why": "Z tej strony widzisz najwyższą kolumnę w każdym rzędzie kostek. Czytając od lewej do prawej, wysokości to 1, 1, 2."
+    },
+    {
+      "q": "Papier jest złożony jak pokazano, a następnie przebity przez wszystkie warstwy. Jak wygląda po rozłożeniu?",
+      "why": "Rozkładanie odbija lustrzanie każdy otwór względem linii zgięcia, więc papier kończy się 2 otworami umieszczonymi symetrycznie względem zgięć."
+    },
+    {
+      "q": "Która opcja przedstawia ten sam obiekt, co pokazany, tylko obrócony w przestrzeni?",
+      "why": "Ta opcja to ten sam obiekt po obróceniu. Pozostałe trzy są jego lustrzanymi odbiciami: żaden obrót nie pozwoli uzyskać oryginału."
+    },
+    {
+      "q": "Którą kostkę można złożyć z tej siatki?",
+      "why": "Po złożeniu siatki pierścień może znaleźć się na górze, z fioletową ścianką po lewej i kropką po prawej. Pierścień i różowa ścianka są przeciwległe, więc nigdy nie widać ich razem; pozostałe błędne opcje pokazują właściwe ścianki w lustrzanym odbiciu."
+    },
+    {
+      "q": "Zielona strzałka wskazuje kierunek patrzenia. Która opcja przedstawia widok z tej strony?",
+      "why": "Z tej strony widzisz najwyższą kolumnę w każdym rzędzie kostek. Czytając od lewej do prawej, wysokości wynoszą 3, 2, 1."
+    },
+    {
+      "q": "Papier jest złożony w pokazany sposób, a następnie przebity na wylot. Jak wygląda po rozłożeniu?",
+      "why": "Rozkładanie odbija każdy otwór przez linię zgięcia, więc na papierze powstają 4 otwory rozmieszczone symetrycznie względem zgięć."
+    },
+    {
+      "q": "Która opcja przedstawia ten sam obiekt, co pokazany, tylko obrócony w przestrzeni?",
+      "why": "Ta opcja to ten sam obiekt po obróceniu. Pozostałe trzy są jego lustrzanymi odbiciami: żaden obrót nie pozwoli uzyskać oryginału."
+    },
+    {
+      "q": "Którą kostkę można złożyć z tej siatki?",
+      "why": "Po złożeniu siatki różowa ścianka może znaleźć się na górze, z czterema kropkami po lewej i fioletową ścianką po prawej. Różowa ścianka i kropka są przeciwległe, więc nigdy nie widać ich razem; pozostałe błędne opcje pokazują właściwe ścianki w lustrzanym odbiciu."
+    },
+    {
+      "q": "Zielona strzałka wskazuje kierunek patrzenia. Która opcja przedstawia widok z tej strony?",
+      "why": "Z tej strony widzisz najwyższą kolumnę w każdym rzędzie kostek. Czytając od lewej do prawej, wysokości wynoszą 2, 2, 3."
+    },
+    {
+      "q": "Która opcja przedstawia ten sam obiekt, co pokazany, tylko obrócony w przestrzeni?",
+      "why": "Ta opcja to ten sam obiekt po obróceniu. Pozostałe trzy są jego lustrzanymi odbiciami: żaden obrót nie pozwoli uzyskać oryginału."
+    },
+    {
+      "q": "Którą kostkę można złożyć z tej siatki?",
+      "why": "Po złożeniu siatki miętowa ścianka może znaleźć się na górze, z różową ścianką po lewej i pierścieniem po prawej. Pierścień i cztery kropki są przeciwległe, więc nigdy nie widać ich razem; pozostałe błędne opcje pokazują właściwe ścianki w lustrzanym odbiciu."
+    },
+    {
+      "q": "Papier jest złożony w pokazany sposób, a następnie przebity na wylot. Jak wygląda po rozłożeniu?",
+      "why": "Rozkładanie odbija każdy otwór przez linię zgięcia, więc na papierze powstaje 8 otworów rozmieszczonych symetrycznie względem zgięć."
+    },
+    {
+      "q": "Która opcja przedstawia ten sam obiekt, co pokazany, tylko obrócony w przestrzeni?",
+      "why": "Ta opcja to ten sam obiekt po obróceniu. Pozostałe trzy są jego lustrzanymi odbiciami: żaden obrót nie pozwoli uzyskać oryginału."
+    },
+    {
+      "q": "Którą kostkę można złożyć z tej siatki?",
+      "why": "Po złożeniu siatki fioletowa ścianka może znaleźć się na górze, z czterema kropkami po lewej i pierścieniem po prawej. Różowa ścianka i pierścień są przeciwległe, więc nigdy nie widać ich razem; pozostałe błędne opcje pokazują właściwe ścianki w lustrzanym odbiciu."
+    }
+  ]
+}

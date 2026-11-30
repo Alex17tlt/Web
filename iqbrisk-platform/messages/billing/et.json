@@ -1,0 +1,37 @@
+{
+  "billing": {
+    "alreadyMember": "Oled juba IQBrisk liige, seega uut makset ei tehtud. Siin on sinu tulemused.",
+    "pastDue": "Sinu viimane makse ebaõnnestus. Proovime uuesti automaatselt ja säilitad seni oma ligipääsu. Palun uuenda oma kaarti, et vältida ligipääsu kaotamist.",
+    "updateCard": "Uuenda maksekaarti",
+    "cardError": "Kaardi uuendamise lehte ei õnnestunud avada. Palun proovi uuesti või võta meiega ühendust aadressil {email}.",
+    "checkoutTerms": "Täna maksad vaid prooviperioodi hinna. {days} päeva pärast uueneb sinu liikmesus automaatselt ülaltoodud kuuhinnaga, kuni selle tühistad. Saad liikmesuse igal ajal oma kontol tühistada.",
+    "email": {
+      "trialReminder": {
+        "subject": "Sinu IQBrisk prooviperiood lõpeb {date}",
+        "intro": "Lühike meeldetuletus: sinu IQBrisk prooviperiood lõpeb peagi.",
+        "chargeDate": "Esimene kuumakse",
+        "amount": "Summa",
+        "body": "{date} jätkub sinu liikmesus automaatselt ja sinult võetakse {price}. Pärast seda võetakse {price} iga kuu, kuni tühistad.",
+        "manage": "Halda minu liikmesust",
+        "cancelNote": "Ei soovi jätkata? Tühista enne {date} ja sinult ei võeta tasu:",
+        "cancelLink": "Tühista minu tellimus"
+      },
+      "renewal": {
+        "subject": "Sinu IQBrisk maksekviitung",
+        "intro": "Aitäh! Sinu IQBrisk liikmesus on uuendatud.",
+        "item": "IQBrisk liikmesus (1 kuu)",
+        "amount": "Makstud summa",
+        "date": "Kuupäev",
+        "invoice": "Arve number",
+        "viewInvoice": "Vaata arvet",
+        "next": "Sinu järgmine uuendamine on {date}. Saad liikmesuse igal ajal oma kontol tühistada."
+      },
+      "failed": {
+        "subject": "Vajalik tegevus: sinu IQBrisk makse ebaõnnestus",
+        "intro": "Me ei saanud sinu IQBrisk liikmesuse eest {amount} võtta.",
+        "body": "Proovime järgmistel päevadel automaatselt uuesti ja säilitad seni täieliku ligipääsu. Ligipääsu kaotamise vältimiseks palun uuenda oma maksekaarti.",
+        "cta": "Uuenda maksekaarti"
+      }
+    }
+  }
+}

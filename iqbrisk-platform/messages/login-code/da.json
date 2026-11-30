@@ -1,0 +1,21 @@
+{
+  "loginCode": {
+    "title": "Tjek din indbakke",
+    "existing": "Denne test eller e-mailadresse er allerede knyttet til et IQBrisk-medlemskab. Log ind herunder for at se dine resultater.",
+    "subtitle": "Hvis der findes en konto til {email}, har vi sendt dig en 6-cifret kode og et login-link. Indtast koden herunder eller klik på linket i e-mailen.",
+    "codeLabel": "6-cifret kode",
+    "submit": "Log ind",
+    "invalid": "Koden er forkert eller udløbet. Tjek den nyeste e-mail eller anmod om en ny kode.",
+    "resent": "Vi har sendt dig en ny kode.",
+    "resend": "Send en ny kode",
+    "changeEmail": "Brug en anden e-mail",
+    "email": {
+      "subject": "{code} er din IQBrisk-loginkode",
+      "intro": "Brug denne kode til at logge ind på IQBrisk:",
+      "codeNote": "Koden udløber om {minutes} minutter. Del den aldrig med nogen.",
+      "linkIntro": "Eller log ind med et enkelt klik. Dette link er gyldigt i 1 time:",
+      "cta": "Log ind",
+      "ignore": "Hvis du ikke har anmodet om denne e-mail, kan du roligt ignorere den."
+    }
+  }
+}

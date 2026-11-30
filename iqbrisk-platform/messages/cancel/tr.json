@@ -1,0 +1,75 @@
+{
+  "cancel": {
+    "title": "Aboneliği iptal et",
+    "stepOf": "{current} / {total} adım",
+    "continue": "Devam et",
+    "back": "Geri",
+    "skip": "Soruları atla",
+    "keep": "Üyeliğimi koru",
+    "intent": {
+      "title": "Ayrılmak istediğine emin misin?",
+      "body": "Aboneliğini yönetmen ve iptal işlemini tamamlaman için sana bir bağlantı e-postası göndereceğiz.",
+      "yes": "Evet, ayrılıyorum",
+      "stay": "Hayır, kalıyorum",
+      "sending": "Gönderiliyor…",
+      "sentTitle": "E-postanı kontrol et",
+      "sentBody": "Aboneliğini iptal etmen için gereken talimatları gönderdik.",
+      "alreadyTitle": "Zaten iptal edildi",
+      "alreadyBody": "Aboneliğin zaten iptal edilmiş. Mevcut dönem sonuna kadar erişimin devam edecek.",
+      "close": "Kapat"
+    },
+    "reason": {
+      "title": "Neden iptal etmek istiyorsun?",
+      "subtitle": "İsteğe bağlı. Cevabın gelişmemize yardımcı olur.",
+      "options": {
+        "too_expensive": "Çok pahalı",
+        "only_result": "Sadece test sonucumu öğrenmek istiyordum",
+        "not_useful": "İçerik benim için faydalı değil",
+        "no_time": "Kullanmaya vaktim yok",
+        "technical": "Teknik sorunlar yaşadım",
+        "other": "Başka bir neden"
+      }
+    },
+    "feedback": {
+      "title": "Neyi daha iyi yapabiliriz?",
+      "subtitle": "İsteğe bağlı. IQBrisk'i kullanmaya devam etmeni ne sağlardı, bize anlat.",
+      "placeholder": "Önerilerin…"
+    },
+    "offer": {
+      "title": "Gitmeden önce",
+      "headline": "Ayda {monthly}",
+      "body": "Önümüzdeki {months} ay boyunca ayda {monthly} ödeyerek kal. Toplamda {total} eder. Sonrasında üyeliğin normal fiyatına döner.",
+      "accept": "Teklifi kabul et",
+      "decline": "Hayır teşekkürler, aboneliği iptal et",
+      "accepted": "Teklif uygulandı",
+      "acceptedBody": "Bizimle kaldığın için teşekkürler! Önümüzdeki {months} ay boyunca ayda {monthly} ödeyeceksin (toplam {total}). Sonrasında normal fiyatına dönecek."
+    },
+    "confirm": {
+      "title": "İptali onayla",
+      "body": "Aboneliğin yenilenmeyecek ve tekrar ücret alınmayacak. {date} tarihine kadar tam erişimin devam edecek.",
+      "button": "Şimdi iptal et",
+      "working": "İptal ediliyor…"
+    },
+    "error": "Bir şeyler yanlış gitti. Lütfen tekrar dene veya {email} adresinden bizimle iletişime geç.",
+    "done": {
+      "title": "Aboneliğin iptal edildi",
+      "body": "Tekrar ücret alınmayacak. {date} tarihine kadar tam erişimin devam edecek.",
+      "emailSent": "Onay e-postası {email} adresine gönderildi.",
+      "cta": "Panele dön"
+    },
+    "email": {
+      "subject": "IQBrisk aboneliğin iptal edildi",
+      "intro": "Bu e-posta, IQBrisk aboneliğinin iptal edildiğini onaylar.",
+      "access": "Tekrar ücret alınmayacak. {date} tarihine kadar platforma tam erişimin devam edecek.",
+      "date": "İptal tarihi:",
+      "reference": "İptal referansı",
+      "changedMind": "Fikrini mi değiştirdin? {email} adresinden bize yaz, üyeliğini hemen geri açalım.",
+      "leaving": {
+        "subject": "Ayrılmana üzüldük",
+        "intro": "Gidiyor olmana üzüldük.",
+        "body": "Aboneliğini yönetmek için aşağıdaki butonu kullan. Ayrılma nedenini belirtebilir ve iptal işlemini oradan tamamlayabilirsin.",
+        "cta": "Aboneliğimi yönet"
+      }
+    }
+  }
+}

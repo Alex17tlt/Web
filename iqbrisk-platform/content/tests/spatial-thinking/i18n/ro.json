@@ -1,0 +1,119 @@
+{
+  "ui": {
+    "tag": "Gândire spațială · 14 minute",
+    "title": "Test de <em>gândire</em> spațială",
+    "sub": "Rotește obiecte în minte, împăturește cuburi și hârtie și vizualizează structuri din unghiuri diferite. Obține scorul tău spațial și un profil pe patru abilități.",
+    "questions": "întrebări",
+    "minutes": "minute",
+    "areas": "domenii de abilități",
+    "start": "Începe testul",
+    "rules": [
+      "Întrebările devin mai dificile pe parcurs.",
+      "Rezolvă mental, fără modele pe hârtie.",
+      "Poți sări peste o întrebare, dar nu te poți întoarce.",
+      "Când cronometrul ajunge la zero, testul se încheie."
+    ],
+    "disclaimer": "Scorul tău spațial arată ponderea punctelor obținute, întrebările mai grele valorând mai mult. Este o măsură de antrenament, nu o evaluare standardizată sau clinică.",
+    "domains": {
+      "rot": "Rotație mentală",
+      "net": "Împăturirea cubului",
+      "paper": "Împăturirea hârtiei",
+      "view": "Perspective"
+    },
+    "tips": {
+      "rot": "Pentru a îmbunătăți rotația mentală, alege o parte distinctivă a obiectului și urmărește doar acea parte pe măsură ce se rotește.",
+      "net": "Pentru desfășurările de cub, găsește mai întâi perechile de fețe opuse: ele sunt separate de un pătrat în linie dreaptă și nu pot fi văzute niciodată împreună.",
+      "paper": "Pentru împăturirea hârtiei, desfă câte un pas pe rând și oglindește găurile peste ultima împăturire mai întâi.",
+      "view": "Pentru perspective, imaginează-ți că stai unde începe săgeata și numără doar coloana cea mai înaltă din fiecare linie."
+    },
+    "skip": "Sari peste",
+    "next": "Următorul",
+    "finish": "Vezi rezultatul",
+    "timeout": "Timpul a expirat. Iată rezultatul tău pentru întrebările la care ai răspuns.",
+    "yourScore": "Scorul tău spațial",
+    "levels": [
+      {
+        "label": "Excepțional",
+        "text": "Rotești, împăturești și schimbi perspectivele cu ușurință."
+      },
+      {
+        "label": "Puternic",
+        "text": "Abilitățile tale spațiale sunt mult peste nivelul de bază. Cele mai dificile rotații sunt următorul tău pas."
+      },
+      {
+        "label": "Solid",
+        "text": "Te descurci cu majoritatea sarcinilor. Exercițiul regulat cu rotații și desfășurări te va face să progresezi rapid."
+      },
+      {
+        "label": "În dezvoltare",
+        "text": "Gândirea spațială se îmbunătățește rapid prin exercițiu. Începe cu sarcinile de perspectivă și hârtie."
+      }
+    ],
+    "correct": "Răspunsuri corecte",
+    "time": "Timp",
+    "strongest": "Cea mai bună abilitate",
+    "profile": "Profilul tău",
+    "review": "Revizuiește răspunsurile",
+    "answer": "Răspuns",
+    "skipped": "omis",
+    "again": "Reia testul"
+  },
+  "q": [
+    {
+      "q": "Săgeata verde arată de unde privești. Care opțiune reprezintă vederea din acea parte?",
+      "why": "Din acea parte vezi cea mai înaltă coloană din fiecare linie de cuburi. Citind de la stânga la dreapta, înălțimile sunt 1, 1, 2."
+    },
+    {
+      "q": "Hârtia este împăturită ca în imagine, apoi se perforează o gaură prin toate straturile. Cum arată când este desfăcută?",
+      "why": "Desfacerea oglindește fiecare gaură peste fiecare linie de împăturire, astfel încât hârtia ajunge să aibă 2 găuri plasate simetric față de pliuri."
+    },
+    {
+      "q": "Care variantă reprezintă același obiect ca cel afișat, doar rotit în spațiu?",
+      "why": "Această variantă este același obiect rotit. Celelalte trei sunt imagini în oglindă: nicio rotație nu le poate transforma în original."
+    },
+    {
+      "q": "Care cub poate fi format din această desfășurare?",
+      "why": "Când desfășurarea este pliată, inelul poate sta deasupra cu fața violet în stânga și punctul în dreapta. Inelul și fața roz sunt fețe opuse, deci nu sunt niciodată vizibile împreună; celelalte variante greșite arată fețele corecte în ordine oglindită."
+    },
+    {
+      "q": "Săgeata verde indică direcția din care privești. Care variantă reprezintă vederea din acea parte?",
+      "why": "Din acea parte vezi cea mai înaltă coloană din fiecare rând de cuburi. Citind de la stânga la dreapta, înălțimile sunt 3, 2, 1."
+    },
+    {
+      "q": "Hârtia este pliată conform imaginii, apoi este perforată prin toate straturile. Cum arată după ce este desfăcută?",
+      "why": "Desfacerea oglindește fiecare gaură peste fiecare linie de pliere, astfel încât hârtia ajunge să aibă 4 găuri plasate simetric față de plieri."
+    },
+    {
+      "q": "Care variantă reprezintă același obiect ca cel afișat, doar rotit în spațiu?",
+      "why": "Această variantă este același obiect rotit. Celelalte trei sunt imagini în oglindă: nicio rotație nu le poate transforma în original."
+    },
+    {
+      "q": "Care cub poate fi format din această desfășurare?",
+      "why": "Când desfășurarea este pliată, fața roz poate sta deasupra cu cele patru puncte în stânga și fața violet în dreapta. Fața roz și punctul sunt fețe opuse, deci nu sunt niciodată vizibile împreună; celelalte variante greșite arată fețele corecte în ordine oglindită."
+    },
+    {
+      "q": "Săgeata verde indică direcția din care privești. Care variantă reprezintă vederea din acea parte?",
+      "why": "Din acea parte vezi cea mai înaltă coloană din fiecare rând de cuburi. Citind de la stânga la dreapta, înălțimile sunt 2, 2, 3."
+    },
+    {
+      "q": "Care variantă reprezintă același obiect ca cel afișat, doar rotit în spațiu?",
+      "why": "Această variantă este același obiect rotit. Celelalte trei sunt imagini în oglindă: nicio rotație nu le poate transforma în original."
+    },
+    {
+      "q": "Care cub poate fi format din această desfășurare?",
+      "why": "Când desfășurarea este pliată, fața mentă poate sta deasupra cu fața roz în stânga și inelul în dreapta. Inelul și cele patru puncte sunt fețe opuse, deci nu sunt niciodată vizibile împreună; celelalte variante greșite arată fețele corecte în ordine oglindită."
+    },
+    {
+      "q": "Hârtia este pliată conform imaginii, apoi este perforată prin toate straturile. Cum arată după ce este desfăcută?",
+      "why": "Desfacerea oglindește fiecare gaură peste fiecare linie de pliere, astfel încât hârtia ajunge să aibă 8 găuri plasate simetric față de plieri."
+    },
+    {
+      "q": "Care variantă reprezintă același obiect ca cel afișat, doar rotit în spațiu?",
+      "why": "Această variantă este același obiect rotit. Celelalte trei sunt imagini în oglindă: nicio rotație nu le poate transforma în original."
+    },
+    {
+      "q": "Care cub poate fi format din această desfășurare?",
+      "why": "Când desfășurarea este pliată, fața violet poate sta deasupra cu cele patru puncte în stânga și inelul în dreapta. Fața roz și inelul sunt fețe opuse, deci nu sunt niciodată vizibile împreună; celelalte variante greșite arată fețele corecte în ordine oglindită."
+    }
+  ]
+}

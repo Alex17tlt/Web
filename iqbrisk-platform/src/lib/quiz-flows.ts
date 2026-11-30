@@ -1,0 +1,231 @@
+import quizFile from "../../content/quiz.json";
+import flowsFile from "../../content/quiz-flows.json";
+
+export type QuizFlow = {
+  id: string;
+  name: string;
+  description?: string;
+  order: string[];
+};
+
+export const NON_QUIZ_SCREENS = new Set([
+  "mword",
+  "mnum1",
+  "lk1",
+  "mnum2",
+  "half",
+  "lk2",
+  "mshp",
+  "form",
+  "mnum3",
+  "almost",
+  "lk3",
+  "lk4",
+  "edu",
+  "confirm",
+]);
+
+export const TAIL_SCREENS = ["analyzing", "email", "offer", "done"];
+
+export const AFTER_QUIZ_STEPS = [
+  "analyzing",
+  "email",
+  "offer",
+  "checkout",
+  "trial",
+  "upsell",
+  "dashboard",
+];
+
+export const SCREEN_LABELS: Record<string, string> = {
+  mword: "Remember a word",
+  mnum1: "Remember numbers",
+  lk1: "Agreement",
+  mnum2: "Remember numbers (2)",
+  half: "Halfway",
+  lk2: "Agreement (2)",
+  mshp: "Remember shapes",
+  form: "Profile taking shape",
+  mnum3: "Remember numbers (3)",
+  almost: "Almost there",
+  lk3: "Agreement (3)",
+  lk4: "Agreement (4)",
+  edu: "Education",
+  confirm: "Confirm answers",
+  email: "Email",
+  analyzing: "Analyzing",
+  offer: "Offer",
+  checkout: "Opened payment",
+  trial: "Bought the trial",
+  upsell: "Bought the upsell",
+  dashboard: "Logged into the dashboard",
+};
+
+/**
+ * Memory questions and the prompt screens they require.
+ * A question must not appear before its prompt.
+ */
+export const MEMORY_COUPLINGS: Record<string, string> = {
+  q06: "mnum1",
+  q14: "mnum2",
+  q21: "mshp",
+  q28: "mnum3",
+  q33: "mword",
+};
+
+type QuizJson = {
+  order?: string[];
+  questions?: { id: string }[];
+  flows?: Record<string, { name?: string; description?: string; order?: string[] }>;
+};
+
+type FlowsJson = {
+  flows?: Record<string, { name?: string; description?: string; order?: string[] }>;
+};
+
+const QUIZ_DATA = quizFile as QuizJson;
+const FLOWS_DATA = flowsFile as FlowsJson;
+
+const KNOWN_QUESTION_IDS = new Set((QUIZ_DATA.questions ?? []).map((q) => q.id));
+
+export type FlowValidationResult = {
+  valid: boolean;
+  errors: string[];
+  warnings: string[];
+};
+
+export function validateFlowOrder(order: unknown): FlowValidationResult {
+  const errors: string[] = [];
+  const warnings: string[] = [];
+
+  if (!Array.isArray(order) || order.length === 0) {
+    return { valid: false, errors: ["Order must be a non-empty array of screen IDs."], warnings: [] };
+  }
+
+  const seen = new Set<string>();
+  const indices = new Map<string, number>();
+  let questionCount = 0;
+
+  order.forEach((id, index) => {
+    if (typeof id !== "string") {
+      errors.push(`Step at index ${index} is not a string.`);
+      return;
+    }
+    if (seen.has(id)) {
+      errors.push(`Duplicate screen ID "${id}" at index ${index}.`);
+      return;
+    }
+    seen.add(id);
+    indices.set(id, index);
+
+    if (KNOWN_QUESTION_IDS.has(id)) {
+      questionCount++;
+    } else if (!NON_QUIZ_SCREENS.has(id) && !TAIL_SCREENS.includes(id)) {
+      errors.push(`Unknown screen ID "${id}" at index ${index}.`);
+    }
+  });
+
+  if (questionCount === 0) {
+    errors.push("Flow must contain at least 1 question for scoring.");
+  }
+
+  // Check memory prompt couplings
+  for (const [questionId, promptId] of Object.entries(MEMORY_COUPLINGS)) {
+    const qIndex = indices.get(questionId);
+    const pIndex = indices.get(promptId);
+
+    if (qIndex !== undefined) {
+      if (pIndex === undefined) {
+        errors.push(`Question "${questionId}" requires memory prompt "${promptId}", but it is missing from the flow.`);
+      } else if (pIndex >= qIndex) {
+        errors.push(
+          `Question "${questionId}" (index ${qIndex}) appears before its memory prompt "${promptId}" (index ${pIndex}). Prompt must precede question.`,
+        );
+      }
+    } else if (pIndex !== undefined) {
+      warnings.push(`Memory prompt "${promptId}" is in the flow, but its question "${questionId}" was not included.`);
+    }
+  }
+
+  return {
+    valid: errors.length === 0,
+    errors,
+    warnings,
+  };
+}
+
+/** Returns all configured flows, merging flows.json and quiz.json. */
+export function getQuizFlows(): Record<string, QuizFlow> {
+  const flows: Record<string, QuizFlow> = {};
+
+  // 1. Base default from quiz.json order
+  const defaultOrder = Array.isArray(QUIZ_DATA.order) ? QUIZ_DATA.order : [];
+  flows.default = {
+    id: "default",
+    name: "Default Funnel",
+    description: "Standard quiz flow",
+    order: defaultOrder,
+  };
+
+  // 2. Flows defined in quiz.json
+  if (QUIZ_DATA.flows) {
+    for (const [id, f] of Object.entries(QUIZ_DATA.flows)) {
+      flows[id] = {
+        id,
+        name: f.name ?? id,
+        description: f.description,
+        order: Array.isArray(f.order) ? f.order : defaultOrder,
+      };
+    }
+  }
+
+  // 3. Flows defined in quiz-flows.json (overrides or adds)
+  if (FLOWS_DATA.flows) {
+    for (const [id, f] of Object.entries(FLOWS_DATA.flows)) {
+      flows[id] = {
+        id,
+        name: f.name ?? id,
+        description: f.description,
+        order: Array.isArray(f.order) ? f.order : defaultOrder,
+      };
+    }
+  }
+
+  return flows;
+}
+
+/** Get a specific flow by ID, with fallback to 'default'. */
+export function getQuizFlow(flowId?: string | null): QuizFlow {
+  const flows = getQuizFlows();
+  if (flowId && flows[flowId]) {
+    return flows[flowId];
+  }
+  return flows.default;
+}
+
+/** Build the list of funnel steps for a specific flow. */
+export function getFlowSteps(flowId?: string | null): { id: string; label: string }[] {
+  const flow = getQuizFlow(flowId);
+  const steps: { id: string; label: string }[] = [];
+  const seen = new Set<string>();
+  let questionNumber = 0;
+
+  for (const id of flow.order) {
+    if (seen.has(id)) continue;
+    seen.add(id);
+    if (KNOWN_QUESTION_IDS.has(id)) {
+      questionNumber++;
+      steps.push({ id, label: `Question ${questionNumber}` });
+    } else {
+      steps.push({ id, label: SCREEN_LABELS[id] ?? id });
+    }
+  }
+
+  for (const id of AFTER_QUIZ_STEPS) {
+    if (seen.has(id)) continue;
+    seen.add(id);
+    steps.push({ id, label: SCREEN_LABELS[id] ?? id });
+  }
+
+  return steps;
+}

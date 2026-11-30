@@ -1,0 +1,42 @@
+{
+  "account": {
+    "title": "Konts",
+    "subtitle": "Pārvaldi savu profilu, valodu un abonementu.",
+    "saved": "Izmaiņas saglabātas.",
+    "errorUsername": "Lietotājvārdam jābūt 2–24 rakstzīmes garam: burti, cipari, atstarpes, punkti, domuzīmes vai pasvītrojumi.",
+    "profile": {
+      "title": "Profils",
+      "avatar": "Izvēlies savu ikonu",
+      "username": "Lietotājvārds",
+      "save": "Saglabāt profilu"
+    },
+    "email": {
+      "title": "E-pasta adrese",
+      "hint": "Šī ir e-pasta adrese, kuru izmantoji pirkuma brīdī. Lai to mainītu, sazinies ar atbalsta dienestu."
+    },
+    "language": {
+      "title": "Valoda",
+      "save": "Saglabāt"
+    },
+    "membership": {
+      "title": "Abonements",
+      "plan": "IQBrisk abonements",
+      "price": "{price} / mēnesī",
+      "status": {
+        "trialing": "Izmēģinājums",
+        "active": "Aktīvs",
+        "canceling": "Atcelts",
+        "canceled": "Beidzies",
+        "past_due": "Maksājuma problēma"
+      },
+      "trialEnds": "Tavs izmēģinājuma periods beidzas {date}. Pēc tam abonements tiks atjaunots par {price} mēnesī.",
+      "renews": "Nākamā atjaunošana {date}.",
+      "accessUntil": "Tev ir piekļuve līdz {date}. Maksa vairs netiks iekasēta."
+    },
+    "support": {
+      "title": "Atbalsts",
+      "body": "Jautājumi par rezultātiem, rēķiniem vai piekļuvi? Labprāt palīdzēsim.",
+      "cta": "Sazināties ar atbalsta dienestu"
+    }
+  }
+}

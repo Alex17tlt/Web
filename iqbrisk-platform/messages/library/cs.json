@@ -1,0 +1,71 @@
+{
+  "games": {
+    "title": "Mozkové hry",
+    "subtitle": "Krátká denní cvičení pro soustředění a paměť. Tvé nejlepší výsledky ukládáme.",
+    "play": "Hrát",
+    "back": "Všechny hry",
+    "best": "Nejlepší: {score}",
+    "noBest": "Zatím nehráno",
+    "start": "Začít",
+    "again": "Hrát znovu",
+    "level": "Úroveň",
+    "time": "Čas",
+    "mistakes": "Chyby",
+    "newBest": "Nový osobní rekord!",
+    "yourBest": "Osobní rekord: {score}",
+    "recent": "Nedávné výsledky",
+    "noRecent": "Zde se zobrazí tvé výsledky.",
+    "schulte": {
+      "name": "Schulteho tabulka",
+      "description": "Najdi čísla v pořadí co nejrychleji. Trénuje soustředění a vizuální skenování.",
+      "instructions": "Ťukej na čísla od 1 do {max} v pořadí. Snaž se udržet oči ve středu mřížky.",
+      "levelLabel": "{size} × {size}",
+      "next": "Najít",
+      "done": "Hotovo za {time} s {mistakes, plural, =0 {žádnou chybou} one {# chybou} few {# chybami} many {# chybami} other {# chybami}}."
+    },
+    "nback": {
+      "name": "N-back",
+      "description": "Pamatuj si písmena, jak se objevují. Trénuje pracovní paměť.",
+      "instructions": "Písmena se objevují jedno po druhém. Stiskni „Shoda“ (nebo mezerník), když je písmeno stejné jako {n, plural, one {to předchozí} other {to před # kroky}}.",
+      "levelLabel": "{n}-back",
+      "match": "Shoda",
+      "trial": "Písmeno {current} z {total}",
+      "done": "Přesnost {accuracy}: {hits} zásahů, {misses} chyb, {falseAlarms} falešných poplachů."
+    }
+  },
+  "courses": {
+    "title": "Kurzy",
+    "subtitle": "Krátké, praktické lekce pro pochopení a trénink tvého myšlení.",
+    "soon": "Naše první kurzy připravujeme a brzy se zde objeví.",
+    "cta": "Mezitím trénuj s mozkovými hrami",
+    "open": "Otevřít",
+    "lessons": "{n, plural, one {# lekce} few {# lekce} many {# lekcí} other {# lekcí}}",
+    "beyondIq": {
+      "name": "Za hranice IQ: Tvůj profil myšlení",
+      "description": "Sedm lekcí o tom, jak přemýšlíš: osobnost, emoce, úsudek a rozhodování. Tvůj profil se zkompletuje v poslední lekci."
+    },
+    "sharpMind": {
+      "name": "Základy bystré mysli",
+      "description": "Šest lekcí praktického tréninku paměti, logiky a soustředění, s cvičením v každé lekci."
+    }
+  },
+  "tests": {
+    "title": "Testy",
+    "subtitle": "Další testy pro prozkoumání různých stránek tvého myšlení.",
+    "open": "Otevřít",
+    "meta": "{questions} otázek · {minutes} min",
+    "quickIq": {
+      "name": "Rychlý IQ test",
+      "description": "Patnáct otázek na vzorce, logiku, čísla, slova a tvary. Krátký odhad tvé úrovně a tvých nejsilnějších stránek."
+    },
+    "spatial": {
+      "name": "Test prostorového myšlení",
+      "description": "Otáčej objekty v mysli, skládej kostky a papír a představuj si struktury z jiného úhlu."
+    }
+  },
+  "legal": {
+    "terms": "Podmínky užití",
+    "privacy": "Zásady ochrany osobních údajů",
+    "refund": "Zásady vracení plateb"
+  }
+}

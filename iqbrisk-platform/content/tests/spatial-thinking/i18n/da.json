@@ -1,0 +1,119 @@
+{
+  "ui": {
+    "tag": "Rumlig forståelse · 14 minutter",
+    "title": "Test i rumlig <em>forståelse</em>",
+    "sub": "Rotér objekter i tankerne, fold terninger og papir, og forestil dig strukturer fra en anden vinkel. Få din rumlige score og en profil på tværs af fire færdigheder.",
+    "questions": "spørgsmål",
+    "minutes": "minutter",
+    "areas": "færdighedsområder",
+    "start": "Start testen",
+    "rules": [
+      "Spørgsmålene bliver sværere undervejs.",
+      "Løs dem i hovedet uden papirmodeller.",
+      "Du kan springe et spørgsmål over, men du kan ikke gå tilbage.",
+      "Når tiden løber ud, slutter testen."
+    ],
+    "disclaimer": "Din rumlige score viser andelen af point, du har optjent, hvor sværere spørgsmål tæller mere. Det er et træningsmål, ikke en standardiseret eller klinisk vurdering.",
+    "domains": {
+      "rot": "Mental rotation",
+      "net": "Terningfoldning",
+      "paper": "Papirfoldning",
+      "view": "Synsvinkler"
+    },
+    "tips": {
+      "rot": "For at forbedre mental rotation skal du vælge en karakteristisk del af objektet og kun følge den del, mens den roterer.",
+      "net": "For terningnet skal du først finde parrene af modstående sider: De er adskilt af ét kvadrat i en ret linje og kan aldrig ses sammen.",
+      "paper": "For papirfoldning skal du folde ud ét trin ad gangen og spejle hullerne over den sidste fold først.",
+      "view": "For synsvinkler skal du forestille dig, at du står, hvor pilen starter, og kun tælle den højeste søjle i hver række."
+    },
+    "skip": "Spring over",
+    "next": "Næste",
+    "finish": "Se mit resultat",
+    "timeout": "Tiden er gået. Her er dit resultat for de spørgsmål, du besvarede.",
+    "yourScore": "Din rumlige score",
+    "levels": [
+      {
+        "label": "Enestående",
+        "text": "Du roterer, folder og skifter synsvinkel med lethed."
+      },
+      {
+        "label": "Stærk",
+        "text": "Dine rumlige færdigheder ligger et godt stykke over det grundlæggende. De sværeste rotationer er dit næste skridt."
+      },
+      {
+        "label": "Solid",
+        "text": "Du mestrer de fleste opgaver. Regelmæssig træning med rotationer og net vil hurtigt løfte dig."
+      },
+      {
+        "label": "Under udvikling",
+        "text": "Rumlig forståelse forbedres hurtigt med træning. Start med synsvinkel- og papir-opgaverne."
+      }
+    ],
+    "correct": "Korrekte svar",
+    "time": "Tid",
+    "strongest": "Stærkeste færdighed",
+    "profile": "Din profil",
+    "review": "Gennemse svar",
+    "answer": "Svar",
+    "skipped": "sprunget over",
+    "again": "Tag testen igen"
+  },
+  "q": [
+    {
+      "q": "Den grønne pil viser, hvorfra du kigger. Hvilken valgmulighed er udsynet fra den side?",
+      "why": "Fra den side ser du den højeste søjle i hver række af terninger. Læst fra venstre mod højre er højderne 1, 1, 2."
+    },
+    {
+      "q": "Papiret foldes som vist, og derefter stanses et hul gennem alle lag. Hvordan ser det ud, når det foldes ud?",
+      "why": "Udfoldning spejler hvert hul over hver foldelinje, så papiret ender med 2 huller placeret symmetrisk omkring foldene."
+    },
+    {
+      "q": "Hvilken valgmulighed er det samme objekt som det viste, bare roteret i rummet?",
+      "why": "Denne valgmulighed er det samme objekt, bare roteret. De tre andre er spejlbilleder af det: ingen rotation kan gøre dem til det originale."
+    },
+    {
+      "q": "Hvilken terning kan foldes ud fra dette net?",
+      "why": "Når nettet foldes, kan ringen sidde øverst med den violette flade til venstre og prikken til højre. Ringen og den lyserøde flade er modstående flader, så de er aldrig synlige sammen; de andre forkerte valgmuligheder viser de rigtige flader i spejlvendt rækkefølge."
+    },
+    {
+      "q": "Den grønne pil viser, hvor du kigger fra. Hvilken valgmulighed er udsynet fra den side?",
+      "why": "Fra den side ser du den højeste kolonne i hver række af terninger. Læst fra venstre mod højre er højderne 3, 2, 1."
+    },
+    {
+      "q": "Papiret foldes som vist, og derefter laves et hul gennem alle lag. Hvordan ser det ud, når det foldes ud?",
+      "why": "Udfoldning spejler hvert hul over hver foldelinje, så papiret ender med 4 huller placeret symmetrisk omkring foldene."
+    },
+    {
+      "q": "Hvilken valgmulighed er det samme objekt som det viste, bare roteret i rummet?",
+      "why": "Denne valgmulighed er det samme objekt, bare roteret. De tre andre er spejlbilleder af det: ingen rotation kan gøre dem til det originale."
+    },
+    {
+      "q": "Hvilken terning kan foldes ud fra dette net?",
+      "why": "Når nettet foldes, kan den lyserøde flade sidde øverst med de fire prikker til venstre og den violette flade til højre. Den lyserøde flade og prikken er modstående flader, så de er aldrig synlige sammen; de andre forkerte valgmuligheder viser de rigtige flader i spejlvendt rækkefølge."
+    },
+    {
+      "q": "Den grønne pil viser, hvor du kigger fra. Hvilken valgmulighed er udsynet fra den side?",
+      "why": "Fra den side ser du den højeste kolonne i hver række af terninger. Læst fra venstre mod højre er højderne 2, 2, 3."
+    },
+    {
+      "q": "Hvilken valgmulighed er det samme objekt som det viste, bare roteret i rummet?",
+      "why": "Denne valgmulighed er det samme objekt, bare roteret. De tre andre er spejlbilleder af det: ingen rotation kan gøre dem til det originale."
+    },
+    {
+      "q": "Hvilken terning kan foldes ud fra dette net?",
+      "why": "Når nettet foldes, kan den mintfarvede flade sidde øverst med den lyserøde flade til venstre og ringen til højre. Ringen og de fire prikker er modstående flader, så de er aldrig synlige sammen; de andre forkerte valgmuligheder viser de rigtige flader i spejlvendt rækkefølge."
+    },
+    {
+      "q": "Papiret foldes som vist, og derefter laves et hul gennem alle lag. Hvordan ser det ud, når det foldes ud?",
+      "why": "Udfoldning spejler hvert hul over hver foldelinje, så papiret ender med 8 huller placeret symmetrisk omkring foldene."
+    },
+    {
+      "q": "Hvilken valgmulighed er det samme objekt som det viste, bare roteret i rummet?",
+      "why": "Denne valgmulighed er det samme objekt, bare roteret. De tre andre er spejlbilleder af det: ingen rotation kan gøre dem til det originale."
+    },
+    {
+      "q": "Hvilken terning kan foldes ud fra dette net?",
+      "why": "Når nettet foldes, kan den violette flade sidde øverst med de fire prikker til venstre og ringen til højre. Den lyserøde flade og ringen er modstående flader, så de er aldrig synlige sammen; de andre forkerte valgmuligheder viser de rigtige flader i spejlvendt rækkefølge."
+    }
+  ]
+}

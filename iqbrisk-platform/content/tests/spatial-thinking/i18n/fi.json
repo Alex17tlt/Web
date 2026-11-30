@@ -1,0 +1,119 @@
+{
+  "ui": {
+    "tag": "Avaruudellinen hahmottaminen · 14 minuuttia",
+    "title": "Avaruudellisen <em>hahmottamisen</em> testi",
+    "sub": "Kääntele objekteja mielessäsi, taittele kuutioita ja paperia sekä hahmota rakenteita eri suunnista. Saat avaruudellisen hahmottamisen pisteesi ja profiilin neljällä eri osa-alueella.",
+    "questions": "kysymystä",
+    "minutes": "minuuttia",
+    "areas": "osa-aluetta",
+    "start": "Aloita testi",
+    "rules": [
+      "Kysymykset vaikeutuvat edetessäsi.",
+      "Ratkaise tehtävät päässäsi, ilman paperisia malleja.",
+      "Voit ohittaa kysymyksen, mutta et voi palata takaisin.",
+      "Kun ajastin saavuttaa nollan, testi päättyy."
+    ],
+    "disclaimer": "Avaruudellisen hahmottamisen pisteesi kertoo ansaitsemiesi pisteiden osuuden, jossa vaikeammat kysymykset painottuvat enemmän. Tämä on harjoittelua varten, ei standardoitu tai kliininen arviointi.",
+    "domains": {
+      "rot": "Mentaalinen rotaatio",
+      "net": "Kuution taitto",
+      "paper": "Paperin taitto",
+      "view": "Kuvakulmat"
+    },
+    "tips": {
+      "rot": "Parantaaksesi mentaalista rotaatiota, valitse objektista yksi erottuva osa ja seuraa vain sitä, kun se kääntyy.",
+      "net": "Kuutioiden kohdalla etsi ensin vastakkaiset sivuparit: ne ovat yhden neliön päässä toisistaan suoralla linjalla, eikä niitä voi koskaan nähdä yhtä aikaa.",
+      "paper": "Paperin taitossa avaa taitokset yksi kerrallaan ja peilaa reiät ensin viimeisimmän taitoksen yli.",
+      "view": "Kuvakulmissa kuvittele seisovasi siellä, mistä nuoli alkaa, ja laske vain kunkin rivin korkein pylväs."
+    },
+    "skip": "Ohita",
+    "next": "Seuraava",
+    "finish": "Katso tulokseni",
+    "timeout": "Aika loppui. Tässä on tuloksesi vastaamistasi kysymyksistä.",
+    "yourScore": "Avaruudellisen hahmottamisen pisteesi",
+    "levels": [
+      {
+        "label": "Poikkeuksellinen",
+        "text": "Kääntelet, taittelet ja vaihdat kuvakulmia vaivatta."
+      },
+      {
+        "label": "Vahva",
+        "text": "Avaruudelliset taitosi ovat selvästi perustasoa ylempänä. Vaikeimmat rotaatiot ovat seuraava kehitysaskeleesi."
+      },
+      {
+        "label": "Vakaa",
+        "text": "Hallitset useimmat tehtävät. Säännöllinen rotaatioiden ja taitosten harjoittelu nostaa tasoasi nopeasti."
+      },
+      {
+        "label": "Kehittyvä",
+        "text": "Avaruudellinen hahmottaminen paranee nopeasti harjoittelemalla. Aloita kuvakulma- ja paperitehtävistä."
+      }
+    ],
+    "correct": "Oikeat vastaukset",
+    "time": "Aika",
+    "strongest": "Vahvin osa-alue",
+    "profile": "Profiilisi",
+    "review": "Tarkista vastaukset",
+    "answer": "Vastaus",
+    "skipped": "ohitettu",
+    "again": "Tee testi uudelleen"
+  },
+  "q": [
+    {
+      "q": "Vihreä nuoli näyttää, mistä suunnasta katsot. Mikä vaihtoehdoista vastaa näkymää kyseiseltä puolelta?",
+      "why": "Tuolta puolelta näet kunkin kuutiorivin korkeimman pylvään. Vasemmalta oikealle luettuna korkeudet ovat 1, 1, 2."
+    },
+    {
+      "q": "Paperi on taiteltu kuvan mukaisesti, ja sen läpi on rei'itetty reikä. Miltä se näyttää avattuna?",
+      "why": "Avaaminen peilaa jokaisen reiän taitosviivojen yli, joten paperiin tulee 2 reikää symmetrisesti taitosten suhteen."
+    },
+    {
+      "q": "Mikä vaihtoehto on sama esine kuin näytetty, mutta avaruudessa käännettynä?",
+      "why": "Tämä vaihtoehto on sama esine käännettynä. Muut kolme ovat peilikuvia: mikään kierto ei voi muuttaa niitä alkuperäiseksi."
+    },
+    {
+      "q": "Mikä kuutio voidaan taittaa tästä tasokuviosta?",
+      "why": "Kun tasokuvio taitetaan, rengas voi olla päällä, violetti sivu vasemmalla ja piste oikealla. Rengas ja pinkki sivu ovat vastakkaiset, joten ne eivät koskaan näy yhdessä; muut väärät vaihtoehdot näyttävät oikeat sivut peilikuvina."
+    },
+    {
+      "q": "Vihreä nuoli näyttää, mistä suunnasta katsot. Mikä vaihtoehto on näkymä kyseiseltä puolelta?",
+      "why": "Siltä puolelta näet kunkin kuutiorivin korkeimman pilarin. Vasemmalta oikealle luettuna korkeudet ovat 3, 2, 1."
+    },
+    {
+      "q": "Paperi taitetaan kuvan mukaisesti, ja sitten kaikkiin kerroksiin rei'itetään reikä. Miltä se näyttää avattuna?",
+      "why": "Avaaminen peilaa jokaisen reiän taitosviivan yli, joten paperiin tulee 4 reikää symmetrisesti taitosten ympärille."
+    },
+    {
+      "q": "Mikä vaihtoehto on sama esine kuin näytetty, mutta avaruudessa käännettynä?",
+      "why": "Tämä vaihtoehto on sama esine käännettynä. Muut kolme ovat peilikuvia: mikään kierto ei voi muuttaa niitä alkuperäiseksi."
+    },
+    {
+      "q": "Mikä kuutio voidaan taittaa tästä tasokuviosta?",
+      "why": "Kun tasokuvio taitetaan, pinkki sivu voi olla päällä, neljä pistettä vasemmalla ja violetti sivu oikealla. Pinkki sivu ja piste ovat vastakkaiset, joten ne eivät koskaan näy yhdessä; muut väärät vaihtoehdot näyttävät oikeat sivut peilikuvina."
+    },
+    {
+      "q": "Vihreä nuoli näyttää, mistä suunnasta katsot. Mikä vaihtoehto on näkymä kyseiseltä puolelta?",
+      "why": "Siltä puolelta näet kunkin kuutiorivin korkeimman pilarin. Vasemmalta oikealle luettuna korkeudet ovat 2, 2, 3."
+    },
+    {
+      "q": "Mikä vaihtoehto on sama esine kuin näytetty, mutta avaruudessa käännettynä?",
+      "why": "Tämä vaihtoehto on sama esine käännettynä. Muut kolme ovat peilikuvia: mikään kierto ei voi muuttaa niitä alkuperäiseksi."
+    },
+    {
+      "q": "Mikä kuutio voidaan taittaa tästä tasokuviosta?",
+      "why": "Kun tasokuvio taitetaan, mintunvihreä sivu voi olla päällä, pinkki sivu vasemmalla ja rengas oikealla. Rengas ja neljä pistettä ovat vastakkaiset, joten ne eivät koskaan näy yhdessä; muut väärät vaihtoehdot näyttävät oikeat sivut peilikuvina."
+    },
+    {
+      "q": "Paperi taitetaan kuvan mukaisesti, ja sitten kaikkiin kerroksiin rei'itetään reikä. Miltä se näyttää avattuna?",
+      "why": "Avaaminen peilaa jokaisen reiän taitosviivan yli, joten paperiin tulee 8 reikää symmetrisesti taitosten ympärille."
+    },
+    {
+      "q": "Mikä vaihtoehto on sama esine kuin näytetty, mutta avaruudessa käännettynä?",
+      "why": "Tämä vaihtoehto on sama esine käännettynä. Muut kolme ovat peilikuvia: mikään kierto ei voi muuttaa niitä alkuperäiseksi."
+    },
+    {
+      "q": "Mikä kuutio voidaan taittaa tästä tasokuviosta?",
+      "why": "Kun tasokuvio taitetaan, violetti sivu voi olla päällä, neljä pistettä vasemmalla ja rengas oikealla. Pinkki sivu ja rengas ovat vastakkaiset, joten ne eivät koskaan näy yhdessä; muut väärät vaihtoehdot näyttävät oikeat sivut peilikuvina."
+    }
+  ]
+}

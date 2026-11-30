@@ -1,0 +1,37 @@
+{
+  "billing": {
+    "alreadyMember": "Du er allerede IQBrisk-medlem, så der er ikke foretaget nogen ny betaling. Her er dine resultater.",
+    "pastDue": "Din sidste betaling gik ikke igennem. Vi prøver automatisk igen, og du beholder din adgang i mellemtiden. Opdater venligst dit kort for at undgå at miste adgangen.",
+    "updateCard": "Opdater betalingskort",
+    "cardError": "Vi kunne ikke åbne siden til opdatering af kort. Prøv igen eller kontakt os på {email}.",
+    "checkoutTerms": "I dag betaler du kun prøveperiodens pris. Efter {days} dage fornyes dit medlemskab automatisk til den månedlige pris, der er vist ovenfor, indtil du opsiger det. Du kan opsige når som helst under din konto.",
+    "email": {
+      "trialReminder": {
+        "subject": "Din IQBrisk-prøveperiode udløber den {date}",
+        "intro": "En hurtig påmindelse: Din IQBrisk-prøveperiode udløber snart.",
+        "chargeDate": "Første månedlige betaling",
+        "amount": "Beløb",
+        "body": "Den {date} fortsætter dit medlemskab automatisk, og du bliver opkrævet {price}. Derefter opkræves {price} hver måned, indtil du opsiger det.",
+        "manage": "Administrer mit medlemskab",
+        "cancelNote": "Vil du ikke fortsætte? Opsig før {date}, så bliver du ikke opkrævet:",
+        "cancelLink": "Opsig mit abonnement"
+      },
+      "renewal": {
+        "subject": "Din IQBrisk-betalingskvittering",
+        "intro": "Tak! Dit IQBrisk-medlemskab er blevet fornyet.",
+        "item": "IQBrisk-medlemskab (1 måned)",
+        "amount": "Betalt beløb",
+        "date": "Dato",
+        "invoice": "Fakturanummer",
+        "viewInvoice": "Se faktura",
+        "next": "Din næste fornyelse er den {date}. Du kan opsige når som helst under din konto."
+      },
+      "failed": {
+        "subject": "Handling påkrævet: Din IQBrisk-betaling mislykkedes",
+        "intro": "Vi kunne ikke trække {amount} for dit IQBrisk-medlemskab.",
+        "body": "Vi prøver automatisk igen i løbet af de næste dage, og du beholder fuld adgang i mellemtiden. For at undgå at miste adgangen, bedes du opdatere dit betalingskort.",
+        "cta": "Opdater betalingskort"
+      }
+    }
+  }
+}

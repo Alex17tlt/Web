@@ -1,0 +1,119 @@
+{
+  "ui": {
+    "tag": "Telpiskā domāšana · 14 minūtes",
+    "title": "Telpiskās <em>domāšanas</em> tests",
+    "sub": "Pagriez objektus prātā, saloki kubus un papīru, un iztēlojies struktūras no citas puses. Uzzini savu telpiskās domāšanas rādītāju un profilu četrās prasmju jomās.",
+    "questions": "jautājumi",
+    "minutes": "minūtes",
+    "areas": "prasmju jomas",
+    "start": "Sākt testu",
+    "rules": [
+      "Jautājumi kļūst grūtāki, virzoties uz priekšu.",
+      "Risini galvā, bez papīra modeļiem.",
+      "Vari izlaist jautājumu, bet nevarēsi atgriezties atpakaļ.",
+      "Kad taimeris sasniedz nulli, tests beidzas."
+    ],
+    "disclaimer": "Tavs telpiskās domāšanas rādītājs atspoguļo iegūto punktu daļu, kur grūtāki jautājumi dod vairāk punktu. Tas ir treniņa rādītājs, nevis standartizēts vai klīnisks novērtējums.",
+    "domains": {
+      "rot": "Mentālā rotācija",
+      "net": "Kubu locīšana",
+      "paper": "Papīra locīšana",
+      "view": "Skatu punkti"
+    },
+    "tips": {
+      "rot": "Lai uzlabotu mentālo rotāciju, izvēlies vienu atšķirīgu objekta daļu un seko tikai tai, kad objekts griežas.",
+      "net": "Kubu izklājumiem vispirms atrodi pretējo skaldņu pārus: tos atdala viens kvadrāts taisnā līnijā, un tos nekad nevar redzēt kopā.",
+      "paper": "Papīra locīšanai atlokiet pa vienam solim un vispirms atspoguļo caurumus pāri pēdējam locījumam.",
+      "view": "Skatu punktiem iztēlojies, ka stāvi tur, kur sākas bultiņa, un saskaiti tikai augstāko kolonnu katrā rindā."
+    },
+    "skip": "Izlaist",
+    "next": "Tālāk",
+    "finish": "Skatīt rezultātu",
+    "timeout": "Laiks beidzies. Šeit ir tavs rezultāts par atbildētajiem jautājumiem.",
+    "yourScore": "Tavs telpiskās domāšanas rādītājs",
+    "levels": [
+      {
+        "label": "Izcils",
+        "text": "Tu viegli griez, loci un maini skatu punktus."
+      },
+      {
+        "label": "Spēcīgs",
+        "text": "Tavas telpiskās prasmes ir krietni virs pamata līmeņa. Nākamais solis ir vissarežģītākās rotācijas."
+      },
+      {
+        "label": "Labs",
+        "text": "Tu tiec galā ar lielāko daļu uzdevumu. Regulāra prakse ar rotācijām un izklājumiem ātri tevi pilnveidos."
+      },
+      {
+        "label": "Attīstāms",
+        "text": "Telpiskā domāšana ātri uzlabojas ar praksi. Sāc ar skatu punktu un papīra locīšanas uzdevumiem."
+      }
+    ],
+    "correct": "Pareizās atbildes",
+    "time": "Laiks",
+    "strongest": "Spēcīgākā prasme",
+    "profile": "Tavs profils",
+    "review": "Pārskatīt atbildes",
+    "answer": "Atbilde",
+    "skipped": "izlaists",
+    "again": "Pārlikt"
+  },
+  "q": [
+    {
+      "q": "Zaļā bultiņa rāda, no kurienes tu skaties. Kura opcija ir skats no tās puses?",
+      "why": "No tās puses tu redzi augstāko kolonnu katrā kubu rindā. Lasot no kreisās uz labo, augstumi ir 1, 1, 2."
+    },
+    {
+      "q": "Papīrs ir salocīts, kā parādīts, un pēc tam caur visām kārtām izsists caurums. Kā tas izskatās, kad papīru atlokām?",
+      "why": "Atlokot, katrs caurums atspoguļojas pāri katrai locījuma līnijai, tāpēc uz papīra beigās ir 2 caurumi, kas izvietoti simetriski pret locījumiem."
+    },
+    {
+      "q": "Kura opcija attēlo to pašu objektu, tikai pagrieztu telpā?",
+      "why": "Šī opcija ir tas pats objekts, tikai pagriezts. Pārējās trīs ir tā spoguļattēli: neviens pagrieziens nevar tos pārvērst par oriģinālu."
+    },
+    {
+      "q": "Kuru kubu var salocīt no šīs izklājuma?",
+      "why": "Kad izklājums ir salocīts, gredzens var atrasties augšpusē ar violeto skaldni pa kreisi un punktu pa labi. Gredzens un rozā skaldne ir pretējās skaldnes, tāpēc tās nekad nav redzamas kopā; pārējās nepareizās opcijas parāda pareizās skaldnes spoguļattēlā."
+    },
+    {
+      "q": "Zaļā bultiņa rāda, no kuras puses tu skaties. Kura opcija ir skats no tās puses?",
+      "why": "No tās puses tu redzi augstāko kolonnu katrā kubu rindā. Lasot no kreisās uz labo pusi, augstumi ir 3, 2, 1."
+    },
+    {
+      "q": "Papīrs tiek salocīts, kā parādīts, un pēc tam caur visām kārtām tiek izsists caurums. Kā tas izskatās, kad to atlocī?",
+      "why": "Atlocīšana atspoguļo katru caurumu pāri katrai locījuma līnijai, tāpēc uz papīra beigās ir 4 caurumi, kas izvietoti simetriski ap locījuma vietām."
+    },
+    {
+      "q": "Kura opcija attēlo to pašu objektu, tikai pagrieztu telpā?",
+      "why": "Šī opcija ir tas pats objekts, tikai pagriezts. Pārējās trīs ir tā spoguļattēli: neviens pagrieziens nevar tos pārvērst par oriģinālu."
+    },
+    {
+      "q": "Kuru kubu var salocīt no šīs izklājuma?",
+      "why": "Kad izklājums ir salocīts, rozā skaldne var atrasties augšpusē ar četriem punktiem pa kreisi un violeto skaldni pa labi. Rozā skaldne un punkts ir pretējās skaldnes, tāpēc tās nekad nav redzamas kopā; pārējās nepareizās opcijas parāda pareizās skaldnes spoguļattēlā."
+    },
+    {
+      "q": "Zaļā bultiņa rāda, no kuras puses tu skaties. Kura opcija ir skats no tās puses?",
+      "why": "No tās puses tu redzi augstāko kolonnu katrā kubu rindā. Lasot no kreisās uz labo pusi, augstumi ir 2, 2, 3."
+    },
+    {
+      "q": "Kura opcija attēlo to pašu objektu, tikai pagrieztu telpā?",
+      "why": "Šī opcija ir tas pats objekts, tikai pagriezts. Pārējās trīs ir tā spoguļattēli: neviens pagrieziens nevar tos pārvērst par oriģinālu."
+    },
+    {
+      "q": "Kuru kubu var salocīt no šīs izklājuma?",
+      "why": "Kad izklājums ir salocīts, piparmētru krāsas skaldne var atrasties augšpusē ar rozā skaldni pa kreisi un gredzenu pa labi. Gredzens un četri punkti ir pretējās skaldnes, tāpēc tās nekad nav redzamas kopā; pārējās nepareizās opcijas parāda pareizās skaldnes spoguļattēlā."
+    },
+    {
+      "q": "Papīrs tiek salocīts, kā parādīts, un pēc tam caur visām kārtām tiek izsists caurums. Kā tas izskatās, kad to atlocī?",
+      "why": "Atlocīšana atspoguļo katru caurumu pāri katrai locījuma līnijai, tāpēc uz papīra beigās ir 8 caurumi, kas izvietoti simetriski ap locījuma vietām."
+    },
+    {
+      "q": "Kura opcija attēlo to pašu objektu, tikai pagrieztu telpā?",
+      "why": "Šī opcija ir tas pats objekts, tikai pagriezts. Pārējās trīs ir tā spoguļattēli: neviens pagrieziens nevar tos pārvērst par oriģinālu."
+    },
+    {
+      "q": "Kuru kubu var salocīt no šīs izklājuma?",
+      "why": "Kad izklājums ir salocīts, violetā skaldne var atrasties augšpusē ar četriem punktiem pa kreisi un gredzenu pa labi. Rozā skaldne un gredzens ir pretējās skaldnes, tāpēc tās nekad nav redzamas kopā; pārējās nepareizās opcijas parāda pareizās skaldnes spoguļattēlā."
+    }
+  ]
+}

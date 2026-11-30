@@ -1,0 +1,119 @@
+{
+  "ui": {
+    "tag": "Térbeli gondolkodás · 14 perc",
+    "title": "Térbeli <em>gondolkodás</em> teszt",
+    "sub": "Forgass tárgyakat fejben, hajtogass kockákat és papírt, és képzelj el építményeket más szögből. Ismerd meg a térbeli pontszámodat és a négy készségre vonatkozó profilodat.",
+    "questions": "kérdés",
+    "minutes": "perc",
+    "areas": "készségterület",
+    "start": "Teszt indítása",
+    "rules": [
+      "A kérdések egyre nehezebbek lesznek.",
+      "Oldd meg fejben, papírmodellek nélkül.",
+      "Kihagyhatsz egy kérdést, de nem léphetsz vissza.",
+      "Amikor az időzítő nullára ér, a teszt véget ér."
+    ],
+    "disclaimer": "A térbeli pontszámod a megszerzett pontok arányát mutatja, ahol a nehezebb kérdések többet érnek. Ez egy fejlesztő mérőszám, nem pedig szabványosított vagy klinikai értékelés.",
+    "domains": {
+      "rot": "Mentális forgatás",
+      "net": "Kockahajtogatás",
+      "paper": "Papírhajtogatás",
+      "view": "Nézőpontok"
+    },
+    "tips": {
+      "rot": "A mentális forgatás fejlesztéséhez válassz ki egy jellegzetes részt a tárgyon, és csak azt kövesd, ahogy fordul.",
+      "net": "A kockahálók esetében először keresd meg az egymással szemközti lapokat: ezeket egy négyzet választja el egymástól egy egyenes vonalban, és sosem láthatók egyszerre.",
+      "paper": "Papírhajtogatásnál hajtsd ki a papírt lépésről lépésre, és először az utolsó hajtás mentén tükrözd a lyukakat.",
+      "view": "Nézőpontoknál képzeld el, hogy ott állsz, ahol a nyíl kezdődik, és csak a legmagasabb oszlopot számold meg minden sorban."
+    },
+    "skip": "Kihagyás",
+    "next": "Következő",
+    "finish": "Eredmény megtekintése",
+    "timeout": "Lejárt az idő. Íme az eredményed a megválaszolt kérdések alapján.",
+    "yourScore": "Térbeli pontszámod",
+    "levels": [
+      {
+        "label": "Kivételes",
+        "text": "Könnyedén forgatsz, hajtogatsz és váltasz nézőpontot."
+      },
+      {
+        "label": "Erős",
+        "text": "Térbeli készségeid jóval az alapok felett vannak. A következő lépés a legnehezebb forgatások elsajátítása."
+      },
+      {
+        "label": "Megbízható",
+        "text": "A legtöbb feladattal megbirkózol. A forgatások és hálók rendszeres gyakorlása gyorsan előrébb visz."
+      },
+      {
+        "label": "Fejlődő",
+        "text": "A térbeli gondolkodás gyakorlással gyorsan javul. Kezdd a nézőpont- és papírhajtogatási feladatokkal."
+      }
+    ],
+    "correct": "Helyes válaszok",
+    "time": "Idő",
+    "strongest": "Legerősebb készség",
+    "profile": "Profilod",
+    "review": "Válaszok áttekintése",
+    "answer": "Válasz",
+    "skipped": "kihagyva",
+    "again": "Újra"
+  },
+  "q": [
+    {
+      "q": "A zöld nyíl azt mutatja, honnan nézel. Melyik opció a nézet arról az oldalról?",
+      "why": "Arról az oldalról minden kockasorban a legmagasabb oszlopot látod. Balról jobbra haladva a magasságok: 1, 1, 2."
+    },
+    {
+      "q": "A papírt az ábrán látható módon hajtottuk össze, majd az összes rétegen átlyukasztottuk. Hogyan néz ki kihajtogatva?",
+      "why": "A kihajtogatás minden lyukat tükröz az egyes hajtásvonalak mentén, így a papíron végül 2 lyuk lesz, szimmetrikusan elhelyezve a hajtásokhoz képest."
+    },
+    {
+      "q": "Melyik opció ugyanaz az objektum, mint a bemutatott, csak elforgatva a térben?",
+      "why": "Ez az opció ugyanaz az objektum elforgatva. A másik három a tükörképe: semmilyen forgatással nem hozhatók az eredetivel megegyező állásba."
+    },
+    {
+      "q": "Melyik kocka hajtható össze ebből a hálóból?",
+      "why": "Amikor a hálót összehajtjuk, a gyűrű kerülhet felülre, a lila oldal balra, a pont pedig jobbra. A gyűrű és a rózsaszín oldal egymással szemben lévő lapok, így sosem látszanak egyszerre; a többi hibás opció tükrözött sorrendben mutatja az oldalakat."
+    },
+    {
+      "q": "A zöld nyíl mutatja, honnan nézel rá. Melyik opció mutatja a nézetet arról az oldalról?",
+      "why": "Arról az oldalról a kockák minden sorában a legmagasabb oszlopot látod. Balról jobbra olvasva a magasságok: 3, 2, 1."
+    },
+    {
+      "q": "A papírt az ábrán látható módon összehajtjuk, majd kilyukasztjuk az összes rétegen keresztül. Hogyan néz ki kihajtva?",
+      "why": "A kihajtás minden lyukat tükröz az egyes hajtásvonalak mentén, így a papíron végül 4 lyuk lesz, szimmetrikusan elhelyezve a hajtások körül."
+    },
+    {
+      "q": "Melyik opció ugyanaz az objektum, mint a bemutatott, csak elforgatva a térben?",
+      "why": "Ez az opció ugyanaz az objektum elforgatva. A másik három a tükörképe: semmilyen forgatással nem hozhatók az eredetivel megegyező állásba."
+    },
+    {
+      "q": "Melyik kocka hajtható össze ebből a hálóból?",
+      "why": "Amikor a hálót összehajtjuk, a rózsaszín oldal kerülhet felülre, a négy pont balra, a lila oldal pedig jobbra. A rózsaszín oldal és a pont egymással szemben lévő lapok, így sosem látszanak egyszerre; a többi hibás opció tükrözött sorrendben mutatja az oldalakat."
+    },
+    {
+      "q": "A zöld nyíl mutatja, honnan nézel rá. Melyik opció mutatja a nézetet arról az oldalról?",
+      "why": "Arról az oldalról a kockák minden sorában a legmagasabb oszlopot látod. Balról jobbra olvasva a magasságok: 2, 2, 3."
+    },
+    {
+      "q": "Melyik opció ugyanaz az objektum, mint a bemutatott, csak elforgatva a térben?",
+      "why": "Ez az opció ugyanaz az objektum elforgatva. A másik három a tükörképe: semmilyen forgatással nem hozhatók az eredetivel megegyező állásba."
+    },
+    {
+      "q": "Melyik kocka hajtható össze ebből a hálóból?",
+      "why": "Amikor a hálót összehajtjuk, a menta színű oldal kerülhet felülre, a rózsaszín oldal balra, a gyűrű pedig jobbra. A gyűrű és a négy pont egymással szemben lévő lapok, így sosem látszanak egyszerre; a többi hibás opció tükrözött sorrendben mutatja az oldalakat."
+    },
+    {
+      "q": "A papírt az ábrán látható módon összehajtjuk, majd kilyukasztjuk az összes rétegen keresztül. Hogyan néz ki kihajtva?",
+      "why": "A kihajtás minden lyukat tükröz az egyes hajtásvonalak mentén, így a papíron végül 8 lyuk lesz, szimmetrikusan elhelyezve a hajtások körül."
+    },
+    {
+      "q": "Melyik opció ugyanaz az objektum, mint a bemutatott, csak elforgatva a térben?",
+      "why": "Ez az opció ugyanaz az objektum elforgatva. A másik három a tükörképe: semmilyen forgatással nem hozhatók az eredetivel megegyező állásba."
+    },
+    {
+      "q": "Melyik kocka hajtható össze ebből a hálóból?",
+      "why": "Amikor a hálót összehajtjuk, a lila oldal kerülhet felülre, a négy pont balra, a gyűrű pedig jobbra. A rózsaszín oldal és a gyűrű egymással szemben lévő lapok, így sosem látszanak egyszerre; a többi hibás opció tükrözött sorrendben mutatja az oldalakat."
+    }
+  ]
+}

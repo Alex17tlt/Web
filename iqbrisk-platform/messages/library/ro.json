@@ -1,0 +1,71 @@
+{
+  "games": {
+    "title": "Jocuri pentru creier",
+    "subtitle": "Exerciții zilnice scurte pentru concentrare și memorie. Cele mai bune rezultate sunt salvate.",
+    "play": "Joacă",
+    "back": "Toate jocurile",
+    "best": "Cel mai bun: {score}",
+    "noBest": "Nejucat încă",
+    "start": "Start",
+    "again": "Joacă din nou",
+    "level": "Nivel",
+    "time": "Timp",
+    "mistakes": "Greșeli",
+    "newBest": "Nou record personal!",
+    "yourBest": "Record personal: {score}",
+    "recent": "Rezultate recente",
+    "noRecent": "Rezultatele tale vor apărea aici.",
+    "schulte": {
+      "name": "Tabelul Schulte",
+      "description": "Găsește numerele în ordine cât mai rapid. Antrenează concentrarea și scanarea vizuală.",
+      "instructions": "Apasă pe numerele de la 1 la {max} în ordine. Încearcă să îți menții privirea în centrul grilei.",
+      "levelLabel": "{size} × {size}",
+      "next": "Găsește",
+      "done": "Finalizat în {time} cu {mistakes, plural, =0 {nicio greșeală} one {# greșeală} few {# greșeli} many {# greșeli} other {# greșeli}}."
+    },
+    "nback": {
+      "name": "N-back",
+      "description": "Reține literele pe măsură ce apar. Antrenează memoria de lucru.",
+      "instructions": "Literele apar una câte una. Apasă „Potrivire” (sau bara de spațiu) când litera este aceeași cu {n, plural, one {cea de dinainte} other {cea de acum # pași}}.",
+      "levelLabel": "{n}-back",
+      "match": "Potrivire",
+      "trial": "Litera {current} din {total}",
+      "done": "Acuratețe {accuracy}: {hits} reușite, {misses} ratate, {falseAlarms} alarme false."
+    }
+  },
+  "courses": {
+    "title": "Cursuri",
+    "subtitle": "Lecții scurte și practice pentru a înțelege și a-ți antrena modul de gândire.",
+    "soon": "Primele noastre cursuri sunt în pregătire și vor apărea aici în curând.",
+    "cta": "Între timp, antrenează-te cu jocurile pentru creier",
+    "open": "Deschide",
+    "lessons": "{n, plural, one {# lecție} other {# lecții}}",
+    "beyondIq": {
+      "name": "Dincolo de IQ: Profilul tău de gândire",
+      "description": "Șapte lecții despre cum gândești: personalitate, emoții, raționament și decizii. Profilul tău se conturează în ultima lecție."
+    },
+    "sharpMind": {
+      "name": "Fundamentele minții agere",
+      "description": "Șase lecții de antrenament practic pentru memorie, logică și concentrare, cu un exercițiu în fiecare lecție."
+    }
+  },
+  "tests": {
+    "title": "Teste",
+    "subtitle": "Mai multe teste pentru a explora diferite laturi ale gândirii tale.",
+    "open": "Deschide",
+    "meta": "{questions} întrebări · {minutes} min",
+    "quickIq": {
+      "name": "Test IQ rapid",
+      "description": "Cincisprezece întrebări despre tipare, logică, numere, cuvinte și forme. O estimare scurtă a nivelului tău și a punctelor tale forte."
+    },
+    "spatial": {
+      "name": "Test de gândire spațială",
+      "description": "Rotește obiecte în minte, pliază cuburi și hârtie și vizualizează structuri din unghiuri diferite."
+    }
+  },
+  "legal": {
+    "terms": "Termeni și condiții",
+    "privacy": "Politica de confidențialitate",
+    "refund": "Politica de rambursare"
+  }
+}

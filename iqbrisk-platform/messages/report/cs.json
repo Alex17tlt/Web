@@ -1,0 +1,114 @@
+{
+  "report": {
+    "title": "Kognitivní zpráva",
+    "preparedFor": "Připraveno pro",
+    "date": "Datum testu",
+    "id": "ID certifikátu",
+    "page": "Strana {current} z {total}",
+    "summary": {
+      "title": "Váš výsledek v kostce",
+      "score": "Skóre typu IQ",
+      "percentile": "Dosáhl jsi lepšího výsledku než přibližně {percentile} % lidí v referenční skupině.",
+      "above": "{points} bodů nad průměrem 100",
+      "below": "{points} bodů pod průměrem 100",
+      "average": "Přesně na průměru 100"
+    },
+    "bands": {
+      "b1": {
+        "label": "Podprůměrné",
+        "text": "Tvé skóre je pod průměrným rozmezím. Krátké online testy jsou citlivé na únavu, vyrušování a neznámé typy otázek, proto to ber jako výchozí bod: cílený trénink často přináší jasné pokroky."
+      },
+      "b2": {
+        "label": "Podprůměr",
+        "text": "Tvé skóre je v širokém průměrném rozmezí, mírně pod středem. Většina lidí se pohybuje v tomto rozmezí a cílený trénink v tvých slabších oblastech tě může znatelně posunout výš."
+      },
+      "b3": {
+        "label": "Nadprůměr",
+        "text": "Tvé skóre je v širokém průměrném rozmezí, na úrovni nebo nad středem. Většinu každodenních úkolů zvládáš s lehkostí a máš solidní základ, na kterém můžeš stavět."
+      },
+      "b4": {
+        "label": "Nadprůměrné",
+        "text": "Tvé skóre je jasně nadprůměrné. Rozpoznáváš vzorce a řešíš neznámé problémy rychleji než většina lidí."
+      },
+      "b5": {
+        "label": "Velmi vysoké",
+        "text": "Tvé skóre je ve velmi vysokém rozmezí, kterého dosahuje jen malá část testovaných. Kombinuješ rychlé rozpoznávání vzorců se silným úsudkem."
+      }
+    },
+    "curve": {
+      "title": "Kde se nacházíš",
+      "you": "Ty",
+      "caption": "Skóre typu IQ sleduje Gaussovu křivku s průměrem 100. Přibližně dvě třetiny lidí dosahují skóre mezi 85 a 115."
+    },
+    "profile": {
+      "title": "Tvůj kognitivní profil",
+      "intro": "Tvé odpovědi byly rozděleny do pěti oblastí myšlení. Každá oblast je hodnocena od 35 do 99.",
+      "strengths": "Tvé nejsilnější oblasti",
+      "focus": "Největší prostor pro růst"
+    },
+    "levels": {
+      "strength": "Tvá síla",
+      "solid": "Solidní",
+      "grow": "Prostor pro růst"
+    },
+    "details": {
+      "title": "Oblast po oblasti",
+      "about": "Co to měří",
+      "result": "Co znamená tvůj výsledek",
+      "tips": "Jak to trénovat"
+    },
+    "domain": {
+      "reasoning": {
+        "about": "Řešení problémů krok za krokem: číselné řady, logické hádanky a pozorné čtení.",
+        "strength": "Rychle odhalíš pravidlo za problémem a málokdy naletíš na chytáky.",
+        "solid": "Většinu logických problémů řešíš spolehlivě; ty nejtěžší vícekrokové ti zaberou více času.",
+        "grow": "Vícekrokové problémy jsou místem, kde ztrácíš nejvíce bodů. Zpomalení a kontrola každého kroku pomáhá.",
+        "tip1": "Vyřeš každý den jednu číselnou řadu nebo logickou hádanku a řekni pravidlo nahlas.",
+        "tip2": "Před odpovědí si otázku jednou znovu přečti: mnoho chyb pramení z povrchního čtení."
+      },
+      "memory": {
+        "about": "Udržení informací v mysli po krátkou dobu: číslice, slova a tvary v pořadí.",
+        "strength": "Udržíš v mysli několik položek najednou a přesně si je vybavíš.",
+        "solid": "Krátké sekvence si pamatuješ dobře; ty delší ti začínají unikat.",
+        "grow": "Udržení několika položek najednou je pro tebe právě teď výzvou, a to je velmi dobře trénovatelné.",
+        "tip1": "Hraj hru N-back několik minut každý den.",
+        "tip2": "Seskupuj číslice do bloků (např. 43 82 76) místo toho, abys je držel v paměti po jedné."
+      },
+      "attention": {
+        "about": "Všímání si detailů a přesné počítání, když se o tvou pozornost pere mnoho podobných věcí.",
+        "strength": "Soustředíš se na detaily a je těžké tě rozptýlit.",
+        "solid": "Většinu detailů zachytíš, ale na složitých obrázcích občas ztratíš bod.",
+        "grow": "V rušných a nepřehledných úkolech tvá pozornost klesá. Systematický přístup dělá velký rozdíl.",
+        "tip1": "Hraj Schulteho tabulku: trénuje stabilní a soustředěné skenování.",
+        "tip2": "Při počítání postupuj v pevném pořadí (zleva doprava, řádek po řádku) místo přeskakování."
+      },
+      "speed": {
+        "about": "Rychlost vizuálního zpracování: rychlé vyhledávání obrazců a čísel v rušném pozadí.",
+        "strength": "Tvary a čísla vyhledáš rychle, i na rušných obrázcích.",
+        "solid": "Většinu obrazců rozpoznáš běžným tempem.",
+        "grow": "Vyhledávání obrazců v rušných obrázcích ti trvá déle. (Některé z těchto úkolů používají barevné tečky, takže tvé výsledky může ovlivnit barvocit.)",
+        "tip1": "Krátké časované vizuální hádanky zbystří tvou rychlost skenování.",
+        "tip2": "Testy dělej, když jsi odpočatý: rychlost je oblast, kterou únava ovlivňuje nejvíce."
+      },
+      "flexibility": {
+        "about": "Hledání vzorců v tvarech a maticích a přepínání mezi různými pravidly.",
+        "strength": "Vidíš, jak se tvary mění v řádcích a sloupcích, a rychle se přizpůsobíš novým pravidlům.",
+        "solid": "Vyřešíš většinu úkolů s vzorci; kombinace dvou pravidel jsou těžší.",
+        "grow": "Vzorce s více než jedním pravidlem jsou pro tebe nejtěžší. Pomáhá kontrolovat řádky a sloupce odděleně.",
+        "tip1": "U maticových hádanek najdi nejdříve pravidlo pro řádky a poté pro sloupce.",
+        "tip2": "Zkus hádanky s neznámými pravidly: rozmanitost trénuje flexibilní myšlení."
+      }
+    },
+    "read": {
+      "title": "Jak číst své skóre",
+      "p1": "Tvé IQ skóre porovnává tvé odpovědi s referenční skupinou. Stupnice je nastavena tak, že průměr je 100 a směrodatná odchylka je 15.",
+      "p2": "Percentil ukazuje podíl lidí v referenční skupině, kteří dosáhli nižšího skóre než ty. Percentil 75 znamená, že jsi dosáhl lepšího výsledku než přibližně 75 ze 100 lidí.",
+      "p3": "Každý krátký test má určitou odchylku. Spánek, stres, rozptýlení a tvé zařízení mohou výsledek ovlivnit o několik bodů, takže jedno skóre je pouze odhad, nikoliv konečný fakt.",
+      "bands": "Rozmezí skóre"
+    },
+    "disclaimer": {
+      "title": "Důležité",
+      "text": "Tato zpráva slouží pouze pro vzdělávací účely a sebepoznání. Nejedná se o lékařské, psychologické ani diagnostické hodnocení a nesmí být použita pro klinická, vzdělávací nebo pracovní rozhodnutí."
+    }
+  }
+}

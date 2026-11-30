@@ -1,0 +1,119 @@
+{
+  "ui": {
+    "tag": "Romforståelse · 14 minutter",
+    "title": "Test i romlig <em>tenkning</em>",
+    "sub": "Roter objekter i tankene, brett kuber og papir, og se for deg strukturer fra andre vinkler. Få din skåre i romforståelse og en profil på tvers av fire ferdigheter.",
+    "questions": "spørsmål",
+    "minutes": "minutter",
+    "areas": "ferdighetsområder",
+    "start": "Start testen",
+    "rules": [
+      "Spørsmålene blir vanskeligere underveis.",
+      "Løs oppgavene i hodet, uten papirmodeller.",
+      "Du kan hoppe over et spørsmål, men du kan ikke gå tilbake.",
+      "Når tiden er ute, avsluttes testen."
+    ],
+    "disclaimer": "Din skåre i romforståelse viser andelen poeng du har oppnådd, der vanskeligere spørsmål teller mer. Dette er et treningsverktøy, ikke en standardisert eller klinisk vurdering.",
+    "domains": {
+      "rot": "Mental rotasjon",
+      "net": "Kubebretting",
+      "paper": "Papirbretting",
+      "view": "Synsvinkler"
+    },
+    "tips": {
+      "rot": "For å forbedre mental rotasjon, velg én distinkt del av objektet og følg kun den delen mens den roterer.",
+      "net": "For kubenett, finn først parene med motstående sider: de er separert av én firkant i en rett linje og kan aldri sees samtidig.",
+      "paper": "For papirbretting, brett ut ett steg av gangen og speil hullene over den siste bretten først.",
+      "view": "For synsvinkler, se for deg at du står der pilen starter og tell kun den høyeste kolonnen i hver linje."
+    },
+    "skip": "Hopp over",
+    "next": "Neste",
+    "finish": "Se mitt resultat",
+    "timeout": "Tiden er ute. Her er resultatet ditt for spørsmålene du besvarte.",
+    "yourScore": "Din skåre i romforståelse",
+    "levels": [
+      {
+        "label": "Eksepsjonell",
+        "text": "Du roterer, bretter og bytter synsvinkel med letthet."
+      },
+      {
+        "label": "Sterk",
+        "text": "Dine romlige ferdigheter er godt over gjennomsnittet. De vanskeligste rotasjonene er ditt neste steg."
+      },
+      {
+        "label": "Solid",
+        "text": "Du mestrer de fleste oppgaver. Regelmessig trening med rotasjoner og nett vil raskt løfte deg."
+      },
+      {
+        "label": "Under utvikling",
+        "text": "Romforståelse forbedres raskt med trening. Start med synsvinkel- og papiroppgavene."
+      }
+    ],
+    "correct": "Riktige svar",
+    "time": "Tid",
+    "strongest": "Sterkeste ferdighet",
+    "profile": "Din profil",
+    "review": "Gå gjennom svarene",
+    "answer": "Svar",
+    "skipped": "hoppet over",
+    "again": "Ta på nytt"
+  },
+  "q": [
+    {
+      "q": "Den grønne pilen viser hvor du ser fra. Hvilket alternativ er utsikten fra den siden?",
+      "why": "Fra den siden ser du den høyeste kolonnen i hver kuberekke. Lest fra venstre til høyre er høydene 1, 1, 2."
+    },
+    {
+      "q": "Papiret brettes som vist, og deretter stanses et hull gjennom alle lagene. Hvordan ser det ut når det brettes ut?",
+      "why": "Når du bretter ut, speiles hvert hull over hver brettelinje, slik at papiret ender opp med 2 hull plassert symmetrisk rundt brettene."
+    },
+    {
+      "q": "Hvilket alternativ er det samme objektet som det som vises, bare rotert i rommet?",
+      "why": "Dette alternativet er det samme objektet rotert. De tre andre er speilbilder av det: ingen rotasjon kan gjøre dem om til originalen."
+    },
+    {
+      "q": "Hvilken terning kan brettes fra dette mønsteret?",
+      "why": "Når mønsteret brettes, kan ringen sitte på toppen med den fiolette siden til venstre og prikken til høyre. Ringen og den rosa siden er motstående sider, så de er aldri synlige sammen; de andre feilaktige alternativene viser de riktige sidene i speilvendt rekkefølge."
+    },
+    {
+      "q": "Den grønne pilen viser hvor du ser fra. Hvilket alternativ er utsikten fra den siden?",
+      "why": "Fra den siden ser du den høyeste kolonnen i hver rad med terninger. Lest fra venstre til høyre er høydene 3, 2, 1."
+    },
+    {
+      "q": "Papiret brettes som vist, og deretter stanses et hull gjennom alle lagene. Hvordan ser det ut når det brettes ut?",
+      "why": "Utbretting speiler hvert hull over hver brettelinje, slik at papiret ender opp med 4 hull plassert symmetrisk rundt brettene."
+    },
+    {
+      "q": "Hvilket alternativ er det samme objektet som det som vises, bare rotert i rommet?",
+      "why": "Dette alternativet er det samme objektet rotert. De tre andre er speilbilder av det: ingen rotasjon kan gjøre dem om til originalen."
+    },
+    {
+      "q": "Hvilken terning kan brettes fra dette mønsteret?",
+      "why": "Når mønsteret brettes, kan den rosa siden sitte på toppen med de fire prikkene til venstre og den fiolette siden til høyre. Den rosa siden og prikken er motstående sider, så de er aldri synlige sammen; de andre feilaktige alternativene viser de riktige sidene i speilvendt rekkefølge."
+    },
+    {
+      "q": "Den grønne pilen viser hvor du ser fra. Hvilket alternativ er utsikten fra den siden?",
+      "why": "Fra den siden ser du den høyeste kolonnen i hver rad med terninger. Lest fra venstre til høyre er høydene 2, 2, 3."
+    },
+    {
+      "q": "Hvilket alternativ er det samme objektet som det som vises, bare rotert i rommet?",
+      "why": "Dette alternativet er det samme objektet rotert. De tre andre er speilbilder av det: ingen rotasjon kan gjøre dem om til originalen."
+    },
+    {
+      "q": "Hvilken terning kan brettes fra dette mønsteret?",
+      "why": "Når mønsteret brettes, kan den mintfargede siden sitte på toppen med den rosa siden til venstre og ringen til høyre. Ringen og de fire prikkene er motstående sider, så de er aldri synlige sammen; de andre feilaktige alternativene viser de riktige sidene i speilvendt rekkefølge."
+    },
+    {
+      "q": "Papiret brettes som vist, og deretter stanses et hull gjennom alle lagene. Hvordan ser det ut når det brettes ut?",
+      "why": "Utbretting speiler hvert hull over hver brettelinje, slik at papiret ender opp med 8 hull plassert symmetrisk rundt brettene."
+    },
+    {
+      "q": "Hvilket alternativ er det samme objektet som det som vises, bare rotert i rommet?",
+      "why": "Dette alternativet er det samme objektet rotert. De tre andre er speilbilder av det: ingen rotasjon kan gjøre dem om til originalen."
+    },
+    {
+      "q": "Hvilken terning kan brettes fra dette mønsteret?",
+      "why": "Når mønsteret brettes, kan den fiolette siden sitte på toppen med de fire prikkene til venstre og ringen til høyre. Den rosa siden og ringen er motstående sider, så de er aldri synlige sammen; de andre feilaktige alternativene viser de riktige sidene i speilvendt rekkefølge."
+    }
+  ]
+}

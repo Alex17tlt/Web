@@ -1,0 +1,114 @@
+{
+  "report": {
+    "title": "Kognitiv rapport",
+    "preparedFor": "Udarbejdet til",
+    "date": "Testdato",
+    "id": "Certifikat-ID",
+    "page": "Side {current} af {total}",
+    "summary": {
+      "title": "Dit resultat i korte træk",
+      "score": "IQ-score",
+      "percentile": "Du scorede højere end ca. {percentile}% af personerne i referencegruppen.",
+      "above": "{points} point over gennemsnittet på 100",
+      "below": "{points} point under gennemsnittet på 100",
+      "average": "Præcis på gennemsnittet på 100"
+    },
+    "bands": {
+      "b1": {
+        "label": "Under gennemsnittet",
+        "text": "Din score er under gennemsnittet. Korte onlinetests er følsomme over for træthed, distraktioner og ukendte spørgsmålstyper, så betragt det som et udgangspunkt: fokuseret træning giver ofte tydelige fremskridt."
+      },
+      "b2": {
+        "label": "Lavere gennemsnit",
+        "text": "Din score ligger inden for det brede gennemsnitsområde, en smule under midtpunktet. De fleste scorer i dette område, og målrettet træning af dine svage punkter kan løfte dig mærkbart."
+      },
+      "b3": {
+        "label": "Højere gennemsnit",
+        "text": "Din score ligger inden for det brede gennemsnitsområde, på eller over midtpunktet. Du håndterer de fleste dagligdags ræsonnementer med lethed og har et solidt fundament at bygge videre på."
+      },
+      "b4": {
+        "label": "Over gennemsnittet",
+        "text": "Din score er klart over gennemsnittet. Du genkender mønstre og løser ukendte problemer hurtigere end de fleste."
+      },
+      "b5": {
+        "label": "Meget høj",
+        "text": "Din score ligger i den meget høje ende, som kun en lille andel af testtagerne når. Du kombinerer hurtig mønstergenkendelse med stærk logisk sans."
+      }
+    },
+    "curve": {
+      "title": "Hvor du står",
+      "you": "Dig",
+      "caption": "IQ-scores følger en klokkekurve med et gennemsnit på 100. Omkring to tredjedele af befolkningen scorer mellem 85 og 115."
+    },
+    "profile": {
+      "title": "Din kognitive profil",
+      "intro": "Dine svar blev grupperet i fem tænkeområder. Hvert område scores fra 35 til 99.",
+      "strengths": "Dine stærkeste områder",
+      "focus": "Størst potentiale"
+    },
+    "levels": {
+      "strength": "Din styrke",
+      "solid": "Solid",
+      "grow": "Plads til vækst"
+    },
+    "details": {
+      "title": "Område for område",
+      "about": "Hvad det måler",
+      "result": "Hvad dit resultat betyder",
+      "tips": "Sådan træner du det"
+    },
+    "domain": {
+      "reasoning": {
+        "about": "Problemløsning trin for trin: talserier, logiske gåder og grundig læsning.",
+        "strength": "Du spotter hurtigt reglen bag et problem og falder sjældent i fælder.",
+        "solid": "Du løser de fleste logiske problemer pålideligt; de sværeste opgaver i flere trin tager længere tid.",
+        "grow": "Opgaver med flere trin er der, hvor du mister flest point. Det hjælper at sætte farten ned og tjekke hvert trin.",
+        "tip1": "Løs én talserie eller logisk gåde om dagen og sig reglen højt.",
+        "tip2": "Læs spørgsmålet igennem én gang, før du svarer: mange fejl skyldes overfladisk læsning."
+      },
+      "memory": {
+        "about": "At holde information i hukommelsen i kort tid: tal, ord og figurer i rækkefølge.",
+        "strength": "Du holder styr på flere elementer ad gangen og husker dem præcist.",
+        "solid": "Du husker korte sekvenser godt; længere sekvenser begynder at smutte.",
+        "grow": "At holde styr på flere elementer ad gangen er udfordrende for dig lige nu, og dette kan trænes meget effektivt.",
+        "tip1": "Spil N-back-spillet et par minutter hver dag.",
+        "tip2": "Gruppér cifre i bidder (f.eks. 43 82 76) i stedet for at huske dem ét efter ét."
+      },
+      "attention": {
+        "about": "At lægge mærke til detaljer og tælle præcist, når mange lignende ting kæmper om din opmærksomhed.",
+        "strength": "Du forbliver fokuseret på detaljer og er svær at distrahere.",
+        "solid": "Du fanger de fleste detaljer, men travle billeder koster dig nogle gange et point.",
+        "grow": "Travle, rodede opgaver er der, hvor dit fokus svigter. At arbejde systematisk gør en stor forskel.",
+        "tip1": "Spil Schulte-tavlen: den træner stabil, fokuseret scanning.",
+        "tip2": "Når du tæller, så gå frem i en fast rækkefølge (venstre mod højre, række for række) i stedet for at springe rundt."
+      },
+      "speed": {
+        "about": "Visuel behandlingshastighed: at finde figurer og tal i en travl baggrund hurtigt.",
+        "strength": "Du finder hurtigt former og tal, selv i travle billeder.",
+        "solid": "Du genkender de fleste figurer i et normalt tempo.",
+        "grow": "Det tager dig længere tid at finde figurer i travle billeder. (Nogle af disse opgaver bruger farvede prikker, så farvesyn kan påvirke denne score.)",
+        "tip1": "Korte, tidsindstillede visuelle gåder skærper din scanningshastighed.",
+        "tip2": "Tag tests, når du er udhvilet: hastighed er det område, der påvirkes mest af træthed."
+      },
+      "flexibility": {
+        "about": "At finde mønsteret i former og matricer, og skifte mellem forskellige regler.",
+        "strength": "Du ser, hvordan former ændrer sig på tværs af rækker og kolonner, og tilpasser dig hurtigt nye regler.",
+        "solid": "Du løser de fleste mønsteropgaver; kombinationer af to regler er sværere.",
+        "grow": "Mønstre med mere end én regel er der, hvor du kæmper mest. Det hjælper at tjekke rækker og kolonner separat.",
+        "tip1": "For matrix-gåder, find reglen for rækkerne først, derefter for kolonnerne.",
+        "tip2": "Prøv gåder med ukendte regler: variation træner fleksibel tænkning."
+      }
+    },
+    "read": {
+      "title": "Sådan læser du din score",
+      "p1": "Din IQ-score sammenligner dine svar med en referencegruppe. Skalaen er sat således, at gennemsnittet er 100 og standardafvigelsen er 15.",
+      "p2": "Percentilen viser andelen af mennesker i referencegruppen, der scorede lavere end dig. En percentil på 75 betyder, at du scorede højere end ca. 75 ud af 100 mennesker.",
+      "p3": "Hver kort test har en fejlmargin. Søvn, stress, distraktioner og din enhed kan flytte dit resultat med flere point, så en enkelt score er et estimat, ikke en fast kendsgerning.",
+      "bands": "Scoreintervaller"
+    },
+    "disclaimer": {
+      "title": "Vigtigt",
+      "text": "Denne rapport er kun til uddannelsesmæssige formål og selvindsigt. Det er ikke en medicinsk, psykologisk eller diagnostisk vurdering og må ikke bruges til kliniske, uddannelsesmæssige eller ansættelsesmæssige beslutninger."
+    }
+  }
+}

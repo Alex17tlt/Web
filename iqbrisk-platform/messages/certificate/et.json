@@ -1,0 +1,45 @@
+{
+  "certificate": {
+    "pdf": {
+      "title": "Sertifikaat",
+      "subtitle": "Kognitiivne hindamine",
+      "certifies": "Käesolevaga kinnitatakse, et",
+      "completed": "on läbinud IQBrisk kognitiivse hindamise ja saavutanud IQ-tüüpi tulemuse",
+      "percentile": "Hinnanguline protsentiil: {percentile}",
+      "date": "Kuupäev",
+      "id": "Sertifikaadi ID",
+      "verify": "Kontrolli aadressil"
+    },
+    "page": {
+      "eyebrow": "Sertifikaat",
+      "title": "Sinu sertifikaat",
+      "subtitle": "Laadi sertifikaat alla PDF-ina või jaga oma kinnitatud tulemust.",
+      "download": "Laadi alla PDF",
+      "viewPublic": "Vaata avalikku lehte",
+      "nameHint": "Nimi sertifikaadil: {name}.",
+      "editName": "Muuda seda oma kontol"
+    },
+    "verify": {
+      "verified": "Kinnitatud sertifikaat",
+      "body": "Läbis IQBrisk kognitiivse hindamise {date}.",
+      "score": "IQ-tüüpi tulemus",
+      "percentile": "Hinnanguline protsentiil: {percentile}",
+      "id": "Sertifikaadi ID: {code}",
+      "notFound": "Sertifikaati ei leitud",
+      "notFoundBody": "Me ei leidnud selle ID-ga sertifikaati. Palun kontrolli, kas sisestasid selle õigesti.",
+      "cta": "Tee IQBrisk test",
+      "metaTitle": "{name} sai IQBrisk testil tulemuse {iq}"
+    },
+    "og": {
+      "verified": "Kinnitatud tulemus",
+      "scored": "IQ-tüüpi tulemus on",
+      "percentile": "Hinnanguline protsentiil: {percentile}"
+    },
+    "account": {
+      "title": "Nimi sertifikaadil",
+      "hint": "Valikuline. Kuvatakse sertifikaadil ja selle avalikul kontrolllehel. Kui väli on tühi, kasutatakse sinu kasutajanime.",
+      "placeholder": "nt Anna Müller",
+      "error": "Sertifikaadil olev nimi peab olema 2–60 tähemärki pikk: tähed, tühikud, punktid, ülakomad või sidekriipsud."
+    }
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "report": {
+    "title": "Kognitiivinen raportti",
+    "preparedFor": "Laadittu henkilölle",
+    "date": "Testipäivä",
+    "id": "Todistuksen ID",
+    "page": "Sivu {current} / {total}",
+    "summary": {
+      "title": "Tuloksesi lyhyesti",
+      "score": "Älykkyysosamäärää vastaava tulos",
+      "percentile": "Sijoituit paremmin kuin noin {percentile}% vertailuryhmän ihmisistä.",
+      "above": "{points} pistettä keskiarvon 100 yläpuolella",
+      "below": "{points} pistettä keskiarvon 100 alapuolella",
+      "average": "Täsmälleen keskiarvossa 100"
+    },
+    "bands": {
+      "b1": {
+        "label": "Keskiarvon alapuolella",
+        "text": "Tuloksesi on keskiarvoa alhaisempi. Lyhyet verkkotestit ovat herkkiä väsymykselle, häiriötekijöille ja vieraille kysymystyypeille, joten pidä tätä lähtöpisteenä: keskittynyt harjoittelu tuo usein selkeitä tuloksia."
+      },
+      "b2": {
+        "label": "Keskitason alapuolella",
+        "text": "Tuloksesi on laajassa keskiarvossa, hieman keskitason alapuolella. Useimmat ihmiset sijoittuvat tälle välille, ja kohdennettu harjoittelu heikkouksissasi voi nostaa tulostasi huomattavasti."
+      },
+      "b3": {
+        "label": "Keskitason yläpuolella",
+        "text": "Tuloksesi on laajassa keskiarvossa, keskitasolla tai sen yläpuolella. Suoriudut useimmista arjen päättelytehtävistä helposti ja sinulla on vankka pohja, jota kehittää."
+      },
+      "b4": {
+        "label": "Keskiarvon yläpuolella",
+        "text": "Tuloksesi on selvästi keskiarvon yläpuolella. Tunnistat kaavoja ja ratkot vieraita ongelmia nopeammin kuin useimmat ihmiset."
+      },
+      "b5": {
+        "label": "Erittäin korkea",
+        "text": "Tuloksesi on erittäin korkealla tasolla, johon yltää vain pieni osa testaajista. Yhdistät nopean hahmontunnistuksen vahvaan päättelykykyyn."
+      }
+    },
+    "curve": {
+      "title": "Sijoittumisesi",
+      "you": "Sinä",
+      "caption": "Älykkyysosamäärää vastaavat tulokset noudattavat normaalijakaumaa, jonka keskiarvo on 100. Noin kaksi kolmasosaa ihmisistä saa tuloksen 85 ja 115 väliltä."
+    },
+    "profile": {
+      "title": "Kognitiivinen profiilisi",
+      "intro": "Vastauksesi ryhmiteltiin viiteen ajattelun osa-alueeseen. Jokainen alue pisteytetään välillä 35–99.",
+      "strengths": "Vahvimmat osa-alueesi",
+      "focus": "Eniten kehittämisen varaa"
+    },
+    "levels": {
+      "strength": "Vahvuutesi",
+      "solid": "Vahva",
+      "grow": "Kehitettävää"
+    },
+    "details": {
+      "title": "Osa-alueittain",
+      "about": "Mitä se mittaa",
+      "result": "Mitä tuloksesi tarkoittaa",
+      "tips": "Miten harjoittaa sitä"
+    },
+    "domain": {
+      "reasoning": {
+        "about": "Ongelmien ratkaiseminen vaiheittain: lukusarjat, logiikkapähkinät ja huolellinen lukeminen.",
+        "strength": "Havaitset ongelman taustalla olevan säännön nopeasti etkä mene helposti ansoihin.",
+        "solid": "Ratkaiset useimmat loogiset ongelmat luotettavasti; vaikeimmat monivaiheiset tehtävät vievät enemmän aikaa.",
+        "grow": "Monivaiheiset ongelmat ovat niitä, joissa menetät eniten pisteitä. Hidastaminen ja jokaisen vaiheen tarkistaminen auttaa.",
+        "tip1": "Ratkaise yksi lukusarja- tai logiikkatehtävä päivässä ja sano sääntö ääneen.",
+        "tip2": "Lue kysymys kertaalleen uudelleen ennen vastaamista: monet virheet johtuvat silmäilystä."
+      },
+      "memory": {
+        "about": "Tiedon pitäminen mielessä lyhyen aikaa: numerot, sanat ja muodot järjestyksessä.",
+        "strength": "Pidät useita asioita mielessäsi samanaikaisesti ja palautat ne tarkasti mieleesi.",
+        "solid": "Muistat lyhyet sarjat hyvin; pidemmät alkavat unohtua.",
+        "grow": "Usean asian pitäminen mielessä samanaikaisesti on sinulle tällä hetkellä haastavaa, ja tämä on erittäin hyvin harjoitettavissa oleva taito.",
+        "tip1": "Pelaa N-back-peliä muutama minuutti päivässä.",
+        "tip2": "Ryhmittele numerot osiin (esim. 43 82 76) sen sijaan, että muistaisit ne yksitellen."
+      },
+      "attention": {
+        "about": "Yksityiskohtien huomaaminen ja tarkka laskeminen, kun monet samankaltaiset asiat kilpailevat huomiostasi.",
+        "strength": "Pysyt keskittyneenä yksityiskohtiin, eikä sinua ole helppo häiritä.",
+        "solid": "Huomaat useimmat yksityiskohdat, mutta kiireiset kuvat maksavat sinulle toisinaan pisteen.",
+        "grow": "Kiireiset ja sekavat tehtävät ovat heikkoutesi. Järjestelmällinen työskentely auttaa huomattavasti.",
+        "tip1": "Pelaa Schulte-taulukkoa: se harjoittaa vakaata ja keskittynyttä skannausta.",
+        "tip2": "Kun lasket, etene kiinteässä järjestyksessä (vasemmalta oikealle, rivi riviltä) sen sijaan, että hyppisit ympäriinsä."
+      },
+      "speed": {
+        "about": "Visuaalinen prosessointinopeus: hahmojen ja numeroiden poimiminen kiireisestä taustasta nopeasti.",
+        "strength": "Poimit muodot ja numerot nopeasti, jopa kiireisissä kuvissa.",
+        "solid": "Tunnistat useimmat hahmot normaalilla tahdilla.",
+        "grow": "Hahmojen poimiminen kiireisistä kuvista vie sinulta kauemmin. (Jotkin näistä tehtävistä käyttävät värillisiä pisteitä, joten värinäkö voi vaikuttaa tähän tulokseen.)",
+        "tip1": "Lyhyet, ajastetut visuaaliset pulmat terävöittävät skannausnopeuttasi.",
+        "tip2": "Tee testejä levänneenä: väsymys vaikuttaa eniten juuri nopeuteen."
+      },
+      "flexibility": {
+        "about": "Kuvioiden ja matriisien hahmottaminen sekä vaihtelu eri sääntöjen välillä.",
+        "strength": "Näet, miten muodot muuttuvat riveillä ja sarakkeilla, ja sopeudut nopeasti uusiin sääntöihin.",
+        "solid": "Ratkaiset useimmat kuviotehtävät; kahden säännön yhdistelmät ovat vaikeampia.",
+        "grow": "Kuviot, joissa on useampi kuin yksi sääntö, ovat sinulle vaikeimpia. Rivien ja sarakkeiden tarkistaminen erikseen auttaa.",
+        "tip1": "Etsi matriisipulmissa ensin rivien sääntö ja sitten sarakkeiden sääntö.",
+        "tip2": "Kokeile pulmia, joissa on tuntemattomia sääntöjä: vaihtelu harjoittaa joustavaa ajattelua."
+      }
+    },
+    "read": {
+      "title": "Tuloksen tulkitseminen",
+      "p1": "IQ-tyylinen pistemääräsi vertaa vastauksiasi vertailuryhmään. Asteikko on asetettu siten, että keskiarvo on 100 ja keskihajonta 15.",
+      "p2": "Persentiili kertoo, kuinka suuri osa vertailuryhmästä sai sinua huonomman tuloksen. 75:n persentiili tarkoittaa, että sait paremman tuloksen kuin noin 75 ihmistä sadasta.",
+      "p3": "Jokaisessa lyhyessä testissä on virhemarginaali. Uni, stressi, häiriötekijät ja laitteesi voivat muuttaa tulostasi useilla pisteillä, joten yksittäinen tulos on arvio, ei lopullinen totuus.",
+      "bands": "Pistealueet"
+    },
+    "disclaimer": {
+      "title": "Tärkeää",
+      "text": "Tämä raportti on tarkoitettu vain koulutus- ja itsetuntemustarkoituksiin. Se ei ole lääketieteellinen, psykologinen tai diagnostinen arvio, eikä sitä saa käyttää kliinisiin, koulutuksellisiin tai työllistymiseen liittyviin päätöksiin."
+    }
+  }
+}

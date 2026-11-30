@@ -1,0 +1,42 @@
+{
+  "account": {
+    "title": "Cont",
+    "subtitle": "Gestionează-ți profilul, limba și abonamentul.",
+    "saved": "Modificări salvate.",
+    "errorUsername": "Numele de utilizator trebuie să aibă 2–24 de caractere: litere, cifre, spații, puncte, cratime sau linii de subliniere.",
+    "profile": {
+      "title": "Profil",
+      "avatar": "Alege pictograma",
+      "username": "Nume utilizator",
+      "save": "Salvează profilul"
+    },
+    "email": {
+      "title": "Adresă de e-mail",
+      "hint": "Acesta este e-mailul folosit la finalizarea comenzii. Pentru a-l schimba, contactează asistența."
+    },
+    "language": {
+      "title": "Limbă",
+      "save": "Salvează"
+    },
+    "membership": {
+      "title": "Abonament",
+      "plan": "Abonament IQBrisk",
+      "price": "{price} / lună",
+      "status": {
+        "trialing": "Perioadă de probă",
+        "active": "Activ",
+        "canceling": "Anulat",
+        "canceled": "Încheiat",
+        "past_due": "Problemă de plată"
+      },
+      "trialEnds": "Perioada de probă se încheie pe {date}. După aceea, abonamentul se reînnoiește la {price} pe lună.",
+      "renews": "Următoarea reînnoire pe {date}.",
+      "accessUntil": "Ai acces până pe {date}. Nu vei mai fi taxat."
+    },
+    "support": {
+      "title": "Asistență",
+      "body": "Ai întrebări despre rezultate, facturare sau acces? Suntem aici să te ajutăm.",
+      "cta": "Contactează asistența"
+    }
+  }
+}

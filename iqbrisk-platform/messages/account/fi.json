@@ -1,0 +1,42 @@
+{
+  "account": {
+    "title": "Tili",
+    "subtitle": "Hallitse profiiliasi, kieltä ja jäsenyyttäsi.",
+    "saved": "Muutokset tallennettu.",
+    "errorUsername": "Käyttäjänimen on oltava 2–24 merkkiä: kirjaimia, numeroita, välilyöntejä, pisteitä, viivoja tai alaviivoja.",
+    "profile": {
+      "title": "Profiili",
+      "avatar": "Valitse kuvakkeesi",
+      "username": "Käyttäjänimi",
+      "save": "Tallenna profiili"
+    },
+    "email": {
+      "title": "Sähköpostiosoite",
+      "hint": "Tämä on kassalla käyttämäsi sähköpostiosoite. Jos haluat muuttaa sitä, ota yhteyttä tukeen."
+    },
+    "language": {
+      "title": "Kieli",
+      "save": "Tallenna"
+    },
+    "membership": {
+      "title": "Jäsenyys",
+      "plan": "IQBrisk-jäsenyys",
+      "price": "{price} / kk",
+      "status": {
+        "trialing": "Kokeilujakso",
+        "active": "Aktiivinen",
+        "canceling": "Peruttu",
+        "canceled": "Päättynyt",
+        "past_due": "Maksuongelma"
+      },
+      "trialEnds": "Kokeilujaksosi päättyy {date}. Sen jälkeen jäsenyytesi uusiutuu hintaan {price} kuukaudessa.",
+      "renews": "Seuraava uusimispäivä {date}.",
+      "accessUntil": "Sinulla on pääsy {date} asti. Sinua ei veloiteta uudelleen."
+    },
+    "support": {
+      "title": "Tuki",
+      "body": "Kysyttävää tuloksistasi, laskutuksesta tai pääsystä palveluun? Autamme mielellämme.",
+      "cta": "Lähetä tukeen sähköpostia"
+    }
+  }
+}

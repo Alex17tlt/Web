@@ -1,0 +1,164 @@
+{
+  "common": {
+    "brand": "IQBrisk",
+    "support": "Pagalba",
+    "logout": "Atsijungti",
+    "cancelSubscription": "Atšaukti prenumeratą",
+    "disclaimer": "Skirta tik švietimo ir savęs pažinimo tikslais. Tai nėra medicininis, psichologinis ar diagnostinis vertinimas."
+  },
+  "nav": {
+    "dashboard": "Prietaisų skydelis",
+    "courses": "Kursai",
+    "tests": "Testai",
+    "games": "Žaidimai",
+    "account": "Paskyra"
+  },
+  "domains": {
+    "reasoning": "Logika",
+    "memory": "Atmintis",
+    "attention": "Dėmesys",
+    "speed": "Greitis",
+    "flexibility": "Lankstumas"
+  },
+  "login": {
+    "title": "Prisijunk prie IQBrisk",
+    "subtitle": "Įvesk el. pašto adresą, kurį naudojai pirkdamas, ir mes atsiųsime tau prisijungimo nuorodą.",
+    "emailLabel": "El. pašto adresas",
+    "submit": "Siųsti prisijungimo nuorodą",
+    "sent": "Jei šiuo el. paštu sukurta paskyra, prisijungimo nuoroda jau pakeliui. Patikrink savo pašto dėžutę.",
+    "expired": "Ši nuoroda nebegalioja arba yra netinkama. Žemiau paprašyk naujos.",
+    "pending": "Vis dar tikriname tavo mokėjimą. Prieigos nuoroda netrukus pasieks tavo el. paštą arba paprašyk jos žemiau."
+  },
+  "dashboard": {
+    "greeting": "Sveikas, {name}",
+    "yourScore": "Tavo IQ stiliaus įvertis",
+    "percentile": "Numatoma procentilė: {percentile}",
+    "takenOn": "Testas atliktas {date}",
+    "profileTitle": "Tavo kognityvinis profilis",
+    "viewCertificate": "Peržiūrėti sertifikatą",
+    "downloadReport": "Atsisiųsti Brain Booster Pack",
+    "unlockReport": "Įsigyti Brain Booster Pack",
+    "showResult": "Rodyti mano rezultatą",
+    "noResult": "Kol kas neradome tavo paskyroje atlikto testo.",
+    "purchaseError": "Nepavyko užbaigti mokėjimo. Prašome bandyti dar kartą.",
+    "reportReadyTitle": "Tavo Brain Booster Pack paruoštas",
+    "reportReadyBody": "Dėkojame, kad įsigijai Brain Booster Pack. Atsisiųsk jį čia.",
+    "reportReadyClose": "Uždaryti"
+  },
+  "result": {
+    "title": "Tavo rezultatas paruoštas",
+    "subtitle": "Tavo IQ stiliaus įvertis",
+    "percentile": "Numatoma procentilė: {percentile}",
+    "download": "Atsisiųsti sertifikatą",
+    "share": "Bendrinti rezultatą",
+    "copied": "Nuoroda nukopijuota!",
+    "shareText": "IQBrisk teste surinkau {iq}. Ar gali mane įveikti?",
+    "close": "Eiti į prietaisų skydelį",
+    "dismiss": "Uždaryti"
+  },
+  "upsell": {
+    "chip": "Vienkartinis pasiūlymas",
+    "title": "Brain Boost Pack",
+    "subtitle": "Mąstyk greičiau, įsimink daugiau.",
+    "promo": "<b>{code}</b> nuolaidos kodas pritaikytas: {pct}% nuolaida",
+    "benefits": {
+      "guide": "Memory Mastery: 66 puslapių gidas",
+      "workouts": "30 dienų po 10 minučių smegenų treniruočių",
+      "price": "Vienkartinė kaina: {price}"
+    },
+    "cards": [
+      "Memory Mastery",
+      "Kasdienės treniruotės",
+      "Logikos užduotys",
+      "Greitasis skaitymas",
+      "Galvosūkių knyga",
+      "Dėmesio planas"
+    ],
+    "buy": "Tęsti",
+    "skip": "Ne, ačiū",
+    "note": "Bakstelėk „Tęsti“, kad gautum tiesioginę prieigą. Tai vienkartinis mokėjimas, ne prenumerata.",
+    "close": "Uždaryti",
+    "error": "Nepavyko atlikti mokėjimo. Prašome bandyti dar kartą."
+  },
+  "ready": {
+    "title": "Viskas <em>paruošta!</em>",
+    "subtitle": "Tavo IQ ataskaita ir asmeninis planas jau laukia tavo IQBrisk paskyroje.",
+    "steps": {
+      "tap": "Bakstelėk mygtuką „Eiti į IQBrisk“",
+      "login": "Prisijunk su <b>{email}</b>",
+      "score": "Pamatyk savo IQ rezultatą ir pradėk treniruotis"
+    },
+    "open": "Eiti į IQBrisk",
+    "tip": "Patarimas: įsidėk svetainę į adresyną, kad galėtum grįžti prie treniruočių vienu bakstelėjimu.",
+    "help": "Reikia pagalbos? Rašyk mums"
+  },
+  "inactive": {
+    "title": "Tavo narystė neaktyvi",
+    "body": "Tavo prenumerata baigėsi, todėl prieiga prie platformos pristabdyta. Reikia pagalbos? Susisiek su mumis el. paštu {email}.",
+    "downloadReport": "Atsisiųsti Brain Booster Pack"
+  },
+  "email": {
+    "greeting": "Labas, {name},",
+    "footer": "Kyla klausimų? Susisiek su mumis el. paštu {email}.",
+    "cardFallback": "Kortelė",
+    "welcome": {
+      "subject": "Tavo IQBrisk rezultatai paruošti",
+      "preheader": "Pamatyk savo IQ rezultatą, gauk sertifikatą ir pradėk asmeninį treniruočių planą.",
+      "greeting": "Labas,",
+      "intro": "Baigei IQ testą. Dabar pamatyk, kaip tau sekėsi, ir išnaudok savo rezultatus. Visi tavo rezultatai, asmeninis IQ sertifikatas ir smegenų treniruočių planas jau paruošti tavo IQBrisk paskyroje.",
+      "cta": "Peržiūrėti mano IQ rezultatus",
+      "planLead": "Su savo IQBrisk planu gali:",
+      "benefits": {
+        "resultsTitle": "Išnagrinėk savo rezultatus.",
+        "results": "Peržiūrėk visus IQ testo rezultatus ir gauk prieigą prie asmeninio sertifikato.",
+        "practiceTitle": "Kasdien lavink vis kitą įgūdį.",
+        "practice": "Žaisk trumpus žaidimus, kurie lavina tavo atmintį, logiką ir dėmesį.",
+        "progressTitle": "Stebėk savo pažangą.",
+        "progress": "Sek savo žaidimų rezultatus laikui bėgant ir matyk, kuriose užduotyse tobulėji."
+      },
+      "nudge": "Turi 10 minučių šiandien? Išbandyk savo pirmąją treniruotę ir nustatyk pradinį lygį, su kuriuo galėsi lyginti būsimus rezultatus.",
+      "summaryTitle": "Užsakymo santrauka",
+      "trial": "Bandomasis laikotarpis",
+      "trialValue": "{days} d.",
+      "paidToday": "Sumokėta šiandien",
+      "method": "Mokėjimo būdas",
+      "invoice": "Sąskaitos faktūros Nr.",
+      "renewal": "Tavo prenumerata bus automatiškai pratęsta už {price} kas {period}, pradedant {date}. Gali tvarkyti arba atšaukti prenumeratą savo IQBrisk paskyroje iki tos datos, kad išvengtum pratęsimo mokesčio.",
+      "period": "mėnesį",
+      "questions": "Jei turi klausimų apie savo rezultatus, planą ar atsiskaitymą, rašyk mums el. paštu {email}.",
+      "signoff": "Iki pasimatymo treniruotėse,",
+      "team": "IQBrisk komanda"
+    },
+    "pack": {
+      "subject": "Tavo IQBrisk „Brain Boost Pack“ paruoštas",
+      "preheader": "Išnagrinėk savo kognityvinius gebėjimus, atsisiųsk IQ sertifikatą ir gauk išankstinę prieigą prie naujų žaidimų.",
+      "greeting": "Labas,",
+      "intro": "Tavo IQBrisk „Brain Boost Pack“ aktyvuotas. Iš arčiau susipažink su įgūdžiais, kurie lėmė tavo IQ rezultatą, ir išbandyk naujus iššūkius, kai jie taps prieinami.",
+      "benefits": {
+        "analysisTitle": "Išsami analizės ataskaita.",
+        "analysis": "Sužinok, kaip tau sekėsi lavinti kognityvinius įgūdžius ir kur tavo rezultatai patys aukščiausi.",
+        "certificateTitle": "Personalizuotas IQ sertifikatas.",
+        "certificate": "Atsisiųsk sertifikatą su savo vardu, kad galėtum jį pasilikti arba pasidalinti.",
+        "gamesTitle": "Išankstinė prieiga prie naujų žaidimų.",
+        "games": "Būk vienas pirmųjų, išbandančių naujus IQBrisk iššūkius."
+      },
+      "cta": "Peržiūrėti mano IQ ataskaitą",
+      "receiptTitle": "Tavo kvitas",
+      "purchase": "Pirkimas",
+      "item": "IQBrisk „Brain Boost Pack“",
+      "amount": "Sumokėta suma",
+      "date": "Mokėjimo data",
+      "method": "Mokėjimo būdas",
+      "invoice": "Sąskaitos faktūros Nr.",
+      "note": "„Brain Boost Pack“ yra vienkartinis pirkinys be automatinio pratęsimo. Mokėjimas tavo išraše bus rodomas kaip {descriptor}.",
+      "signoff": "Ačiū,",
+      "team": "IQBrisk komanda"
+    },
+    "login": {
+      "subject": "Tavo IQBrisk prisijungimo nuoroda",
+      "intro": "Spustelėk žemiau esantį mygtuką, kad prisijungtum. Ši nuoroda galioja 1 valandą.",
+      "cta": "Prisijungti",
+      "ignore": "Jei neprašei šio el. laiško, gali jį saugiai ignoruoti."
+    }
+  }
+}

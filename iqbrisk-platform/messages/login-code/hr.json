@@ -1,0 +1,21 @@
+{
+  "loginCode": {
+    "title": "Provjeri svoju pristiglu poštu",
+    "existing": "Ovaj test ili adresa e-pošte već su povezani s IQBrisk članstvom. Prijavi se u nastavku kako bi vidio svoje rezultate.",
+    "subtitle": "Ako postoji račun za {email}, poslali smo ti šesteroznamenkasti kod i poveznicu za prijavu. Unesi kod u nastavku ili klikni na poveznicu u e-poruci.",
+    "codeLabel": "Šesteroznamenkasti kod",
+    "submit": "Prijavi se",
+    "invalid": "Taj kod je pogrešan ili je istekao. Provjeri najnoviju e-poruku ili zatraži novi kod.",
+    "resent": "Poslali smo ti novi kod.",
+    "resend": "Pošalji novi kod",
+    "changeEmail": "Koristi drugu adresu e-pošte",
+    "email": {
+      "subject": "{code} je tvoj IQBrisk kod za prijavu",
+      "intro": "Koristi ovaj kod za prijavu u IQBrisk:",
+      "codeNote": "Kod istječe za {minutes} minuta. Nikada ga ne dijeli ni s kim.",
+      "linkIntro": "Ili se prijavi jednim klikom. Ova poveznica vrijedi 1 sat:",
+      "cta": "Prijavi se",
+      "ignore": "Ako nisi zatražio ovu e-poruku, možeš je slobodno zanemariti."
+    }
+  }
+}

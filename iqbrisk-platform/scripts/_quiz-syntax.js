@@ -44,7 +44,7 @@ let S = [];
 let QUIZ = [];
 
 /* ===== STATE ===== */
-const st = {ans:{}, times:{}, startedAt:'', prof:{}, email:'', timerEnd:0, utm:null};
+const st = {ans:{}, times:{}, startedAt:'', prof:{}, email:'', timerEnd:0, utm:null, flow:'default'};
 try{Object.assign(st, JSON.parse(localStorage.getItem('iqb')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('iqb',JSON.stringify(st))}catch(e){}};
 
@@ -383,7 +383,7 @@ info2(s){const pc=Math.round(quizBarPct(cur));  // same curve as the header bar
 let qT0=0, REOPEN=false;
 const getAttempt=()=>{try{return localStorage.getItem('iqb_attempt_id')||''}catch(e){return ''}};
 function funnelId(){try{let id=localStorage.getItem('iqb_sid');if(id)return id;id=(crypto.randomUUID?crypto.randomUUID():(Date.now().toString(36)+Math.random().toString(36).slice(2))).slice(0,80);localStorage.setItem('iqb_sid',id);return id}catch(e){return ''}}
-function reach(step,extra){if(MOCK||!step)return;const sessionId=funnelId();if(!sessionId)return;try{const body={sessionId,step};if(extra&&extra.seconds!=null)body.seconds=extra.seconds;fetch(API_BASE_URL+'/api/quiz/step',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),keepalive:true}).catch(function(){})}catch(e){}}
+function reach(step,extra){if(MOCK||!step)return;const sessionId=funnelId();if(!sessionId)return;try{const body={sessionId,step,flow:st.flow||'default'};if(extra&&extra.seconds!=null)body.seconds=extra.seconds;fetch(API_BASE_URL+'/api/quiz/step',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),keepalive:true}).catch(function(){})}catch(e){}}
 const META='2619855165180420';
 function fbclid(){try{const q=QS_.get('fbclid');if(q)sessionStorage.setItem('iqb_fbclid',q);return q||sessionStorage.getItem('iqb_fbclid')||''}catch(e){return ''}}
 function withFb(url){const fb=fbclid();if(!fb)return url;try{const u=new URL(url);if(!u.searchParams.has('fbclid'))u.searchParams.set('fbclid',fb);return u.toString()}catch(e){return url}}
@@ -403,7 +403,7 @@ async function api(path,body){
 function submitAnswers(){
   const answers=QUIZ.filter(q=>st.ans[q.id]!==undefined).map(q=>({questionId:q.id,answerId:q.optIds[st.ans[q.id]],timeMs:st.times[q.id]||0}));
   if(!answers.length&&getAttempt())return Promise.resolve(getAttempt());   // already sent earlier
-  const body={quizVersion:QUIZ_VERSION,startedAt:st.startedAt||new Date().toISOString(),finishedAt:new Date().toISOString(),answers};
+  const body={quizVersion:QUIZ_VERSION,flow:st.flow||'default',startedAt:st.startedAt||new Date().toISOString(),finishedAt:new Date().toISOString(),answers};
   if(st.utm)body.utm=st.utm;
   return api('/api/quiz/complete',body).then(r=>{setAttempt(r.attemptId);st.ans={};st.times={};st.startedAt='';save();return r.attemptId});  // answers kept in localStorage until this succeeds
 }
@@ -588,7 +588,7 @@ function bind(s){
       let id=getAttempt();if(!id&&MOCK){id='mock-'+Date.now().toString(36);setAttempt(id)}if(!id){er.textContent=CT.noAttempt;return}
       const ticket=++gen;pendingEmail=email;if(sessionEmail&&sessionEmail!==email){clearStripe();sessionEmail=''}
       const stripeReady=loadStripeJs();
-      const job=(async()=>{const body={attemptId:id,email,consent:true,locale:QUIZ_LOCALE};const sid=funnelId();if(sid)body.sessionId=sid;const fb=fbclid();if(fb)body.fbclid=fb;const r=await api('/api/checkout',body);if(ticket!==gen)return;sessionEmail=email;
+      const job=(async()=>{const body={attemptId:id,email,consent:true,locale:QUIZ_LOCALE,flow:st.flow||'default'};const sid=funnelId();if(sid)body.sessionId=sid;const fb=fbclid();if(fb)body.fbclid=fb;const r=await api('/api/checkout',body);if(ticket!==gen)return;sessionEmail=email;
         if(r.clientSecret){await stripeReady;if(ticket!==gen)return;const stripe=window.Stripe(r.publishableKey);const init=stripe.initCheckout||stripe.initCheckoutElementsSdk;
           stripeCheckout=init.call(stripe,{clientSecret:r.clientSecret,elementsOptions:{appearance:{theme:'stripe',variables:{colorPrimary:'#6D3DF2',colorBackground:'#ffffff',colorText:'#17142B',colorDanger:'#D93A5B',fontFamily:'Manrope, sans-serif',borderRadius:'12px'},rules:{'.Error':{color:'#ffffff',fontSize:'0px',lineHeight:'0px'}}}}});
           handoffUrl=r.handoffUrl;app.querySelector('#coFields').hidden=true;mountWallets();if(app.querySelector('#cocard').classList.contains('open'))showCardFields()}
@@ -604,7 +604,7 @@ function bind(s){
         if(editing){st.email=v.replace(/[<>&"]/g,'');save();drawCoEm()}
         const id=getAttempt();if(!id){er.textContent=CT.noAttempt;return}
         paying=true;devBtn.disabled=true;const devLabel=devBtn.textContent;devBtn.textContent=CT.wait;er.textContent='';
-        try{const body={attemptId:id,email:st.email.replace(/[<>&"]/g,''),consent:true,locale:QUIZ_LOCALE,devBypass};const sid=funnelId();if(sid)body.sessionId=sid;const fb=fbclid();if(fb)body.fbclid=fb;const r=await api('/api/checkout',body);
+        try{const body={attemptId:id,email:st.email.replace(/[<>&"]/g,''),consent:true,locale:QUIZ_LOCALE,devBypass,flow:st.flow||'default'};const sid=funnelId();if(sid)body.sessionId=sid;const fb=fbclid();if(fb)body.fbclid=fb;const r=await api('/api/checkout',body);
           if(!r||!r.checkoutUrl)throw new Error('checkout');window.location.href=withFb(r.checkoutUrl)}
         catch(e){paying=false;devBtn.disabled=false;devBtn.textContent=devLabel;showPayError('dev',e)}};}
     drawCoEm();
@@ -656,7 +656,7 @@ addEventListener('resize',syncViewport);
 if(window.visualViewport)visualViewport.addEventListener('resize',syncViewport);
 if(document.fonts)document.fonts.ready.then(()=>{if(document.documentElement.classList.contains('quizfit'))fitQuiz()});
 
-function normLang(v){if(!v)return null;const b=String(v).trim().toLowerCase().split(/[-_]/)[0];return ['en','de','fr','es','it','ja'].includes(b)?b:null}
+function normLang(v){if(!v)return null;let b=String(v).trim().toLowerCase().split(/[-_]/)[0];if(b==='nb'||b==='nn')b='no';return ['en','es','pt','fr','de','pl','tr','hu','ro','da','no','sv','hr','it','bg','el','lv','lt','sk','fi','cs','et','ja'].includes(b)?b:null}
 function cookieLocale(){const m=document.cookie.match(/(?:^|; )NEXT_LOCALE=([^;]*)/);try{return m?normLang(decodeURIComponent(m[1])):null}catch(e){return null}}
 function pickLocale(){const list=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language];return normLang(QS_.get('lang'))||cookieLocale()||list.map(normLang).find(Boolean)||'en'}
 function fill(s,m){return String(s==null?'':s).replace(/\{(\w+)\}/g,function(_,k){return m[k]==null?'':m[k]})}
@@ -670,8 +670,12 @@ async function loadPack(){QUIZ_LOCALE=pickLocale();const en=await fetch('i18n/en
   fbclid();
   const u={source:QS_.get('utm_source'),medium:QS_.get('utm_medium'),campaign:QS_.get('utm_campaign')};
   if(u.source||u.medium||u.campaign){st.utm=Object.fromEntries(Object.entries(u).filter(([,v])=>v));save()}
+  const qFlow=QS_.get('flow')||QS_.get('test')||QS_.get('v');
+  if(qFlow){st.flow=qFlow;save()}
   try{await loadPack()}catch(e){app.innerHTML='<div class="errbox" role="alert"><p>Something went wrong. Please try again.</p><button class="btn" onclick="location.reload()">Try again</button></div>';return}
-  try{const data=await fetch('questions',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()});
+  const qUrl='questions'+(st.flow&&st.flow!=='default'?'?flow='+encodeURIComponent(st.flow):'');
+  try{const data=await fetch(qUrl,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()});
+    if(data.flow){st.flow=data.flow;save()}
     applyQuestions(data);const byId={};data.questions.forEach(q=>byId[q.id]=q);
     const seen={},built=[];
     (data.order||[]).forEach(function(id){if(seen[id])return;seen[id]=1;

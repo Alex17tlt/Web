@@ -1,0 +1,45 @@
+{
+  "certificate": {
+    "pdf": {
+      "title": "Sertifikāts",
+      "subtitle": "Kognitīvā novērtēšana",
+      "certifies": "Šis apliecina, ka",
+      "completed": "ir pabeidzis IQBrisk kognitīvo novērtējumu un ieguvis IQ stila rezultātu",
+      "percentile": "Aptuvenais procentiles rādītājs: {percentile}",
+      "date": "Datums",
+      "id": "Sertifikāta ID",
+      "verify": "Pārbaudīt vietnē"
+    },
+    "page": {
+      "eyebrow": "Sertifikāts",
+      "title": "Tavs sertifikāts",
+      "subtitle": "Lejupielādē savu sertifikātu PDF formātā vai kopīgo savu verificēto rezultātu.",
+      "download": "Lejupielādēt PDF",
+      "viewPublic": "Skatīt publisko lapu",
+      "nameHint": "Vārds uz sertifikāta: {name}.",
+      "editName": "Maini to savā kontā"
+    },
+    "verify": {
+      "verified": "Verificēts sertifikāts",
+      "body": "Pabeidza IQBrisk kognitīvo novērtējumu {date}.",
+      "score": "IQ stila rezultāts",
+      "percentile": "Aptuvenais procentiles rādītājs: {percentile}",
+      "id": "Sertifikāta ID: {code}",
+      "notFound": "Sertifikāts nav atrasts",
+      "notFoundBody": "Mēs nevarējām atrast sertifikātu ar šādu ID. Lūdzu, pārbaudi, vai tas ievadīts pareizi.",
+      "cta": "Izpildi IQBrisk testu",
+      "metaTitle": "{name} ieguva {iq} IQBrisk testā"
+    },
+    "og": {
+      "verified": "Verificēts rezultāts",
+      "scored": "IQ stila rezultāts ir",
+      "percentile": "Aptuvenais procentiles rādītājs: {percentile}"
+    },
+    "account": {
+      "title": "Vārds uz sertifikāta",
+      "hint": "Neobligāti. Tiek rādīts uz tava sertifikāta un tā publiskās verifikācijas lapas. Ja atstāsi tukšu, tiks izmantots tavs lietotājvārds.",
+      "placeholder": "piem. Anna Millere",
+      "error": "Vārdam uz sertifikāta jābūt 2–60 rakstzīmēm: burti, atstarpes, punkti, apostrofi vai domuzīmes."
+    }
+  }
+}

@@ -6,6 +6,7 @@ import { scoreAttempt } from "@/lib/scoring";
 
 const Body = z.object({
   quizVersion: z.string().min(1).max(50),
+  flow: z.string().max(80).optional(),
   startedAt: z.string().max(40).optional(),
   finishedAt: z.string().max(40).optional(),
   answers: z
@@ -35,14 +36,15 @@ export async function POST(req: Request) {
   const parsed = Body.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return jsonError(req, 400, "invalid_body", "Request body does not match the contract.");
 
-  const { quizVersion, answers, startedAt, finishedAt, utm } = parsed.data;
-  const score = scoreAttempt(answers);
+  const { quizVersion, flow, answers, startedAt, finishedAt, utm } = parsed.data;
+  const activeFlow = flow || quizVersion;
+  const score = scoreAttempt(answers, activeFlow);
   const id = crypto.randomUUID();
 
   db.insert(quizAttempts)
     .values({
       id,
-      quizVersion,
+      quizVersion: activeFlow,
       answers,
       iqScore: score.iq,
       percentile: score.percentile,

@@ -1,0 +1,75 @@
+{
+  "cancel": {
+    "title": "Előfizetés lemondása",
+    "stepOf": "{current}/{total} lépés",
+    "continue": "Tovább",
+    "back": "Vissza",
+    "skip": "Kérdések kihagyása",
+    "keep": "Megtartom a tagságom",
+    "intent": {
+      "title": "Biztosan ki szeretnél lépni?",
+      "body": "Küldünk egy e-mailt a linkkel, amellyel kezelheted az előfizetésedet és befejezheted a lemondást.",
+      "yes": "Igen, kilépek",
+      "stay": "Nem, maradok",
+      "sending": "Küldés…",
+      "sentTitle": "Ellenőrizd az e-mailjeidet",
+      "sentBody": "Elküldtük az előfizetésed lemondásához szükséges utasításokat.",
+      "alreadyTitle": "Már lemondva",
+      "alreadyBody": "Az előfizetésed már le van mondva. A jelenlegi időszak végéig továbbra is hozzáférhetsz.",
+      "close": "Bezárás"
+    },
+    "reason": {
+      "title": "Miért szeretnéd lemondani?",
+      "subtitle": "Opcionális. Válaszod segít nekünk a fejlődésben.",
+      "options": {
+        "too_expensive": "Túl drága",
+        "only_result": "Csak az eredményemre voltam kíváncsi",
+        "not_useful": "A tartalom nem hasznos számomra",
+        "no_time": "Nincs időm használni",
+        "technical": "Technikai problémáim voltak",
+        "other": "Egyéb ok"
+      }
+    },
+    "feedback": {
+      "title": "Mit csinálhatnánk jobban?",
+      "subtitle": "Opcionális. Írd meg, mitől érné meg megtartani az IQBrisk-et.",
+      "placeholder": "Javaslataid…"
+    },
+    "offer": {
+      "title": "Mielőtt elmennél",
+      "headline": "{monthly}/hó",
+      "body": "Maradj velünk a következő {months} hónapban havi {monthly} díjért. Ez összesen {total}. Ezt követően az előfizetésed visszatér a normál árra.",
+      "accept": "Ajánlat elfogadása",
+      "decline": "Nem köszönöm, lemondom az előfizetést",
+      "accepted": "Ajánlat érvényesítve",
+      "acceptedBody": "Köszönjük, hogy velünk maradsz! A következő {months} hónapban havi {monthly} díjat fizetsz (összesen {total}). Ezt követően az előfizetésed visszatér a normál árra."
+    },
+    "confirm": {
+      "title": "Lemondás megerősítése",
+      "body": "Az előfizetésed nem újul meg, és többé nem terheljük a kártyádat. {date} dátumig teljes hozzáférésed marad.",
+      "button": "Lemondás most",
+      "working": "Lemondás folyamatban…"
+    },
+    "error": "Valami hiba történt. Kérlek, próbáld újra, vagy lépj kapcsolatba velünk itt: {email}.",
+    "done": {
+      "title": "Az előfizetésed lemondva",
+      "body": "Többé nem terheljük a kártyádat. {date} dátumig teljes hozzáférésed marad.",
+      "emailSent": "A visszaigazolást elküldtük a következő címre: {email}.",
+      "cta": "Vissza a vezérlőpulthoz"
+    },
+    "email": {
+      "subject": "Az IQBrisk előfizetésed lemondva",
+      "intro": "Ez az e-mail megerősíti, hogy az IQBrisk előfizetésed lemondásra került.",
+      "access": "Nem terhelünk meg újra. A platformhoz {date}-ig teljes hozzáférésed marad.",
+      "date": "Lemondva:",
+      "reference": "Lemondási hivatkozás",
+      "changedMind": "Megggondoltad magad? Írj nekünk a {email} címre, és visszaállítjuk a tagságodat.",
+      "leaving": {
+        "subject": "Sajnáljuk, hogy távozol",
+        "intro": "Sajnáljuk, hogy elhagysz minket.",
+        "body": "Az előfizetésed kezeléséhez használd az alábbi gombot. Megadhatod a távozásod okát, és ott véglegesítheted a lemondást.",
+        "cta": "Előfizetés kezelése"
+      }
+    }
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "ui": {
+    "tag": "12 dakika",
+    "title": "Hızlı <em>IQ</em> testi",
+    "sub": "Örüntüler, mantık, sayılar, kelimeler ve şekiller üzerine 15 soru. IQ seviyenizi tahmin edin ve güçlü yönlerinizin profilini çıkarın.",
+    "questions": "soru",
+    "minutes": "dakika",
+    "areas": "beceri alanı",
+    "start": "Teste başla",
+    "rules": [
+      "Sorular ilerledikçe zorlaşır.",
+      "Tek başına çalış, hesap makinesi kullanma.",
+      "Bir soruyu atlayabilirsin ancak geri dönemezsin.",
+      "Süre dolduğunda test sona erer."
+    ],
+    "disclaimer": "Bu hızlı test, 100'ün ortalama kabul edildiği bir ölçekte yaklaşık bir tahmin sunar. Standart veya klinik bir IQ değerlendirmesi değildir ve geniş bir popülasyon üzerinde normlandırılmamıştır. Sadece pratik amaçlı hızlı bir genel bakış olarak değerlendir.",
+    "domains": {
+      "num": "Sayılar",
+      "logic": "Mantık",
+      "verb": "Kelimeler",
+      "vis": "Görsel akıl yürütme"
+    },
+    "skip": "Atla",
+    "next": "İleri",
+    "finish": "Sonucumu gör",
+    "timeout": "Süre doldu. Yanıtladığın sorular için sonucun aşağıda.",
+    "yourIQ": "Tahmini IQ seviyen",
+    "range": "Muhtemel aralık: {lo}–{hi}",
+    "higher": "Bu ölçekteki insanların yaklaşık %{p}'inden yüksek",
+    "levels": [
+      "Çok yüksek",
+      "Yüksek",
+      "Ortalamanın üstünde",
+      "Ortalama",
+      "Ortalamanın altında"
+    ],
+    "correct": "Doğru cevaplar",
+    "time": "Süre",
+    "strongest": "En güçlü alan",
+    "profile": "Profilin",
+    "review": "Cevapları incele",
+    "answer": "Cevap",
+    "skipped": "atlandı",
+    "again": "Tekrarla",
+    "share": "Sonucu paylaş",
+    "shareText": "IQBrisk hızlı testinde {iq} tahmini IQ puanı aldım. Beni geçebilir misin? iqbrisk.com",
+    "copied": "Panoya kopyalandı"
+  },
+  "q": [
+    {
+      "q": "Sırada hangi sayı var?",
+      "why": "Her seferinde +6.",
+      "opts": [
+        "27",
+        "28",
+        "29",
+        "31"
+      ]
+    },
+    {
+      "q": "Pilot uçak için neyse, kaptan da … için odur.",
+      "why": "Pilot uçağı yönetir; kaptan gemiyi yönetir.",
+      "opts": [
+        "gemi",
+        "deniz",
+        "mürettebat",
+        "üniforma"
+      ]
+    },
+    {
+      "q": "Hangi kelime gruba ait değildir?",
+      "why": "Bakır, demir ve gümüş metaldir; mermer ise taştır.",
+      "opts": [
+        "bakır",
+        "demir",
+        "gümüş",
+        "mermer"
+      ]
+    },
+    {
+      "q": "4 kişilik bir tarifte 300 g un kullanılıyor. 10 kişi için ne kadar un gerekir?",
+      "why": "Kişi başı 75 g × 10 = 750 g.",
+      "opts": [
+        "600 g",
+        "700 g",
+        "750 g",
+        "800 g"
+      ]
+    },
+    {
+      "q": "A kutusu B'den ağır ama C'den hafiftir. D kutusu B'den hafiftir. En hafif kutu hangisidir?",
+      "why": "En ağırdan hafife: C, A, B, D.",
+      "opts": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "q": "Soru işaretinin yerine hangi sayı gelmelidir?",
+      "why": "Her satırda ilk iki sayının toplamı üçüncüyü verir: 7 + 2 = 9.",
+      "opts": [
+        "5",
+        "9",
+        "11",
+        "14"
+      ]
+    },
+    {
+      "q": "Izgarayı hangi seçenek tamamlar?",
+      "why": "Her satırda el, hücreden hücreye saat yönünde 45° döner. Alt satır sola bakarak başlar, bu yüzden son hücre tam yukarıyı gösterir."
+    },
+    {
+      "q": "Tüm zempler lirptir. Bazı lirpler mavidir. Hiçbir mavi şey yuvarlak değildir. Hangi ifade kesinlikle doğrudur?",
+      "why": "Mavi lirpler yuvarlak olamaz, yani en azından bazı lirpler yuvarlak değildir. Hiçbir zempin mavi veya yuvarlak olup olmadığına dair bilgi verilmemiştir.",
+      "opts": [
+        "Hiçbir zemp yuvarlak değildir",
+        "Bazı lirpler yuvarlak değildir",
+        "Bazı zempler mavidir",
+        "Tüm lirpler yuvarlaktır"
+      ]
+    },
+    {
+      "q": "Sırada hangi sayı var?",
+      "why": "Sayının iki katını al ve 1 ekle: 47 × 2 + 1 = 95.",
+      "opts": [
+        "71",
+        "94",
+        "95",
+        "96"
+      ]
+    },
+    {
+      "q": "Bir telefon her yıl değerinin %10'unu kaybediyor. Bugün $500 değerinde. İki yıl sonra ne kadar eder?",
+      "why": "Bir yıl sonra: $450. İki yıl sonra: $450'nin %90'ı = $405. Kayıp her seferinde yeni değer üzerinden hesaplanır.",
+      "opts": [
+        "$400",
+        "$405",
+        "$410",
+        "$450"
+      ]
+    },
+    {
+      "q": "Bunlardan üçü aynı şekildir, sadece döndürülmüştür. Hangisi farklıdır?",
+      "why": "Diğerlerinin ayna görüntüsüdür. Hiçbir döndürme hareketiyle elde edilemez."
+    },
+    {
+      "q": "Izgarayı hangi seçenek tamamlar?",
+      "why": "Her satırda üçüncü kare, ilk iki karenin sadece birinde görünen noktaları gösterir. Her ikisinde de olan noktalar birbirini götürür."
+    },
+    {
+      "q": "Saat 9:30'da akrep ile yelkovan arasındaki açı kaç derecedir?",
+      "why": "9:30'da yelkovan 6'yı (180°) gösterir ve akrep 9 ile 10'un tam ortasındadır (285°). 285 − 180 = 105°.",
+      "opts": [
+        "90°",
+        "100°",
+        "105°",
+        "120°"
+      ]
+    },
+    {
+      "q": "Sırada hangi sayı var?",
+      "why": "İki dizi sırayla ilerliyor: 8, 10, 12, 14 (+2) ve 12, 15, 18 (+3). Bir sonraki sayı ilk diziye aittir.",
+      "opts": [
+        "14",
+        "16",
+        "20",
+        "21"
+      ]
+    },
+    {
+      "q": "Anna, Anna'nın şimdiki Ben yaşında olduğu zamanki Ben'in yaşının iki katı yaşındadır. Anna 40 yaşında. Ben kaç yaşındadır?",
+      "why": "Ben 30 yaşındaysa, 10 yıl önce Anna 30, Ben 20 yaşındaydı. Anna şimdi 40 = 2 × 20.",
+      "opts": [
+        "20",
+        "25",
+        "30",
+        "35"
+      ]
+    }
+  ]
+}

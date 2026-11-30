@@ -1,0 +1,114 @@
+{
+  "report": {
+    "title": "Kognitiv rapport",
+    "preparedFor": "Framtagen för",
+    "date": "Testdatum",
+    "id": "Certifikat-ID",
+    "page": "Sida {current} av {total}",
+    "summary": {
+      "title": "Ditt resultat i korthet",
+      "score": "IQ-poäng",
+      "percentile": "Du fick ett högre resultat än cirka {percentile}% av personerna i referensgruppen.",
+      "above": "{points} poäng över genomsnittet på 100",
+      "below": "{points} poäng under genomsnittet på 100",
+      "average": "Exakt på genomsnittet på 100"
+    },
+    "bands": {
+      "b1": {
+        "label": "Under genomsnittet",
+        "text": "Ditt resultat ligger under genomsnittet. Korta onlinetester är känsliga för trötthet, distraktioner och ovana frågetyper, så se det som en utgångspunkt: fokuserad träning ger ofta tydliga framsteg."
+      },
+      "b2": {
+        "label": "Lägre genomsnitt",
+        "text": "Ditt resultat ligger inom det breda genomsnittsintervallet, något under mittpunkten. De flesta hamnar i detta intervall, och målinriktad träning på dina svagare områden kan märkbart höja ditt resultat."
+      },
+      "b3": {
+        "label": "Övre genomsnitt",
+        "text": "Ditt resultat ligger inom det breda genomsnittsintervallet, på eller över mittpunkten. Du hanterar de flesta vardagliga resonemangsuppgifter med lätthet och har en stabil grund att bygga vidare på."
+      },
+      "b4": {
+        "label": "Över genomsnittet",
+        "text": "Ditt resultat är tydligt över genomsnittet. Du känner igen mönster och löser obekanta problem snabbare än de flesta."
+      },
+      "b5": {
+        "label": "Mycket högt",
+        "text": "Ditt resultat ligger i det mycket höga intervallet, vilket endast en liten andel av testdeltagarna når. Du kombinerar snabb mönsterigenkänning med stark slutledningsförmåga."
+      }
+    },
+    "curve": {
+      "title": "Var du står",
+      "you": "Du",
+      "caption": "IQ-poäng följer en klockkurva med ett genomsnitt på 100. Cirka två tredjedelar av befolkningen får poäng mellan 85 och 115."
+    },
+    "profile": {
+      "title": "Din kognitiva profil",
+      "intro": "Dina svar grupperades i fem tänkandeområden. Varje område poängsätts från 35 till 99.",
+      "strengths": "Dina starkaste områden",
+      "focus": "Störst utvecklingspotential"
+    },
+    "levels": {
+      "strength": "Din styrka",
+      "solid": "Stabil",
+      "grow": "Utvecklingsbar"
+    },
+    "details": {
+      "title": "Område för område",
+      "about": "Vad det mäter",
+      "result": "Vad ditt resultat betyder",
+      "tips": "Hur du tränar det"
+    },
+    "domain": {
+      "reasoning": {
+        "about": "Problemlösning steg för steg: talserier, logiska pussel och noggrann läsning.",
+        "strength": "Du ser snabbt regeln bakom ett problem och går sällan i fällan på kuggfrågor.",
+        "solid": "Du löser de flesta logiska problem på ett tillförlitligt sätt; de svåraste problemen i flera steg tar mer tid.",
+        "grow": "Problem i flera steg är där du tappar flest poäng. Att sakta ner och kontrollera varje steg hjälper.",
+        "tip1": "Lös en talserie eller ett logiskt pussel om dagen och säg regeln högt.",
+        "tip2": "Läs om frågan en gång innan du svarar: många misstag beror på att man läser för snabbt."
+      },
+      "memory": {
+        "about": "Att hålla information i minnet under en kort tid: siffror, ord och former i ordning.",
+        "strength": "Du håller flera objekt i minnet samtidigt och minns dem korrekt.",
+        "solid": "Du minns korta sekvenser väl; längre sekvenser börjar glida undan.",
+        "grow": "Att hålla flera objekt i minnet samtidigt är utmanande för dig just nu, och detta är mycket träningsbart.",
+        "tip1": "Spela N-back-spelet några minuter varje dag.",
+        "tip2": "Gruppera siffror i block (t.ex. 43 82 76) istället för att komma ihåg dem en och en."
+      },
+      "attention": {
+        "about": "Att lägga märke till detaljer och räkna noggrant när många liknande saker tävlar om ditt fokus.",
+        "strength": "Du håller fokus på detaljer och är svår att distrahera.",
+        "solid": "Du fångar upp de flesta detaljer, men röriga bilder kostar dig ibland en poäng.",
+        "grow": "Röriga, komplexa uppgifter är där ditt fokus sviktar. Att arbeta systematiskt gör stor skillnad.",
+        "tip1": "Spela Schulte-tabellen: den tränar stadig och fokuserad skanning.",
+        "tip2": "När du räknar, gå i en fast ordning (vänster till höger, rad för rad) istället för att hoppa runt."
+      },
+      "speed": {
+        "about": "Visuell bearbetningshastighet: att snabbt plocka ut figurer och siffror från en rörig bakgrund.",
+        "strength": "Du plockar ut former och siffror snabbt, även i röriga bilder.",
+        "solid": "Du känner igen de flesta figurer i normal takt.",
+        "grow": "Att plocka ut figurer ur röriga bilder tar längre tid för dig. (Vissa av dessa uppgifter använder färgade prickar, så färgseende kan påverka resultatet.)",
+        "tip1": "Korta, tidsinställda visuella pussel skärper din skanningshastighet.",
+        "tip2": "Gör tester när du är utvilad: hastighet är det område som påverkas mest av trötthet."
+      },
+      "flexibility": {
+        "about": "Att hitta mönster i former och matriser, och att växla mellan olika regler.",
+        "strength": "Du ser hur former ändras över rader och kolumner och anpassar dig snabbt till nya regler.",
+        "solid": "Du löser de flesta mönsteruppgifter; kombinationer av två regler är svårare.",
+        "grow": "Mönster med mer än en regel är där du kämpar mest. Att kontrollera rader och kolumner separat hjälper.",
+        "tip1": "För matrispussel, hitta regeln för raderna först, sedan för kolumnerna.",
+        "tip2": "Prova pussel med okända regler: variation tränar flexibelt tänkande."
+      }
+    },
+    "read": {
+      "title": "Så här läser du ditt resultat",
+      "p1": "Ditt IQ-liknande resultat jämför dina svar med en referensgrupp. Skalan är inställd så att genomsnittet är 100 och standardavvikelsen är 15.",
+      "p2": "Percentilen visar andelen personer i referensgruppen som fick ett lägre resultat än du. En percentil på 75 innebär att du fick ett högre resultat än cirka 75 av 100 personer.",
+      "p3": "Varje kort test har en felmarginal. Sömn, stress, distraktioner och din enhet kan flytta ditt resultat med flera poäng, så ett enskilt resultat är en uppskattning, inte ett fastställt faktum.",
+      "bands": "Resultatintervall"
+    },
+    "disclaimer": {
+      "title": "Viktigt",
+      "text": "Denna rapport är endast avsedd för utbildningsändamål och självinsikt. Den är inte en medicinsk, psykologisk eller diagnostisk bedömning och får inte användas för kliniska, utbildningsmässiga eller anställningsrelaterade beslut."
+    }
+  }
+}

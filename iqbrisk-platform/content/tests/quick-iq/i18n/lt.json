@@ -1,0 +1,183 @@
+{
+  "ui": {
+    "tag": "12 minučių",
+    "title": "Greitas <em>IQ</em> testas",
+    "sub": "15 klausimų apie sekas, logiką, skaičius, žodžius ir figūras. Sužinok savo apytikslį IQ lygį ir stipriųjų pusių profilį.",
+    "questions": "klausimai",
+    "minutes": "minutės",
+    "areas": "įgūdžių sritys",
+    "start": "Pradėti testą",
+    "rules": [
+      "Klausimai sunkėja.",
+      "Dirbk savarankiškai, be skaičiuotuvo.",
+      "Gali praleisti klausimą, bet negalėsi grįžti atgal.",
+      "Kai laikmatis pasiekia nulį, testas baigiasi."
+    ],
+    "disclaimer": "Šis greitas testas pateikia apytikslį įvertinimą skalėje, kurioje 100 yra vidurkis. Tai nėra standartizuotas ar klinikinis IQ vertinimas ir jis nebuvo normuotas didelėje populiacijoje. Vertink tai kaip greitą žvilgsnį pasipraktikavimui.",
+    "domains": {
+      "num": "Skaičiai",
+      "logic": "Logika",
+      "verb": "Žodžiai",
+      "vis": "Vizualinis mąstymas"
+    },
+    "skip": "Praleisti",
+    "next": "Toliau",
+    "finish": "Pamatyti rezultatą",
+    "timeout": "Laikas baigėsi. Štai tavo rezultatas už atsakytus klausimus.",
+    "yourIQ": "Tavo numatomas IQ",
+    "range": "Tikėtinas intervalas: {lo}–{hi}",
+    "higher": "Didesnis nei apie {p}% žmonių šioje skalėje",
+    "levels": [
+      "Labai aukštas",
+      "Aukštas",
+      "Virš vidurkio",
+      "Vidutinis",
+      "Žemiau vidurkio"
+    ],
+    "correct": "Teisingi atsakymai",
+    "time": "Laikas",
+    "strongest": "Stipriausia sritis",
+    "profile": "Tavo profilis",
+    "review": "Peržiūrėti atsakymus",
+    "answer": "Atsakymas",
+    "skipped": "praleista",
+    "again": "Kartoti",
+    "share": "Dalintis rezultatu",
+    "shareText": "IQBrisk greitajame teste surinkau numatomą {iq} IQ. Ar gali mane įveikti? iqbrisk.com",
+    "copied": "Nukopijuota į iškarpinę"
+  },
+  "q": [
+    {
+      "q": "Koks skaičius eina toliau?",
+      "why": "+6 kiekvieną kartą.",
+      "opts": [
+        "27",
+        "28",
+        "29",
+        "31"
+      ]
+    },
+    {
+      "q": "Pilotui lėktuvas, kaip kapitonui …",
+      "why": "Pilotas valdo lėktuvą; kapitonas valdo laivą.",
+      "opts": [
+        "laivas",
+        "jūra",
+        "įgula",
+        "uniforma"
+      ]
+    },
+    {
+      "q": "Kuriam žodžiui čia ne vieta?",
+      "why": "Varis, geležis ir sidabras yra metalai; marmuras yra akmuo.",
+      "opts": [
+        "varis",
+        "geležis",
+        "sidabras",
+        "marmuras"
+      ]
+    },
+    {
+      "q": "Receptui 4 asmenims reikia 300 g miltų. Kiek miltų reikės 10 asmenų?",
+      "why": "75 g asmeniui × 10 = 750 g.",
+      "opts": [
+        "600 g",
+        "700 g",
+        "750 g",
+        "800 g"
+      ]
+    },
+    {
+      "q": "Dėžė A sunkesnė už dėžę B, bet lengvesnė už dėžę C. Dėžė D lengvesnė už dėžę B. Kuri dėžė yra lengviausia?",
+      "why": "Tvarka nuo sunkiausios: C, A, B, D.",
+      "opts": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "q": "Koks skaičius pakeičia klaustuką?",
+      "why": "Kiekvienoje eilutėje pirmieji du skaičiai susumuoti duoda trečiąjį: 7 + 2 = 9.",
+      "opts": [
+        "5",
+        "9",
+        "11",
+        "14"
+      ]
+    },
+    {
+      "q": "Kuris variantas užbaigia tinklelį?",
+      "why": "Kiekvienoje eilutėje rodyklė pasisuka 45° pagal laikrodžio rodyklę. Apatinė eilutė prasideda rodydama į kairę, tad paskutinis langelis rodo tiesiai į viršų."
+    },
+    {
+      "q": "Visi zempai yra lirpai. Kai kurie lirpai yra mėlyni. Joks mėlynas daiktas nėra apvalus. Kuris teiginys privalo būti teisingas?",
+      "why": "Mėlyni lirpai negali būti apvalūs, tad bent kai kurie lirpai nėra apvalūs. Niekas nenurodo, ar kuris nors zempas yra mėlynas ar apvalus.",
+      "opts": [
+        "Joks zempas nėra apvalus",
+        "Kai kurie lirpai nėra apvalūs",
+        "Kai kurie zempai yra mėlyni",
+        "Visi lirpai yra apvalūs"
+      ]
+    },
+    {
+      "q": "Koks skaičius eina toliau?",
+      "why": "Padvigubink skaičių ir pridėk 1: 47 × 2 + 1 = 95.",
+      "opts": [
+        "71",
+        "94",
+        "95",
+        "96"
+      ]
+    },
+    {
+      "q": "Telefonas kasmet praranda 10 % savo vertės. Šiandien jis vertas $500. Kokia jo vertė bus po dvejų metų?",
+      "why": "Po metų: $450. Po dvejų: 90 % nuo $450 = $405. Nuostolis skaičiuojamas nuo naujos vertės kiekvieną kartą.",
+      "opts": [
+        "$400",
+        "$405",
+        "$410",
+        "$450"
+      ]
+    },
+    {
+      "q": "Trys iš šių figūrų yra vienodos, tik pasuktos. Kuri iš jų skiriasi?",
+      "why": "Tai kitų figūrų veidrodinis atspindys. Joks pasukimas jo nesukurs."
+    },
+    {
+      "q": "Kuris variantas užbaigia tinklelį?",
+      "why": "Kiekvienoje eilutėje trečiajame kvadrate rodomi taškai, kurie yra tik viename iš pirmųjų dviejų kvadratų. Taškai, esantys abiejuose, panaikinami."
+    },
+    {
+      "q": "Koks kampas tarp laikrodžio valandinės ir minutinės rodyklių 9:30?",
+      "why": "9:30 minutinė rodyklė rodo į 6 (180°), o valandinė yra pusiaukelėje tarp 9 ir 10 (285°). 285 − 180 = 105°.",
+      "opts": [
+        "90°",
+        "100°",
+        "105°",
+        "120°"
+      ]
+    },
+    {
+      "q": "Koks skaičius eina toliau?",
+      "why": "Dvi sekos keičiasi: 8, 10, 12, 14 (+2) ir 12, 15, 18 (+3). Kitas skaičius priklauso pirmajai.",
+      "opts": [
+        "14",
+        "16",
+        "20",
+        "21"
+      ]
+    },
+    {
+      "q": "Ana yra dvigubai vyresnė už Beną, nei buvo tada, kai Ana buvo tokio amžiaus, kokio Benas yra dabar. Anai 40. Kiek metų Benui?",
+      "why": "Jei Benui 30, tai prieš 10 metų Anai buvo 30, o Benui 20. Anai dabar 40 = 2 × 20.",
+      "opts": [
+        "20",
+        "25",
+        "30",
+        "35"
+      ]
+    }
+  ]
+}

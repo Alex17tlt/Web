@@ -1,0 +1,71 @@
+{
+  "games": {
+    "title": "Smegenų žaidimai",
+    "subtitle": "Trumpos kasdienės užduotys dėmesiui ir atminčiai. Geriausi rezultatai išsaugomi.",
+    "play": "Žaisti",
+    "back": "Visi žaidimai",
+    "best": "Geriausias: {score}",
+    "noBest": "Dar nežaista",
+    "start": "Pradėti",
+    "again": "Žaisti dar kartą",
+    "level": "Lygis",
+    "time": "Laikas",
+    "mistakes": "Klaidos",
+    "newBest": "Naujas asmeninis rekordas!",
+    "yourBest": "Asmeninis rekordas: {score}",
+    "recent": "Naujausi rezultatai",
+    "noRecent": "Čia bus rodomi tavo rezultatai.",
+    "schulte": {
+      "name": "Šultės lentelė",
+      "description": "Kuo greičiau surask skaičius eilės tvarka. Lavina dėmesį ir vizualinį skenavimą.",
+      "instructions": "Spausk skaičius nuo 1 iki {max} eilės tvarka. Stenkis žiūrėti į tinklo centrą.",
+      "levelLabel": "{size} × {size}",
+      "next": "Rasti",
+      "done": "Atlikta per {time}, padarius {mistakes, plural, =0 {nė vienos klaidos} one {# klaidą} few {# klaidas} many {# klaidos} other {# klaidų}}."
+    },
+    "nback": {
+      "name": "N-back",
+      "description": "Įsimink rodomas raides. Lavina darbinę atmintį.",
+      "instructions": "Raidės pasirodo viena po kitos. Spausk „Sutampa“ (arba tarpo klavišą), kai raidė yra tokia pati, kaip {n, plural, one {buvusi prieš tai} other {buvusi prieš # žingsnius}}.",
+      "levelLabel": "{n}-back",
+      "match": "Sutampa",
+      "trial": "Raidė {current} iš {total}",
+      "done": "Tikslumas {accuracy}: {hits} pataikymai, {misses} praleista, {falseAlarms} klaidingi paspaudimai."
+    }
+  },
+  "courses": {
+    "title": "Kursai",
+    "subtitle": "Trumpos, praktiškos pamokos, padedančios suprasti ir lavinti mąstymą.",
+    "soon": "Pirmieji mūsų kursai ruošiami ir netrukus pasirodys čia.",
+    "cta": "Tuo tarpu treniruokis su smegenų žaidimais",
+    "open": "Atidaryti",
+    "lessons": "{n, plural, one {# pamoka} few {# pamokos} many {# pamokos} other {# pamokų}}",
+    "beyondIq": {
+      "name": "Daugiau nei IQ: tavo mąstymo profilis",
+      "description": "Septynios pamokos apie tai, kaip mąstai: asmenybė, emocijos, logika ir sprendimai. Tavo profilis susiformuos paskutinėje pamokoje."
+    },
+    "sharpMind": {
+      "name": "Aštraus proto pagrindai",
+      "description": "Šešios praktinės atminties, logikos ir dėmesio lavinimo pamokos su užduotimis kiekvienoje jų."
+    }
+  },
+  "tests": {
+    "title": "Testai",
+    "subtitle": "Daugiau testų, padedančių pažinti skirtingas tavo mąstymo puses.",
+    "open": "Atidaryti",
+    "meta": "{questions} klausimai · {minutes} min.",
+    "quickIq": {
+      "name": "Greitas IQ testas",
+      "description": "Penkiolika klausimų apie dėsningumus, logiką, skaičius, žodžius ir figūras. Trumpas tavo lygio ir stipriųjų pusių įvertinimas."
+    },
+    "spatial": {
+      "name": "Erdvinio mąstymo testas",
+      "description": "Mintyse pasuk objektus, lankstyk kubus bei popierių ir įsivaizduok struktūras iš kitos pusės."
+    }
+  },
+  "legal": {
+    "terms": "Naudojimosi sąlygos",
+    "privacy": "Privatumo politika",
+    "refund": "Pinigų grąžinimo politika"
+  }
+}

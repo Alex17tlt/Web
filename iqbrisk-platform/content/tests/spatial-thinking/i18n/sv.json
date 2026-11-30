@@ -1,0 +1,119 @@
+{
+  "ui": {
+    "tag": "Spatialt tänkande · 14 minuter",
+    "title": "Test i spatialt <em>tänkande</em>",
+    "sub": "Rotera objekt i tanken, vik kuber och papper, och visualisera strukturer från andra vinklar. Få ditt spatiala resultat och en profil över fyra färdigheter.",
+    "questions": "frågor",
+    "minutes": "minuter",
+    "areas": "färdighetsområden",
+    "start": "Starta testet",
+    "rules": [
+      "Frågorna blir svårare ju längre du kommer.",
+      "Lös uppgifterna i huvudet, utan pappersmodeller.",
+      "Du kan hoppa över en fråga, men du kan inte gå tillbaka.",
+      "När timern når noll avslutas testet."
+    ],
+    "disclaimer": "Ditt spatiala resultat visar andelen poäng du tjänat, där svårare frågor ger mer. Det är ett träningsmått, inte en standardiserad eller klinisk bedömning.",
+    "domains": {
+      "rot": "Mental rotation",
+      "net": "Kubvikning",
+      "paper": "Pappersvikning",
+      "view": "Perspektiv"
+    },
+    "tips": {
+      "rot": "För att förbättra mental rotation, välj en utmärkande del av objektet och följ bara den delen när det roterar.",
+      "net": "För kubnät, hitta först paren av motstående sidor: de separeras av en kvadrat i en rät linje och kan aldrig ses samtidigt.",
+      "paper": "För pappersvikning, vik upp ett steg i taget och spegla hålen över det sista vecket först.",
+      "view": "För perspektiv, föreställ dig att du står där pilen börjar och räkna bara den högsta kolumnen i varje rad."
+    },
+    "skip": "Hoppa över",
+    "next": "Nästa",
+    "finish": "Se mitt resultat",
+    "timeout": "Tiden är ute. Här är ditt resultat för de frågor du besvarade.",
+    "yourScore": "Ditt spatiala resultat",
+    "levels": [
+      {
+        "label": "Exceptionellt",
+        "text": "Du roterar, viker och byter perspektiv med lätthet."
+      },
+      {
+        "label": "Starkt",
+        "text": "Dina spatiala färdigheter ligger långt över grundnivån. De svåraste rotationerna är ditt nästa steg."
+      },
+      {
+        "label": "Solitt",
+        "text": "Du hanterar de flesta uppgifter. Regelbunden träning med rotationer och nät kommer snabbt att lyfta dig."
+      },
+      {
+        "label": "Under utveckling",
+        "text": "Spatialt tänkande förbättras snabbt med övning. Börja med perspektiv- och pappersuppgifterna."
+      }
+    ],
+    "correct": "Rätta svar",
+    "time": "Tid",
+    "strongest": "Starkaste färdighet",
+    "profile": "Din profil",
+    "review": "Granska svaren",
+    "answer": "Svar",
+    "skipped": "hoppade över",
+    "again": "Gör om"
+  },
+  "q": [
+    {
+      "q": "Den gröna pilen visar varifrån du tittar. Vilket alternativ är vyn från den sidan?",
+      "why": "Från den sidan ser du den högsta kolumnen i varje rad av kuber. Från vänster till höger är höjderna 1, 1, 2."
+    },
+    {
+      "q": "Papperet viks enligt bilden, sedan stansas ett hål genom alla lager. Hur ser det ut när det viks upp?",
+      "why": "När du viker upp speglas varje hål över varje vecklinje, så papperet får 2 hål placerade symmetriskt kring vecken."
+    },
+    {
+      "q": "Vilket alternativ är samma objekt som det som visas, bara roterat i rymden?",
+      "why": "Detta alternativ är samma objekt roterat. De andra tre är spegelbilder av det: ingen rotation kan förvandla dem till originalet."
+    },
+    {
+      "q": "Vilken kub kan vikas från detta mönster?",
+      "why": "När mönstret viks kan ringen sitta på toppen med den violetta sidan till vänster och pricken till höger. Ringen och den rosa sidan är motstående sidor, så de syns aldrig tillsammans; de andra felaktiga alternativen visar de rätta sidorna i speglad ordning."
+    },
+    {
+      "q": "Den gröna pilen visar varifrån du tittar. Vilket alternativ är vyn från den sidan?",
+      "why": "Från den sidan ser du den högsta kolumnen i varje rad av kuber. Från vänster till höger är höjderna 3, 2, 1."
+    },
+    {
+      "q": "Papperet viks som visas, sedan görs ett hål genom alla lager. Hur ser det ut när det viks upp?",
+      "why": "När du viker upp speglas varje hål över varje viklinje, så papperet får 4 hål placerade symmetriskt kring vecken."
+    },
+    {
+      "q": "Vilket alternativ är samma objekt som det som visas, bara roterat i rymden?",
+      "why": "Detta alternativ är samma objekt roterat. De andra tre är spegelbilder av det: ingen rotation kan förvandla dem till originalet."
+    },
+    {
+      "q": "Vilken kub kan vikas från detta mönster?",
+      "why": "När mönstret viks kan den rosa sidan sitta på toppen med de fyra prickarna till vänster och den violetta sidan till höger. Den rosa sidan och pricken är motstående sidor, så de syns aldrig tillsammans; de andra felaktiga alternativen visar de rätta sidorna i speglad ordning."
+    },
+    {
+      "q": "Den gröna pilen visar varifrån du tittar. Vilket alternativ är vyn från den sidan?",
+      "why": "Från den sidan ser du den högsta kolumnen i varje rad av kuber. Från vänster till höger är höjderna 2, 2, 3."
+    },
+    {
+      "q": "Vilket alternativ är samma objekt som det som visas, bara roterat i rymden?",
+      "why": "Detta alternativ är samma objekt roterat. De andra tre är spegelbilder av det: ingen rotation kan förvandla dem till originalet."
+    },
+    {
+      "q": "Vilken kub kan vikas från detta mönster?",
+      "why": "När mönstret viks kan den mintgröna sidan sitta på toppen med den rosa sidan till vänster och ringen till höger. Ringen och de fyra prickarna är motstående sidor, så de syns aldrig tillsammans; de andra felaktiga alternativen visar de rätta sidorna i speglad ordning."
+    },
+    {
+      "q": "Papperet viks som visas, sedan görs ett hål genom alla lager. Hur ser det ut när det viks upp?",
+      "why": "När du viker upp speglas varje hål över varje viklinje, så papperet får 8 hål placerade symmetriskt kring vecken."
+    },
+    {
+      "q": "Vilket alternativ är samma objekt som det som visas, bara roterat i rymden?",
+      "why": "Detta alternativ är samma objekt roterat. De andra tre är spegelbilder av det: ingen rotation kan förvandla dem till originalet."
+    },
+    {
+      "q": "Vilken kub kan vikas från detta mönster?",
+      "why": "När mönstret viks kan den violetta sidan sitta på toppen med de fyra prickarna till vänster och ringen till höger. Den rosa sidan och ringen är motstående sidor, så de syns aldrig tillsammans; de andra felaktiga alternativen visar de rätta sidorna i speglad ordning."
+    }
+  ]
+}

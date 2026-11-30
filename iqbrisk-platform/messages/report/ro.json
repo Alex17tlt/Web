@@ -1,0 +1,114 @@
+{
+  "report": {
+    "title": "Raport cognitiv",
+    "preparedFor": "Pregătit pentru",
+    "date": "Data testării",
+    "id": "ID certificat",
+    "page": "Pagina {current} din {total}",
+    "summary": {
+      "title": "Rezultatul tău pe scurt",
+      "score": "Scor de tip IQ",
+      "percentile": "Ai obținut un scor mai mare decât aproximativ {percentile}% din persoanele din grupul de referință.",
+      "above": "{points} puncte peste media de 100",
+      "below": "{points} puncte sub media de 100",
+      "average": "Exact la media de 100"
+    },
+    "bands": {
+      "b1": {
+        "label": "Sub medie",
+        "text": "Scorul tău este sub intervalul mediu. Testele online scurte sunt sensibile la oboseală, distrageri și tipuri de întrebări nefamiliare, așa că privește-l ca pe un punct de plecare: practica concentrată aduce adesea progrese clare."
+      },
+      "b2": {
+        "label": "Medie inferioară",
+        "text": "Scorul tău se află în intervalul mediu general, ușor sub punctul de mijloc. Majoritatea oamenilor obțin scoruri în acest interval, iar practica țintită în zonele mai slabe te poate ridica vizibil."
+      },
+      "b3": {
+        "label": "Medie superioară",
+        "text": "Scorul tău se află în intervalul mediu general, la sau peste punctul de mijloc. Gestionezi majoritatea sarcinilor de raționament zilnic cu ușurință și ai o bază solidă pe care să construiești."
+      },
+      "b4": {
+        "label": "Peste medie",
+        "text": "Scorul tău este clar peste medie. Recunoști tipare și rezolvi probleme nefamiliare mai rapid decât majoritatea oamenilor."
+      },
+      "b5": {
+        "label": "Foarte ridicat",
+        "text": "Scorul tău este în intervalul foarte ridicat, atins de doar o mică parte din cei care susțin testul. Combini recunoașterea rapidă a tiparelor cu un raționament puternic."
+      }
+    },
+    "curve": {
+      "title": "Unde te situezi",
+      "you": "Tu",
+      "caption": "Scorurile de tip IQ urmează o curbă în formă de clopot cu o medie de 100. Aproximativ două treimi din oameni obțin scoruri între 85 și 115."
+    },
+    "profile": {
+      "title": "Profilul tău cognitiv",
+      "intro": "Răspunsurile tale au fost grupate în cinci arii de gândire. Fiecare arie este punctată de la 35 la 99.",
+      "strengths": "Cele mai puternice arii",
+      "focus": "Cel mai mare potențial de creștere"
+    },
+    "levels": {
+      "strength": "Punctul tău forte",
+      "solid": "Solid",
+      "grow": "Potențial de creștere"
+    },
+    "details": {
+      "title": "Arie cu arie",
+      "about": "Ce măsoară",
+      "result": "Ce înseamnă rezultatul tău",
+      "tips": "Cum să te antrenezi"
+    },
+    "domain": {
+      "reasoning": {
+        "about": "Rezolvarea problemelor pas cu pas: secvențe numerice, puzzle-uri de logică și citire atentă.",
+        "strength": "Identifici rapid regula din spatele unei probleme și rareori cazi în capcana întrebărilor capcană.",
+        "solid": "Rezolvi majoritatea problemelor de logică în mod fiabil; cele mai dificile, cu mai mulți pași, necesită mai mult timp.",
+        "grow": "Problemele cu mai mulți pași sunt cele unde pierzi cele mai multe puncte. Încetinirea ritmului și verificarea fiecărui pas ajută.",
+        "tip1": "Rezolvă zilnic o secvență numerică sau un puzzle de logică și spune regula cu voce tare.",
+        "tip2": "Înainte de a răspunde, recitește întrebarea o dată: multe greșeli vin din citirea superficială."
+      },
+      "memory": {
+        "about": "Menținerea informațiilor în minte pentru scurt timp: cifre, cuvinte și forme în ordine.",
+        "strength": "Reții mai multe elemente simultan și le poți reaminti cu precizie.",
+        "solid": "Îți amintești bine secvențele scurte; cele mai lungi încep să se piardă.",
+        "grow": "Menținerea mai multor elemente simultan este o provocare pentru tine în acest moment, iar acest lucru se poate antrena foarte bine.",
+        "tip1": "Joacă jocul N-back câteva minute în fiecare zi.",
+        "tip2": "Grupează cifrele în calupuri (de ex. 43 82 76) în loc să le reții pe rând."
+      },
+      "attention": {
+        "about": "Observarea detaliilor și numărarea precisă atunci când multe elemente similare îți distrag atenția.",
+        "strength": "Rămâi concentrat pe detalii și ești greu de distras.",
+        "solid": "Observi majoritatea detaliilor, dar imaginile aglomerate te mai costă uneori un punct.",
+        "grow": "Sarcinile aglomerate și dezordonate sunt cele unde atenția îți scade. Lucrul sistematic face o mare diferență.",
+        "tip1": "Joacă tabelul Schulte: antrenează scanarea vizuală constantă și concentrată.",
+        "tip2": "Când numeri, urmează o ordine fixă (de la stânga la dreapta, rând cu rând) în loc să sari haotic."
+      },
+      "speed": {
+        "about": "Viteza de procesare vizuală: identificarea rapidă a figurilor și numerelor dintr-un fundal aglomerat.",
+        "strength": "Identifici rapid formele și numerele, chiar și în imagini aglomerate.",
+        "solid": "Recunoști majoritatea figurilor într-un ritm normal.",
+        "grow": "Îți ia mai mult timp să identifici figurile din imagini aglomerate. (Unele dintre aceste sarcini folosesc puncte colorate, deci vederea cromatică poate influența acest scor.)",
+        "tip1": "Puzzle-urile vizuale scurte, cronometrate, îți ascut viteza de scanare.",
+        "tip2": "Susține testele când ești odihnit: viteza este zona cea mai afectată de oboseală."
+      },
+      "flexibility": {
+        "about": "Găsirea tiparului în forme și matrice, și comutarea între reguli diferite.",
+        "strength": "Observi cum se schimbă formele pe rânduri și coloane și te adaptezi rapid la reguli noi.",
+        "solid": "Rezolvi majoritatea sarcinilor cu tipare; combinațiile de două reguli sunt mai dificile.",
+        "grow": "Tiparele cu mai mult de o regulă sunt cele care îți pun cele mai mari probleme. Verificarea separată a rândurilor și coloanelor ajută.",
+        "tip1": "Pentru puzzle-urile de tip matrice, găsește regula pentru rânduri mai întâi, apoi pentru coloane.",
+        "tip2": "Încearcă puzzle-uri cu reguli necunoscute: varietatea antrenează gândirea flexibilă."
+      }
+    },
+    "read": {
+      "title": "Cum să îți interpretezi scorul",
+      "p1": "Scorul tău de tip IQ compară răspunsurile tale cu cele ale unui grup de referință. Scala este setată astfel încât media să fie 100, iar deviația standard să fie 15.",
+      "p2": "Percentila arată ponderea persoanelor din grupul de referință care au obținut un scor mai mic decât al tău. O percentilă de 75 înseamnă că ai obținut un scor mai mare decât aproximativ 75 din 100 de persoane.",
+      "p3": "Fiecare test scurt are o marjă de eroare. Somnul, stresul, distragerile și dispozitivul tău pot modifica rezultatul cu câteva puncte, deci un singur scor este o estimare, nu un fapt cert.",
+      "bands": "Intervale de scor"
+    },
+    "disclaimer": {
+      "title": "Important",
+      "text": "Acest raport are doar scop educațional și de autocunoaștere. Nu reprezintă o evaluare medicală, psihologică sau de diagnostic și nu trebuie utilizat pentru decizii clinice, educaționale sau de angajare."
+    }
+  }
+}

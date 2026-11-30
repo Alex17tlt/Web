@@ -1,0 +1,71 @@
+{
+  "games": {
+    "title": "Aivopelit",
+    "subtitle": "Lyhyitä päivittäisiä harjoituksia keskittymiskyvylle ja muistille. Parhaat tuloksesi tallennetaan.",
+    "play": "Pelaa",
+    "back": "Kaikki pelit",
+    "best": "Paras: {score}",
+    "noBest": "Ei vielä pelattu",
+    "start": "Aloita",
+    "again": "Pelaa uudelleen",
+    "level": "Taso",
+    "time": "Aika",
+    "mistakes": "Virheet",
+    "newBest": "Uusi ennätys!",
+    "yourBest": "Oma ennätys: {score}",
+    "recent": "Viimeisimmät tulokset",
+    "noRecent": "Tuloksesi näkyvät tässä.",
+    "schulte": {
+      "name": "Schulten taulukko",
+      "description": "Etsi numerot järjestyksessä mahdollisimman nopeasti. Harjoittaa keskittymistä ja visuaalista silmäilyä.",
+      "instructions": "Napauta numeroita 1–{max} järjestyksessä. Yritä pitää katseesi ruudukon keskellä.",
+      "levelLabel": "{size} × {size}",
+      "next": "Etsi",
+      "done": "Valmis ajassa {time}, {mistakes, plural, =0 {ei virheitä} one {# virhe} other {# virhettä}}."
+    },
+    "nback": {
+      "name": "N-back",
+      "description": "Muista kirjaimet niiden välkkyessä. Harjoittaa työmuistia.",
+      "instructions": "Kirjaimet ilmestyvät yksi kerrallaan. Paina ”Match” (tai välilyöntiä), kun kirjain on sama kuin {n, plural, one {edellinen} other {# askelta sitten nähty}}.",
+      "levelLabel": "{n}-back",
+      "match": "Match",
+      "trial": "Kirjain {current} / {total}",
+      "done": "Tarkkuus {accuracy}: {hits} osumaa, {misses} ohi, {falseAlarms} virhehälytystä."
+    }
+  },
+  "courses": {
+    "title": "Kurssit",
+    "subtitle": "Lyhyitä, käytännönläheisiä oppitunteja ajattelutapasi ymmärtämiseen ja kehittämiseen.",
+    "soon": "Ensimmäiset kurssimme ovat valmistumassa ja ilmestyvät tänne pian.",
+    "cta": "Harjoittele sillä välin aivopeleillä",
+    "open": "Avaa",
+    "lessons": "{n, plural, one {# oppitunti} other {# oppituntia}}",
+    "beyondIq": {
+      "name": "Älykkyysosamäärää pidemmälle: Ajatteluprofiilisi",
+      "description": "Seitsemän oppituntia ajattelustasi: persoonallisuus, tunteet, päättely ja päätöksenteko. Profiilisi muodostuu viimeisellä oppitunnilla."
+    },
+    "sharpMind": {
+      "name": "Terävän mielen perusteet",
+      "description": "Kuusi oppituntia käytännön muisti-, logiikka- ja keskittymisharjoituksia, jokaisessa oppitunnissa on harjoitus."
+    }
+  },
+  "tests": {
+    "title": "Testit",
+    "subtitle": "Lisää testejä ajattelusi eri puolien tutkimiseen.",
+    "open": "Avaa",
+    "meta": "{questions} kysymystä · {minutes} min",
+    "quickIq": {
+      "name": "Pika-älykkyystesti",
+      "description": "Viisitoista kysymystä kuvioista, logiikasta, numeroista, sanoista ja muodoista. Lyhyt arvio tasostasi ja vahvuuksistasi."
+    },
+    "spatial": {
+      "name": "Avaruudellisen hahmottamisen testi",
+      "description": "Kääntele esineitä mielessäsi, taittele kuutioita ja paperia sekä hahmota rakenteita eri suunnista."
+    }
+  },
+  "legal": {
+    "terms": "Käyttöehdot",
+    "privacy": "Tietosuojakäytäntö",
+    "refund": "Palautuskäytäntö"
+  }
+}

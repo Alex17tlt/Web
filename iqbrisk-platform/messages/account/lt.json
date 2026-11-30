@@ -1,0 +1,42 @@
+{
+  "account": {
+    "title": "Paskyra",
+    "subtitle": "Tvarkyk savo profilį, kalbą ir narystę.",
+    "saved": "Pakeitimai išsaugoti.",
+    "errorUsername": "Vartotojo vardą turi sudaryti 2–24 simboliai: raidės, skaičiai, tarpai, taškai, brūkšneliai arba apatiniai brūkšniai.",
+    "profile": {
+      "title": "Profilis",
+      "avatar": "Pasirink savo piktogramą",
+      "username": "Vartotojo vardas",
+      "save": "Išsaugoti profilį"
+    },
+    "email": {
+      "title": "El. pašto adresas",
+      "hint": "Tai el. paštas, kurį naudojai pirkdamas. Norėdamas jį pakeisti, susisiek su pagalbos tarnyba."
+    },
+    "language": {
+      "title": "Kalba",
+      "save": "Išsaugoti"
+    },
+    "membership": {
+      "title": "Narystė",
+      "plan": "IQBrisk narystė",
+      "price": "{price} / mėn.",
+      "status": {
+        "trialing": "Bandomasis laikotarpis",
+        "active": "Aktyvi",
+        "canceling": "Atšaukta",
+        "canceled": "Pasibaigusi",
+        "past_due": "Mokėjimo problema"
+      },
+      "trialEnds": "Tavo bandomasis laikotarpis baigiasi {date}. Po to narystė bus atnaujinta už {price} per mėnesį.",
+      "renews": "Kitas atnaujinimas {date}.",
+      "accessUntil": "Turi prieigą iki {date}. Daugiau mokesčių nebus taikoma."
+    },
+    "support": {
+      "title": "Pagalba",
+      "body": "Turi klausimų apie savo rezultatą, atsiskaitymą ar prieigą? Mielai padėsime.",
+      "cta": "Rašyti į pagalbą"
+    }
+  }
+}

@@ -1,0 +1,539 @@
+{
+  "intl": "hr-HR",
+  "chrome": {
+    "back": "Natrag",
+    "skip": "Preskoči na e-mail",
+    "qCounter": "Pitanje {n} od {total}",
+    "pick": "Odaberi odgovor:",
+    "cardDeclined": "Tvoja kartica je odbijena.",
+    "continueNoPay": "Nastavi bez plaćanja",
+    "email": "E-mail",
+    "cardForm": "Podaci o kartici"
+  },
+  "half": {
+    "title": "Na <em>pola</em> si puta!",
+    "sub": "Odgovorio/la si na {nb} od {total} pitanja. Sljedećih {na} fokusira se na logiku, brojeve i oblike.",
+    "tips": [
+      "Odgovaraj instinktivno. Tvoja prva pomisao je često točna",
+      "Nema vremenskog ograničenja, ali brzina utječe na tvoj rezultat",
+      "Tvoje potpuno izvješće spremno je odmah nakon testa"
+    ],
+    "btn": "Nastavi"
+  },
+  "email": {
+    "title": "Unesi e-mail za <em>IQ rezultate</em>",
+    "sub": "Tamo ćemo poslati tvoje izvješće i osobni plan",
+    "privacy": "Poštujemo tvoju privatnost i nikada ne dijelimo tvoj e-mail. Pogledaj našu <a href=\"{privacy}\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--p)\">Politiku privatnosti</a>.",
+    "btn": "Vidi moje rezultate"
+  },
+  "loader": {
+    "title": "Analiziram tvoje <em>odgovore</em>",
+    "sub": "Uspoređujem tvoje rezultate s tisućama drugih",
+    "steps": [
+      "Provjeravam odgovore",
+      "Izračunavam tvoj IQ rezultat",
+      "Izrađujem tvoj plan treninga"
+    ],
+    "tips": [
+      "Tvoj IQ rezultat s detaljnom analizom",
+      "Snage u 4 kognitivna područja",
+      "Osobni plan za svakodnevni trening"
+    ]
+  },
+  "screens": {
+    "mword": {
+      "title": "Zapamti ovu <em>riječ</em>",
+      "sub": "Trebat će ti kasnije"
+    },
+    "mnum1": {
+      "title": "Zapamti <em>brojeve</em>",
+      "sub": "Pitat ćemo te o njima na sljedećem ekranu"
+    },
+    "lk1": {
+      "title": "Imam dobro pamćenje za simbole i njihov redoslijed"
+    },
+    "mnum2": {
+      "title": "Zapamti <em>brojeve</em>",
+      "sub": "Pitat ćemo te o njima na sljedećem ekranu"
+    },
+    "lk2": {
+      "title": "Lako prepoznajem i povezujem oblike"
+    },
+    "mshp": {
+      "title": "Zapamti <em>oblike</em> i njihov redoslijed",
+      "sub": "Pitat ćemo te o njima na sljedećem ekranu"
+    },
+    "form": {
+      "title": "Tvoj obrazac razmišljanja <em>poprima oblik</em>",
+      "text": "Svaki odgovor precizira tvoj kognitivni profil: kako razmišljaš, pamtiš i nosiš se s pritiskom. Još samo nekoliko i tvoja analiza bit će spremna."
+    },
+    "mnum3": {
+      "title": "Zapamti <em>brojeve</em>",
+      "sub": "Pitat ćemo te o njima na sljedećem ekranu"
+    },
+    "almost": {
+      "title": "Skoro <em>gotovo!</em>",
+      "text": "{pc}% dovršeno. Još nekoliko odgovora i tvoj potpuni IQ profil je spreman."
+    },
+    "lk3": {
+      "title": "Ne moraš biti prirodni genij. Uporna vježba je ono što zaista razvija tvoj um"
+    },
+    "lk4": {
+      "title": "Često uspoređujem svoj učinak s ljudima oko sebe"
+    },
+    "edu": {
+      "title": "Koja je tvoja razina <em>obrazovanja</em>?",
+      "sub": "Koristimo ga za usporedbu s ljudima poput tebe",
+      "opts": [
+        "Neko srednjoškolsko obrazovanje",
+        "Završena srednja škola",
+        "Viša ili strukovna škola",
+        "Preddiplomski studij",
+        "Diplomski ili poslijediplomski studij"
+      ]
+    },
+    "confirm": {
+      "title": "Potvrdi svoje <em>odgovore?</em>",
+      "text": "Nakon ove točke, odgovore više ne možeš mijenjati.",
+      "btn": "Potvrdi i nastavi"
+    }
+  },
+  "questions": {
+    "q01": {
+      "title": "Koji je kvadrat <em>tamniji</em>?",
+      "sub": "Dobro pogledaj prije nego što odgovoriš",
+      "options": {
+        "a": "Lijevo",
+        "b": "Desno",
+        "c": "Isto"
+      }
+    },
+    "q02": {
+      "title": "Koliko <em>trokuta</em> možeš pronaći?",
+      "sub": "Prebroji trokute svih veličina"
+    },
+    "q03": {
+      "title": "Čitaj <em>pažljivo</em>",
+      "sub": "Sofija ima 12 balona. Svi osim 5 odlete. Koliko je balona ostalo?"
+    },
+    "q04": {
+      "title": "Koji je <em>broj</em> skriven?",
+      "sub": "Fokusiraj se na točkice druge boje"
+    },
+    "q05": {
+      "title": "Što slijedi <em>nakon toga</em>?",
+      "sub": "Pronađi pravilo u nizu"
+    },
+    "q06": {
+      "title": "Koja je bila <em>posljednja znamenka</em>?",
+      "sub": "Iz sjećanja"
+    },
+    "q07": {
+      "title": "Odaberi nedostajući <em>dio</em>",
+      "sub": "Pogledaj sliku kao cjelinu"
+    },
+    "q08": {
+      "title": "Odaberi nedostajući <em>komad</em>",
+      "sub": "Pogledaj retke i stupce"
+    },
+    "q09": {
+      "title": "Dopuni <em>uzorak</em>",
+      "sub": "Koji oblik zamjenjuje upitnik?"
+    },
+    "q10": {
+      "title": "Koji predmet <em>ne pripada ovdje</em>?",
+      "sub": "Pogledaj sve slike",
+      "options": {
+        "a": "Galaksija",
+        "b": "Asteroid",
+        "c": "Zvijezda",
+        "d": "Mjesec",
+        "e": "Komet",
+        "f": "Podmornica"
+      }
+    },
+    "q11": {
+      "title": "Pronađi <em>nedostajući broj</em>",
+      "sub": "Pogledaj razmak između brojeva"
+    },
+    "q12": {
+      "title": "Vidiš li <em>broj</em>?",
+      "sub": "Uzmi si vremena"
+    },
+    "q13": {
+      "title": "Koliko <em>oblika</em> vidiš?",
+      "sub": "Prebroji svaki krug, trokut i kvadrat"
+    },
+    "q14": {
+      "title": "Koja je bila <em>4. znamenka</em>?",
+      "sub": "Iz memorije"
+    },
+    "q15": {
+      "title": "Koje slovo dolazi <em>sljedeće</em>?",
+      "sub": "Pogledaj razmake između slova"
+    },
+    "q16": {
+      "title": "Koliko ima <em>ljubičastih trokuta</em>?",
+      "sub": "Prebroji samo ljubičaste trokute"
+    },
+    "q17": {
+      "title": "Koliko <em>strana</em> ima kocka?",
+      "sub": "Zamisli to u glavi"
+    },
+    "q18": {
+      "title": "Odaberi dio koji <em>nedostaje</em>",
+      "sub": "Pogledaj retke i stupce"
+    },
+    "q19": {
+      "title": "Vidiš li <em>točan broj</em>?",
+      "sub": "Ovo je malo teže"
+    },
+    "q20": {
+      "title": "Pronađi <em>broj koji nedostaje</em>",
+      "sub": "Svaki red slijedi isto pravilo"
+    },
+    "q21": {
+      "title": "Koji je oblik bio <em>3.</em>?",
+      "sub": "Iz memorije"
+    },
+    "q22": {
+      "title": "Pronađi skrivena <em>slova</em>",
+      "sub": "3 slova, slijeva nadesno"
+    },
+    "q23": {
+      "title": "Dobro <em>razmisli</em>",
+      "sub": "Prestižeš trkača na 3. mjestu. Na kojem si sada mjestu?",
+      "options": {
+        "a": "1.",
+        "b": "2.",
+        "c": "3.",
+        "d": "4."
+      }
+    },
+    "q24": {
+      "title": "Što dolazi <em>sljedeće</em>?",
+      "sub": "Svaki broj ovisi o dva prethodna"
+    },
+    "q25": {
+      "title": "Koliko <em>znamenki</em> vidiš?",
+      "sub": "Prebroji samo brojeve"
+    },
+    "q26": {
+      "title": "Pronađi <em>figuru koja nedostaje</em>",
+      "sub": "Svaki red i stupac sadrži svaki oblik i svaku boju jednom"
+    },
+    "q27": {
+      "title": "Što pripada u <em>prazninu</em>?",
+      "sub": "Pronađi pravilo"
+    },
+    "q28": {
+      "title": "Koja je bila <em>2. znamenka</em>?",
+      "sub": "Iz memorije"
+    },
+    "q29": {
+      "title": "Dopuni <em>uzorak</em>",
+      "sub": "Koji dio popunjava prazninu?"
+    },
+    "q30": {
+      "title": "Dopuni <em>uzorak</em>",
+      "sub": "Svaki red slijedi isto pravilo"
+    },
+    "q31": {
+      "title": "Što dolazi <em>sljedeće</em>?",
+      "sub": "Promatraj kako se razmak mijenja"
+    },
+    "q32": {
+      "title": "Pronađi <em>skriveni broj</em>",
+      "sub": "Pogledaj pažljivo"
+    },
+    "q33": {
+      "title": "Koju smo te <em>riječ</em> tražili da zapamtiš?",
+      "sub": "Iz memorije"
+    },
+    "q34": {
+      "title": "Koliki je <em>kut</em>?",
+      "sub": "Između kazaljki na satu u 3:00"
+    }
+  },
+  "loaderQ": {
+    "y": "Da",
+    "n": "Ne",
+    "q": [
+      {
+        "chip": "Za prilagodbu tvog plana",
+        "q": "Završavaš li obično ono što započneš?",
+        "hint": "Tvoj odgovor nam pomaže odrediti pravi tempo tvog treninga"
+      },
+      {
+        "chip": "Još malo",
+        "q": "Primjećuješ li često detalje koje drugi propuste?",
+        "hint": "Ovo nam pomaže personalizirati tvoje izvješće"
+      }
+    ]
+  },
+  "ui2": {
+    "memChip": "Zadatak memorije",
+    "ready": "Spreman sam",
+    "agree": "U kojoj se mjeri slažeš?",
+    "lo": "Uopće ne",
+    "hi": "Potpuno se slažem",
+    "cont": "Nastavi"
+  },
+  "ct": {
+    "teaserH": "Tvoj rezultat je <em>spreman</em>",
+    "teaserS": "Analizirali smo tvojih {n} odgovora. Tvoj IQ rezultat i potpuni kognitivni profil te čekaju.",
+    "teaserDom": [
+      "Logika",
+      "Memorija",
+      "Pažnja",
+      "Brzina",
+      "Fleksibilnost"
+    ],
+    "teaserBtn": "Vidi moj rezultat",
+    "locked": "Zaključano",
+    "emailL": "E-mail za tvoje rezultate",
+    "emailPh": "your@email.com",
+    "consent": "Slažem se s {tp} probnim razdobljem koje se obnavlja po cijeni od {mp}/mjesečno do otkazivanja.",
+    "links": "Pročitaj <a href=\"/terms-of-use\" target=\"_blank\" rel=\"noopener\">Uvjete korištenja</a>, <a href=\"/privacy-policy\" target=\"_blank\" rel=\"noopener\">Pravila privatnosti</a> i <a href=\"/refund-policy\" target=\"_blank\" rel=\"noopener\">Politiku povrata</a>.",
+    "submit": "Nastavi na plaćanje",
+    "wait": "Molimo pričekaj",
+    "retry": "Pokušaj ponovo",
+    "badEmail": "Molimo unesi važeću e-mail adresu",
+    "needConsent": "Molimo označi okvir za prihvaćanje uvjeta",
+    "apiErr": "Nešto je pošlo po zlu. Molimo pokušaj ponovo.",
+    "noAttempt": "Molimo prvo dovrši test.",
+    "secureNext": "Plaćanje ćeš dovršiti na sigurnoj stranici",
+    "mock": "Testni način: nema stvarnog plaćanja",
+    "saveErr": "Nismo uspjeli spremiti tvoje odgovore. Provjeri vezu i pokušaj ponovo.",
+    "saving": "Spremanje tvojih odgovora",
+    "doneH": "Plaćanje dovršeno <em>(testni način)</em>",
+    "doneS": "U stvarnom načinu rada stranica za plaćanje korisnika preusmjerava izravno na IQBrisk platformu.",
+    "half": "Odgovorio si na ${nb} od ${QUIZ.length} pitanja. Sljedećih ${na} fokusira se na logiku, brojeve i oblike."
+  },
+  "offer": {
+    "h1": "Tvoj IQ rezultat je <em>spreman!</em>",
+    "calc": "Izračunato na temelju tvojih <b>{n}</b> odgovora",
+    "avg": "Prosjek",
+    "you": "Ti",
+    "gen": "Genijalac",
+    "promo": "<b>{code}</b> promo kod primijenjen: {pct}% popusta",
+    "left": "Rezervirano za",
+    "trial": "{d}-dnevno probno razdoblje",
+    "due": "Ukupno za platiti danas",
+    "save": "Uštedi {pct}%",
+    "cta": "Otkrij moj IQ",
+    "saved": "Tvoj rezultat je spremljen na <b>{email}</b>",
+    "savedNo": "Tvoj rezultat je spremljen na tvoju e-adresu",
+    "trust": [
+      "Sigurna naplata",
+      "Otkaži bilo kada",
+      "Prijateljska podrška"
+    ],
+    "payH": "Odaberi način plaćanja",
+    "methods": [
+      "Apple Pay",
+      "Google Pay",
+      "Kreditna ili debitna kartica"
+    ],
+    "mb": [
+      "Brza naplata jednim dodirom",
+      "Podaci tvoje kartice zaštićeni su enkripcijom"
+    ],
+    "btn": [
+      "Nastavi s Apple Pay",
+      "Nastavi s Google Pay",
+      "Nastavi karticom"
+    ],
+    "payph": "Pružatelj usluge plaćanja (Stripe, Paddle, Solidgate) povezuje se ovdje",
+    "getH": "Što dobivaš",
+    "get": [
+      "Provjeri svoje detaljne rezultate i vidi gdje se nalaziš među svim sudionicima",
+      "Saznaj u čemu briljiraš: logika, brzina ili pamćenje",
+      "Otkrij što tvoj način razmišljanja izdvaja od ostalih",
+      "Otključaj praktične savjete za izoštravanje svojih kognitivnih sposobnosti"
+    ],
+    "planH": "Tvoj osobni <em>4-tjedni plan</em>",
+    "planSub": "Osmišljen prema tvojim ciljevima i {t} dnevno",
+    "weeks": [
+      "Danas",
+      "1. tjedan",
+      "2. tjedan",
+      "3. tjedan",
+      "4. tjedan"
+    ],
+    "illus": "Ilustrativna projekcija uz svakodnevni trening",
+    "defGoal": "Razmišljaj brže",
+    "defTime": "10 minuta",
+    "daily": "Dnevni {t} treninzi s igrama i zagonetkama",
+    "terms": "Dodirom na gumb i dovršetkom kupnje pristaješ na plaćenu pretplatu s automatskom obnovom. Danas će ti biti naplaćeno {tp} za {d}-dnevno probno razdoblje. Nakon isteka probnog razdoblja, tvoja se pretplata automatski obnavlja po cijeni od {mp}/mjesečno dok je ne otkažeš. Možeš otkazati bilo kada u postavkama svog računa. Podrška: {sup}",
+    "links": [
+      "Uvjeti korištenja",
+      "Pravila o privatnosti",
+      "Uvjeti pretplate",
+      "Politika povrata sredstava"
+    ],
+    "cmpH": "Kako se uspoređuješ",
+    "scale": "IQ ljestvica",
+    "names": [
+      "Ispod prosjeka",
+      "Prosječno",
+      "Ti",
+      "Pametan",
+      "Genijalac"
+    ],
+    "legend": "% = udio ljudi s nižim rezultatom",
+    "exp": "Tvoj popust istječe za",
+    "off": "{pct}% POPUSTA",
+    "lbl": [
+      "IQ 132",
+      "Ti",
+      "IQ 160"
+    ],
+    "profH": "Tvoj IQ profil",
+    "prof1": "Tvoje najjače područje je <b>{cat}</b> s <b>{p}%</b>. Tvoje <b>{cat2}</b> možda krije skrivenu prednost.",
+    "prof2": "Tvoj potpuni kognitivni profil pokazuje kako tvoje snage djeluju zajedno. Otključaj ga za potpuni uvid.",
+    "lbl5": [
+      "Da Vinci",
+      "Marie Curie",
+      "Ti",
+      "Einstein",
+      "Tesla"
+    ],
+    "prof1b": "Analizirali smo 5 područja tvog razmišljanja. Tvoja istaknuta snaga je <b>{cat}</b>.",
+    "prof2b": "Otključaj cijelo izvješće kako bi vidio točan rezultat u svakom području.",
+    "top": "Glavna snaga",
+    "lockt": "Rezultat skriven",
+    "getnow": "Preuzmi odmah",
+    "discH": "Otkrij svoj <em>IQ</em>",
+    "discS": "Otključaj svoj potpuni kognitivni profil.",
+    "pills": [
+      "Pamćenje",
+      "Brojevi",
+      "Vizualno",
+      "Logika"
+    ],
+    "pmA": [
+      "Jednostavno i privatno plaćanje uz Face ID ili Touch ID",
+      "Čuva tvoje financijske podatke sigurnima uz end-to-end enkripciju",
+      "Zaštićeno jedinstvenim brojem uređaja Apple Pay-a"
+    ],
+    "pmG": [
+      "Brza naplata karticama spremljenim na tvom Google računu",
+      "Tvoj broj kartice se nikada ne dijeli s nama",
+      "Zaštićeno Google sigurnošću"
+    ],
+    "cont": "Nastavi s",
+    "ssl": "Tvoji podaci o plaćanju su sigurni uz SSL/TLS enkripciju",
+    "cardBtn": "Plati karticom",
+    "cardNote": "Ovdje se otvara siguran obrazac za karticu tvog pružatelja usluge plaćanja",
+    "cardL": "Kreditna ili debitna kartica",
+    "revH": "Što kažu naši korisnici",
+    "revs": [
+      {
+        "t": "Više od brojke",
+        "x": "Analiza mi je pomogla razumjeti rezultate izvan samog IQ rezultata.",
+        "n": "<b>Emily Carter</b>"
+      },
+      {
+        "t": "Jasno i lako razumljivo",
+        "x": "Svidjelo mi se što su rezultati jednostavno objašnjeni, sa svime na jednom vizualnom profilu.",
+        "n": "<b>James Wilson</b>"
+      },
+      {
+        "t": "Zanimljiva perspektiva",
+        "x": "Došao sam po svoj IQ rezultat, a ostao istraživati različite načine na koje razmišljam.",
+        "n": "<b>Sophie Bennett</b>"
+      }
+    ],
+    "revNote": "Primjeri recenzija: zamijeni stvarnim recenzijama kupaca prije lansiranja",
+    "faqH": "Često postavljana pitanja",
+    "faq": [
+      [
+        "Zašto je ovaj IQ test drugačiji od ostalih na internetu?",
+        "Kombinira zadatke pamćenja, logike, brojeva i vizualne zadatke u jednoj kratkoj sesiji, a izvješće raščlanjuje rezultat po područjima umjesto da ti daje samo jednu brojku."
+      ],
+      [
+        "Daje li ovaj IQ test točne rezultate?",
+        "Dobivaš pouzdanu procjenu na temelju svojih odgovora. Kao i svaki online test, nije klinička procjena, ali je odličan način da vidiš svoje snage i slabosti."
+      ],
+      [
+        "Jesu li moji rezultati privatni?",
+        "Da. Tvoji su rezultati osobni i ne prikazuju se nikome drugome. Detalje možeš pročitati u našim Pravilima o privatnosti."
+      ],
+      [
+        "Mogu li ponovno riješiti test kasnije?",
+        "Da. Možeš ga ponovno riješiti bilo kada i usporediti kako se tvoj rezultat mijenja."
+      ],
+      [
+        "Što ću pronaći u svom IQ izvješću?",
+        "Tvoj IQ rezultat, raščlambu po pamćenju, logici, brojevima i vizualnoj percepciji te savjete o tome gdje se možeš najviše poboljšati."
+      ],
+      [
+        "Hoće li mi ovo pomoći izoštriti um?",
+        "Da. Tvoj plan uključuje kratke dnevne vježbe koje se fokusiraju na područja u kojima imaš najviše prostora za napredak."
+      ]
+    ],
+    "up": {
+      "h": "Brain Boost Pack",
+      "s": "Misli brže, pamti više.",
+      "b": [
+        "Memory Mastery: vodič od 66 stranica",
+        "30 dana 10-minutnih vježbi za mozak",
+        "Jednokratna cijena: {price}"
+      ],
+      "btn": "Nastavi",
+      "note": "Dodirni Nastavi za trenutni pristup. Ovo je jednokratno plaćanje, a ne pretplata.",
+      "cards": [
+        "Memory Mastery",
+        "Dnevni treninzi",
+        "Logičke vježbe",
+        "Brzo čitanje",
+        "Knjiga zagonetki",
+        "Plan fokusa"
+      ]
+    },
+    "termsLinks": "Pogledaj naše <a href=\"{t}\" target=\"_blank\" rel=\"noopener\">Uvjete korištenja</a>, <a href=\"{t}\" target=\"_blank\" rel=\"noopener\">Uvjete pretplate</a> i <a href=\"{r}\" target=\"_blank\" rel=\"noopener\">Politiku povrata</a>.",
+    "edit": "Promijeni e-mail",
+    "bad": "Molimo unesi važeću e-mail adresu",
+    "applyBtn": "Plati putem Apple Pay",
+    "saveBtn": "Spremi",
+    "disc2": "Nastavkom potvrđujem da sam pročitao/la i slažem se s <a href=\"{t}\" target=\"_blank\" rel=\"noopener\">Uvjetima korištenja</a>, <a href=\"{t}\" target=\"_blank\" rel=\"noopener\">Uvjetima naplate</a> i <a href=\"{r}\" target=\"_blank\" rel=\"noopener\">Politikom povrata</a>. Započni svoje {d}-dnevno probno razdoblje za {tp}. Nakon probnog razdoblja, bit će ti naplaćeno {mp} svakog mjeseca počevši od {date} do otkazivanja. Dovršavanjem kupnje pristaješ na to da sigurno pohranimo tvoje podatke o plaćanju za buduće naplate. Nema povrata novca za djelomična razdoblja. Svoju pretplatu možeš otkazati bilo kada putem postavki računa ili kontaktiranjem podrške na <a href=\"mailto:{sup}\">{sup}</a>.",
+    "cn": "Broj kartice",
+    "ce": "MM / YY",
+    "cc": "CVC",
+    "cardPay": "Plati {tp}",
+    "locale": "hr-HR",
+    "up2": {
+      "chip": "Jednokratna ponuda",
+      "was": "Redovna cijena",
+      "now": "Danas",
+      "save": "Uštedi {pct}%",
+      "no": "Ne, hvala",
+      "ico": [
+        "book",
+        "cal",
+        "tag"
+      ]
+    },
+    "coH": "Tvoje IQ izvješće je <em>na korak od tebe</em>",
+    "secure": "Sigurno plaćanje",
+    "item": "IQ test",
+    "discL": "{pct}% uvodni popust",
+    "saveL": "Upravo si uštedio/la {amt} ({pct}% popusta)",
+    "emailL": "E-mail:",
+    "payWith": "Plati putem",
+    "orL": "ili",
+    "payCard": "Plati karticom",
+    "reserved": "Tvoj popust je rezerviran za",
+    "min": "min",
+    "close": "Zatvori",
+    "payWord": "Pay"
+  },
+  "cats": {
+    "vis": "Vizualna percepcija",
+    "pat": "Prepoznavanje uzoraka",
+    "log": "Logičko zaključivanje",
+    "num": "Numeričke sposobnosti",
+    "mem": "Radna memorija"
+  }
+}

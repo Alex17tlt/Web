@@ -1,0 +1,37 @@
+{
+  "billing": {
+    "alreadyMember": "Tu jau esi IQBrisk biedrs, tāpēc jauns maksājums netika veikts. Šeit ir tavi rezultāti.",
+    "pastDue": "Tavs pēdējais maksājums neizdevās. Mēs mēģināsim vēlreiz automātiski, un tikmēr tu saglabāsi piekļuvi. Lūdzu, atjaunini savu karti, lai to nezaudētu.",
+    "updateCard": "Atjaunināt maksājumu karti",
+    "cardError": "Neizdevās atvērt kartes atjaunināšanas lapu. Lūdzu, mēģini vēlreiz vai sazinies ar mums pa e-pastu {email}.",
+    "checkoutTerms": "Šodien tu maksā tikai izmēģinājuma cenu. Pēc {days} dienām tava dalība automātiski atjaunosies par augstāk norādīto mēneša cenu, līdz tu to atcelsi. Tu vari atcelt dalību jebkurā laikā savā kontā.",
+    "email": {
+      "trialReminder": {
+        "subject": "Tavs IQBrisk izmēģinājuma periods beidzas {date}",
+        "intro": "Īss atgādinājums: tavs IQBrisk izmēģinājuma periods drīz beigsies.",
+        "chargeDate": "Pirmais ikmēneša maksājums",
+        "amount": "Summa",
+        "body": "{date} tava dalība turpināsies automātiski, un no tevis tiks iekasēti {price}. Pēc tam {price} tiks iekasēti katru mēnesi, līdz tu atcelsi dalību.",
+        "manage": "Pārvaldīt manu dalību",
+        "cancelNote": "Nevēlies turpināt? Atcel pirms {date}, un maksa netiks iekasēta:",
+        "cancelLink": "Atcelt manu abonementu"
+      },
+      "renewal": {
+        "subject": "Tava IQBrisk maksājuma kvīts",
+        "intro": "Paldies! Tava IQBrisk dalība ir atjaunota.",
+        "item": "IQBrisk dalība (1 mēnesis)",
+        "amount": "Samaksātā summa",
+        "date": "Datums",
+        "invoice": "Rēķina numurs",
+        "viewInvoice": "Skatīt rēķinu",
+        "next": "Nākamā atjaunošana ir {date}. Tu vari atcelt dalību jebkurā laikā savā kontā."
+      },
+      "failed": {
+        "subject": "Nepieciešama rīcība: tavs IQBrisk maksājums neizdevās",
+        "intro": "Mēs nevarējām iekasēt {amount} par tavu IQBrisk dalību.",
+        "body": "Mēs mēģināsim vēlreiz automātiski tuvāko dienu laikā, un tikmēr tu saglabāsi pilnu piekļuvi. Lai nezaudētu piekļuvi, lūdzu, atjaunini savu maksājumu karti.",
+        "cta": "Atjaunināt maksājumu karti"
+      }
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "certificate": {
+    "pdf": {
+      "title": "Certificat",
+      "subtitle": "Evaluare cognitivă",
+      "certifies": "Se certifică faptul că",
+      "completed": "a finalizat evaluarea cognitivă IQBrisk și a obținut un scor de tip IQ de",
+      "percentile": "Percentilă estimată: {percentile}",
+      "date": "Data",
+      "id": "ID certificat",
+      "verify": "Verifică la"
+    },
+    "page": {
+      "eyebrow": "Certificat",
+      "title": "Certificatul tău",
+      "subtitle": "Descarcă certificatul în format PDF sau distribuie rezultatul verificat.",
+      "download": "Descarcă PDF",
+      "viewPublic": "Vezi pagina publică",
+      "nameHint": "Numele de pe certificat: {name}.",
+      "editName": "Modifică-l în contul tău"
+    },
+    "verify": {
+      "verified": "Certificat verificat",
+      "body": "A finalizat evaluarea cognitivă IQBrisk la data de {date}.",
+      "score": "Scor de tip IQ",
+      "percentile": "Percentilă estimată: {percentile}",
+      "id": "ID certificat: {code}",
+      "notFound": "Certificatul nu a fost găsit",
+      "notFoundBody": "Nu am putut găsi un certificat cu acest ID. Te rugăm să verifici dacă a fost introdus corect.",
+      "cta": "Susține testul IQBrisk",
+      "metaTitle": "{name} a obținut {iq} la testul IQBrisk"
+    },
+    "og": {
+      "verified": "Rezultat verificat",
+      "scored": "are un scor de tip IQ de",
+      "percentile": "Percentilă estimată: {percentile}"
+    },
+    "account": {
+      "title": "Nume pe certificat",
+      "hint": "Opțional. Apare pe certificatul tău și pe pagina publică de verificare. Dacă rămâne gol, se va folosi numele tău de utilizator.",
+      "placeholder": "ex. Anna Müller",
+      "error": "Numele de pe certificat trebuie să aibă între 2 și 60 de caractere: litere, spații, puncte, apostrofuri sau cratime."
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "cancel": {
+    "title": "Tühista tellimus",
+    "stepOf": "{current}. samm {total}-st",
+    "continue": "Jätka",
+    "back": "Tagasi",
+    "skip": "Jäta küsimused vahele",
+    "keep": "Säilita minu liikmesus",
+    "intent": {
+      "title": "Kas oled kindel, et soovid lahkuda?",
+      "body": "Saadame sulle e-kirjaga lingi tellimuse haldamiseks ja tühistamise lõpetamiseks.",
+      "yes": "Jah, soovin lahkuda",
+      "stay": "Ei, jään edasi",
+      "sending": "Saadan…",
+      "sentTitle": "Kontrolli oma e-posti",
+      "sentBody": "Saatsime sulle juhised tellimuse tühistamiseks.",
+      "alreadyTitle": "Juba tühistatud",
+      "alreadyBody": "Sinu tellimus on juba tühistatud. Sul on ligipääs kuni praeguse perioodi lõpuni.",
+      "close": "Sulge"
+    },
+    "reason": {
+      "title": "Miks soovid tühistada?",
+      "subtitle": "Valikuline. Sinu vastus aitab meil areneda.",
+      "options": {
+        "too_expensive": "See on liiga kallis",
+        "only_result": "Tahtsin vaid oma testi tulemust",
+        "not_useful": "Sisu pole minu jaoks kasulik",
+        "no_time": "Mul pole aega seda kasutada",
+        "technical": "Mul esines tehnilisi probleeme",
+        "other": "Muu põhjus"
+      }
+    },
+    "feedback": {
+      "title": "Mida saaksime paremini teha?",
+      "subtitle": "Valikuline. Anna teada, mis oleks muutnud IQBrisk-i väärtuslikuks.",
+      "placeholder": "Sinu ettepanekud…"
+    },
+    "offer": {
+      "title": "Enne kui lähed",
+      "headline": "{monthly} kuus",
+      "body": "Jää meiega järgmiseks {months} kuuks hinnaga {monthly} kuus. See on kokku {total}. Pärast seda taastub tavahind.",
+      "accept": "Nõustu pakkumisega",
+      "decline": "Ei aitäh, tühista tellimus",
+      "accepted": "Pakkumine rakendatud",
+      "acceptedBody": "Täname, et jäid meiega! Maksad järgmised {months} kuud {monthly} kuus (kokku {total}). Pärast seda taastub tavahind."
+    },
+    "confirm": {
+      "title": "Kinnita tühistamine",
+      "body": "Sinu tellimus ei uuene ja sinult ei võeta enam tasu. Sul on täielik ligipääs kuni {date}.",
+      "button": "Tühista kohe",
+      "working": "Tühistan…"
+    },
+    "error": "Midagi läks valesti. Palun proovi uuesti või võta meiega ühendust aadressil {email}.",
+    "done": {
+      "title": "Sinu tellimus on tühistatud",
+      "body": "Sinu kaardilt ei võeta enam tasu. Sul on täielik ligipääs kuni {date}.",
+      "emailSent": "Kinnitus on saadetud aadressile {email}.",
+      "cta": "Tagasi töölauale"
+    },
+    "email": {
+      "subject": "Sinu IQBrisk-i tellimus on tühistatud",
+      "intro": "See e-kiri kinnitab, et sinu IQBrisk-i tellimus on tühistatud.",
+      "access": "Sinu kaardilt enam makseid ei võeta. Sul on platvormile täielik ligipääs kuni {date}.",
+      "date": "Tühistatud",
+      "reference": "Tühistamise viide",
+      "changedMind": "Muutsid meelt? Kirjuta meile aadressil {email} ja me taastame sinu liikmesuse.",
+      "leaving": {
+        "subject": "Kahju, et lahkud",
+        "intro": "Kahju, et lahkud.",
+        "body": "Kasuta allolevat nuppu oma tellimuse haldamiseks. Saad meile öelda, miks lahkud, ja tühistamise seal lõpule viia.",
+        "cta": "Halda tellimust"
+      }
+    }
+  }
+}

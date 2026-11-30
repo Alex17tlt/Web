@@ -1,0 +1,183 @@
+{
+  "ui": {
+    "tag": "12 minuter",
+    "title": "Snabbt <em>IQ</em>-test",
+    "sub": "15 frågor om mönster, logik, siffror, ord och former. Få en uppskattning av din IQ-nivå och en profil över dina styrkor.",
+    "questions": "frågor",
+    "minutes": "minuter",
+    "areas": "färdighetsområden",
+    "start": "Starta testet",
+    "rules": [
+      "Frågorna blir svårare ju längre du kommer.",
+      "Arbeta ensam, utan miniräknare.",
+      "Du kan hoppa över en fråga, men du kan inte gå tillbaka.",
+      "När tiden är ute avslutas testet."
+    ],
+    "disclaimer": "Detta snabbtest ger en ungefärlig uppskattning på en skala där 100 är genomsnitt. Det är inte ett standardiserat eller kliniskt IQ-test och har inte normerats på en stor population. Se det som en snabb ögonblicksbild för träning.",
+    "domains": {
+      "num": "Siffror",
+      "logic": "Logik",
+      "verb": "Ord",
+      "vis": "Visuell slutledningsförmåga"
+    },
+    "skip": "Hoppa över",
+    "next": "Nästa",
+    "finish": "Se mitt resultat",
+    "timeout": "Tiden är ute. Här är ditt resultat för de frågor du besvarade.",
+    "yourIQ": "Din uppskattade IQ",
+    "range": "Troligt intervall: {lo}–{hi}",
+    "higher": "Högre än cirka {p}% av befolkningen på denna skala",
+    "levels": [
+      "Mycket hög",
+      "Hög",
+      "Över genomsnittet",
+      "Genomsnittlig",
+      "Under genomsnittet"
+    ],
+    "correct": "Rätt svar",
+    "time": "Tid",
+    "strongest": "Starkaste område",
+    "profile": "Din profil",
+    "review": "Granska svaren",
+    "answer": "Svar",
+    "skipped": "hoppade över",
+    "again": "Gör om",
+    "share": "Dela resultat",
+    "shareText": "Jag fick en uppskattad IQ på {iq} på IQBrisk snabbtest. Kan du slå det? iqbrisk.com",
+    "copied": "Kopierat till urklipp"
+  },
+  "q": [
+    {
+      "q": "Vilket nummer kommer härnäst?",
+      "why": "+6 varje gång.",
+      "opts": [
+        "27",
+        "28",
+        "29",
+        "31"
+      ]
+    },
+    {
+      "q": "Pilot är till flygplan som kapten är till …",
+      "why": "En pilot styr ett flygplan; en kapten styr ett skepp.",
+      "opts": [
+        "skepp",
+        "hav",
+        "besättning",
+        "uniform"
+      ]
+    },
+    {
+      "q": "Vilket ord passar inte in?",
+      "why": "Koppar, järn och silver är metaller; marmor är en sten.",
+      "opts": [
+        "koppar",
+        "järn",
+        "silver",
+        "marmor"
+      ]
+    },
+    {
+      "q": "Ett recept för 4 personer kräver 300 g mjöl. Hur mycket mjöl behövs för 10 personer?",
+      "why": "75 g per person × 10 = 750 g.",
+      "opts": [
+        "600 g",
+        "700 g",
+        "750 g",
+        "800 g"
+      ]
+    },
+    {
+      "q": "Låda A är tyngre än låda B men lättare än låda C. Låda D är lättare än låda B. Vilken låda är lättast?",
+      "why": "Ordning från tyngst: C, A, B, D.",
+      "opts": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "q": "Vilket nummer ersätter frågetecknet?",
+      "why": "I varje rad blir de två första talen tillsammans det tredje: 7 + 2 = 9.",
+      "opts": [
+        "5",
+        "9",
+        "11",
+        "14"
+      ]
+    },
+    {
+      "q": "Vilket alternativ fullbordar rutnätet?",
+      "why": "I varje rad vrids visaren 45° medurs från ruta till ruta. Den nedersta raden börjar pekande åt vänster, så den sista rutan pekar rakt upp."
+    },
+    {
+      "q": "Alla zempar är lirpar. Vissa lirpar är blå. Inget blått är runt. Vilket påstående måste vara sant?",
+      "why": "De blå lirparna kan inte vara runda, så åtminstone vissa lirpar är inte runda. Inget säger oss om någon zemp är blå eller rund.",
+      "opts": [
+        "Ingen zemp är rund",
+        "Vissa lirpar är inte runda",
+        "Vissa zempar är blå",
+        "Alla lirpar är runda"
+      ]
+    },
+    {
+      "q": "Vilket nummer kommer härnäst?",
+      "why": "Dubbla talet och lägg till 1: 47 × 2 + 1 = 95.",
+      "opts": [
+        "71",
+        "94",
+        "95",
+        "96"
+      ]
+    },
+    {
+      "q": "En telefon tappar 10 % av sitt värde varje år. Den är värd $500 idag. Vad är den värd om två år?",
+      "why": "Efter ett år: $450. Efter två: 90 % av $450 = $405. Värdeminskningen beräknas på det nya värdet varje gång.",
+      "opts": [
+        "$400",
+        "$405",
+        "$410",
+        "$450"
+      ]
+    },
+    {
+      "q": "Tre av dessa har samma form, bara vridna. Vilken är annorlunda?",
+      "why": "Det är en spegelbild av de andra. Ingen vridning kan skapa den."
+    },
+    {
+      "q": "Vilket alternativ fullbordar rutnätet?",
+      "why": "I varje rad visar den tredje kvadraten de prickar som finns i exakt en av de två första kvadraterna. Prickar som finns i båda tar ut varandra."
+    },
+    {
+      "q": "Vad är vinkeln mellan tim- och minutvisaren på en klocka klockan 9:30?",
+      "why": "Klockan 9:30 pekar minutvisaren på 6 (180°) och timvisaren är halvvägs mellan 9 och 10 (285°). 285 − 180 = 105°.",
+      "opts": [
+        "90°",
+        "100°",
+        "105°",
+        "120°"
+      ]
+    },
+    {
+      "q": "Vilket nummer kommer härnäst?",
+      "why": "Två sekvenser turas om: 8, 10, 12, 14 (+2) och 12, 15, 18 (+3). Nästa nummer tillhör den första.",
+      "opts": [
+        "14",
+        "16",
+        "20",
+        "21"
+      ]
+    },
+    {
+      "q": "Anna är dubbelt så gammal som Ben var när Anna var lika gammal som Ben är nu. Anna är 40. Hur gammal är Ben?",
+      "why": "Om Ben är 30, var Anna 30 för 10 år sedan och Ben 20. Anna är nu 40 = 2 × 20.",
+      "opts": [
+        "20",
+        "25",
+        "30",
+        "35"
+      ]
+    }
+  ]
+}

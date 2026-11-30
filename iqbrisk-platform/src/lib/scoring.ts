@@ -1,33 +1,40 @@
 import quizFile from "../../content/quiz.json";
+import { getQuizFlow } from "./quiz-flows";
 import { DOMAINS, type Answer, type Domain, type DomainScores } from "./types";
 
-type AnswerKey = Record<string, { correct: string; domain: Domain }>;
+export type AnswerKey = Record<string, { correct: string; domain: Domain }>;
 
 type QuizQuestion = { id: string; correct?: string; domain?: string; options?: { id: string }[] };
 type QuizFile = { order?: string[]; questions?: QuizQuestion[] };
 const QUIZ_FILE = quizFile as QuizFile;
 const DOMAIN_SET = new Set<string>(DOMAINS);
 
-/** Correct answers for questions still listed in content/quiz.json `order`. */
-function answerKeyFromQuiz(file: QuizFile = QUIZ_FILE): AnswerKey {
-  const byId = new Map((file.questions ?? []).map((q) => [q.id, q]));
+/** Build an answer key from an arbitrary list of screen/question IDs. */
+export function answerKeyForOrder(order: string[]): AnswerKey {
+  const byId = new Map((QUIZ_FILE.questions ?? []).map((q) => [q.id, q]));
   const seen = new Set<string>();
   const key: AnswerKey = {};
-  for (const id of file.order ?? []) {
+  for (const id of order) {
     if (seen.has(id)) continue;
     seen.add(id);
     const q = byId.get(id);
     if (!q) continue;
     const optionIds = new Set((q.options ?? []).map((o) => o.id));
     if (!q.correct || !optionIds.has(q.correct) || !q.domain || !DOMAIN_SET.has(q.domain)) {
-      throw new Error(`content/quiz.json: ${id} has no valid correct option`);
+      continue;
     }
     key[id] = { correct: q.correct, domain: q.domain as Domain };
   }
   return key;
 }
 
-const ANSWER_KEY = answerKeyFromQuiz();
+/** Get the answer key for a specific flow (falls back to default). */
+export function getAnswerKeyForFlow(flowId?: string | null): AnswerKey {
+  const flow = getQuizFlow(flowId);
+  return answerKeyForOrder(flow.order);
+}
+
+const ANSWER_KEY = answerKeyForOrder(QUIZ_FILE.order ?? []);
 
 export type ScoreResult = { iq: number; percentile: number; domains: DomainScores };
 
@@ -52,9 +59,10 @@ function median(values: number[]) {
  * accuracy (+/- small speed bonus) → z-score → IQ, then +5 and clamped to 103–145.
  * Domain scores are shown on a 35–99 scale.
  */
-export function scoreAttempt(answers: Answer[], key: AnswerKey = ANSWER_KEY): ScoreResult {
+export function scoreAttempt(answers: Answer[], keyOrFlow: AnswerKey | string = ANSWER_KEY): ScoreResult {
+  const key = typeof keyOrFlow === "string" ? getAnswerKeyForFlow(keyOrFlow) : keyOrFlow;
   const questionIds = Object.keys(key);
-  if (questionIds.length === 0) throw new Error("content/quiz.json has no scored questions");
+  if (questionIds.length === 0) throw new Error("Quiz flow has no scored questions");
 
   const given = new Map(answers.map((a) => [a.questionId, a.answerId]));
   const perDomain = Object.fromEntries(DOMAINS.map((d) => [d, { total: 0, correct: 0 }])) as Record<

@@ -1,0 +1,45 @@
+{
+  "certificate": {
+    "pdf": {
+      "title": "Tanúsítvány",
+      "subtitle": "Kognitív felmérés",
+      "certifies": "Ezúton igazoljuk, hogy",
+      "completed": "elvégezte az IQBrisk kognitív felmérését, és IQ-alapú pontszáma:",
+      "percentile": "Becsült percentilis: {percentile}",
+      "date": "Dátum",
+      "id": "Tanúsítvány azonosítója",
+      "verify": "Ellenőrzés itt:"
+    },
+    "page": {
+      "eyebrow": "Tanúsítvány",
+      "title": "A tanúsítványod",
+      "subtitle": "Töltsd le a tanúsítványodat PDF-ben, vagy oszd meg az ellenőrzött eredményedet.",
+      "download": "PDF letöltése",
+      "viewPublic": "Nyilvános oldal megtekintése",
+      "nameHint": "Név a tanúsítványon: {name}.",
+      "editName": "Módosítsd a fiókodban"
+    },
+    "verify": {
+      "verified": "Hitelesített tanúsítvány",
+      "body": "Elvégezte az IQBrisk kognitív felmérését ekkor: {date}.",
+      "score": "IQ-alapú pontszám",
+      "percentile": "Becsült percentilis: {percentile}",
+      "id": "Tanúsítvány azonosítója: {code}",
+      "notFound": "A tanúsítvány nem található",
+      "notFoundBody": "Nem találtunk ilyen azonosítójú tanúsítványt. Kérjük, ellenőrizd, hogy helyesen adtad-e meg.",
+      "cta": "IQBrisk teszt kitöltése",
+      "metaTitle": "{name} {iq} pontot ért el az IQBrisk teszten"
+    },
+    "og": {
+      "verified": "Hitelesített eredmény",
+      "scored": "IQ-alapú pontszáma:",
+      "percentile": "Becsült percentilis: {percentile}"
+    },
+    "account": {
+      "title": "Név a tanúsítványon",
+      "hint": "Opcionális. Megjelenik a tanúsítványon és a nyilvános ellenőrző oldalon. Ha üresen hagyod, a felhasználónevedet használjuk.",
+      "placeholder": "pl. Anna Müller",
+      "error": "A tanúsítványon szereplő név 2–60 karakter hosszú lehet: betűk, szóközök, pontok, aposztrófok vagy kötőjelek."
+    }
+  }
+}

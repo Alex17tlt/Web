@@ -1,0 +1,45 @@
+{
+  "certificate": {
+    "pdf": {
+      "title": "Certificado",
+      "subtitle": "Avaliação cognitiva",
+      "certifies": "Certifica-se que",
+      "completed": "concluiu a avaliação cognitiva IQBrisk e obteve uma pontuação de estilo QI de",
+      "percentile": "Percentil estimado: {percentile}",
+      "date": "Data",
+      "id": "ID do certificado",
+      "verify": "Verificar em"
+    },
+    "page": {
+      "eyebrow": "Certificado",
+      "title": "O seu certificado",
+      "subtitle": "Transfira o seu certificado em PDF ou partilhe o seu resultado verificado.",
+      "download": "Transferir PDF",
+      "viewPublic": "Ver página pública",
+      "nameHint": "Nome no seu certificado: {name}.",
+      "editName": "Altere-o na sua conta"
+    },
+    "verify": {
+      "verified": "Certificado verificado",
+      "body": "Concluiu a avaliação cognitiva IQBrisk em {date}.",
+      "score": "Pontuação de estilo QI",
+      "percentile": "Percentil estimado: {percentile}",
+      "id": "ID do certificado: {code}",
+      "notFound": "Certificado não encontrado",
+      "notFoundBody": "Não conseguimos encontrar um certificado com este ID. Por favor, verifique se foi introduzido corretamente.",
+      "cta": "Fazer o teste IQBrisk",
+      "metaTitle": "{name} obteve {iq} no teste IQBrisk"
+    },
+    "og": {
+      "verified": "Resultado verificado",
+      "scored": "tem uma pontuação de estilo QI de",
+      "percentile": "Percentil estimado: {percentile}"
+    },
+    "account": {
+      "title": "Nome no certificado",
+      "hint": "Opcional. Apresentado no seu certificado e na respetiva página de verificação pública. Se estiver vazio, será utilizado o seu nome de utilizador.",
+      "placeholder": "p. ex. Anna Müller",
+      "error": "O nome no certificado deve ter entre 2 a 60 caracteres: letras, espaços, pontos, apóstrofos ou travessões."
+    }
+  }
+}

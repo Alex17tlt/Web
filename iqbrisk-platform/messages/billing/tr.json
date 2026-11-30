@@ -1,0 +1,37 @@
+{
+  "billing": {
+    "alreadyMember": "Zaten bir IQBrisk üyesisin, bu yüzden yeni bir ödeme alınmadı. İşte sonuçların.",
+    "pastDue": "Son ödemen gerçekleşmedi. Otomatik olarak tekrar deneyeceğiz, bu süre zarfında erişimin devam edecek. Erişimi kaybetmemek için lütfen kartını güncelle.",
+    "updateCard": "Ödeme kartını güncelle",
+    "cardError": "Kart güncelleme sayfası açılamadı. Lütfen tekrar dene veya {email} adresinden bizimle iletişime geç.",
+    "checkoutTerms": "Bugün sadece deneme ücretini ödüyorsun. {days} gün sonra üyeliğin, iptal edene kadar yukarıda gösterilen aylık fiyat üzerinden otomatik olarak yenilenir. Hesabından istediğin zaman iptal edebilirsin.",
+    "email": {
+      "trialReminder": {
+        "subject": "IQBrisk deneme süren {date} tarihinde sona eriyor",
+        "intro": "Kısa bir hatırlatma: IQBrisk deneme süren yakında bitiyor.",
+        "chargeDate": "İlk aylık ödeme",
+        "amount": "Tutar",
+        "body": "{date} tarihinde üyeliğin otomatik olarak devam edecek ve senden {price} tahsil edilecektir. Sonrasında, iptal edene kadar her ay {price} tahsil edilir.",
+        "manage": "Üyeliğimi yönet",
+        "cancelNote": "Devam etmek istemiyor musun? {date} tarihinden önce iptal et, ücret alınmasın:",
+        "cancelLink": "Aboneliğimi iptal et"
+      },
+      "renewal": {
+        "subject": "IQBrisk ödeme makbuzun",
+        "intro": "Teşekkürler! IQBrisk üyeliğin yenilendi.",
+        "item": "IQBrisk üyeliği (1 ay)",
+        "amount": "Ödenen tutar",
+        "date": "Tarih",
+        "invoice": "Fatura numarası",
+        "viewInvoice": "Faturayı görüntüle",
+        "next": "Bir sonraki yenileme tarihin {date}. Hesabından istediğin zaman iptal edebilirsin."
+      },
+      "failed": {
+        "subject": "İşlem gerekli: IQBrisk ödemen başarısız oldu",
+        "intro": "IQBrisk üyeliğin için {amount} tutarını tahsil edemedik.",
+        "body": "Önümüzdeki günlerde otomatik olarak tekrar deneyeceğiz, bu süre zarfında tam erişimin devam edecek. Erişimi kaybetmemek için lütfen ödeme kartını güncelle.",
+        "cta": "Ödeme kartını güncelle"
+      }
+    }
+  }
+}

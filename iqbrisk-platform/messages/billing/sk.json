@@ -1,0 +1,37 @@
+{
+  "billing": {
+    "alreadyMember": "Už si členom IQBrisk, takže sa žiadna nová platba neuskutočnila. Tu sú tvoje výsledky.",
+    "pastDue": "Tvoja posledná platba neprebehla. Budeme to skúšať automaticky znova, medzitým ti prístup zostáva. Prosím, aktualizuj si kartu, aby si oň neprišiel.",
+    "updateCard": "Aktualizovať platobnú kartu",
+    "cardError": "Nepodarilo sa nám otvoriť stránku na aktualizáciu karty. Skús to znova alebo nás kontaktuj na {email}.",
+    "checkoutTerms": "Dnes platíš iba cenu za skúšobnú verziu. Po {days} dňoch sa tvoje členstvo automaticky obnoví za mesačnú cenu uvedenú vyššie, pokiaľ ho nezrušíš. Zrušiť ho môžeš kedykoľvek vo svojom účte.",
+    "email": {
+      "trialReminder": {
+        "subject": "Tvoja skúšobná verzia IQBrisk končí {date}",
+        "intro": "Rýchla pripomienka: tvoja skúšobná verzia IQBrisk čoskoro končí.",
+        "chargeDate": "Prvá mesačná platba",
+        "amount": "Suma",
+        "body": "Dňa {date} sa tvoje členstvo automaticky obnoví a bude ti účtovaná suma {price}. Potom sa bude suma {price} účtovať každý mesiac, až kým členstvo nezrušíš.",
+        "manage": "Spravovať moje členstvo",
+        "cancelNote": "Nechceš pokračovať? Zruš členstvo pred {date} a nič ti nebude účtované:",
+        "cancelLink": "Zrušiť moje predplatné"
+      },
+      "renewal": {
+        "subject": "Tvoje potvrdenie o platbe IQBrisk",
+        "intro": "Ďakujeme! Tvoje členstvo v IQBrisk bolo obnovené.",
+        "item": "Členstvo IQBrisk (1 mesiac)",
+        "amount": "Zaplatená suma",
+        "date": "Dátum",
+        "invoice": "Číslo faktúry",
+        "viewInvoice": "Zobraziť faktúru",
+        "next": "Tvoje ďalšie obnovenie je {date}. Členstvo môžeš kedykoľvek zrušiť vo svojom účte."
+      },
+      "failed": {
+        "subject": "Vyžaduje sa akcia: platba za IQBrisk zlyhala",
+        "intro": "Nepodarilo sa nám strhnúť {amount} za tvoje členstvo v IQBrisk.",
+        "body": "V nasledujúcich dňoch sa o platbu pokúsime automaticky znova, medzitým máš plný prístup. Aby si oň neprišiel, aktualizuj si platobnú kartu.",
+        "cta": "Aktualizovať platobnú kartu"
+      }
+    }
+  }
+}

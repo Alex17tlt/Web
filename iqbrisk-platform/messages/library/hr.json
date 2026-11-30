@@ -1,0 +1,71 @@
+{
+  "games": {
+    "title": "Igre za mozak",
+    "subtitle": "Kratke dnevne vježbe za fokus i pamćenje. Tvoji najbolji rezultati se spremaju.",
+    "play": "Igraj",
+    "back": "Sve igre",
+    "best": "Najbolje: {score}",
+    "noBest": "Još nije igrano",
+    "start": "Započni",
+    "again": "Igraj ponovno",
+    "level": "Razina",
+    "time": "Vrijeme",
+    "mistakes": "Pogreške",
+    "newBest": "Novi osobni rekord!",
+    "yourBest": "Osobni rekord: {score}",
+    "recent": "Nedavni rezultati",
+    "noRecent": "Tvoji rezultati će se pojaviti ovdje.",
+    "schulte": {
+      "name": "Schulte tablica",
+      "description": "Pronađi brojeve redom što brže možeš. Trenira fokus i vizualno skeniranje.",
+      "instructions": "Dodirni brojeve od 1 do {max} redom. Pokušaj držati oči u središtu mreže.",
+      "levelLabel": "{size} × {size}",
+      "next": "Pronađi",
+      "done": "Gotovo za {time} uz {mistakes, plural, =0 {nema pogrešaka} one {# pogrešku} few {# pogreške} many {# pogrešaka} other {# pogrešaka}}."
+    },
+    "nback": {
+      "name": "N-back",
+      "description": "Zapamti slova dok se pojavljuju. Trenira radnu memoriju.",
+      "instructions": "Slova se pojavljuju jedno po jedno. Pritisni „Podudaranje” (ili razmaknicu) kada je slovo isto kao {n, plural, one {ono neposredno prije} other {ono # koraka unatrag}}.",
+      "levelLabel": "{n}-back",
+      "match": "Podudaranje",
+      "trial": "Slovo {current} od {total}",
+      "done": "Točnost {accuracy}: {hits} pogodaka, {misses} promašaja, {falseAlarms} lažnih uzbuna."
+    }
+  },
+  "courses": {
+    "title": "Tečajevi",
+    "subtitle": "Kratke, praktične lekcije za razumijevanje i treniranje načina na koji razmišljaš.",
+    "soon": "Naši prvi tečajevi su u pripremi i uskoro će se pojaviti ovdje.",
+    "cta": "U međuvremenu treniraj uz igre za mozak",
+    "open": "Otvori",
+    "lessons": "{n, plural, one {# lekcija} few {# lekcije} other {# lekcija}}",
+    "beyondIq": {
+      "name": "Iznad IQ-a: Tvoj profil razmišljanja",
+      "description": "Sedam lekcija o tome kako razmišljaš: osobnost, emocije, zaključivanje i odluke. Tvoj profil se sastavlja u posljednjoj lekciji."
+    },
+    "sharpMind": {
+      "name": "Temelji oštrog uma",
+      "description": "Šest lekcija praktičnog treninga pamćenja, logike i fokusa, uz vježbu u svakoj lekciji."
+    }
+  },
+  "tests": {
+    "title": "Testovi",
+    "subtitle": "Više testova za istraživanje različitih strana tvog razmišljanja.",
+    "open": "Otvori",
+    "meta": "{questions} pitanja · {minutes} min",
+    "quickIq": {
+      "name": "Brzi IQ test",
+      "description": "Petnaest pitanja o uzorcima, logici, brojevima, riječima i oblicima. Kratka procjena tvoje razine i područja u kojima si najjači."
+    },
+    "spatial": {
+      "name": "Test prostornog razmišljanja",
+      "description": "Rotiraj objekte u mislima, savijaj kocke i papir te vizualiziraj strukture iz drugog kuta."
+    }
+  },
+  "legal": {
+    "terms": "Uvjeti korištenja",
+    "privacy": "Pravila o privatnosti",
+    "refund": "Politika povrata sredstava"
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "cancel": {
+    "title": "Avsluta prenumeration",
+    "stepOf": "Steg {current} av {total}",
+    "continue": "Fortsätt",
+    "back": "Tillbaka",
+    "skip": "Hoppa över frågor",
+    "keep": "Behåll mitt medlemskap",
+    "intent": {
+      "title": "Är du säker på att du vill lämna?",
+      "body": "Vi skickar en länk till din e-post så att du kan hantera din prenumeration och slutföra uppsägningen.",
+      "yes": "Ja, jag vill lämna",
+      "stay": "Nej, jag stannar kvar",
+      "sending": "Skickar…",
+      "sentTitle": "Kontrollera din e-post",
+      "sentBody": "Vi har skickat instruktioner för att avsluta din prenumeration.",
+      "alreadyTitle": "Redan avslutad",
+      "alreadyBody": "Din prenumeration är redan avslutad. Du behåller åtkomsten fram till slutet av den nuvarande perioden.",
+      "close": "Stäng"
+    },
+    "reason": {
+      "title": "Varför vill du avsluta?",
+      "subtitle": "Valfritt. Ditt svar hjälper oss att bli bättre.",
+      "options": {
+        "too_expensive": "Det är för dyrt",
+        "only_result": "Jag ville bara ha mitt testresultat",
+        "not_useful": "Innehållet är inte användbart för mig",
+        "no_time": "Jag har inte tid att använda det",
+        "technical": "Jag hade tekniska problem",
+        "other": "Annan anledning"
+      }
+    },
+    "feedback": {
+      "title": "Vad kan vi göra bättre?",
+      "subtitle": "Valfritt. Berätta vad som hade gjort IQBrisk värt att behålla.",
+      "placeholder": "Dina förslag…"
+    },
+    "offer": {
+      "title": "Innan du går",
+      "headline": "{monthly} i månaden",
+      "body": "Stanna kvar i {months} månader för {monthly} i månaden. Det blir {total} totalt. Därefter återgår medlemskapet till ordinarie pris.",
+      "accept": "Acceptera erbjudande",
+      "decline": "Nej tack, avsluta prenumeration",
+      "accepted": "Erbjudande tillämpat",
+      "acceptedBody": "Tack för att du stannar hos oss! Du betalar {monthly} i månaden under de kommande {months} månaderna ({total} totalt). Därefter återgår priset till det ordinarie."
+    },
+    "confirm": {
+      "title": "Bekräfta uppsägning",
+      "body": "Din prenumeration förnyas inte och du kommer inte att debiteras igen. Du behåller full åtkomst fram till {date}.",
+      "button": "Avsluta nu",
+      "working": "Avslutar…"
+    },
+    "error": "Något gick fel. Försök igen eller kontakta oss på {email}.",
+    "done": {
+      "title": "Din prenumeration är avslutad",
+      "body": "Du kommer inte att debiteras igen. Du behåller full åtkomst fram till {date}.",
+      "emailSent": "En bekräftelse har skickats till {email}.",
+      "cta": "Tillbaka till översikten"
+    },
+    "email": {
+      "subject": "Din IQBrisk-prenumeration har avslutats",
+      "intro": "Detta e-postmeddelande bekräftar att din IQBrisk-prenumeration har avslutats.",
+      "access": "Du kommer inte att debiteras igen. Du behåller full tillgång till plattformen fram till {date}.",
+      "date": "Avslutad den",
+      "reference": "Referens för uppsägning",
+      "changedMind": "Ångrat dig? Skriv till oss på {email} så återställer vi ditt medlemskap.",
+      "leaving": {
+        "subject": "Tråkigt att du vill lämna oss",
+        "intro": "Tråkigt att se dig gå.",
+        "body": "Använd knappen nedan för att hantera din prenumeration. Du kan berätta varför du lämnar oss och slutföra uppsägningen där.",
+        "cta": "Hantera min prenumeration"
+      }
+    }
+  }
+}

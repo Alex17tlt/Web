@@ -1,0 +1,183 @@
+{
+  "ui": {
+    "tag": "12 perc",
+    "title": "Gyors <em>IQ</em>-teszt",
+    "sub": "15 kérdés mintákról, logikáról, számokról, szavakról és formákról. Becslést kapsz az IQ-szintedről és az erősségeidről.",
+    "questions": "kérdés",
+    "minutes": "perc",
+    "areas": "készségterület",
+    "start": "Teszt indítása",
+    "rules": [
+      "A kérdések egyre nehezebbek lesznek.",
+      "Dolgozz egyedül, számológép nélkül.",
+      "Kihagyhatsz egy kérdést, de nem léphetsz vissza.",
+      "Amikor az időzítő nullára ér, a teszt véget ér."
+    ],
+    "disclaimer": "Ez a gyors teszt egy hozzávetőleges becslést ad egy olyan skálán, ahol a 100 az átlag. Ez nem egy szabványosított vagy klinikai IQ-felmérés, és nem lett nagy populáción tesztelve. Tekintsd gyors pillanatképnek gyakorlás céljából.",
+    "domains": {
+      "num": "Számok",
+      "logic": "Logika",
+      "verb": "Szavak",
+      "vis": "Vizuális érvelés"
+    },
+    "skip": "Kihagyás",
+    "next": "Következő",
+    "finish": "Eredmény megtekintése",
+    "timeout": "Lejárt az idő. Íme az eredményed a megválaszolt kérdések alapján.",
+    "yourIQ": "Becsült IQ-d",
+    "range": "Valószínű tartomány: {lo}–{hi}",
+    "higher": "Magasabb, mint az emberek kb. {p}%-a ezen a skálán",
+    "levels": [
+      "Nagyon magas",
+      "Magas",
+      "Átlag feletti",
+      "Átlagos",
+      "Átlag alatti"
+    ],
+    "correct": "Helyes válaszok",
+    "time": "Idő",
+    "strongest": "Legerősebb terület",
+    "profile": "Profilod",
+    "review": "Válaszok áttekintése",
+    "answer": "Válasz",
+    "skipped": "kihagyva",
+    "again": "Újra",
+    "share": "Eredmény megosztása",
+    "shareText": "Az IQBrisk gyors teszten {iq} becsült IQ-t értem el. Le tudod győzni? iqbrisk.com",
+    "copied": "Vágólapra másolva"
+  },
+  "q": [
+    {
+      "q": "Melyik szám következik?",
+      "why": "Minden alkalommal +6.",
+      "opts": [
+        "27",
+        "28",
+        "29",
+        "31"
+      ]
+    },
+    {
+      "q": "A pilóta úgy viszonyul a repülőhöz, mint a kapitány a …",
+      "why": "A pilóta irányítja a repülőt; a kapitány irányítja a hajót.",
+      "opts": [
+        "hajó",
+        "tenger",
+        "személyzet",
+        "egyenruha"
+      ]
+    },
+    {
+      "q": "Melyik szó nem illik a sorba?",
+      "why": "A réz, a vas és az ezüst fémek; a márvány kő.",
+      "opts": [
+        "réz",
+        "vas",
+        "ezüst",
+        "márvány"
+      ]
+    },
+    {
+      "q": "Egy 4 főre szóló recept 300 g lisztet igényel. Mennyi liszt szükséges 10 főre?",
+      "why": "75 g/fő × 10 = 750 g.",
+      "opts": [
+        "600 g",
+        "700 g",
+        "750 g",
+        "800 g"
+      ]
+    },
+    {
+      "q": "Az A doboz nehezebb a B-nél, de könnyebb a C-nél. A D doboz könnyebb a B-nél. Melyik a legkönnyebb doboz?",
+      "why": "Sorrend a legnehezebbtől: C, A, B, D.",
+      "opts": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "q": "Melyik szám helyettesíti a kérdőjelet?",
+      "why": "Minden sorban az első két szám összege a harmadik: 7 + 2 = 9.",
+      "opts": [
+        "5",
+        "9",
+        "11",
+        "14"
+      ]
+    },
+    {
+      "q": "Melyik opció egészíti ki a rácsot?",
+      "why": "Minden sorban a mutató 45°-kal fordul el az óramutató járásával megegyezően celláról cellára. Az alsó sor balra mutat, így az utolsó cella egyenesen felfelé mutat."
+    },
+    {
+      "q": "Minden zemp egyben lirp is. Néhány lirp kék. Egyetlen kék dolog sem kerek. Melyik állításnak kell igaznak lennie?",
+      "why": "A kék lirpek nem lehetnek kerekek, tehát legalább néhány lirp nem kerek. Semmi sem utal arra, hogy bármely zemp kék vagy kerek lenne.",
+      "opts": [
+        "Egyetlen zemp sem kerek",
+        "Néhány lirp nem kerek",
+        "Néhány zemp kék",
+        "Minden lirp kerek"
+      ]
+    },
+    {
+      "q": "Melyik szám következik?",
+      "why": "Duplázd meg a számot és adj hozzá 1-et: 47 × 2 + 1 = 95.",
+      "opts": [
+        "71",
+        "94",
+        "95",
+        "96"
+      ]
+    },
+    {
+      "q": "Egy telefon értéke évente 10%-kal csökken. Ma $500-t ér. Mennyit fog érni két év múlva?",
+      "why": "Egy év múlva: $450. Két év múlva: a $450 90%-a = $405. A veszteséget minden alkalommal az új értékből vonjuk le.",
+      "opts": [
+        "$400",
+        "$405",
+        "$410",
+        "$450"
+      ]
+    },
+    {
+      "q": "Ezek közül három azonos alakú, csak el vannak forgatva. Melyik a különböző?",
+      "why": "Ez a többinek a tükörképe. Semmilyen elforgatással nem hozható létre."
+    },
+    {
+      "q": "Melyik opció egészíti ki a rácsot?",
+      "why": "Minden sorban a harmadik négyzet azokat a pontokat mutatja, amelyek az első két négyzet közül pontosan az egyikben szerepelnek. Azok a pontok, amelyek mindkettőben megvannak, kiesnek."
+    },
+    {
+      "q": "Mekkora a szög az óra és a percmutató között 9:30-kor?",
+      "why": "9:30-kor a percmutató 6-on (180°) áll, az óramutató pedig félúton van 9 és 10 között (285°). 285 − 180 = 105°.",
+      "opts": [
+        "90°",
+        "100°",
+        "105°",
+        "120°"
+      ]
+    },
+    {
+      "q": "Melyik szám következik?",
+      "why": "Két sorozat váltakozik: 8, 10, 12, 14 (+2) és 12, 15, 18 (+3). A következő szám az elsőhöz tartozik.",
+      "opts": [
+        "14",
+        "16",
+        "20",
+        "21"
+      ]
+    },
+    {
+      "q": "Anna kétszer annyi idős, mint Ben volt akkor, amikor Anna annyi idős volt, mint Ben most. Anna 40 éves. Hány éves Ben?",
+      "why": "Ha Ben 30 éves, akkor 10 éve Anna 30, Ben pedig 20 éves volt. Anna most 40 = 2 × 20.",
+      "opts": [
+        "20",
+        "25",
+        "30",
+        "35"
+      ]
+    }
+  ]
+}

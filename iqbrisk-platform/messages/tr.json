@@ -1,0 +1,164 @@
+{
+  "common": {
+    "brand": "IQBrisk",
+    "support": "Destek",
+    "logout": "Çıkış yap",
+    "cancelSubscription": "Aboneliği iptal et",
+    "disclaimer": "Yalnızca eğitim ve kişisel gelişim amaçlıdır. Tıbbi, psikolojik veya tanısal bir değerlendirme değildir."
+  },
+  "nav": {
+    "dashboard": "Panel",
+    "courses": "Kurslar",
+    "tests": "Testler",
+    "games": "Oyunlar",
+    "account": "Hesap"
+  },
+  "domains": {
+    "reasoning": "Akıl Yürütme",
+    "memory": "Hafıza",
+    "attention": "Dikkat",
+    "speed": "Hız",
+    "flexibility": "Esneklik"
+  },
+  "login": {
+    "title": "IQBrisk'e giriş yap",
+    "subtitle": "Ödeme yaparken kullandığın e-posta adresini gir, sana bir giriş bağlantısı gönderelim.",
+    "emailLabel": "E-posta adresi",
+    "submit": "Giriş bağlantısı gönder",
+    "sent": "Bu e-posta adresiyle bir hesap varsa, giriş bağlantısı yola çıktı. Lütfen gelen kutunu kontrol et.",
+    "expired": "Bu bağlantının süresi dolmuş veya geçersiz. Aşağıdan yeni bir tane iste.",
+    "pending": "Ödemeni hala onaylıyoruz. Erişim bağlantın kısa süre içinde e-posta ile gelecek veya aşağıdan bir giriş bağlantısı isteyebilirsin."
+  },
+  "dashboard": {
+    "greeting": "Hoş geldin, {name}",
+    "yourScore": "IQ tarzı puanın",
+    "percentile": "Tahmini yüzdelik dilim: {percentile}",
+    "takenOn": "Test {date} tarihinde tamamlandı",
+    "profileTitle": "Bilişsel profilin",
+    "viewCertificate": "Sertifikayı görüntüle",
+    "downloadReport": "Brain Booster Pack'i indir",
+    "unlockReport": "Brain Booster Pack'i al",
+    "showResult": "Sonucumu göster",
+    "noResult": "Hesabın için henüz tamamlanmış bir test bulamadık.",
+    "purchaseError": "Ödemeyi tamamlayamadık. Lütfen tekrar dene.",
+    "reportReadyTitle": "Brain Booster Pack'in hazır",
+    "reportReadyBody": "Brain Booster Pack'i aldığın için teşekkürler. Buradan indirebilirsin.",
+    "reportReadyClose": "Kapat"
+  },
+  "result": {
+    "title": "Sonucun hazır",
+    "subtitle": "IQ tarzı puanın",
+    "percentile": "Tahmini yüzdelik dilim: {percentile}",
+    "download": "Sertifikayı indir",
+    "share": "Sonucu paylaş",
+    "copied": "Bağlantı kopyalandı!",
+    "shareText": "IQBrisk testinden {iq} puan aldım. Beni geçebilir misin?",
+    "close": "Panelime git",
+    "dismiss": "Kapat"
+  },
+  "upsell": {
+    "chip": "Tek seferlik teklif",
+    "title": "Beyin Geliştirme Paketi",
+    "subtitle": "Daha hızlı düşün, daha fazlasını hatırla.",
+    "promo": "<b>{code}</b> promosyon kodu uygulandı: %{pct} indirim",
+    "benefits": {
+      "guide": "Hafıza Ustalığı: 66 sayfalık rehber",
+      "workouts": "10 dakikalık beyin egzersizleriyle 30 gün",
+      "price": "Tek seferlik ücret: {price}"
+    },
+    "cards": [
+      "Hafıza Ustalığı",
+      "Günlük egzersizler",
+      "Mantık çalışmaları",
+      "Hızlı okuma",
+      "Bulmaca kitabı",
+      "Odaklanma planı"
+    ],
+    "buy": "Devam et",
+    "skip": "Hayır, teşekkürler",
+    "note": "Anında erişim için Devam Et'e dokun. Bu tek seferlik bir ödemedir, abonelik değildir.",
+    "close": "Kapat",
+    "error": "Ödemeyi tamamlayamadık. Lütfen tekrar dene."
+  },
+  "ready": {
+    "title": "Her şey <em>hazır!</em>",
+    "subtitle": "IQ raporun ve kişisel planın IQBrisk hesabında hazır.",
+    "steps": {
+      "tap": "“IQBrisk'e Git” butonuna dokun",
+      "login": "<b>{email}</b> ile giriş yap",
+      "score": "IQ skorunu gör ve eğitime başla"
+    },
+    "open": "IQBrisk'e Git",
+    "tip": "İpucu: Eğitiminize tek dokunuşla geri dönmek için siteyi yer imlerine ekle.",
+    "help": "Yardıma mı ihtiyacın var? Bize yaz:"
+  },
+  "inactive": {
+    "title": "Üyeliğin aktif değil",
+    "body": "Aboneliğin sona erdi, bu yüzden platform erişimi duraklatıldı. Yardıma mı ihtiyacın var? {email} adresinden bize ulaş.",
+    "downloadReport": "Beyin Geliştirme Paketini indir"
+  },
+  "email": {
+    "greeting": "Merhaba {name},",
+    "footer": "Soruların mı var? {email} adresinden bize ulaş.",
+    "cardFallback": "Kart",
+    "welcome": {
+      "subject": "IQBrisk sonuçların hazır",
+      "preheader": "IQ skorunu gör, sertifikanı al ve kişisel eğitim planına başla.",
+      "greeting": "Merhaba,",
+      "intro": "IQ testini tamamladın. Şimdi nasıl bir performans gösterdiğine bak ve sonuçlarını kullanmaya başla. Tüm sonuçların, kişisel IQ sertifikan ve beyin eğitimi planın IQBrisk hesabında hazır.",
+      "cta": "IQ sonuçlarımı görüntüle",
+      "planLead": "IQBrisk planınla şunları yapabilirsin:",
+      "benefits": {
+        "resultsTitle": "Sonuçlarını keşfet.",
+        "results": "Tüm IQ testi sonuçlarını incele ve kişisel sertifikanı al.",
+        "practiceTitle": "Her gün farklı bir beceri üzerinde çalış.",
+        "practice": "Hafızanı, mantığını ve odaklanmanı zorlayan kısa oyunlar oyna.",
+        "progressTitle": "Nasıl ilerlediğini gör.",
+        "progress": "Oyun skorlarını zaman içinde takip et ve hangi egzersizlerde daha iyiye gittiğini gör."
+      },
+      "nudge": "Bugün 10 dakikan var mı? İlk eğitim seansını dene ve gelecekteki skorlarınla karşılaştırabileceğin bir temel oluştur.",
+      "summaryTitle": "Sipariş özeti",
+      "trial": "Deneme",
+      "trialValue": "{days} gün",
+      "paidToday": "Bugün ödendi",
+      "method": "Ödeme yöntemi",
+      "invoice": "Fatura no: #",
+      "renewal": "Aboneliğin {date} tarihinden itibaren {period} başına {price} üzerinden otomatik olarak yenilenecektir. Yenileme ücretinden kaçınmak için bu tarihten önce IQBrisk hesabınızdan aboneliğinizi yönetebilir veya iptal edebilirsiniz.",
+      "period": "ay",
+      "questions": "Sonuçlarınız, planınız veya faturalandırma ile ilgili sorularınız varsa {email} adresinden bize ulaşın.",
+      "signoff": "Antrenmanda görüşmek üzere,",
+      "team": "IQBrisk Ekibi"
+    },
+    "pack": {
+      "subject": "IQBrisk Beyin Geliştirme Paketi'n hazır",
+      "preheader": "Bilişsel güçlü yönlerini keşfet, IQ sertifikanı indir ve yeni oyunlara erken erişim sağla.",
+      "greeting": "Merhaba,",
+      "intro": "IQBrisk Beyin Geliştirme Paketi'n aktif. IQ puanının arkasındaki becerileri daha yakından incele ve yeni zorluklar kullanıma sunuldukça onları dene.",
+      "benefits": {
+        "analysisTitle": "Kapsamlı Analiz Raporu.",
+        "analysis": "Bilişsel becerilerde nasıl performans gösterdiğini gör ve en yüksek puanı nerede aldığını keşfet.",
+        "certificateTitle": "Kişiselleştirilmiş IQ Sertifikası.",
+        "certificate": "Saklamak veya paylaşmak için adının yazılı olduğu bir sertifika indir.",
+        "gamesTitle": "Yeni Oyunlara Erken Erişim.",
+        "games": "Yeni IQBrisk zorluklarını ilk oynayanlardan biri ol."
+      },
+      "cta": "IQ raporumu keşfet",
+      "receiptTitle": "Makbuzun",
+      "purchase": "Satın alma",
+      "item": "IQBrisk Beyin Geliştirme Paketi",
+      "amount": "Ödenen tutar",
+      "date": "Ödeme tarihi",
+      "method": "Ödeme yöntemi",
+      "invoice": "Fatura no: #",
+      "note": "Beyin Geliştirme Paketi, otomatik yenilemesi olmayan tek seferlik bir satın alımdır. Ücret, ekstrenizde {descriptor} olarak görünecektir.",
+      "signoff": "Teşekkürler,",
+      "team": "IQBrisk Ekibi"
+    },
+    "login": {
+      "subject": "IQBrisk giriş bağlantın",
+      "intro": "Giriş yapmak için aşağıdaki butona tıkla. Bu bağlantı 1 saat boyunca geçerlidir.",
+      "cta": "Giriş yap",
+      "ignore": "Bu e-postayı sen talep etmediysen, güvenle görmezden gelebilirsin."
+    }
+  }
+}

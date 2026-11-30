@@ -1,0 +1,71 @@
+{
+  "games": {
+    "title": "Hjärngympa",
+    "subtitle": "Korta dagliga övningar för fokus och minne. Dina bästa resultat sparas.",
+    "play": "Spela",
+    "back": "Alla spel",
+    "best": "Bäst: {score}",
+    "noBest": "Inte spelat än",
+    "start": "Starta",
+    "again": "Spela igen",
+    "level": "Nivå",
+    "time": "Tid",
+    "mistakes": "Misstag",
+    "newBest": "Nytt personbästa!",
+    "yourBest": "Personbästa: {score}",
+    "recent": "Senaste resultat",
+    "noRecent": "Dina resultat visas här.",
+    "schulte": {
+      "name": "Schulte-tabell",
+      "description": "Hitta siffrorna i ordning så snabbt du kan. Tränar fokus och visuell sökning.",
+      "instructions": "Tryck på siffrorna från 1 till {max} i ordning. Försök att hålla blicken i mitten av rutnätet.",
+      "levelLabel": "{size} × {size}",
+      "next": "Hitta",
+      "done": "Klar på {time} med {mistakes, plural, =0 {inga misstag} one {# misstag} other {# misstag}}."
+    },
+    "nback": {
+      "name": "N-back",
+      "description": "Kom ihåg bokstäverna som visas. Tränar arbetsminnet.",
+      "instructions": "Bokstäver visas en efter en. Tryck på \"Matcha\" (eller mellanslag) när bokstaven är densamma som {n, plural, one {den precis innan} other {den # steg tillbaka}}.",
+      "levelLabel": "{n}-back",
+      "match": "Matcha",
+      "trial": "Bokstav {current} av {total}",
+      "done": "Noggrannhet {accuracy}: {hits} träffar, {misses} missar, {falseAlarms} felaktiga."
+    }
+  },
+  "courses": {
+    "title": "Kurser",
+    "subtitle": "Korta, praktiska lektioner för att förstå och träna hur du tänker.",
+    "soon": "Våra första kurser förbereds och kommer snart att visas här.",
+    "cta": "Träna med hjärngympa under tiden",
+    "open": "Öppna",
+    "lessons": "{n, plural, one {# lektion} other {# lektioner}}",
+    "beyondIq": {
+      "name": "Bortom IQ: Din tankeprofil",
+      "description": "Sju lektioner om hur du tänker: personlighet, känslor, resonemang och beslut. Din profil sammanställs i den sista lektionen."
+    },
+    "sharpMind": {
+      "name": "Grunderna för ett skarpt sinne",
+      "description": "Sex lektioner i praktisk minnes-, logik- och fokusträning, med en övning i varje lektion."
+    }
+  },
+  "tests": {
+    "title": "Test",
+    "subtitle": "Fler test för att utforska olika sidor av ditt tänkande.",
+    "open": "Öppna",
+    "meta": "{questions} frågor · {minutes} min",
+    "quickIq": {
+      "name": "Snabbt IQ-test",
+      "description": "Femton frågor om mönster, logik, siffror, ord och former. En kort uppskattning av din nivå och var du är som starkast."
+    },
+    "spatial": {
+      "name": "Test av spatialt tänkande",
+      "description": "Rotera objekt i tanken, vik kuber och papper, och visualisera strukturer från andra vinklar."
+    }
+  },
+  "legal": {
+    "terms": "Användarvillkor",
+    "privacy": "Integritetspolicy",
+    "refund": "Återbetalningspolicy"
+  }
+}

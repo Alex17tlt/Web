@@ -1,0 +1,164 @@
+{
+  "common": {
+    "brand": "IQBrisk",
+    "support": "Tugi",
+    "logout": "Logi välja",
+    "cancelSubscription": "Tühista tellimus",
+    "disclaimer": "Ainult hariduslikel ja enesearendamise eesmärkidel. See ei ole meditsiiniline, psühholoogiline ega diagnostiline hinnang."
+  },
+  "nav": {
+    "dashboard": "Töölaud",
+    "courses": "Kursused",
+    "tests": "Testid",
+    "games": "Mängud",
+    "account": "Konto"
+  },
+  "domains": {
+    "reasoning": "Loogika",
+    "memory": "Mälu",
+    "attention": "Tähelepanu",
+    "speed": "Kiirus",
+    "flexibility": "Paindlikkus"
+  },
+  "login": {
+    "title": "Logi IQBrisk kontole sisse",
+    "subtitle": "Sisesta ostu sooritamisel kasutatud e-posti aadress ja me saadame sulle sisselogimislingi.",
+    "emailLabel": "E-posti aadress",
+    "submit": "Saada sisselogimislink",
+    "sent": "Kui selle e-posti aadressiga konto on olemas, on sisselogimislink teel. Palun kontrolli oma postkasti.",
+    "expired": "See link on aegunud või kehtetu. Taotle allpool uus link.",
+    "pending": "Kinnitame endiselt sinu makset. Sinu ligipääsulink saabub peagi e-postiga või taotle allpool sisselogimislinki."
+  },
+  "dashboard": {
+    "greeting": "Tere tulemast, {name}",
+    "yourScore": "Sinu IQ-tüüpi skoor",
+    "percentile": "Hinnanguline protsentiil: {percentile}",
+    "takenOn": "Test sooritatud {date}",
+    "profileTitle": "Sinu kognitiivne profiil",
+    "viewCertificate": "Vaata sertifikaati",
+    "downloadReport": "Laadi alla Brain Booster Pack",
+    "unlockReport": "Hangi Brain Booster Pack",
+    "showResult": "Näita minu tulemust",
+    "noResult": "Me ei leidnud sinu kontolt veel ühtegi sooritatud testi.",
+    "purchaseError": "Makse sooritamine ebaõnnestus. Palun proovi uuesti.",
+    "reportReadyTitle": "Sinu Brain Booster Pack on valmis",
+    "reportReadyBody": "Täname, et hankisid Brain Booster Packi. Laadi see siit alla.",
+    "reportReadyClose": "Sulge"
+  },
+  "result": {
+    "title": "Sinu tulemus on valmis",
+    "subtitle": "Sinu IQ-tüüpi skoor",
+    "percentile": "Hinnanguline protsentiil: {percentile}",
+    "download": "Laadi alla sertifikaat",
+    "share": "Jaga tulemust",
+    "copied": "Link kopeeritud!",
+    "shareText": "Sain IQBrisk testil tulemuseks {iq}. Kas suudad mind ületada?",
+    "close": "Mine minu töölauale",
+    "dismiss": "Sulge"
+  },
+  "upsell": {
+    "chip": "Ühekordne pakkumine",
+    "title": "Brain Boost Pack",
+    "subtitle": "Mõtle kiiremini, mäleta rohkem.",
+    "promo": "<b>{code}</b> sooduskood rakendatud: {pct}% soodsam",
+    "benefits": {
+      "guide": "Memory Mastery: 66-leheküljeline juhend",
+      "workouts": "30 päeva 10-minutilisi ajutreeninguid",
+      "price": "Ühekordne hind: {price}"
+    },
+    "cards": [
+      "Memory Mastery",
+      "Igapäevased treeningud",
+      "Loogikaülesanded",
+      "Kiirlugemine",
+      "Mõistatuste raamat",
+      "Keskendumiskava"
+    ],
+    "buy": "Jätka",
+    "skip": "Ei, tänan",
+    "note": "Puuduta „Jätka“, et saada kohene ligipääs. See on ühekordne makse, mitte tellimus.",
+    "close": "Sulge",
+    "error": "Makse sooritamine ebaõnnestus. Palun proovi uuesti."
+  },
+  "ready": {
+    "title": "Kõik on <em>valmis!</em>",
+    "subtitle": "Sinu IQ-aruanne ja isiklik kava on sinu IQBrisk-kontol valmis.",
+    "steps": {
+      "tap": "Puuduta nuppu „Mine IQBrisk-i“",
+      "login": "Logi sisse <b>{email}</b> kaudu",
+      "score": "Vaata oma IQ-tulemust ja alusta treeningut"
+    },
+    "open": "Mine IQBrisk-i",
+    "tip": "Nõuanne: lisa leht järjehoidjatesse, et treeningute juurde ühe puudutusega naasta.",
+    "help": "Vajad abi? Kirjuta aadressil"
+  },
+  "inactive": {
+    "title": "Sinu liikmesus pole aktiivne",
+    "body": "Sinu tellimus on lõppenud, seega on ligipääs platvormile peatatud. Vajad abi? Võta meiega ühendust aadressil {email}.",
+    "downloadReport": "Laadi alla Brain Booster Pack"
+  },
+  "email": {
+    "greeting": "Tere, {name}!",
+    "footer": "Küsimusi? Võta meiega ühendust aadressil {email}.",
+    "cardFallback": "Kaart",
+    "welcome": {
+      "subject": "Sinu IQBrisk-i tulemused on valmis",
+      "preheader": "Vaata oma IQ-tulemust, saa kätte sertifikaat ja alusta isikliku treeningkavaga.",
+      "greeting": "Tere!",
+      "intro": "Oled IQ-testi lõpetanud. Nüüd vaata, kuidas sul läks, ja kasuta oma tulemusi. Sinu täielikud tulemused, isiklik IQ-sertifikaat ja ajutreeningu kava on sinu IQBrisk-kontol valmis.",
+      "cta": "Vaata minu IQ-tulemusi",
+      "planLead": "Oma IQBrisk-i kavaga saad:",
+      "benefits": {
+        "resultsTitle": "Uuri oma tulemusi.",
+        "results": "Vaata üle oma täielikud IQ-testi tulemused ja pääse ligi oma isiklikule sertifikaadile.",
+        "practiceTitle": "Harjuta iga päev erinevat oskust.",
+        "practice": "Mängi lühikesi mänge, mis panevad proovile su mälu, loogika ja keskendumisvõime.",
+        "progressTitle": "Vaata, kuidas sul edeneb.",
+        "progress": "Jälgi oma mängutulemusi aja jooksul ja näe, millistes harjutustes oled paremaks muutunud."
+      },
+      "nudge": "Kas sul on täna 10 minutit aega? Proovi oma esimest treeningut ja saa algtase, mida saad tulevaste tulemustega võrrelda.",
+      "summaryTitle": "Sinu tellimuse kokkuvõte",
+      "trial": "Prooviperiood",
+      "trialValue": "{days} päeva",
+      "paidToday": "Tasutud täna",
+      "method": "Makseviis",
+      "invoice": "Arve nr",
+      "renewal": "Sinu tellimus uueneb automaatselt hinnaga {price} iga {period} alates {date}. Tellimust saad hallata või tühistada oma IQBrisk kontol enne seda kuupäeva, et vältida automaatset tasu.",
+      "period": "kuu",
+      "questions": "Kui sul on küsimusi tulemuste, plaani või arvelduse kohta, kirjuta meile aadressil {email}.",
+      "signoff": "Kohtumiseni treeningul,",
+      "team": "IQBriski meeskond"
+    },
+    "pack": {
+      "subject": "Sinu IQBrisk Brain Boost Pack on valmis",
+      "preheader": "Uuri oma kognitiivseid tugevusi, laadi alla IQ-sertifikaat ja saa varajane ligipääs uutele mängudele.",
+      "greeting": "Tere!",
+      "intro": "Sinu IQBrisk Brain Boost Pack on aktiivne. Tutvu lähemalt oma IQ-skoori taga olevate oskustega ja proovi uusi väljakutseid kohe, kui need kättesaadavaks muutuvad.",
+      "benefits": {
+        "analysisTitle": "Põhjalik analüüsiaruanne.",
+        "analysis": "Vaata, kuidas sa kognitiivsete oskuste lõikes esinesid ja kus olid sinu parimad tulemused.",
+        "certificateTitle": "Isikupärastatud IQ-sertifikaat.",
+        "certificate": "Laadi alla oma nimega sertifikaat, et seda hoida või jagada.",
+        "gamesTitle": "Varajane ligipääs uutele mängudele.",
+        "games": "Ole esimeste seas, kes proovib uusi IQBriski väljakutseid."
+      },
+      "cta": "Uuri minu IQ-aruannet",
+      "receiptTitle": "Sinu kviitung",
+      "purchase": "Ost",
+      "item": "IQBrisk Brain Boost Pack",
+      "amount": "Tasutud summa",
+      "date": "Maksekuupäev",
+      "method": "Makseviis",
+      "invoice": "Arve nr",
+      "note": "Brain Boost Pack on ühekordne ost ilma automaatse uuendamiseta. Tasu kajastub sinu väljavõttel kui {descriptor}.",
+      "signoff": "Aitäh,",
+      "team": "IQBriski meeskond"
+    },
+    "login": {
+      "subject": "Sinu IQBriski sisselogimislink",
+      "intro": "Sisselogimiseks klõpsa allolevat nuppu. Link kehtib 1 tund.",
+      "cta": "Logi sisse",
+      "ignore": "Kui sa seda e-kirja ei tellinud, võid seda ignoreerida."
+    }
+  }
+}

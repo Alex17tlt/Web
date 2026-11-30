@@ -1,0 +1,183 @@
+{
+  "ui": {
+    "tag": "12 minutter",
+    "title": "Hurtig <em>IQ</em>-test",
+    "sub": "15 spørgsmål om mønstre, logik, tal, ord og former. Få et estimat af dit IQ-niveau og en profil over dine styrker.",
+    "questions": "spørgsmål",
+    "minutes": "minutter",
+    "areas": "færdighedsområder",
+    "start": "Start testen",
+    "rules": [
+      "Spørgsmålene bliver sværere undervejs.",
+      "Arbejd alene, uden lommeregner.",
+      "Du kan springe et spørgsmål over, men du kan ikke gå tilbage.",
+      "Når timeren når nul, slutter testen."
+    ],
+    "disclaimer": "Denne hurtige test giver et omtrentligt estimat på en skala, hvor 100 er gennemsnittet. Det er ikke en standardiseret eller klinisk IQ-vurdering og er ikke normeret på en stor population. Tag den som et hurtigt øjebliksbillede til træning.",
+    "domains": {
+      "num": "Tal",
+      "logic": "Logik",
+      "verb": "Ord",
+      "vis": "Visuel ræsonnering"
+    },
+    "skip": "Spring over",
+    "next": "Næste",
+    "finish": "Se mit resultat",
+    "timeout": "Tiden er gået. Her er dit resultat for de spørgsmål, du besvarede.",
+    "yourIQ": "Din estimerede IQ",
+    "range": "Sandsynligt interval: {lo}–{hi}",
+    "higher": "Højere end ca. {p}% af befolkningen på denne skala",
+    "levels": [
+      "Meget høj",
+      "Høj",
+      "Over gennemsnittet",
+      "Gennemsnitlig",
+      "Under gennemsnittet"
+    ],
+    "correct": "Korrekte svar",
+    "time": "Tid",
+    "strongest": "Stærkeste område",
+    "profile": "Din profil",
+    "review": "Gennemse svar",
+    "answer": "Svar",
+    "skipped": "sprunget over",
+    "again": "Tag igen",
+    "share": "Del resultat",
+    "shareText": "Jeg fik en estimeret IQ på {iq} i IQBrisk-hurtigtesten. Kan du slå den? iqbrisk.com",
+    "copied": "Kopieret til udklipsholder"
+  },
+  "q": [
+    {
+      "q": "Hvilket tal kommer derefter?",
+      "why": "+6 hver gang.",
+      "opts": [
+        "27",
+        "28",
+        "29",
+        "31"
+      ]
+    },
+    {
+      "q": "Pilot er til fly som kaptajn er til …",
+      "why": "En pilot styrer et fly; en kaptajn styrer et skib.",
+      "opts": [
+        "skib",
+        "hav",
+        "besætning",
+        "uniform"
+      ]
+    },
+    {
+      "q": "Hvilket ord passer ikke ind?",
+      "why": "Kobber, jern og sølv er metaller; marmor er en sten.",
+      "opts": [
+        "kobber",
+        "jern",
+        "sølv",
+        "marmor"
+      ]
+    },
+    {
+      "q": "En opskrift til 4 personer bruger 300 g mel. Hvor meget mel skal der bruges til 10 personer?",
+      "why": "75 g pr. person × 10 = 750 g.",
+      "opts": [
+        "600 g",
+        "700 g",
+        "750 g",
+        "800 g"
+      ]
+    },
+    {
+      "q": "Boks A er tungere end boks B, men lettere end boks C. Boks D er lettere end boks B. Hvilken boks er lettest?",
+      "why": "Rækkefølge fra tungest: C, A, B, D.",
+      "opts": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "q": "Hvilket tal erstatter spørgsmålstegnet?",
+      "why": "I hver række giver de to første tal det tredje: 7 + 2 = 9.",
+      "opts": [
+        "5",
+        "9",
+        "11",
+        "14"
+      ]
+    },
+    {
+      "q": "Hvilken valgmulighed fuldender gitteret?",
+      "why": "I hver række drejer viseren 45° med uret fra felt til felt. Den nederste række starter med at pege mod venstre, så det sidste felt peger lige op."
+    },
+    {
+      "q": "Alle zemper er lirper. Nogle lirper er blå. Intet blåt er rundt. Hvilket udsagn må være sandt?",
+      "why": "De blå lirper kan ikke være runde, så mindst nogle lirper er ikke runde. Intet fortæller os, om nogen zemp er blå eller rund.",
+      "opts": [
+        "Ingen zemp er rund",
+        "Nogle lirper er ikke runde",
+        "Nogle zemper er blå",
+        "Alle lirper er runde"
+      ]
+    },
+    {
+      "q": "Hvilket tal kommer derefter?",
+      "why": "Fordobl tallet og læg 1 til: 47 × 2 + 1 = 95.",
+      "opts": [
+        "71",
+        "94",
+        "95",
+        "96"
+      ]
+    },
+    {
+      "q": "En telefon mister 10 % af sin værdi hvert år. Den er $500 værd i dag. Hvad vil den være værd om to år?",
+      "why": "Efter ét år: $450. Efter to år: 90 % af $450 = $405. Værditabet trækkes fra den nye værdi hver gang.",
+      "opts": [
+        "$400",
+        "$405",
+        "$410",
+        "$450"
+      ]
+    },
+    {
+      "q": "Tre af disse har samme form, blot roteret. Hvilken er anderledes?",
+      "why": "Det er et spejlbillede af de andre. Ingen rotation kan frembringe den."
+    },
+    {
+      "q": "Hvilken valgmulighed fuldender gitteret?",
+      "why": "I hver række viser det tredje kvadrat de prikker, der optræder i præcis ét af de to første kvadrater. Prikker, der optræder i begge, går ud."
+    },
+    {
+      "q": "Hvad er vinklen mellem time- og minutviseren på et ur kl. 9:30?",
+      "why": "Kl. 9:30 peger minutviseren på 6 (180°) og timeviseren er halvvejs mellem 9 og 10 (285°). 285 − 180 = 105°.",
+      "opts": [
+        "90°",
+        "100°",
+        "105°",
+        "120°"
+      ]
+    },
+    {
+      "q": "Hvilket tal kommer derefter?",
+      "why": "To talrækker skiftes til: 8, 10, 12, 14 (+2) og 12, 15, 18 (+3). Det næste tal hører til den første række.",
+      "opts": [
+        "14",
+        "16",
+        "20",
+        "21"
+      ]
+    },
+    {
+      "q": "Anna er dobbelt så gammel, som Ben var, da Anna var lige så gammel, som Ben er nu. Anna er 40. Hvor gammel er Ben?",
+      "why": "Hvis Ben er 30, så var Anna for 10 år siden 30 og Ben 20. Anna er nu 40 = 2 × 20.",
+      "opts": [
+        "20",
+        "25",
+        "30",
+        "35"
+      ]
+    }
+  ]
+}

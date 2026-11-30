@@ -1,0 +1,75 @@
+{
+  "cancel": {
+    "title": "Opsig abonnement",
+    "stepOf": "Trin {current} af {total}",
+    "continue": "Fortsæt",
+    "back": "Tilbage",
+    "skip": "Spring spørgsmål over",
+    "keep": "Behold mit medlemskab",
+    "intent": {
+      "title": "Er du sikker på, at du vil forlade os?",
+      "body": "Vi sender dig et link via e-mail, så du kan administrere dit abonnement og gennemføre opsigelsen.",
+      "yes": "Ja, jeg vil gerne opsige",
+      "stay": "Nej, jeg bliver",
+      "sending": "Sender…",
+      "sentTitle": "Tjek din e-mail",
+      "sentBody": "Vi har sendt dig instruktioner til opsigelse af dit abonnement.",
+      "alreadyTitle": "Allerede opsagt",
+      "alreadyBody": "Dit abonnement er allerede opsagt. Du har fortsat adgang frem til slutningen af den nuværende periode.",
+      "close": "Luk"
+    },
+    "reason": {
+      "title": "Hvorfor vil du opsige?",
+      "subtitle": "Valgfrit. Dit svar hjælper os med at blive bedre.",
+      "options": {
+        "too_expensive": "Det er for dyrt",
+        "only_result": "Jeg ville kun se mit testresultat",
+        "not_useful": "Indholdet er ikke nyttigt for mig",
+        "no_time": "Jeg har ikke tid til at bruge det",
+        "technical": "Jeg havde tekniske problemer",
+        "other": "En anden årsag"
+      }
+    },
+    "feedback": {
+      "title": "Hvad kunne vi gøre bedre?",
+      "subtitle": "Valgfrit. Fortæl os, hvad der ville have gjort IQBrisk værd at beholde.",
+      "placeholder": "Dine forslag…"
+    },
+    "offer": {
+      "title": "Før du går",
+      "headline": "{monthly} om måneden",
+      "body": "Bliv i de næste {months} måneder til {monthly} om måneden. Det er {total} i alt. Derefter vender dit medlemskab tilbage til normalprisen.",
+      "accept": "Acceptér tilbud",
+      "decline": "Nej tak, opsig abonnement",
+      "accepted": "Tilbud anvendt",
+      "acceptedBody": "Tak fordi du bliver hos os! Du betaler {monthly} om måneden de næste {months} måneder ({total} i alt). Derefter vender din normale pris tilbage."
+    },
+    "confirm": {
+      "title": "Bekræft opsigelse",
+      "body": "Dit abonnement fornyes ikke, og du bliver ikke opkrævet igen. Du har fuld adgang frem til {date}.",
+      "button": "Opsig nu",
+      "working": "Opsiger…"
+    },
+    "error": "Noget gik galt. Prøv venligst igen eller kontakt os på {email}.",
+    "done": {
+      "title": "Dit abonnement er opsagt",
+      "body": "Du bliver ikke opkrævet igen. Du har fuld adgang frem til {date}.",
+      "emailSent": "En bekræftelse er sendt til {email}.",
+      "cta": "Tilbage til dashboard"
+    },
+    "email": {
+      "subject": "Dit IQBrisk-abonnement er blevet opsagt",
+      "intro": "Denne e-mail bekræfter, at dit IQBrisk-abonnement er blevet opsagt.",
+      "access": "Du bliver ikke opkrævet igen. Du beholder fuld adgang til platformen indtil {date}.",
+      "date": "Annulleret den",
+      "reference": "Annulleringsreference",
+      "changedMind": "Ombestemt dig? Skriv til os på {email}, så genopretter vi dit medlemskab.",
+      "leaving": {
+        "subject": "Vi er kede af at se dig forlade os",
+        "intro": "Vi er kede af at se dig gå.",
+        "body": "Brug knappen herunder til at administrere dit abonnement. Du kan fortælle os, hvorfor du forlader os, og færdiggøre annulleringen derfra.",
+        "cta": "Administrer mit abonnement"
+      }
+    }
+  }
+}

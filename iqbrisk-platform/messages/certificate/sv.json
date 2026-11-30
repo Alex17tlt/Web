@@ -1,0 +1,45 @@
+{
+  "certificate": {
+    "pdf": {
+      "title": "Certifikat",
+      "subtitle": "Kognitiv bedömning",
+      "certifies": "Detta intygar att",
+      "completed": "har genomfört IQBrisk kognitiva bedömning och uppnått ett IQ-liknande resultat på",
+      "percentile": "Uppskattad percentil: {percentile}",
+      "date": "Datum",
+      "id": "Certifikat-ID",
+      "verify": "Verifiera på"
+    },
+    "page": {
+      "eyebrow": "Certifikat",
+      "title": "Ditt certifikat",
+      "subtitle": "Ladda ner ditt certifikat som PDF eller dela ditt verifierade resultat.",
+      "download": "Ladda ner PDF",
+      "viewPublic": "Visa offentlig sida",
+      "nameHint": "Namn på ditt certifikat: {name}.",
+      "editName": "Ändra det i ditt konto"
+    },
+    "verify": {
+      "verified": "Verifierat certifikat",
+      "body": "Genomförde IQBrisk kognitiva bedömning den {date}.",
+      "score": "IQ-liknande resultat",
+      "percentile": "Uppskattad percentil: {percentile}",
+      "id": "Certifikat-ID: {code}",
+      "notFound": "Certifikatet hittades inte",
+      "notFoundBody": "Vi kunde inte hitta något certifikat med detta ID. Kontrollera att det har angetts korrekt.",
+      "cta": "Gör IQBrisk-testet",
+      "metaTitle": "{name} fick {iq} på IQBrisk-testet"
+    },
+    "og": {
+      "verified": "Verifierat resultat",
+      "scored": "har ett IQ-liknande resultat på",
+      "percentile": "Uppskattad percentil: {percentile}"
+    },
+    "account": {
+      "title": "Namn på certifikat",
+      "hint": "Valfritt. Visas på ditt certifikat och dess offentliga verifieringssida. Om det lämnas tomt används ditt användarnamn.",
+      "placeholder": "t.ex. Anna Müller",
+      "error": "Namnet på certifikatet måste vara 2–60 tecken: bokstäver, mellanslag, punkter, apostrofer eller bindestreck."
+    }
+  }
+}

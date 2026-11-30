@@ -1,0 +1,71 @@
+{
+  "games": {
+    "title": "Gry mózgowe",
+    "subtitle": "Krótkie codzienne ćwiczenia na skupienie i pamięć. Twoje najlepsze wyniki są zapisywane.",
+    "play": "Graj",
+    "back": "Wszystkie gry",
+    "best": "Najlepszy: {score}",
+    "noBest": "Jeszcze nie grano",
+    "start": "Start",
+    "again": "Graj ponownie",
+    "level": "Poziom",
+    "time": "Czas",
+    "mistakes": "Błędy",
+    "newBest": "Nowy rekord!",
+    "yourBest": "Twój rekord: {score}",
+    "recent": "Ostatnie wyniki",
+    "noRecent": "Twoje wyniki pojawią się tutaj.",
+    "schulte": {
+      "name": "Tablica Schultego",
+      "description": "Znajdź liczby w kolejności tak szybko, jak potrafisz. Trenuje skupienie i skanowanie wzrokowe.",
+      "instructions": "Wskazuj liczby od 1 do {max} w kolejności. Staraj się trzymać wzrok w centrum siatki.",
+      "levelLabel": "{size} × {size}",
+      "next": "Znajdź",
+      "done": "Ukończono w {time} z {mistakes, plural, =0 {zero błędów} one {# błędem} few {# błędami} many {# błędami} other {# błędami}}."
+    },
+    "nback": {
+      "name": "N-back",
+      "description": "Zapamiętuj litery, które się pojawiają. Trenuje pamięć roboczą.",
+      "instructions": "Litery pojawiają się jedna po drugiej. Naciśnij „Dopasuj” (lub spację), gdy litera jest taka sama jak {n, plural, one {ta poprzednia} other {ta sprzed # kroków}}.",
+      "levelLabel": "{n}-back",
+      "match": "Dopasuj",
+      "trial": "Litera {current} z {total}",
+      "done": "Dokładność {accuracy}: {hits} trafień, {misses} pominięć, {falseAlarms} fałszywych alarmów."
+    }
+  },
+  "courses": {
+    "title": "Kursy",
+    "subtitle": "Krótkie, praktyczne lekcje, aby zrozumieć i wytrenować swój sposób myślenia.",
+    "soon": "Nasze pierwsze kursy są w przygotowaniu i wkrótce się tutaj pojawią.",
+    "cta": "W międzyczasie trenuj z grami mózgowymi",
+    "open": "Otwórz",
+    "lessons": "{n, plural, one {# lekcja} few {# lekcje} many {# lekcji} other {# lekcji}}",
+    "beyondIq": {
+      "name": "Poza IQ: Twój profil myślenia",
+      "description": "Siedem lekcji o tym, jak myślisz: osobowość, emocje, rozumowanie i decyzje. Twój profil zostanie podsumowany w ostatniej lekcji."
+    },
+    "sharpMind": {
+      "name": "Fundamenty bystrego umysłu",
+      "description": "Sześć lekcji praktycznego treningu pamięci, logiki i skupienia, z ćwiczeniem w każdej lekcji."
+    }
+  },
+  "tests": {
+    "title": "Testy",
+    "subtitle": "Więcej testów, aby odkryć różne strony Twojego myślenia.",
+    "open": "Otwórz",
+    "meta": "{questions} pytań · {minutes} min",
+    "quickIq": {
+      "name": "Szybki test IQ",
+      "description": "Piętnaście pytań dotyczących wzorów, logiki, liczb, słów i kształtów. Krótka ocena Twojego poziomu i mocnych stron."
+    },
+    "spatial": {
+      "name": "Test myślenia przestrzennego",
+      "description": "Obracaj obiekty w myślach, składaj kostki i papier oraz wyobrażaj sobie struktury z innej perspektywy."
+    }
+  },
+  "legal": {
+    "terms": "Regulamin",
+    "privacy": "Polityka prywatności",
+    "refund": "Polityka zwrotów"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "account": {
+    "title": "Konto",
+    "subtitle": "Zarządzaj swoim profilem, językiem i członkostwem.",
+    "saved": "Zmiany zapisane.",
+    "errorUsername": "Nazwa użytkownika musi mieć 2–24 znaki: litery, cyfry, spacje, kropki, myślniki lub podkreślniki.",
+    "profile": {
+      "title": "Profil",
+      "avatar": "Wybierz swoją ikonę",
+      "username": "Nazwa użytkownika",
+      "save": "Zapisz profil"
+    },
+    "email": {
+      "title": "Adres e-mail",
+      "hint": "To adres e-mail użyty przy płatności. Aby go zmienić, skontaktuj się z obsługą."
+    },
+    "language": {
+      "title": "Język",
+      "save": "Zapisz"
+    },
+    "membership": {
+      "title": "Członkostwo",
+      "plan": "Członkostwo IQBrisk",
+      "price": "{price} / miesiąc",
+      "status": {
+        "trialing": "Okres próbny",
+        "active": "Aktywne",
+        "canceling": "Anulowane",
+        "canceled": "Zakończone",
+        "past_due": "Problem z płatnością"
+      },
+      "trialEnds": "Twój okres próbny kończy się {date}. Po tym czasie członkostwo odnowi się w cenie {price} miesięcznie.",
+      "renews": "Następne odnowienie: {date}.",
+      "accessUntil": "Masz dostęp do {date}. Nie zostaniesz ponownie obciążony."
+    },
+    "support": {
+      "title": "Wsparcie",
+      "body": "Masz pytania dotyczące wyniku, płatności lub dostępu? Chętnie pomożemy.",
+      "cta": "Napisz do wsparcia"
+    }
+  }
+}

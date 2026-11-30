@@ -1,0 +1,75 @@
+{
+  "cancel": {
+    "title": "Anuluj subskrypcję",
+    "stepOf": "Krok {current} z {total}",
+    "continue": "Kontynuuj",
+    "back": "Wstecz",
+    "skip": "Pomiń pytania",
+    "keep": "Zachowaj moje członkostwo",
+    "intent": {
+      "title": "Czy na pewno chcesz wyjść?",
+      "body": "Wyślemy Ci e-mail z linkiem do zarządzania subskrypcją i zakończenia anulowania.",
+      "yes": "Tak, odchodzę",
+      "stay": "Nie, zostaję",
+      "sending": "Wysyłanie…",
+      "sentTitle": "Sprawdź swój e-mail",
+      "sentBody": "Wysłaliśmy instrukcje dotyczące anulowania subskrypcji.",
+      "alreadyTitle": "Już anulowano",
+      "alreadyBody": "Twoja subskrypcja jest już anulowana. Zachowujesz dostęp do końca bieżącego okresu.",
+      "close": "Zamknij"
+    },
+    "reason": {
+      "title": "Dlaczego chcesz anulować?",
+      "subtitle": "Opcjonalne. Twoja odpowiedź pomoże nam się ulepszyć.",
+      "options": {
+        "too_expensive": "Jest za drogo",
+        "only_result": "Chciałem tylko poznać wynik testu",
+        "not_useful": "Treści nie są dla mnie przydatne",
+        "no_time": "Nie mam czasu z tego korzystać",
+        "technical": "Miałem problemy techniczne",
+        "other": "Inny powód"
+      }
+    },
+    "feedback": {
+      "title": "Co możemy poprawić?",
+      "subtitle": "Opcjonalne. Powiedz nam, co sprawiłoby, że warto byłoby zostać z IQBrisk.",
+      "placeholder": "Twoje sugestie…"
+    },
+    "offer": {
+      "title": "Zanim odejdziesz",
+      "headline": "{monthly} miesięcznie",
+      "body": "Zostań na kolejne {months} miesiące za {monthly} miesięcznie. To łącznie {total}. Po tym czasie cena członkostwa wróci do standardowej stawki.",
+      "accept": "Przyjmij ofertę",
+      "decline": "Nie, dziękuję, anuluj subskrypcję",
+      "accepted": "Oferta zastosowana",
+      "acceptedBody": "Dziękujemy, że z nami zostajesz! Przez kolejne {months} miesiące będziesz płacić {monthly} miesięcznie (łącznie {total}). Po tym czasie wróci standardowa cena."
+    },
+    "confirm": {
+      "title": "Potwierdź anulowanie",
+      "body": "Twoja subskrypcja nie zostanie odnowiona i nie zostaniesz ponownie obciążony. Zachowujesz pełny dostęp do {date}.",
+      "button": "Anuluj teraz",
+      "working": "Anulowanie…"
+    },
+    "error": "Coś poszło nie tak. Spróbuj ponownie lub skontaktuj się z nami pod adresem {email}.",
+    "done": {
+      "title": "Twoja subskrypcja została anulowana",
+      "body": "Nie zostaniesz ponownie obciążony. Zachowujesz pełny dostęp do {date}.",
+      "emailSent": "Potwierdzenie zostało wysłane na adres {email}.",
+      "cta": "Powrót do panelu"
+    },
+    "email": {
+      "subject": "Twoja subskrypcja IQBrisk została anulowana",
+      "intro": "Ten e-mail potwierdza, że Twoja subskrypcja IQBrisk została anulowana.",
+      "access": "Nie pobierzemy od Ciebie kolejnej opłaty. Zachowujesz pełny dostęp do platformy do {date}.",
+      "date": "Anulowano dnia",
+      "reference": "Numer referencyjny anulowania",
+      "changedMind": "Zmieniłeś zdanie? Napisz do nas na {email}, a przywrócimy Twoje członkostwo.",
+      "leaving": {
+        "subject": "Przykro nam, że odchodzisz",
+        "intro": "Przykro nam, że nas opuszczasz.",
+        "body": "Użyj poniższego przycisku, aby zarządzać subskrypcją. Możesz tam podać powód odejścia i dokończyć anulowanie.",
+        "cta": "Zarządzaj subskrypcją"
+      }
+    }
+  }
+}

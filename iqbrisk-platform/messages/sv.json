@@ -1,0 +1,164 @@
+{
+  "common": {
+    "brand": "IQBrisk",
+    "support": "Support",
+    "logout": "Logga ut",
+    "cancelSubscription": "Avsluta prenumeration",
+    "disclaimer": "Endast för utbildnings- och självinsiktsyfte. Inte en medicinsk, psykologisk eller diagnostisk bedömning."
+  },
+  "nav": {
+    "dashboard": "Översikt",
+    "courses": "Kurser",
+    "tests": "Test",
+    "games": "Spel",
+    "account": "Konto"
+  },
+  "domains": {
+    "reasoning": "Logik",
+    "memory": "Minne",
+    "attention": "Uppmärksamhet",
+    "speed": "Hastighet",
+    "flexibility": "Flexibilitet"
+  },
+  "login": {
+    "title": "Logga in på IQBrisk",
+    "subtitle": "Ange e-postadressen du använde vid köpet så skickar vi en inloggningslänk.",
+    "emailLabel": "E-postadress",
+    "submit": "Skicka inloggningslänk",
+    "sent": "Om ett konto finns kopplat till denna e-postadress är en inloggningslänk på väg. Vänligen kontrollera din inkorg.",
+    "expired": "Denna länk har gått ut eller är ogiltig. Begär en ny nedan.",
+    "pending": "Vi bekräftar fortfarande din betalning. Din åtkomstlänk kommer via e-post inom kort, eller begär en inloggningslänk nedan."
+  },
+  "dashboard": {
+    "greeting": "Välkommen, {name}",
+    "yourScore": "Ditt IQ-liknande resultat",
+    "percentile": "Uppskattad percentil: {percentile}",
+    "takenOn": "Test slutfört {date}",
+    "profileTitle": "Din kognitiva profil",
+    "viewCertificate": "Visa certifikat",
+    "downloadReport": "Ladda ner Brain Booster Pack",
+    "unlockReport": "Skaffa Brain Booster Pack",
+    "showResult": "Visa mitt resultat",
+    "noResult": "Vi kunde inte hitta något slutfört test för ditt konto än.",
+    "purchaseError": "Vi kunde inte slutföra betalningen. Vänligen försök igen.",
+    "reportReadyTitle": "Ditt Brain Booster Pack är klart",
+    "reportReadyBody": "Tack för att du skaffade Brain Booster Pack. Ladda ner det här.",
+    "reportReadyClose": "Stäng"
+  },
+  "result": {
+    "title": "Ditt resultat är klart",
+    "subtitle": "Ditt IQ-liknande resultat",
+    "percentile": "Uppskattad percentil: {percentile}",
+    "download": "Ladda ner certifikat",
+    "share": "Dela resultat",
+    "copied": "Länk kopierad!",
+    "shareText": "Jag fick {iq} på IQBrisk-testet. Kan du slå det?",
+    "close": "Gå till min översikt",
+    "dismiss": "Stäng"
+  },
+  "upsell": {
+    "chip": "Engångserbjudande",
+    "title": "Brain Boost Pack",
+    "subtitle": "Tänk snabbare, kom ihåg mer.",
+    "promo": "<b>{code}</b> rabattkod aktiverad: {pct}% rabatt",
+    "benefits": {
+      "guide": "Memory Mastery: 66-sidig guide",
+      "workouts": "30 dagar med 10-minuters hjärngympa",
+      "price": "Engångspris: {price}"
+    },
+    "cards": [
+      "Memory Mastery",
+      "Daglig träning",
+      "Logikövningar",
+      "Snabbläsning",
+      "Pusselbok",
+      "Fokusplan"
+    ],
+    "buy": "Fortsätt",
+    "skip": "Nej tack",
+    "note": "Tryck på Fortsätt för att få omedelbar åtkomst. Detta är en engångsbetalning, inte en prenumeration.",
+    "close": "Stäng",
+    "error": "Vi kunde inte genomföra betalningen. Vänligen försök igen."
+  },
+  "ready": {
+    "title": "Du är <em>redo!</em>",
+    "subtitle": "Din IQ-rapport och personliga plan finns nu i ditt IQBrisk-konto.",
+    "steps": {
+      "tap": "Tryck på knappen \"Gå till IQBrisk\"",
+      "login": "Logga in med <b>{email}</b>",
+      "score": "Se ditt IQ-resultat och börja träna"
+    },
+    "open": "Gå till IQBrisk",
+    "tip": "Tips: bokmärk sidan för att snabbt komma tillbaka till din träning.",
+    "help": "Behöver du hjälp? Skriv till"
+  },
+  "inactive": {
+    "title": "Ditt medlemskap är inte aktivt",
+    "body": "Din prenumeration har avslutats, så åtkomsten till plattformen är pausad. Behöver du hjälp? Kontakta oss på {email}.",
+    "downloadReport": "Ladda ner Brain Booster Pack"
+  },
+  "email": {
+    "greeting": "Hej {name},",
+    "footer": "Frågor? Kontakta oss på {email}.",
+    "cardFallback": "Kort",
+    "welcome": {
+      "subject": "Dina IQBrisk-resultat är klara",
+      "preheader": "Se ditt IQ-resultat, hämta ditt certifikat och påbörja din personliga träningsplan.",
+      "greeting": "Hej!",
+      "intro": "Du har slutfört IQ-testet. Se nu hur det gick och börja använda dina resultat. Dina fullständiga resultat, ditt personliga IQ-certifikat och din hjärnträningsplan finns i ditt IQBrisk-konto.",
+      "cta": "Visa mina IQ-resultat",
+      "planLead": "Med din IQBrisk-plan kan du:",
+      "benefits": {
+        "resultsTitle": "Utforska dina resultat.",
+        "results": "Granska dina fullständiga IQ-testresultat och få tillgång till ditt personliga certifikat.",
+        "practiceTitle": "Öva på en ny färdighet varje dag.",
+        "practice": "Spela korta spel som utmanar ditt minne, din logik och ditt fokus.",
+        "progressTitle": "Se hur du utvecklas.",
+        "progress": "Följ dina spelresultat över tid och se vilka övningar du blir bättre på."
+      },
+      "nudge": "Har du 10 minuter över idag? Prova ditt första träningspass och få ett basvärde att jämföra framtida resultat med.",
+      "summaryTitle": "Din ordersammanfattning",
+      "trial": "Testperiod",
+      "trialValue": "{days} dagar",
+      "paidToday": "Betalt idag",
+      "method": "Betalningsmetod",
+      "invoice": "Faktura nr",
+      "renewal": "Din prenumeration förnyas automatiskt till {price} per {period} med start {date}. Du kan hantera eller säga upp din prenumeration via ditt IQBrisk-konto före det datumet för att undvika förnyelseavgiften.",
+      "period": "månad",
+      "questions": "Om du har frågor om dina resultat, din plan eller fakturering, mejla oss på {email}.",
+      "signoff": "Vi ses i träningen,",
+      "team": "IQBrisk-teamet"
+    },
+    "pack": {
+      "subject": "Ditt IQBrisk Brain Boost Pack är redo",
+      "preheader": "Utforska dina kognitiva styrkor, ladda ner ditt IQ-certifikat och få tidig tillgång till nya spel.",
+      "greeting": "Hej,",
+      "intro": "Ditt IQBrisk Brain Boost Pack är aktivt. Ta en närmare titt på färdigheterna bakom ditt IQ-resultat och prova nya utmaningar allt eftersom de blir tillgängliga.",
+      "benefits": {
+        "analysisTitle": "Utökad analysrapport.",
+        "analysis": "Se hur du presterade inom olika kognitiva färdigheter och upptäck var du fick högst poäng.",
+        "certificateTitle": "Personligt IQ-certifikat.",
+        "certificate": "Ladda ner ett certifikat med ditt namn på för att spara eller dela.",
+        "gamesTitle": "Tidig tillgång till nya spel.",
+        "games": "Var bland de första att spela nya IQBrisk-utmaningar."
+      },
+      "cta": "Utforska min IQ-rapport",
+      "receiptTitle": "Ditt kvitto",
+      "purchase": "Köp",
+      "item": "IQBrisk Brain Boost Pack",
+      "amount": "Betalt belopp",
+      "date": "Betalningsdatum",
+      "method": "Betalningsmetod",
+      "invoice": "Faktura nr",
+      "note": "Brain Boost Pack är ett engångsköp utan automatisk förnyelse. Debiteringsposten kommer att visas på ditt kontoutdrag som {descriptor}.",
+      "signoff": "Tack,",
+      "team": "IQBrisk-teamet"
+    },
+    "login": {
+      "subject": "Din inloggningslänk till IQBrisk",
+      "intro": "Klicka på knappen nedan för att logga in. Denna länk är giltig i 1 timme.",
+      "cta": "Logga in",
+      "ignore": "Om du inte har begärt detta mejl kan du tryggt ignorera det."
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "billing": {
+    "alreadyMember": "Már IQBrisk-tag vagy, így nem történt újabb fizetés. Íme az eredményeid.",
+    "pastDue": "Az utolsó fizetésed nem sikerült. Automatikusan újra próbálkozunk, a hozzáférésed pedig megmarad. Kérlek, frissítsd a kártyaadataidat, hogy ne veszítsd el a hozzáférést.",
+    "updateCard": "Fizetési kártya frissítése",
+    "cardError": "Nem sikerült megnyitni a kártyafrissítési oldalt. Kérlek, próbáld újra, vagy lépj kapcsolatba velünk a {email} címen.",
+    "checkoutTerms": "Ma csak a próbaidőszak árát fizeted. {days} nap elteltével a tagságod automatikusan megújul a fent látható havi áron, amíg le nem mondod. A lemondást bármikor megteheted a fiókodban.",
+    "email": {
+      "trialReminder": {
+        "subject": "Az IQBrisk próbaidőszakod {date} napon ér véget",
+        "intro": "Egy gyors emlékeztető: az IQBrisk próbaidőszakod hamarosan lejár.",
+        "chargeDate": "Első havi díj",
+        "amount": "Összeg",
+        "body": "{date} napon a tagságod automatikusan folytatódik, és {price} összeget terhelünk rá. Ezt követően havonta {price} összeget számlázunk ki a lemondásig.",
+        "manage": "Tagság kezelése",
+        "cancelNote": "Nem szeretnéd folytatni? Mondd le {date} előtt, és nem számítunk fel díjat:",
+        "cancelLink": "Előfizetés lemondása"
+      },
+      "renewal": {
+        "subject": "Az IQBrisk fizetési nyugtád",
+        "intro": "Köszönjük! Az IQBrisk-tagságod megújult.",
+        "item": "IQBrisk-tagság (1 hónap)",
+        "amount": "Kifizetett összeg",
+        "date": "Dátum",
+        "invoice": "Számlaszám",
+        "viewInvoice": "Számla megtekintése",
+        "next": "A következő megújítás dátuma: {date}. A lemondást bármikor megteheted a fiókodban."
+      },
+      "failed": {
+        "subject": "Teendő: az IQBrisk-fizetésed sikertelen volt",
+        "intro": "Nem tudtuk levonni a {amount} összeget az IQBrisk-tagságodért.",
+        "body": "A következő napokban automatikusan újra próbálkozunk, a teljes hozzáférésed pedig megmarad. A hozzáférés elvesztésének elkerülése érdekében kérlek, frissítsd a fizetési kártyádat.",
+        "cta": "Fizetési kártya frissítése"
+      }
+    }
+  }
+}

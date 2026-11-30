@@ -1,0 +1,21 @@
+{
+  "loginCode": {
+    "title": "Kolla din inkorg",
+    "existing": "Detta test eller denna e-postadress är redan kopplad till ett IQBrisk-medlemskap. Logga in nedan för att se dina resultat.",
+    "subtitle": "Om ett konto finns för {email} har vi skickat en 6-siffrig kod och en inloggningslänk till dig. Ange koden nedan eller klicka på länken i mejlet.",
+    "codeLabel": "6-siffrig kod",
+    "submit": "Logga in",
+    "invalid": "Koden är felaktig eller har gått ut. Kontrollera det senaste mejlet eller begär en ny kod.",
+    "resent": "Vi har skickat en ny kod till dig.",
+    "resend": "Skicka en ny kod",
+    "changeEmail": "Använd en annan e-postadress",
+    "email": {
+      "subject": "{code} är din inloggningskod till IQBrisk",
+      "intro": "Använd den här koden för att logga in på IQBrisk:",
+      "codeNote": "Koden går ut om {minutes} minuter. Dela den aldrig med någon.",
+      "linkIntro": "Eller logga in med ett klick. Denna länk är giltig i 1 timme:",
+      "cta": "Logga in",
+      "ignore": "Om du inte har begärt detta mejl kan du tryggt ignorera det."
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "cancel": {
+    "title": "Atcelt abonementu",
+    "stepOf": "{current}. solis no {total}",
+    "continue": "Turpināt",
+    "back": "Atpakaļ",
+    "skip": "Izlaist jautājumus",
+    "keep": "Paturēt manu dalību",
+    "intent": {
+      "title": "Vai tiešām vēlies doties prom?",
+      "body": "Mēs nosūtīsim tev e-pastā saiti, lai pārvaldītu abonementu un pabeigtu tā atcelšanu.",
+      "yes": "Jā, es dodos prom",
+      "stay": "Nē, es palieku",
+      "sending": "Sūta…",
+      "sentTitle": "Pārbaudi savu e-pastu",
+      "sentBody": "Mēs nosūtījām tev norādījumus abonementa atcelšanai.",
+      "alreadyTitle": "Jau atcelts",
+      "alreadyBody": "Tavs abonements jau ir atcelts. Tu saglabāsi piekļuvi līdz pašreizējā perioda beigām.",
+      "close": "Aizvērt"
+    },
+    "reason": {
+      "title": "Kāpēc vēlies atcelt?",
+      "subtitle": "Neobligāti. Tava atbilde palīdz mums pilnveidoties.",
+      "options": {
+        "too_expensive": "Tas ir pārāk dārgi",
+        "only_result": "Es vēlējos tikai savu testa rezultātu",
+        "not_useful": "Saturs man nav noderīgs",
+        "no_time": "Man nav laika to izmantot",
+        "technical": "Man radās tehniskas problēmas",
+        "other": "Cits iemesls"
+      }
+    },
+    "feedback": {
+      "title": "Ko mēs varētu darīt labāk?",
+      "subtitle": "Neobligāti. Pastāsti, kas būtu padarījis IQBrisk paturēšanas vērtu.",
+      "placeholder": "Tavi ieteikumi…"
+    },
+    "offer": {
+      "title": "Pirms dodies prom",
+      "headline": "{monthly} mēnesī",
+      "body": "Paliec uz nākamajiem {months} mēnešiem par {monthly} mēnesī. Kopā tie ir {total}. Pēc tam dalības maksa atgriezīsies standarta cenā.",
+      "accept": "Pieņemt piedāvājumu",
+      "decline": "Nē, paldies, atcelt abonementu",
+      "accepted": "Piedāvājums piemērots",
+      "acceptedBody": "Paldies, ka paliec ar mums! Nākamajos {months} mēnešos maksāsi {monthly} mēnesī (kopā {total}). Pēc tam atgriezīsies standarta cena."
+    },
+    "confirm": {
+      "title": "Apstiprināt atcelšanu",
+      "body": "Tavs abonements netiks atjaunots, un maksa vairs netiks iekasēta. Saglabāsi pilnu piekļuvi līdz {date}.",
+      "button": "Atcelt tagad",
+      "working": "Atceļ…"
+    },
+    "error": "Kaut kas nogāja greizi. Lūdzu, mēģini vēlreiz vai sazinies ar mums pa {email}.",
+    "done": {
+      "title": "Tavs abonements ir atcelts",
+      "body": "Maksa vairs netiks iekasēta. Saglabāsi pilnu piekļuvi līdz {date}.",
+      "emailSent": "Apstiprinājums ir nosūtīts uz {email}.",
+      "cta": "Atpakaļ uz informācijas paneli"
+    },
+    "email": {
+      "subject": "Tavs IQBrisk abonements ir atcelts",
+      "intro": "Šis e-pasts apstiprina, ka tavs IQBrisk abonements ir atcelts.",
+      "access": "Tev vairs netiks piestādīti rēķini. Saglabāsi pilnu piekļuvi platformai līdz {date}.",
+      "date": "Atcelts",
+      "reference": "Atcelšanas atsauce",
+      "changedMind": "Pārdomāji? Raksti mums uz {email}, un mēs atjaunosim tavu dalību.",
+      "leaving": {
+        "subject": "Žēl, ka dodies prom",
+        "intro": "Žēl, ka mūs pamet.",
+        "body": "Izmanto zemāk esošo pogu, lai pārvaldītu savu abonementu. Tur vari pastāstīt, kāpēc dodies prom, un pabeigt atcelšanu.",
+        "cta": "Pārvaldīt abonementu"
+      }
+    }
+  }
+}

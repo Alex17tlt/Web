@@ -1,0 +1,183 @@
+{
+  "ui": {
+    "tag": "12 minute",
+    "title": "Test <em>IQ</em> rapid",
+    "sub": "15 întrebări despre tipare, logică, numere, cuvinte și forme. Obține o estimare a nivelului tău de IQ și un profil al punctelor tale forte.",
+    "questions": "întrebări",
+    "minutes": "minute",
+    "areas": "domenii de abilități",
+    "start": "Începe testul",
+    "rules": [
+      "Întrebările devin mai dificile pe parcurs.",
+      "Lucrează singur, fără calculator.",
+      "Poți sări peste o întrebare, dar nu te poți întoarce.",
+      "Când cronometrul ajunge la zero, testul se încheie."
+    ],
+    "disclaimer": "Acest test rapid oferă o estimare aproximativă pe o scară unde 100 este media. Nu este o evaluare IQ standardizată sau clinică și nu a fost normată pe o populație mare. Consideră-l o privire de ansamblu rapidă pentru exercițiu.",
+    "domains": {
+      "num": "Numere",
+      "logic": "Logică",
+      "verb": "Cuvinte",
+      "vis": "Raționament vizual"
+    },
+    "skip": "Sari peste",
+    "next": "Următorul",
+    "finish": "Vezi rezultatul",
+    "timeout": "Timpul a expirat. Iată rezultatul tău pentru întrebările la care ai răspuns.",
+    "yourIQ": "IQ-ul tău estimat",
+    "range": "Interval probabil: {lo}–{hi}",
+    "higher": "Mai mare decât aproximativ {p}% din oameni pe această scară",
+    "levels": [
+      "Foarte ridicat",
+      "Ridicat",
+      "Peste medie",
+      "Mediu",
+      "Sub medie"
+    ],
+    "correct": "Răspunsuri corecte",
+    "time": "Timp",
+    "strongest": "Cel mai bun domeniu",
+    "profile": "Profilul tău",
+    "review": "Revizuiește răspunsurile",
+    "answer": "Răspuns",
+    "skipped": "omis",
+    "again": "Reia testul",
+    "share": "Distribuie rezultatul",
+    "shareText": "Am obținut un IQ estimat de {iq} la testul rapid IQBrisk. Poți să mă întreci? iqbrisk.com",
+    "copied": "Copiat în clipboard"
+  },
+  "q": [
+    {
+      "q": "Ce număr urmează?",
+      "why": "+6 de fiecare dată.",
+      "opts": [
+        "27",
+        "28",
+        "29",
+        "31"
+      ]
+    },
+    {
+      "q": "Pilotul este pentru avion ceea ce căpitanul este pentru …",
+      "why": "Un pilot comandă un avion; un căpitan comandă o navă.",
+      "opts": [
+        "navă",
+        "mare",
+        "echipaj",
+        "uniformă"
+      ]
+    },
+    {
+      "q": "Care cuvânt nu se potrivește?",
+      "why": "Cuprul, fierul și argintul sunt metale; marmura este o piatră.",
+      "opts": [
+        "cupru",
+        "fier",
+        "argint",
+        "marmură"
+      ]
+    },
+    {
+      "q": "O rețetă pentru 4 persoane folosește 300 g de făină. Câtă făină este necesară pentru 10 persoane?",
+      "why": "75 g per persoană × 10 = 750 g.",
+      "opts": [
+        "600 g",
+        "700 g",
+        "750 g",
+        "800 g"
+      ]
+    },
+    {
+      "q": "Cutia A este mai grea decât cutia B, dar mai ușoară decât cutia C. Cutia D este mai ușoară decât cutia B. Care cutie este cea mai ușoară?",
+      "why": "Ordinea de la cea mai grea: C, A, B, D.",
+      "opts": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "q": "Ce număr înlocuiește semnul întrebării?",
+      "why": "În fiecare rând, primele două numere adunate dau al treilea: 7 + 2 = 9.",
+      "opts": [
+        "5",
+        "9",
+        "11",
+        "14"
+      ]
+    },
+    {
+      "q": "Care opțiune completează grila?",
+      "why": "În fiecare rând, mâna se rotește cu 45° în sens orar de la o celulă la alta. Rândul de jos începe orientat spre stânga, deci ultima celulă indică drept în sus."
+    },
+    {
+      "q": "Toți zempii sunt lirpi. Unii lirpi sunt albaștri. Niciun lucru albastru nu este rotund. Care afirmație trebuie să fie adevărată?",
+      "why": "Lirpii albaștri nu pot fi rotunzi, deci cel puțin unii lirpi nu sunt rotunzi. Nimic nu ne spune dacă vreun zemp este albastru sau rotund.",
+      "opts": [
+        "Niciun zemp nu este rotund",
+        "Unii lirpi nu sunt rotunzi",
+        "Unii zempi sunt albaștri",
+        "Toți lirpii sunt rotunzi"
+      ]
+    },
+    {
+      "q": "Ce număr urmează?",
+      "why": "Dublează numărul și adaugă 1: 47 × 2 + 1 = 95.",
+      "opts": [
+        "71",
+        "94",
+        "95",
+        "96"
+      ]
+    },
+    {
+      "q": "Un telefon își pierde 10% din valoare în fiecare an. Astăzi valorează $500. Cât va valora peste doi ani?",
+      "why": "După un an: $450. După doi: 90% din $450 = $405. Pierderea se aplică la noua valoare de fiecare dată.",
+      "opts": [
+        "$400",
+        "$405",
+        "$410",
+        "$450"
+      ]
+    },
+    {
+      "q": "Trei dintre acestea au aceeași formă, doar rotită. Care este diferită?",
+      "why": "Este o imagine în oglindă a celorlalte. Nicio rotație nu o poate produce."
+    },
+    {
+      "q": "Care opțiune completează grila?",
+      "why": "În fiecare rând, al treilea pătrat arată punctele care apar în exact unul dintre primele două pătrate. Punctele care apar în ambele se anulează."
+    },
+    {
+      "q": "Care este unghiul dintre limba orarului și cea a minutarului la ora 9:30?",
+      "why": "La 9:30, minutarul indică 6 (180°) și orarul este la jumătatea distanței dintre 9 și 10 (285°). 285 − 180 = 105°.",
+      "opts": [
+        "90°",
+        "100°",
+        "105°",
+        "120°"
+      ]
+    },
+    {
+      "q": "Ce număr urmează?",
+      "why": "Două secvențe alternează: 8, 10, 12, 14 (+2) și 12, 15, 18 (+3). Următorul număr aparține primei secvențe.",
+      "opts": [
+        "14",
+        "16",
+        "20",
+        "21"
+      ]
+    },
+    {
+      "q": "Anna este de două ori mai în vârstă decât era Ben pe când Anna avea vârsta pe care o are Ben acum. Anna are 40 de ani. Câți ani are Ben?",
+      "why": "Dacă Ben are 30 de ani, atunci acum 10 ani Anna avea 30, iar Ben avea 20. Anna are acum 40 = 2 × 20.",
+      "opts": [
+        "20",
+        "25",
+        "30",
+        "35"
+      ]
+    }
+  ]
+}

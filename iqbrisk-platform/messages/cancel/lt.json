@@ -1,0 +1,75 @@
+{
+  "cancel": {
+    "title": "Atšaukti prenumeratą",
+    "stepOf": "{current} žingsnis iš {total}",
+    "continue": "Tęsti",
+    "back": "Atgal",
+    "skip": "Praleisti klausimus",
+    "keep": "Pasilikti narystę",
+    "intent": {
+      "title": "Ar tikrai nori išeiti?",
+      "body": "Atsiųsime el. laišką su nuoroda, kad galėtum tvarkyti prenumeratą ir užbaigti atšaukimą.",
+      "yes": "Taip, išeinu",
+      "stay": "Ne, pasilieku",
+      "sending": "Siunčiama…",
+      "sentTitle": "Patikrink el. paštą",
+      "sentBody": "Išsiuntėme nurodymus, kaip atšaukti prenumeratą.",
+      "alreadyTitle": "Jau atšaukta",
+      "alreadyBody": "Tavo prenumerata jau atšaukta. Prieigą išlaikysi iki dabartinio laikotarpio pabaigos.",
+      "close": "Uždaryti"
+    },
+    "reason": {
+      "title": "Kodėl nori atšaukti?",
+      "subtitle": "Nebūtina. Tavo atsakymas padės mums tobulėti.",
+      "options": {
+        "too_expensive": "Per brangu",
+        "only_result": "Norėjau tik savo testo rezultatų",
+        "not_useful": "Turinys man nenaudingas",
+        "no_time": "Neturiu laiko naudotis",
+        "technical": "Turėjau techninių problemų",
+        "other": "Kita priežastis"
+      }
+    },
+    "feedback": {
+      "title": "Ką galėtume daryti geriau?",
+      "subtitle": "Nebūtina. Papasakok, kas būtų paskatinę pasilikti IQBrisk.",
+      "placeholder": "Tavo pasiūlymai…"
+    },
+    "offer": {
+      "title": "Prieš išeinant",
+      "headline": "{monthly} per mėnesį",
+      "body": "Pasilik ateinantiems {months} mėnesiams už {monthly} per mėnesį. Tai iš viso {total}. Po to narystės kaina grįš į įprastą.",
+      "accept": "Priimti pasiūlymą",
+      "decline": "Ne, ačiū, atšaukti prenumeratą",
+      "accepted": "Pasiūlymas pritaikytas",
+      "acceptedBody": "Ačiū, kad lieki su mumis! Mokėsi {monthly} per mėnesį ateinančius {months} mėnesius (iš viso {total}). Po to kaina grįš į įprastą."
+    },
+    "confirm": {
+      "title": "Patvirtinti atšaukimą",
+      "body": "Tavo prenumerata nebus pratęsta ir daugiau mokesčių nebus. Prieigą išlaikysi iki {date}.",
+      "button": "Atšaukti dabar",
+      "working": "Atšaukiama…"
+    },
+    "error": "Įvyko klaida. Bandyk dar kartą arba susisiek su mumis el. paštu {email}.",
+    "done": {
+      "title": "Tavo prenumerata atšaukta",
+      "body": "Daugiau mokesčių nebus. Prieigą išlaikysi iki {date}.",
+      "emailSent": "Patvirtinimas išsiųstas adresu {email}.",
+      "cta": "Grįžti į skydelį"
+    },
+    "email": {
+      "subject": "Tavo IQBrisk prenumerata atšaukta",
+      "intro": "Šis el. laiškas patvirtina, kad tavo IQBrisk prenumerata buvo atšaukta.",
+      "access": "Daugiau mokesčių nebus. Prieigą prie platformos išlaikysi iki {date}.",
+      "date": "Atšaukta",
+      "reference": "Atšaukimo nuoroda",
+      "changedMind": "Persigalvojai? Parašyk mums adresu {email} ir mes atkursime tavo narystę.",
+      "leaving": {
+        "subject": "Gaila, kad mus palieki",
+        "intro": "Gaila, kad išeini.",
+        "body": "Naudok žemiau esantį mygtuką prenumeratai valdyti. Ten galėsi nurodyti išėjimo priežastį ir užbaigti atšaukimą.",
+        "cta": "Tvarkyti prenumeratą"
+      }
+    }
+  }
+}

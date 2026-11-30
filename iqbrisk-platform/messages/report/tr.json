@@ -1,0 +1,114 @@
+{
+  "report": {
+    "title": "Bilişsel Rapor",
+    "preparedFor": "Hazırlanan kişi:",
+    "date": "Test tarihi",
+    "id": "Sertifika No",
+    "page": "Sayfa {current} / {total}",
+    "summary": {
+      "title": "Sonucuna kısa bir bakış",
+      "score": "IQ tarzı puan",
+      "percentile": "Referans grubundaki insanların yaklaşık %{percentile}'inden daha yüksek puan aldın.",
+      "above": "100 ortalamasının {points} puan üzerinde",
+      "below": "100 ortalamasının {points} puan altında",
+      "average": "Tam olarak 100 ortalamasında"
+    },
+    "bands": {
+      "b1": {
+        "label": "Ortalamanın altında",
+        "text": "Puanın ortalama aralığın altında. Kısa çevrimiçi testler yorgunluğa, dikkat dağınıklığına ve alışılmadık soru tiplerine karşı hassastır, bu yüzden bunu bir başlangıç noktası olarak gör: odaklanmış pratik genellikle belirgin kazanımlar sağlar."
+      },
+      "b2": {
+        "label": "Ortalamanın biraz altı",
+        "text": "Puanın geniş ortalama aralığında, orta noktanın biraz altında. Çoğu insan bu aralıkta puan alır ve zayıf olduğun alanlarda hedefe yönelik pratik yapmak seni belirgin şekilde yukarı taşıyabilir."
+      },
+      "b3": {
+        "label": "Ortalamanın biraz üstü",
+        "text": "Puanın geniş ortalama aralığında, orta noktada veya üzerinde. Günlük muhakeme görevlerinin çoğunu kolaylıkla hallediyorsun ve üzerine inşa edebileceğin sağlam bir temelin var."
+      },
+      "b4": {
+        "label": "Ortalamanın üzerinde",
+        "text": "Puanın ortalamanın belirgin şekilde üzerinde. Örüntüleri çoğu insandan daha hızlı fark ediyor ve alışılmadık problemleri daha hızlı çözüyorsun."
+      },
+      "b5": {
+        "label": "Çok yüksek",
+        "text": "Puanın çok yüksek aralıkta; bu seviyeye test katılımcılarının sadece küçük bir kısmı ulaşıyor. Hızlı örüntü tanıma yeteneğini güçlü muhakeme ile birleştiriyorsun."
+      }
+    },
+    "curve": {
+      "title": "Neredesin?",
+      "you": "Sen",
+      "caption": "IQ tarzı puanlar, 100 ortalamalı bir çan eğrisini takip eder. İnsanların yaklaşık üçte ikisi 85 ile 115 arasında puan alır."
+    },
+    "profile": {
+      "title": "Bilişsel profilin",
+      "intro": "Cevapların beş düşünme alanına göre gruplandırıldı. Her alan 35 ile 99 arasında puanlanır.",
+      "strengths": "En güçlü alanların",
+      "focus": "Gelişime en açık alanlar"
+    },
+    "levels": {
+      "strength": "Güçlü yönün",
+      "solid": "İyi",
+      "grow": "Geliştirilebilir"
+    },
+    "details": {
+      "title": "Alan bazlı analiz",
+      "about": "Neyi ölçer?",
+      "result": "Sonucun ne anlama geliyor?",
+      "tips": "Nasıl geliştirilir?"
+    },
+    "domain": {
+      "reasoning": {
+        "about": "Problemleri adım adım çözme: sayı dizileri, mantık bulmacaları ve dikkatli okuma.",
+        "strength": "Bir problemin arkasındaki kuralı hızlıca fark ediyorsun ve şaşırtmacalı sorulara nadiren düşüyorsun.",
+        "solid": "Mantık problemlerinin çoğunu güvenilir bir şekilde çözüyorsun; en zor, çok adımlı olanlar daha fazla zamanını alıyor.",
+        "grow": "En çok puanı çok adımlı problemlerde kaybediyorsun. Yavaşlamak ve her adımı kontrol etmek yardımcı olur.",
+        "tip1": "Günde bir sayı dizisi veya mantık bulmacası çöz ve kuralı sesli söyle.",
+        "tip2": "Cevaplamadan önce soruyu bir kez daha oku: hataların çoğu hızlı okumaktan kaynaklanır."
+      },
+      "memory": {
+        "about": "Bilgiyi kısa süreliğine akılda tutma: rakamlar, kelimeler ve şekillerin sırası.",
+        "strength": "Aynı anda birkaç öğeyi aklında tutabiliyor ve doğru şekilde hatırlayabiliyorsun.",
+        "solid": "Kısa dizileri iyi hatırlıyorsun; daha uzun olanlar ise karışmaya başlıyor.",
+        "grow": "Aynı anda birkaç öğeyi akılda tutmak şu an senin için zorlayıcı, ancak bu çok geliştirilebilir bir beceri.",
+        "tip1": "Her gün birkaç dakika N-back oyunu oyna.",
+        "tip2": "Rakamları tek tek hatırlamak yerine gruplara ayır (örneğin 43 82 76)."
+      },
+      "attention": {
+        "about": "Detayları fark etme ve birçok benzer şey dikkatinizi dağıtmaya çalışırken doğru sayma.",
+        "strength": "Detaylara odaklanabiliyorsun ve dikkatin kolay dağılmıyor.",
+        "solid": "Çoğu detayı yakalıyorsun, ancak karmaşık resimler bazen puan kaybetmene neden oluyor.",
+        "grow": "Karmaşık ve kalabalık görevlerde odaklanma seviyen düşüyor. Sistematik çalışmak büyük fark yaratır.",
+        "tip1": "Schulte tablosu oyna: istikrarlı ve odaklanmış tarama yeteneğini geliştirir.",
+        "tip2": "Sayarken, rastgele atlamak yerine sabit bir sıra izle (soldan sağa, satır satır)."
+      },
+      "speed": {
+        "about": "Görsel işlem hızı: karmaşık bir arka plandan şekilleri ve sayıları hızla seçme.",
+        "strength": "Karmaşık görsellerde bile şekilleri ve sayıları hızla seçebiliyorsun.",
+        "solid": "Çoğu figürü normal bir hızda tanıyabiliyorsun.",
+        "grow": "Karmaşık görsellerden figürleri seçmen daha uzun sürüyor. (Bu görevlerin bazıları renkli noktalar kullandığından, renk görme yetisi bu skoru etkileyebilir.)",
+        "tip1": "Kısa, süreli görsel bulmacalar tarama hızını keskinleştirir.",
+        "tip2": "Testleri dinlenmişken çöz: hız, yorgunluktan en çok etkilenen alandır."
+      },
+      "flexibility": {
+        "about": "Şekiller ve matrislerdeki örüntüyü bulma ve farklı kurallar arasında geçiş yapma.",
+        "strength": "Şekillerin satır ve sütunlar boyunca nasıl değiştiğini görüyor ve yeni kurallara hızla uyum sağlıyorsun.",
+        "solid": "Çoğu örüntü görevini çözüyorsun; iki kuralın birleşimi daha zorlayıcı.",
+        "grow": "Birden fazla kural içeren örüntülerde zorlanıyorsun. Satırları ve sütunları ayrı ayrı kontrol etmek yardımcı olur.",
+        "tip1": "Matris bulmacaları için önce satırların, sonra sütunların kuralını bul.",
+        "tip2": "Alışılmadık kurallara sahip bulmacaları dene: çeşitlilik esnek düşünme yeteneğini geliştirir."
+      }
+    },
+    "read": {
+      "title": "Skorunu nasıl okumalısın",
+      "p1": "IQ tarzı skorun, cevaplarını bir referans grubuyla karşılaştırır. Ölçek, ortalama 100 ve standart sapma 15 olacak şekilde ayarlanmıştır.",
+      "p2": "Yüzdelik dilim, referans grubundaki senden daha düşük puan alan kişilerin oranını gösterir. 75'lik bir yüzdelik dilim, 100 kişiden yaklaşık 75'inden daha yüksek puan aldığın anlamına gelir.",
+      "p3": "Her kısa testin bir hata payı vardır. Uyku, stres, dikkat dağıtıcı unsurlar ve cihazın sonucunu birkaç puan değiştirebilir; bu nedenle tek bir skor kesin bir gerçek değil, bir tahmindir.",
+      "bands": "Skor aralıkları"
+    },
+    "disclaimer": {
+      "title": "Önemli",
+      "text": "Bu rapor sadece eğitim ve kendini tanıma amaçlıdır. Tıbbi, psikolojik veya tanısal bir değerlendirme değildir; klinik, eğitimsel veya istihdam kararları için kullanılmamalıdır."
+    }
+  }
+}

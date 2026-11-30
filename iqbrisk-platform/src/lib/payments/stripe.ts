@@ -50,6 +50,10 @@ export function localStatus(sub: Stripe.Subscription): LocalStatus | null {
   }
 }
 
+/** Stripe Checkout rejects "no" and expects Norwegian Bokmål as "nb". */
+const stripeLocale = (locale: string) =>
+  (locale === "no" ? "nb" : locale) as Stripe.Checkout.SessionCreateParams.Locale;
+
 /** Shared subscription checkout: monthly membership after the trial, plus the trial charge today. */
 function subscriptionSession(checkout: Checkout): Stripe.Checkout.SessionCreateParams {
   const offer = offerFor(checkout.currency);
@@ -67,7 +71,7 @@ function subscriptionSession(checkout: Checkout): Stripe.Checkout.SessionCreateP
     client_reference_id: checkout.id,
     metadata: { checkoutId: checkout.id },
     customer_email: checkout.email,
-    locale: checkout.locale as Stripe.Checkout.SessionCreateParams.Locale,
+    locale: stripeLocale(checkout.locale),
     adaptive_pricing: { enabled: false },
     currency: offer.currency.toLowerCase(),
     automatic_tax: { enabled: config.stripe.automaticTax },
@@ -499,7 +503,7 @@ export const stripeProvider: PaymentProvider = {
         metadata: { checkoutId: checkout.id, kind: "report" },
         payment_intent_data: { metadata: { checkoutId: checkout.id, kind: "report" } },
         customer_email: checkout.email,
-        locale: checkout.locale as Stripe.Checkout.SessionCreateParams.Locale,
+        locale: stripeLocale(checkout.locale),
         adaptive_pricing: { enabled: false },
         currency: offer.currency.toLowerCase(),
         automatic_tax: { enabled: config.stripe.automaticTax },

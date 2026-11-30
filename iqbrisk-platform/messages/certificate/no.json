@@ -1,0 +1,45 @@
+{
+  "certificate": {
+    "pdf": {
+      "title": "Sertifikat",
+      "subtitle": "Kognitiv vurdering",
+      "certifies": "Dette bekrefter at",
+      "completed": "har fullført IQBrisk kognitiv vurdering og oppnådd en IQ-skåre på",
+      "percentile": "Estimert persentil: {percentile}",
+      "date": "Dato",
+      "id": "Sertifikat-ID",
+      "verify": "Verifiser på"
+    },
+    "page": {
+      "eyebrow": "Sertifikat",
+      "title": "Ditt sertifikat",
+      "subtitle": "Last ned sertifikatet ditt som PDF eller del det verifiserte resultatet ditt.",
+      "download": "Last ned PDF",
+      "viewPublic": "Se offentlig side",
+      "nameHint": "Navn på sertifikatet: {name}.",
+      "editName": "Endre det på kontoen din"
+    },
+    "verify": {
+      "verified": "Verifisert sertifikat",
+      "body": "Fullførte IQBrisk kognitiv vurdering den {date}.",
+      "score": "IQ-skåre",
+      "percentile": "Estimert persentil: {percentile}",
+      "id": "Sertifikat-ID: {code}",
+      "notFound": "Sertifikat ikke funnet",
+      "notFoundBody": "Vi fant ikke et sertifikat med denne ID-en. Vennligst sjekk at den er skrevet inn riktig.",
+      "cta": "Ta IQBrisk-testen",
+      "metaTitle": "{name} fikk {iq} på IQBrisk-testen"
+    },
+    "og": {
+      "verified": "Verifisert resultat",
+      "scored": "har en IQ-skåre på",
+      "percentile": "Estimert persentil: {percentile}"
+    },
+    "account": {
+      "title": "Navn på sertifikat",
+      "hint": "Valgfritt. Vises på sertifikatet ditt og den offentlige verifiseringssiden. Hvis feltet er tomt, brukes brukernavnet ditt.",
+      "placeholder": "f.eks. Anna Müller",
+      "error": "Navnet på sertifikatet må være 2–60 tegn: bokstaver, mellomrom, punktum, apostrofer eller bindestreker."
+    }
+  }
+}

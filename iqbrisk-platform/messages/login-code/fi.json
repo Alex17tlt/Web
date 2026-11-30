@@ -1,0 +1,21 @@
+{
+  "loginCode": {
+    "title": "Tarkista sähköpostisi",
+    "existing": "Tämä testi tai sähköpostiosoite on jo liitetty IQBrisk-jäsenyyteen. Kirjaudu sisään alta nähdäksesi tuloksesi.",
+    "subtitle": "Jos osoitteelle {email} löytyy tili, olemme lähettäneet sinulle 6-numeroisen koodin ja kirjautumislinkin. Syötä koodi alle tai klikkaa sähköpostissa olevaa linkkiä.",
+    "codeLabel": "6-numeroinen koodi",
+    "submit": "Kirjaudu sisään",
+    "invalid": "Koodi on väärä tai vanhentunut. Tarkista uusin sähköpostisi tai pyydä uusi koodi.",
+    "resent": "Olemme lähettäneet sinulle uuden koodin.",
+    "resend": "Lähetä uusi koodi",
+    "changeEmail": "Käytä toista sähköpostia",
+    "email": {
+      "subject": "{code} on IQBrisk-kirjautumiskoodisi",
+      "intro": "Käytä tätä koodia kirjautuaksesi IQBriskiin:",
+      "codeNote": "Koodi vanhenee {minutes} minuutin kuluttua. Älä koskaan jaa sitä kenenkään kanssa.",
+      "linkIntro": "Tai kirjaudu sisään yhdellä klikkauksella. Tämä linkki on voimassa 1 tunnin:",
+      "cta": "Kirjaudu sisään",
+      "ignore": "Jos et pyytänyt tätä sähköpostia, voit jättää sen huomiotta."
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "certificate": {
+    "pdf": {
+      "title": "Certyfikat",
+      "subtitle": "Ocena poznawcza",
+      "certifies": "Niniejszym zaświadcza się, że",
+      "completed": "ukończył(a) ocenę poznawczą IQBrisk i uzyskał(a) wynik typu IQ na poziomie",
+      "percentile": "Szacowany percentyl: {percentile}",
+      "date": "Data",
+      "id": "ID certyfikatu",
+      "verify": "Weryfikuj na"
+    },
+    "page": {
+      "eyebrow": "Certyfikat",
+      "title": "Twój certyfikat",
+      "subtitle": "Pobierz swój certyfikat w formacie PDF lub udostępnij zweryfikowany wynik.",
+      "download": "Pobierz PDF",
+      "viewPublic": "Zobacz stronę publiczną",
+      "nameHint": "Imię i nazwisko na certyfikacie: {name}.",
+      "editName": "Zmień je w swoim koncie"
+    },
+    "verify": {
+      "verified": "Zweryfikowany certyfikat",
+      "body": "Ukończono ocenę poznawczą IQBrisk w dniu {date}.",
+      "score": "Wynik typu IQ",
+      "percentile": "Szacowany percentyl: {percentile}",
+      "id": "ID certyfikatu: {code}",
+      "notFound": "Nie znaleziono certyfikatu",
+      "notFoundBody": "Nie udało nam się znaleźć certyfikatu o tym ID. Sprawdź, czy został wprowadzony poprawnie.",
+      "cta": "Rozwiąż test IQBrisk",
+      "metaTitle": "{name} uzyskał(a) wynik {iq} w teście IQBrisk"
+    },
+    "og": {
+      "verified": "Zweryfikowany wynik",
+      "scored": "posiada wynik typu IQ na poziomie",
+      "percentile": "Szacowany percentyl: {percentile}"
+    },
+    "account": {
+      "title": "Imię i nazwisko na certyfikacie",
+      "hint": "Opcjonalne. Widoczne na certyfikacie i jego publicznej stronie weryfikacyjnej. Jeśli pozostawisz puste, użyta zostanie Twoja nazwa użytkownika.",
+      "placeholder": "np. Anna Kowalska",
+      "error": "Imię i nazwisko na certyfikacie musi mieć od 2 do 60 znaków: litery, spacje, kropki, apostrofy lub myślniki."
+    }
+  }
+}

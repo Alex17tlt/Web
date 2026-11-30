@@ -1,0 +1,42 @@
+{
+  "account": {
+    "title": "Conta",
+    "subtitle": "Gere o teu perfil, idioma e subscrição.",
+    "saved": "Alterações guardadas.",
+    "errorUsername": "O nome de utilizador deve ter entre 2 a 24 caracteres: letras, números, espaços, pontos, travessões ou sublinhados.",
+    "profile": {
+      "title": "Perfil",
+      "avatar": "Escolhe o teu ícone",
+      "username": "Nome de utilizador",
+      "save": "Guardar perfil"
+    },
+    "email": {
+      "title": "Endereço de e-mail",
+      "hint": "Este é o e-mail que usaste no checkout. Para o alterar, contacta o apoio ao cliente."
+    },
+    "language": {
+      "title": "Idioma",
+      "save": "Guardar"
+    },
+    "membership": {
+      "title": "Subscrição",
+      "plan": "Subscrição IQBrisk",
+      "price": "{price} / mês",
+      "status": {
+        "trialing": "Período experimental",
+        "active": "Ativa",
+        "canceling": "Cancelada",
+        "canceled": "Terminada",
+        "past_due": "Problema de pagamento"
+      },
+      "trialEnds": "O teu período experimental termina a {date}. Após essa data, a tua subscrição renova-se por {price} por mês.",
+      "renews": "Próxima renovação a {date}.",
+      "accessUntil": "Tens acesso até {date}. Não te voltaremos a cobrar."
+    },
+    "support": {
+      "title": "Apoio ao cliente",
+      "body": "Dúvidas sobre o teu resultado, faturação ou acesso? Estamos aqui para ajudar.",
+      "cta": "Contactar apoio por e-mail"
+    }
+  }
+}

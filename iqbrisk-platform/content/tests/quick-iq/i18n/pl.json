@@ -1,0 +1,183 @@
+{
+  "ui": {
+    "tag": "12 minut",
+    "title": "Szybki test <em>IQ</em>",
+    "sub": "15 pytań dotyczących wzorów, logiki, liczb, słów i kształtów. Poznaj szacunkowy poziom swojego IQ oraz profil swoich mocnych stron.",
+    "questions": "pytania",
+    "minutes": "minuty",
+    "areas": "obszary umiejętności",
+    "start": "Rozpocznij test",
+    "rules": [
+      "Pytania stają się coraz trudniejsze.",
+      "Pracuj samodzielnie, bez kalkulatora.",
+      "Możesz pominąć pytanie, ale nie możesz wrócić do poprzednich.",
+      "Gdy licznik czasu osiągnie zero, test się kończy."
+    ],
+    "disclaimer": "Ten szybki test daje przybliżony wynik w skali, w której 100 to średnia. Nie jest to standaryzowana ani kliniczna ocena IQ i nie została znormalizowana na dużej populacji. Potraktuj to jako szybki podgląd dla ćwiczenia.",
+    "domains": {
+      "num": "Liczby",
+      "logic": "Logika",
+      "verb": "Słowa",
+      "vis": "Rozumowanie wizualne"
+    },
+    "skip": "Pomiń",
+    "next": "Dalej",
+    "finish": "Zobacz wynik",
+    "timeout": "Czas minął. Oto Twój wynik dla pytań, na które odpowiedziałeś.",
+    "yourIQ": "Twoje szacunkowe IQ",
+    "range": "Prawdopodobny zakres: {lo}–{hi}",
+    "higher": "Wyższy niż u około {p}% ludzi w tej skali",
+    "levels": [
+      "Bardzo wysoki",
+      "Wysoki",
+      "Powyżej średniej",
+      "Średni",
+      "Poniżej średniej"
+    ],
+    "correct": "Poprawne odpowiedzi",
+    "time": "Czas",
+    "strongest": "Najmocniejszy obszar",
+    "profile": "Twój profil",
+    "review": "Przejrzyj odpowiedzi",
+    "answer": "Odpowiedź",
+    "skipped": "pominięto",
+    "again": "Powtórz",
+    "share": "Udostępnij wynik",
+    "shareText": "Uzyskałem szacunkowe IQ {iq} w szybkim teście IQBrisk. Czy potrafisz mnie przebić? iqbrisk.com",
+    "copied": "Skopiowano do schowka"
+  },
+  "q": [
+    {
+      "q": "Jaka liczba będzie następna?",
+      "why": "+6 za każdym razem.",
+      "opts": [
+        "27",
+        "28",
+        "29",
+        "31"
+      ]
+    },
+    {
+      "q": "Pilot ma się do samolotu tak, jak kapitan do …",
+      "why": "Pilot dowodzi samolotem; kapitan dowodzi statkiem.",
+      "opts": [
+        "statku",
+        "morza",
+        "załoga",
+        "mundur"
+      ]
+    },
+    {
+      "q": "Które słowo nie pasuje?",
+      "why": "Miedź, żelazo i srebro to metale; marmur to kamień.",
+      "opts": [
+        "miedź",
+        "żelazo",
+        "srebro",
+        "marmur"
+      ]
+    },
+    {
+      "q": "Przepis dla 4 osób wymaga 300 g mąki. Ile mąki potrzeba dla 10 osób?",
+      "why": "75 g na osobę × 10 = 750 g.",
+      "opts": [
+        "600 g",
+        "700 g",
+        "750 g",
+        "800 g"
+      ]
+    },
+    {
+      "q": "Pudełko A jest cięższe od pudełka B, ale lżejsze od pudełka C. Pudełko D jest lżejsze od pudełka B. Które pudełko jest najlżejsze?",
+      "why": "Kolejność od najcięższego: C, A, B, D.",
+      "opts": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "q": "Jaka liczba zastępuje znak zapytania?",
+      "why": "W każdym rzędzie suma dwóch pierwszych liczb daje trzecią: 7 + 2 = 9.",
+      "opts": [
+        "5",
+        "9",
+        "11",
+        "14"
+      ]
+    },
+    {
+      "q": "Która opcja uzupełnia siatkę?",
+      "why": "W każdym rzędzie wskazówka obraca się o 45° zgodnie z ruchem wskazówek zegara. Dolny rząd zaczyna się od wskazania w lewo, więc ostatnia komórka wskazuje prosto w górę."
+    },
+    {
+      "q": "Wszystkie zempy są lirpami. Niektóre lirpy są niebieskie. Żadna niebieska rzecz nie jest okrągła. Które stwierdzenie musi być prawdziwe?",
+      "why": "Niebieskie lirpy nie mogą być okrągłe, więc przynajmniej niektóre lirpy nie są okrągłe. Nic nie mówi nam, czy jakikolwiek zemp jest niebieski lub okrągły.",
+      "opts": [
+        "Żaden zemp nie jest okrągły",
+        "Niektóre lirpy nie są okrągłe",
+        "Niektóre zempy są niebieskie",
+        "Wszystkie lirpy są okrągłe"
+      ]
+    },
+    {
+      "q": "Jaka liczba jest następna?",
+      "why": "Podwój liczbę i dodaj 1: 47 × 2 + 1 = 95.",
+      "opts": [
+        "71",
+        "94",
+        "95",
+        "96"
+      ]
+    },
+    {
+      "q": "Telefon traci 10% swojej wartości każdego roku. Dziś jest wart $500. Ile będzie wart za dwa lata?",
+      "why": "Po roku: $450. Po dwóch latach: 90% z $450 = $405. Utrata wartości jest liczona od nowej kwoty za każdym razem.",
+      "opts": [
+        "$400",
+        "$405",
+        "$410",
+        "$450"
+      ]
+    },
+    {
+      "q": "Trzy z nich mają ten sam kształt, są tylko obrócone. Który jest inny?",
+      "why": "To odbicie lustrzane pozostałych. Żaden obrót nie pozwoli go uzyskać."
+    },
+    {
+      "q": "Która opcja uzupełnia siatkę?",
+      "why": "W każdym rzędzie trzeci kwadrat pokazuje kropki, które pojawiają się tylko w jednym z dwóch pierwszych kwadratów. Kropki występujące w obu się znoszą."
+    },
+    {
+      "q": "Jaki jest kąt między wskazówką godzinową a minutową o 9:30?",
+      "why": "O 9:30 wskazówka minutowa wskazuje 6 (180°), a godzinowa znajduje się w połowie drogi między 9 a 10 (285°). 285 − 180 = 105°.",
+      "opts": [
+        "90°",
+        "100°",
+        "105°",
+        "120°"
+      ]
+    },
+    {
+      "q": "Jaka liczba jest następna?",
+      "why": "Dwie sekwencje występują naprzemiennie: 8, 10, 12, 14 (+2) oraz 12, 15, 18 (+3). Następna liczba należy do pierwszej sekwencji.",
+      "opts": [
+        "14",
+        "16",
+        "20",
+        "21"
+      ]
+    },
+    {
+      "q": "Anna jest dwa razy starsza niż Ben był wtedy, gdy Anna była w wieku Bena. Anna ma 40 lat. Ile lat ma Ben?",
+      "why": "Jeśli Ben ma 30 lat, to 10 lat temu Anna miała 30 lat, a Ben 20. Anna ma teraz 40 lat = 2 × 20.",
+      "opts": [
+        "20",
+        "25",
+        "30",
+        "35"
+      ]
+    }
+  ]
+}

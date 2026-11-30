@@ -1,0 +1,37 @@
+{
+  "billing": {
+    "alreadyMember": "Už jsi členem IQBrisk, takže se žádná nová platba neuskutečnila. Tady jsou tvé výsledky.",
+    "pastDue": "Tvá poslední platba neproběhla. Budeme to zkoušet automaticky znovu a mezitím ti přístup zůstává. Prosím, aktualizuj si kartu, abys o něj nepřišel.",
+    "updateCard": "Aktualizovat platební kartu",
+    "cardError": "Nepodařilo se nám otevřít stránku pro aktualizaci karty. Zkus to prosím znovu nebo nás kontaktuj na {email}.",
+    "checkoutTerms": "Dnes platíš pouze cenu za zkušební verzi. Po {days} dnech se tvé členství automaticky obnoví za měsíční cenu uvedenou výše, dokud ho nezrušíš. Zrušit ho můžeš kdykoli ve svém účtu.",
+    "email": {
+      "trialReminder": {
+        "subject": "Tvé zkušební období IQBrisk končí {date}",
+        "intro": "Rychlá připomínka: tvé zkušební období IQBrisk brzy končí.",
+        "chargeDate": "První měsíční platba",
+        "amount": "Částka",
+        "body": "Dne {date} se tvé členství automaticky prodlouží a bude ti účtováno {price}. Poté bude {price} účtováno každý měsíc, dokud členství nezrušíš.",
+        "manage": "Spravovat mé členství",
+        "cancelNote": "Nechceš pokračovat? Zruš členství před {date} a nebude ti nic účtováno:",
+        "cancelLink": "Zrušit mé předplatné"
+      },
+      "renewal": {
+        "subject": "Tvé potvrzení o platbě IQBrisk",
+        "intro": "Děkujeme! Tvé členství v IQBrisk bylo obnoveno.",
+        "item": "Členství IQBrisk (1 měsíc)",
+        "amount": "Zaplacená částka",
+        "date": "Datum",
+        "invoice": "Číslo faktury",
+        "viewInvoice": "Zobrazit fakturu",
+        "next": "Tvé příští obnovení je {date}. Členství můžeš kdykoli zrušit ve svém účtu."
+      },
+      "failed": {
+        "subject": "Je vyžadována akce: platba za IQBrisk se nezdařila",
+        "intro": "Nepodařilo se nám strhnout {amount} za tvé členství v IQBrisk.",
+        "body": "V následujících dnech se o platbu pokusíme automaticky znovu, mezitím máš plný přístup. Aby sis ho udržel, aktualizuj prosím svou platební kartu.",
+        "cta": "Aktualizovat platební kartu"
+      }
+    }
+  }
+}

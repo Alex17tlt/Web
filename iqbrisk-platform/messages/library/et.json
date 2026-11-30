@@ -1,0 +1,71 @@
+{
+  "games": {
+    "title": "Aju mängud",
+    "subtitle": "Lühikesed igapäevased harjutused keskendumisvõime ja mälu jaoks. Sinu parimad tulemused salvestatakse.",
+    "play": "Mängi",
+    "back": "Kõik mängud",
+    "best": "Parim: {score}",
+    "noBest": "Pole veel mängitud",
+    "start": "Alusta",
+    "again": "Mängi uuesti",
+    "level": "Tase",
+    "time": "Aeg",
+    "mistakes": "Vead",
+    "newBest": "Uus isiklik rekord!",
+    "yourBest": "Isiklik rekord: {score}",
+    "recent": "Viimased tulemused",
+    "noRecent": "Sinu tulemused ilmuvad siia.",
+    "schulte": {
+      "name": "Schulte tabel",
+      "description": "Leia numbrid järjekorras nii kiiresti kui suudad. Treenib keskendumist ja visuaalset skaneerimist.",
+      "instructions": "Puuduta numbreid 1 kuni {max} järjekorras. Püüa hoida pilk ruudustiku keskel.",
+      "levelLabel": "{size} × {size}",
+      "next": "Leia",
+      "done": "Valmis {time} ajaga, {mistakes, plural, =0 {vigadeta} one {# veaga} other {# veaga}}."
+    },
+    "nback": {
+      "name": "N-back",
+      "description": "Jäta meelde tähed, mis ekraanilt läbi vilksatavad. Treenib töömälu.",
+      "instructions": "Tähed ilmuvad ükshaaval. Vajuta „Sobib“ (või tühikut), kui täht on sama, mis {n, plural, one {eelmine} other {# sammu tagasi olnud täht}}.",
+      "levelLabel": "{n}-back",
+      "match": "Sobib",
+      "trial": "Täht {current} / {total}",
+      "done": "Täpsus {accuracy}: {hits} tabamust, {misses} möödalasku, {falseAlarms} valehäiret."
+    }
+  },
+  "courses": {
+    "title": "Kursused",
+    "subtitle": "Lühikesed praktilised õppetunnid mõtlemise mõistmiseks ja treenimiseks.",
+    "soon": "Meie esimesed kursused on ettevalmistamisel ja ilmuvad siia peagi.",
+    "cta": "Senikaua treeni ajumängudega",
+    "open": "Ava",
+    "lessons": "{n, plural, one {# õppetund} few {# õppetundi} other {# õppetundi}}",
+    "beyondIq": {
+      "name": "Rohkem kui IQ: Sinu mõtlemisprofiil",
+      "description": "Seitse õppetundi sinu mõtlemisest: isiksus, emotsioonid, arutlusvõime ja otsused. Sinu profiil valmib viimases õppetunnis."
+    },
+    "sharpMind": {
+      "name": "Terava mõistuse alused",
+      "description": "Kuus praktilist mälu, loogika ja keskendumise treeningu õppetundi, igaühes harjutus."
+    }
+  },
+  "tests": {
+    "title": "Testid",
+    "subtitle": "Rohkem teste oma mõtlemise erinevate külgede avastamiseks.",
+    "open": "Ava",
+    "meta": "{questions} küsimust · {minutes} min",
+    "quickIq": {
+      "name": "Kiire IQ-test",
+      "description": "Viisteist küsimust mustrite, loogika, numbrite, sõnade ja kujundite kohta. Lühike hinnang sinu taseme ja tugevuste kohta."
+    },
+    "spatial": {
+      "name": "Ruumilise mõtlemise test",
+      "description": "Pööra objekte mõttes, voldi kuubikuid ja paberit ning kujuta struktuure ette teisest küljest."
+    }
+  },
+  "legal": {
+    "terms": "Kasutustingimused",
+    "privacy": "Privaatsuspoliitika",
+    "refund": "Tagasimaksepoliitika"
+  }
+}

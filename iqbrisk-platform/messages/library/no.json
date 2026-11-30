@@ -1,0 +1,71 @@
+{
+  "games": {
+    "title": "Hjernetrim",
+    "subtitle": "Korte daglige øvelser for fokus og hukommelse. Dine beste resultater lagres.",
+    "play": "Spill",
+    "back": "Alle spill",
+    "best": "Beste: {score}",
+    "noBest": "Ikke spilt ennå",
+    "start": "Start",
+    "again": "Spill igjen",
+    "level": "Nivå",
+    "time": "Tid",
+    "mistakes": "Feil",
+    "newBest": "Ny personlig rekord!",
+    "yourBest": "Personlig rekord: {score}",
+    "recent": "Nylige resultater",
+    "noRecent": "Resultatene dine vil vises her.",
+    "schulte": {
+      "name": "Schulte-tabell",
+      "description": "Finn tallene i rekkefølge så raskt du kan. Trener fokus og visuell skanning.",
+      "instructions": "Trykk på tallene fra 1 til {max} i rekkefølge. Prøv å holde blikket i midten av rutenettet.",
+      "levelLabel": "{size} × {size}",
+      "next": "Finn",
+      "done": "Fullført på {time} med {mistakes, plural, =0 {ingen feil} one {# feil} other {# feil}}."
+    },
+    "nback": {
+      "name": "N-back",
+      "description": "Husk bokstaver etter hvert som de dukker opp. Trener arbeidsminnet.",
+      "instructions": "Bokstaver vises én etter én. Trykk på “Match” (eller mellomromstasten) når bokstaven er den samme som {n, plural, one {den forrige} other {den # plasser tilbake}}.",
+      "levelLabel": "{n}-back",
+      "match": "Match",
+      "trial": "Bokstav {current} av {total}",
+      "done": "Nøyaktighet {accuracy}: {hits} treff, {misses} bom, {falseAlarms} feilalarmer."
+    }
+  },
+  "courses": {
+    "title": "Kurs",
+    "subtitle": "Korte, praktiske leksjoner for å forstå og trene hvordan du tenker.",
+    "soon": "Våre første kurs er under utarbeidelse og vil dukke opp her snart.",
+    "cta": "Tren med hjernetrim i mellomtiden",
+    "open": "Åpne",
+    "lessons": "{n, plural, one {# leksjon} other {# leksjoner}}",
+    "beyondIq": {
+      "name": "Utover IQ: Din tenkeprofil",
+      "description": "Syv leksjoner om hvordan du tenker: personlighet, følelser, resonnering og beslutninger. Profilen din settes sammen i den siste leksjonen."
+    },
+    "sharpMind": {
+      "name": "Grunnlag for et skarpt sinn",
+      "description": "Seks leksjoner med praktisk hukommelses-, logikk- og fokustrening, med en øvelse i hver leksjon."
+    }
+  },
+  "tests": {
+    "title": "Tester",
+    "subtitle": "Flere tester for å utforske ulike sider ved din tenkning.",
+    "open": "Åpne",
+    "meta": "{questions} spørsmål · {minutes} min",
+    "quickIq": {
+      "name": "Rask IQ-test",
+      "description": "Femten spørsmål om mønstre, logikk, tall, ord og former. Et kort estimat av ditt nivå og hvor du er sterkest."
+    },
+    "spatial": {
+      "name": "Test av romforståelse",
+      "description": "Roter objekter i tankene, brett kuber og papir, og se for deg strukturer fra en annen vinkel."
+    }
+  },
+  "legal": {
+    "terms": "Bruksvilkår",
+    "privacy": "Personvernerklæring",
+    "refund": "Refusjonspolicy"
+  }
+}

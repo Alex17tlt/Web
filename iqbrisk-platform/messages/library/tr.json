@@ -1,0 +1,71 @@
+{
+  "games": {
+    "title": "Zeka oyunları",
+    "subtitle": "Odaklanma ve hafıza için kısa günlük egzersizler. En iyi sonuçların kaydedilir.",
+    "play": "Oyna",
+    "back": "Tüm oyunlar",
+    "best": "En iyi: {score}",
+    "noBest": "Henüz oynanmadı",
+    "start": "Başla",
+    "again": "Tekrar oyna",
+    "level": "Seviye",
+    "time": "Süre",
+    "mistakes": "Hata",
+    "newBest": "Yeni kişisel rekor!",
+    "yourBest": "Kişisel rekor: {score}",
+    "recent": "Sonuçların",
+    "noRecent": "Sonuçların burada görünecek.",
+    "schulte": {
+      "name": "Schulte tablosu",
+      "description": "Sayıları sırasıyla olabildiğince hızlı bul. Odaklanmayı ve görsel taramayı geliştirir.",
+      "instructions": "1'den {max}'e kadar olan sayıları sırasıyla seç. Gözlerini ızgaranın merkezinde tutmaya çalış.",
+      "levelLabel": "{size} × {size}",
+      "next": "Bul",
+      "done": "{time} sürede {mistakes, plural, =0 {hiç hata yapmadan} one {# hata ile} other {# hata ile}} tamamladın."
+    },
+    "nback": {
+      "name": "N-back",
+      "description": "Harfleri ekranda belirdikçe hatırla. Çalışma belleğini geliştirir.",
+      "instructions": "Harfler tek tek belirir. Harf {n, plural, one {bir öncekiyle} other {# adım öncekiyle}} aynı olduğunda \"Eşleşti\" (veya boşluk tuşuna) bas.",
+      "levelLabel": "{n}-back",
+      "match": "Eşleşti",
+      "trial": "{total} harften {current}. harf",
+      "done": "Doğruluk {accuracy}: {hits} isabet, {misses} kaçırılan, {falseAlarms} yanlış alarm."
+    }
+  },
+  "courses": {
+    "title": "Kurslar",
+    "subtitle": "Nasıl düşündüğünü anlaman ve geliştirmen için kısa, pratik dersler.",
+    "soon": "İlk kurslarımız hazırlanıyor ve yakında burada görünecek.",
+    "cta": "Bu sırada zeka oyunlarıyla çalış",
+    "open": "Aç",
+    "lessons": "{n, plural, one {# ders} other {# ders}}",
+    "beyondIq": {
+      "name": "IQ'nun Ötesinde: Düşünce Profilin",
+      "description": "Nasıl düşündüğüne dair yedi ders: kişilik, duygular, muhakeme ve kararlar. Profilin son derste bir araya geliyor."
+    },
+    "sharpMind": {
+      "name": "Keskin Zihin Temelleri",
+      "description": "Her derste bir egzersiz içeren, pratik hafıza, mantık ve odaklanma eğitimi üzerine altı ders."
+    }
+  },
+  "tests": {
+    "title": "Testler",
+    "subtitle": "Düşünce yapının farklı yönlerini keşfetmen için daha fazla test.",
+    "open": "Aç",
+    "meta": "{questions} soru · {minutes} dk",
+    "quickIq": {
+      "name": "Hızlı IQ testi",
+      "description": "Örüntüler, mantık, sayılar, kelimeler ve şekiller üzerine on beş soru. Seviyene ve en güçlü olduğun alanlara dair kısa bir tahmin."
+    },
+    "spatial": {
+      "name": "Uzamsal düşünme testi",
+      "description": "Zihninde nesneleri döndür, küpleri ve kağıtları katla ve yapıları başka bir açıdan hayal et."
+    }
+  },
+  "legal": {
+    "terms": "Kullanım Koşulları",
+    "privacy": "Gizlilik Politikası",
+    "refund": "İade Politikası"
+  }
+}

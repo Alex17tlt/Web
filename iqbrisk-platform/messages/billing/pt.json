@@ -1,0 +1,37 @@
+{
+  "billing": {
+    "alreadyMember": "Já és membro do IQBrisk, por isso não foi efetuado nenhum novo pagamento. Aqui tens os teus resultados.",
+    "pastDue": "O teu último pagamento não foi processado. Vamos tentar novamente de forma automática e manterás o teu acesso entretanto. Por favor, atualiza o teu cartão para não o perderes.",
+    "updateCard": "Atualizar cartão de pagamento",
+    "cardError": "Não conseguimos abrir a página de atualização do cartão. Tenta novamente ou contacta-nos através de {email}.",
+    "checkoutTerms": "Hoje pagas apenas o preço de teste. Após {days} dias, a tua subscrição renova-se automaticamente pelo preço mensal indicado acima até que a canceles. Podes cancelar a qualquer momento na tua conta.",
+    "email": {
+      "trialReminder": {
+        "subject": "O teu período de teste do IQBrisk termina a {date}",
+        "intro": "Um lembrete rápido: o teu período de teste do IQBrisk está quase a terminar.",
+        "chargeDate": "Primeiro pagamento mensal",
+        "amount": "Montante",
+        "body": "A {date}, a tua subscrição continua automaticamente e ser-te-ão cobrados {price}. Depois disso, {price} será cobrado todos os meses até cancelares.",
+        "manage": "Gerir a minha subscrição",
+        "cancelNote": "Não queres continuar? Cancela antes de {date} e não te será cobrado nada:",
+        "cancelLink": "Cancelar a minha subscrição"
+      },
+      "renewal": {
+        "subject": "O teu recibo de pagamento IQBrisk",
+        "intro": "Obrigado! A tua subscrição IQBrisk foi renovada.",
+        "item": "Subscrição IQBrisk (1 mês)",
+        "amount": "Montante pago",
+        "date": "Data",
+        "invoice": "Número da fatura",
+        "viewInvoice": "Ver fatura",
+        "next": "A tua próxima renovação é a {date}. Podes cancelar a qualquer momento na tua conta."
+      },
+      "failed": {
+        "subject": "Ação necessária: o teu pagamento IQBrisk falhou",
+        "intro": "Não conseguimos cobrar {amount} pela tua subscrição IQBrisk.",
+        "body": "Vamos tentar novamente de forma automática nos próximos dias e manterás o acesso total entretanto. Para evitar perder o acesso, por favor, atualiza o teu cartão de pagamento.",
+        "cta": "Atualizar cartão de pagamento"
+      }
+    }
+  }
+}

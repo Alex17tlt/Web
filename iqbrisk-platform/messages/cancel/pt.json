@@ -1,0 +1,75 @@
+{
+  "cancel": {
+    "title": "Cancelar subscrição",
+    "stepOf": "Passo {current} de {total}",
+    "continue": "Continuar",
+    "back": "Voltar",
+    "skip": "Ignorar perguntas",
+    "keep": "Manter a minha subscrição",
+    "intent": {
+      "title": "Tens a certeza de que queres sair?",
+      "body": "Enviaremos um link para o teu e-mail para gerires a tua subscrição e terminares o cancelamento.",
+      "yes": "Sim, quero sair",
+      "stay": "Não, vou ficar",
+      "sending": "A enviar…",
+      "sentTitle": "Verifica o teu e-mail",
+      "sentBody": "Enviámos instruções para cancelares a tua subscrição.",
+      "alreadyTitle": "Já cancelada",
+      "alreadyBody": "A tua subscrição já foi cancelada. Manténs o acesso até ao final do período atual.",
+      "close": "Fechar"
+    },
+    "reason": {
+      "title": "Por que queres cancelar?",
+      "subtitle": "Opcional. A tua resposta ajuda-nos a melhorar.",
+      "options": {
+        "too_expensive": "É demasiado caro",
+        "only_result": "Só queria o meu resultado do teste",
+        "not_useful": "O conteúdo não me é útil",
+        "no_time": "Não tenho tempo para usar",
+        "technical": "Tive problemas técnicos",
+        "other": "Outro motivo"
+      }
+    },
+    "feedback": {
+      "title": "O que poderíamos fazer melhor?",
+      "subtitle": "Opcional. Diz-nos o que teria feito com que valesse a pena manter o IQBrisk.",
+      "placeholder": "As tuas sugestões…"
+    },
+    "offer": {
+      "title": "Antes de saíres",
+      "headline": "{monthly} por mês",
+      "body": "Fica pelos próximos {months} meses a {monthly} por mês. Isso perfaz {total} no total. Depois disso, a tua subscrição volta ao preço normal.",
+      "accept": "Aceitar oferta",
+      "decline": "Não, obrigado, cancelar subscrição",
+      "accepted": "Oferta aplicada",
+      "acceptedBody": "Obrigado por ficares connosco! Pagarás {monthly} por mês durante os próximos {months} meses ({total} no total). Depois disso, o preço normal será retomado."
+    },
+    "confirm": {
+      "title": "Confirmar cancelamento",
+      "body": "A tua subscrição não será renovada e não voltarás a ser cobrado. Manténs acesso total até {date}.",
+      "button": "Cancelar agora",
+      "working": "A cancelar…"
+    },
+    "error": "Algo correu mal. Por favor, tenta novamente ou contacta-nos através de {email}.",
+    "done": {
+      "title": "A tua subscrição foi cancelada",
+      "body": "Não voltarás a ser cobrado. Manténs acesso total até {date}.",
+      "emailSent": "Foi enviada uma confirmação para {email}.",
+      "cta": "Voltar ao painel"
+    },
+    "email": {
+      "subject": "A tua subscrição IQBrisk foi cancelada",
+      "intro": "Este e-mail confirma que a tua subscrição IQBrisk foi cancelada.",
+      "access": "Não lhe voltaremos a cobrar. Mantém acesso total à plataforma até {date}.",
+      "date": "Cancelado a",
+      "reference": "Referência de cancelamento",
+      "changedMind": "Mudou de ideias? Escreva-nos para {email} e reativaremos a sua subscrição.",
+      "leaving": {
+        "subject": "Lamentamos que nos deixe",
+        "intro": "Lamentamos que vá embora.",
+        "body": "Use o botão abaixo para gerir a sua subscrição. Pode dizer-nos por que motivo sai e concluir o cancelamento a partir daí.",
+        "cta": "Gerir a minha subscrição"
+      }
+    }
+  }
+}

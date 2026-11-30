@@ -1,0 +1,539 @@
+{
+  "intl": "ro-RO",
+  "chrome": {
+    "back": "Înapoi",
+    "skip": "Sari la e-mail",
+    "qCounter": "Întrebarea {n} din {total}",
+    "pick": "Alege răspunsul:",
+    "cardDeclined": "Cardul tău a fost refuzat.",
+    "continueNoPay": "Continuă fără plată",
+    "email": "E-mail",
+    "cardForm": "Formular card"
+  },
+  "half": {
+    "title": "Ești la <em>jumătatea</em> drumului!",
+    "sub": "Ai răspuns la {nb} din {total} întrebări. Următoarele {na} se concentrează pe logică, numere și forme.",
+    "tips": [
+      "Răspunde instinctiv. Prima ta impresie este adesea cea corectă",
+      "Nu există limită de timp, dar viteza contează pentru scorul tău",
+      "Raportul tău complet este gata imediat după test"
+    ],
+    "btn": "Continuă"
+  },
+  "email": {
+    "title": "Introdu e-mailul pentru a primi <em>rezultatele IQ</em>",
+    "sub": "Vom trimite acolo raportul și planul tău personalizat",
+    "privacy": "Respectăm confidențialitatea și nu îți vom partaja niciodată e-mailul. Consultă <a href=\"{privacy}\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--p)\">Politica de Confidențialitate</a>.",
+    "btn": "Vezi rezultatele"
+  },
+  "loader": {
+    "title": "Analizăm <em>răspunsurile</em> tale",
+    "sub": "Comparăm rezultatele tale cu cele ale mii de participanți",
+    "steps": [
+      "Verificăm răspunsurile",
+      "Calculăm scorul tău IQ",
+      "Creăm planul tău de antrenament"
+    ],
+    "tips": [
+      "Scorul tău IQ cu o analiză detaliată",
+      "Puncte forte în 4 arii cognitive",
+      "Un plan personalizat pentru antrenament zilnic"
+    ]
+  },
+  "screens": {
+    "mword": {
+      "title": "Reține acest <em>cuvânt</em>",
+      "sub": "Vei avea nevoie de el mai târziu"
+    },
+    "mnum1": {
+      "title": "Reține <em>numerele</em>",
+      "sub": "Vei fi întrebat despre ele pe ecranul următor"
+    },
+    "lk1": {
+      "title": "Am o memorie bună pentru simboluri și ordinea lor"
+    },
+    "mnum2": {
+      "title": "Reține <em>numerele</em>",
+      "sub": "Vei fi întrebat despre ele pe ecranul următor"
+    },
+    "lk2": {
+      "title": "Potrivesc și identific ușor formele"
+    },
+    "mshp": {
+      "title": "Reține <em>formele</em> și ordinea lor",
+      "sub": "Vei fi întrebat despre ele pe ecranul următor"
+    },
+    "form": {
+      "title": "Modelul tău de gândire <em>prinde contur</em>",
+      "text": "Fiecare răspuns rafinează portretul tău cognitiv: cum gândești, memorezi și gestionezi presiunea. Încă puțin și analiza ta va fi gata."
+    },
+    "mnum3": {
+      "title": "Reține <em>numerele</em>",
+      "sub": "Vei fi întrebat despre ele pe ecranul următor"
+    },
+    "almost": {
+      "title": "Aproape <em>gata!</em>",
+      "text": "{pc}% complet. Încă câteva răspunsuri și profilul tău IQ complet este gata."
+    },
+    "lk3": {
+      "title": "Nu trebuie să fii un geniu înnăscut. Practica constantă este cea care îți dezvoltă mintea"
+    },
+    "lk4": {
+      "title": "Deseori îmi compar performanța cu cea a celor din jur"
+    },
+    "edu": {
+      "title": "Care este nivelul tău de <em>educație</em>?",
+      "sub": "Îl folosim pentru a te compara cu persoane similare ție",
+      "opts": [
+        "Studii secundare parțiale",
+        "Absolvent de liceu",
+        "Colegiu sau școală profesională",
+        "Licență",
+        "Masterat sau doctorat"
+      ]
+    },
+    "confirm": {
+      "title": "Confirmi <em>răspunsurile?</em>",
+      "text": "După acest punct, răspunsurile tale nu mai pot fi modificate.",
+      "btn": "Confirmă și continuă"
+    }
+  },
+  "questions": {
+    "q01": {
+      "title": "Care pătrat este <em>mai închis la culoare</em>?",
+      "sub": "Privește cu atenție înainte de a răspunde",
+      "options": {
+        "a": "Stânga",
+        "b": "Dreapta",
+        "c": "La fel"
+      }
+    },
+    "q02": {
+      "title": "Câte <em>triunghiuri</em> poți găsi?",
+      "sub": "Numără triunghiurile de orice dimensiune"
+    },
+    "q03": {
+      "title": "Citește cu <em>atenție</em>",
+      "sub": "Sophia are 12 baloane. Toate, în afară de 5, zboară. Câte baloane rămân?"
+    },
+    "q04": {
+      "title": "Care <em>număr</em> este ascuns?",
+      "sub": "Concentrează-te pe punctele de altă culoare"
+    },
+    "q05": {
+      "title": "Ce urmează <em>după</em>?",
+      "sub": "Găsește regula din spatele secvenței"
+    },
+    "q06": {
+      "title": "Care a fost <em>ultima cifră</em>?",
+      "sub": "Din memorie"
+    },
+    "q07": {
+      "title": "Alege <em>fragmentul</em> lipsă",
+      "sub": "Privește imaginea ca pe un întreg"
+    },
+    "q08": {
+      "title": "Alege <em>piesa</em> lipsă",
+      "sub": "Privește rândurile și coloanele"
+    },
+    "q09": {
+      "title": "Completează <em>modelul</em>",
+      "sub": "Care formă înlocuiește semnul întrebării?"
+    },
+    "q10": {
+      "title": "Care element <em>nu se potrivește</em>?",
+      "sub": "Privește toate imaginile",
+      "options": {
+        "a": "Galaxie",
+        "b": "Asteroid",
+        "c": "Stea",
+        "d": "Lună",
+        "e": "Cometă",
+        "f": "Submarin"
+      }
+    },
+    "q11": {
+      "title": "Găsește <em>numărul lipsă</em>",
+      "sub": "Privește pasul dintre numere"
+    },
+    "q12": {
+      "title": "Poți vedea <em>numărul</em>?",
+      "sub": "Nu te grăbi"
+    },
+    "q13": {
+      "title": "Câte <em>forme</em> vezi?",
+      "sub": "Numără fiecare cerc, triunghi și pătrat"
+    },
+    "q14": {
+      "title": "Care a fost <em>a 4-a cifră</em>?",
+      "sub": "Din memorie"
+    },
+    "q15": {
+      "title": "Ce literă urmează <em>după</em>?",
+      "sub": "Observă spațiile dintre litere"
+    },
+    "q16": {
+      "title": "Câte <em>triunghiuri mov</em> sunt?",
+      "sub": "Numără doar triunghiurile mov"
+    },
+    "q17": {
+      "title": "Câte <em>fețe</em> are un cub?",
+      "sub": "Imaginează-ți-l"
+    },
+    "q18": {
+      "title": "Alege <em>piesa</em> lipsă",
+      "sub": "Observă rândurile și coloanele"
+    },
+    "q19": {
+      "title": "Poți vedea <em>numărul corect</em>?",
+      "sub": "Acesta este puțin mai dificil"
+    },
+    "q20": {
+      "title": "Găsește <em>numărul lipsă</em>",
+      "sub": "Fiecare rând respectă aceeași regulă"
+    },
+    "q21": {
+      "title": "Care formă a fost pe locul <em>3</em>?",
+      "sub": "Din memorie"
+    },
+    "q22": {
+      "title": "Identifică <em>literele</em> ascunse",
+      "sub": "3 litere, de la stânga la dreapta"
+    },
+    "q23": {
+      "title": "Gândește-te <em>bine</em>",
+      "sub": "Depășești alergătorul de pe locul 3. Pe ce loc ești acum?",
+      "options": {
+        "a": "Locul 1",
+        "b": "Locul 2",
+        "c": "Locul 3",
+        "d": "Locul 4"
+      }
+    },
+    "q24": {
+      "title": "Ce urmează <em>după</em>?",
+      "sub": "Fiecare număr depinde de cele două dinaintea lui"
+    },
+    "q25": {
+      "title": "Câte <em>cifre</em> vezi?",
+      "sub": "Numără doar cifrele"
+    },
+    "q26": {
+      "title": "Găsește <em>figura lipsă</em>",
+      "sub": "Fiecare rând și coloană conține fiecare formă și culoare o singură dată"
+    },
+    "q27": {
+      "title": "Ce se potrivește în <em>spațiul liber</em>?",
+      "sub": "Găsește regula"
+    },
+    "q28": {
+      "title": "Care a fost <em>a doua cifră</em>?",
+      "sub": "Din memorie"
+    },
+    "q29": {
+      "title": "Completează <em>modelul</em>",
+      "sub": "Ce piesă se potrivește în spațiu?"
+    },
+    "q30": {
+      "title": "Completează <em>modelul</em>",
+      "sub": "Fiecare rând respectă aceeași regulă"
+    },
+    "q31": {
+      "title": "Ce urmează <em>după</em>?",
+      "sub": "Observă cum se schimbă spațiul"
+    },
+    "q32": {
+      "title": "Găsește <em>numărul ascuns</em>",
+      "sub": "Privește cu atenție"
+    },
+    "q33": {
+      "title": "Ce <em>cuvânt</em> te-am rugat să reții?",
+      "sub": "Din memorie"
+    },
+    "q34": {
+      "title": "Care este <em>unghiul</em>?",
+      "sub": "Dintre limbile ceasului la ora 3:00"
+    }
+  },
+  "loaderQ": {
+    "y": "Da",
+    "n": "Nu",
+    "q": [
+      {
+        "chip": "Pentru a-ți rafina planul",
+        "q": "De obicei, termini ceea ce începi?",
+        "hint": "Răspunsul tău ne ajută să stabilim ritmul potrivit pentru antrenamentul tău"
+      },
+      {
+        "chip": "Aproape gata",
+        "q": "Observi des detalii pe care alții le scapă din vedere?",
+        "hint": "Acest lucru ne ajută să îți personalizăm raportul"
+      }
+    ]
+  },
+  "ui2": {
+    "memChip": "Sarcină de memorie",
+    "ready": "Sunt gata",
+    "agree": "În ce măsură ești de acord?",
+    "lo": "Deloc",
+    "hi": "De acord în totalitate",
+    "cont": "Continuă"
+  },
+  "ct": {
+    "teaserH": "Rezultatul tău este <em>gata</em>",
+    "teaserS": "Am analizat cele {n} răspunsuri ale tale. Scorul tău IQ și profilul cognitiv complet te așteaptă.",
+    "teaserDom": [
+      "Raționament",
+      "Memorie",
+      "Atenție",
+      "Viteză",
+      "Flexibilitate"
+    ],
+    "teaserBtn": "Vezi rezultatul meu",
+    "locked": "Blocat",
+    "emailL": "E-mail pentru rezultatele tale",
+    "emailPh": "your@email.com",
+    "consent": "Sunt de acord cu o perioadă de probă de {tp} care se reînnoiește la {mp}/lună până la anulare.",
+    "links": "Citește <a href=\"/terms-of-use\" target=\"_blank\" rel=\"noopener\">Termenii de utilizare</a>, <a href=\"/privacy-policy\" target=\"_blank\" rel=\"noopener\">Politica de confidențialitate</a> și <a href=\"/refund-policy\" target=\"_blank\" rel=\"noopener\">Politica de rambursare</a>.",
+    "submit": "Continuă către plată",
+    "wait": "Te rugăm să aștepți",
+    "retry": "Încearcă din nou",
+    "badEmail": "Te rugăm să introduci un e-mail valid",
+    "needConsent": "Te rugăm să bifezi căsuța pentru a accepta termenii",
+    "apiErr": "Ceva nu a funcționat. Te rugăm să încerci din nou.",
+    "noAttempt": "Te rugăm să finalizezi testul mai întâi.",
+    "secureNext": "Vei finaliza plata pe o pagină securizată",
+    "mock": "Mod test: nicio plată reală",
+    "saveErr": "Nu am putut salva răspunsurile tale. Te rugăm să verifici conexiunea și să încerci din nou.",
+    "saving": "Se salvează răspunsurile",
+    "doneH": "Plată finalizată <em>(mod test)</em>",
+    "doneS": "În modul live, pagina de plată trimite utilizatorul direct pe platforma IQBrisk.",
+    "half": "Ai răspuns la ${nb} din ${QUIZ.length} întrebări. Următoarele ${na} se concentrează pe logică, numere și forme."
+  },
+  "offer": {
+    "h1": "Rezultatul tău IQ este <em>gata!</em>",
+    "calc": "Calculat pe baza celor <b>{n}</b> răspunsuri",
+    "avg": "Mediu",
+    "you": "Tu",
+    "gen": "Geniu",
+    "promo": "Cod promoțional <b>{code}</b> aplicat: reducere de {pct}%",
+    "left": "Rezervat pentru",
+    "trial": "Probă de {d} zile",
+    "due": "Total de plată astăzi",
+    "save": "Economisește {pct}%",
+    "cta": "Află-ți IQ-ul",
+    "saved": "Rezultatul tău a fost salvat la <b>{email}</b>",
+    "savedNo": "Rezultatul tău a fost salvat în e-mail",
+    "trust": [
+      "Plată securizată",
+      "Anulează oricând",
+      "Asistență prietenoasă"
+    ],
+    "payH": "Alege o metodă de plată",
+    "methods": [
+      "Apple Pay",
+      "Google Pay",
+      "Card de credit sau debit"
+    ],
+    "mb": [
+      "Plată rapidă cu o singură atingere",
+      "Detaliile cardului tău sunt protejate prin criptare"
+    ],
+    "btn": [
+      "Continuă cu Apple Pay",
+      "Continuă cu Google Pay",
+      "Continuă cu cardul"
+    ],
+    "payph": "Furnizorul de plăți (Stripe, Paddle, Solidgate) se conectează aici",
+    "getH": "Ce primești",
+    "get": [
+      "Verifică rezultatele detaliate și vezi unde te situezi față de ceilalți participanți",
+      "Află la ce excelezi: logică, viteză sau memorie",
+      "Descoperă ce îți diferențiază modul de gândire de restul",
+      "Deblochează sfaturi practice pentru a-ți ascuți abilitățile cognitive"
+    ],
+    "planH": "Planul tău personal de <em>4 săptămâni</em>",
+    "planSub": "Creat în jurul obiectivelor tale și {t} pe zi",
+    "weeks": [
+      "Astăzi",
+      "Săptămâna 1",
+      "Săptămâna 2",
+      "Săptămâna 3",
+      "Săptămâna 4"
+    ],
+    "illus": "Proiecție ilustrativă cu antrenament zilnic",
+    "defGoal": "Gândește mai rapid",
+    "defTime": "10 minute",
+    "daily": "Antrenamente zilnice de {t} cu jocuri și puzzle-uri",
+    "terms": "Prin apăsarea butonului și finalizarea achiziției, ești de acord cu un abonament plătit cu reînnoire automată. Vei fi taxat cu {tp} astăzi pentru o perioadă de probă de {d} zile. După expirarea perioadei de probă, abonamentul se reînnoiește automat la {mp}/lună până la anulare. Poți anula oricând din setările contului. Asistență: {sup}",
+    "links": [
+      "Termeni de utilizare",
+      "Politica de confidențialitate",
+      "Termenii abonamentului",
+      "Politica de rambursare"
+    ],
+    "cmpH": "Cum te compari",
+    "scale": "Scara IQ",
+    "names": [
+      "Sub medie",
+      "Mediu",
+      "Tu",
+      "Inteligent",
+      "Genial"
+    ],
+    "legend": "% = ponderea persoanelor cu un scor mai mic",
+    "exp": "Reducerea ta expiră în",
+    "off": "Reducere de {pct}%",
+    "lbl": [
+      "IQ 132",
+      "Tu",
+      "IQ 160"
+    ],
+    "profH": "Profilul tău IQ",
+    "prof1": "Cea mai puternică zonă a ta este <b>{cat}</b> cu <b>{p}%</b>. <b>{cat2}</b> ar putea reprezenta un avantaj ascuns.",
+    "prof2": "Profilul tău cognitiv complet arată cum conlucrează punctele tale forte. Deblochează-l pentru a vedea analiza detaliată.",
+    "lbl5": [
+      "Da Vinci",
+      "Marie Curie",
+      "Tu",
+      "Einstein",
+      "Tesla"
+    ],
+    "prof1b": "Am analizat 5 arii ale gândirii tale. Punctul tău forte este <b>{cat}</b>.",
+    "prof2b": "Deblochează raportul complet pentru a vedea scorul tău exact în fiecare arie.",
+    "top": "Punct forte",
+    "lockt": "Scor ascuns",
+    "getnow": "Obține acum",
+    "discH": "Descoperă-ți <em>IQ-ul</em>",
+    "discS": "Deblochează profilul tău cognitiv complet.",
+    "pills": [
+      "Memorie",
+      "Numere",
+      "Vizual",
+      "Logică"
+    ],
+    "pmA": [
+      "Plăți simple și private cu Face ID sau Touch ID",
+      "Păstrează-ți informațiile financiare în siguranță cu criptare end-to-end",
+      "Protejat de numărul unic de cont al dispozitivului prin Apple Pay"
+    ],
+    "pmG": [
+      "Finalizare rapidă a comenzii cu cardurile salvate în contul tău Google",
+      "Numărul cardului tău nu este niciodată partajat cu noi",
+      "Protejat de securitatea Google"
+    ],
+    "cont": "Continuă cu",
+    "ssl": "Informațiile tale de plată sunt securizate prin criptare SSL/TLS",
+    "cardBtn": "Plătește cu cardul",
+    "cardNote": "Formularul securizat de card de la furnizorul tău de plăți se deschide aici",
+    "cardL": "Card de credit sau debit",
+    "revH": "Ce spun utilizatorii noștri",
+    "revs": [
+      {
+        "t": "Mai mult decât un număr",
+        "x": "Analiza m-a ajutat să-mi înțeleg rezultatele dincolo de un singur scor IQ.",
+        "n": "<b>Emily Carter</b>"
+      },
+      {
+        "t": "Clar și ușor de urmărit",
+        "x": "Mi-a plăcut că rezultatele mele au fost explicate simplu, cu totul într-un profil vizual.",
+        "n": "<b>James Wilson</b>"
+      },
+      {
+        "t": "O perspectivă interesantă",
+        "x": "Am venit pentru scorul meu IQ și am rămas să explorez diferitele moduri în care gândesc.",
+        "n": "<b>Sophie Bennett</b>"
+      }
+    ],
+    "revNote": "Recenzii exemplu: înlocuiește cu recenzii reale ale clienților înainte de lansare",
+    "faqH": "Întrebări frecvente",
+    "faq": [
+      [
+        "De ce este acest test IQ diferit de altele pe care le găsești online?",
+        "Combină sarcini de memorie, logică, numere și vizuale într-o sesiune scurtă, iar raportul tău descompune rezultatul pe arii în loc să îți ofere un singur număr."
+      ],
+      [
+        "Oferă acest test IQ rezultate precise?",
+        "Primești o estimare solidă bazată pe răspunsurile tale. Ca orice test online, nu este o evaluare clinică, dar este o modalitate excelentă de a-ți vedea punctele forte și slăbiciunile."
+      ],
+      [
+        "Rezultatele mele sunt private?",
+        "Da. Rezultatele tale sunt personale și nu sunt arătate nimănui altcuiva. Poți citi detaliile în Politica noastră de confidențialitate."
+      ],
+      [
+        "Pot reface testul mai târziu?",
+        "Da. Îl poți reface oricând și poți compara cum se schimbă rezultatul tău."
+      ],
+      [
+        "Ce voi găsi în raportul meu IQ?",
+        "Scorul tău IQ, o defalcare pe memorie, logică, numere și percepție vizuală, plus sfaturi despre unde te poți îmbunătăți cel mai mult."
+      ],
+      [
+        "Mă va ajuta acest lucru să-mi ascut mintea?",
+        "Da. Planul tău include exerciții zilnice scurte care se concentrează pe zonele unde ai cel mai mare potențial de creștere."
+      ]
+    ],
+    "up": {
+      "h": "Brain Boost Pack",
+      "s": "Gândește mai rapid, reține mai mult.",
+      "b": [
+        "Memory Mastery: ghid de 66 de pagini",
+        "30 de zile de antrenamente cerebrale de 10 minute",
+        "Preț unic: {price}"
+      ],
+      "btn": "Continuă",
+      "note": "Apasă Continuă pentru acces instantaneu. Aceasta este o plată unică, nu un abonament.",
+      "cards": [
+        "Memory Mastery",
+        "Antrenamente zilnice",
+        "Exerciții de logică",
+        "Citire rapidă",
+        "Carte de puzzle-uri",
+        "Plan de concentrare"
+      ]
+    },
+    "termsLinks": "Vezi <a href=\"{t}\" target=\"_blank\" rel=\"noopener\">Termenii de utilizare</a>, <a href=\"{t}\" target=\"_blank\" rel=\"noopener\">Termenii abonamentului</a> și <a href=\"{r}\" target=\"_blank\" rel=\"noopener\">Politica de rambursare</a>.",
+    "edit": "Schimbă adresa de e-mail",
+    "bad": "Te rugăm să introduci o adresă de e-mail validă",
+    "applyBtn": "Plătește cu Apple Pay",
+    "saveBtn": "Salvează",
+    "disc2": "Continuând, confirm că am citit și sunt de acord cu <a href=\"{t}\" target=\"_blank\" rel=\"noopener\">Termenii de utilizare</a>, <a href=\"{t}\" target=\"_blank\" rel=\"noopener\">Termenii de facturare</a> și <a href=\"{r}\" target=\"_blank\" rel=\"noopener\">Politica de rambursare</a>. Începe perioada de probă de {d} zile pentru {tp}. După perioada de probă, vei fi taxat cu {mp} în fiecare lună, începând cu {date}, până la anulare. Finalizând achiziția, ești de acord să stocăm în siguranță detaliile plății pentru taxe viitoare. Nu se oferă rambursări pentru perioade parțiale. Poți anula abonamentul oricând din setările contului sau contactând asistența la <a href=\"mailto:{sup}\">{sup}</a>.",
+    "cn": "Numărul cardului",
+    "ce": "MM / YY",
+    "cc": "CVC",
+    "cardPay": "Plătește {tp}",
+    "locale": "ro-RO",
+    "up2": {
+      "chip": "Ofertă unică",
+      "was": "Preț standard",
+      "now": "Astăzi",
+      "save": "Economisești {pct}%",
+      "no": "Nu, mulțumesc",
+      "ico": [
+        "book",
+        "cal",
+        "tag"
+      ]
+    },
+    "coH": "Raportul tău IQ este la <em>un pas distanță</em>",
+    "secure": "Plată securizată",
+    "item": "Test IQ",
+    "discL": "Reducere introductivă de {pct}%",
+    "saveL": "Tocmai ai economisit {amt} ({pct}% reducere)",
+    "emailL": "E-mail:",
+    "payWith": "Plătește cu",
+    "orL": "sau",
+    "payCard": "Plătește cu cardul",
+    "reserved": "Reducerea ta este rezervată pentru",
+    "min": "min",
+    "close": "Închide",
+    "payWord": "Pay"
+  },
+  "cats": {
+    "vis": "Percepție vizuală",
+    "pat": "Recunoașterea modelelor",
+    "log": "Raționament logic",
+    "num": "Abilități numerice",
+    "mem": "Memoria de lucru"
+  }
+}

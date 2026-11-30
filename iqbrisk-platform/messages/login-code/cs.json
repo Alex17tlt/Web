@@ -1,0 +1,21 @@
+{
+  "loginCode": {
+    "title": "Zkontroluj svou schránku",
+    "existing": "Tento test nebo e-mailová adresa je již propojena s členstvím v IQBrisk. Přihlas se níže a podívej se na své výsledky.",
+    "subtitle": "Pokud k adrese {email} existuje účet, poslali jsme ti šestimístný kód a přihlašovací odkaz. Zadej kód níže nebo klikni na odkaz v e-mailu.",
+    "codeLabel": "Šestimístný kód",
+    "submit": "Přihlásit se",
+    "invalid": "Tento kód je chybný nebo vypršel. Zkontroluj nejnovější e-mail nebo si vyžádej nový kód.",
+    "resent": "Poslali jsme ti nový kód.",
+    "resend": "Poslat nový kód",
+    "changeEmail": "Použít jiný e-mail",
+    "email": {
+      "subject": "{code} je tvůj přihlašovací kód do IQBrisk",
+      "intro": "Použij tento kód pro přihlášení do IQBrisk:",
+      "codeNote": "Kód vyprší za {minutes} minut. Nikomu ho neukazuj.",
+      "linkIntro": "Nebo se přihlas jedním kliknutím. Tento odkaz je platný 1 hodinu:",
+      "cta": "Přihlásit se",
+      "ignore": "Pokud jsi tento e-mail nevyžádal(a), můžeš ho bez obav ignorovat."
+    }
+  }
+}

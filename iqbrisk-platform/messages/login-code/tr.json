@@ -1,0 +1,21 @@
+{
+  "loginCode": {
+    "title": "Gelen kutunu kontrol et",
+    "existing": "Bu test veya e-posta adresi zaten bir IQBrisk üyeliğine bağlı. Sonuçlarını görmek için aşağıdan giriş yap.",
+    "subtitle": "{email} adresiyle ilişkili bir hesap varsa, sana 6 haneli bir kod ve giriş bağlantısı gönderdik. Kodu aşağıya gir veya e-postadaki bağlantıya tıkla.",
+    "codeLabel": "6 haneli kod",
+    "submit": "Giriş yap",
+    "invalid": "Bu kod hatalı veya süresi dolmuş. En son gelen e-postayı kontrol et veya yeni bir kod iste.",
+    "resent": "Sana yeni bir kod gönderdik.",
+    "resend": "Yeni kod gönder",
+    "changeEmail": "Farklı bir e-posta kullan",
+    "email": {
+      "subject": "{code}, IQBrisk giriş kodun",
+      "intro": "IQBrisk'e giriş yapmak için bu kodu kullan:",
+      "codeNote": "Kodun süresi {minutes} dakika içinde dolacak. Kimseyle paylaşma.",
+      "linkIntro": "Veya tek tıkla giriş yap. Bu bağlantı 1 saat geçerlidir:",
+      "cta": "Giriş yap",
+      "ignore": "Bu e-postayı sen talep etmediysen, güvenle yok sayabilirsin."
+    }
+  }
+}

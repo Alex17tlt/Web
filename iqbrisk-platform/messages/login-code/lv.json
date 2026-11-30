@@ -1,0 +1,21 @@
+{
+  "loginCode": {
+    "title": "Pārbaudi savu e-pastu",
+    "existing": "Šis tests vai e-pasta adrese jau ir piesaistīta IQBrisk dalībai. Pieraksties zemāk, lai redzētu savus rezultātus.",
+    "subtitle": "Ja konts ar adresi {email} jau eksistē, mēs esam nosūtījuši tev 6 ciparu kodu un pierakstīšanās saiti. Ievadi kodu zemāk vai noklikšķini uz saites e-pastā.",
+    "codeLabel": "6 ciparu kods",
+    "submit": "Pierakstīties",
+    "invalid": "Šis kods ir nepareizs vai tam beidzies derīguma termiņš. Pārbaudi jaunāko e-pastu vai pieprasi jaunu kodu.",
+    "resent": "Mēs esam nosūtījuši tev jaunu kodu.",
+    "resend": "Nosūtīt jaunu kodu",
+    "changeEmail": "Izmantot citu e-pastu",
+    "email": {
+      "subject": "{code} ir tavs IQBrisk pierakstīšanās kods",
+      "intro": "Izmanto šo kodu, lai pierakstītos IQBrisk:",
+      "codeNote": "Koda derīguma termiņš beidzas pēc {minutes} minūtēm. Nekad neizpaud to nevienam.",
+      "linkIntro": "Vai pieraksties ar vienu klikšķi. Šī saite ir derīga 1 stundu:",
+      "cta": "Pierakstīties",
+      "ignore": "Ja neesi pieprasījis šo e-pastu, vari to droši ignorēt."
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "loginCode": {
+    "title": "Kontrolli oma postkasti",
+    "existing": "See test või e-posti aadress on juba IQBrisk liikmesusega seotud. Logi sisse allpool, et oma tulemusi näha.",
+    "subtitle": "Kui aadressiga {email} on konto olemas, saatsime sulle 6-kohalise koodi ja sisselogimislingi. Sisesta kood allpool või klõpsa e-kirjas oleval lingil.",
+    "codeLabel": "6-kohaline kood",
+    "submit": "Logi sisse",
+    "invalid": "See kood on vale või aegunud. Kontrolli uusimat e-kirja või küsi uus kood.",
+    "resent": "Saatsime sulle uue koodi.",
+    "resend": "Saada uus kood",
+    "changeEmail": "Kasuta teist e-posti aadressi",
+    "email": {
+      "subject": "{code} on sinu IQBrisk sisselogimiskood",
+      "intro": "Kasuta seda koodi IQBrisk-i sisselogimiseks:",
+      "codeNote": "Kood aegub {minutes} minuti pärast. Ära jaga seda kellegagi.",
+      "linkIntro": "Või logi sisse ühe klõpsuga. See link kehtib 1 tund:",
+      "cta": "Logi sisse",
+      "ignore": "Kui sa seda e-kirja ei tellinud, võid selle rahulikult kustutada."
+    }
+  }
+}

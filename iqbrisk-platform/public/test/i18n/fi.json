@@ -1,0 +1,539 @@
+{
+  "intl": "fi-FI",
+  "chrome": {
+    "back": "Takaisin",
+    "skip": "Hyppää sähköpostiin",
+    "qCounter": "Kysymys {n}/{total}",
+    "pick": "Valitse vastauksesi:",
+    "cardDeclined": "Korttisi hylättiin.",
+    "continueNoPay": "Jatka ilman maksua",
+    "email": "Sähköposti",
+    "cardForm": "Korttilomake"
+  },
+  "half": {
+    "title": "Olet <em>puolivälissä</em>!",
+    "sub": "Olet vastannut {nb}/{total} kysymykseen. Seuraavat {na} keskittyvät logiikkaan, numeroihin ja muotoihin.",
+    "tips": [
+      "Vastaa vaistomaisesti. Ensimmäinen ajatuksesi on usein oikea",
+      "Aikarajaa ei ole, mutta nopeus vaikuttaa tulokseesi",
+      "Täydellinen raporttisi on valmis heti testin jälkeen"
+    ],
+    "btn": "Jatka"
+  },
+  "email": {
+    "title": "Syötä sähköpostisi saadaksesi <em>ÄO-tuloksesi</em>",
+    "sub": "Lähetämme raporttisi ja henkilökohtaisen suunnitelmasi sinne",
+    "privacy": "Kunnioitamme yksityisyyttäsi emmekä koskaan jaa sähköpostiasi. Katso <a href=\"{privacy}\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--p)\">tietosuojakäytäntömme</a>.",
+    "btn": "Katso tulokseni"
+  },
+  "loader": {
+    "title": "Analysoidaan <em>vastauksiasi</em>",
+    "sub": "Verrataan tuloksiasi tuhansiin muihin testaajiin",
+    "steps": [
+      "Tarkistetaan vastauksia",
+      "Lasketaan ÄO-pisteitäsi",
+      "Luodaan harjoitussuunnitelmaasi"
+    ],
+    "tips": [
+      "ÄO-pisteesi ja yksityiskohtainen erittely",
+      "Vahvuudet 4 kognitiivisella osa-alueella",
+      "Henkilökohtainen suunnitelma päivittäiseen harjoitteluun"
+    ]
+  },
+  "screens": {
+    "mword": {
+      "title": "Muista tämä <em>sana</em>",
+      "sub": "Tarvitset sitä myöhemmin"
+    },
+    "mnum1": {
+      "title": "Muista <em>numerot</em>",
+      "sub": "Kysymme niistä seuraavassa näytössä"
+    },
+    "lk1": {
+      "title": "Minulla on hyvä muisti symboleille ja niiden järjestykselle"
+    },
+    "mnum2": {
+      "title": "Muista <em>numerot</em>",
+      "sub": "Kysymme niistä seuraavassa näytössä"
+    },
+    "lk2": {
+      "title": "Tunnistan ja yhdistän muotoja helposti"
+    },
+    "mshp": {
+      "title": "Muista <em>muodot</em> ja niiden järjestys",
+      "sub": "Kysymme niistä seuraavassa näytössä"
+    },
+    "form": {
+      "title": "Ajattelumallisi <em>muotoutuu</em>",
+      "text": "Jokainen vastaus tarkentaa kognitiivista profiiliasi: miten ajattelet, muistat ja käsittelet painetta. Vain muutama kysymys jäljellä, niin analyysisi on valmis."
+    },
+    "mnum3": {
+      "title": "Muista <em>numerot</em>",
+      "sub": "Kysymme niistä seuraavassa näytössä"
+    },
+    "almost": {
+      "title": "Melkein <em>valmista!</em>",
+      "text": "{pc}% valmis. Vastaa vielä muutamaan kysymykseen, niin täydellinen ÄO-profiilisi on valmis."
+    },
+    "lk3": {
+      "title": "Sinun ei tarvitse olla synnynnäinen nero. Säännöllinen harjoittelu kehittää mieltäsi todella"
+    },
+    "lk4": {
+      "title": "Vertaan usein suoriutumistani muihin ihmisiin"
+    },
+    "edu": {
+      "title": "Mikä on <em>koulutustasosi</em>?",
+      "sub": "Käytämme tätä vertaillaksemme sinua muihin kaltaisiisi",
+      "opts": [
+        "Peruskoulun jälkeinen koulutus",
+        "Lukio tai ammattikoulu",
+        "Opisto tai ammattikorkeakoulu",
+        "Kandidaatin tutkinto",
+        "Maisterin tai tohtorin tutkinto"
+      ]
+    },
+    "confirm": {
+      "title": "Vahvistatko <em>vastauksesi?</em>",
+      "text": "Tämän jälkeen vastauksiasi ei voi enää muuttaa.",
+      "btn": "Vahvista ja jatka"
+    }
+  },
+  "questions": {
+    "q01": {
+      "title": "Kumpi neliö on <em>tummempi</em>?",
+      "sub": "Katso tarkasti ennen kuin vastaat",
+      "options": {
+        "a": "Vasen",
+        "b": "Oikea",
+        "c": "Sama"
+      }
+    },
+    "q02": {
+      "title": "Kuinka monta <em>kolmiota</em> löydät?",
+      "sub": "Laske kaikenkokoiset kolmiot"
+    },
+    "q03": {
+      "title": "Lue <em>huolellisesti</em>",
+      "sub": "Sofialla on 12 ilmapalloa. Kaikki paitsi 5 lentävät pois. Kuinka monta ilmapalloa on jäljellä?"
+    },
+    "q04": {
+      "title": "Mikä <em>numero</em> on piilotettu?",
+      "sub": "Keskity erivärisiin pisteisiin"
+    },
+    "q05": {
+      "title": "Mikä tulee <em>seuraavaksi</em>?",
+      "sub": "Etsi sarjan takana oleva sääntö"
+    },
+    "q06": {
+      "title": "Mikä oli <em>viimeinen numero</em>?",
+      "sub": "Muistin varassa"
+    },
+    "q07": {
+      "title": "Valitse puuttuva <em>palanen</em>",
+      "sub": "Katso kuvaa kokonaisuutena"
+    },
+    "q08": {
+      "title": "Valitse puuttuva <em>osa</em>",
+      "sub": "Katso rivejä ja sarakkeita"
+    },
+    "q09": {
+      "title": "Täydennä <em>kuvio</em>",
+      "sub": "Mikä muoto korvaa kysymysmerkin?"
+    },
+    "q10": {
+      "title": "Mikä kohde <em>ei kuulu joukkoon</em>?",
+      "sub": "Katso kaikkia kuvia",
+      "options": {
+        "a": "Galaksi",
+        "b": "Asteroidi",
+        "c": "Tähti",
+        "d": "Kuu",
+        "e": "Komeetta",
+        "f": "Sukellusvene"
+      }
+    },
+    "q11": {
+      "title": "Etsi <em>puuttuva numero</em>",
+      "sub": "Katso numeroiden välistä erotusta"
+    },
+    "q12": {
+      "title": "Näetkö <em>numeron</em>?",
+      "sub": "Ota rauhallisesti"
+    },
+    "q13": {
+      "title": "Kuinka monta <em>muotoa</em> näet?",
+      "sub": "Laske jokainen ympyrä, kolmio ja neliö"
+    },
+    "q14": {
+      "title": "Mikä oli <em>4. numero</em>?",
+      "sub": "Muistista"
+    },
+    "q15": {
+      "title": "Mikä kirjain tulee <em>seuraavaksi</em>?",
+      "sub": "Katso kirjainten välisiä eroja"
+    },
+    "q16": {
+      "title": "Kuinka monta <em>violettia kolmiota</em>?",
+      "sub": "Laske vain violetit kolmiot"
+    },
+    "q17": {
+      "title": "Kuinka monta <em>tahkoa</em> kuutiossa on?",
+      "sub": "Kuvittele se mielessäsi"
+    },
+    "q18": {
+      "title": "Valitse puuttuva <em>pala</em>",
+      "sub": "Katso rivejä ja sarakkeita"
+    },
+    "q19": {
+      "title": "Näetkö <em>oikean numeron</em>?",
+      "sub": "Tämä on hieman kinkkisempi"
+    },
+    "q20": {
+      "title": "Etsi <em>puuttuva numero</em>",
+      "sub": "Jokainen rivi noudattaa samaa sääntöä"
+    },
+    "q21": {
+      "title": "Mikä muoto oli <em>3.</em>?",
+      "sub": "Muistista"
+    },
+    "q22": {
+      "title": "Etsi piilotetut <em>kirjaimet</em>",
+      "sub": "3 kirjainta, vasemmalta oikealle"
+    },
+    "q23": {
+      "title": "Pohdi <em>tarkasti</em>",
+      "sub": "Ohitat kolmantena olevan juoksijan. Millä sijalla olet nyt?",
+      "options": {
+        "a": "1.",
+        "b": "2.",
+        "c": "3.",
+        "d": "4."
+      }
+    },
+    "q24": {
+      "title": "Mikä tulee <em>seuraavaksi</em>?",
+      "sub": "Jokainen numero riippuu kahdesta edellisestä"
+    },
+    "q25": {
+      "title": "Kuinka monta <em>numeroa</em> näet?",
+      "sub": "Laske vain numerot"
+    },
+    "q26": {
+      "title": "Etsi <em>puuttuva kuvio</em>",
+      "sub": "Jokaisella rivillä ja sarakkeella on jokainen muoto ja väri kerran"
+    },
+    "q27": {
+      "title": "Mikä kuuluu <em>tyhjään kohtaan</em>?",
+      "sub": "Etsi sääntö"
+    },
+    "q28": {
+      "title": "Mikä oli <em>2. numero</em>?",
+      "sub": "Muistista"
+    },
+    "q29": {
+      "title": "Täydennä <em>kuvio</em>",
+      "sub": "Mikä pala sopii aukkoon?"
+    },
+    "q30": {
+      "title": "Täydennä <em>kuvio</em>",
+      "sub": "Jokainen rivi noudattaa samaa sääntöä"
+    },
+    "q31": {
+      "title": "Mikä tulee <em>seuraavaksi</em>?",
+      "sub": "Katso, miten väli muuttuu"
+    },
+    "q32": {
+      "title": "Etsi <em>piilotettu numero</em>",
+      "sub": "Katso tarkasti"
+    },
+    "q33": {
+      "title": "Mikä <em>sana</em> pyysimme sinua muistamaan?",
+      "sub": "Muistista"
+    },
+    "q34": {
+      "title": "Mikä on <em>kulma</em>?",
+      "sub": "Kellon viisarien välillä klo 3:00"
+    }
+  },
+  "loaderQ": {
+    "y": "Kyllä",
+    "n": "Ei",
+    "q": [
+      {
+        "chip": "Suunnitelmasi tarkentamiseksi",
+        "q": "Saatko yleensä aloitettua työsi loppuun?",
+        "hint": "Vastauksesi auttaa meitä asettamaan harjoittelullesi sopivan tahdin"
+      },
+      {
+        "chip": "Melkein valmista",
+        "q": "Huomaatko usein yksityiskohtia, jotka muut jättävät huomiotta?",
+        "hint": "Tämä auttaa meitä personoimaan raporttisi"
+      }
+    ]
+  },
+  "ui2": {
+    "memChip": "Muistitehtävä",
+    "ready": "Olen valmis",
+    "agree": "Kuinka paljon olet samaa mieltä?",
+    "lo": "En lainkaan",
+    "hi": "Täysin samaa mieltä",
+    "cont": "Jatka"
+  },
+  "ct": {
+    "teaserH": "Tuloksesi on <em>valmis</em>",
+    "teaserS": "Analysoimme {n} vastaustasi. Älykkyysosamääräsi ja kattava kognitiivinen profiilisi odottavat sinua.",
+    "teaserDom": [
+      "Päättely",
+      "Muisti",
+      "Tarkkaavaisuus",
+      "Nopeus",
+      "Joustavuus"
+    ],
+    "teaserBtn": "Katso tulokseni",
+    "locked": "Lukittu",
+    "emailL": "Sähköposti tuloksiasi varten",
+    "emailPh": "your@email.com",
+    "consent": "Hyväksyn {tp} kokeilujakson, joka uusiutuu hintaan {mp}/kk, kunnes se peruutetaan.",
+    "links": "Lue <a href=\"/terms-of-use\" target=\"_blank\" rel=\"noopener\">käyttöehdot</a>, <a href=\"/privacy-policy\" target=\"_blank\" rel=\"noopener\">tietosuojakäytäntö</a> ja <a href=\"/refund-policy\" target=\"_blank\" rel=\"noopener\">palautuskäytäntö</a>.",
+    "submit": "Jatka maksuun",
+    "wait": "Odota hetki",
+    "retry": "Yritä uudelleen",
+    "badEmail": "Syötä kelvollinen sähköpostiosoite",
+    "needConsent": "Rastita ruutu hyväksyäksesi ehdot",
+    "apiErr": "Jotain meni pieleen. Yritä uudelleen.",
+    "noAttempt": "Suorita testi ensin loppuun.",
+    "secureNext": "Viimeistelet maksun suojatulla sivulla",
+    "mock": "Testitila: ei oikeaa maksua",
+    "saveErr": "Vastaustesi tallennus epäonnistui. Tarkista yhteytesi ja yritä uudelleen.",
+    "saving": "Tallennetaan vastauksiasi",
+    "doneH": "Maksu suoritettu <em>(testitila)</em>",
+    "doneS": "Live-tilassa maksusivu ohjaa käyttäjän suoraan IQBrisk-alustalle.",
+    "half": "Olet vastannut ${nb} kysymykseen ${QUIZ.length} kysymyksestä. Seuraavat ${na} keskittyvät logiikkaan, numeroihin ja muotoihin."
+  },
+  "offer": {
+    "h1": "Älykkyysosamääräsi on <em>valmis!</em>",
+    "calc": "Laskettu <b>{n}</b> vastauksestasi",
+    "avg": "Keskitaso",
+    "you": "Sinä",
+    "gen": "Nero",
+    "promo": "<b>{code}</b>-alennuskoodi käytetty: {pct} % alennus",
+    "left": "Varattu käyttäjälle",
+    "trial": "{d} päivän kokeilujakso",
+    "due": "Maksettavaa tänään",
+    "save": "Säästä {pct} %",
+    "cta": "Paljasta älykkyysosamääräni",
+    "saved": "Tuloksesi on tallennettu osoitteeseen <b>{email}</b>",
+    "savedNo": "Tuloksesi on tallennettu sähköpostiisi",
+    "trust": [
+      "Turvallinen maksu",
+      "Peruuta milloin tahansa",
+      "Ystävällinen tuki"
+    ],
+    "payH": "Valitse maksutapa",
+    "methods": [
+      "Apple Pay",
+      "Google Pay",
+      "Luotto- tai pankkikortti"
+    ],
+    "mb": [
+      "Nopea yhdellä napautuksella",
+      "Korttitietosi on suojattu salauksella"
+    ],
+    "btn": [
+      "Jatka Apple Paylla",
+      "Jatka Google Paylla",
+      "Jatka kortilla"
+    ],
+    "payph": "Maksunvälittäjä (Stripe, Paddle, Solidgate) yhdistää tässä",
+    "getH": "Mitä saat",
+    "get": [
+      "Katso yksityiskohtaiset tuloksesi ja sijoituksesi muiden osallistujien joukossa",
+      "Selvitä vahvuutesi: logiikka, nopeus tai muisti",
+      "Löydä se, mikä erottaa ajattelutapasi muista",
+      "Avaa käytännön vinkkejä kognitiivisten kykyjesi terävöittämiseen"
+    ],
+    "planH": "Henkilökohtainen <em>4 viikon suunnitelmasi</em>",
+    "planSub": "Rakennettu tavoitteidesi ja {t} päivittäisen harjoittelun ympärille",
+    "weeks": [
+      "Tänään",
+      "Viikko 1",
+      "Viikko 2",
+      "Viikko 3",
+      "Viikko 4"
+    ],
+    "illus": "Havainnollistava ennuste päivittäisellä harjoittelulla",
+    "defGoal": "Ajattele nopeammin",
+    "defTime": "10 minuuttia",
+    "daily": "Päivittäiset {t} treenit peleillä ja pulmilla",
+    "terms": "Napauttamalla painiketta ja suorittamalla ostoksen hyväksyt maksullisen tilauksen, joka uusiutuu automaattisesti. Sinua veloitetaan {tp} tänään {d} päivän kokeilujaksosta. Kokeilujakson päätyttyä tilaus uusiutuu automaattisesti hintaan {mp}/kk, kunnes se peruutetaan. Voit peruuttaa tilauksen milloin tahansa tilisi asetuksista. Tuki: {sup}",
+    "links": [
+      "Käyttöehdot",
+      "Tietosuojakäytäntö",
+      "Tilausehdot",
+      "Palautuskäytäntö"
+    ],
+    "cmpH": "Miten vertaudut muihin",
+    "scale": "ÄO-asteikko",
+    "names": [
+      "Keskiarvon alapuolella",
+      "Keskitasoa",
+      "Sinä",
+      "Älykäs",
+      "Nero"
+    ],
+    "legend": "% = osuus ihmisistä, joilla on alhaisempi pistemäärä",
+    "exp": "Alennuksesi päättyy",
+    "off": "{pct}% ALENNUS",
+    "lbl": [
+      "IQ 132",
+      "Sinä",
+      "IQ 160"
+    ],
+    "profH": "Älykkyysprofiilisi",
+    "prof1": "Vahvin osa-alueesi on <b>{cat}</b>, jossa tuloksesi on <b>{p}%</b>. <b>{cat2}</b>-alueesi saattaa sisältää piilotettua potentiaalia.",
+    "prof2": "Kognitiivinen profiilisi näyttää, miten vahvuutesi toimivat yhdessä. Avaa se nähdäksesi täydellisen erittelyn.",
+    "lbl5": [
+      "Da Vinci",
+      "Marie Curie",
+      "Sinä",
+      "Einstein",
+      "Tesla"
+    ],
+    "prof1b": "Analysoimme 5 ajattelusi osa-aluetta. Erityinen vahvuutesi on <b>{cat}</b>.",
+    "prof2b": "Avaa täysi raportti nähdäksesi tarkan pistemääräsi jokaisella osa-alueella.",
+    "top": "Huippuvahvuus",
+    "lockt": "Pistemäärä piilotettu",
+    "getnow": "Hanki nyt",
+    "discH": "Selvitä <em>älykkyysosamääräsi</em>",
+    "discS": "Avaa täydellinen kognitiivinen profiilisi.",
+    "pills": [
+      "Muisti",
+      "Numerot",
+      "Visuaalisuus",
+      "Logiikka"
+    ],
+    "pmA": [
+      "Helpot ja yksityiset maksut Face ID:llä tai Touch ID:llä",
+      "Pitää taloudelliset tietosi turvassa päästä päähän -salauksella",
+      "Suojattu Apple Payn ainutlaatuisella laitetilinumerolla"
+    ],
+    "pmG": [
+      "Nopea maksu Google-tilillesi tallennetuilla korteilla",
+      "Korttiasi ei koskaan jaeta kanssamme",
+      "Googlen tietoturvan suojaama"
+    ],
+    "cont": "Jatka palvelulla",
+    "ssl": "Maksutietosi ovat turvassa SSL/TLS-salauksella",
+    "cardBtn": "Maksa kortilla",
+    "cardNote": "Maksupalveluntarjoajasi suojattu korttilomake avautuu tähän",
+    "cardL": "Luotto- tai pankkikortti",
+    "revH": "Mitä käyttäjämme sanovat",
+    "revs": [
+      {
+        "t": "Enemmän kuin numero",
+        "x": "Erittely auttoi minua ymmärtämään tuloksiani laajemmin kuin pelkän IQ-luvun.",
+        "n": "<b>Emily Carter</b>"
+      },
+      {
+        "t": "Selkeä ja helppo seurata",
+        "x": "Pidin siitä, että tulokseni selitettiin yksinkertaisesti ja kaikki oli yhdessä visuaalisessa profiilissa.",
+        "n": "<b>James Wilson</b>"
+      },
+      {
+        "t": "Mielenkiintoinen näkökulma",
+        "x": "Tulin hakemaan IQ-tulostani ja jäin tutkimaan eri tapoja, joilla ajattelen.",
+        "n": "<b>Sophie Bennett</b>"
+      }
+    ],
+    "revNote": "Esimerkkiarvosteluja: korvaa aidoilla asiakasarvosteluilla ennen julkaisua",
+    "faqH": "Usein kysytyt kysymykset",
+    "faq": [
+      [
+        "Miksi tämä IQ-testi eroaa muista verkosta löytyvistä?",
+        "Se yhdistää muisti-, logiikka-, numero- ja visuaalisia tehtäviä yhdessä lyhyessä istunnossa, ja raporttisi erittelee tuloksen osa-alueittain yhden numeron sijaan."
+      ],
+      [
+        "Antaako tämä IQ-testi tarkkoja tuloksia?",
+        "Saat luotettavan arvion vastaustesi perusteella. Kuten mikä tahansa verkkotesti, se ei ole kliininen arviointi, mutta se on loistava tapa nähdä vahvuutesi ja heikkoutesi."
+      ],
+      [
+        "Ovatko tulokseni yksityisiä?",
+        "Kyllä. Tuloksesi ovat henkilökohtaisia, eikä niitä näytetä kenellekään muulle. Voit lukea lisätietoja tietosuojakäytännöstämme."
+      ],
+      [
+        "Voinko tehdä testin myöhemmin uudelleen?",
+        "Kyllä. Voit tehdä testin uudelleen milloin tahansa ja verrata, miten tuloksesi muuttuu."
+      ],
+      [
+        "Mitä IQ-raporttini sisältää?",
+        "Älykkyysosamääräsi, erittelyn muistista, logiikasta, numeroista ja visuaalisesta hahmottamisesta sekä vinkkejä siitä, missä voit kehittyä eniten."
+      ],
+      [
+        "Auttaako tämä mieltäni terävöitymään?",
+        "Kyllä. Suunnitelmasi sisältää lyhyitä päivittäisiä harjoituksia, jotka keskittyvät osa-alueisiin, joissa sinulla on eniten kehittymisen varaa."
+      ]
+    ],
+    "up": {
+      "h": "Brain Boost Pack",
+      "s": "Ajattele nopeammin, muista enemmän.",
+      "b": [
+        "Memory Mastery: 66-sivuinen opas",
+        "30 päivää 10 minuutin aivotreeniä",
+        "Kertamaksu: {price}"
+      ],
+      "btn": "Jatka",
+      "note": "Napauta Jatka saadaksesi välittömän pääsyn. Tämä on kertamaksu, ei tilaus.",
+      "cards": [
+        "Memory Mastery",
+        "Päivittäiset treenit",
+        "Logiikkaharjoitukset",
+        "Pikaluku",
+        "Pulmakirja",
+        "Keskittymissuunnitelma"
+      ]
+    },
+    "termsLinks": "Katso <a href=\"{t}\" target=\"_blank\" rel=\"noopener\">käyttöehdot</a>, <a href=\"{t}\" target=\"_blank\" rel=\"noopener\">tilausehdot</a> ja <a href=\"{r}\" target=\"_blank\" rel=\"noopener\">palautuskäytäntö</a>.",
+    "edit": "Muuta sähköpostia",
+    "bad": "Syötä kelvollinen sähköpostiosoite",
+    "applyBtn": "Maksa Apple Paylla",
+    "saveBtn": "Tallenna",
+    "disc2": "Jatkamalla vahvistan lukeneeni ja hyväksyväni <a href=\"{t}\" target=\"_blank\" rel=\"noopener\">käyttöehdot</a>, <a href=\"{t}\" target=\"_blank\" rel=\"noopener\">laskutusehdot</a> ja <a href=\"{r}\" target=\"_blank\" rel=\"noopener\">palautuskäytännön</a>. Aloita {d} päivän kokeilujaksosi hintaan {tp}. Kokeilun jälkeen sinua laskutetaan {mp} kuukaudessa alkaen {date}, kunnes tilaus peruutetaan. Suorittamalla ostoksen annat suostumuksesi siihen, että tallennamme maksutietosi turvallisesti tulevia maksuja varten. Osittaisista jaksoista ei myönnetä hyvityksiä. Voit peruuttaa tilauksesi milloin tahansa tilin asetuksista tai ottamalla yhteyttä tukeen osoitteessa <a href=\"mailto:{sup}\">{sup}</a>.",
+    "cn": "Kortin numero",
+    "ce": "MM / YY",
+    "cc": "CVC",
+    "cardPay": "Maksa {tp}",
+    "locale": "fi-FI",
+    "up2": {
+      "chip": "Kertatarjous",
+      "was": "Normaalihinta",
+      "now": "Tänään",
+      "save": "Säästä {pct}%",
+      "no": "Ei kiitos",
+      "ico": [
+        "book",
+        "cal",
+        "tag"
+      ]
+    },
+    "coH": "IQ-raporttisi on <em>yhden askeleen päässä</em>",
+    "secure": "Turvallinen maksu",
+    "item": "IQ-testi",
+    "discL": "{pct}% alennus",
+    "saveL": "Säästit juuri {amt} ({pct}% alennus)",
+    "emailL": "Sähköposti:",
+    "payWith": "Maksa:",
+    "orL": "tai",
+    "payCard": "Maksa kortilla",
+    "reserved": "Alennuksesi on varattu:",
+    "min": "min",
+    "close": "Sulje",
+    "payWord": "Pay"
+  },
+  "cats": {
+    "vis": "Visuaalinen hahmottaminen",
+    "pat": "Kuvioiden tunnistus",
+    "log": "Looginen päättely",
+    "num": "Numeerinen kyky",
+    "mem": "Työmuisti"
+  }
+}

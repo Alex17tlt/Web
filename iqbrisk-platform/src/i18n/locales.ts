@@ -1,12 +1,16 @@
-export const LOCALES = ["en", "de", "fr", "es", "it", "ja"] as const;
+export const LOCALES = [
+  "en", "es", "pt", "fr", "de", "pl", "tr", "hu", "ro", "da", "no", "sv", "hr",
+  "it", "bg", "el", "lv", "lt", "sk", "fi", "cs", "et", "ja",
+] as const;
 export type Locale = (typeof LOCALES)[number];
 export const DEFAULT_LOCALE: Locale = "en";
 export const LOCALE_COOKIE = "NEXT_LOCALE";
 
-/** "de-DE" → "de". Returns null for unsupported languages. */
+/** "de-DE" → "de", "nb-NO" → "no". Returns null for unsupported languages. */
 export function normalizeLocale(input?: string | null): Locale | null {
   if (!input) return null;
-  const base = input.trim().toLowerCase().split(/[-_]/)[0];
+  let base = input.trim().toLowerCase().split(/[-_]/)[0];
+  if (base === "nb" || base === "nn") base = "no";
   return (LOCALES as readonly string[]).includes(base) ? (base as Locale) : null;
 }
 

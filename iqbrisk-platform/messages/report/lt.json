@@ -1,0 +1,114 @@
+{
+  "report": {
+    "title": "Kognityvinė ataskaita",
+    "preparedFor": "Parengta",
+    "date": "Testo data",
+    "id": "Sertifikato ID",
+    "page": "{current} puslapis iš {total}",
+    "summary": {
+      "title": "Jūsų rezultatas trumpai",
+      "score": "IQ tipo įvertis",
+      "percentile": "Jūsų rezultatas geresnis nei maždaug {percentile}% žmonių tiriamojoje grupėje.",
+      "above": "{points} taškų virš 100 vidurkio",
+      "below": "{points} taškų žemiau 100 vidurkio",
+      "average": "Tiksliai 100 vidurkis"
+    },
+    "bands": {
+      "b1": {
+        "label": "Žemiau vidurkio",
+        "text": "Jūsų rezultatas yra žemiau vidutinio diapazono. Trumpi internetiniai testai jautrūs nuovargiui, blaškymuisi ir neįprastiems klausimų tipams, todėl vertinkite tai kaip atspirties tašką: tikslinga praktika dažnai duoda akivaizdžios naudos."
+      },
+      "b2": {
+        "label": "Žemesnis vidurkis",
+        "text": "Jūsų rezultatas patenka į platų vidutinį diapazoną, šiek tiek žemiau vidurio. Dauguma žmonių patenka į šį diapazoną, o tikslinga praktika silpnesnėse srityse gali pastebimai pagerinti jūsų rezultatą."
+      },
+      "b3": {
+        "label": "Aukštesnis vidurkis",
+        "text": "Jūsų rezultatas patenka į platų vidutinį diapazoną, ties viduriu arba aukščiau jo. Lengvai susidorojate su dauguma kasdienių užduočių ir turite tvirtą pagrindą tobulėjimui."
+      },
+      "b4": {
+        "label": "Virš vidurkio",
+        "text": "Jūsų rezultatas akivaizdžiai viršija vidurkį. Atpažįstate dėsningumus ir sprendžiate neįprastas problemas greičiau nei dauguma žmonių."
+      },
+      "b5": {
+        "label": "Labai aukštas",
+        "text": "Jūsų rezultatas yra labai aukštame diapazone, kurį pasiekia tik maža dalis testuojamųjų. Derinate greitą dėsningumų atpažinimą su stipriu mąstymu."
+      }
+    },
+    "curve": {
+      "title": "Jūsų vieta",
+      "you": "Jūs",
+      "caption": "IQ tipo įverčiai atitinka varpo formos kreivę, kurios vidurkis yra 100. Apie du trečdaliai žmonių surenka nuo 85 iki 115 taškų."
+    },
+    "profile": {
+      "title": "Jūsų kognityvinis profilis",
+      "intro": "Jūsų atsakymai buvo suskirstyti į penkias mąstymo sritis. Kiekviena sritis vertinama nuo 35 iki 99.",
+      "strengths": "Jūsų stipriausios sritys",
+      "focus": "Daugiausia erdvės tobulėti"
+    },
+    "levels": {
+      "strength": "Jūsų stiprybė",
+      "solid": "Tvirta",
+      "grow": "Erdvė tobulėti"
+    },
+    "details": {
+      "title": "Sritis po srities",
+      "about": "Ką tai matuoja",
+      "result": "Ką reiškia jūsų rezultatas",
+      "tips": "Kaip tai lavinti"
+    },
+    "domain": {
+      "reasoning": {
+        "about": "Problemų sprendimas žingsnis po žingsnio: skaičių sekos, loginės mįslės ir atidus skaitymas.",
+        "strength": "Greitai pastebite problemos taisyklę ir retai pasimaunate ant klastingų klausimų.",
+        "solid": "Patikimai sprendžiate daugumą loginių problemų; sudėtingiausioms kelių žingsnių užduotims prireikia daugiau laiko.",
+        "grow": "Kelių žingsnių problemos yra ta sritis, kurioje prarandate daugiausia taškų. Sulėtinimas ir kiekvieno žingsnio patikrinimas padeda.",
+        "tip1": "Kasdien išspręskite po vieną skaičių seką ar loginę mįslę ir garsiai įvardinkite taisyklę.",
+        "tip2": "Prieš atsakydami, dar kartą perskaitykite klausimą: daugelis klaidų kyla dėl paviršutiniško skaitymo."
+      },
+      "memory": {
+        "about": "Informacijos išlaikymas atmintyje trumpą laiką: skaitmenys, žodžiai ir formos eilės tvarka.",
+        "strength": "Vienu metu išlaikote kelis elementus ir tiksliai juos prisimenate.",
+        "solid": "Gerai įsimenate trumpas sekas; ilgesnės pradeda slysti iš atminties.",
+        "grow": "Kelių elementų išlaikymas vienu metu jums šiuo metu yra iššūkis, tačiau tai labai lengvai lavinamas įgūdis.",
+        "tip1": "Kasdien kelias minutes žaisk „N-back“ žaidimą.",
+        "tip2": "Grupuok skaitmenis (pvz., 43 82 76), užuot įsiminęs juos po vieną."
+      },
+      "attention": {
+        "about": "Detalių pastebėjimas ir tikslus skaičiavimas, kai dėmesį blaško daug panašių objektų.",
+        "strength": "Puikiai susikaupi ties detalėmis ir tavęs beveik neįmanoma išblaškyti.",
+        "solid": "Pastebi daugumą detalių, tačiau sudėtingi vaizdai kartais kainuoja tašką.",
+        "grow": "Tavo dėmesys susilpnėja atliekant sudėtingas, apkrautas užduotis. Sistemingas darbas padeda pasiekti geresnių rezultatų.",
+        "tip1": "Žaisk „Schulte“ lentelę: ji lavina tolygų ir fokusuotą žvilgsnį.",
+        "tip2": "Skaičiuodamas laikykis nustatytos tvarkos (iš kairės į dešinę, eilutė po eilutės), užuot šokinėjęs per objektus."
+      },
+      "speed": {
+        "about": "Vizualinio apdorojimo greitis: gebėjimas greitai atpažinti figūras ir skaičius margame fone.",
+        "strength": "Greitai atpažįsti figūras ir skaičius net ir sudėtinguose vaizduose.",
+        "solid": "Daugumą figūrų atpažįsti įprastu tempu.",
+        "grow": "Figūrų atpažinimas marguose vaizduose užtrunka ilgiau. (Kai kuriose užduotyse naudojami spalvoti taškai, todėl spalvų suvokimas gali turėti įtakos rezultatui.)",
+        "tip1": "Trumpi, riboto laiko vizualiniai galvosūkiai lavina žvilgsnio greitį.",
+        "tip2": "Atlik testus pailsėjęs: nuovargis labiausiai veikia greičio rodiklius."
+      },
+      "flexibility": {
+        "about": "Dėsningumų paieška figūrose ir matricose bei gebėjimas persijungti tarp skirtingų taisyklių.",
+        "strength": "Matai, kaip figūros kinta eilutėse ir stulpeliuose, ir greitai prisitaikai prie naujų taisyklių.",
+        "solid": "Išsprendi daugumą užduočių su dėsningumais, tačiau dviejų taisyklių deriniai yra sunkesni.",
+        "grow": "Dėsningumai su daugiau nei viena taisykle tau sekasi sunkiausiai. Padeda atskiras eilučių ir stulpelių tikrinimas.",
+        "tip1": "Spręsdamas matricų galvosūkius, pirmiausia rask eilučių, o tada stulpelių taisyklę.",
+        "tip2": "Išbandyk galvosūkius su neįprastomis taisyklėmis: įvairovė lavina mąstymo lankstumą."
+      }
+    },
+    "read": {
+      "title": "Kaip suprasti savo rezultatą",
+      "p1": "Tavo IQ tipo rezultatas lygina tavo atsakymus su referencinės grupės rezultatais. Skalė sudaryta taip, kad vidurkis yra 100, o standartinis nuokrypis – 15.",
+      "p2": "Procentilė rodo referencinės grupės žmonių dalį, kurie surinko mažiau taškų nei tu. 75 procentilė reiškia, kad surinkai daugiau taškų nei maždaug 75 iš 100 žmonių.",
+      "p3": "Kiekvienas trumpas testas turi paklaidos ribą. Miego trūkumas, stresas, blaškymasis ir tavo įrenginys gali pakeisti rezultatą keliais taškais, todėl vienas rezultatas yra tik apytikris įvertinimas, o ne galutinis faktas.",
+      "bands": "Rezultatų intervalai"
+    },
+    "disclaimer": {
+      "title": "Svarbu",
+      "text": "Ši ataskaita skirta tik edukaciniais tikslais ir savęs pažinimui. Tai nėra medicininis, psichologinis ar diagnostinis vertinimas ir negali būti naudojamas priimant klinikinius, švietimo ar įdarbinimo sprendimus."
+    }
+  }
+}

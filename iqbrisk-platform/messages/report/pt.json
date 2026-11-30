@@ -1,0 +1,114 @@
+{
+  "report": {
+    "title": "Relatório Cognitivo",
+    "preparedFor": "Preparado para",
+    "date": "Data do teste",
+    "id": "ID do certificado",
+    "page": "Página {current} de {total}",
+    "summary": {
+      "title": "O seu resultado num relance",
+      "score": "Pontuação estilo QI",
+      "percentile": "Obteve uma pontuação superior a cerca de {percentile}% das pessoas no grupo de referência.",
+      "above": "{points} pontos acima da média de 100",
+      "below": "{points} pontos abaixo da média de 100",
+      "average": "Exatamente na média de 100"
+    },
+    "bands": {
+      "b1": {
+        "label": "Abaixo da média",
+        "text": "A sua pontuação está abaixo da média. Testes online curtos são sensíveis ao cansaço, distrações e tipos de perguntas desconhecidos, por isso encare-o como um ponto de partida: a prática focada traz frequentemente ganhos claros."
+      },
+      "b2": {
+        "label": "Média inferior",
+        "text": "A sua pontuação está dentro da média geral, ligeiramente abaixo do ponto médio. A maioria das pessoas pontua nesta faixa, e a prática direcionada nas suas áreas mais fracas pode fazê-lo subir notavelmente."
+      },
+      "b3": {
+        "label": "Média superior",
+        "text": "A sua pontuação está dentro da média geral, no ponto médio ou acima. Lida com a maioria das tarefas de raciocínio diárias com facilidade e tem uma base sólida sobre a qual construir."
+      },
+      "b4": {
+        "label": "Acima da média",
+        "text": "A sua pontuação está claramente acima da média. Reconhece padrões e resolve problemas desconhecidos mais rapidamente do que a maioria das pessoas."
+      },
+      "b5": {
+        "label": "Muito alto",
+        "text": "A sua pontuação está na faixa muito alta, alcançada apenas por uma pequena percentagem de participantes. Combina um reconhecimento rápido de padrões com um raciocínio forte."
+      }
+    },
+    "curve": {
+      "title": "Onde se situa",
+      "you": "Você",
+      "caption": "As pontuações estilo QI seguem uma curva de sino com uma média de 100. Cerca de dois terços das pessoas pontuam entre 85 e 115."
+    },
+    "profile": {
+      "title": "O seu perfil cognitivo",
+      "intro": "As suas respostas foram agrupadas em cinco áreas de pensamento. Cada área é pontuada de 35 a 99.",
+      "strengths": "As suas áreas mais fortes",
+      "focus": "Mais margem para crescer"
+    },
+    "levels": {
+      "strength": "A sua força",
+      "solid": "Sólido",
+      "grow": "Margem para crescer"
+    },
+    "details": {
+      "title": "Área por área",
+      "about": "O que mede",
+      "result": "O que significa o seu resultado",
+      "tips": "Como treinar"
+    },
+    "domain": {
+      "reasoning": {
+        "about": "Resolver problemas passo a passo: sequências numéricas, puzzles de lógica e leitura atenta.",
+        "strength": "Deteta rapidamente a regra por trás de um problema e raramente cai em perguntas armadilhadas.",
+        "solid": "Resolve a maioria dos problemas de lógica de forma fiável; os mais difíceis de vários passos levam mais tempo.",
+        "grow": "Os problemas de vários passos são onde perde mais pontos. Abrandar e verificar cada passo ajuda.",
+        "tip1": "Resolva um puzzle de sequência numérica ou lógica por dia e diga a regra em voz alta.",
+        "tip2": "Antes de responder, releia a pergunta uma vez: muitos erros vêm de uma leitura superficial."
+      },
+      "memory": {
+        "about": "Manter informação na mente por um curto período: dígitos, palavras e formas por ordem.",
+        "strength": "Mantém vários itens em mente de uma vez e recorda-os com precisão.",
+        "solid": "Lembra-se bem de sequências curtas; as mais longas começam a escapar.",
+        "grow": "Manter vários itens de uma vez é um desafio para si neste momento, e isto é muito treinável.",
+        "tip1": "Joga o jogo N-back durante alguns minutos todos os dias.",
+        "tip2": "Agrupa os dígitos em blocos (por exemplo, 43 82 76) em vez de os memorizares um a um."
+      },
+      "attention": {
+        "about": "Notar detalhes e contar com precisão quando muitas coisas semelhantes competem pela tua atenção.",
+        "strength": "Manténs o foco nos detalhes e é difícil distrair-te.",
+        "solid": "Detetas a maioria dos detalhes, mas imagens complexas por vezes custam-te um ponto.",
+        "grow": "Tarefas complexas e desorganizadas são onde o teu foco diminui. Trabalhar de forma sistemática faz uma grande diferença.",
+        "tip1": "Joga a tabela de Schulte: treina a leitura visual constante e focada.",
+        "tip2": "Ao contar, segue uma ordem fixa (da esquerda para a direita, linha a linha) em vez de saltares de um lado para o outro."
+      },
+      "speed": {
+        "about": "Velocidade de processamento visual: identificar figuras e números rapidamente num fundo complexo.",
+        "strength": "Identificas formas e números rapidamente, mesmo em imagens complexas.",
+        "solid": "Reconheces a maioria das figuras a um ritmo normal.",
+        "grow": "Identificar figuras em imagens complexas demora-te mais tempo. (Algumas destas tarefas usam pontos coloridos, pelo que a visão das cores pode afetar esta pontuação.)",
+        "tip1": "Puzzles visuais curtos e cronometrados aguçam a tua velocidade de leitura visual.",
+        "tip2": "Faz os testes quando estiveres descansado: a velocidade é a área mais afetada pelo cansaço."
+      },
+      "flexibility": {
+        "about": "Encontrar o padrão em formas e matrizes, e alternar entre diferentes regras.",
+        "strength": "Percebes como as formas mudam nas linhas e colunas e adaptas-te rapidamente a novas regras.",
+        "solid": "Resolves a maioria das tarefas de padrões; combinações de duas regras são mais difíceis.",
+        "grow": "Padrões com mais do que uma regra são onde tens mais dificuldade. Verificar as linhas e colunas separadamente ajuda.",
+        "tip1": "Para puzzles de matrizes, encontra primeiro a regra das linhas e depois a das colunas.",
+        "tip2": "Experimenta puzzles com regras desconhecidas: a variedade treina o pensamento flexível."
+      }
+    },
+    "read": {
+      "title": "Como ler a tua pontuação",
+      "p1": "A tua pontuação ao estilo QI compara as tuas respostas com as de um grupo de referência. A escala está definida de modo a que a média seja 100 e o desvio padrão seja 15.",
+      "p2": "O percentil mostra a percentagem de pessoas no grupo de referência que obteve uma pontuação inferior à tua. Um percentil de 75 significa que tiveste uma pontuação superior a cerca de 75 em cada 100 pessoas.",
+      "p3": "Cada teste curto tem uma margem de erro. O sono, o stress, as distrações e o teu dispositivo podem alterar o teu resultado em vários pontos, pelo que uma pontuação única é uma estimativa, não um facto absoluto.",
+      "bands": "Intervalos de pontuação"
+    },
+    "disclaimer": {
+      "title": "Importante",
+      "text": "Este relatório destina-se apenas a fins educativos e de autoconhecimento. Não é uma avaliação médica, psicológica ou de diagnóstico e não deve ser utilizado para decisões clínicas, educativas ou profissionais."
+    }
+  }
+}

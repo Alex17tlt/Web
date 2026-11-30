@@ -1,0 +1,21 @@
+{
+  "loginCode": {
+    "title": "Patikrink savo el. paštą",
+    "existing": "Šis testas arba el. pašto adresas jau susietas su IQBrisk naryste. Prisijunk žemiau, kad pamatytum savo rezultatus.",
+    "subtitle": "Jei paskyra su {email} egzistuoja, išsiuntėme tau 6 skaitmenų kodą ir prisijungimo nuorodą. Įvesk kodą žemiau arba paspausk nuorodą el. laiške.",
+    "codeLabel": "6 skaitmenų kodas",
+    "submit": "Prisijungti",
+    "invalid": "Kodas neteisingas arba pasibaigęs jo galiojimas. Patikrink naujausią el. laišką arba paprašyk naujo kodo.",
+    "resent": "Išsiuntėme tau naują kodą.",
+    "resend": "Siųsti naują kodą",
+    "changeEmail": "Naudoti kitą el. paštą",
+    "email": {
+      "subject": "{code} yra tavo IQBrisk prisijungimo kodas",
+      "intro": "Naudok šį kodą prisijungimui prie IQBrisk:",
+      "codeNote": "Kodo galiojimas baigiasi po {minutes} min. Niekam jo nerodyk.",
+      "linkIntro": "Arba prisijunk vienu paspaudimu. Ši nuoroda galioja 1 valandą:",
+      "cta": "Prisijungti",
+      "ignore": "Jei neprašei šio laiško, gali jį saugiai ignoruoti."
+    }
+  }
+}

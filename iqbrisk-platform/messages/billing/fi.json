@@ -1,0 +1,37 @@
+{
+  "billing": {
+    "alreadyMember": "Olet jo IQBrisk-jäsen, joten uutta maksua ei veloitettu. Tässä tuloksesi.",
+    "pastDue": "Viimeisin maksusi ei mennyt läpi. Yritämme uudelleen automaattisesti, ja säilytät käyttöoikeutesi sillä välin. Päivitä korttisi, jotta et menetä pääsyä palveluun.",
+    "updateCard": "Päivitä maksukortti",
+    "cardError": "Kortin päivityssivun avaaminen epäonnistui. Yritä uudelleen tai ota meihin yhteyttä osoitteessa {email}.",
+    "checkoutTerms": "Tänään maksat vain kokeilujakson hinnan. {days} päivän kuluttua jäsenyytesi uusiutuu automaattisesti yllä näkyvään kuukausihintaan, kunnes peruutat sen. Voit peruuttaa tilauksen milloin tahansa tililtäsi.",
+    "email": {
+      "trialReminder": {
+        "subject": "IQBrisk-kokeilujaksosi päättyy {date}",
+        "intro": "Muistutus: IQBrisk-kokeilujaksosi päättyy pian.",
+        "chargeDate": "Ensimmäinen kuukausimaksu",
+        "amount": "Summa",
+        "body": "{date} jäsenyytesi jatkuu automaattisesti ja sinulta veloitetaan {price}. Tämän jälkeen {price} veloitetaan joka kuukausi, kunnes peruutat tilauksen.",
+        "manage": "Hallinnoi jäsenyyttäni",
+        "cancelNote": "Etkö halua jatkaa? Peruuta ennen {date}, niin sinua ei veloiteta:",
+        "cancelLink": "Peruuta tilaukseni"
+      },
+      "renewal": {
+        "subject": "IQBrisk-maksukuittisi",
+        "intro": "Kiitos! IQBrisk-jäsenyytesi on uusittu.",
+        "item": "IQBrisk-jäsenyys (1 kuukausi)",
+        "amount": "Maksettu summa",
+        "date": "Päivämäärä",
+        "invoice": "Laskun numero",
+        "viewInvoice": "Näytä lasku",
+        "next": "Seuraava uusimispäiväsi on {date}. Voit peruuttaa tilauksen milloin tahansa tililtäsi."
+      },
+      "failed": {
+        "subject": "Toimenpide vaaditaan: IQBrisk-maksu epäonnistui",
+        "intro": "Emme voineet veloittaa {amount} IQBrisk-jäsenyydestäsi.",
+        "body": "Yritämme veloitusta automaattisesti lähipäivinä, ja säilytät täyden käyttöoikeuden sillä välin. Päivitä maksukorttisi, jotta et menetä käyttöoikeutta.",
+        "cta": "Päivitä maksukortti"
+      }
+    }
+  }
+}

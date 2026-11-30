@@ -1,0 +1,119 @@
+{
+  "ui": {
+    "tag": "Pensamento espacial · 14 minutos",
+    "title": "Teste de <em>pensamento</em> espacial",
+    "sub": "Rode objetos mentalmente, dobre cubos e papel, e visualize estruturas de outros ângulos. Obtenha a sua pontuação espacial e um perfil em quatro competências.",
+    "questions": "perguntas",
+    "minutes": "minutos",
+    "areas": "áreas de competência",
+    "start": "Iniciar o teste",
+    "rules": [
+      "As perguntas tornam-se mais difíceis à medida que avança.",
+      "Resolva mentalmente, sem modelos de papel.",
+      "Pode saltar uma pergunta, mas não pode voltar atrás.",
+      "Quando o tempo esgota, o teste termina."
+    ],
+    "disclaimer": "A sua pontuação espacial mostra a percentagem de pontos obtidos, sendo que as perguntas mais difíceis valem mais. É uma medida de treino, não uma avaliação clínica ou normalizada.",
+    "domains": {
+      "rot": "Rotação mental",
+      "net": "Dobragem de cubos",
+      "paper": "Dobragem de papel",
+      "view": "Perspetivas"
+    },
+    "tips": {
+      "rot": "Para melhorar a rotação mental, escolha uma parte distinta do objeto e siga apenas essa parte enquanto ele roda.",
+      "net": "Para redes de cubos, encontre primeiro os pares de faces opostas: estão separadas por um quadrado numa linha reta e nunca podem ser vistas juntas.",
+      "paper": "Para a dobragem de papel, desdobre um passo de cada vez e espelhe os furos através da última dobra primeiro.",
+      "view": "Para perspetivas, imagine-se onde a seta começa e conte apenas a coluna mais alta em cada linha."
+    },
+    "skip": "Saltar",
+    "next": "Seguinte",
+    "finish": "Ver o meu resultado",
+    "timeout": "O tempo esgotou-se. Aqui está o seu resultado para as perguntas que respondeu.",
+    "yourScore": "A sua pontuação espacial",
+    "levels": [
+      {
+        "label": "Excecional",
+        "text": "Roda, dobra e muda de perspetiva com facilidade."
+      },
+      {
+        "label": "Forte",
+        "text": "As suas competências espaciais estão bem acima do básico. As rotações mais difíceis são o seu próximo passo."
+      },
+      {
+        "label": "Sólido",
+        "text": "Lida com a maioria das tarefas. A prática regular com rotações e redes fará com que evolua rapidamente."
+      },
+      {
+        "label": "Em desenvolvimento",
+        "text": "O pensamento espacial melhora rapidamente com a prática. Comece pelas tarefas de perspetiva e papel."
+      }
+    ],
+    "correct": "Respostas corretas",
+    "time": "Tempo",
+    "strongest": "Competência mais forte",
+    "profile": "O seu perfil",
+    "review": "Rever as respostas",
+    "answer": "Resposta",
+    "skipped": "saltada",
+    "again": "Repetir"
+  },
+  "q": [
+    {
+      "q": "A seta verde mostra de onde está a olhar. Qual das opções é a vista desse lado?",
+      "why": "Desse lado, vê a coluna mais alta em cada linha de cubos. Lendo da esquerda para a direita, as alturas são 1, 1, 2."
+    },
+    {
+      "q": "O papel é dobrado como mostrado, depois é feito um furo através de todas as camadas. Como fica quando desdobrado?",
+      "why": "Desdobrar espelha cada furo através de cada linha de dobra, pelo que o papel acaba com 2 furos colocados simetricamente em relação às dobras."
+    },
+    {
+      "q": "Qual das opções é o mesmo objeto que o apresentado, apenas rodado no espaço?",
+      "why": "Esta opção é o mesmo objeto rodado. As outras três são imagens espelhadas: nenhuma rotação as pode transformar no original."
+    },
+    {
+      "q": "Que cubo pode ser formado a partir desta planificação?",
+      "why": "Quando a planificação é dobrada, o anel pode ficar no topo com a face violeta à esquerda e o ponto à direita. O anel e a face cor-de-rosa são faces opostas, por isso nunca são visíveis em simultâneo; as outras opções incorretas mostram as faces certas numa ordem espelhada."
+    },
+    {
+      "q": "A seta verde mostra de onde estás a olhar. Qual das opções é a vista desse lado?",
+      "why": "Desse lado, vês a coluna mais alta em cada linha de cubos. Lendo da esquerda para a direita, as alturas são 3, 2, 1."
+    },
+    {
+      "q": "O papel é dobrado como mostrado e, em seguida, é feito um furo através de todas as camadas. Como fica quando desdobrado?",
+      "why": "Desdobrar reflete cada furo através de cada linha de dobra, pelo que o papel acaba com 4 furos colocados simetricamente em relação às dobras."
+    },
+    {
+      "q": "Qual das opções é o mesmo objeto que o apresentado, apenas rodado no espaço?",
+      "why": "Esta opção é o mesmo objeto rodado. As outras três são imagens espelhadas: nenhuma rotação as pode transformar no original."
+    },
+    {
+      "q": "Que cubo pode ser formado a partir desta planificação?",
+      "why": "Quando a planificação é dobrada, a face cor-de-rosa pode ficar no topo com os quatro pontos à esquerda e a face violeta à direita. A face cor-de-rosa e o ponto são faces opostas, por isso nunca são visíveis em simultâneo; as outras opções incorretas mostram as faces certas numa ordem espelhada."
+    },
+    {
+      "q": "A seta verde mostra de onde estás a olhar. Qual das opções é a vista desse lado?",
+      "why": "Desse lado, vês a coluna mais alta em cada linha de cubos. Lendo da esquerda para a direita, as alturas são 2, 2, 3."
+    },
+    {
+      "q": "Qual das opções é o mesmo objeto que o apresentado, apenas rodado no espaço?",
+      "why": "Esta opção é o mesmo objeto rodado. As outras três são imagens espelhadas: nenhuma rotação as pode transformar no original."
+    },
+    {
+      "q": "Que cubo pode ser formado a partir desta planificação?",
+      "why": "Quando a planificação é dobrada, a face menta pode ficar no topo com a face cor-de-rosa à esquerda e o anel à direita. O anel e os quatro pontos são faces opostas, por isso nunca são visíveis em simultâneo; as outras opções incorretas mostram as faces certas numa ordem espelhada."
+    },
+    {
+      "q": "O papel é dobrado como mostrado e, em seguida, é feito um furo através de todas as camadas. Como fica quando desdobrado?",
+      "why": "Desdobrar reflete cada furo através de cada linha de dobra, pelo que o papel acaba com 8 furos colocados simetricamente em relação às dobras."
+    },
+    {
+      "q": "Qual das opções é o mesmo objeto que o apresentado, apenas rodado no espaço?",
+      "why": "Esta opção é o mesmo objeto rodado. As outras três são imagens espelhadas: nenhuma rotação as pode transformar no original."
+    },
+    {
+      "q": "Que cubo pode ser formado a partir desta planificação?",
+      "why": "Quando a planificação é dobrada, a face violeta pode ficar no topo com os quatro pontos à esquerda e o anel à direita. A face cor-de-rosa e o anel são faces opostas, por isso nunca são visíveis em simultâneo; as outras opções incorretas mostram as faces certas numa ordem espelhada."
+    }
+  ]
+}

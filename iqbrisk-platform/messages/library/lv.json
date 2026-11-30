@@ -1,0 +1,71 @@
+{
+  "games": {
+    "title": "Prāta spēles",
+    "subtitle": "Īsi ikdienas vingrinājumi koncentrēšanās spējām un atmiņai. Tavi labākie rezultāti tiek saglabāti.",
+    "play": "Spēlēt",
+    "back": "Visas spēles",
+    "best": "Labākais: {score}",
+    "noBest": "Vēl nav spēlēts",
+    "start": "Sākt",
+    "again": "Spēlēt vēlreiz",
+    "level": "Līmenis",
+    "time": "Laiks",
+    "mistakes": "Kļūdas",
+    "newBest": "Jauns personīgais rekords!",
+    "yourBest": "Personīgais rekords: {score}",
+    "recent": "Nesenie rezultāti",
+    "noRecent": "Tavi rezultāti parādīsies šeit.",
+    "schulte": {
+      "name": "Šultes tabula",
+      "description": "Atrodi skaitļus pēc kārtas pēc iespējas ātrāk. Trenē koncentrēšanos un vizuālo uztveri.",
+      "instructions": "Spied uz skaitļiem no 1 līdz {max} augošā secībā. Centies skatīties uz režģa centru.",
+      "levelLabel": "{size} × {size}",
+      "next": "Atrast",
+      "done": "Pabeigts {time} laikā ar {mistakes, plural, =0 {nulli kļūdām} one {# kļūdu} few {# kļūdām} many {# kļūdām} other {# kļūdām}}."
+    },
+    "nback": {
+      "name": "N-back",
+      "description": "Iegaumē burtus, kamēr tie parādās. Trenē darba atmiņu.",
+      "instructions": "Burti parādās pa vienam. Nospied „Sakrīt” (vai atstarpes taustiņu), kad burts ir tāds pats kā {n, plural, one {iepriekšējais} other {tas, kas bija pirms # soļiem}}.",
+      "levelLabel": "{n}-back",
+      "match": "Sakrīt",
+      "trial": "Burts {current} no {total}",
+      "done": "Precizitāte {accuracy}: {hits} trāpījumi, {misses} garām, {falseAlarms} viltus trauksmes."
+    }
+  },
+  "courses": {
+    "title": "Kursi",
+    "subtitle": "Īsas, praktiskas nodarbības, lai izprastu un trenētu savu domāšanu.",
+    "soon": "Mūsu pirmie kursi tiek sagatavoti un drīz parādīsies šeit.",
+    "cta": "Tikmēr trenējies ar prāta spēlēm",
+    "open": "Atvērt",
+    "lessons": "{n, plural, one {# nodarbība} few {# nodarbības} many {# nodarbību} other {# nodarbību}}",
+    "beyondIq": {
+      "name": "Pāri IQ: Tavs domāšanas profils",
+      "description": "Septiņas nodarbības par to, kā tu domā: personība, emocijas, spriešana un lēmumi. Tavs profils tiks izveidots pēdējā nodarbībā."
+    },
+    "sharpMind": {
+      "name": "Asa prāta pamati",
+      "description": "Sešas praktiskas atmiņas, loģikas un koncentrēšanās treniņu nodarbības ar vingrinājumu katrā no tām."
+    }
+  },
+  "tests": {
+    "title": "Testi",
+    "subtitle": "Vairāk testu, lai izpētītu dažādas tavas domāšanas šķautnes.",
+    "open": "Atvērt",
+    "meta": "{questions} jautājumi · {minutes} min",
+    "quickIq": {
+      "name": "Ātrais IQ tests",
+      "description": "Piecpadsmit jautājumi par likumsakarībām, loģiku, skaitļiem, vārdiem un formām. Īss novērtējums par tavu līmeni un stiprajām pusēm."
+    },
+    "spatial": {
+      "name": "Telpiskās domāšanas tests",
+      "description": "Pagriez objektus savā prātā, saloki kubus un papīru, un iztēlojies struktūras no citas puses."
+    }
+  },
+  "legal": {
+    "terms": "Lietošanas noteikumi",
+    "privacy": "Privātuma politika",
+    "refund": "Naudas atmaksas politika"
+  }
+}

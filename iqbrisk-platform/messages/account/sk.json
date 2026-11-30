@@ -1,0 +1,42 @@
+{
+  "account": {
+    "title": "Účet",
+    "subtitle": "Spravuj svoj profil, jazyk a členstvo.",
+    "saved": "Zmeny boli uložené.",
+    "errorUsername": "Používateľské meno musí mať 2 – 24 znakov: písmená, čísla, medzery, bodky, pomlčky alebo podčiarkovníky.",
+    "profile": {
+      "title": "Profil",
+      "avatar": "Vyber si ikonu",
+      "username": "Používateľské meno",
+      "save": "Uložiť profil"
+    },
+    "email": {
+      "title": "E-mailová adresa",
+      "hint": "Toto je e-mail, ktorý si použil pri platbe. Ak ho chceš zmeniť, kontaktuj podporu."
+    },
+    "language": {
+      "title": "Jazyk",
+      "save": "Uložiť"
+    },
+    "membership": {
+      "title": "Členstvo",
+      "plan": "Členstvo v IQBrisk",
+      "price": "{price} / mesiac",
+      "status": {
+        "trialing": "Skúšobná verzia",
+        "active": "Aktívne",
+        "canceling": "Zrušené",
+        "canceled": "Ukončené",
+        "past_due": "Problém s platbou"
+      },
+      "trialEnds": "Tvoja skúšobná verzia končí {date}. Potom sa tvoje členstvo obnoví za {price} mesačne.",
+      "renews": "Ďalšie obnovenie {date}.",
+      "accessUntil": "Prístup máš do {date}. Už ti nebudeme nič účtovať."
+    },
+    "support": {
+      "title": "Podpora",
+      "body": "Máš otázky k výsledkom, fakturácii alebo prístupu? Radi ti pomôžeme.",
+      "cta": "E-mailová podpora"
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "games": {
+    "title": "Mozgové hry",
+    "subtitle": "Krátke denné cvičenia na sústredenie a pamäť. Tvoje najlepšie výsledky sa ukladajú.",
+    "play": "Hrať",
+    "back": "Všetky hry",
+    "best": "Najlepšie: {score}",
+    "noBest": "Zatiaľ nehrané",
+    "start": "Štart",
+    "again": "Hrať znova",
+    "level": "Úroveň",
+    "time": "Čas",
+    "mistakes": "Chyby",
+    "newBest": "Nový osobný rekord!",
+    "yourBest": "Osobný rekord: {score}",
+    "recent": "Nedávne výsledky",
+    "noRecent": "Tvoje výsledky sa zobrazia tu.",
+    "schulte": {
+      "name": "Schulteho tabuľka",
+      "description": "Nájdi čísla v poradí tak rýchlo, ako vieš. Trénuje sústredenie a vizuálne skenovanie.",
+      "instructions": "Ťukaj na čísla od 1 do {max} v poradí. Snaž sa udržať zrak v strede mriežky.",
+      "levelLabel": "{size} × {size}",
+      "next": "Nájdi",
+      "done": "Hotovo za {time} s {mistakes, plural, =0 {žiadnou chybou} one {# chybou} few {# chybami} many {# chybami} other {# chybami}}."
+    },
+    "nback": {
+      "name": "N-back",
+      "description": "Pamätaj si písmená, ako sa objavujú. Trénuje pracovnú pamäť.",
+      "instructions": "Písmená sa objavujú jedno po druhom. Stlač „Zhoda“ (alebo medzerník), keď je písmeno rovnaké ako {n, plural, one {to predchádzajúce} other {to spred # krokov}}.",
+      "levelLabel": "{n}-back",
+      "match": "Zhoda",
+      "trial": "Písmeno {current} z {total}",
+      "done": "Presnosť {accuracy}: {hits} zásahov, {misses} vynechaných, {falseAlarms} falošných poplachov."
+    }
+  },
+  "courses": {
+    "title": "Kurzy",
+    "subtitle": "Krátke, praktické lekcie na pochopenie a tréning tvojho myslenia.",
+    "soon": "Naše prvé kurzy sa pripravujú a čoskoro sa tu objavia.",
+    "cta": "Medzitým trénuj s mozgovými hrami",
+    "open": "Otvoriť",
+    "lessons": "{n, plural, one {# lekcia} few {# lekcie} many {# lekcií} other {# lekcií}}",
+    "beyondIq": {
+      "name": "Za hranicami IQ: Tvoj profil myslenia",
+      "description": "Sedem lekcií o tom, ako myslíš: osobnosť, emócie, úsudok a rozhodovanie. Tvoj profil sa skompletizuje v poslednej lekcii."
+    },
+    "sharpMind": {
+      "name": "Základy bystrej mysle",
+      "description": "Šesť lekcií praktického tréningu pamäti, logiky a sústredenia, s cvičením v každej lekcii."
+    }
+  },
+  "tests": {
+    "title": "Testy",
+    "subtitle": "Ďalšie testy na preskúmanie rôznych stránok tvojho myslenia.",
+    "open": "Otvoriť",
+    "meta": "{questions} otázok · {minutes} min",
+    "quickIq": {
+      "name": "Rýchly IQ test",
+      "description": "Pätnásť otázok na vzorce, logiku, čísla, slová a tvary. Krátky odhad tvojej úrovne a oblastí, v ktorých si najsilnejší."
+    },
+    "spatial": {
+      "name": "Test priestorového myslenia",
+      "description": "Otáčaj objekty v mysli, skladaj kocky a papier a predstav si štruktúry z inej strany."
+    }
+  },
+  "legal": {
+    "terms": "Podmienky používania",
+    "privacy": "Zásady ochrany osobných údajov",
+    "refund": "Pravidlá vrátenia peňazí"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "billing": {
+    "alreadyMember": "Du er allerede IQBrisk-medlem, så ingen ny betaling ble utført. Her er resultatene dine.",
+    "pastDue": "Den siste betalingen din gikk ikke gjennom. Vi prøver igjen automatisk, og du beholder tilgangen din i mellomtiden. Vennligst oppdater kortet ditt for å unngå å miste tilgangen.",
+    "updateCard": "Oppdater betalingskort",
+    "cardError": "Vi kunne ikke åpne siden for kortoppdatering. Vennligst prøv igjen eller kontakt oss på {email}.",
+    "checkoutTerms": "I dag betaler du kun prøveperiodeprisen. Etter {days} dager fornyes medlemskapet ditt automatisk til månedsprisen vist ovenfor, helt til du sier opp. Du kan si opp når som helst på kontoen din.",
+    "email": {
+      "trialReminder": {
+        "subject": "Din IQBrisk-prøveperiode utløper {date}",
+        "intro": "En rask påminnelse: Din IQBrisk-prøveperiode utløper snart.",
+        "chargeDate": "Første månedsbetaling",
+        "amount": "Beløp",
+        "body": "Den {date} fortsetter medlemskapet ditt automatisk, og du blir belastet {price}. Etter det belastes {price} hver måned helt til du sier opp.",
+        "manage": "Administrer medlemskapet mitt",
+        "cancelNote": "Vil du ikke fortsette? Si opp før {date}, så blir du ikke belastet:",
+        "cancelLink": "Si opp abonnementet mitt"
+      },
+      "renewal": {
+        "subject": "Din IQBrisk-betalingskvittering",
+        "intro": "Takk! Ditt IQBrisk-medlemskap er fornyet.",
+        "item": "IQBrisk-medlemskap (1 måned)",
+        "amount": "Betalt beløp",
+        "date": "Dato",
+        "invoice": "Fakturanummer",
+        "viewInvoice": "Se faktura",
+        "next": "Din neste fornyelse er {date}. Du kan si opp når som helst på kontoen din."
+      },
+      "failed": {
+        "subject": "Handling kreves: Din IQBrisk-betaling feilet",
+        "intro": "Vi kunne ikke belaste {amount} for ditt IQBrisk-medlemskap.",
+        "body": "Vi prøver igjen automatisk i løpet av de neste dagene, og du beholder full tilgang i mellomtiden. For å unngå å miste tilgangen, vennligst oppdater betalingskortet ditt.",
+        "cta": "Oppdater betalingskort"
+      }
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "certificate": {
+    "pdf": {
+      "title": "Certifikát",
+      "subtitle": "Kognitívne hodnotenie",
+      "certifies": "Týmto potvrdzujeme, že",
+      "completed": "absolvoval(a) kognitívne hodnotenie IQBrisk a dosiahol(-la) skóre typu IQ",
+      "percentile": "Odhadovaný percentil: {percentile}",
+      "date": "Dátum",
+      "id": "ID certifikátu",
+      "verify": "Overiť na"
+    },
+    "page": {
+      "eyebrow": "Certifikát",
+      "title": "Váš certifikát",
+      "subtitle": "Stiahnite si certifikát vo formáte PDF alebo zdieľajte svoj overený výsledok.",
+      "download": "Stiahnuť PDF",
+      "viewPublic": "Zobraziť verejnú stránku",
+      "nameHint": "Meno na certifikáte: {name}.",
+      "editName": "Zmeňte si ho vo svojom účte"
+    },
+    "verify": {
+      "verified": "Overený certifikát",
+      "body": "Absolvoval(a) kognitívne hodnotenie IQBrisk dňa {date}.",
+      "score": "Skóre typu IQ",
+      "percentile": "Odhadovaný percentil: {percentile}",
+      "id": "ID certifikátu: {code}",
+      "notFound": "Certifikát sa nenašiel",
+      "notFoundBody": "Nepodarilo sa nám nájsť certifikát s týmto ID. Skontrolujte, či ste ho zadali správne.",
+      "cta": "Absolvovať test IQBrisk",
+      "metaTitle": "{name} dosiahol(-la) v teste IQBrisk skóre {iq}"
+    },
+    "og": {
+      "verified": "Overený výsledok",
+      "scored": "má skóre typu IQ",
+      "percentile": "Odhadovaný percentil: {percentile}"
+    },
+    "account": {
+      "title": "Meno na certifikáte",
+      "hint": "Voliteľné. Zobrazí sa na certifikáte a jeho verejnej overovacej stránke. Ak pole necháte prázdne, použije sa vaše používateľské meno.",
+      "placeholder": "napr. Anna Müller",
+      "error": "Meno na certifikáte musí mať 2 – 60 znakov: písmená, medzery, bodky, apostrofy alebo pomlčky."
+    }
+  }
+}

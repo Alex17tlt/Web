@@ -1,61 +1,9 @@
 import { and, count, eq, gte, isNotNull, lt } from "drizzle-orm";
 import { db } from "@/db";
 import { funnelEvents } from "@/db/schema";
-import quizFile from "../../content/quiz.json";
+import { getFlowSteps, getQuizFlows, SCREEN_LABELS } from "./quiz-flows";
 
-const SCREEN_LABELS: Record<string, string> = {
-  mword: "Remember a word",
-  mnum1: "Remember numbers",
-  lk1: "Agreement",
-  mnum2: "Remember numbers (2)",
-  half: "Halfway",
-  lk2: "Agreement (2)",
-  mshp: "Remember shapes",
-  form: "Profile taking shape",
-  mnum3: "Remember numbers (3)",
-  almost: "Almost there",
-  lk3: "Agreement (3)",
-  lk4: "Agreement (4)",
-  edu: "Education",
-  confirm: "Confirm answers",
-  email: "Email",
-  analyzing: "Analyzing",
-  offer: "Offer",
-  checkout: "Opened payment",
-  trial: "Bought the trial",
-  upsell: "Bought the upsell",
-  dashboard: "Logged into the dashboard",
-};
-
-/** Always after the quiz, even though they are not in content/quiz.json `order`. */
-const AFTER_QUIZ = ["analyzing", "email", "offer", "checkout", "trial", "upsell", "dashboard"];
-
-type QuizFile = { order?: string[]; questions?: { id: string }[] };
-const QUIZ_FILE = quizFile as QuizFile;
-
-/** Screen order from content/quiz.json, then the payment steps. */
-export const FUNNEL_STEPS: { id: string; label: string }[] = (() => {
-  const questions = new Set((QUIZ_FILE.questions ?? []).map((q) => q.id));
-  const seen = new Set<string>();
-  const steps: { id: string; label: string }[] = [];
-  let n = 0;
-  for (const id of QUIZ_FILE.order ?? []) {
-    if (seen.has(id)) continue;
-    seen.add(id);
-    if (questions.has(id)) {
-      n += 1;
-      steps.push({ id, label: `Question ${n}` });
-    } else {
-      steps.push({ id, label: SCREEN_LABELS[id] ?? id });
-    }
-  }
-  for (const id of AFTER_QUIZ) {
-    if (seen.has(id)) continue;
-    seen.add(id);
-    steps.push({ id, label: SCREEN_LABELS[id] ?? id });
-  }
-  return steps;
-})();
+export const FUNNEL_STEPS = getFlowSteps("default");
 
 const STEP = /^[a-z0-9_-]{1,40}$/;
 const SESSION = /^[A-Za-z0-9-]{8,80}$/;
@@ -78,11 +26,12 @@ const PAY_METHODS = [
   { id: "card", label: "Card" },
 ] as const;
 
-function stepCounts(since: Date | null, until: Date | null) {
+function stepCounts(since: Date | null, until: Date | null, flowId?: string | null) {
   const query = db.select({ step: funnelEvents.step, people: count() }).from(funnelEvents);
   const bounds = [
     since ? gte(funnelEvents.createdAt, since) : null,
     until ? lt(funnelEvents.createdAt, until) : null,
+    flowId && flowId !== "all" ? eq(funnelEvents.flow, flowId) : null,
   ].filter((bound) => bound !== null);
   const counts = (bounds.length ? query.where(and(...bounds)) : query).groupBy(funnelEvents.step).all();
   return new Map(counts.map((row) => [row.step, row.people]));
@@ -100,24 +49,40 @@ export function funnelStepOk(sessionId: string, step: string) {
   return funnelSessionOk(sessionId) && STEP.test(step);
 }
 
+function getSessionFlow(sessionId: string): string {
+  try {
+    const row = db
+      .select({ flow: funnelEvents.flow })
+      .from(funnelEvents)
+      .where(eq(funnelEvents.sessionId, sessionId))
+      .limit(1)
+      .all();
+    return row[0]?.flow ?? "default";
+  } catch {
+    return "default";
+  }
+}
+
 /** First time this browser reaches this step. Repeats are ignored, and existing rows are left as they are. */
-export function recordFunnelStep(sessionId: string, step: string) {
+export function recordFunnelStep(sessionId: string, step: string, flow?: string) {
   if (step === CHECKOUT_TIME_STEP) return;
+  const flowName = flow || getSessionFlow(sessionId);
   db.insert(funnelEvents)
-    .values({ id: crypto.randomUUID(), sessionId, step })
+    .values({ id: crypto.randomUUID(), sessionId, step, flow: flowName })
     .onConflictDoNothing({ target: [funnelEvents.sessionId, funnelEvents.step] })
     .run();
 }
 
 /** Latest time this browser kept the checkout form open. Replaces only the checkout_time row. */
-export function recordCheckoutTime(sessionId: string, seconds: number) {
+export function recordCheckoutTime(sessionId: string, seconds: number, flow?: string) {
   if (!Number.isInteger(seconds) || seconds < 0 || seconds > MAX_CHECKOUT_SECONDS) return;
   const now = new Date();
+  const flowName = flow || getSessionFlow(sessionId);
   db.insert(funnelEvents)
-    .values({ id: crypto.randomUUID(), sessionId, step: CHECKOUT_TIME_STEP, value: seconds, createdAt: now })
+    .values({ id: crypto.randomUUID(), sessionId, step: CHECKOUT_TIME_STEP, flow: flowName, value: seconds, createdAt: now })
     .onConflictDoUpdate({
       target: [funnelEvents.sessionId, funnelEvents.step],
-      set: { value: seconds, createdAt: now },
+      set: { value: seconds, flow: flowName, createdAt: now },
     })
     .run();
 }
@@ -130,17 +95,60 @@ export type FunnelRow = {
   continued: number | null;
 };
 
-/** Current quiz order only. A question taken out of `order` is not listed, even if older visits stored it. */
-export function funnelReport(since: Date | null, until: Date | null = null): FunnelRow[] {
-  const byStep = stepCounts(since, until);
-  const baseline = FUNNEL_STEPS.length ? (byStep.get(FUNNEL_STEPS[0].id) ?? 0) : 0;
-  return FUNNEL_STEPS.map((step) => {
+/** Screen order for the selected flow (or default). */
+export function funnelReport(since: Date | null, until: Date | null = null, flowId?: string | null): FunnelRow[] {
+  const byStep = stepCounts(since, until, flowId);
+  const steps = getFlowSteps(flowId);
+  const baseline = steps.length ? (byStep.get(steps[0].id) ?? 0) : 0;
+  return steps.map((step) => {
     const people = byStep.get(step.id) ?? 0;
     return {
       id: step.id,
       label: step.label,
       people,
       continued: shareOf(people, baseline),
+    };
+  });
+}
+
+export type FlowComparisonRow = {
+  flowId: string;
+  name: string;
+  visitors: number;
+  completedQuiz: number;
+  emailLeads: number;
+  openedPayment: number;
+  boughtTrial: number;
+  boughtUpsell: number;
+  completionRate: number | null;
+  conversionRate: number | null;
+};
+
+/** Summary metrics comparison across all active test variants. */
+export function funnelComparisonReport(since: Date | null, until: Date | null = null): FlowComparisonRow[] {
+  const flows = getQuizFlows();
+  return Object.values(flows).map((flow) => {
+    const byStep = stepCounts(since, until, flow.id);
+    const steps = getFlowSteps(flow.id);
+    const firstStepId = steps.length ? steps[0].id : "";
+    const visitors = firstStepId ? (byStep.get(firstStepId) ?? 0) : 0;
+    const completedQuiz = byStep.get("analyzing") ?? 0;
+    const emailLeads = byStep.get("email") ?? 0;
+    const openedPayment = byStep.get("checkout") ?? 0;
+    const boughtTrial = byStep.get("trial") ?? 0;
+    const boughtUpsell = byStep.get("upsell") ?? 0;
+
+    return {
+      flowId: flow.id,
+      name: flow.name,
+      visitors,
+      completedQuiz,
+      emailLeads,
+      openedPayment,
+      boughtTrial,
+      boughtUpsell,
+      completionRate: shareOf(completedQuiz, visitors),
+      conversionRate: shareOf(boughtTrial, visitors),
     };
   });
 }
@@ -189,11 +197,12 @@ function medianSeconds(values: number[]): number | null {
 }
 
 /** Time on the checkout form. Older visits have none, so they stay out of these counts. */
-export function checkoutFormReport(since: Date | null, until: Date | null = null): CheckoutFormReport {
-  const byStep = stepCounts(since, until);
+export function checkoutFormReport(since: Date | null, until: Date | null = null, flowId?: string | null): CheckoutFormReport {
+  const byStep = stepCounts(since, until, flowId);
   const opened = byStep.get("checkout") ?? 0;
   const bounds = dateBounds(since, until);
-  const filters = [eq(funnelEvents.step, CHECKOUT_TIME_STEP), isNotNull(funnelEvents.value), ...bounds];
+  const flowFilter = flowId && flowId !== "all" ? [eq(funnelEvents.flow, flowId)] : [];
+  const filters = [eq(funnelEvents.step, CHECKOUT_TIME_STEP), isNotNull(funnelEvents.value), ...bounds, ...flowFilter];
   const durations = db
     .select({ value: funnelEvents.value })
     .from(funnelEvents)
@@ -216,11 +225,10 @@ export function checkoutFormReport(since: Date | null, until: Date | null = null
 }
 
 /** Clicks, the method Stripe charged, then refusals of the trial and the upsell. */
-export function paymentMethodReport(since: Date | null, until: Date | null = null): PaymentMethodGroup[] {
-  const byStep = stepCounts(since, until);
+export function paymentMethodReport(since: Date | null, until: Date | null = null, flowId?: string | null): PaymentMethodGroup[] {
+  const byStep = stepCounts(since, until, flowId);
   const opened = byStep.get("checkout") ?? 0;
   const trial = byStep.get("trial") ?? 0;
-  const upsell = byStep.get("upsell") ?? 0;
   return [
     {
       id: "clicks",
@@ -238,7 +246,7 @@ export function paymentMethodReport(since: Date | null, until: Date | null = nul
       id: "upsell",
       title: "Bought the upsell with",
       note: "Share of people who bought the upsell",
-      rows: methodRows("upsell", byStep, upsell),
+      rows: methodRows("upsell", byStep, trial),
     },
     {
       id: "trial-declined",

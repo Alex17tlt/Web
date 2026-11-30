@@ -1,0 +1,21 @@
+{
+  "loginCode": {
+    "title": "Verifică-ți inbox-ul",
+    "existing": "Acest test sau această adresă de e-mail este deja asociată unui abonament IQBrisk. Conectează-te mai jos pentru a-ți vedea rezultatele.",
+    "subtitle": "Dacă există un cont pentru {email}, ți-am trimis un cod de 6 cifre și un link de conectare. Introdu codul mai jos sau dă click pe linkul din e-mail.",
+    "codeLabel": "Cod de 6 cifre",
+    "submit": "Conectează-te",
+    "invalid": "Codul este greșit sau a expirat. Verifică cel mai recent e-mail sau solicită un cod nou.",
+    "resent": "Ți-am trimis un cod nou.",
+    "resend": "Trimite un cod nou",
+    "changeEmail": "Folosește un alt e-mail",
+    "email": {
+      "subject": "{code} este codul tău de conectare IQBrisk",
+      "intro": "Folosește acest cod pentru a te conecta la IQBrisk:",
+      "codeNote": "Codul expiră în {minutes} minute. Nu-l distribui nimănui.",
+      "linkIntro": "Sau conectează-te cu un singur click. Acest link este valid timp de 1 oră:",
+      "cta": "Conectează-te",
+      "ignore": "Dacă nu ai solicitat acest e-mail, îl poți ignora fără griji."
+    }
+  }
+}

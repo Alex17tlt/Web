@@ -1,0 +1,164 @@
+{
+  "common": {
+    "brand": "IQBrisk",
+    "support": "Ügyfélszolgálat",
+    "logout": "Kijelentkezés",
+    "cancelSubscription": "Előfizetés lemondása",
+    "disclaimer": "Kizárólag oktatási és önismereti célokra. Nem minősül orvosi, pszichológiai vagy diagnosztikai értékelésnek."
+  },
+  "nav": {
+    "dashboard": "Irányítópult",
+    "courses": "Kurzusok",
+    "tests": "Tesztek",
+    "games": "Játékok",
+    "account": "Fiók"
+  },
+  "domains": {
+    "reasoning": "Logika",
+    "memory": "Memória",
+    "attention": "Figyelem",
+    "speed": "Gyorsaság",
+    "flexibility": "Rugalmasság"
+  },
+  "login": {
+    "title": "Bejelentkezés az IQBrisk-be",
+    "subtitle": "Add meg a vásárláskor használt e-mail címedet, és küldünk egy bejelentkezési linket.",
+    "emailLabel": "E-mail cím",
+    "submit": "Bejelentkezési link küldése",
+    "sent": "Ha ehhez az e-mail címhez tartozik fiók, a bejelentkezési linket már elküldtük. Kérjük, ellenőrizd a postafiókodat.",
+    "expired": "Ez a link lejárt vagy érvénytelen. Kérj egy újat alább.",
+    "pending": "Még folyamatban van a fizetésed megerősítése. A hozzáférési link hamarosan megérkezik e-mailben, vagy kérj egy bejelentkezési linket alább."
+  },
+  "dashboard": {
+    "greeting": "Üdvözlünk, {name}",
+    "yourScore": "IQ-alapú pontszámod",
+    "percentile": "Becsült percentilis: {percentile}",
+    "takenOn": "Teszt befejezve: {date}",
+    "profileTitle": "Kognitív profilod",
+    "viewCertificate": "Tanúsítvány megtekintése",
+    "downloadReport": "Brain Booster Pack letöltése",
+    "unlockReport": "Brain Booster Pack beszerzése",
+    "showResult": "Eredményem megjelenítése",
+    "noResult": "Még nem találtunk kitöltött tesztet a fiókodhoz.",
+    "purchaseError": "Nem sikerült végrehajtani a fizetést. Kérjük, próbáld újra.",
+    "reportReadyTitle": "A Brain Booster Pack készen áll",
+    "reportReadyBody": "Köszönjük, hogy beszerezted a Brain Booster Pack-et. Töltsd le innen.",
+    "reportReadyClose": "Bezárás"
+  },
+  "result": {
+    "title": "Az eredményed készen áll",
+    "subtitle": "IQ-alapú pontszámod",
+    "percentile": "Becsült percentilis: {percentile}",
+    "download": "Tanúsítvány letöltése",
+    "share": "Eredmény megosztása",
+    "copied": "Link másolva!",
+    "shareText": "{iq} pontot értem el az IQBrisk teszten. Le tudsz győzni?",
+    "close": "Ugrás az irányítópultra",
+    "dismiss": "Bezárás"
+  },
+  "upsell": {
+    "chip": "Egyszeri ajánlat",
+    "title": "Brain Boost Pack",
+    "subtitle": "Gondolkodj gyorsabban, jegyezz meg többet.",
+    "promo": "<b>{code}</b> kuponkód érvényesítve: {pct}% kedvezmény",
+    "benefits": {
+      "guide": "Memory Mastery: 66 oldalas útmutató",
+      "workouts": "30 napos, 10 perces agytorna",
+      "price": "Egyszeri díj: {price}"
+    },
+    "cards": [
+      "Memory Mastery",
+      "Napi edzések",
+      "Logikai feladatok",
+      "Gyorsolvasás",
+      "Rejtvénykönyv",
+      "Fókuszterv"
+    ],
+    "buy": "Folytatás",
+    "skip": "Nem, köszönöm",
+    "note": "Koppints a Folytatás gombra az azonnali hozzáféréshez. Ez egy egyszeri fizetés, nem előfizetés.",
+    "close": "Bezárás",
+    "error": "Nem sikerült végrehajtani a fizetést. Kérlek, próbáld újra."
+  },
+  "ready": {
+    "title": "Minden <em>kész!</em>",
+    "subtitle": "Az IQ-jelentésed és a személyes terved már elérhető az IQBrisk fiókodban.",
+    "steps": {
+      "tap": "Koppints az „Ugrás az IQBrisk oldalra” gombra",
+      "login": "Bejelentkezés ezzel: <b>{email}</b>",
+      "score": "Nézd meg az IQ-pontszámod és kezdj el edzeni"
+    },
+    "open": "Ugrás az IQBrisk oldalra",
+    "tip": "Tipp: könyvjelzőzd az oldalt, hogy egy koppintással visszatérhess az edzéshez.",
+    "help": "Segítségre van szükséged? Írj ide:"
+  },
+  "inactive": {
+    "title": "A tagságod nem aktív",
+    "body": "Az előfizetésed lejárt, ezért a platformhoz való hozzáférés szünetel. Segítségre van szükséged? Írj nekünk ide: {email}.",
+    "downloadReport": "Brain Booster Pack letöltése"
+  },
+  "email": {
+    "greeting": "Szia {name},",
+    "footer": "Kérdésed van? Írj nekünk ide: {email}.",
+    "cardFallback": "Kártya",
+    "welcome": {
+      "subject": "Az IQBrisk eredményeid készen állnak",
+      "preheader": "Nézd meg az IQ-pontszámod, töltsd le a tanúsítványod és kezdd el a személyes edzéstervedet.",
+      "greeting": "Szia!",
+      "intro": "Befejezted az IQ-tesztet. Most nézd meg, hogyan teljesítettél, és hasznosítsd az eredményeidet. A teljes eredményed, a személyes IQ-tanúsítványod és az agytréning terved már készen áll az IQBrisk fiókodban.",
+      "cta": "IQ-eredményeim megtekintése",
+      "planLead": "Az IQBrisk terveddel a következőket teheted:",
+      "benefits": {
+        "resultsTitle": "Fedezd fel az eredményeidet.",
+        "results": "Tekintsd át a teljes IQ-teszt eredményedet és érd el a személyes tanúsítványodat.",
+        "practiceTitle": "Gyakorolj minden nap más készséget.",
+        "practice": "Játssz rövid játékokat, amelyek fejlesztik a memóriádat, a logikádat és a fókuszt.",
+        "progressTitle": "Kövesd a fejlődésedet.",
+        "progress": "Kövesd a pontszámaidat az idő múlásával, és lásd, miben fejlődsz a legtöbbet."
+      },
+      "nudge": "Van ma 10 perced? Próbáld ki az első edzést, és állíts be egy alapszintet, amihez később viszonyíthatod az eredményeidet.",
+      "summaryTitle": "Rendelés összesítése",
+      "trial": "Próbaidőszak",
+      "trialValue": "{days} nap",
+      "paidToday": "Ma kifizetve",
+      "method": "Fizetési mód",
+      "invoice": "Számlaszám: #",
+      "renewal": "Az előfizetésed automatikusan megújul {price} összegért {period}-onként, {date} kezdettel. Az előfizetésedet a megújulás dátuma előtt kezelheted vagy lemondhatod az IQBrisk fiókodban, hogy elkerüld a megújítási díjat.",
+      "period": "hónap",
+      "questions": "Ha kérdésed van az eredményeiddel, a terveddel vagy a számlázással kapcsolatban, írj nekünk a {email} címre.",
+      "signoff": "Találkozunk az edzésen,",
+      "team": "Az IQBrisk csapata"
+    },
+    "pack": {
+      "subject": "Az IQBrisk Brain Boost Pack csomagod készen áll",
+      "preheader": "Fedezd fel kognitív erősségeidet, töltsd le az IQ-tanúsítványodat, és szerezz korai hozzáférést az új játékokhoz.",
+      "greeting": "Szia!",
+      "intro": "Az IQBrisk Brain Boost Pack csomagod aktív. Nézd meg közelebbről az IQ-pontszámod mögött rejlő készségeket, és próbáld ki az új kihívásokat, amint elérhetővé válnak.",
+      "benefits": {
+        "analysisTitle": "Részletes elemzési jelentés.",
+        "analysis": "Nézd meg, hogyan teljesítettél a különböző kognitív készségek terén, és fedezd fel, miben érted el a legmagasabb pontszámot.",
+        "certificateTitle": "Személyre szabott IQ-tanúsítvány.",
+        "certificate": "Tölts le egy névre szóló tanúsítványt, amelyet megőrizhetsz vagy megoszthatsz.",
+        "gamesTitle": "Korai hozzáférés az új játékokhoz.",
+        "games": "Légy az elsők között, akik kipróbálják az új IQBrisk kihívásokat."
+      },
+      "cta": "IQ-jelentésem megtekintése",
+      "receiptTitle": "A nyugtád",
+      "purchase": "Vásárlás",
+      "item": "IQBrisk Brain Boost Pack",
+      "amount": "Kifizetett összeg",
+      "date": "Fizetés dátuma",
+      "method": "Fizetési mód",
+      "invoice": "Számlaszám: #",
+      "note": "A Brain Boost Pack egy egyszeri vásárlás, automatikus megújítás nélkül. A terhelés a kivonaton {descriptor} néven jelenik meg.",
+      "signoff": "Köszönjük,",
+      "team": "Az IQBrisk csapata"
+    },
+    "login": {
+      "subject": "Az IQBrisk bejelentkezési linked",
+      "intro": "Kattints az alábbi gombra a bejelentkezéshez. Ez a link 1 óráig érvényes.",
+      "cta": "Bejelentkezés",
+      "ignore": "Ha nem te kérted ezt az e-mailt, nyugodtan figyelmen kívül hagyhatod."
+    }
+  }
+}

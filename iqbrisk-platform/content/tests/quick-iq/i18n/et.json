@@ -1,0 +1,183 @@
+{
+  "ui": {
+    "tag": "12 minutit",
+    "title": "Kiire <em>IQ</em>-test",
+    "sub": "15 küsimust mustrite, loogika, numbrite, sõnade ja kujundite kohta. Hinda oma IQ-taset ja saa ülevaade oma tugevustest.",
+    "questions": "küsimust",
+    "minutes": "minutit",
+    "areas": "oskuste valdkonda",
+    "start": "Alusta testi",
+    "rules": [
+      "Küsimused muutuvad järjest raskemaks.",
+      "Tööta üksi, ilma kalkulaatorita.",
+      "Võid küsimuse vahele jätta, kuid tagasi minna ei saa.",
+      "Kui taimer jõuab nulli, test lõpeb."
+    ],
+    "disclaimer": "See kiire test annab ligikaudse hinnangu skaalal, kus 100 on keskmine. See ei ole standardiseeritud ega kliiniline IQ-hinnang ning seda ei ole suurel populatsioonil normeeritud. Võta seda kui kiiret ülevaadet harjutamiseks.",
+    "domains": {
+      "num": "Numbrid",
+      "logic": "Loogika",
+      "verb": "Sõnad",
+      "vis": "Visuaalne arutlus"
+    },
+    "skip": "Jäta vahele",
+    "next": "Järgmine",
+    "finish": "Vaata tulemust",
+    "timeout": "Aeg on läbi. Siin on sinu tulemus vastatud küsimuste põhjal.",
+    "yourIQ": "Sinu hinnanguline IQ",
+    "range": "Tõenäoline vahemik: {lo}–{hi}",
+    "higher": "Kõrgem kui umbes {p}% inimestest sellel skaalal",
+    "levels": [
+      "Väga kõrge",
+      "Kõrge",
+      "Keskmisest kõrgem",
+      "Keskmine",
+      "Keskmisest madalam"
+    ],
+    "correct": "Õigeid vastuseid",
+    "time": "Aeg",
+    "strongest": "Tugevaim valdkond",
+    "profile": "Sinu profiil",
+    "review": "Vaata vastuseid",
+    "answer": "Vastus",
+    "skipped": "vahele jäetud",
+    "again": "Tee uuesti",
+    "share": "Jaga tulemust",
+    "shareText": "Sain IQBrisk kiirtestis hinnanguliseks IQ-ks {iq}. Kas suudad mind ületada? iqbrisk.com",
+    "copied": "Kopeeritud lõikelauale"
+  },
+  "q": [
+    {
+      "q": "Milline number tuleb järgmisena?",
+      "why": "+6 iga kord.",
+      "opts": [
+        "27",
+        "28",
+        "29",
+        "31"
+      ]
+    },
+    {
+      "q": "Piloot on lennukile nagu kapten on …",
+      "why": "Piloot juhib lennukit; kapten juhib laeva.",
+      "opts": [
+        "laev",
+        "meri",
+        "meeskond",
+        "vormiriietus"
+      ]
+    },
+    {
+      "q": "Milline sõna ei sobi siia?",
+      "why": "Vask, raud ja hõbe on metallid; marmor on kivi.",
+      "opts": [
+        "vask",
+        "raud",
+        "hõbe",
+        "marmor"
+      ]
+    },
+    {
+      "q": "Retsept 4 inimesele nõuab 300 g jahu. Kui palju jahu on vaja 10 inimesele?",
+      "why": "75 g inimese kohta × 10 = 750 g.",
+      "opts": [
+        "600 g",
+        "700 g",
+        "750 g",
+        "800 g"
+      ]
+    },
+    {
+      "q": "Kast A on raskem kui kast B, kuid kergem kui kast C. Kast D on kergem kui kast B. Milline kast on kõige kergem?",
+      "why": "Järjestus raskeimast: C, A, B, D.",
+      "opts": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "q": "Milline arv asendab küsimärki?",
+      "why": "Igas reas annavad kaks esimest arvu kokku kolmanda: 7 + 2 = 9.",
+      "opts": [
+        "5",
+        "9",
+        "11",
+        "14"
+      ]
+    },
+    {
+      "q": "Milline valik täiendab ruudustikku?",
+      "why": "Igas reas pöördub osuti lahtrist lahtrisse 45° päripäeva. Alumine rida algab vasakule suunatud osutiga, seega viimane lahter osutab otse üles."
+    },
+    {
+      "q": "Kõik zempid on lirpid. Mõned lirpid on sinised. Ükski sinine asi ei ole ümmargune. Milline väide peab olema tõene?",
+      "why": "Sinised lirpid ei saa olla ümmargused, seega vähemalt mõned lirpid ei ole ümmargused. Miski ei ütle meile, kas mõni zemp on sinine või ümmargune.",
+      "opts": [
+        "Ükski zemp ei ole ümmargune",
+        "Mõned lirpid ei ole ümmargused",
+        "Mõned zempid on sinised",
+        "Kõik lirpid on ümmargused"
+      ]
+    },
+    {
+      "q": "Milline arv tuleb järgmisena?",
+      "why": "Korruta arv kahega ja lisa 1: 47 × 2 + 1 = 95.",
+      "opts": [
+        "71",
+        "94",
+        "95",
+        "96"
+      ]
+    },
+    {
+      "q": "Telefoni väärtus langeb igal aastal 10%. Täna maksab see $500. Kui palju on see väärt kahe aasta pärast?",
+      "why": "Ühe aasta pärast: $450. Kahe aasta pärast: 90% summast $450 = $405. Väärtuse langus arvestatakse iga kord uuest väärtusest.",
+      "opts": [
+        "$400",
+        "$405",
+        "$410",
+        "$450"
+      ]
+    },
+    {
+      "q": "Kolm neist on sama kujuga, ainult pööratud. Milline neist on erinev?",
+      "why": "See on teiste peegelpilt. Ükski pööramine ei saa seda tekitada."
+    },
+    {
+      "q": "Milline valik täiendab ruudustikku?",
+      "why": "Igas reas näitab kolmas ruut punkte, mis esinevad täpselt ühes kahest esimesest ruudust. Mõlemas esinevad punktid tühistavad üksteise."
+    },
+    {
+      "q": "Kui suur on kella tunniosuti ja minutiosuti vaheline nurk kell 9:30?",
+      "why": "Kell 9:30 osutab minutiosuti numbrile 6 (180°) ja tunniosuti on 9 ja 10 vahel (285°). 285 − 180 = 105°.",
+      "opts": [
+        "90°",
+        "100°",
+        "105°",
+        "120°"
+      ]
+    },
+    {
+      "q": "Milline arv tuleb järgmisena?",
+      "why": "Kaks jada vahelduvad: 8, 10, 12, 14 (+2) ja 12, 15, 18 (+3). Järgmine arv kuulub esimesse jadasse.",
+      "opts": [
+        "14",
+        "16",
+        "20",
+        "21"
+      ]
+    },
+    {
+      "q": "Anna on kaks korda vanem kui Ben oli siis, kui Anna oli sama vana kui Ben praegu. Anna on 40. Kui vana on Ben?",
+      "why": "Kui Ben on 30, siis 10 aastat tagasi oli Anna 30 ja Ben 20. Anna on praegu 40 = 2 × 20.",
+      "opts": [
+        "20",
+        "25",
+        "30",
+        "35"
+      ]
+    }
+  ]
+}

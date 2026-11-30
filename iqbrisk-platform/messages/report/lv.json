@@ -1,0 +1,114 @@
+{
+  "report": {
+    "title": "Kognitīvais ziņojums",
+    "preparedFor": "Sagatavots priekš",
+    "date": "Testa datums",
+    "id": "Sertifikāta ID",
+    "page": "{current}. lapa no {total}",
+    "summary": {
+      "title": "Tavs rezultāts īsumā",
+      "score": "IQ tipa rezultāts",
+      "percentile": "Tu ieguvi augstāku rezultātu nekā aptuveni {percentile}% cilvēku atsauces grupā.",
+      "above": "{points} punkti virs vidējā rādītāja 100",
+      "below": "{points} punkti zem vidējā rādītāja 100",
+      "average": "Tieši vidējais rādītājs 100"
+    },
+    "bands": {
+      "b1": {
+        "label": "Zem vidējā",
+        "text": "Tavs rezultāts ir zem vidējā diapazona. Īsi tiešsaistes testi ir jutīgi pret nogurumu, uzmanības novēršanu un nepazīstamiem jautājumu veidiem, tāpēc uztver to kā sākumpunktu: mērķtiecīgi treniņi bieži sniedz skaidrus uzlabojumus."
+      },
+      "b2": {
+        "label": "Zem vidējā līmeņa",
+        "text": "Tavs rezultāts ir plašajā vidējā diapazonā, nedaudz zem viduspunkta. Lielākā daļa cilvēku iegūst rezultātus šajā diapazonā, un mērķtiecīgi treniņi vājākajās jomās var ievērojami uzlabot tavu sniegumu."
+      },
+      "b3": {
+        "label": "Virs vidējā līmeņa",
+        "text": "Tavs rezultāts ir plašajā vidējā diapazonā, sasniedzot viduspunktu vai pārsniedzot to. Tu viegli tiec galā ar lielāko daļu ikdienas loģikas uzdevumu, un tev ir stabils pamats, uz kura būvēt tālāk."
+      },
+      "b4": {
+        "label": "Augstāks par vidējo",
+        "text": "Tavs rezultāts ir skaidri virs vidējā. Tu atpazīsti likumsakarības un risini nepazīstamas problēmas ātrāk nekā vairums cilvēku."
+      },
+      "b5": {
+        "label": "Ļoti augsts",
+        "text": "Tavs rezultāts ir ļoti augstā diapazonā, ko sasniedz tikai neliela daļa testējamo. Tu apvieno ātru likumsakarību atpazīšanu ar spēcīgu loģisko domāšanu."
+      }
+    },
+    "curve": {
+      "title": "Tava vieta",
+      "you": "Tu",
+      "caption": "IQ tipa rezultāti seko zvanveida līknei ar vidējo rādītāju 100. Aptuveni divas trešdaļas cilvēku iegūst rezultātu starp 85 un 115."
+    },
+    "profile": {
+      "title": "Tavs kognitīvais profils",
+      "intro": "Tavas atbildes tika sagrupētas piecās domāšanas jomās. Katra joma tiek vērtēta no 35 līdz 99.",
+      "strengths": "Tavas stiprākās jomas",
+      "focus": "Visvairāk vietas izaugsmei"
+    },
+    "levels": {
+      "strength": "Tava stiprā puse",
+      "solid": "Stabils",
+      "grow": "Vieta izaugsmei"
+    },
+    "details": {
+      "title": "Joma pa jomai",
+      "about": "Ko tas mēra",
+      "result": "Ko nozīmē tavs rezultāts",
+      "tips": "Kā to trenēt"
+    },
+    "domain": {
+      "reasoning": {
+        "about": "Problēmu risināšana soli pa solim: skaitļu virknes, loģikas mīklas un rūpīga lasīšana.",
+        "strength": "Tu ātri pamani likumsakarību problēmas pamatā un reti uzķeries uz āķīgiem jautājumiem.",
+        "solid": "Tu droši risini lielāko daļu loģikas uzdevumu; grūtākie daudzpakāpju uzdevumi prasa vairāk laika.",
+        "grow": "Daudzpakāpju problēmas ir tās, kurās zaudē visvairāk punktu. Palēnināšanās un katra soļa pārbaude palīdz.",
+        "tip1": "Atrisini vienu skaitļu virkni vai loģikas mīklu dienā un pasaki likumsakarību skaļi.",
+        "tip2": "Pirms atbildēšanas vēlreiz izlasi jautājumu: daudzas kļūdas rodas paviršas lasīšanas dēļ."
+      },
+      "memory": {
+        "about": "Informācijas īslaicīga noturēšana prātā: cipari, vārdi un formas secībā.",
+        "strength": "Tu spēj paturēt prātā vairākus vienumus vienlaikus un precīzi tos atcerēties.",
+        "solid": "Tu labi atceries īsas virknes; garākas sāk aizmirsties.",
+        "grow": "Vairāku vienumu noturēšana prātā vienlaikus tev šobrīd ir izaicinājums, un tas ir ļoti labi trenējams.",
+        "tip1": "Spēlē N-back spēli dažas minūtes katru dienu.",
+        "tip2": "Grupē ciparus pa daļām (piem., 43 82 76), nevis atceries tos pa vienam."
+      },
+      "attention": {
+        "about": "Detaļu pamanīšana un precīza skaitīšana, kad daudz līdzīgu objektu novērš tavu uzmanību.",
+        "strength": "Tu saglabā fokusu uz detaļām, un tevi ir grūti novērst.",
+        "solid": "Tu pamani lielāko daļu detaļu, taču piesātināti attēli dažkārt liek zaudēt punktu.",
+        "grow": "Piesātināti, haotiski uzdevumi ir tava vājā vieta. Sistemātiska pieeja sniedz lielu atšķirību.",
+        "tip1": "Spēlē Šultes tabulu: tā trenē vienmērīgu, fokusētu skenēšanu.",
+        "tip2": "Skaitot, ievēro fiksētu secību (no kreisās uz labo, rindu pa rindai), nevis lēkā apkārt."
+      },
+      "speed": {
+        "about": "Vizuālās apstrādes ātrums: figūru un skaitļu ātra izcelšana no piesātināta fona.",
+        "strength": "Tu ātri atpazīsti formas un skaitļus pat piesātinātos attēlos.",
+        "solid": "Tu atpazīsti lielāko daļu figūru normālā tempā.",
+        "grow": "Figūru izcelšana no piesātinātiem attēliem tev prasa ilgāku laiku. (Daži no šiem uzdevumiem izmanto krāsainus punktus, tāpēc krāsu redze var ietekmēt šo rezultātu.)",
+        "tip1": "Īsas, ierobežota laika vizuālās mīklas uzlabo tavu skenēšanas ātrumu.",
+        "tip2": "Pildi testus, kad esi atpūties: nogurums visvairāk ietekmē tieši ātrumu."
+      },
+      "flexibility": {
+        "about": "Likumsakarību atrašana formās un matricās, kā arī pārslēgšanās starp dažādiem noteikumiem.",
+        "strength": "Tu redzi, kā formas mainās rindās un kolonnās, un ātri pielāgojies jauniem noteikumiem.",
+        "solid": "Tu atrisini lielāko daļu uzdevumu ar likumsakarībām; divu noteikumu kombinācijas ir grūtākas.",
+        "grow": "Likumsakarības ar vairāk nekā vienu noteikumu ir tas, kur tev klājas visgrūtāk. Rindu un kolonnu pārbaude atsevišķi palīdz.",
+        "tip1": "Matricu mīklās vispirms atrodi noteikumu rindām, tad kolonnām.",
+        "tip2": "Izmēģini mīklas ar nepazīstamiem noteikumiem: daudzveidība trenē elastīgu domāšanu."
+      }
+    },
+    "read": {
+      "title": "Kā lasīt savu rezultātu",
+      "p1": "Tavs IQ tipa rezultāts salīdzina tavas atbildes ar atsauces grupu. Skala ir iestatīta tā, ka vidējais rādītājs ir 100 un standarta novirze ir 15.",
+      "p2": "Percentile rāda to cilvēku daļu atsauces grupā, kuri ieguva zemāku rezultātu nekā tu. 75. percentile nozīmē, ka tu ieguvi augstāku rezultātu nekā aptuveni 75 no 100 cilvēkiem.",
+      "p3": "Katram īsam testam ir kļūdas robeža. Miegs, stress, uzmanības novēršana un tava ierīce var mainīt rezultātu par vairākiem punktiem, tāpēc viens rezultāts ir tikai novērtējums, nevis nemainīgs fakts.",
+      "bands": "Rezultātu diapazoni"
+    },
+    "disclaimer": {
+      "title": "Svarīgi",
+      "text": "Šis ziņojums ir paredzēts tikai izglītojošiem un pašizziņas mērķiem. Tas nav medicīnisks, psiholoģisks vai diagnostisks novērtējums, un to nedrīkst izmantot klīniskiem, izglītības vai nodarbinātības lēmumiem."
+    }
+  }
+}

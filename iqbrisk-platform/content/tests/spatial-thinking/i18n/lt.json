@@ -1,0 +1,119 @@
+{
+  "ui": {
+    "tag": "Erdvinis mąstymas · 14 minučių",
+    "title": "Erdvinio <em>mąstymo</em> testas",
+    "sub": "Mintyse sukite objektus, lankstykite kubus bei popierių ir įsivaizduokite struktūras iš kitos pusės. Gaukite savo erdvinio mąstymo įvertinimą ir keturių įgūdžių profilį.",
+    "questions": "klausimai",
+    "minutes": "minutės",
+    "areas": "įgūdžių sritys",
+    "start": "Pradėti testą",
+    "rules": [
+      "Klausimai sunkėja einant tolyn.",
+      "Spręskite mintyse, be popierinių modelių.",
+      "Galite praleisti klausimą, bet negalėsite grįžti atgal.",
+      "Kai laikmatis pasiekia nulį, testas baigiasi."
+    ],
+    "disclaimer": "Jūsų erdvinio mąstymo įvertinimas rodo surinktų taškų dalį, o sunkesni klausimai vertinami daugiau. Tai lavinimo priemonė, o ne standartizuotas ar klinikinis vertinimas.",
+    "domains": {
+      "rot": "Mentalinis sukimas",
+      "net": "Kubų lankstymas",
+      "paper": "Popieriaus lankstymas",
+      "view": "Perspektyvos"
+    },
+    "tips": {
+      "rot": "Norėdami pagerinti mentalinį sukimą, pasirinkite vieną išskirtinę objekto dalį ir sekite tik ją, kai objektas sukasi.",
+      "net": "Kubų išklotinėms pirmiausia raskite priešingų sienų poras: jas skiria vienas kvadratas tiesioje linijoje ir jos niekada negali būti matomos kartu.",
+      "paper": "Popieriaus lankstymui išlankstykite po vieną žingsnį ir pirmiausia atspindėkite skylutes per paskutinę lenkimo liniją.",
+      "view": "Perspektyvoms įsivaizduokite, kad stovite ten, kur prasideda rodyklė, ir skaičiuokite tik aukščiausią stulpelį kiekvienoje eilutėje."
+    },
+    "skip": "Praleisti",
+    "next": "Kitas",
+    "finish": "Pamatyti rezultatą",
+    "timeout": "Laikas baigėsi. Štai jūsų rezultatas už atsakytus klausimus.",
+    "yourScore": "Jūsų erdvinio mąstymo įvertinimas",
+    "levels": [
+      {
+        "label": "Išskirtinis",
+        "text": "Jūs lengvai sukate, lankstote ir keičiate perspektyvas."
+      },
+      {
+        "label": "Stiprus",
+        "text": "Jūsų erdviniai įgūdžiai gerokai viršija pagrindus. Sunkiausi sukimai – jūsų kitas žingsnis."
+      },
+      {
+        "label": "Solidus",
+        "text": "Susidorojate su dauguma užduočių. Reguliari praktika su sukimais ir išklotinėmis greitai jus kilstels aukštyn."
+      },
+      {
+        "label": "Besivystantis",
+        "text": "Erdvinis mąstymas greitai gerėja praktikuojantis. Pradėkite nuo perspektyvų ir popieriaus užduočių."
+      }
+    ],
+    "correct": "Teisingi atsakymai",
+    "time": "Laikas",
+    "strongest": "Stipriausias įgūdis",
+    "profile": "Jūsų profilis",
+    "review": "Peržiūrėti atsakymus",
+    "answer": "Atsakymas",
+    "skipped": "praleista",
+    "again": "Kartoti"
+  },
+  "q": [
+    {
+      "q": "Žalia rodyklė rodo, iš kur žiūrite. Kuri parinktis yra vaizdas iš tos pusės?",
+      "why": "Iš tos pusės matote aukščiausią stulpelį kiekvienoje kubų eilutėje. Skaitant iš kairės į dešinę, aukščiai yra 1, 1, 2."
+    },
+    {
+      "q": "Popierius sulankstytas kaip parodyta, tada skylutė pramušta per visus sluoksnius. Kaip tai atrodo išlanksčius?",
+      "why": "Išlankstymas atspindi kiekvieną skylutę per kiekvieną lenkimo liniją, todėl popieriuje lieka 2 skylutės, išdėstytos simetriškai lenkimo linijų atžvilgiu."
+    },
+    {
+      "q": "Kuris variantas yra tas pats objektas, tik pasuktas erdvėje?",
+      "why": "Šis variantas yra tas pats pasuktas objektas. Kiti trys yra jo veidrodiniai atspindžiai: joks pasukimas negali jų paversti originalu."
+    },
+    {
+      "q": "Kurį kubą galima sulankstyti iš šios išklotinės?",
+      "why": "Sulanksčius išklotinę, žiedas gali būti viršuje, violetinė pusė kairėje, o taškas dešinėje. Žiedas ir rožinė pusė yra priešingos sienelės, todėl jų niekada nesimato kartu; kiti neteisingi variantai rodo sieneles veidrodine tvarka."
+    },
+    {
+      "q": "Žalia rodyklė rodo, iš kurios pusės žiūrite. Kuris variantas yra vaizdas iš tos pusės?",
+      "why": "Iš tos pusės matote aukščiausią stulpelį kiekvienoje kubelių eilėje. Skaitant iš kairės į dešinę, aukščiai yra 3, 2, 1."
+    },
+    {
+      "q": "Popierius sulankstomas kaip parodyta, tada per visus sluoksnius pramušama skylutė. Kaip tai atrodo išlanksčius?",
+      "why": "Išlankstymas atspindi kiekvieną skylutę per kiekvieną lankstymo liniją, todėl popieriuje lieka 4 skylutės, išdėstytos simetriškai lankstymo linijų atžvilgiu."
+    },
+    {
+      "q": "Kuris variantas yra tas pats objektas, tik pasuktas erdvėje?",
+      "why": "Šis variantas yra tas pats pasuktas objektas. Kiti trys yra jo veidrodiniai atspindžiai: joks pasukimas negali jų paversti originalu."
+    },
+    {
+      "q": "Kurį kubą galima sulankstyti iš šios išklotinės?",
+      "why": "Sulanksčius išklotinę, rožinė pusė gali būti viršuje, keturi taškai kairėje, o violetinė pusė dešinėje. Rožinė pusė ir taškas yra priešingos sienelės, todėl jų niekada nesimato kartu; kiti neteisingi variantai rodo sieneles veidrodine tvarka."
+    },
+    {
+      "q": "Žalia rodyklė rodo, iš kurios pusės žiūrite. Kuris variantas yra vaizdas iš tos pusės?",
+      "why": "Iš tos pusės matote aukščiausią stulpelį kiekvienoje kubelių eilėje. Skaitant iš kairės į dešinę, aukščiai yra 2, 2, 3."
+    },
+    {
+      "q": "Kuris variantas yra tas pats objektas, tik pasuktas erdvėje?",
+      "why": "Šis variantas yra tas pats pasuktas objektas. Kiti trys yra jo veidrodiniai atspindžiai: joks pasukimas negali jų paversti originalu."
+    },
+    {
+      "q": "Kurį kubą galima sulankstyti iš šios išklotinės?",
+      "why": "Sulanksčius išklotinę, mėtų spalvos pusė gali būti viršuje, rožinė pusė kairėje, o žiedas dešinėje. Žiedas ir keturi taškai yra priešingos sienelės, todėl jų niekada nesimato kartu; kiti neteisingi variantai rodo sieneles veidrodine tvarka."
+    },
+    {
+      "q": "Popierius sulankstomas kaip parodyta, tada per visus sluoksnius pramušama skylutė. Kaip tai atrodo išlanksčius?",
+      "why": "Išlankstymas atspindi kiekvieną skylutę per kiekvieną lankstymo liniją, todėl popieriuje lieka 8 skylutės, išdėstytos simetriškai lankstymo linijų atžvilgiu."
+    },
+    {
+      "q": "Kuris variantas yra tas pats objektas, tik pasuktas erdvėje?",
+      "why": "Šis variantas yra tas pats pasuktas objektas. Kiti trys yra jo veidrodiniai atspindžiai: joks pasukimas negali jų paversti originalu."
+    },
+    {
+      "q": "Kurį kubą galima sulankstyti iš šios išklotinės?",
+      "why": "Sulanksčius išklotinę, violetinė pusė gali būti viršuje, keturi taškai kairėje, o žiedas dešinėje. Rožinė pusė ir žiedas yra priešingos sienelės, todėl jų niekada nesimato kartu; kiti neteisingi variantai rodo sieneles veidrodine tvarka."
+    }
+  ]
+}

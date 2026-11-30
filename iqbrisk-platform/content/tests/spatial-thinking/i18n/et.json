@@ -1,0 +1,119 @@
+{
+  "ui": {
+    "tag": "Ruumiline mõtlemine · 14 minutit",
+    "title": "Ruumilise <em>mõtlemise</em> test",
+    "sub": "Pööra objekte mõttes, voldi kuubikuid ja paberit ning kujuta ette struktuure teisest vaatenurgast. Saa teada oma ruumilise mõtlemise skoor ja profiil neljas oskusvaldkonnas.",
+    "questions": "küsimust",
+    "minutes": "minutit",
+    "areas": "oskusvaldkonda",
+    "start": "Alusta testi",
+    "rules": [
+      "Küsimused muutuvad edenedes raskemaks.",
+      "Lahenda mõttes, ilma paberist mudeliteta.",
+      "Võid küsimuse vahele jätta, kuid tagasi minna ei saa.",
+      "Kui taimer jõuab nulli, test lõpeb."
+    ],
+    "disclaimer": "Sinu ruumilise mõtlemise skoor näitab teenitud punktide osakaalu, kusjuures raskemad küsimused annavad rohkem punkte. See on treeningvahend, mitte standardiseeritud või kliiniline hinnang.",
+    "domains": {
+      "rot": "Vaimne pööramine",
+      "net": "Kuubiku voltimine",
+      "paper": "Paberi voltimine",
+      "view": "Vaatenurgad"
+    },
+    "tips": {
+      "rot": "Vaimse pööramise parandamiseks vali objektil üks eristuv osa ja jälgi pööramise ajal ainult seda.",
+      "net": "Kuubiku võrkude puhul leia esmalt vastastikused tahud: need on sirgjoonel ühe ruudu kaugusel ja neid ei saa kunagi koos näha.",
+      "paper": "Paberi voltimise puhul ava voldid samm-sammult ja peegelda augud esmalt üle viimase voldi.",
+      "view": "Vaatenurkade puhul kujuta ette, et seisad seal, kust nool algab, ja loe igas reas ainult kõige kõrgemat tulpa."
+    },
+    "skip": "Jäta vahele",
+    "next": "Edasi",
+    "finish": "Vaata tulemust",
+    "timeout": "Aeg on läbi. Siin on sinu tulemus vastatud küsimuste põhjal.",
+    "yourScore": "Sinu ruumilise mõtlemise skoor",
+    "levels": [
+      {
+        "label": "Erakordne",
+        "text": "Pöörad, voldid ja vahetad vaatenurki kergusega."
+      },
+      {
+        "label": "Tugev",
+        "text": "Sinu ruumilise mõtlemise oskused on baastasemest tunduvalt kõrgemad. Kõige raskemad pööramisülesanded on sinu järgmine samm."
+      },
+      {
+        "label": "Hea",
+        "text": "Saad enamiku ülesannetega hakkama. Regulaarne pööramis- ja võrguülesannete harjutamine viib sind kiiresti edasi."
+      },
+      {
+        "label": "Arenev",
+        "text": "Ruumiline mõtlemine paraneb harjutades kiiresti. Alusta vaatenurga- ja paberiülesannetest."
+      }
+    ],
+    "correct": "Õigeid vastuseid",
+    "time": "Aeg",
+    "strongest": "Tugevaim oskus",
+    "profile": "Sinu profiil",
+    "review": "Vaata vastuseid",
+    "answer": "Vastus",
+    "skipped": "vahele jäetud",
+    "again": "Tee uuesti"
+  },
+  "q": [
+    {
+      "q": "Roheline nool näitab, kust sa vaatad. Milline variant on vaade sellelt küljelt?",
+      "why": "Sellelt küljelt näed igas kuubikute reas kõige kõrgemat tulpa. Vasakult paremale lugedes on kõrgused 1, 1, 2."
+    },
+    {
+      "q": "Paber on volditud nii, nagu näidatud, ja seejärel on kõigist kihtidest läbi löödud auk. Kuidas see lahtivoldituna välja näeb?",
+      "why": "Lahtivoltimine peegeldab iga augu üle voltimisjoone, seega jääb paberile 2 sümmeetriliselt üle voltide paigutatud auku."
+    },
+    {
+      "q": "Milline variant on sama objekt, mis on näidatud, kuid ruumis pööratud?",
+      "why": "See variant on sama objekt pööratuna. Ülejäänud kolm on selle peegelpildid: ükski pööramine ei muuda neid originaaliks."
+    },
+    {
+      "q": "Millise kuubi saab sellest laotusest kokku voltida?",
+      "why": "Kui laotus on kokku volditud, saab rõngas olla peal, violetne tahk vasakul ja täpp paremal. Rõngas ja roosa tahk on vastastahud, seega pole nad kunagi koos nähtavad; teised valed variandid näitavad õigeid tahke peegelpildis."
+    },
+    {
+      "q": "Roheline nool näitab, kust sa vaatad. Milline variant on vaade sellest küljest?",
+      "why": "Sellest küljest näed iga kuubikute rea kõrgeimat tulpa. Vasakult paremale lugedes on kõrgused 3, 2, 1."
+    },
+    {
+      "q": "Paber volditakse nii, nagu näidatud, ja seejärel lüüakse läbi kõigi kihtide auk. Kuidas see lahtivoldituna välja näeb?",
+      "why": "Lahtivoltimine peegeldab iga auku üle iga voltimisjoone, nii et paberile jääb 4 sümmeetriliselt ümber voltide paigutatud auku."
+    },
+    {
+      "q": "Milline variant on sama objekt, mis on näidatud, kuid ruumis pööratud?",
+      "why": "See variant on sama objekt pööratuna. Ülejäänud kolm on selle peegelpildid: ükski pööramine ei muuda neid originaaliks."
+    },
+    {
+      "q": "Millise kuubi saab sellest laotusest kokku voltida?",
+      "why": "Kui laotus on kokku volditud, saab roosa tahk olla peal, neli täppi vasakul ja violetne tahk paremal. Roosa tahk ja täpp on vastastahud, seega pole nad kunagi koos nähtavad; teised valed variandid näitavad õigeid tahke peegelpildis."
+    },
+    {
+      "q": "Roheline nool näitab, kust sa vaatad. Milline variant on vaade sellest küljest?",
+      "why": "Sellest küljest näed iga kuubikute rea kõrgeimat tulpa. Vasakult paremale lugedes on kõrgused 2, 2, 3."
+    },
+    {
+      "q": "Milline variant on sama objekt, mis on näidatud, kuid ruumis pööratud?",
+      "why": "See variant on sama objekt pööratuna. Ülejäänud kolm on selle peegelpildid: ükski pööramine ei muuda neid originaaliks."
+    },
+    {
+      "q": "Millise kuubi saab sellest laotusest kokku voltida?",
+      "why": "Kui laotus on kokku volditud, saab piparmündiroheline tahk olla peal, roosa tahk vasakul ja rõngas paremal. Rõngas ja neli täppi on vastastahud, seega pole nad kunagi koos nähtavad; teised valed variandid näitavad õigeid tahke peegelpildis."
+    },
+    {
+      "q": "Paber volditakse nii, nagu näidatud, ja seejärel lüüakse läbi kõigi kihtide auk. Kuidas see lahtivoldituna välja näeb?",
+      "why": "Lahtivoltimine peegeldab iga auku üle iga voltimisjoone, nii et paberile jääb 8 sümmeetriliselt ümber voltide paigutatud auku."
+    },
+    {
+      "q": "Milline variant on sama objekt, mis on näidatud, kuid ruumis pööratud?",
+      "why": "See variant on sama objekt pööratuna. Ülejäänud kolm on selle peegelpildid: ükski pööramine ei muuda neid originaaliks."
+    },
+    {
+      "q": "Millise kuubi saab sellest laotusest kokku voltida?",
+      "why": "Kui laotus on kokku volditud, saab violetne tahk olla peal, neli täppi vasakul ja rõngas paremal. Roosa tahk ja rõngas on vastastahud, seega pole nad kunagi koos nähtavad; teised valed variandid näitavad õigeid tahke peegelpildis."
+    }
+  ]
+}

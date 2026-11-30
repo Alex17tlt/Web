@@ -1,0 +1,183 @@
+{
+  "ui": {
+    "tag": "12 minūtes",
+    "title": "Ātrs <em>IQ</em> tests",
+    "sub": "15 jautājumi par likumsakarībām, loģiku, skaitļiem, vārdiem un formām. Uzzini savu aptuveno IQ līmeni un stipro pušu profilu.",
+    "questions": "jautājumi",
+    "minutes": "minūtes",
+    "areas": "prasmju jomas",
+    "start": "Sākt testu",
+    "rules": [
+      "Jautājumi kļūst grūtāki.",
+      "Strādā patstāvīgi, bez kalkulatora.",
+      "Jautājumu var izlaist, bet atpakaļ atgriezties nevar.",
+      "Kad taimeris sasniedz nulli, tests beidzas."
+    ],
+    "disclaimer": "Šis ātrais tests sniedz aptuvenu novērtējumu skalā, kur 100 ir vidējais rādītājs. Tas nav standartizēts vai klīnisks IQ novērtējums un nav normēts lielai populācijai. Uztver to kā ātru ieskatu treniņam.",
+    "domains": {
+      "num": "Skaitļi",
+      "logic": "Loģika",
+      "verb": "Vārdi",
+      "vis": "Vizuālā domāšana"
+    },
+    "skip": "Izlaist",
+    "next": "Tālāk",
+    "finish": "Skatīt rezultātu",
+    "timeout": "Laiks beidzies. Šeit ir rezultāts par jautājumiem, uz kuriem atbildēji.",
+    "yourIQ": "Tavs aptuvenais IQ",
+    "range": "Iespējamais diapazons: {lo}–{hi}",
+    "higher": "Augstāks nekā aptuveni {p}% cilvēku šajā skalā",
+    "levels": [
+      "Ļoti augsts",
+      "Augsts",
+      "Virs vidējā",
+      "Vidējs",
+      "Zem vidējā"
+    ],
+    "correct": "Pareizās atbildes",
+    "time": "Laiks",
+    "strongest": "Stiprākā joma",
+    "profile": "Tavs profils",
+    "review": "Pārskatīt atbildes",
+    "answer": "Atbilde",
+    "skipped": "izlaists",
+    "again": "Pārlikt testu",
+    "share": "Kopīgot rezultātu",
+    "shareText": "IQBrisk ātrajā testā ieguvu aptuveni {iq} IQ. Vai vari pārspēt manu rezultātu? iqbrisk.com",
+    "copied": "Nokopēts starpliktuvē"
+  },
+  "q": [
+    {
+      "q": "Kurš skaitlis seko tālāk?",
+      "why": "+6 katru reizi.",
+      "opts": [
+        "27",
+        "28",
+        "29",
+        "31"
+      ]
+    },
+    {
+      "q": "Pilots ir pret lidmašīnu tāpat kā kapteinis ir pret …",
+      "why": "Pilots vada lidmašīnu; kapteinis vada kuģi.",
+      "opts": [
+        "kuģi",
+        "jūru",
+        "komanda",
+        "uniforma"
+      ]
+    },
+    {
+      "q": "Kurš vārds neiederas?",
+      "why": "Varš, dzelzs un sudrabs ir metāli; marmors ir akmens.",
+      "opts": [
+        "varš",
+        "dzelzs",
+        "sudrabs",
+        "marmors"
+      ]
+    },
+    {
+      "q": "Recepte 4 personām prasa 300 g miltu. Cik daudz miltu nepieciešams 10 personām?",
+      "why": "75 g uz personu × 10 = 750 g.",
+      "opts": [
+        "600 g",
+        "700 g",
+        "750 g",
+        "800 g"
+      ]
+    },
+    {
+      "q": "Kaste A ir smagāka par kasti B, bet vieglāka par kasti C. Kaste D ir vieglāka par kasti B. Kura kaste ir visvieglākā?",
+      "why": "Secība no smagākās: C, A, B, D.",
+      "opts": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "q": "Kāds skaitlis aizstāj jautājuma zīmi?",
+      "why": "Katrā rindā pirmie divi skaitļi summējas trešajā: 7 + 2 = 9.",
+      "opts": [
+        "5",
+        "9",
+        "11",
+        "14"
+      ]
+    },
+    {
+      "q": "Kura opcija papildina režģi?",
+      "why": "Katrā rindā rādītājs pagriežas par 45° pulksteņrādītāja virzienā. Apakšējā rinda sākumā rāda pa kreisi, tāpēc pēdējā šūnā rāda taisni uz augšu."
+    },
+    {
+      "q": "Visi zempi ir lirpi. Daži lirpi ir zili. Neviena zila lieta nav apaļa. Kuram apgalvojumam jābūt patiesam?",
+      "why": "Zilie lirpi nevar būt apaļi, tātad vismaz daži lirpi nav apaļi. Nekas neliecina, vai kāds zemps ir zils vai apaļš.",
+      "opts": [
+        "Neviens zemps nav apaļš",
+        "Daži lirpi nav apaļi",
+        "Daži zempi ir zili",
+        "Visi lirpi ir apaļi"
+      ]
+    },
+    {
+      "q": "Kāds skaitlis seko tālāk?",
+      "why": "Reizini skaitli ar 2 un pieskaiti 1: 47 × 2 + 1 = 95.",
+      "opts": [
+        "71",
+        "94",
+        "95",
+        "96"
+      ]
+    },
+    {
+      "q": "Tālruņa vērtība katru gadu krītas par 10%. Šodien tas ir vērts $500. Cik tas būs vērts pēc diviem gadiem?",
+      "why": "Pēc viena gada: $450. Pēc diviem: 90% no $450 = $405. Zaudējums tiek rēķināts no jaunās vērtības katru reizi.",
+      "opts": [
+        "$400",
+        "$405",
+        "$410",
+        "$450"
+      ]
+    },
+    {
+      "q": "Trīs no šīm figūrām ir vienādas, tikai pagrieztas. Kura ir atšķirīga?",
+      "why": "Tas ir citu figūru spoguļattēls. Neviens pagrieziens to nevar izveidot."
+    },
+    {
+      "q": "Kura opcija papildina režģi?",
+      "why": "Katrā rindā trešais kvadrāts parāda punktus, kas parādās tieši vienā no pirmajiem diviem kvadrātiem. Punkti, kas ir abos, izslēdzas."
+    },
+    {
+      "q": "Kāds ir leņķis starp pulksteņa stundu un minūšu rādītājiem plkst. 9:30?",
+      "why": "Plkst. 9:30 minūšu rādītājs rāda uz 6 (180°), un stundu rādītājs ir pusceļā starp 9 un 10 (285°). 285 − 180 = 105°.",
+      "opts": [
+        "90°",
+        "100°",
+        "105°",
+        "120°"
+      ]
+    },
+    {
+      "q": "Kāds skaitlis seko tālāk?",
+      "why": "Divas secības mijas: 8, 10, 12, 14 (+2) un 12, 15, 18 (+3). Nākamais skaitlis pieder pirmajai.",
+      "opts": [
+        "14",
+        "16",
+        "20",
+        "21"
+      ]
+    },
+    {
+      "q": "Anna ir divreiz vecāka nekā Bens bija tad, kad Anna bija tik veca, cik Bens ir tagad. Annai ir 40. Cik vecs ir Bens?",
+      "why": "Ja Benam ir 30, tad pirms 10 gadiem Annai bija 30 un Benam bija 20. Annai tagad ir 40 = 2 × 20.",
+      "opts": [
+        "20",
+        "25",
+        "30",
+        "35"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "cancel": {
+    "title": "Otkaži pretplatu",
+    "stepOf": "Korak {current} od {total}",
+    "continue": "Nastavi",
+    "back": "Natrag",
+    "skip": "Preskoči pitanja",
+    "keep": "Zadrži moje članstvo",
+    "intent": {
+      "title": "Jesi li siguran da želiš otići?",
+      "body": "Poslat ćemo ti poveznicu e-poštom za upravljanje pretplatom i dovršetak otkazivanja.",
+      "yes": "Da, odlazim",
+      "stay": "Ne, ostajem",
+      "sending": "Šaljem…",
+      "sentTitle": "Provjeri svoju e-poštu",
+      "sentBody": "Poslali smo ti upute za otkazivanje pretplate.",
+      "alreadyTitle": "Već otkazano",
+      "alreadyBody": "Tvoja je pretplata već otkazana. Zadržavaš pristup do kraja trenutnog razdoblja.",
+      "close": "Zatvori"
+    },
+    "reason": {
+      "title": "Zašto želiš otkazati?",
+      "subtitle": "Neobavezno. Tvoj odgovor nam pomaže da se poboljšamo.",
+      "options": {
+        "too_expensive": "Preskupo mi je",
+        "only_result": "Htio sam samo svoj rezultat testa",
+        "not_useful": "Sadržaj mi nije koristan",
+        "no_time": "Nemam vremena za korištenje",
+        "technical": "Imao sam tehničkih problema",
+        "other": "Drugi razlog"
+      }
+    },
+    "feedback": {
+      "title": "Što bismo mogli učiniti bolje?",
+      "subtitle": "Neobavezno. Reci nam što bi IQBrisk učinilo vrijednim zadržavanja.",
+      "placeholder": "Tvoji prijedlozi…"
+    },
+    "offer": {
+      "title": "Prije nego što odeš",
+      "headline": "{monthly} mjesečno",
+      "body": "Ostani sljedećih {months} mjeseci po cijeni od {monthly} mjesečno. To je ukupno {total}. Nakon toga, tvoje se članstvo vraća na redovnu cijenu.",
+      "accept": "Prihvati ponudu",
+      "decline": "Ne hvala, otkaži pretplatu",
+      "accepted": "Ponuda primijenjena",
+      "acceptedBody": "Hvala što ostaješ s nama! Sljedećih {months} mjeseci plaćat ćeš {monthly} mjesečno (ukupno {total}). Nakon toga, vraća se redovna cijena."
+    },
+    "confirm": {
+      "title": "Potvrdi otkazivanje",
+      "body": "Tvoja se pretplata neće obnoviti i više ti neće biti naplaćeno. Zadržavaš puni pristup do {date}.",
+      "button": "Otkaži sada",
+      "working": "Otkazujem…"
+    },
+    "error": "Nešto je pošlo po zlu. Molimo pokušaj ponovno ili nas kontaktiraj na {email}.",
+    "done": {
+      "title": "Tvoja pretplata je otkazana",
+      "body": "Više ti neće biti naplaćeno. Zadržavaš puni pristup do {date}.",
+      "emailSent": "Potvrda je poslana na {email}.",
+      "cta": "Natrag na nadzornu ploču"
+    },
+    "email": {
+      "subject": "Tvoja IQBrisk pretplata je otkazana",
+      "intro": "Ova e-poruka potvrđuje da je tvoja IQBrisk pretplata otkazana.",
+      "access": "Nećeš biti ponovno terećen. Zadržavaš puni pristup platformi do {date}.",
+      "date": "Otkazano dana",
+      "reference": "Referenca otkazivanja",
+      "changedMind": "Promijenio si mišljenje? Piši nam na {email} i vratit ćemo ti članstvo.",
+      "leaving": {
+        "subject": "Žao nam je što odlaziš",
+        "intro": "Žao nam je što nas napuštaš.",
+        "body": "Koristi gumb u nastavku za upravljanje pretplatom. Možeš nam reći zašto odlaziš i ondje dovršiti otkazivanje.",
+        "cta": "Upravljaj pretplatom"
+      }
+    }
+  }
+}

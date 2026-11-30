@@ -1,0 +1,114 @@
+{
+  "report": {
+    "title": "Kognitív jelentés",
+    "preparedFor": "Készült:",
+    "date": "Teszt dátuma",
+    "id": "Tanúsítvány azonosítója",
+    "page": "{current}/{total} oldal",
+    "summary": {
+      "title": "Eredményed röviden",
+      "score": "IQ-típusú pontszám",
+      "percentile": "A referencia-csoport kb. {percentile}%-ánál jobb eredményt értél el.",
+      "above": "{points} ponttal az átlagos 100 felett",
+      "below": "{points} ponttal az átlagos 100 alatt",
+      "average": "Pontosan az átlagos 100-as szinten"
+    },
+    "bands": {
+      "b1": {
+        "label": "Átlag alatti",
+        "text": "Pontszámod az átlag alatti tartományba esik. A rövid online tesztek érzékenyek a fáradtságra, a figyelemelterelő tényezőkre és az ismeretlen kérdéstípusokra, ezért tekintsd ezt kiindulópontnak: a célzott gyakorlás gyakran látványos fejlődést eredményez."
+      },
+      "b2": {
+        "label": "Átlag alatti közép",
+        "text": "Pontszámod a széles átlagos tartományon belül van, kissé a középérték alatt. A legtöbb ember ebben a tartományban teljesít, a gyengébb területek célzott gyakorlásával pedig észrevehetően javíthatsz az eredményeden."
+      },
+      "b3": {
+        "label": "Átlag feletti közép",
+        "text": "Pontszámod a széles átlagos tartományon belül van, a középértéken vagy afelett. A legtöbb mindennapi logikai feladatot könnyedén megoldod, és szilárd alapokkal rendelkezel a további fejlődéshez."
+      },
+      "b4": {
+        "label": "Átlag feletti",
+        "text": "Pontszámod egyértelműen átlag feletti. Gyorsabban ismered fel az összefüggéseket és oldasz meg ismeretlen problémákat, mint a legtöbb ember."
+      },
+      "b5": {
+        "label": "Nagyon magas",
+        "text": "Pontszámod a nagyon magas tartományba esik, amit csak a tesztelők kis része ér el. A gyors mintafelismerést erős logikai készséggel ötvözöd."
+      }
+    },
+    "curve": {
+      "title": "Hol helyezkedsz el",
+      "you": "Te",
+      "caption": "Az IQ-típusú pontszámok egy haranggörbét követnek, amelynek átlaga 100. Az emberek körülbelül kétharmada 85 és 115 között teljesít."
+    },
+    "profile": {
+      "title": "Kognitív profilod",
+      "intro": "Válaszaidat öt gondolkodási területbe csoportosítottuk. Minden terület pontszáma 35 és 99 között mozog.",
+      "strengths": "Legerősebb területeid",
+      "focus": "Legnagyobb fejlődési lehetőség"
+    },
+    "levels": {
+      "strength": "Erősséged",
+      "solid": "Megbízható",
+      "grow": "Fejlesztendő"
+    },
+    "details": {
+      "title": "Területenkénti bontás",
+      "about": "Mit mér",
+      "result": "Mit jelent az eredményed",
+      "tips": "Hogyan fejleszd"
+    },
+    "domain": {
+      "reasoning": {
+        "about": "Problémamegoldás lépésről lépésre: számsorozatok, logikai rejtvények és figyelmes olvasás.",
+        "strength": "Gyorsan észreveszed a probléma mögött rejlő szabályt, és ritkán dőlsz be a trükkös kérdéseknek.",
+        "solid": "Megbízhatóan oldod meg a legtöbb logikai feladatot; a legnehezebb, többlépcsős feladatok több időt vesznek igénybe.",
+        "grow": "A többlépcsős feladatoknál veszíted a legtöbb pontot. Segít, ha lassítasz és minden lépést ellenőrzöl.",
+        "tip1": "Oldj meg naponta egy számsort vagy logikai rejtvényt, és mondd ki hangosan a szabályt.",
+        "tip2": "Válaszadás előtt olvasd el újra a kérdést: sok hiba a felületes olvasásból adódik."
+      },
+      "memory": {
+        "about": "Információk rövid távú megőrzése: számjegyek, szavak és formák sorrendben.",
+        "strength": "Egyszerre több elemet is fejben tartasz, és pontosan felidézed őket.",
+        "solid": "A rövid sorozatokra jól emlékszel; a hosszabbaknál már előfordulnak hibák.",
+        "grow": "Több elem egyidejű megjegyzése jelenleg kihívást jelent számodra, de ez a készség nagyon jól fejleszthető.",
+        "tip1": "Játszd az N-back játékot naponta néhány percig.",
+        "tip2": "Csoportosítsd a számjegyeket (pl. 43 82 76) ahelyett, hogy egyenként jegyeznéd meg őket."
+      },
+      "attention": {
+        "about": "Részletek észrevétele és pontos számlálás, amikor sok hasonló dolog vonja el a figyelmedet.",
+        "strength": "Fókuszált maradsz a részleteken, és nehéz elterelni a figyelmedet.",
+        "solid": "A legtöbb részletet észreveszed, de a zsúfolt képek néha pontokba kerülnek.",
+        "grow": "A zsúfolt, kaotikus feladatoknál csökken a figyelmed. A szisztematikus munkavégzés sokat segít.",
+        "tip1": "Játszd a Schulte-táblát: fejleszti az egyenletes, fókuszált pásztázást.",
+        "tip2": "Számoláskor haladj rögzített sorrendben (balról jobbra, soronként), ahelyett, hogy ugrálnál."
+      },
+      "speed": {
+        "about": "Vizuális feldolgozási sebesség: alakzatok és számok gyors kiszűrése zsúfolt háttérből.",
+        "strength": "Gyorsan kiszúrod az alakzatokat és számokat, még zsúfolt képeken is.",
+        "solid": "A legtöbb ábrát átlagos tempóban ismered fel.",
+        "grow": "Az ábrák kiszűrése zsúfolt képekből több időt vesz igénybe. (Néhány feladat színes pontokat használ, így a színlátás befolyásolhatja az eredményt.)",
+        "tip1": "A rövid, időre menő vizuális rejtvények élesítik a pásztázási sebességedet.",
+        "tip2": "Kipihenten tesztelj: a fáradtság a sebességet befolyásolja a leginkább."
+      },
+      "flexibility": {
+        "about": "Minták keresése alakzatokban és mátrixokban, valamint váltás a különböző szabályok között.",
+        "strength": "Látod, hogyan változnak az alakzatok a sorokban és oszlopokban, és gyorsan alkalmazkodsz az új szabályokhoz.",
+        "solid": "A legtöbb mintafeladatot megoldod; a két szabály kombinációja már nehezebb.",
+        "grow": "Az egynél több szabályt tartalmazó minták okozzák a legtöbb nehézséget. Segít, ha külön vizsgálod a sorokat és az oszlopokat.",
+        "tip1": "Mátrixrejtvényeknél először a sorok, majd az oszlopok szabályát keresd meg.",
+        "tip2": "Próbálj ki ismeretlen szabályú rejtvényeket: a változatosság fejleszti a rugalmas gondolkodást."
+      }
+    },
+    "read": {
+      "title": "Hogyan értelmezd az eredményedet",
+      "p1": "Az IQ-típusú pontszámod a válaszaidat egy referencia-csoportéval hasonlítja össze. A skála úgy van beállítva, hogy az átlag 100, a szórás pedig 15.",
+      "p2": "A percentilis azt mutatja meg, hogy a referencia-csoport hány százaléka ért el nálad alacsonyabb pontszámot. A 75-ös percentilis azt jelenti, hogy 100 emberből körülbelül 75-nél jobb eredményt értél el.",
+      "p3": "Minden rövid tesztnek van hibahatára. Az alvás, a stressz, a zavaró tényezők és az eszközöd több ponttal is módosíthatják az eredményt, így az egyetlen pontszám csak becslés, nem végleges tény.",
+      "bands": "Pontszámtartományok"
+    },
+    "disclaimer": {
+      "title": "Fontos",
+      "text": "Ez a jelentés kizárólag oktatási és önismereti célokat szolgál. Nem orvosi, pszichológiai vagy diagnosztikai értékelés, és nem használható klinikai, oktatási vagy foglalkoztatási döntések alapjaként."
+    }
+  }
+}

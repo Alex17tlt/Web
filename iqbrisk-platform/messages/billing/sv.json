@@ -1,0 +1,37 @@
+{
+  "billing": {
+    "alreadyMember": "Du är redan medlem i IQBrisk, så ingen ny betalning har gjorts. Här är dina resultat.",
+    "pastDue": "Din senaste betalning gick inte igenom. Vi gör ett nytt försök automatiskt, och du behåller din åtkomst under tiden. Vänligen uppdatera ditt kort för att undvika att förlora den.",
+    "updateCard": "Uppdatera betalkort",
+    "cardError": "Vi kunde inte öppna sidan för kortuppdatering. Vänligen försök igen eller kontakta oss på {email}.",
+    "checkoutTerms": "Idag betalar du endast testpriset. Efter {days} dagar förnyas ditt medlemskap automatiskt till det månadspris som visas ovan tills du säger upp det. Du kan säga upp när som helst via ditt konto.",
+    "email": {
+      "trialReminder": {
+        "subject": "Din testperiod hos IQBrisk avslutas den {date}",
+        "intro": "En snabb påminnelse: din testperiod hos IQBrisk avslutas snart.",
+        "chargeDate": "Första månadsbetalningen",
+        "amount": "Belopp",
+        "body": "Den {date} fortsätter ditt medlemskap automatiskt och du debiteras {price}. Därefter debiteras {price} varje månad tills du säger upp det.",
+        "manage": "Hantera mitt medlemskap",
+        "cancelNote": "Vill du inte fortsätta? Säg upp före {date} så debiteras du inte:",
+        "cancelLink": "Säg upp min prenumeration"
+      },
+      "renewal": {
+        "subject": "Ditt kvitto från IQBrisk",
+        "intro": "Tack! Ditt medlemskap i IQBrisk har förnyats.",
+        "item": "IQBrisk-medlemskap (1 månad)",
+        "amount": "Betalt belopp",
+        "date": "Datum",
+        "invoice": "Fakturanummer",
+        "viewInvoice": "Visa faktura",
+        "next": "Din nästa förnyelse sker den {date}. Du kan säga upp när som helst via ditt konto."
+      },
+      "failed": {
+        "subject": "Åtgärd krävs: din betalning till IQBrisk misslyckades",
+        "intro": "Vi kunde inte debitera {amount} för ditt IQBrisk-medlemskap.",
+        "body": "Vi gör automatiska försök under de kommande dagarna, och du behåller full åtkomst under tiden. För att undvika att förlora åtkomsten, vänligen uppdatera ditt betalkort.",
+        "cta": "Uppdatera betalkort"
+      }
+    }
+  }
+}

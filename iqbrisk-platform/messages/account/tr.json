@@ -1,0 +1,42 @@
+{
+  "account": {
+    "title": "Hesap",
+    "subtitle": "Profilini, dilini ve üyeliğini yönet.",
+    "saved": "Değişiklikler kaydedildi.",
+    "errorUsername": "Kullanıcı adı 2–24 karakter olmalı: harfler, rakamlar, boşluklar, noktalar, tireler veya alt çizgiler.",
+    "profile": {
+      "title": "Profil",
+      "avatar": "İkonunu seç",
+      "username": "Kullanıcı adı",
+      "save": "Profili kaydet"
+    },
+    "email": {
+      "title": "E-posta adresi",
+      "hint": "Bu, ödeme sırasında kullandığın e-posta adresidir. Değiştirmek için destek ekibiyle iletişime geç."
+    },
+    "language": {
+      "title": "Dil",
+      "save": "Kaydet"
+    },
+    "membership": {
+      "title": "Üyelik",
+      "plan": "IQBrisk üyeliği",
+      "price": "{price} / ay",
+      "status": {
+        "trialing": "Deneme",
+        "active": "Aktif",
+        "canceling": "İptal edildi",
+        "canceled": "Sona erdi",
+        "past_due": "Ödeme sorunu"
+      },
+      "trialEnds": "Deneme süren {date} tarihinde bitiyor. Sonrasında üyeliğin aylık {price} üzerinden yenilenecek.",
+      "renews": "Bir sonraki yenileme {date} tarihinde.",
+      "accessUntil": "{date} tarihine kadar erişimin var. Tekrar ücret alınmayacak."
+    },
+    "support": {
+      "title": "Destek",
+      "body": "Sonucun, faturalandırma veya erişimle ilgili soruların mı var? Yardımcı olmaktan mutluluk duyarız.",
+      "cta": "E-posta desteği"
+    }
+  }
+}

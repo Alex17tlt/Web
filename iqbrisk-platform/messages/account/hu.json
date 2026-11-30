@@ -1,0 +1,42 @@
+{
+  "account": {
+    "title": "Fiók",
+    "subtitle": "Profilod, nyelvi beállításaid és tagságod kezelése.",
+    "saved": "A módosítások mentve.",
+    "errorUsername": "A felhasználónév 2–24 karakter hosszú lehet: betűk, számok, szóközök, pontok, kötőjelek vagy aláhúzások.",
+    "profile": {
+      "title": "Profil",
+      "avatar": "Válassz ikont",
+      "username": "Felhasználónév",
+      "save": "Profil mentése"
+    },
+    "email": {
+      "title": "E-mail cím",
+      "hint": "Ez az az e-mail cím, amit fizetéskor használtál. A módosításhoz vedd fel a kapcsolatot az ügyfélszolgálattal."
+    },
+    "language": {
+      "title": "Nyelv",
+      "save": "Mentés"
+    },
+    "membership": {
+      "title": "Tagság",
+      "plan": "IQBrisk tagság",
+      "price": "{price} / hónap",
+      "status": {
+        "trialing": "Próbaidőszak",
+        "active": "Aktív",
+        "canceling": "Lemondva",
+        "canceled": "Lejárt",
+        "past_due": "Fizetési hiba"
+      },
+      "trialEnds": "A próbaidőszakod {date} napon ér véget. Ezt követően a tagságod havonta {price} összeggel újul meg.",
+      "renews": "Következő megújítás: {date}.",
+      "accessUntil": "Hozzáférésed {date} napig él. Több díjat nem számítunk fel."
+    },
+    "support": {
+      "title": "Ügyfélszolgálat",
+      "body": "Kérdésed van az eredménnyel, számlázással vagy hozzáféréssel kapcsolatban? Szívesen segítünk.",
+      "cta": "E-mail támogatás"
+    }
+  }
+}

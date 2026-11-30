@@ -1,0 +1,114 @@
+{
+  "report": {
+    "title": "Raport poznawczy",
+    "preparedFor": "Przygotowano dla",
+    "date": "Data testu",
+    "id": "ID certyfikatu",
+    "page": "Strona {current} z {total}",
+    "summary": {
+      "title": "Twój wynik w skrócie",
+      "score": "Wynik typu IQ",
+      "percentile": "Twój wynik jest wyższy niż u około {percentile}% osób w grupie odniesienia.",
+      "above": "{points} punktów powyżej średniej 100",
+      "below": "{points} punktów poniżej średniej 100",
+      "average": "Dokładnie na poziomie średniej 100"
+    },
+    "bands": {
+      "b1": {
+        "label": "Poniżej średniej",
+        "text": "Twój wynik jest poniżej średniego zakresu. Krótkie testy online są wrażliwe na zmęczenie, rozproszenie i nieznane typy pytań, więc potraktuj to jako punkt wyjścia: ukierunkowany trening często przynosi wyraźne postępy."
+      },
+      "b2": {
+        "label": "Poniżej średniej",
+        "text": "Twój wynik mieści się w szerokim zakresie średnim, nieco poniżej punktu środkowego. Większość ludzi mieści się w tym zakresie, a ukierunkowany trening w słabszych obszarach może zauważalnie podnieść Twój wynik."
+      },
+      "b3": {
+        "label": "Powyżej średniej",
+        "text": "Twój wynik mieści się w szerokim zakresie średnim, na poziomie lub powyżej punktu środkowego. Z łatwością radzisz sobie z większością codziennych zadań logicznych i masz solidne podstawy do dalszego rozwoju."
+      },
+      "b4": {
+        "label": "Powyżej średniej",
+        "text": "Twój wynik jest wyraźnie powyżej średniej. Szybciej niż większość ludzi rozpoznajesz wzorce i rozwiązujesz nieznane problemy."
+      },
+      "b5": {
+        "label": "Bardzo wysoki",
+        "text": "Twój wynik mieści się w bardzo wysokim zakresie, osiąganym tylko przez niewielką część osób testowanych. Łączysz szybkie rozpoznawanie wzorców z silnym rozumowaniem."
+      }
+    },
+    "curve": {
+      "title": "Twoja pozycja",
+      "you": "Ty",
+      "caption": "Wyniki typu IQ podążają za krzywą dzwonową ze średnią 100. Około dwie trzecie ludzi uzyskuje wynik między 85 a 115."
+    },
+    "profile": {
+      "title": "Twój profil poznawczy",
+      "intro": "Twoje odpowiedzi zostały pogrupowane w pięć obszarów myślenia. Każdy obszar jest oceniany w skali od 35 do 99.",
+      "strengths": "Twoje najsilniejsze obszary",
+      "focus": "Największy potencjał wzrostu"
+    },
+    "levels": {
+      "strength": "Twoja mocna strona",
+      "solid": "Solidny",
+      "grow": "Do poprawy"
+    },
+    "details": {
+      "title": "Obszar po obszarze",
+      "about": "Co to mierzy",
+      "result": "Co oznacza Twój wynik",
+      "tips": "Jak to trenować"
+    },
+    "domain": {
+      "reasoning": {
+        "about": "Rozwiązywanie problemów krok po kroku: ciągi liczbowe, zagadki logiczne i uważne czytanie.",
+        "strength": "Szybko dostrzegasz regułę stojącą za problemem i rzadko dajesz się nabrać na podchwytliwe pytania.",
+        "solid": "Niezawodnie rozwiązujesz większość problemów logicznych; te najtrudniejsze, wieloetapowe, zajmują Ci więcej czasu.",
+        "grow": "Problemy wieloetapowe to te, w których tracisz najwięcej punktów. Zwolnienie tempa i sprawdzanie każdego kroku pomaga.",
+        "tip1": "Rozwiązuj codziennie jedną zagadkę logiczną lub ciąg liczbowy i wypowiadaj regułę na głos.",
+        "tip2": "Przed udzieleniem odpowiedzi przeczytaj pytanie jeszcze raz: wiele błędów wynika z pobieżnego czytania."
+      },
+      "memory": {
+        "about": "Utrzymywanie informacji w pamięci przez krótki czas: cyfry, słowa i kształty w odpowiedniej kolejności.",
+        "strength": "Potrafisz utrzymać w pamięci kilka elementów jednocześnie i dokładnie je odtworzyć.",
+        "solid": "Dobrze pamiętasz krótkie sekwencje; dłuższe zaczynają Ci umykać.",
+        "grow": "Utrzymywanie kilku elementów jednocześnie jest dla Ciebie obecnie wyzwaniem, a jest to umiejętność bardzo podatna na trening.",
+        "tip1": "Graj w grę N-back przez kilka minut każdego dnia.",
+        "tip2": "Grupuj cyfry w bloki (np. 43 82 76) zamiast zapamiętywać je pojedynczo."
+      },
+      "attention": {
+        "about": "Zauważanie szczegółów i dokładne liczenie, gdy wiele podobnych elementów rozprasza Twoją uwagę.",
+        "strength": "Skupiasz się na szczegółach i trudno Cię rozproszyć.",
+        "solid": "Wychwytujesz większość szczegółów, ale złożone obrazy czasem kosztują Cię punkt.",
+        "grow": "Złożone, chaotyczne zadania to momenty, w których Twoja koncentracja spada. Systematyczna praca robi dużą różnicę.",
+        "tip1": "Graj w tablicę Schultego: trenuje ona stabilne i skupione skanowanie wzrokowe.",
+        "tip2": "Podczas liczenia trzymaj się ustalonej kolejności (od lewej do prawej, wiersz po wierszu) zamiast skakać po obrazku."
+      },
+      "speed": {
+        "about": "Szybkość przetwarzania wizualnego: szybkie wyłapywanie figur i liczb z zatłoczonego tła.",
+        "strength": "Szybko wyłapujesz kształty i liczby, nawet na złożonych obrazach.",
+        "solid": "Rozpoznajesz większość figur w normalnym tempie.",
+        "grow": "Wyszukiwanie figur na złożonych obrazach zajmuje Ci więcej czasu. (Niektóre z tych zadań wykorzystują kolorowe kropki, więc postrzeganie barw może wpływać na ten wynik.)",
+        "tip1": "Krótkie, ograniczone czasowo łamigłówki wizualne wyostrzają szybkość Twojego skanowania.",
+        "tip2": "Rozwiązuj testy, gdy jesteś wypoczęty: szybkość to obszar najbardziej podatny na zmęczenie."
+      },
+      "flexibility": {
+        "about": "Znajdowanie wzorców w kształtach i macierzach oraz przełączanie się między różnymi regułami.",
+        "strength": "Widzisz, jak kształty zmieniają się w wierszach i kolumnach, i szybko przystosowujesz się do nowych reguł.",
+        "solid": "Rozwiązujesz większość zadań z wzorcami; kombinacje dwóch reguł są trudniejsze.",
+        "grow": "Wzorce z więcej niż jedną regułą sprawiają Ci najwięcej trudności. Sprawdzanie wierszy i kolumn oddzielnie pomaga.",
+        "tip1": "W łamigłówkach macierzowych najpierw znajdź regułę dla wierszy, a potem dla kolumn.",
+        "tip2": "Próbuj łamigłówek z nieznanymi regułami: różnorodność trenuje elastyczne myślenie."
+      }
+    },
+    "read": {
+      "title": "Jak czytać swój wynik",
+      "p1": "Twój wynik w stylu IQ porównuje Twoje odpowiedzi z wynikami grupy odniesienia. Skala jest ustawiona tak, że średnia wynosi 100, a odchylenie standardowe 15.",
+      "p2": "Percentyl pokazuje udział osób w grupie odniesienia, które uzyskały wynik niższy od Twojego. Percentyl 75 oznacza, że uzyskałeś wynik lepszy niż około 75 na 100 osób.",
+      "p3": "Każdy krótki test ma margines błędu. Sen, stres, rozpraszacze i Twoje urządzenie mogą zmienić wynik o kilka punktów, więc pojedynczy wynik jest szacunkiem, a nie ostatecznym faktem.",
+      "bands": "Zakresy wyników"
+    },
+    "disclaimer": {
+      "title": "Ważne",
+      "text": "Ten raport służy wyłącznie celom edukacyjnym i samopoznawczym. Nie jest to ocena medyczna, psychologiczna ani diagnostyczna i nie może być wykorzystywana do podejmowania decyzji klinicznych, edukacyjnych ani zawodowych."
+    }
+  }
+}

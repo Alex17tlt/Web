@@ -1,0 +1,164 @@
+{
+  "common": {
+    "brand": "IQBrisk",
+    "support": "Suporte",
+    "logout": "Terminar sessão",
+    "cancelSubscription": "Cancelar subscrição",
+    "disclaimer": "Apenas para fins educativos e de autoconhecimento. Não constitui uma avaliação médica, psicológica ou de diagnóstico."
+  },
+  "nav": {
+    "dashboard": "Painel",
+    "courses": "Cursos",
+    "tests": "Testes",
+    "games": "Jogos",
+    "account": "Conta"
+  },
+  "domains": {
+    "reasoning": "Raciocínio",
+    "memory": "Memória",
+    "attention": "Atenção",
+    "speed": "Velocidade",
+    "flexibility": "Flexibilidade"
+  },
+  "login": {
+    "title": "Iniciar sessão no IQBrisk",
+    "subtitle": "Introduz o e-mail que usaste na compra e enviar-te-emos uma ligação de acesso.",
+    "emailLabel": "Endereço de e-mail",
+    "submit": "Enviar ligação de acesso",
+    "sent": "Se existir uma conta associada a este e-mail, a ligação de acesso está a caminho. Verifica a tua caixa de entrada.",
+    "expired": "Esta ligação expirou ou é inválida. Solicita uma nova abaixo.",
+    "pending": "Ainda estamos a confirmar o teu pagamento. A tua ligação de acesso chegará por e-mail em breve, ou solicita uma nova ligação abaixo."
+  },
+  "dashboard": {
+    "greeting": "Bem-vindo(a), {name}",
+    "yourScore": "A tua pontuação de estilo QI",
+    "percentile": "Percentil estimado: {percentile}",
+    "takenOn": "Teste concluído a {date}",
+    "profileTitle": "O teu perfil cognitivo",
+    "viewCertificate": "Ver certificado",
+    "downloadReport": "Transferir o Brain Booster Pack",
+    "unlockReport": "Obter o Brain Booster Pack",
+    "showResult": "Mostrar o meu resultado",
+    "noResult": "Ainda não encontrámos um teste concluído na tua conta.",
+    "purchaseError": "Não foi possível concluir o pagamento. Tenta novamente.",
+    "reportReadyTitle": "O teu Brain Booster Pack está pronto",
+    "reportReadyBody": "Obrigado por adquirires o Brain Booster Pack. Transfere-o aqui.",
+    "reportReadyClose": "Fechar"
+  },
+  "result": {
+    "title": "O teu resultado está pronto",
+    "subtitle": "A tua pontuação de estilo QI",
+    "percentile": "Percentil estimado: {percentile}",
+    "download": "Transferir certificado",
+    "share": "Partilhar resultado",
+    "copied": "Ligação copiada!",
+    "shareText": "Obtive {iq} no teste IQBrisk. Consegues superar?",
+    "close": "Ir para o meu painel",
+    "dismiss": "Fechar"
+  },
+  "upsell": {
+    "chip": "Oferta única",
+    "title": "Pacote Brain Boost",
+    "subtitle": "Pensa mais depressa, recorda mais.",
+    "promo": "<b>{code}</b> código promocional aplicado: {pct}% de desconto",
+    "benefits": {
+      "guide": "Memory Mastery: guia de 66 páginas",
+      "workouts": "30 dias de treinos cerebrais de 10 minutos",
+      "price": "Pagamento único: {price}"
+    },
+    "cards": [
+      "Memory Mastery",
+      "Treinos diários",
+      "Exercícios de lógica",
+      "Leitura rápida",
+      "Livro de puzzles",
+      "Plano de foco"
+    ],
+    "buy": "Continuar",
+    "skip": "Não, obrigado",
+    "note": "Toca em Continuar para teres acesso imediato. Este é um pagamento único, não uma subscrição.",
+    "close": "Fechar",
+    "error": "Não conseguimos concluir o pagamento. Por favor, tenta novamente."
+  },
+  "ready": {
+    "title": "Está <em>tudo pronto!</em>",
+    "subtitle": "O teu relatório de QI e plano pessoal estão prontos na tua conta IQBrisk.",
+    "steps": {
+      "tap": "Toca no botão “Ir para IQBrisk”",
+      "login": "Inicia sessão com <b>{email}</b>",
+      "score": "Vê a tua pontuação de QI e começa a treinar"
+    },
+    "open": "Ir para IQBrisk",
+    "tip": "Dica: guarda o site nos favoritos para voltares ao teu treino com um toque.",
+    "help": "Precisas de ajuda? Escreve para"
+  },
+  "inactive": {
+    "title": "A tua adesão não está ativa",
+    "body": "A tua subscrição terminou, pelo que o acesso à plataforma está suspenso. Precisas de ajuda? Contacta-nos em {email}.",
+    "downloadReport": "Descarregar o Brain Booster Pack"
+  },
+  "email": {
+    "greeting": "Olá {name},",
+    "footer": "Dúvidas? Contacta-nos em {email}.",
+    "cardFallback": "Cartão",
+    "welcome": {
+      "subject": "Os teus resultados IQBrisk estão prontos",
+      "preheader": "Vê a tua pontuação de QI, obtém o teu certificado e começa o teu plano de treino pessoal.",
+      "greeting": "Olá,",
+      "intro": "Concluíste o teste de QI. Agora vê como te saíste e põe os teus resultados em prática. Os teus resultados completos, certificado de QI pessoal e plano de treino cerebral estão prontos na tua conta IQBrisk.",
+      "cta": "Ver os meus resultados de QI",
+      "planLead": "Com o teu plano IQBrisk, podes:",
+      "benefits": {
+        "resultsTitle": "Explorar os teus resultados.",
+        "results": "Analisa os resultados completos do teu teste de QI e acede ao teu certificado pessoal.",
+        "practiceTitle": "Praticar uma competência diferente a cada dia.",
+        "practice": "Joga jogos curtos que desafiam a tua memória, lógica e foco.",
+        "progressTitle": "Ver o teu progresso.",
+        "progress": "Acompanha as tuas pontuações nos jogos ao longo do tempo e vê em que exercícios estás a melhorar."
+      },
+      "nudge": "Tens 10 minutos hoje? Experimenta a tua primeira sessão de treino e obtém uma base de referência que podes comparar com pontuações futuras.",
+      "summaryTitle": "Resumo da tua encomenda",
+      "trial": "Período experimental",
+      "trialValue": "{days} dias",
+      "paidToday": "Pago hoje",
+      "method": "Método de pagamento",
+      "invoice": "Fatura n.º",
+      "renewal": "A sua subscrição será renovada automaticamente por {price} a cada {period} a partir de {date}. Pode gerir ou cancelar a sua subscrição na sua conta IQBrisk antes dessa data para evitar a cobrança da renovação.",
+      "period": "mês",
+      "questions": "Se tiver dúvidas sobre os seus resultados, o seu plano ou faturação, envie-nos um e-mail para {email}.",
+      "signoff": "Vemo-nos no treino,",
+      "team": "A equipa IQBrisk"
+    },
+    "pack": {
+      "subject": "O seu Brain Boost Pack da IQBrisk está pronto",
+      "preheader": "Explore as suas capacidades cognitivas, descarregue o seu certificado de QI e obtenha acesso antecipado a novos jogos.",
+      "greeting": "Olá,",
+      "intro": "O seu Brain Boost Pack da IQBrisk está ativo. Analise detalhadamente as competências por detrás da sua pontuação de QI e experimente novos desafios à medida que ficam disponíveis.",
+      "benefits": {
+        "analysisTitle": "Relatório de Análise Detalhada.",
+        "analysis": "Veja como se saiu nas várias competências cognitivas e descubra onde obteve a pontuação mais alta.",
+        "certificateTitle": "Certificado de QI Personalizado.",
+        "certificate": "Descarregue um certificado com o seu nome para guardar ou partilhar.",
+        "gamesTitle": "Acesso Antecipado a Novos Jogos.",
+        "games": "Seja um dos primeiros a jogar os novos desafios da IQBrisk."
+      },
+      "cta": "Explorar o meu relatório de QI",
+      "receiptTitle": "O seu recibo",
+      "purchase": "Compra",
+      "item": "Brain Boost Pack da IQBrisk",
+      "amount": "Montante pago",
+      "date": "Data de pagamento",
+      "method": "Método de pagamento",
+      "invoice": "Fatura n.º",
+      "note": "O Brain Boost Pack é uma compra única sem renovação automática. A cobrança aparecerá no seu extrato como {descriptor}.",
+      "signoff": "Obrigado,",
+      "team": "A equipa IQBrisk"
+    },
+    "login": {
+      "subject": "A sua ligação de início de sessão IQBrisk",
+      "intro": "Clique no botão abaixo para iniciar sessão. Esta ligação é válida por 1 hora.",
+      "cta": "Iniciar sessão",
+      "ignore": "Se não solicitou este e-mail, pode ignorá-lo em segurança."
+    }
+  }
+}

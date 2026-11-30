@@ -2,7 +2,7 @@ import { Manrope } from "next/font/google";
 import styles from "./upsell/upsell.module.css";
 
 const manrope = Manrope({
-  subsets: ["latin", "latin-ext"],
+  subsets: ["latin", "latin-ext", "cyrillic", "greek"],
   weight: ["500", "600", "700", "800"],
   display: "swap",
 });

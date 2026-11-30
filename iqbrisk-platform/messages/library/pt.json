@@ -1,0 +1,71 @@
+{
+  "games": {
+    "title": "Jogos cerebrais",
+    "subtitle": "Exercícios diários curtos para foco e memória. Os teus melhores resultados são guardados.",
+    "play": "Jogar",
+    "back": "Todos os jogos",
+    "best": "Melhor: {score}",
+    "noBest": "Ainda não jogado",
+    "start": "Começar",
+    "again": "Jogar novamente",
+    "level": "Nível",
+    "time": "Tempo",
+    "mistakes": "Erros",
+    "newBest": "Novo recorde pessoal!",
+    "yourBest": "Recorde pessoal: {score}",
+    "recent": "Resultados recentes",
+    "noRecent": "Os teus resultados aparecerão aqui.",
+    "schulte": {
+      "name": "Tabela de Schulte",
+      "description": "Encontra os números por ordem o mais rápido que conseguires. Treina o foco e a exploração visual.",
+      "instructions": "Toca nos números de 1 a {max} por ordem. Tenta manter os olhos no centro da grelha.",
+      "levelLabel": "{size} × {size}",
+      "next": "Encontrar",
+      "done": "Concluído em {time} com {mistakes, plural, =0 {zero erros} one {# erro} other {# erros}}."
+    },
+    "nback": {
+      "name": "N-back",
+      "description": "Memoriza as letras à medida que aparecem. Treina a memória de trabalho.",
+      "instructions": "As letras aparecem uma a uma. Prime “Corresponder” (ou a barra de espaço) quando a letra for igual à {n, plural, one {que apareceu imediatamente antes} other {que apareceu # passos atrás}}.",
+      "levelLabel": "{n}-back",
+      "match": "Corresponder",
+      "trial": "Letra {current} de {total}",
+      "done": "Precisão {accuracy}: {hits} acertos, {misses} falhas, {falseAlarms} falsos alarmes."
+    }
+  },
+  "courses": {
+    "title": "Cursos",
+    "subtitle": "Lições curtas e práticas para compreender e treinar a forma como pensas.",
+    "soon": "Os nossos primeiros cursos estão a ser preparados e aparecerão aqui em breve.",
+    "cta": "Entretanto, treina com jogos cerebrais",
+    "open": "Abrir",
+    "lessons": "{n, plural, one {# lição} other {# lições}}",
+    "beyondIq": {
+      "name": "Para além do QI: O teu Perfil de Pensamento",
+      "description": "Sete lições sobre como pensas: personalidade, emoções, raciocínio e decisões. O teu perfil é concluído na última lição."
+    },
+    "sharpMind": {
+      "name": "Fundamentos de uma Mente Aguçada",
+      "description": "Seis lições práticas de memória, lógica e treino de foco, com um exercício em cada lição."
+    }
+  },
+  "tests": {
+    "title": "Testes",
+    "subtitle": "Mais testes para explorar diferentes facetas do teu pensamento.",
+    "open": "Abrir",
+    "meta": "{questions} perguntas · {minutes} min",
+    "quickIq": {
+      "name": "Teste de QI rápido",
+      "description": "Quinze perguntas sobre padrões, lógica, números, palavras e formas. Uma estimativa rápida do teu nível e dos teus pontos fortes."
+    },
+    "spatial": {
+      "name": "Teste de pensamento espacial",
+      "description": "Roda objetos na tua mente, dobra cubos e papel, e visualiza estruturas de outro ângulo."
+    }
+  },
+  "legal": {
+    "terms": "Termos de Utilização",
+    "privacy": "Política de Privacidade",
+    "refund": "Política de Reembolso"
+  }
+}

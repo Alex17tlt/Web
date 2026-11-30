@@ -1,0 +1,119 @@
+{
+  "ui": {
+    "tag": "Uzamsal düşünme · 14 dakika",
+    "title": "Uzamsal <em>düşünme</em> testi",
+    "sub": "Nesneleri zihninde döndür, küpleri ve kağıtları katla, yapıları başka bir açıdan hayal et. Uzamsal skorunu ve dört beceri alanındaki profilini öğren.",
+    "questions": "soru",
+    "minutes": "dakika",
+    "areas": "beceri alanı",
+    "start": "Testi başlat",
+    "rules": [
+      "Sorular ilerledikçe zorlaşır.",
+      "Kağıt kalem kullanmadan, zihninden çöz.",
+      "Bir soruyu atlayabilirsin ancak geri dönemezsin.",
+      "Süre dolduğunda test sona erer."
+    ],
+    "disclaimer": "Uzamsal skorun, kazandığın puanların oranını gösterir; zor sorular daha fazla puan kazandırır. Bu, standart veya klinik bir değerlendirme değil, bir antrenman ölçümüdür.",
+    "domains": {
+      "rot": "Zihinsel döndürme",
+      "net": "Küp katlama",
+      "paper": "Kağıt katlama",
+      "view": "Bakış açıları"
+    },
+    "tips": {
+      "rot": "Zihinsel döndürmeyi geliştirmek için nesnenin belirgin bir parçasını seç ve nesne dönerken sadece o parçayı takip et.",
+      "net": "Küp açılımlarında önce karşılıklı yüzleri bul: Bunlar düz bir çizgide bir kare ile ayrılırlar ve asla aynı anda görülemezler.",
+      "paper": "Kağıt katlamada her seferinde bir adım geri aç ve önce son katlamadaki delikleri yansıt.",
+      "view": "Bakış açıları için okun başladığı yerde durduğunu hayal et ve her sıradaki en uzun sütunu say."
+    },
+    "skip": "Atla",
+    "next": "İleri",
+    "finish": "Sonucumu gör",
+    "timeout": "Süre doldu. Cevapladığın sorular için sonucun burada.",
+    "yourScore": "Uzamsal skorun",
+    "levels": [
+      {
+        "label": "Olağanüstü",
+        "text": "Döndürme, katlama ve bakış açısı değiştirme işlemlerini kolaylıkla yapıyorsun."
+      },
+      {
+        "label": "Güçlü",
+        "text": "Uzamsal becerilerin temel seviyenin oldukça üzerinde. En zor döndürme soruları bir sonraki adımın."
+      },
+      {
+        "label": "Sağlam",
+        "text": "Çoğu görevi başarıyla yapıyorsun. Döndürme ve küp açılımları ile düzenli pratik yapmak seni hızla ileriye taşıyacaktır."
+      },
+      {
+        "label": "Gelişmekte",
+        "text": "Uzamsal düşünme pratikle hızla gelişir. Bakış açısı ve kağıt katlama görevleriyle başla."
+      }
+    ],
+    "correct": "Doğru cevaplar",
+    "time": "Süre",
+    "strongest": "En güçlü becerin",
+    "profile": "Profilin",
+    "review": "Cevapları incele",
+    "answer": "Cevap",
+    "skipped": "atlandı",
+    "again": "Tekrarla"
+  },
+  "q": [
+    {
+      "q": "Yeşil ok, nereden baktığını gösteriyor. O taraftan görünüm hangi seçenek?",
+      "why": "O taraftan bakıldığında her küp sırasındaki en uzun sütun görülür. Soldan sağa yükseklikler 1, 1, 2 şeklindedir."
+    },
+    {
+      "q": "Kağıt gösterildiği gibi katlanıyor ve tüm katmanlardan bir delik açılıyor. Kağıt açıldığında nasıl görünür?",
+      "why": "Açma işlemi her deliği katlama çizgisine göre yansıtır, bu yüzden kağıtta katlama çizgilerine göre simetrik yerleştirilmiş 2 delik oluşur."
+    },
+    {
+      "q": "Gösterilen nesneyle aynı olan, sadece uzayda döndürülmüş seçenek hangisidir?",
+      "why": "Bu seçenek, nesnenin döndürülmüş halidir. Diğer üçü ise aynadaki yansımalarıdır: hiçbir döndürme işlemi onları orijinaline dönüştüremez."
+    },
+    {
+      "q": "Bu açılımdan hangi küp katlanabilir?",
+      "why": "Açılım katlandığında halka üstte, mor yüz solda ve nokta sağda kalabilir. Halka ve pembe yüz karşıt yüzlerdir, bu yüzden asla birlikte görünmezler; diğer yanlış seçenekler doğru yüzleri aynalanmış sırada gösterir."
+    },
+    {
+      "q": "Yeşil ok, nereden baktığını gösteriyor. O taraftan görünüm hangi seçenektir?",
+      "why": "O taraftan bakıldığında her küp sırasındaki en uzun sütunu görürsün. Soldan sağa yükseklikler 3, 2, 1 şeklindedir."
+    },
+    {
+      "q": "Kağıt gösterildiği gibi katlanıyor ve ardından tüm katmanlardan bir delik açılıyor. Açıldığında nasıl görünür?",
+      "why": "Açma işlemi her deliği katlama çizgisine göre aynalar, bu yüzden kağıdın üzerinde katlama çizgilerine göre simetrik yerleştirilmiş 4 delik oluşur."
+    },
+    {
+      "q": "Gösterilen nesneyle aynı olan, sadece uzayda döndürülmüş seçenek hangisidir?",
+      "why": "Bu seçenek, nesnenin döndürülmüş halidir. Diğer üçü ise aynadaki yansımalarıdır: hiçbir döndürme işlemi onları orijinaline dönüştüremez."
+    },
+    {
+      "q": "Bu açılımdan hangi küp katlanabilir?",
+      "why": "Açılım katlandığında pembe yüz üstte, dört nokta solda ve mor yüz sağda kalabilir. Pembe yüz ve nokta karşıt yüzlerdir, bu yüzden asla birlikte görünmezler; diğer yanlış seçenekler doğru yüzleri aynalanmış sırada gösterir."
+    },
+    {
+      "q": "Yeşil ok, nereden baktığını gösteriyor. O taraftan görünüm hangi seçenektir?",
+      "why": "O taraftan bakıldığında her küp sırasındaki en uzun sütunu görürsün. Soldan sağa yükseklikler 2, 2, 3 şeklindedir."
+    },
+    {
+      "q": "Gösterilen nesneyle aynı olan, sadece uzayda döndürülmüş seçenek hangisidir?",
+      "why": "Bu seçenek, nesnenin döndürülmüş halidir. Diğer üçü ise aynadaki yansımalarıdır: hiçbir döndürme işlemi onları orijinaline dönüştüremez."
+    },
+    {
+      "q": "Bu açılımdan hangi küp katlanabilir?",
+      "why": "Açılım katlandığında nane yeşili yüz üstte, pembe yüz solda ve halka sağda kalabilir. Halka ve dört nokta karşıt yüzlerdir, bu yüzden asla birlikte görünmezler; diğer yanlış seçenekler doğru yüzleri aynalanmış sırada gösterir."
+    },
+    {
+      "q": "Kağıt gösterildiği gibi katlanıyor ve ardından tüm katmanlardan bir delik açılıyor. Açıldığında nasıl görünür?",
+      "why": "Açma işlemi her deliği katlama çizgisine göre aynalar, bu yüzden kağıdın üzerinde katlama çizgilerine göre simetrik yerleştirilmiş 8 delik oluşur."
+    },
+    {
+      "q": "Gösterilen nesneyle aynı olan, sadece uzayda döndürülmüş seçenek hangisidir?",
+      "why": "Bu seçenek, nesnenin döndürülmüş halidir. Diğer üçü ise aynadaki yansımalarıdır: hiçbir döndürme işlemi onları orijinaline dönüştüremez."
+    },
+    {
+      "q": "Bu açılımdan hangi küp katlanabilir?",
+      "why": "Açılım katlandığında mor yüz üstte, dört nokta solda ve halka sağda kalabilir. Pembe yüz ve halka karşıt yüzlerdir, bu yüzden asla birlikte görünmezler; diğer yanlış seçenekler doğru yüzleri aynalanmış sırada gösterir."
+    }
+  ]
+}

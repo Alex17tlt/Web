@@ -1,0 +1,45 @@
+{
+  "certificate": {
+    "pdf": {
+      "title": "Sertifika",
+      "subtitle": "Bilişsel değerlendirme",
+      "certifies": "Bu belge,",
+      "completed": "IQBrisk bilişsel değerlendirmesini tamamladığını ve IQ tarzı bir puan elde ettiğini onaylar:",
+      "percentile": "Tahmini yüzdelik dilim: {percentile}",
+      "date": "Tarih",
+      "id": "Sertifika Kimliği",
+      "verify": "Doğrulama adresi:"
+    },
+    "page": {
+      "eyebrow": "Sertifika",
+      "title": "Sertifikanız",
+      "subtitle": "Sertifikanızı PDF olarak indirin veya doğrulanmış sonucunuzu paylaşın.",
+      "download": "PDF İndir",
+      "viewPublic": "Herkese açık sayfayı görüntüle",
+      "nameHint": "Sertifikanızdaki isim: {name}.",
+      "editName": "Hesabınızdan değiştirin"
+    },
+    "verify": {
+      "verified": "Doğrulanmış sertifika",
+      "body": "IQBrisk bilişsel değerlendirmesini {date} tarihinde tamamladı.",
+      "score": "IQ tarzı puan",
+      "percentile": "Tahmini yüzdelik dilim: {percentile}",
+      "id": "Sertifika Kimliği: {code}",
+      "notFound": "Sertifika bulunamadı",
+      "notFoundBody": "Bu kimliğe sahip bir sertifika bulamadık. Lütfen doğru girildiğinden emin olun.",
+      "cta": "IQBrisk testini çöz",
+      "metaTitle": "{name}, IQBrisk testinden {iq} puan aldı"
+    },
+    "og": {
+      "verified": "Doğrulanmış sonuç",
+      "scored": "IQ tarzı puanı:",
+      "percentile": "Tahmini yüzdelik dilim: {percentile}"
+    },
+    "account": {
+      "title": "Sertifikadaki isim",
+      "hint": "İsteğe bağlı. Sertifikanızda ve herkese açık doğrulama sayfasında görünür. Boş bırakılırsa kullanıcı adınız kullanılır.",
+      "placeholder": "ör. Anna Müller",
+      "error": "Sertifikadaki isim 2–60 karakter uzunluğunda olmalıdır: harfler, boşluklar, noktalar, kesme işaretleri veya kısa çizgiler kullanılabilir."
+    }
+  }
+}

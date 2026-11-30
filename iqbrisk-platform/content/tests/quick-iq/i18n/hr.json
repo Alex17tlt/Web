@@ -1,0 +1,183 @@
+{
+  "ui": {
+    "tag": "12 minuta",
+    "title": "Brzi <em>IQ</em> test",
+    "sub": "15 pitanja o uzorcima, logici, brojevima, riječima i oblicima. Dobij procjenu svog IQ-a i profil svojih snaga.",
+    "questions": "pitanja",
+    "minutes": "minuta",
+    "areas": "područja vještina",
+    "start": "Započni test",
+    "rules": [
+      "Pitanja postaju teža kako napreduješ.",
+      "Radi samostalno, bez kalkulatora.",
+      "Možeš preskočiti pitanje, ali se ne možeš vratiti.",
+      "Kada mjerač vremena dođe do nule, test završava."
+    ],
+    "disclaimer": "Ovaj brzi test daje približnu procjenu na ljestvici gdje je 100 prosjek. Ovo nije standardizirana ili klinička IQ procjena i nije normirana na velikoj populaciji. Shvati ovo kao brzi pregled za vježbu.",
+    "domains": {
+      "num": "Brojevi",
+      "logic": "Logika",
+      "verb": "Riječi",
+      "vis": "Vizualno zaključivanje"
+    },
+    "skip": "Preskoči",
+    "next": "Dalje",
+    "finish": "Vidi moj rezultat",
+    "timeout": "Vrijeme je isteklo. Evo tvog rezultata za pitanja na koja si odgovorio.",
+    "yourIQ": "Tvoj procijenjeni IQ",
+    "range": "Vjerojatni raspon: {lo}–{hi}",
+    "higher": "Viši od oko {p}% ljudi na ovoj ljestvici",
+    "levels": [
+      "Vrlo visok",
+      "Visok",
+      "Iznad prosjeka",
+      "Prosječan",
+      "Ispod prosjeka"
+    ],
+    "correct": "Točni odgovori",
+    "time": "Vrijeme",
+    "strongest": "Najjače područje",
+    "profile": "Tvoj profil",
+    "review": "Pregledaj odgovore",
+    "answer": "Odgovor",
+    "skipped": "preskočeno",
+    "again": "Ponovi test",
+    "share": "Podijeli rezultat",
+    "shareText": "Postigao sam procijenjeni IQ od {iq} na IQBrisk brzom testu. Možeš li me pobijediti? iqbrisk.com",
+    "copied": "Kopirano u međuspremnik"
+  },
+  "q": [
+    {
+      "q": "Koji broj slijedi?",
+      "why": "+6 svaki put.",
+      "opts": [
+        "27",
+        "28",
+        "29",
+        "31"
+      ]
+    },
+    {
+      "q": "Pilot se odnosi na avion kao kapetan na …",
+      "why": "Pilot zapovijeda avionom; kapetan zapovijeda brodom.",
+      "opts": [
+        "brod",
+        "more",
+        "posada",
+        "uniforma"
+      ]
+    },
+    {
+      "q": "Koja riječ ne pripada?",
+      "why": "Bakar, željezo i srebro su metali; mramor je kamen.",
+      "opts": [
+        "bakar",
+        "željezo",
+        "srebro",
+        "mramor"
+      ]
+    },
+    {
+      "q": "Recept za 4 osobe koristi 300 g brašna. Koliko je brašna potrebno za 10 osoba?",
+      "why": "75 g po osobi × 10 = 750 g.",
+      "opts": [
+        "600 g",
+        "700 g",
+        "750 g",
+        "800 g"
+      ]
+    },
+    {
+      "q": "Kutija A je teža od kutije B, ali lakša od kutije C. Kutija D je lakša od kutije B. Koja je kutija najlakša?",
+      "why": "Redoslijed od najteže: C, A, B, D.",
+      "opts": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "q": "Koji broj zamjenjuje upitnik?",
+      "why": "U svakom retku prva dva broja zbrojena daju treći: 7 + 2 = 9.",
+      "opts": [
+        "5",
+        "9",
+        "11",
+        "14"
+      ]
+    },
+    {
+      "q": "Koja opcija upotpunjuje mrežu?",
+      "why": "U svakom retku kazaljka se okreće 45° u smjeru kazaljke na satu od ćelije do ćelije. Donji red počinje pokazujući lijevo, pa zadnja ćelija pokazuje ravno gore."
+    },
+    {
+      "q": "Svi zempi su lirpi. Neki lirpi su plavi. Nijedna plava stvar nije okrugla. Koja tvrdnja mora biti istinita?",
+      "why": "Plavi lirpi ne mogu biti okrugli, dakle barem neki lirpi nisu okrugli. Ništa nam ne govori jesu li zempovi plavi ili okrugli.",
+      "opts": [
+        "Nijedan zemp nije okrugao",
+        "Neki lirpi nisu okrugli",
+        "Neki zempovi su plavi",
+        "Svi lirpi su okrugli"
+      ]
+    },
+    {
+      "q": "Koji broj slijedi?",
+      "why": "Udvostruči broj i dodaj 1: 47 × 2 + 1 = 95.",
+      "opts": [
+        "71",
+        "94",
+        "95",
+        "96"
+      ]
+    },
+    {
+      "q": "Telefon gubi 10% vrijednosti svake godine. Danas vrijedi $500. Koliko će vrijediti za dvije godine?",
+      "why": "Nakon jedne godine: $450. Nakon dvije: 90% od $450 = $405. Gubitak se svaki put računa od nove vrijednosti.",
+      "opts": [
+        "$400",
+        "$405",
+        "$410",
+        "$450"
+      ]
+    },
+    {
+      "q": "Tri od ovih su istog oblika, samo okrenuta. Koje je drugačije?",
+      "why": "To je zrcalna slika ostalih. Nijedan okret ga ne može proizvesti."
+    },
+    {
+      "q": "Koja opcija upotpunjuje mrežu?",
+      "why": "U svakom retku treći kvadrat prikazuje točke koje se pojavljuju u točno jednom od prva dva kvadrata. Točke koje se pojavljuju u oba se poništavaju."
+    },
+    {
+      "q": "Koliki je kut između kazaljke sata i minute na satu u 9:30?",
+      "why": "U 9:30 kazaljka za minute pokazuje na 6 (180°), a kazaljka za sate je na pola puta između 9 i 10 (285°). 285 − 180 = 105°.",
+      "opts": [
+        "90°",
+        "100°",
+        "105°",
+        "120°"
+      ]
+    },
+    {
+      "q": "Koji broj slijedi?",
+      "why": "Dva niza se izmjenjuju: 8, 10, 12, 14 (+2) i 12, 15, 18 (+3). Sljedeći broj pripada prvom nizu.",
+      "opts": [
+        "14",
+        "16",
+        "20",
+        "21"
+      ]
+    },
+    {
+      "q": "Ana je dvostruko starija nego što je Ben bio kad je Ana bila stara koliko je Ben sada. Ana ima 40 godina. Koliko godina ima Ben?",
+      "why": "Ako Ben ima 30, onda je prije 10 godina Ana imala 30, a Ben 20. Ana sada ima 40 = 2 × 20.",
+      "opts": [
+        "20",
+        "25",
+        "30",
+        "35"
+      ]
+    }
+  ]
+}

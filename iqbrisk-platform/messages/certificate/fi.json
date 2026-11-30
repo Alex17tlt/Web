@@ -1,0 +1,45 @@
+{
+  "certificate": {
+    "pdf": {
+      "title": "Todistus",
+      "subtitle": "Kognitiivinen arviointi",
+      "certifies": "Tämä todistaa, että",
+      "completed": "on suorittanut IQBrisk-kognitiivisen arvioinnin ja saavuttanut IQ-tyylisen pistemäärän",
+      "percentile": "Arvioitu persentiili: {percentile}",
+      "date": "Päivämäärä",
+      "id": "Todistuksen ID",
+      "verify": "Vahvista osoitteessa"
+    },
+    "page": {
+      "eyebrow": "Todistus",
+      "title": "Todistuksesi",
+      "subtitle": "Lataa todistuksesi PDF-muodossa tai jaa vahvistettu tuloksesi.",
+      "download": "Lataa PDF",
+      "viewPublic": "Näytä julkinen sivu",
+      "nameHint": "Nimi todistuksessasi: {name}.",
+      "editName": "Muuta se tilisi asetuksista"
+    },
+    "verify": {
+      "verified": "Vahvistettu todistus",
+      "body": "Suoritti IQBrisk-kognitiivisen arvioinnin {date}.",
+      "score": "IQ-tyylinen pistemäärä",
+      "percentile": "Arvioitu persentiili: {percentile}",
+      "id": "Todistuksen ID: {code}",
+      "notFound": "Todistusta ei löytynyt",
+      "notFoundBody": "Emme löytäneet todistusta tällä ID:llä. Tarkista, että se on syötetty oikein.",
+      "cta": "Tee IQBrisk-testi",
+      "metaTitle": "{name} sai tuloksen {iq} IQBrisk-testissä"
+    },
+    "og": {
+      "verified": "Vahvistettu tulos",
+      "scored": "on IQ-tyylinen pistemäärä",
+      "percentile": "Arvioitu persentiili: {percentile}"
+    },
+    "account": {
+      "title": "Nimi todistuksessa",
+      "hint": "Valinnainen. Näkyy todistuksessasi ja sen julkisella vahvistussivulla. Jos jätät tyhjäksi, käytetään käyttäjänimeäsi.",
+      "placeholder": "esim. Anna Müller",
+      "error": "Todistuksessa olevan nimen on oltava 2–60 merkkiä: kirjaimia, välilyöntejä, pisteitä, heittomerkkejä tai viivoja."
+    }
+  }
+}

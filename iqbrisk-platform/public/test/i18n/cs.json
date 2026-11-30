@@ -1,0 +1,539 @@
+{
+  "intl": "cs-CZ",
+  "chrome": {
+    "back": "Zpět",
+    "skip": "Přeskočit na e-mail",
+    "qCounter": "Otázka {n} z {total}",
+    "pick": "Vyber svou odpověď:",
+    "cardDeclined": "Tvá karta byla zamítnuta.",
+    "continueNoPay": "Pokračovat bez platby",
+    "email": "E-mail",
+    "cardForm": "Údaje o kartě"
+  },
+  "half": {
+    "title": "Jsi v <em>polovině</em>!",
+    "sub": "Zodpověděl jsi {nb} z {total} otázek. Dalších {na} se zaměřuje na logiku, čísla a tvary.",
+    "tips": [
+      "Odpovídej instinktivně. První myšlenka bývá správná",
+      "Časový limit není, ale rychlost ovlivňuje tvé skóre",
+      "Tvůj kompletní report bude připraven ihned po testu"
+    ],
+    "btn": "Pokračovat"
+  },
+  "email": {
+    "title": "Zadej e-mail a získej své <em>IQ výsledky</em>",
+    "sub": "Na něj ti pošleme report a osobní plán",
+    "privacy": "Respektujeme tvé soukromí a e-mail nikdy nesdílíme. Přečti si naše <a href=\"{privacy}\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--p)\">Zásady ochrany osobních údajů</a>.",
+    "btn": "Zobrazit mé výsledky"
+  },
+  "loader": {
+    "title": "Analyzujeme tvé <em>odpovědi</em>",
+    "sub": "Porovnáváme tvé výsledky s tisíci dalšími",
+    "steps": [
+      "Kontrolujeme odpovědi",
+      "Počítáme tvé IQ skóre",
+      "Sestavujeme tvůj tréninkový plán"
+    ],
+    "tips": [
+      "Tvé IQ skóre s podrobným rozborem",
+      "Silné stránky ve 4 kognitivních oblastech",
+      "Osobní plán pro každodenní trénink"
+    ]
+  },
+  "screens": {
+    "mword": {
+      "title": "Zapamatuj si toto <em>slovo</em>",
+      "sub": "Budeš ho později potřebovat"
+    },
+    "mnum1": {
+      "title": "Zapamatuj si <em>čísla</em>",
+      "sub": "Na další obrazovce se na ně budeme ptát"
+    },
+    "lk1": {
+      "title": "Mám dobrou paměť na symboly a jejich pořadí"
+    },
+    "mnum2": {
+      "title": "Zapamatuj si <em>čísla</em>",
+      "sub": "Na další obrazovce se na ně budeme ptát"
+    },
+    "lk2": {
+      "title": "Snadno porovnávám a určuji tvary"
+    },
+    "mshp": {
+      "title": "Zapamatuj si <em>tvary</em> a jejich pořadí",
+      "sub": "Na další obrazovce se na ně budeme ptát"
+    },
+    "form": {
+      "title": "Tvůj myšlenkový vzorec <em>dostává obrysy</em>",
+      "text": "Každá odpověď zpřesňuje tvůj kognitivní profil: jak přemýšlíš, pamatuješ si a zvládáš tlak. Ještě pár otázek a analýza bude hotová."
+    },
+    "mnum3": {
+      "title": "Zapamatuj si <em>čísla</em>",
+      "sub": "Na další obrazovce se na ně budeme ptát"
+    },
+    "almost": {
+      "title": "Už skoro <em>tam!</em>",
+      "text": "Hotovo {pc} %. Ještě pár odpovědí a tvůj kompletní IQ profil bude připraven."
+    },
+    "lk3": {
+      "title": "Nemusíš být génius od přírody. Pravidelný trénink je to, co skutečně rozvíjí tvou mysl"
+    },
+    "lk4": {
+      "title": "Často porovnávám svůj výkon s lidmi kolem sebe"
+    },
+    "edu": {
+      "title": "Jaké je tvé <em>vzdělání</em>?",
+      "sub": "Používáme je k porovnání s lidmi, jako jsi ty",
+      "opts": [
+        "Částečné střední vzdělání",
+        "Středoškolské vzdělání",
+        "Vyšší odborná škola nebo učiliště",
+        "Bakalářský titul",
+        "Magisterský titul nebo doktorát"
+      ]
+    },
+    "confirm": {
+      "title": "Potvrdit <em>odpovědi?</em>",
+      "text": "Po tomto kroku již odpovědi nelze změnit.",
+      "btn": "Potvrdit a pokračovat"
+    }
+  },
+  "questions": {
+    "q01": {
+      "title": "Který čtverec je <em>tmavší</em>?",
+      "sub": "Před odpovědí se dobře podívej",
+      "options": {
+        "a": "Vlevo",
+        "b": "Vpravo",
+        "c": "Stejné"
+      }
+    },
+    "q02": {
+      "title": "Kolik <em>trojúhelníků</em> vidíš?",
+      "sub": "Spočítej trojúhelníky všech velikostí"
+    },
+    "q03": {
+      "title": "Čti <em>pozorně</em>",
+      "sub": "Sofie má 12 balonků. Všechny kromě 5 uletěly. Kolik balonků zbylo?"
+    },
+    "q04": {
+      "title": "Které <em>číslo</em> je skryté?",
+      "sub": "Soustřeď se na tečky jiné barvy"
+    },
+    "q05": {
+      "title": "Co následuje <em>potom</em>?",
+      "sub": "Najdi pravidlo v této řadě"
+    },
+    "q06": {
+      "title": "Jaká byla <em>poslední číslice</em>?",
+      "sub": "Z paměti"
+    },
+    "q07": {
+      "title": "Vyber chybějící <em>fragment</em>",
+      "sub": "Podívej se na obrázek jako na celek"
+    },
+    "q08": {
+      "title": "Vyber chybějící <em>kousek</em>",
+      "sub": "Sleduj řádky a sloupce"
+    },
+    "q09": {
+      "title": "Doplň <em>vzor</em>",
+      "sub": "Který tvar nahrazuje otazník?"
+    },
+    "q10": {
+      "title": "Která položka <em>nepatří mezi ostatní</em>?",
+      "sub": "Prohlédni si všechny obrázky",
+      "options": {
+        "a": "Galaxie",
+        "b": "Asteroid",
+        "c": "Hvězda",
+        "d": "Měsíc",
+        "e": "Kometa",
+        "f": "Ponorka"
+      }
+    },
+    "q11": {
+      "title": "Najdi <em>chybějící číslo</em>",
+      "sub": "Sleduj rozdíl mezi čísly"
+    },
+    "q12": {
+      "title": "Vidíš to <em>číslo</em>?",
+      "sub": "Nespěchej"
+    },
+    "q13": {
+      "title": "Kolik <em>tvarů</em> vidíš?",
+      "sub": "Spočítej každý kruh, trojúhelník a čtverec"
+    },
+    "q14": {
+      "title": "Jaká byla <em>4. číslice</em>?",
+      "sub": "Z paměti"
+    },
+    "q15": {
+      "title": "Které písmeno následuje <em>jako další</em>?",
+      "sub": "Podívej se na mezery mezi písmeny"
+    },
+    "q16": {
+      "title": "Kolik je tam <em>fialových trojúhelníků</em>?",
+      "sub": "Počítej jen fialové trojúhelníky"
+    },
+    "q17": {
+      "title": "Kolik <em>stěn</em> má krychle?",
+      "sub": "Představ si to"
+    },
+    "q18": {
+      "title": "Vyber chybějící <em>dílek</em>",
+      "sub": "Podívej se na řádky a sloupce"
+    },
+    "q19": {
+      "title": "Vidíš <em>správné číslo</em>?",
+      "sub": "Tohle je trochu záludnější"
+    },
+    "q20": {
+      "title": "Najdi <em>chybějící číslo</em>",
+      "sub": "Každý řádek se řídí stejným pravidlem"
+    },
+    "q21": {
+      "title": "Který tvar byl <em>3. v pořadí</em>?",
+      "sub": "Z paměti"
+    },
+    "q22": {
+      "title": "Najdi skrytá <em>písmena</em>",
+      "sub": "3 písmena, zleva doprava"
+    },
+    "q23": {
+      "title": "Dobře si to <em>promysli</em>",
+      "sub": "Předběhneš běžce na 3. místě. Na jakém místě jsi teď?",
+      "options": {
+        "a": "1.",
+        "b": "2.",
+        "c": "3.",
+        "d": "4."
+      }
+    },
+    "q24": {
+      "title": "Co následuje <em>jako další</em>?",
+      "sub": "Každé číslo závisí na dvou předchozích"
+    },
+    "q25": {
+      "title": "Kolik vidíš <em>číslic</em>?",
+      "sub": "Počítej jen čísla"
+    },
+    "q26": {
+      "title": "Najdi <em>chybějící obrázek</em>",
+      "sub": "Každý řádek a sloupec obsahuje každý tvar a barvu právě jednou"
+    },
+    "q27": {
+      "title": "Co patří do <em>prázdného místa</em>?",
+      "sub": "Najdi pravidlo"
+    },
+    "q28": {
+      "title": "Jaká byla <em>2. číslice</em>?",
+      "sub": "Z paměti"
+    },
+    "q29": {
+      "title": "Doplň <em>vzorec</em>",
+      "sub": "Který dílek pasuje do mezery?"
+    },
+    "q30": {
+      "title": "Doplň <em>vzorec</em>",
+      "sub": "Každý řádek se řídí stejným pravidlem"
+    },
+    "q31": {
+      "title": "Co následuje <em>jako další</em>?",
+      "sub": "Sleduj, jak se mění mezera"
+    },
+    "q32": {
+      "title": "Najdi <em>skryté číslo</em>",
+      "sub": "Podívej se pozorně"
+    },
+    "q33": {
+      "title": "Které <em>slovo</em> jsme tě požádali si zapamatovat?",
+      "sub": "Z paměti"
+    },
+    "q34": {
+      "title": "Jaký je to <em>úhel</em>?",
+      "sub": "Mezi ručičkami hodin ve 3:00"
+    }
+  },
+  "loaderQ": {
+    "y": "Ano",
+    "n": "Ne",
+    "q": [
+      {
+        "chip": "Pro upřesnění tvého plánu",
+        "q": "Dokončuješ obvykle to, co začneš?",
+        "hint": "Tvá odpověď nám pomůže nastavit správné tempo tvého tréninku"
+      },
+      {
+        "chip": "Už skoro tam",
+        "q": "Všímáš si často detailů, které ostatním unikají?",
+        "hint": "To nám pomůže přizpůsobit tvou zprávu"
+      }
+    ]
+  },
+  "ui2": {
+    "memChip": "Paměťový úkol",
+    "ready": "Jsem připraven(a)",
+    "agree": "Do jaké míry souhlasíš?",
+    "lo": "Vůbec ne",
+    "hi": "Zcela souhlasím",
+    "cont": "Pokračovat"
+  },
+  "ct": {
+    "teaserH": "Tvůj výsledek je <em>připraven</em>",
+    "teaserS": "Analyzovali jsme tvých {n} odpovědí. Tvé IQ skóre a kompletní kognitivní profil na tebe čekají.",
+    "teaserDom": [
+      "Logika",
+      "Paměť",
+      "Pozornost",
+      "Rychlost",
+      "Flexibilita"
+    ],
+    "teaserBtn": "Zobrazit můj výsledek",
+    "locked": "Zamčeno",
+    "emailL": "E-mail pro tvé výsledky",
+    "emailPh": "your@email.com",
+    "consent": "Souhlasím s {tp} zkušební verzí, která se obnovuje za {mp}/měsíc, dokud ji nezruším.",
+    "links": "Přečti si <a href=\"/terms-of-use\" target=\"_blank\" rel=\"noopener\">Podmínky užití</a>, <a href=\"/privacy-policy\" target=\"_blank\" rel=\"noopener\">Zásady ochrany osobních údajů</a> a <a href=\"/refund-policy\" target=\"_blank\" rel=\"noopener\">Zásady vracení plateb</a>.",
+    "submit": "Pokračovat k platbě",
+    "wait": "Prosím čekej",
+    "retry": "Zkusit znovu",
+    "badEmail": "Zadej prosím platný e-mail",
+    "needConsent": "Zaškrtni prosím políčko pro souhlas s podmínkami",
+    "apiErr": "Něco se pokazilo. Zkus to prosím znovu.",
+    "noAttempt": "Nejprve prosím dokonči test.",
+    "secureNext": "Platbu dokončíš na zabezpečené stránce",
+    "mock": "Testovací režim: žádná skutečná platba",
+    "saveErr": "Nepodařilo se nám uložit tvé odpovědi. Zkontroluj prosím připojení a zkus to znovu.",
+    "saving": "Ukládání tvých odpovědí",
+    "doneH": "Platba dokončena <em>(testovací režim)</em>",
+    "doneS": "V živém režimu platební stránka přesměruje uživatele přímo na platformu IQBrisk.",
+    "half": "Odpověděl(a) jsi na ${nb} z ${QUIZ.length} otázek. Dalších ${na} se zaměřuje na logiku, čísla a tvary."
+  },
+  "offer": {
+    "h1": "Tvůj IQ výsledek je <em>připraven!</em>",
+    "calc": "Vypočteno z tvých <b>{n}</b> odpovědí",
+    "avg": "Průměr",
+    "you": "Ty",
+    "gen": "Génius",
+    "promo": "Promo kód <b>{code}</b> uplatněn: sleva {pct} %",
+    "left": "Rezervováno pro",
+    "trial": "{d}denní zkušební verze",
+    "due": "Celkem k úhradě dnes",
+    "save": "Ušetřete {pct} %",
+    "cta": "Odhalit mé IQ",
+    "saved": "Váš výsledek byl uložen na <b>{email}</b>",
+    "savedNo": "Váš výsledek byl uložen na váš e-mail",
+    "trust": [
+      "Bezpečná platba",
+      "Zrušení kdykoliv",
+      "Přátelská podpora"
+    ],
+    "payH": "Vyberte způsob platby",
+    "methods": [
+      "Apple Pay",
+      "Google Pay",
+      "Kreditní nebo debetní karta"
+    ],
+    "mb": [
+      "Rychlá platba jedním klepnutím",
+      "Údaje o vaší kartě jsou chráněny šifrováním"
+    ],
+    "btn": [
+      "Pokračovat s Apple Pay",
+      "Pokračovat s Google Pay",
+      "Pokračovat kartou"
+    ],
+    "payph": "Zde se připojuje platební brána (Stripe, Paddle, Solidgate)",
+    "getH": "Co získáte",
+    "get": [
+      "Podívejte se na své podrobné výsledky a zjistěte, jak si vedete v porovnání s ostatními účastníky",
+      "Zjistěte, v čem vynikáte: logika, rychlost nebo paměť",
+      "Objevte, čím se vaše myšlení liší od ostatních",
+      "Odemkněte si praktické tipy pro zbystření svých kognitivních schopností"
+    ],
+    "planH": "Váš osobní <em>čtyřtýdenní plán</em>",
+    "planSub": "Sestavený podle vašich cílů a {t} denně",
+    "weeks": [
+      "Dnes",
+      "1. týden",
+      "2. týden",
+      "3. týden",
+      "4. týden"
+    ],
+    "illus": "Ilustrativní projekce s každodenním tréninkem",
+    "defGoal": "Myslete rychleji",
+    "defTime": "10 minut",
+    "daily": "Denní {t} tréninky s hrami a hlavolamy",
+    "terms": "Klepnutím na tlačítko a dokončením nákupu souhlasíte s placeným předplatným s automatickým obnovením. Dnes vám bude účtováno {tp} za {d}denní zkušební období. Po skončení zkušební doby se předplatné automaticky obnoví za {mp}/měsíc, dokud jej nezrušíte. Předplatné můžete kdykoliv zrušit v nastavení svého účtu. Podpora: {sup}",
+    "links": [
+      "Podmínky použití",
+      "Zásady ochrany osobních údajů",
+      "Podmínky předplatného",
+      "Zásady vracení plateb"
+    ],
+    "cmpH": "Jak si vedete",
+    "scale": "IQ škála",
+    "names": [
+      "Podprůměrné",
+      "Průměrné",
+      "Vy",
+      "Chytrý",
+      "Génius"
+    ],
+    "legend": "% = podíl lidí s nižším skóre",
+    "exp": "Tvá sleva vyprší za",
+    "off": "SLEVA {pct}%",
+    "lbl": [
+      "IQ 132",
+      "Ty",
+      "IQ 160"
+    ],
+    "profH": "Tvůj IQ profil",
+    "prof1": "Tvá nejsilnější oblast je <b>{cat}</b> s <b>{p}%</b>. Tvá <b>{cat2}</b> může skrývat skrytý potenciál.",
+    "prof2": "Tvůj kompletní kognitivní profil ukazuje, jak tvé silné stránky spolupracují. Odemkni jej a uvidíš podrobný rozbor.",
+    "lbl5": [
+      "Da Vinci",
+      "Marie Curie",
+      "Ty",
+      "Einstein",
+      "Tesla"
+    ],
+    "prof1b": "Analyzovali jsme 5 oblastí tvého myšlení. Tvá nejvýraznější silná stránka je <b>{cat}</b>.",
+    "prof2b": "Odemkni kompletní zprávu a uvidíš své přesné skóre v každé oblasti.",
+    "top": "Hlavní síla",
+    "lockt": "Skóre skryto",
+    "getnow": "Získat nyní",
+    "discH": "Objev své <em>IQ</em>",
+    "discS": "Odemkni svůj kompletní kognitivní profil.",
+    "pills": [
+      "Paměť",
+      "Čísla",
+      "Vizuální",
+      "Logika"
+    ],
+    "pmA": [
+      "Snadné a soukromé platby pomocí Face ID nebo Touch ID",
+      "Udržuje tvé finanční údaje v bezpečí díky end-to-end šifrování",
+      "Chráněno unikátním číslem účtu zařízení Apple Pay"
+    ],
+    "pmG": [
+      "Rychlá platba kartami uloženými v tvém účtu Google",
+      "Číslo tvé karty s námi nikdy není sdíleno",
+      "Chráněno zabezpečením Google"
+    ],
+    "cont": "Pokračovat s",
+    "ssl": "Tvé platební údaje jsou v bezpečí díky SSL/TLS šifrování",
+    "cardBtn": "Zaplatit kartou",
+    "cardNote": "Zde se otevře zabezpečený formulář tvého poskytovatele plateb",
+    "cardL": "Kreditní nebo debetní karta",
+    "revH": "Co říkají naši uživatelé",
+    "revs": [
+      {
+        "t": "Víc než jen číslo",
+        "x": "Rozbor mi pomohl pochopit výsledky nad rámec jediného IQ skóre.",
+        "n": "<b>Emily Carter</b>"
+      },
+      {
+        "t": "Jasné a srozumitelné",
+        "x": "Líbilo se mi, že byly výsledky vysvětleny jednoduše a vše bylo v jednom vizuálním profilu.",
+        "n": "<b>James Wilson</b>"
+      },
+      {
+        "t": "Zajímavá perspektiva",
+        "x": "Přišel jsem pro své IQ skóre a zůstal jsem, abych prozkoumal různé způsoby, jakými přemýšlím.",
+        "n": "<b>Sophie Bennett</b>"
+      }
+    ],
+    "revNote": "Ukázkové recenze: před spuštěním nahraďte skutečnými recenzemi zákazníků",
+    "faqH": "Často kladené otázky",
+    "faq": [
+      [
+        "Proč je tento IQ test jiný než ostatní, které najdeš online?",
+        "Kombinuje úlohy na paměť, logiku, čísla a vizuální vnímání v jedné krátké relaci a tvá zpráva rozebírá výsledek podle oblastí, místo aby ti dala jen jedno číslo."
+      ],
+      [
+        "Poskytuje tento IQ test přesné výsledky?",
+        "Získáš solidní odhad založený na tvých odpovědích. Jako každý online test nejde o klinické hodnocení, ale je to skvělý způsob, jak poznat své silné a slabé stránky."
+      ],
+      [
+        "Jsou mé výsledky soukromé?",
+        "Ano. Tvé výsledky jsou osobní a nikomu jinému je neukazujeme. Podrobnosti si můžeš přečíst v našich Zásadách ochrany osobních údajů."
+      ],
+      [
+        "Mohu si test později zopakovat?",
+        "Ano. Můžeš ho absolvovat znovu kdykoliv a porovnat, jak se tvůj výsledek změnil."
+      ],
+      [
+        "Co najdu ve své zprávě o IQ?",
+        "Tvé IQ skóre, rozbor v oblastech paměti, logiky, čísel a zrakového vnímání a tipy, v čem se můžeš nejvíce zlepšit."
+      ],
+      [
+        "Pomůže mi to zbystřit mysl?",
+        "Ano. Tvůj plán obsahuje krátká denní cvičení zaměřená na oblasti, ve kterých máš největší prostor pro růst."
+      ]
+    ],
+    "up": {
+      "h": "Brain Boost Pack",
+      "s": "Mysli rychleji, pamatuj si víc.",
+      "b": [
+        "Memory Mastery: 66stránkový průvodce",
+        "30 dní desetiminutových tréninků mozku",
+        "Jednorázová cena: {price}"
+      ],
+      "btn": "Pokračovat",
+      "note": "Klepnutím na Pokračovat získáš okamžitý přístup. Jde o jednorázovou platbu, nikoliv předplatné.",
+      "cards": [
+        "Memory Mastery",
+        "Denní tréninky",
+        "Logická cvičení",
+        "Rychločtení",
+        "Kniha hlavolamů",
+        "Plán soustředění"
+      ]
+    },
+    "termsLinks": "Přečti si naše <a href=\"{t}\" target=\"_blank\" rel=\"noopener\">Podmínky užití</a>, <a href=\"{t}\" target=\"_blank\" rel=\"noopener\">Podmínky předplatného</a> a <a href=\"{r}\" target=\"_blank\" rel=\"noopener\">Zásady vracení plateb</a>.",
+    "edit": "Změnit e-mail",
+    "bad": "Zadej prosím platný e-mail",
+    "applyBtn": "Zaplatit přes Apple Pay",
+    "saveBtn": "Uložit",
+    "disc2": "Pokračováním potvrzuji, že jsem si přečetl(a) <a href=\"{t}\" target=\"_blank\" rel=\"noopener\">Podmínky užití</a>, <a href=\"{t}\" target=\"_blank\" rel=\"noopener\">Fakturační podmínky</a> a <a href=\"{r}\" target=\"_blank\" rel=\"noopener\">Zásady vracení plateb</a> a souhlasím s nimi. Spusť svou {d}denní zkušební verzi za {tp}. Po skončení zkušební doby ti bude od {date} účtováno {mp} měsíčně, dokud předplatné nezrušíš. Dokončením nákupu souhlasíš s tím, abychom bezpečně uchovávali tvé platební údaje pro budoucí platby. Za částečná období se peníze nevracejí. Předplatné můžeš kdykoliv zrušit v nastavení účtu nebo kontaktováním podpory na <a href=\"mailto:{sup}\">{sup}</a>.",
+    "cn": "Číslo karty",
+    "ce": "MM / YY",
+    "cc": "CVC",
+    "cardPay": "Zaplatit {tp}",
+    "locale": "cs-CZ",
+    "up2": {
+      "chip": "Jednorázová nabídka",
+      "was": "Běžná cena",
+      "now": "Dnes",
+      "save": "Ušetři {pct}%",
+      "no": "Ne, děkuji",
+      "ico": [
+        "book",
+        "cal",
+        "tag"
+      ]
+    },
+    "coH": "Tvá zpráva o IQ je <em>jen krok od tebe</em>",
+    "secure": "Zabezpečená platba",
+    "item": "IQ test",
+    "discL": "{pct}% úvodní sleva",
+    "saveL": "Právě jsi ušetřil(a) {amt} ({pct}% sleva)",
+    "emailL": "E-mail:",
+    "payWith": "Zaplatit pomocí",
+    "orL": "nebo",
+    "payCard": "Zaplatit kartou",
+    "reserved": "Tvá sleva je rezervována pro",
+    "min": "min",
+    "close": "Zavřít",
+    "payWord": "Pay"
+  },
+  "cats": {
+    "vis": "Zrakové vnímání",
+    "pat": "Rozpoznávání vzorců",
+    "log": "Logické uvažování",
+    "num": "Numerické schopnosti",
+    "mem": "Pracovní paměť"
+  }
+}

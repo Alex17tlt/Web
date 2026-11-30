@@ -1,0 +1,37 @@
+{
+  "billing": {
+    "alreadyMember": "Ești deja membru IQBrisk, așa că nu s-a efectuat nicio plată nouă. Iată rezultatele tale.",
+    "pastDue": "Ultima ta plată nu a fost procesată. Vom reîncerca automat, iar tu îți păstrezi accesul între timp. Te rugăm să îți actualizezi cardul pentru a evita pierderea accesului.",
+    "updateCard": "Actualizează cardul de plată",
+    "cardError": "Nu am putut deschide pagina de actualizare a cardului. Te rugăm să încerci din nou sau să ne contactezi la {email}.",
+    "checkoutTerms": "Astăzi plătești doar prețul de probă. După {days} zile, abonamentul tău se reînnoiește automat la prețul lunar afișat mai sus, până când îl anulezi. Poți anula oricând din contul tău.",
+    "email": {
+      "trialReminder": {
+        "subject": "Perioada de probă IQBrisk se încheie pe {date}",
+        "intro": "O scurtă reamintire: perioada de probă IQBrisk se apropie de sfârșit.",
+        "chargeDate": "Prima plată lunară",
+        "amount": "Sumă",
+        "body": "Pe {date}, abonamentul tău continuă automat și vei fi taxat cu {price}. După aceea, {price} va fi taxat în fiecare lună până când anulezi.",
+        "manage": "Gestionează abonamentul",
+        "cancelNote": "Nu vrei să continui? Anulează înainte de {date} și nu vei fi taxat:",
+        "cancelLink": "Anulează abonamentul"
+      },
+      "renewal": {
+        "subject": "Chitanța ta de plată IQBrisk",
+        "intro": "Îți mulțumim! Abonamentul tău IQBrisk a fost reînnoit.",
+        "item": "Abonament IQBrisk (1 lună)",
+        "amount": "Sumă plătită",
+        "date": "Dată",
+        "invoice": "Număr factură",
+        "viewInvoice": "Vezi factura",
+        "next": "Următoarea reînnoire este pe {date}. Poți anula oricând din contul tău."
+      },
+      "failed": {
+        "subject": "Acțiune necesară: plata ta IQBrisk a eșuat",
+        "intro": "Nu am putut încasa {amount} pentru abonamentul tău IQBrisk.",
+        "body": "Vom reîncerca automat în următoarele zile, iar tu păstrezi accesul complet între timp. Pentru a evita pierderea accesului, te rugăm să îți actualizezi cardul de plată.",
+        "cta": "Actualizează cardul de plată"
+      }
+    }
+  }
+}

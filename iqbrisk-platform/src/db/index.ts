@@ -6,13 +6,17 @@ import * as schema from "./schema";
 
 const file = process.env.DATABASE_PATH ?? "./data/app.db";
 
-/** Adds the duration column in place. Existing rows keep their step and timestamp, with value left null. */
-function addFunnelValueColumn(sqlite: Database.Database) {
+/** Adds columns in place. Existing rows keep their step and timestamp, with value left null and flow defaulted. */
+function addFunnelColumns(sqlite: Database.Database) {
   const table = sqlite.prepare("SELECT 1 AS ok FROM sqlite_master WHERE type = 'table' AND name = 'funnel_events'").get();
   if (!table) return;
   const cols = sqlite.prepare("PRAGMA table_info(funnel_events)").all() as { name: string }[];
-  if (cols.some((col) => col.name === "value")) return;
-  sqlite.exec("ALTER TABLE funnel_events ADD COLUMN value integer");
+  if (!cols.some((col) => col.name === "value")) {
+    sqlite.exec("ALTER TABLE funnel_events ADD COLUMN value integer");
+  }
+  if (!cols.some((col) => col.name === "flow")) {
+    sqlite.exec("ALTER TABLE funnel_events ADD COLUMN flow text NOT NULL DEFAULT 'default'");
+  }
 }
 
 function open() {
@@ -21,7 +25,7 @@ function open() {
   sqlite.pragma("journal_mode = WAL");
   sqlite.pragma("foreign_keys = ON");
   sqlite.pragma("busy_timeout = 5000");
-  addFunnelValueColumn(sqlite);
+  addFunnelColumns(sqlite);
   return drizzle(sqlite, { schema });
 }
 

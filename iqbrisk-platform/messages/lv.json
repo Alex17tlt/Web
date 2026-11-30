@@ -1,0 +1,164 @@
+{
+  "common": {
+    "brand": "IQBrisk",
+    "support": "Atbalsts",
+    "logout": "Izrakstīties",
+    "cancelSubscription": "Atcelt abonementu",
+    "disclaimer": "Tikai izglītojošiem un pašizziņas mērķiem. Nav medicīnisks, psiholoģisks vai diagnostisks novērtējums."
+  },
+  "nav": {
+    "dashboard": "Informācijas panelis",
+    "courses": "Kursi",
+    "tests": "Testi",
+    "games": "Spēles",
+    "account": "Konts"
+  },
+  "domains": {
+    "reasoning": "Loģika",
+    "memory": "Atmiņa",
+    "attention": "Uzmanība",
+    "speed": "Ātrums",
+    "flexibility": "Elastība"
+  },
+  "login": {
+    "title": "Pieslēgties IQBrisk",
+    "subtitle": "Ievadi e-pastu, ko izmantoji pirkuma brīdī, un mēs nosūtīsim tev pieslēgšanās saiti.",
+    "emailLabel": "E-pasta adrese",
+    "submit": "Nosūtīt saiti",
+    "sent": "Ja šim e-pastam ir izveidots konts, pieslēgšanās saite jau ir ceļā. Lūdzu, pārbaudi savu iesūtni.",
+    "expired": "Šī saite ir novecojusi vai nederīga. Pieprasi jaunu zemāk.",
+    "pending": "Mēs vēl apstiprinām tavu maksājumu. Tava piekļuves saite drīz pienāks e-pastā, vai arī pieprasi jaunu saiti zemāk."
+  },
+  "dashboard": {
+    "greeting": "Sveicināts, {name}",
+    "yourScore": "Tavs IQ stila rezultāts",
+    "percentile": "Aptuvenais procentilis: {percentile}",
+    "takenOn": "Tests pabeigts {date}",
+    "profileTitle": "Tavs kognitīvais profils",
+    "viewCertificate": "Skatīt sertifikātu",
+    "downloadReport": "Lejupielādēt Brain Booster Pack",
+    "unlockReport": "Iegūt Brain Booster Pack",
+    "showResult": "Rādīt manu rezultātu",
+    "noResult": "Mēs vēl nevarējām atrast nevienu pabeigtu testu tavam kontam.",
+    "purchaseError": "Mēs nevarējām apstrādāt maksājumu. Lūdzu, mēģini vēlreiz.",
+    "reportReadyTitle": "Tavs Brain Booster Pack ir gatavs",
+    "reportReadyBody": "Paldies, ka iegādājies Brain Booster Pack. Lejupielādē to šeit.",
+    "reportReadyClose": "Aizvērt"
+  },
+  "result": {
+    "title": "Tavs rezultāts ir gatavs",
+    "subtitle": "Tavs IQ stila rezultāts",
+    "percentile": "Aptuvenais procentilis: {percentile}",
+    "download": "Lejupielādēt sertifikātu",
+    "share": "Kopīgot rezultātu",
+    "copied": "Saite nokopēta!",
+    "shareText": "Es ieguvu {iq} IQBrisk testā. Vai vari pārspēt manu rezultātu?",
+    "close": "Doties uz paneli",
+    "dismiss": "Aizvērt"
+  },
+  "upsell": {
+    "chip": "Vienreizējs piedāvājums",
+    "title": "Brain Boost Pack",
+    "subtitle": "Domā ātrāk, atceries vairāk.",
+    "promo": "<b>{code}</b> promo kods piemērots: {pct}% atlaide",
+    "benefits": {
+      "guide": "Memory Mastery: 66 lappušu ceļvedis",
+      "workouts": "30 dienas pa 10 minūtēm smadzeņu treniņu",
+      "price": "Vienreizēja cena: {price}"
+    },
+    "cards": [
+      "Memory Mastery",
+      "Ikdienas treniņi",
+      "Loģikas uzdevumi",
+      "Ātrlasīšana",
+      "Puzļu grāmata",
+      "Fokusa plāns"
+    ],
+    "buy": "Turpināt",
+    "skip": "Nē, paldies",
+    "note": "Pieskaries Turpināt, lai iegūtu tūlītēju piekļuvi. Šis ir vienreizējs maksājums, nevis abonements.",
+    "close": "Aizvērt",
+    "error": "Maksājumu neizdevās pabeigt. Lūdzu, mēģini vēlreiz."
+  },
+  "ready": {
+    "title": "Viss <em>gatavs!</em>",
+    "subtitle": "Tavs IQ pārskats un personīgais plāns ir gatavi tavā IQBrisk kontā.",
+    "steps": {
+      "tap": "Pieskaries pogai “Doties uz IQBrisk”",
+      "login": "Pieslēdzies ar <b>{email}</b>",
+      "score": "Uzzini savu IQ rezultātu un sāc trenēties"
+    },
+    "open": "Doties uz IQBrisk",
+    "tip": "Padoms: pievieno vietni grāmatzīmēm, lai ar vienu pieskārienu atgrieztos treniņos.",
+    "help": "Vajadzīga palīdzība? Raksti uz"
+  },
+  "inactive": {
+    "title": "Tava dalība nav aktīva",
+    "body": "Tavs abonements ir beidzies, tāpēc piekļuve platformai ir apturēta. Vajadzīga palīdzība? Sazinies ar mums pa {email}.",
+    "downloadReport": "Lejupielādēt Brain Booster Pack"
+  },
+  "email": {
+    "greeting": "Sveiks, {name}!",
+    "footer": "Jautājumi? Sazinies ar mums pa {email}.",
+    "cardFallback": "Karte",
+    "welcome": {
+      "subject": "Tavi IQBrisk rezultāti ir gatavi",
+      "preheader": "Uzzini savu IQ rezultātu, saņem sertifikātu un sāc savu personīgo treniņu plānu.",
+      "greeting": "Sveicināts!",
+      "intro": "Tu esi pabeidzis IQ testu. Tagad uzzini, kā tev veicās, un liec savus rezultātus lietā. Tavi pilnie rezultāti, personīgais IQ sertifikāts un smadzeņu treniņu plāns ir gatavi tavā IQBrisk kontā.",
+      "cta": "Skatīt manus IQ rezultātus",
+      "planLead": "Ar savu IQBrisk plānu tu vari:",
+      "benefits": {
+        "resultsTitle": "Izpētīt savus rezultātus.",
+        "results": "Pārskati savus pilnos IQ testa rezultātus un piekļūsti savam personīgajam sertifikātam.",
+        "practiceTitle": "Katru dienu trenē citu prasmi.",
+        "practice": "Spēlē īsas spēles, kas izaicina tavu atmiņu, loģiku un fokusu.",
+        "progressTitle": "Redzēt savu progresu.",
+        "progress": "Seko līdzi saviem spēļu rezultātiem laika gaitā un redzi, kuros vingrinājumos kļūsti labāks."
+      },
+      "nudge": "Vai tev šodien ir 10 minūtes? Izmēģini savu pirmo treniņu sesiju un iegūsti bāzes līmeni, ko varēsi salīdzināt ar turpmākajiem rezultātiem.",
+      "summaryTitle": "Tava pasūtījuma kopsavilkums",
+      "trial": "Izmēģinājums",
+      "trialValue": "{days} dienas",
+      "paidToday": "Apmaksāts šodien",
+      "method": "Maksājuma veids",
+      "invoice": "Rēķins Nr.",
+      "renewal": "Tavs abonements tiks automātiski atjaunots par {price} ik pēc {period}, sākot no {date}. Tu vari pārvaldīt vai atcelt savu abonementu savā IQBrisk kontā pirms šī datuma, lai izvairītos no atjaunošanas maksas.",
+      "period": "mēneša",
+      "questions": "Ja tev ir jautājumi par rezultātiem, plānu vai rēķiniem, raksti mums uz {email}.",
+      "signoff": "Tiekamies treniņos,",
+      "team": "IQBrisk komanda"
+    },
+    "pack": {
+      "subject": "Tava IQBrisk Brain Boost Pack ir gatava",
+      "preheader": "Izpēti savas kognitīvās stiprās puses, lejupielādē savu IQ sertifikātu un iegūsti agrīnu piekļuvi jaunām spēlēm.",
+      "greeting": "Sveiks!",
+      "intro": "Tava IQBrisk Brain Boost Pack ir aktīva. Ieskaties prasmēs, kas veido tavu IQ rezultātu, un izmēģini jaunus izaicinājumus, tiklīdz tie kļūst pieejami.",
+      "benefits": {
+        "analysisTitle": "Paplašināts analīzes pārskats.",
+        "analysis": "Redzi, kā tev veicās dažādās kognitīvajās prasmēs, un uzzini, kur tev ir visaugstākie rezultāti.",
+        "certificateTitle": "Personalizēts IQ sertifikāts.",
+        "certificate": "Lejupielādē sertifikātu ar savu vārdu, lai to saglabātu vai dalītos ar citiem.",
+        "gamesTitle": "Agrīna piekļuve jaunām spēlēm.",
+        "games": "Esi viens no pirmajiem, kas izmēģina jaunos IQBrisk izaicinājumus."
+      },
+      "cta": "Izpētīt manu IQ pārskatu",
+      "receiptTitle": "Tavs čeks",
+      "purchase": "Pirkums",
+      "item": "IQBrisk Brain Boost Pack",
+      "amount": "Samaksātā summa",
+      "date": "Maksājuma datums",
+      "method": "Maksājuma veids",
+      "invoice": "Rēķins Nr.",
+      "note": "Brain Boost Pack ir vienreizējs pirkums bez automātiskas atjaunošanas. Maksājums tavā izrakstā parādīsies kā {descriptor}.",
+      "signoff": "Paldies,",
+      "team": "IQBrisk komanda"
+    },
+    "login": {
+      "subject": "Tava IQBrisk pieteikšanās saite",
+      "intro": "Noklikšķini uz zemāk esošās pogas, lai pieteiktos. Šī saite ir derīga 1 stundu.",
+      "cta": "Pieteikties",
+      "ignore": "Ja nepieprasīji šo e-pastu, vari to droši ignorēt."
+    }
+  }
+}

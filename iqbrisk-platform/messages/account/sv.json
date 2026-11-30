@@ -1,0 +1,42 @@
+{
+  "account": {
+    "title": "Konto",
+    "subtitle": "Hantera din profil, språk och medlemskap.",
+    "saved": "Ändringar sparade.",
+    "errorUsername": "Användarnamnet måste vara 2–24 tecken: bokstäver, siffror, mellanslag, punkter, bindestreck eller understreck.",
+    "profile": {
+      "title": "Profil",
+      "avatar": "Välj din ikon",
+      "username": "Användarnamn",
+      "save": "Spara profil"
+    },
+    "email": {
+      "title": "E-postadress",
+      "hint": "Detta är e-postadressen du använde vid köpet. Kontakta supporten för att ändra den."
+    },
+    "language": {
+      "title": "Språk",
+      "save": "Spara"
+    },
+    "membership": {
+      "title": "Medlemskap",
+      "plan": "IQBrisk-medlemskap",
+      "price": "{price} / månad",
+      "status": {
+        "trialing": "Testperiod",
+        "active": "Aktivt",
+        "canceling": "Avbrutet",
+        "canceled": "Avslutat",
+        "past_due": "Betalningsproblem"
+      },
+      "trialEnds": "Din testperiod avslutas {date}. Därefter förnyas ditt medlemskap för {price} per månad.",
+      "renews": "Nästa förnyelse {date}.",
+      "accessUntil": "Du har tillgång fram till {date}. Du kommer inte att debiteras igen."
+    },
+    "support": {
+      "title": "Support",
+      "body": "Frågor om ditt resultat, fakturering eller åtkomst? Vi hjälper dig gärna.",
+      "cta": "E-postsupport"
+    }
+  }
+}

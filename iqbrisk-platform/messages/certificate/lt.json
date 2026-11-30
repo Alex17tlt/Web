@@ -1,0 +1,45 @@
+{
+  "certificate": {
+    "pdf": {
+      "title": "Sertifikatas",
+      "subtitle": "Kognityvinis vertinimas",
+      "certifies": "Šiuo sertifikatu patvirtinama, kad",
+      "completed": "atliko IQBrisk kognityvinį vertinimą ir pasiekė IQ stiliaus rezultatą:",
+      "percentile": "Numatomas procentilis: {percentile}",
+      "date": "Data",
+      "id": "Sertifikato ID",
+      "verify": "Patikrinti adresu"
+    },
+    "page": {
+      "eyebrow": "Sertifikatas",
+      "title": "Jūsų sertifikatas",
+      "subtitle": "Atsisiųskite sertifikatą PDF formatu arba pasidalykite patvirtintu rezultatu.",
+      "download": "Atsisiųsti PDF",
+      "viewPublic": "Peržiūrėti viešą puslapį",
+      "nameHint": "Vardas sertifikate: {name}.",
+      "editName": "Pakeiskite jį savo paskyroje"
+    },
+    "verify": {
+      "verified": "Patvirtintas sertifikatas",
+      "body": "IQBrisk kognityvinį vertinimą atliko {date}.",
+      "score": "IQ stiliaus rezultatas",
+      "percentile": "Numatomas procentilis: {percentile}",
+      "id": "Sertifikato ID: {code}",
+      "notFound": "Sertifikatas nerastas",
+      "notFoundBody": "Nepavyko rasti sertifikato su šiuo ID. Patikrinkite, ar įvedėte teisingai.",
+      "cta": "Atlikti IQBrisk testą",
+      "metaTitle": "{name} IQBrisk teste surinko {iq}"
+    },
+    "og": {
+      "verified": "Patvirtintas rezultatas",
+      "scored": "turi IQ stiliaus rezultatą:",
+      "percentile": "Numatomas procentilis: {percentile}"
+    },
+    "account": {
+      "title": "Vardas sertifikate",
+      "hint": "Nebūtina. Rodoma jūsų sertifikate ir jo viešame patvirtinimo puslapyje. Jei paliksite tuščią, bus naudojamas jūsų naudotojo vardas.",
+      "placeholder": "pvz., Anna Müller",
+      "error": "Vardas sertifikate turi būti 2–60 simbolių: raidės, tarpai, taškai, apostrofai arba brūkšneliai."
+    }
+  }
+}

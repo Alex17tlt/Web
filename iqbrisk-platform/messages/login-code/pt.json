@@ -1,0 +1,21 @@
+{
+  "loginCode": {
+    "title": "Verifica a tua caixa de entrada",
+    "existing": "Este teste ou endereço de e-mail já está associado a uma subscrição IQBrisk. Inicia sessão abaixo para ver os teus resultados.",
+    "subtitle": "Se existir uma conta para {email}, enviámos-te um código de 6 dígitos e uma ligação de acesso. Introduz o código abaixo ou clica na ligação no e-mail.",
+    "codeLabel": "Código de 6 dígitos",
+    "submit": "Iniciar sessão",
+    "invalid": "Esse código está incorreto ou expirou. Verifica o e-mail mais recente ou solicita um novo código.",
+    "resent": "Enviámos-te um novo código.",
+    "resend": "Enviar um novo código",
+    "changeEmail": "Usar um e-mail diferente",
+    "email": {
+      "subject": "{code} é o teu código de acesso IQBrisk",
+      "intro": "Usa este código para iniciar sessão no IQBrisk:",
+      "codeNote": "O código expira em {minutes} minutos. Nunca o partilhes com ninguém.",
+      "linkIntro": "Ou inicia sessão com um clique. Esta ligação é válida por 1 hora:",
+      "cta": "Iniciar sessão",
+      "ignore": "Se não solicitaste este e-mail, podes ignorá-lo em segurança."
+    }
+  }
+}

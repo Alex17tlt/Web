@@ -1,0 +1,71 @@
+{
+  "games": {
+    "title": "Agytorna",
+    "subtitle": "Rövid napi gyakorlatok a fókusz és a memória fejlesztésére. A legjobb eredményeid elmentjük.",
+    "play": "Játék",
+    "back": "Összes játék",
+    "best": "Legjobb: {score}",
+    "noBest": "Még nem játszottál",
+    "start": "Indítás",
+    "again": "Újra játszom",
+    "level": "Szint",
+    "time": "Idő",
+    "mistakes": "Hibák",
+    "newBest": "Új egyéni csúcs!",
+    "yourBest": "Egyéni csúcs: {score}",
+    "recent": "Legutóbbi eredmények",
+    "noRecent": "Itt jelennek meg az eredményeid.",
+    "schulte": {
+      "name": "Schulte-tábla",
+      "description": "Keresd meg a számokat sorrendben, amilyen gyorsan csak tudod. Fejleszti a fókuszt és a vizuális keresést.",
+      "instructions": "Koppints a számokra 1-től {max}-ig sorrendben. Próbáld a tekinteted a rács közepén tartani.",
+      "levelLabel": "{size} × {size}",
+      "next": "Keresés",
+      "done": "Kész {time} alatt, {mistakes, plural, =0 {hiba nélkül} one {# hibával} other {# hibával}}."
+    },
+    "nback": {
+      "name": "N-back",
+      "description": "Jegyezd meg a felvillanó betűket. Fejleszti a munkamemóriát.",
+      "instructions": "A betűk egyenként jelennek meg. Nyomd meg a „Match” gombot (vagy a szóköz billentyűt), ha a betű megegyezik {n, plural, one {az előzővel} other {a # lépéssel korábbival}}.",
+      "levelLabel": "{n}-back",
+      "match": "Match",
+      "trial": "{current} / {total} betű",
+      "done": "Pontosság {accuracy}: {hits} találat, {misses} kihagyás, {falseAlarms} téves riasztás."
+    }
+  },
+  "courses": {
+    "title": "Kurzusok",
+    "subtitle": "Rövid, gyakorlatias leckék a gondolkodásod megértéséhez és fejlesztéséhez.",
+    "soon": "Az első kurzusaink előkészítés alatt állnak, hamarosan itt jelennek meg.",
+    "cta": "Addig is játssz az agytornákkal",
+    "open": "Megnyitás",
+    "lessons": "{n, plural, one {# lecke} other {# lecke}}",
+    "beyondIq": {
+      "name": "IQ-n túl: A gondolkodási profilod",
+      "description": "Hét lecke a gondolkodásodról: személyiség, érzelmek, érvelés és döntések. A profilod az utolsó leckében áll össze."
+    },
+    "sharpMind": {
+      "name": "Éles elme alapok",
+      "description": "Hat lecke gyakorlati memória-, logika- és fókuszfejlesztéssel, minden leckében egy gyakorlattal."
+    }
+  },
+  "tests": {
+    "title": "Tesztek",
+    "subtitle": "További tesztek a gondolkodásod különböző oldalainak felfedezéséhez.",
+    "open": "Megnyitás",
+    "meta": "{questions} kérdés · {minutes} perc",
+    "quickIq": {
+      "name": "Gyors IQ-teszt",
+      "description": "Tizenöt kérdés mintákról, logikáról, számokról, szavakról és formákról. Rövid becslés a szintedről és az erősségeidről."
+    },
+    "spatial": {
+      "name": "Térbeli gondolkodás teszt",
+      "description": "Forgasd a tárgyakat a fejedben, hajtogass kockákat és papírt, és képzeld el a szerkezeteket más szögből."
+    }
+  },
+  "legal": {
+    "terms": "Felhasználási feltételek",
+    "privacy": "Adatvédelmi irányelvek",
+    "refund": "Visszatérítési szabályzat"
+  }
+}

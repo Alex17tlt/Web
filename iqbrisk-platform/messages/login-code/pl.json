@@ -1,0 +1,21 @@
+{
+  "loginCode": {
+    "title": "Sprawdź swoją skrzynkę odbiorczą",
+    "existing": "Ten test lub adres e-mail jest już powiązany z członkostwem w IQBrisk. Zaloguj się poniżej, aby zobaczyć swoje wyniki.",
+    "subtitle": "Jeśli konto dla {email} istnieje, wysłaliśmy Ci 6-cyfrowy kod oraz link do logowania. Wpisz kod poniżej lub kliknij link w wiadomości e-mail.",
+    "codeLabel": "6-cyfrowy kod",
+    "submit": "Zaloguj się",
+    "invalid": "Ten kod jest błędny lub wygasł. Sprawdź najnowszą wiadomość e-mail lub poproś o nowy kod.",
+    "resent": "Wysłaliśmy Ci nowy kod.",
+    "resend": "Wyślij nowy kod",
+    "changeEmail": "Użyj innego adresu e-mail",
+    "email": {
+      "subject": "{code} to Twój kod logowania do IQBrisk",
+      "intro": "Użyj tego kodu, aby zalogować się do IQBrisk:",
+      "codeNote": "Kod wygasa za {minutes} minut. Nigdy nikomu go nie udostępniaj.",
+      "linkIntro": "Lub zaloguj się jednym kliknięciem. Ten link jest ważny przez 1 godzinę:",
+      "cta": "Zaloguj się",
+      "ignore": "Jeśli nie prosiłeś o tę wiadomość, możesz ją bezpiecznie zignorować."
+    }
+  }
+}

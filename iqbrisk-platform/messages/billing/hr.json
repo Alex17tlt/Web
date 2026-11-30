@@ -1,0 +1,37 @@
+{
+  "billing": {
+    "alreadyMember": "Već si član IQBrisk platforme, stoga nije izvršena nova naplata. Ovdje su tvoji rezultati.",
+    "pastDue": "Tvoja posljednja uplata nije prošla. Automatski ćemo pokušati ponovno, a ti u međuvremenu zadržavaš pristup. Ažuriraj karticu kako ne bi izgubio pristup.",
+    "updateCard": "Ažuriraj karticu za plaćanje",
+    "cardError": "Nismo uspjeli otvoriti stranicu za ažuriranje kartice. Pokušaj ponovno ili nam se javi na {email}.",
+    "checkoutTerms": "Danas plaćaš samo probnu cijenu. Nakon {days} dana, tvoje se članstvo automatski obnavlja po mjesečnoj cijeni prikazanoj iznad, sve dok ga ne otkažeš. Članstvo možeš otkazati bilo kada u svom računu.",
+    "email": {
+      "trialReminder": {
+        "subject": "Tvoje IQBrisk probno razdoblje završava {date}",
+        "intro": "Kratki podsjetnik: tvoje IQBrisk probno razdoblje uskoro završava.",
+        "chargeDate": "Prva mjesečna uplata",
+        "amount": "Iznos",
+        "body": "Dana {date} tvoje se članstvo automatski nastavlja i bit će ti naplaćeno {price}. Nakon toga, {price} se naplaćuje svakog mjeseca dok ne otkažeš.",
+        "manage": "Upravljaj članstvom",
+        "cancelNote": "Ne želiš nastaviti? Otkaži prije {date} i neće ti biti naplaćeno:",
+        "cancelLink": "Otkaži pretplatu"
+      },
+      "renewal": {
+        "subject": "Tvoja potvrda o uplati za IQBrisk",
+        "intro": "Hvala! Tvoje IQBrisk članstvo je obnovljeno.",
+        "item": "IQBrisk članstvo (1 mjesec)",
+        "amount": "Plaćeni iznos",
+        "date": "Datum",
+        "invoice": "Broj računa",
+        "viewInvoice": "Vidi račun",
+        "next": "Tvoja sljedeća obnova je {date}. Članstvo možeš otkazati bilo kada u svom računu."
+      },
+      "failed": {
+        "subject": "Potrebna radnja: tvoja IQBrisk uplata nije uspjela",
+        "intro": "Nismo uspjeli naplatiti {amount} za tvoje IQBrisk članstvo.",
+        "body": "Automatski ćemo pokušati ponovno tijekom sljedećih dana, a ti u međuvremenu zadržavaš puni pristup. Kako ne bi izgubio pristup, ažuriraj svoju karticu za plaćanje.",
+        "cta": "Ažuriraj karticu za plaćanje"
+      }
+    }
+  }
+}

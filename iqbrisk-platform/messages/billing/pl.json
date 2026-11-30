@@ -1,0 +1,37 @@
+{
+  "billing": {
+    "alreadyMember": "Jesteś już członkiem IQBrisk, więc nie pobrano nowej opłaty. Oto Twoje wyniki.",
+    "pastDue": "Twoja ostatnia płatność nie powiodła się. Ponowimy próbę automatycznie, a Ty w międzyczasie zachowujesz dostęp. Zaktualizuj kartę, aby go nie stracić.",
+    "updateCard": "Zaktualizuj kartę płatniczą",
+    "cardError": "Nie udało się otworzyć strony aktualizacji karty. Spróbuj ponownie lub skontaktuj się z nami pod adresem {email}.",
+    "checkoutTerms": "Dziś płacisz tylko cenę próbną. Po {days} dniach Twoje członkostwo odnowi się automatycznie w cenie miesięcznej podanej powyżej, dopóki go nie anulujesz. Możesz zrezygnować w dowolnym momencie w swoim koncie.",
+    "email": {
+      "trialReminder": {
+        "subject": "Twój okres próbny IQBrisk kończy się {date}",
+        "intro": "Krótkie przypomnienie: Twój okres próbny IQBrisk wkrótce się kończy.",
+        "chargeDate": "Pierwsza miesięczna opłata",
+        "amount": "Kwota",
+        "body": "{date} Twoje członkostwo zostanie automatycznie przedłużone i zostanie pobrana opłata {price}. Następnie co miesiąc będzie pobierane {price}, dopóki nie anulujesz subskrypcji.",
+        "manage": "Zarządzaj członkostwem",
+        "cancelNote": "Nie chcesz kontynuować? Anuluj przed {date}, a opłata nie zostanie pobrana:",
+        "cancelLink": "Anuluj subskrypcję"
+      },
+      "renewal": {
+        "subject": "Twoje potwierdzenie płatności IQBrisk",
+        "intro": "Dziękujemy! Twoje członkostwo IQBrisk zostało odnowione.",
+        "item": "Członkostwo IQBrisk (1 miesiąc)",
+        "amount": "Zapłacona kwota",
+        "date": "Data",
+        "invoice": "Numer faktury",
+        "viewInvoice": "Zobacz fakturę",
+        "next": "Twoje kolejne odnowienie przypada na {date}. Możesz anulować w dowolnym momencie w swoim koncie."
+      },
+      "failed": {
+        "subject": "Wymagane działanie: płatność za IQBrisk nie powiodła się",
+        "intro": "Nie udało się pobrać {amount} za Twoje członkostwo IQBrisk.",
+        "body": "Będziemy ponawiać próbę automatycznie przez kolejne dni, a Ty w międzyczasie zachowujesz pełny dostęp. Aby go nie stracić, zaktualizuj swoją kartę płatniczą.",
+        "cta": "Zaktualizuj kartę płatniczą"
+      }
+    }
+  }
+}

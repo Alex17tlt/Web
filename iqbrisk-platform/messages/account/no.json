@@ -1,0 +1,42 @@
+{
+  "account": {
+    "title": "Konto",
+    "subtitle": "Administrer profil, språk og medlemskap.",
+    "saved": "Endringer lagret.",
+    "errorUsername": "Brukernavn må være 2–24 tegn: bokstaver, tall, mellomrom, punktum, bindestrek eller understrek.",
+    "profile": {
+      "title": "Profil",
+      "avatar": "Velg ikon",
+      "username": "Brukernavn",
+      "save": "Lagre profil"
+    },
+    "email": {
+      "title": "E-postadresse",
+      "hint": "Dette er e-postadressen du brukte ved kjøp. Kontakt kundestøtte for å endre den."
+    },
+    "language": {
+      "title": "Språk",
+      "save": "Lagre"
+    },
+    "membership": {
+      "title": "Medlemskap",
+      "plan": "IQBrisk-medlemskap",
+      "price": "{price} / måned",
+      "status": {
+        "trialing": "Prøveperiode",
+        "active": "Aktivt",
+        "canceling": "Avbrutt",
+        "canceled": "Avsluttet",
+        "past_due": "Betalingsproblem"
+      },
+      "trialEnds": "Prøveperioden din utløper {date}. Etter dette fornyes medlemskapet til {price} per måned.",
+      "renews": "Neste fornyelse {date}.",
+      "accessUntil": "Du har tilgang frem til {date}. Du blir ikke belastet igjen."
+    },
+    "support": {
+      "title": "Kundestøtte",
+      "body": "Spørsmål om resultater, fakturering eller tilgang? Vi hjelper deg gjerne.",
+      "cta": "Kontakt kundestøtte på e-post"
+    }
+  }
+}

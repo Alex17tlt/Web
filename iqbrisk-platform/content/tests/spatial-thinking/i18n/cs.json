@@ -1,0 +1,119 @@
+{
+  "ui": {
+    "tag": "Prostorové myšlení · 14 minut",
+    "title": "Test prostorového <em>myšlení</em>",
+    "sub": "Otáčej v mysli objekty, skládej kostky i papír a představuj si struktury z jiných úhlů. Získej své prostorové skóre a profil napříč čtyřmi dovednostmi.",
+    "questions": "otázky",
+    "minutes": "minuty",
+    "areas": "dovednostní oblasti",
+    "start": "Spustit test",
+    "rules": [
+      "Otázky jsou postupně těžší.",
+      "Počítej v hlavě, bez papírových modelů.",
+      "Otázku můžeš přeskočit, ale nelze se k ní vrátit.",
+      "Jakmile časovač dosáhne nuly, test končí."
+    ],
+    "disclaimer": "Tvé prostorové skóre ukazuje podíl získaných bodů, přičemž těžší otázky mají vyšší hodnotu. Jde o tréninkové měřítko, nikoliv o standardizované nebo klinické hodnocení.",
+    "domains": {
+      "rot": "Mentální rotace",
+      "net": "Skládání kostek",
+      "paper": "Skládání papíru",
+      "view": "Úhly pohledu"
+    },
+    "tips": {
+      "rot": "Pro zlepšení mentální rotace si vyber jednu výraznou část objektu a při otáčení sleduj pouze ji.",
+      "net": "U rozložených kostek nejprve najdi dvojice protilehlých stěn: jsou odděleny jedním čtvercem v přímce a nikdy je nelze vidět současně.",
+      "paper": "Při skládání papíru rozkládej po jednom kroku a nejprve zrcadli otvory přes poslední přehyb.",
+      "view": "U úhlů pohledu si představ, že stojíš tam, kde začíná šipka, a v každé řadě počítej pouze nejvyšší sloupec."
+    },
+    "skip": "Přeskočit",
+    "next": "Další",
+    "finish": "Zobrazit výsledek",
+    "timeout": "Čas vypršel. Zde je tvůj výsledek pro otázky, na které jsi odpověděl.",
+    "yourScore": "Tvé prostorové skóre",
+    "levels": [
+      {
+        "label": "Výjimečné",
+        "text": "Otáčíš, skládáš a měníš úhly pohledu s lehkostí."
+      },
+      {
+        "label": "Silné",
+        "text": "Tvé prostorové dovednosti jsou vysoko nad základy. Nejtěžší rotace jsou tvým dalším krokem."
+      },
+      {
+        "label": "Solidní",
+        "text": "Zvládáš většinu úkolů. Pravidelný trénink rotací a sítí tě rychle posune výš."
+      },
+      {
+        "label": "Rozvíjející se",
+        "text": "Prostorové myšlení se tréninkem rychle zlepšuje. Začni s úkoly na úhly pohledu a papír."
+      }
+    ],
+    "correct": "Správné odpovědi",
+    "time": "Čas",
+    "strongest": "Nejsilnější dovednost",
+    "profile": "Tvůj profil",
+    "review": "Zkontrolovat odpovědi",
+    "answer": "Odpověď",
+    "skipped": "přeskočeno",
+    "again": "Zopakovat"
+  },
+  "q": [
+    {
+      "q": "Zelená šipka ukazuje, odkud se díváš. Která možnost představuje pohled z této strany?",
+      "why": "Z této strany vidíš nejvyšší sloupec v každé řadě kostek. Při čtení zleva doprava jsou výšky 1, 1, 2."
+    },
+    {
+      "q": "Papír je složen podle obrázku a poté je skrz všechny vrstvy proražen otvor. Jak vypadá po rozložení?",
+      "why": "Rozkládání zrcadlí každý otvor přes každou čáru přehybu, takže papír nakonec obsahuje 2 otvory umístěné symetricky podle přehybů."
+    },
+    {
+      "q": "Která možnost představuje stejný objekt jako ten na obrázku, jen otočený v prostoru?",
+      "why": "Tato možnost je stejný objekt, jen otočený. Ostatní tři jsou jeho zrcadlové obrazy: žádnou rotací je nelze převést na původní objekt."
+    },
+    {
+      "q": "Kterou kostku lze složit z této sítě?",
+      "why": "Po složení sítě může být kroužek nahoře, fialová stěna vlevo a tečka vpravo. Kroužek a růžová stěna jsou protilehlé, takže je nikdy neuvidíš společně; ostatní špatné možnosti ukazují správné stěny v zrcadlovém pořadí."
+    },
+    {
+      "q": "Zelená šipka ukazuje, odkud se díváš. Která možnost odpovídá pohledu z této strany?",
+      "why": "Z této strany vidíš nejvyšší sloupec v každé řadě kostek. Při čtení zleva doprava jsou výšky 3, 2, 1."
+    },
+    {
+      "q": "Papír je složen podle obrázku a poté je skrz všechny vrstvy vyražena dírka. Jak vypadá po rozložení?",
+      "why": "Rozkládání zrcadlí každou dírku přes každou čáru ohybu, takže papír nakonec obsahuje 4 dírky umístěné symetricky kolem ohybů."
+    },
+    {
+      "q": "Která možnost představuje stejný objekt jako ten na obrázku, jen otočený v prostoru?",
+      "why": "Tato možnost je stejný objekt, jen otočený. Ostatní tři jsou jeho zrcadlové obrazy: žádnou rotací je nelze převést na původní objekt."
+    },
+    {
+      "q": "Kterou kostku lze složit z této sítě?",
+      "why": "Po složení sítě může být růžová stěna nahoře, čtyři tečky vlevo a fialová stěna vpravo. Růžová stěna a tečka jsou protilehlé, takže je nikdy neuvidíš společně; ostatní špatné možnosti ukazují správné stěny v zrcadlovém pořadí."
+    },
+    {
+      "q": "Zelená šipka ukazuje, odkud se díváš. Která možnost odpovídá pohledu z této strany?",
+      "why": "Z této strany vidíš nejvyšší sloupec v každé řadě kostek. Při čtení zleva doprava jsou výšky 2, 2, 3."
+    },
+    {
+      "q": "Která možnost představuje stejný objekt jako ten na obrázku, jen otočený v prostoru?",
+      "why": "Tato možnost je stejný objekt, jen otočený. Ostatní tři jsou jeho zrcadlové obrazy: žádnou rotací je nelze převést na původní objekt."
+    },
+    {
+      "q": "Kterou kostku lze složit z této sítě?",
+      "why": "Po složení sítě může být mátová stěna nahoře, růžová stěna vlevo a kroužek vpravo. Kroužek a čtyři tečky jsou protilehlé, takže je nikdy neuvidíš společně; ostatní špatné možnosti ukazují správné stěny v zrcadlovém pořadí."
+    },
+    {
+      "q": "Papír je složen podle obrázku a poté je skrz všechny vrstvy vyražena dírka. Jak vypadá po rozložení?",
+      "why": "Rozkládání zrcadlí každou dírku přes každou čáru ohybu, takže papír nakonec obsahuje 8 dírek umístěných symetricky kolem ohybů."
+    },
+    {
+      "q": "Která možnost představuje stejný objekt jako ten na obrázku, jen otočený v prostoru?",
+      "why": "Tato možnost je stejný objekt, jen otočený. Ostatní tři jsou jeho zrcadlové obrazy: žádnou rotací je nelze převést na původní objekt."
+    },
+    {
+      "q": "Kterou kostku lze složit z této sítě?",
+      "why": "Po složení sítě může být fialová stěna nahoře, čtyři tečky vlevo a kroužek vpravo. Růžová stěna a kroužek jsou protilehlé, takže je nikdy neuvidíš společně; ostatní špatné možnosti ukazují správné stěny v zrcadlovém pořadí."
+    }
+  ]
+}

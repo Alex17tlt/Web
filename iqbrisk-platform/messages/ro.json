@@ -1,0 +1,164 @@
+{
+  "common": {
+    "brand": "IQBrisk",
+    "support": "Asistență",
+    "logout": "Deconectare",
+    "cancelSubscription": "Anulează abonamentul",
+    "disclaimer": "Doar în scopuri educaționale și de autocunoaștere. Nu reprezintă o evaluare medicală, psihologică sau de diagnostic."
+  },
+  "nav": {
+    "dashboard": "Tablou de bord",
+    "courses": "Cursuri",
+    "tests": "Teste",
+    "games": "Jocuri",
+    "account": "Cont"
+  },
+  "domains": {
+    "reasoning": "Raționament",
+    "memory": "Memorie",
+    "attention": "Atenție",
+    "speed": "Viteză",
+    "flexibility": "Flexibilitate"
+  },
+  "login": {
+    "title": "Conectează-te la IQBrisk",
+    "subtitle": "Introdu adresa de e-mail folosită la finalizarea comenzii și îți vom trimite un link de conectare.",
+    "emailLabel": "Adresă de e-mail",
+    "submit": "Trimite linkul de conectare",
+    "sent": "Dacă există un cont pentru acest e-mail, linkul de conectare este pe drum. Te rugăm să verifici căsuța poștală.",
+    "expired": "Acest link a expirat sau este invalid. Solicită unul nou mai jos.",
+    "pending": "Încă îți confirmăm plata. Linkul de acces va sosi prin e-mail în scurt timp sau poți solicita un link de conectare mai jos."
+  },
+  "dashboard": {
+    "greeting": "Bun venit, {name}",
+    "yourScore": "Scorul tău de tip IQ",
+    "percentile": "Percentilă estimată: {percentile}",
+    "takenOn": "Test finalizat pe {date}",
+    "profileTitle": "Profilul tău cognitiv",
+    "viewCertificate": "Vezi certificatul",
+    "downloadReport": "Descarcă Brain Booster Pack",
+    "unlockReport": "Obține Brain Booster Pack",
+    "showResult": "Arată rezultatul meu",
+    "noResult": "Nu am găsit încă un test finalizat pentru contul tău.",
+    "purchaseError": "Nu am putut finaliza plata. Te rugăm să încerci din nou.",
+    "reportReadyTitle": "Brain Booster Pack este gata",
+    "reportReadyBody": "Mulțumim pentru achiziționarea Brain Booster Pack. Descarcă-l de aici.",
+    "reportReadyClose": "Închide"
+  },
+  "result": {
+    "title": "Rezultatul tău este gata",
+    "subtitle": "Scorul tău de tip IQ",
+    "percentile": "Percentilă estimată: {percentile}",
+    "download": "Descarcă certificatul",
+    "share": "Distribuie rezultatul",
+    "copied": "Link copiat!",
+    "shareText": "Am obținut {iq} la testul IQBrisk. Poți să mă întreci?",
+    "close": "Mergi la tabloul de bord",
+    "dismiss": "Închide"
+  },
+  "upsell": {
+    "chip": "Ofertă unică",
+    "title": "Pachet Brain Boost",
+    "subtitle": "Gândește mai rapid, reține mai mult.",
+    "promo": "Cod promoțional <b>{code}</b> aplicat: reducere de {pct}%",
+    "benefits": {
+      "guide": "Memory Mastery: ghid de 66 de pagini",
+      "workouts": "30 de zile de antrenamente cerebrale de 10 minute",
+      "price": "Preț unic: {price}"
+    },
+    "cards": [
+      "Memory Mastery",
+      "Antrenamente zilnice",
+      "Exerciții de logică",
+      "Citire rapidă",
+      "Carte de puzzle-uri",
+      "Plan de concentrare"
+    ],
+    "buy": "Continuă",
+    "skip": "Nu, mulțumesc",
+    "note": "Apasă Continuă pentru acces instantaneu. Aceasta este o plată unică, nu un abonament.",
+    "close": "Închide",
+    "error": "Nu am putut finaliza plata. Te rugăm să încerci din nou."
+  },
+  "ready": {
+    "title": "Ești <em>gata!</em>",
+    "subtitle": "Raportul tău IQ și planul personal sunt pregătite în contul tău IQBrisk.",
+    "steps": {
+      "tap": "Apasă butonul „Mergi la IQBrisk”",
+      "login": "Conectează-te cu <b>{email}</b>",
+      "score": "Vezi scorul tău IQ și începe antrenamentul"
+    },
+    "open": "Mergi la IQBrisk",
+    "tip": "Sfat: adaugă site-ul la semne de carte pentru a reveni la antrenament cu o singură atingere.",
+    "help": "Ai nevoie de ajutor? Scrie-ne la"
+  },
+  "inactive": {
+    "title": "Abonamentul tău nu este activ",
+    "body": "Abonamentul tău a expirat, așa că accesul la platformă este suspendat. Ai nevoie de ajutor? Contactează-ne la {email}.",
+    "downloadReport": "Descarcă Pachetul Brain Booster"
+  },
+  "email": {
+    "greeting": "Bună, {name},",
+    "footer": "Întrebări? Contactează-ne la {email}.",
+    "cardFallback": "Card",
+    "welcome": {
+      "subject": "Rezultatele tale IQBrisk sunt gata",
+      "preheader": "Vezi scorul tău IQ, obține certificatul și începe planul tău personal de antrenament.",
+      "greeting": "Salutare,",
+      "intro": "Ai terminat testul IQ. Acum vezi cum te-ai descurcat și pune rezultatele la treabă. Rezultatele complete, certificatul IQ personal și planul de antrenament cerebral sunt gata în contul tău IQBrisk.",
+      "cta": "Vezi rezultatele mele IQ",
+      "planLead": "Cu planul tău IQBrisk, poți:",
+      "benefits": {
+        "resultsTitle": "Explorează rezultatele.",
+        "results": "Analizează rezultatele complete ale testului IQ și accesează certificatul personal.",
+        "practiceTitle": "Exersează o abilitate diferită în fiecare zi.",
+        "practice": "Joacă jocuri scurte care îți provoacă memoria, logica și concentrarea.",
+        "progressTitle": "Vezi cum progresezi.",
+        "progress": "Urmărește scorurile jocurilor în timp și vezi la ce exerciții devii mai bun."
+      },
+      "nudge": "Ai 10 minute astăzi? Încearcă prima sesiune de antrenament și obține o bază de referință cu care să compari scorurile viitoare.",
+      "summaryTitle": "Rezumatul comenzii tale",
+      "trial": "Perioadă de probă",
+      "trialValue": "{days} zile",
+      "paidToday": "Plătit astăzi",
+      "method": "Metodă de plată",
+      "invoice": "Factura nr.",
+      "renewal": "Abonamentul tău se va reînnoi automat la prețul de {price} pe {period} începând cu {date}. Poți gestiona sau anula abonamentul din contul tău IQBrisk înainte de acea dată pentru a evita taxa de reînnoire.",
+      "period": "lună",
+      "questions": "Dacă ai întrebări despre rezultatele tale, planul tău sau facturare, trimite-ne un e-mail la {email}.",
+      "signoff": "Ne vedem la antrenament,",
+      "team": "Echipa IQBrisk"
+    },
+    "pack": {
+      "subject": "Pachetul tău IQBrisk Brain Boost este gata",
+      "preheader": "Explorează-ți punctele forte cognitive, descarcă certificatul tău IQ și obține acces anticipat la jocuri noi.",
+      "greeting": "Salut,",
+      "intro": "Pachetul tău IQBrisk Brain Boost este activ. Analizează mai atent abilitățile din spatele scorului tău IQ și încearcă provocări noi pe măsură ce devin disponibile.",
+      "benefits": {
+        "analysisTitle": "Raport de analiză extins.",
+        "analysis": "Vezi cum te-ai descurcat la diferite abilități cognitive și descoperă unde ai obținut cel mai mare scor.",
+        "certificateTitle": "Certificat IQ personalizat.",
+        "certificate": "Descarcă un certificat cu numele tău pentru a-l păstra sau a-l distribui.",
+        "gamesTitle": "Acces anticipat la jocuri noi.",
+        "games": "Fii printre primii care joacă noile provocări IQBrisk."
+      },
+      "cta": "Explorează raportul meu IQ",
+      "receiptTitle": "Chitanța ta",
+      "purchase": "Achiziție",
+      "item": "Pachet IQBrisk Brain Boost",
+      "amount": "Sumă plătită",
+      "date": "Data plății",
+      "method": "Metodă de plată",
+      "invoice": "Factura nr.",
+      "note": "Brain Boost Pack este o achiziție unică, fără reînnoire automată. Taxa va apărea pe extrasul tău de cont ca {descriptor}.",
+      "signoff": "Mulțumim,",
+      "team": "Echipa IQBrisk"
+    },
+    "login": {
+      "subject": "Link-ul tău de conectare IQBrisk",
+      "intro": "Dă clic pe butonul de mai jos pentru a te conecta. Acest link este valabil timp de 1 oră.",
+      "cta": "Conectare",
+      "ignore": "Dacă nu ai solicitat acest e-mail, îl poți ignora fără griji."
+    }
+  }
+}

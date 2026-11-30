@@ -1,0 +1,183 @@
+{
+  "ui": {
+    "tag": "12 minutos",
+    "title": "Teste de <em>QI</em> rápido",
+    "sub": "15 perguntas sobre padrões, lógica, números, palavras e formas. Obtém uma estimativa do teu nível de QI e um perfil dos teus pontos fortes.",
+    "questions": "perguntas",
+    "minutes": "minutos",
+    "areas": "áreas de competência",
+    "start": "Iniciar o teste",
+    "rules": [
+      "As perguntas tornam-se mais difíceis à medida que avanças.",
+      "Trabalha sozinho, sem calculadora.",
+      "Podes saltar uma pergunta, mas não podes voltar atrás.",
+      "Quando o temporizador chegar a zero, o teste termina."
+    ],
+    "disclaimer": "Este teste rápido dá uma estimativa aproximada numa escala onde 100 é a média. Não é uma avaliação de QI clínica ou estandardizada e não foi normalizada numa grande população. Considera-o como um retrato rápido para praticar.",
+    "domains": {
+      "num": "Números",
+      "logic": "Lógica",
+      "verb": "Palavras",
+      "vis": "Raciocínio visual"
+    },
+    "skip": "Saltar",
+    "next": "Seguinte",
+    "finish": "Ver o meu resultado",
+    "timeout": "O tempo esgotou-se. Aqui tens o teu resultado para as perguntas que respondeste.",
+    "yourIQ": "O teu QI estimado",
+    "range": "Intervalo provável: {lo}–{hi}",
+    "higher": "Superior a cerca de {p}% das pessoas nesta escala",
+    "levels": [
+      "Muito alto",
+      "Alto",
+      "Acima da média",
+      "Média",
+      "Abaixo da média"
+    ],
+    "correct": "Respostas corretas",
+    "time": "Tempo",
+    "strongest": "Área mais forte",
+    "profile": "O teu perfil",
+    "review": "Rever as respostas",
+    "answer": "Resposta",
+    "skipped": "saltada",
+    "again": "Repetir",
+    "share": "Partilhar resultado",
+    "shareText": "Obtive um QI estimado de {iq} no teste rápido da IQBrisk. Consegues superar?",
+    "copied": "Copiado para a área de transferência"
+  },
+  "q": [
+    {
+      "q": "Que número se segue?",
+      "why": "+6 de cada vez.",
+      "opts": [
+        "27",
+        "28",
+        "29",
+        "31"
+      ]
+    },
+    {
+      "q": "Piloto está para avião assim como capitão está para …",
+      "why": "Um piloto comanda um avião; um capitão comanda um navio.",
+      "opts": [
+        "navio",
+        "mar",
+        "tripulação",
+        "uniforme"
+      ]
+    },
+    {
+      "q": "Qual é a palavra que não pertence ao grupo?",
+      "why": "Cobre, ferro e prata são metais; mármore é uma pedra.",
+      "opts": [
+        "cobre",
+        "ferro",
+        "prata",
+        "mármore"
+      ]
+    },
+    {
+      "q": "Uma receita para 4 pessoas usa 300 g de farinha. Quanta farinha é necessária para 10 pessoas?",
+      "why": "75 g por pessoa × 10 = 750 g.",
+      "opts": [
+        "600 g",
+        "700 g",
+        "750 g",
+        "800 g"
+      ]
+    },
+    {
+      "q": "A caixa A é mais pesada que a caixa B, mas mais leve que a caixa C. A caixa D é mais leve que a caixa B. Qual é a caixa mais leve?",
+      "why": "Ordem do mais pesado: C, A, B, D.",
+      "opts": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "q": "Que número substitui o ponto de interrogação?",
+      "why": "Em cada linha, os dois primeiros números somam o terceiro: 7 + 2 = 9.",
+      "opts": [
+        "5",
+        "9",
+        "11",
+        "14"
+      ]
+    },
+    {
+      "q": "Que opção completa a grelha?",
+      "why": "Em cada linha, o ponteiro roda 45° no sentido dos ponteiros do relógio de célula para célula. A linha inferior começa a apontar para a esquerda, logo a última célula aponta para cima."
+    },
+    {
+      "q": "Todos os zemps são lirps. Alguns lirps são azuis. Nenhuma coisa azul é redonda. Que afirmação tem de ser verdadeira?",
+      "why": "Os lirps azuis não podem ser redondos, logo pelo menos alguns lirps não são redondos. Nada nos diz se algum zemp é azul ou redondo.",
+      "opts": [
+        "Nenhum zemp é redondo",
+        "Alguns lirps não são redondos",
+        "Alguns zemps são azuis",
+        "Todos os lirps são redondos"
+      ]
+    },
+    {
+      "q": "Que número se segue?",
+      "why": "Duplica o número e adiciona 1: 47 × 2 + 1 = 95.",
+      "opts": [
+        "71",
+        "94",
+        "95",
+        "96"
+      ]
+    },
+    {
+      "q": "Um telemóvel perde 10% do seu valor por ano. Vale $500 hoje. Quanto valerá daqui a dois anos?",
+      "why": "Após um ano: $450. Após dois: 90% de $450 = $405. A perda é calculada sobre o novo valor de cada vez.",
+      "opts": [
+        "$400",
+        "$405",
+        "$410",
+        "$450"
+      ]
+    },
+    {
+      "q": "Três destas têm a mesma forma, apenas rodadas. Qual é a diferente?",
+      "why": "É uma imagem espelhada das outras. Nenhuma rotação a pode produzir."
+    },
+    {
+      "q": "Que opção completa a grelha?",
+      "why": "Em cada linha, o terceiro quadrado mostra os pontos que aparecem em exatamente um dos dois primeiros quadrados. Os pontos que aparecem em ambos anulam-se."
+    },
+    {
+      "q": "Qual é o ângulo entre o ponteiro das horas e o dos minutos de um relógio às 9:30?",
+      "why": "Às 9:30, o ponteiro dos minutos aponta para o 6 (180°) e o das horas está a meio caminho entre o 9 e o 10 (285°). 285 − 180 = 105°.",
+      "opts": [
+        "90°",
+        "100°",
+        "105°",
+        "120°"
+      ]
+    },
+    {
+      "q": "Que número se segue?",
+      "why": "Duas sequências alternam: 8, 10, 12, 14 (+2) e 12, 15, 18 (+3). O próximo número pertence à primeira.",
+      "opts": [
+        "14",
+        "16",
+        "20",
+        "21"
+      ]
+    },
+    {
+      "q": "A Ana tem o dobro da idade que o Ben tinha quando a Ana tinha a idade que o Ben tem agora. A Ana tem 40 anos. Que idade tem o Ben?",
+      "why": "Se o Ben tem 30 anos, então há 10 anos a Ana tinha 30 e o Ben tinha 20. A Ana tem agora 40 = 2 × 20.",
+      "opts": [
+        "20",
+        "25",
+        "30",
+        "35"
+      ]
+    }
+  ]
+}

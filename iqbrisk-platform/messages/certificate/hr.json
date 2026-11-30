@@ -1,0 +1,45 @@
+{
+  "certificate": {
+    "pdf": {
+      "title": "Certifikat",
+      "subtitle": "Kognitivna procjena",
+      "certifies": "Ovim se potvrđuje da",
+      "completed": "je završio/la IQBrisk kognitivnu procjenu i postigao/la rezultat IQ tipa",
+      "percentile": "Procijenjeni percentil: {percentile}",
+      "date": "Datum",
+      "id": "ID certifikata",
+      "verify": "Provjeri na"
+    },
+    "page": {
+      "eyebrow": "Certifikat",
+      "title": "Tvoj certifikat",
+      "subtitle": "Preuzmi svoj certifikat kao PDF ili podijeli svoj verificirani rezultat.",
+      "download": "Preuzmi PDF",
+      "viewPublic": "Vidi javnu stranicu",
+      "nameHint": "Ime na certifikatu: {name}.",
+      "editName": "Promijeni ga u svom računu"
+    },
+    "verify": {
+      "verified": "Verificirani certifikat",
+      "body": "Završio/la IQBrisk kognitivnu procjenu dana {date}.",
+      "score": "Rezultat IQ tipa",
+      "percentile": "Procijenjeni percentil: {percentile}",
+      "id": "ID certifikata: {code}",
+      "notFound": "Certifikat nije pronađen",
+      "notFoundBody": "Nismo uspjeli pronaći certifikat s tim ID-om. Molimo provjeri je li ispravno unesen.",
+      "cta": "Riješi IQBrisk test",
+      "metaTitle": "{name} je postigao/la {iq} na IQBrisk testu"
+    },
+    "og": {
+      "verified": "Verificirani rezultat",
+      "scored": "ima rezultat IQ tipa",
+      "percentile": "Procijenjeni percentil: {percentile}"
+    },
+    "account": {
+      "title": "Ime na certifikatu",
+      "hint": "Neobavezno. Prikazuje se na tvom certifikatu i njegovoj javnoj stranici za provjeru. Ako ostaviš prazno, koristit će se tvoje korisničko ime.",
+      "placeholder": "npr. Ana Horvat",
+      "error": "Ime na certifikatu mora imati 2–60 znakova: slova, razmake, točke, apostrofe ili crtice."
+    }
+  }
+}
