@@ -427,8 +427,8 @@ const SCREENS = {
  confirm:{type:'info2', img:'shield', btn:'Confirm and continue', title:'Confirm your <em>answers?</em>', text:'After this point, your answers can\'t be changed.'}
 };
 const TAIL = [
- {id:'email', type:'email'},
  {id:'analyzing', type:'loader'},
+ {id:'email', type:'email'},
  {id:'offer', type:'offer'},
  {id:'done', type:'done', hidden:1}
 ];
@@ -851,10 +851,10 @@ function render(){
   document.body.style.overflow='';
   app.innerHTML=`<section class="scr${s.compact?' compact':''}">${R[s.type](s)}</section>`;
   bar.style.width=quizBarPct(i)+'%';
-  const emailAt=S.findIndex(x=>x.id==='email');
-  const skipTest=document.getElementById('skiptest'); if(skipTest)skipTest.hidden=!QUIZ_SKIP||(emailAt>=0&&i>=emailAt);
+  const analyzingAt=S.findIndex(x=>x.id==='analyzing');
+  const skipTest=document.getElementById('skiptest'); if(skipTest)skipTest.hidden=!QUIZ_SKIP||(analyzingAt>=0&&i>=analyzingAt);
   document.documentElement.classList.toggle('hasskip',s.type==='quiz'&&!!skipTest&&!skipTest.hidden);
-  back.hidden=i===0||['done','analyzing'].includes(s.id);
+  back.hidden=i===0||['done','analyzing','email'].includes(s.id);
   window.scrollTo(0,0);
   if(s.type==='quiz'){qT0=performance.now();if(!st.startedAt){st.startedAt=new Date().toISOString();save()}}
   bind(s); renderDev(); fitQuiz();
@@ -1083,7 +1083,7 @@ async function loadPack(){QUIZ_LOCALE=pickLocale();const en=await fetch('i18n/en
     QUIZ.forEach(q=>{if(st.ans[q.id]===undefined&&q.optIds)st.ans[q.id]=0});
     if(!st.startedAt)st.startedAt=new Date().toISOString();
     save();
-    location.hash='email';
+    location.hash='analyzing';
   };
   window.addEventListener('hashchange',render);
   render();

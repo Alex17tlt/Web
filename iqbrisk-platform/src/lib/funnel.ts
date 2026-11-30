@@ -28,7 +28,7 @@ const SCREEN_LABELS: Record<string, string> = {
 };
 
 /** Always after the quiz, even though they are not in content/quiz.json `order`. */
-const AFTER_QUIZ = ["email", "analyzing", "offer", "checkout", "trial", "upsell", "dashboard"];
+const AFTER_QUIZ = ["analyzing", "email", "offer", "checkout", "trial", "upsell", "dashboard"];
 
 type QuizFile = { order?: string[]; questions?: { id: string }[] };
 const QUIZ_FILE = quizFile as QuizFile;
