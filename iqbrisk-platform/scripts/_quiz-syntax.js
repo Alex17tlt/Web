@@ -347,7 +347,6 @@ offer(){const T=OFFER_TXT,O=OFFER,pct=Math.round((1-O.trialPrice/O.oldPrice)*100
   <div class="gets">${T.get.map((g,i)=>`<div><span>${svgI(gico[i])}</span><p>${g}</p></div>`).join('')}</div>
   <section class="paybox" id="pay" aria-labelledby="coh">
    <h2 id="coh">${T.coH}</h2><div class="cosec"><svg width="18" height="18" viewBox="0 0 24 24" fill="#17C3A2"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>${T.secure}</div>
-   <div class="cosum"><div><span>${T.item}</span><span>${money(O.oldPrice)}</span></div><div><span>${fill(T.discL,{pct})}</span><span class="neg">−${money(O.oldPrice-O.trialPrice)}</span></div><div class="tot"><span>${T.due}</span><span>${money(O.trialPrice)}</span></div><div class="svd">${fill(T.saveL,{amt:money(O.oldPrice-O.trialPrice),pct})}</div></div>
    ${MOCK?`<p class="mockb">${CT.mock}</p>`:''}
    <div class="coem"><b>${T.emailL}</b><span class="r" id="coem"></span></div>
    <p class="coerr" id="coErr" role="alert"></p>
