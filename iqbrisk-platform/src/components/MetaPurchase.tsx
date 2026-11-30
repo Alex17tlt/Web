@@ -37,24 +37,26 @@ function loadPixel() {
   document.head.appendChild(script);
 }
 
-/** Fires one Purchase on the page the buyer lands on after a successful charge. */
+/** Fires one standard event on the page the buyer lands on after a successful charge. */
 export function MetaPurchase({
   value,
   currency,
   eventId,
   contentName,
+  eventName = "Purchase",
 }: {
   value: number;
   currency: string;
   eventId: string;
   contentName: string;
+  eventName?: "Purchase" | "StartTrial";
 }) {
   useEffect(() => {
     loadPixel();
     window.fbq?.("init", PIXEL_ID);
     window.fbq?.("track", "PageView");
-    window.fbq?.("track", "Purchase", { value, currency, content_name: contentName }, { eventID: eventId });
-  }, [value, currency, eventId, contentName]);
+    window.fbq?.("track", eventName, { value, currency, content_name: contentName }, { eventID: eventId });
+  }, [value, currency, eventId, contentName, eventName]);
 
   return null;
 }

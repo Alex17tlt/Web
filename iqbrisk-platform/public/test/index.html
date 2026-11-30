@@ -972,7 +972,7 @@ function bind(s){
         if(session){void session.currency;void session.minorUnitsAmountDivisor;const tot=session.total&&session.total.total;if(tot){void tot.amount;void tot.minorUnitsAmount}}
         const result=await actions.confirm(expressEvent?{redirect:'if_required',expressCheckoutConfirmEvent:expressEvent}:{redirect:'if_required'});
         if(result&&result.type==='error'){paying=false;cardBtn.disabled=false;cardBtn.textContent=cardLabel;if(refusedPay(result.error||result))reachDecline(expressEvent);showPayError('confirm',result.error||result);return}
-        if(result&&result.type==='success'&&handoffUrl){let ref='';try{ref=new URL(handoffUrl).searchParams.get('ref')||''}catch(e){}fbMatch(sessionEmail||st.email);fbTrack('Purchase',{value:OFFER.trialPrice,currency:CUR,content_name:'IQ trial'},ref);window.location.href=withFb(handoffUrl);return}
+        if(result&&result.type==='success'&&handoffUrl){let ref='';try{ref=new URL(handoffUrl).searchParams.get('ref')||''}catch(e){}fbMatch(sessionEmail||st.email);fbTrack('StartTrial',{value:OFFER.trialPrice,currency:CUR,content_name:'IQ trial'},ref);window.location.href=withFb(handoffUrl);return}
         paying=false;cardBtn.disabled=false;cardBtn.textContent=cardLabel;if(refusedPay(result))reachDecline(expressEvent);showPayError('confirm',result||'empty result')}
       catch(e){paying=false;cardBtn.disabled=false;cardBtn.textContent=cardLabel;if(refusedPay(e))reachDecline(expressEvent);showPayError('confirm',e)}}
     async function ensureSession(){const v=currentEmail();if(!emailOk(v))return;const email=v.replace(/[<>&"]/g,'');

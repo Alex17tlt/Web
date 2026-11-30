@@ -69,6 +69,7 @@ export default async function UpsellPage({ searchParams }: Props) {
           currency={paidTrial.currency.toUpperCase()}
           eventId={paidTrial.id}
           contentName="IQ trial"
+          eventName="StartTrial"
         />
       )}
       <div className={styles.ups}>
