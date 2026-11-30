@@ -53,31 +53,6 @@
         "edu",
         "confirm"
       ]
-    },
-    "short_quiz": {
-      "name": "Short Quiz (15Q)",
-      "description": "Shortened 15-question test for quick mobile drop-off comparison",
-      "order": [
-        "q01",
-        "mword",
-        "q02",
-        "q04",
-        "mnum1",
-        "q06",
-        "q08",
-        "q10",
-        "half",
-        "q17",
-        "mshp",
-        "q21",
-        "form",
-        "q27",
-        "q30",
-        "q33",
-        "almost",
-        "edu",
-        "confirm"
-      ]
     }
   }
 }

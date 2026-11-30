@@ -223,31 +223,33 @@ export default async function FunnelPage({
         Bought the trial and Bought the upsell count completed payments. Logged into the dashboard is the last step.
       </p>
 
-      {/* Test Variant Selector */}
-      <div className="mt-6">
-        <div className="text-xs font-bold uppercase tracking-wider text-muted">Test Variant</div>
-        <nav className="mt-2 flex flex-wrap gap-2 text-sm">
-          <a
-            href={buildNavUrl({ range: range ?? undefined, flow: "all", from: sp.from, to: sp.to })}
-            className={`rounded-lg px-3 py-1.5 transition ${
-              activeFlow === "all" ? "bg-brand text-white font-extrabold" : "bg-surface-2 text-muted hover:text-ink"
-            }`}
-          >
-            All Variants
-          </a>
-          {availableFlows.map((f) => (
+      {/* Test Variant Selector (shown when split tests are configured) */}
+      {availableFlows.length > 1 && (
+        <div className="mt-6">
+          <div className="text-xs font-bold uppercase tracking-wider text-muted">Test Variant</div>
+          <nav className="mt-2 flex flex-wrap gap-2 text-sm">
             <a
-              key={f.id}
-              href={buildNavUrl({ range: range ?? undefined, flow: f.id, from: sp.from, to: sp.to })}
+              href={buildNavUrl({ range: range ?? undefined, flow: "all", from: sp.from, to: sp.to })}
               className={`rounded-lg px-3 py-1.5 transition ${
-                activeFlow === f.id ? "bg-brand text-white font-extrabold" : "bg-surface-2 text-muted hover:text-ink"
+                activeFlow === "all" ? "bg-brand text-white font-extrabold" : "bg-surface-2 text-muted hover:text-ink"
               }`}
             >
-              {f.name}
+              All Variants
             </a>
-          ))}
-        </nav>
-      </div>
+            {availableFlows.map((f) => (
+              <a
+                key={f.id}
+                href={buildNavUrl({ range: range ?? undefined, flow: f.id, from: sp.from, to: sp.to })}
+                className={`rounded-lg px-3 py-1.5 transition ${
+                  activeFlow === f.id ? "bg-brand text-white font-extrabold" : "bg-surface-2 text-muted hover:text-ink"
+                }`}
+              >
+                {f.name}
+              </a>
+            ))}
+          </nav>
+        </div>
+      )}
 
       {/* Date Range Navigation */}
       <div className="mt-5">
@@ -289,10 +291,14 @@ export default async function FunnelPage({
       </form>
       <p className="mt-2 text-xs text-muted">Days run from midnight to midnight UTC. The same date in both fields is that one day.</p>
 
-      {/* Split Test Comparison Scorecard */}
-      <h2 className="mt-10 text-xl font-extrabold">Variant comparison</h2>
-      <p className="mt-1 text-sm text-muted">Side-by-side performance comparison across all configured test funnels.</p>
-      <FlowComparisonTable comparison={comparison} activeFlow={activeFlow} />
+      {/* Split Test Comparison Scorecard (shown when split tests are configured) */}
+      {availableFlows.length > 1 && (
+        <>
+          <h2 className="mt-10 text-xl font-extrabold">Variant comparison</h2>
+          <p className="mt-1 text-sm text-muted">Side-by-side performance comparison across all configured test funnels.</p>
+          <FlowComparisonTable comparison={comparison} activeFlow={activeFlow} />
+        </>
+      )}
 
       {/* Step-by-Step Drop-Off Funnel */}
       <div className="mt-10 flex items-baseline justify-between">
