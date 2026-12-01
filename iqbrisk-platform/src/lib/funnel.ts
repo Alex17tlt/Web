@@ -26,6 +26,164 @@ const PAY_METHODS = [
   { id: "card", label: "Card" },
 ] as const;
 
+export type FunnelRange = "today" | "yesterday" | "7" | "30" | "all";
+
+const DAY_REGEX = /^(\d{4})-(\d{2})-(\d{2})$/;
+
+/** Midnight UTC of a calendar day (YYYY-MM-DD). Invalid dates return null. */
+export function utcDay(value: string | undefined | null): Date | null {
+  if (!value) return null;
+  const match = DAY_REGEX.exec(value);
+  if (!match) return null;
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  const date = new Date(Date.UTC(year, month - 1, day));
+  if (date.getUTCFullYear() !== year || date.getUTCMonth() !== month - 1 || date.getUTCDate() !== day) return null;
+  return date;
+}
+
+export function dayKey(date: Date): string {
+  const month = String(date.getUTCMonth() + 1).padStart(2, "0");
+  const day = String(date.getUTCDate()).padStart(2, "0");
+  return `${date.getUTCFullYear()}-${month}-${day}`;
+}
+
+export function utcToday(): Date {
+  const now = new Date();
+  return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+}
+
+export function utcYesterday(): Date {
+  const today = utcToday();
+  return new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate() - 1));
+}
+
+export function nextUtcDay(date: Date): Date {
+  return new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate() + 1));
+}
+
+export type ResolvedDateBounds = {
+  since: Date | null;
+  until: Date | null;
+  range: FunnelRange | null;
+  fromKey: string;
+  toKey: string;
+  todayKey: string;
+  yesterdayKey: string;
+  displayLabel: string;
+  isCustom: boolean;
+};
+
+export function resolveDateBounds(params: {
+  range?: string | null;
+  from?: string | null;
+  to?: string | null;
+}): ResolvedDateBounds {
+  const today = utcToday();
+  const yesterday = utcYesterday();
+  const todayStr = dayKey(today);
+  const yesterdayStr = dayKey(yesterday);
+
+  const fromDay = utcDay(params.from);
+  const toDay = utcDay(params.to);
+
+  // If custom dates were supplied
+  if (fromDay && toDay) {
+    const [start, end] = fromDay.getTime() <= toDay.getTime() ? [fromDay, toDay] : [toDay, fromDay];
+    const sKey = dayKey(start);
+    const eKey = dayKey(end);
+    let label = `${sKey} → ${eKey}`;
+    if (sKey === eKey) {
+      label = sKey === todayStr ? `Today (${sKey})` : sKey === yesterdayStr ? `Yesterday (${sKey})` : sKey;
+    }
+    return {
+      since: start,
+      until: nextUtcDay(end),
+      range: null,
+      fromKey: sKey,
+      toKey: eKey,
+      todayKey: todayStr,
+      yesterdayKey: yesterdayStr,
+      displayLabel: label,
+      isCustom: true,
+    };
+  }
+
+  const r = params.range;
+
+  if (r === "today") {
+    return {
+      since: today,
+      until: nextUtcDay(today),
+      range: "today",
+      fromKey: todayStr,
+      toKey: todayStr,
+      todayKey: todayStr,
+      yesterdayKey: yesterdayStr,
+      displayLabel: `Today (${todayStr})`,
+      isCustom: false,
+    };
+  }
+
+  if (r === "yesterday") {
+    return {
+      since: yesterday,
+      until: today,
+      range: "yesterday",
+      fromKey: yesterdayStr,
+      toKey: yesterdayStr,
+      todayKey: todayStr,
+      yesterdayKey: yesterdayStr,
+      displayLabel: `Yesterday (${yesterdayStr})`,
+      isCustom: false,
+    };
+  }
+
+  if (r === "7") {
+    const sevenDaysAgo = new Date(Date.now() - 7 * 86_400_000);
+    return {
+      since: sevenDaysAgo,
+      until: null,
+      range: "7",
+      fromKey: dayKey(sevenDaysAgo),
+      toKey: todayStr,
+      todayKey: todayStr,
+      yesterdayKey: yesterdayStr,
+      displayLabel: `Last 7 days (${dayKey(sevenDaysAgo)} → ${todayStr})`,
+      isCustom: false,
+    };
+  }
+
+  if (r === "30") {
+    const thirtyDaysAgo = new Date(Date.now() - 30 * 86_400_000);
+    return {
+      since: thirtyDaysAgo,
+      until: null,
+      range: "30",
+      fromKey: dayKey(thirtyDaysAgo),
+      toKey: todayStr,
+      todayKey: todayStr,
+      yesterdayKey: yesterdayStr,
+      displayLabel: `Last 30 days (${dayKey(thirtyDaysAgo)} → ${todayStr})`,
+      isCustom: false,
+    };
+  }
+
+  // "all" or default
+  return {
+    since: null,
+    until: null,
+    range: "all",
+    fromKey: "",
+    toKey: "",
+    todayKey: todayStr,
+    yesterdayKey: yesterdayStr,
+    displayLabel: "All time",
+    isCustom: false,
+  };
+}
+
 export function rangeSince(range: "7" | "30" | "all" | null | string): Date | null {
   if (!range || range === "all") return null;
   const days = Number(range);

@@ -6,50 +6,14 @@ import {
   funnelReport,
   macroFunnelReport,
   paymentMethodReport,
-  rangeSince,
+  resolveDateBounds,
   type CheckoutFormReport,
   type FlowComparisonRow,
   type FunnelRow,
   type PaymentMethodGroup,
 } from "@/lib/funnel";
 import { getQuizFlows, AFTER_QUIZ_STEPS } from "@/lib/quiz-flows";
-
-type Range = "7" | "30" | "all";
-
-const RANGES: { id: Range; label: string }[] = [
-  { id: "7", label: "Last 7 days" },
-  { id: "30", label: "Last 30 days" },
-  { id: "all", label: "All time" },
-];
-
-function rangeOf(value: string | undefined): Range {
-  return value === "7" || value === "30" ? value : "all";
-}
-
-const DAY = /^(\d{4})-(\d{2})-(\d{2})$/;
-
-/** Midnight UTC of a real calendar day. Invalid dates are ignored. */
-function utcDay(value: string | undefined): Date | null {
-  if (!value) return null;
-  const match = DAY.exec(value);
-  if (!match) return null;
-  const year = Number(match[1]);
-  const month = Number(match[2]);
-  const day = Number(match[3]);
-  const date = new Date(Date.UTC(year, month - 1, day));
-  if (date.getUTCFullYear() !== year || date.getUTCMonth() !== month - 1 || date.getUTCDate() !== day) return null;
-  return date;
-}
-
-function dayKey(date: Date) {
-  const month = String(date.getUTCMonth() + 1).padStart(2, "0");
-  const day = String(date.getUTCDate()).padStart(2, "0");
-  return `${date.getUTCFullYear()}-${month}-${day}`;
-}
-
-function nextUtcDay(date: Date) {
-  return new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate() + 1));
-}
+import { DateRangeFilter } from "./DateRangeFilter";
 
 /** Share of the comparison step. Sub-1% stays visible instead of rounding to 0%. */
 function continuedLabel(value: number | null | undefined) {
@@ -301,12 +265,8 @@ export default async function FunnelPage({
   const availableFlows = Object.values(flows);
   const activeFlow = sp.flow && (sp.flow === "all" || flows[sp.flow]) ? sp.flow : "all";
 
-  const fromDay = utcDay(sp.from);
-  const toDay = utcDay(sp.to);
-  const custom = fromDay && toDay ? (fromDay.getTime() <= toDay.getTime() ? { from: fromDay, to: toDay } : { from: toDay, to: fromDay }) : null;
-  const range = custom ? null : rangeOf(sp.range);
-  const since = custom ? custom.from : rangeSince(range);
-  const until = custom ? nextUtcDay(custom.to) : null;
+  const dateBounds = resolveDateBounds({ range: sp.range, from: sp.from, to: sp.to });
+  const { since, until, range, fromKey, toKey, todayKey, yesterdayKey, displayLabel, isCustom } = dateBounds;
 
   const comparison = funnelComparisonReport(since, until);
   const selectedFlowId = activeFlow === "all" ? null : activeFlow;
@@ -350,7 +310,7 @@ export default async function FunnelPage({
   return (
     <main className="mx-auto max-w-6xl px-4 py-8 md:px-8 space-y-8">
       {/* Top Header & Toolbar */}
-      <div className="card p-6">
+      <div className="card p-6 space-y-5">
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div>
             <div className="flex items-center gap-2">
@@ -367,25 +327,7 @@ export default async function FunnelPage({
             </p>
           </div>
 
-          {/* Quick Date Range Selectors */}
-          <div className="flex flex-wrap items-center gap-1.5 rounded-xl border border-line bg-surface-2 p-1 text-xs">
-            {RANGES.map((item) => (
-              <a
-                key={item.id}
-                href={buildNavUrl({ range: item.id, flow: activeFlow, from: undefined, to: undefined })}
-                className={`rounded-lg px-3 py-1.5 font-bold transition ${
-                  item.id === range ? "bg-white text-ink shadow-sm" : "text-muted hover:text-ink"
-                }`}
-              >
-                {item.label}
-              </a>
-            ))}
-          </div>
-        </div>
-
-        {/* Variant Pills & Custom Date Row */}
-        <div className="mt-5 flex flex-col gap-4 border-t border-line pt-4 md:flex-row md:items-center md:justify-between">
-          {availableFlows.length > 1 ? (
+          {availableFlows.length > 1 && (
             <div className="flex flex-wrap items-center gap-1.5 text-xs">
               <span className="font-bold uppercase tracking-wider text-muted mr-1">Variant:</span>
               <a
@@ -408,30 +350,21 @@ export default async function FunnelPage({
                 </a>
               ))}
             </div>
-          ) : (
-            <div className="text-xs text-muted font-medium">Standard 34-question sequence with memory coupling</div>
           )}
+        </div>
 
-          {/* Custom Date Form */}
-          <form action="/funnel" className="flex items-center gap-2 text-xs">
-            {activeFlow !== "all" && <input type="hidden" name="flow" value={activeFlow} />}
-            <input
-              type="date"
-              name="from"
-              defaultValue={custom ? dayKey(custom.from) : ""}
-              aria-label="From date"
-              className="rounded-lg border border-line bg-surface px-2.5 py-1 text-ink focus:border-brand focus:outline-none"
-            />
-            <span className="text-muted">to</span>
-            <input
-              type="date"
-              name="to"
-              defaultValue={custom ? dayKey(custom.to) : ""}
-              aria-label="To date"
-              className="rounded-lg border border-line bg-surface px-2.5 py-1 text-ink focus:border-brand focus:outline-none"
-            />
-            <button className="btn btn-primary btn-sm px-3 text-xs">Apply</button>
-          </form>
+        {/* Modern Date Filter with Today, Yesterday, 7D, 30D, All Time and Custom Range */}
+        <div className="border-t border-line pt-4">
+          <DateRangeFilter
+            currentRange={range}
+            fromKey={fromKey}
+            toKey={toKey}
+            activeFlow={activeFlow}
+            displayLabel={displayLabel}
+            isCustom={isCustom}
+            todayKey={todayKey}
+            yesterdayKey={yesterdayKey}
+          />
         </div>
       </div>
 
