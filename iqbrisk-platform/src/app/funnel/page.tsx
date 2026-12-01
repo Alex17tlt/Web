@@ -4,13 +4,15 @@ import {
   checkoutFormReport,
   funnelComparisonReport,
   funnelReport,
+  macroFunnelReport,
   paymentMethodReport,
+  rangeSince,
   type CheckoutFormReport,
   type FlowComparisonRow,
   type FunnelRow,
   type PaymentMethodGroup,
 } from "@/lib/funnel";
-import { getQuizFlows } from "@/lib/quiz-flows";
+import { getQuizFlows, AFTER_QUIZ_STEPS } from "@/lib/quiz-flows";
 
 type Range = "7" | "30" | "all";
 
@@ -50,17 +52,18 @@ function nextUtcDay(date: Date) {
 }
 
 /** Share of the comparison step. Sub-1% stays visible instead of rounding to 0%. */
-function continuedLabel(value: number | null) {
-  if (value === null) return "—";
+function continuedLabel(value: number | null | undefined) {
+  if (value === null || value === undefined) return "—";
   if (value > 0 && value < 0.5) return "<1%";
   return `${Math.round(value)}%`;
 }
 
-function StepRows({ rows }: { rows: FunnelRow[] }) {
+function StepRows({ rows, showDrop = true }: { rows: FunnelRow[]; showDrop?: boolean }) {
   return rows.map((row) => {
     const reach = row.continued === null ? 0 : Math.min(row.continued, 100);
+    const hasLeak = showDrop && row.dropFromPrev !== null && row.dropFromPrev !== undefined && row.dropFromPrev >= 15;
     return (
-      <tr key={row.id} className="border-t border-line">
+      <tr key={row.id} className="border-t border-line transition-colors hover:bg-surface-2/40">
         <td className="px-3 py-1.5">
           <div className="relative min-h-8 overflow-hidden rounded-lg bg-surface-2">
             <div
@@ -68,95 +71,191 @@ function StepRows({ rows }: { rows: FunnelRow[] }) {
               style={{ width: `${reach}%`, minWidth: row.people > 0 && reach < 100 ? 2 : undefined }}
               aria-hidden
             />
-            <span className="relative flex min-h-8 items-center px-2">{row.label}</span>
+            <div className="relative flex min-h-8 items-center justify-between px-3">
+              <span className="font-medium text-ink">{row.label}</span>
+              {hasLeak && (
+                <span className="rounded bg-rose-500/10 px-1.5 py-0.5 text-[10px] font-bold text-rose-600">
+                  Drop -{row.dropFromPrev}%
+                </span>
+              )}
+            </div>
           </div>
         </td>
-        <td className="px-4 py-2.5 text-right tabular-nums">{row.people}</td>
-        <td className="px-4 py-2.5 text-right tabular-nums">{continuedLabel(row.continued)}</td>
+        <td className="px-4 py-2.5 text-right tabular-nums font-semibold text-ink">{row.people.toLocaleString()}</td>
+        <td className="px-4 py-2.5 text-right tabular-nums font-medium text-muted">{continuedLabel(row.continued)}</td>
+        {showDrop && (
+          <td className="px-4 py-2.5 text-right tabular-nums">
+            {row.dropFromPrev !== null && row.dropFromPrev !== undefined ? (
+              <span className={row.dropFromPrev >= 15 ? "font-bold text-rose-600" : row.dropFromPrev > 0 ? "text-muted" : "text-emerald-600"}>
+                {row.dropFromPrev > 0 ? `-${row.dropFromPrev}%` : "0%"}
+              </span>
+            ) : (
+              <span className="text-muted">—</span>
+            )}
+          </td>
+        )}
       </tr>
     );
   });
 }
 
 function CheckoutForm({ report }: { report: CheckoutFormReport }) {
+  const maxBucketCount = Math.max(1, ...report.buckets.map((b) => b.people));
   return (
-    <>
-      <h2 className="mt-10 text-xl font-extrabold">Checkout form</h2>
-      <p className="mt-2 text-sm text-muted">
-        How long the payment form stayed open. Share is of people who opened payment.
-      </p>
-      <p className="mt-3 text-sm">
-        Median time on the form: <span className="font-extrabold">{report.median}</span>
-      </p>
-      <div className="card mt-4 overflow-x-auto">
-        <table className="w-full table-fixed text-left text-sm">
-          <thead className="text-muted">
-            <tr>
-              <th className="w-[68%] px-4 py-3 font-semibold">Time on the form</th>
-              <th className="px-4 py-3 text-right font-semibold">People</th>
-              <th className="px-4 py-3 text-right font-semibold">Share</th>
-            </tr>
-          </thead>
-          <tbody>
-            <StepRows rows={report.buckets} />
-          </tbody>
-        </table>
+    <div className="card p-6">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-4">
+        <div>
+          <h2 className="text-lg font-extrabold text-ink">Checkout Form Dwell Time</h2>
+          <p className="mt-0.5 text-xs text-muted">
+            How long customers keep the Stripe payment modal open before completing or abandoning.
+          </p>
+        </div>
+        <div className="flex items-center gap-3 rounded-2xl bg-brand/10 px-4 py-2 text-brand">
+          <div className="text-[11px] font-bold uppercase tracking-wider text-brand/80">Median Dwell</div>
+          <div className="text-xl font-black">{report.median}</div>
+        </div>
       </div>
-    </>
+
+      <div className="mt-5 space-y-3.5">
+        {report.buckets.map((b) => {
+          const barWidth = maxBucketCount > 0 ? (b.people / maxBucketCount) * 100 : 0;
+          return (
+            <div key={b.id} className="space-y-1.5">
+              <div className="flex items-center justify-between text-xs">
+                <span className="font-semibold text-ink">{b.label}</span>
+                <span className="tabular-nums font-medium text-muted">
+                  <strong className="text-ink">{b.people.toLocaleString()}</strong> people ({continuedLabel(b.continued)} share)
+                </span>
+              </div>
+              <div className="h-2.5 w-full overflow-hidden rounded-full bg-surface-2">
+                <div
+                  className="h-full rounded-full bg-gradient-to-r from-brand to-brand-2 transition-all duration-300"
+                  style={{ width: `${Math.max(b.people > 0 ? 2 : 0, barWidth)}%` }}
+                />
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
   );
 }
 
-function PaymentGroups({ groups }: { groups: PaymentMethodGroup[] }) {
-  return groups.map((group) => (
-    <tbody key={group.id}>
-      <tr className="border-t border-line">
-        <th colSpan={3} className="px-4 pt-4 pb-1 text-left">
-          <div className="font-extrabold text-ink">{group.title}</div>
-          <div className="text-xs font-medium text-muted">{group.note}</div>
-        </th>
-      </tr>
-      <StepRows rows={group.rows} />
-    </tbody>
-  ));
+function PaymentMethodsSection({ groups }: { groups: PaymentMethodGroup[] }) {
+  return (
+    <div className="space-y-4">
+      <div>
+        <h2 className="text-xl font-extrabold text-ink">Payment Methods & Friction</h2>
+        <p className="mt-1 text-xs text-muted">
+          Method selection distribution, completed Stripe charges, and payment decline rates.
+        </p>
+      </div>
+
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+        {groups.map((group) => (
+          <div key={group.id} className="card p-5 flex flex-col justify-between">
+            <div>
+              <div className="flex items-center justify-between">
+                <h3 className="font-extrabold text-ink text-sm">{group.title}</h3>
+                {group.id.includes("declined") && (
+                  <span className="rounded bg-rose-500/10 px-2 py-0.5 text-[10px] font-bold text-rose-600">
+                    Declines / Refusals
+                  </span>
+                )}
+              </div>
+              <p className="mt-1 text-xs text-muted">{group.note}</p>
+            </div>
+
+            <div className="mt-4 space-y-2.5">
+              {group.rows.map((row) => {
+                const reach = row.continued === null ? 0 : Math.min(row.continued, 100);
+                return (
+                  <div key={row.id} className="space-y-1">
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="font-medium text-ink">{row.label}</span>
+                      <span className="tabular-nums font-semibold text-ink">
+                        {row.people.toLocaleString()}{" "}
+                        <span className="text-muted font-normal">({continuedLabel(row.continued)})</span>
+                      </span>
+                    </div>
+                    <div className="h-2 w-full overflow-hidden rounded-full bg-surface-2">
+                      <div
+                        className={`h-full rounded-full ${
+                          group.id.includes("declined")
+                            ? "bg-rose-500"
+                            : "bg-gradient-to-r from-brand to-brand-2"
+                        }`}
+                        style={{ width: `${reach}%` }}
+                      />
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
 }
 
 function FlowComparisonTable({ comparison, activeFlow }: { comparison: FlowComparisonRow[]; activeFlow: string }) {
+  const bestRate = Math.max(...comparison.map((r) => r.conversionRate ?? 0));
+
   return (
-    <div className="card mt-4 overflow-x-auto">
-      <table className="w-full text-left text-sm">
-        <thead className="text-muted">
-          <tr>
-            <th className="px-4 py-3 font-semibold">Test Variant</th>
-            <th className="px-4 py-3 text-right font-semibold">Visitors</th>
-            <th className="px-4 py-3 text-right font-semibold">Completed</th>
-            <th className="px-4 py-3 text-right font-semibold">Leads</th>
-            <th className="px-4 py-3 text-right font-semibold">Checkout</th>
-            <th className="px-4 py-3 text-right font-semibold">Trial Bought</th>
-            <th className="px-4 py-3 text-right font-semibold">Conversion</th>
-          </tr>
-        </thead>
-        <tbody>
-          {comparison.map((row) => (
-            <tr
-              key={row.flowId}
-              className={`border-t border-line ${row.flowId === activeFlow ? "bg-brand/5 font-semibold" : ""}`}
-            >
-              <td className="px-4 py-3">
-                <div className="font-bold text-ink">{row.name}</div>
-                <div className="text-xs text-muted font-mono">{row.flowId}</div>
-              </td>
-              <td className="px-4 py-3 text-right tabular-nums">{row.visitors}</td>
-              <td className="px-4 py-3 text-right tabular-nums">{row.completedQuiz}</td>
-              <td className="px-4 py-3 text-right tabular-nums">{row.emailLeads}</td>
-              <td className="px-4 py-3 text-right tabular-nums">{row.openedPayment}</td>
-              <td className="px-4 py-3 text-right tabular-nums font-extrabold text-ink">{row.boughtTrial}</td>
-              <td className="px-4 py-3 text-right tabular-nums font-extrabold text-brand">
-                {continuedLabel(row.conversionRate)}
-              </td>
+    <div className="card overflow-hidden">
+      <div className="border-b border-line bg-surface-2/30 px-5 py-3">
+        <h3 className="text-sm font-bold uppercase tracking-wider text-muted">Test Variant Performance</h3>
+      </div>
+      <div className="overflow-x-auto">
+        <table className="w-full text-left text-sm">
+          <thead className="border-b border-line bg-surface-2/20 text-xs font-semibold uppercase tracking-wider text-muted">
+            <tr>
+              <th className="px-4 py-3">Test Variant</th>
+              <th className="px-4 py-3 text-right">Visitors</th>
+              <th className="px-4 py-3 text-right">Completed</th>
+              <th className="px-4 py-3 text-right">Leads</th>
+              <th className="px-4 py-3 text-right">Checkout</th>
+              <th className="px-4 py-3 text-right">Trial Bought</th>
+              <th className="px-4 py-3 text-right">Conversion</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {comparison.map((row) => {
+              const isBest = bestRate > 0 && row.conversionRate === bestRate && comparison.length > 1;
+              const isActive = row.flowId === activeFlow;
+              return (
+                <tr
+                  key={row.flowId}
+                  className={`border-t border-line transition-colors ${
+                    isActive ? "bg-brand/5 font-semibold" : "hover:bg-surface-2/40"
+                  }`}
+                >
+                  <td className="px-4 py-3">
+                    <div className="flex items-center gap-2">
+                      <span className="font-bold text-ink">{row.name}</span>
+                      {isBest && (
+                        <span className="rounded bg-emerald-500/10 px-1.5 py-0.5 text-[10px] font-bold text-emerald-600">
+                          Top Performer
+                        </span>
+                      )}
+                    </div>
+                    <div className="text-xs text-muted font-mono">{row.flowId}</div>
+                  </td>
+                  <td className="px-4 py-3 text-right tabular-nums">{row.visitors.toLocaleString()}</td>
+                  <td className="px-4 py-3 text-right tabular-nums">{row.completedQuiz.toLocaleString()}</td>
+                  <td className="px-4 py-3 text-right tabular-nums">{row.emailLeads.toLocaleString()}</td>
+                  <td className="px-4 py-3 text-right tabular-nums">{row.openedPayment.toLocaleString()}</td>
+                  <td className="px-4 py-3 text-right tabular-nums font-extrabold text-ink">{row.boughtTrial.toLocaleString()}</td>
+                  <td className="px-4 py-3 text-right tabular-nums font-extrabold text-brand">
+                    {continuedLabel(row.conversionRate)}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }
@@ -206,147 +305,287 @@ export default async function FunnelPage({
   const toDay = utcDay(sp.to);
   const custom = fromDay && toDay ? (fromDay.getTime() <= toDay.getTime() ? { from: fromDay, to: toDay } : { from: toDay, to: fromDay }) : null;
   const range = custom ? null : rangeOf(sp.range);
-  const since = custom ? custom.from : range === "all" ? null : new Date(Date.now() - Number(range) * 86_400_000);
+  const since = custom ? custom.from : rangeSince(range);
   const until = custom ? nextUtcDay(custom.to) : null;
 
   const comparison = funnelComparisonReport(since, until);
   const selectedFlowId = activeFlow === "all" ? null : activeFlow;
   const rows = funnelReport(since, until, selectedFlowId);
+  const macro = macroFunnelReport(since, until, selectedFlowId, comparison);
   const methods = paymentMethodReport(since, until, selectedFlowId);
   const checkout = checkoutFormReport(since, until, selectedFlowId);
 
-  return (
-    <main className="mx-auto max-w-3xl px-5 py-10">
-      <h1 className="text-2xl font-extrabold">Quiz funnel & split tests</h1>
-      <p className="mt-2 text-sm text-muted">
-        People who reached each step. Continued is the share of the first step, and the bar shows that same share.
-        Bought the trial and Bought the upsell count completed payments. Logged into the dashboard is the last step.
-      </p>
+  // Split steps into quiz questions and post-quiz lead/checkout steps
+  const quizEndIndex = rows.findIndex((r) => AFTER_QUIZ_STEPS.includes(r.id));
+  const questionRows = quizEndIndex === -1 ? rows : rows.slice(0, quizEndIndex);
+  const postQuizRows = quizEndIndex === -1 ? [] : rows.slice(quizEndIndex);
 
-      {/* Test Variant Selector (shown when split tests are configured) */}
-      {availableFlows.length > 1 && (
-        <div className="mt-6">
-          <div className="text-xs font-bold uppercase tracking-wider text-muted">Test Variant</div>
-          <nav className="mt-2 flex flex-wrap gap-2 text-sm">
-            <a
-              href={buildNavUrl({ range: range ?? undefined, flow: "all", from: sp.from, to: sp.to })}
-              className={`rounded-lg px-3 py-1.5 transition ${
-                activeFlow === "all" ? "bg-brand text-white font-extrabold" : "bg-surface-2 text-muted hover:text-ink"
-              }`}
-            >
-              All Variants
-            </a>
-            {availableFlows.map((f) => (
+  const kpis = [
+    {
+      label: "Total Visitors",
+      value: macro.visitors.toLocaleString(),
+      sub: activeFlow === "all" ? "Across all quiz variants" : flows[activeFlow]?.name ?? "Selected variant",
+      color: "text-ink",
+    },
+    {
+      label: "Quiz Completion",
+      value: continuedLabel(macro.completionRate),
+      sub: `${macro.completedQuiz.toLocaleString()} finished questions`,
+      color: "text-ink",
+    },
+    {
+      label: "Trial Conversion",
+      value: continuedLabel(macro.trialConversionRate),
+      sub: `${macro.boughtTrial.toLocaleString()} buyers (${continuedLabel(macro.checkoutRate)} opened checkout)`,
+      color: "text-brand",
+    },
+    {
+      label: "Booster Take Rate",
+      value: continuedLabel(macro.upsellTakeRate),
+      sub: `${macro.boughtUpsell.toLocaleString()} of trial members purchased`,
+      color: "text-accent",
+    },
+  ];
+
+  return (
+    <main className="mx-auto max-w-6xl px-4 py-8 md:px-8 space-y-8">
+      {/* Top Header & Toolbar */}
+      <div className="card p-6">
+        <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+          <div>
+            <div className="flex items-center gap-2">
+              <span className="eyebrow">Analytics</span>
+              {activeFlow !== "all" && (
+                <span className="rounded-full bg-brand/10 px-2.5 py-0.5 text-xs font-bold text-brand">
+                  {flows[activeFlow]?.name ?? activeFlow}
+                </span>
+              )}
+            </div>
+            <h1 className="mt-2 text-2xl font-black text-ink md:text-3xl">Quiz Funnel & Split Tests</h1>
+            <p className="mt-1 text-xs text-muted max-w-xl">
+              Track customer journey progression from quiz landing to member onboarding.
+            </p>
+          </div>
+
+          {/* Quick Date Range Selectors */}
+          <div className="flex flex-wrap items-center gap-1.5 rounded-xl border border-line bg-surface-2 p-1 text-xs">
+            {RANGES.map((item) => (
               <a
-                key={f.id}
-                href={buildNavUrl({ range: range ?? undefined, flow: f.id, from: sp.from, to: sp.to })}
-                className={`rounded-lg px-3 py-1.5 transition ${
-                  activeFlow === f.id ? "bg-brand text-white font-extrabold" : "bg-surface-2 text-muted hover:text-ink"
+                key={item.id}
+                href={buildNavUrl({ range: item.id, flow: activeFlow, from: undefined, to: undefined })}
+                className={`rounded-lg px-3 py-1.5 font-bold transition ${
+                  item.id === range ? "bg-white text-ink shadow-sm" : "text-muted hover:text-ink"
                 }`}
               >
-                {f.name}
+                {item.label}
               </a>
             ))}
-          </nav>
+          </div>
         </div>
-      )}
 
-      {/* Date Range Navigation */}
-      <div className="mt-5">
-        <div className="text-xs font-bold uppercase tracking-wider text-muted">Time Range</div>
-        <nav className="mt-2 flex gap-4 text-sm">
-          {RANGES.map((item) => (
-            <a
-              key={item.id}
-              href={buildNavUrl({ range: item.id, flow: activeFlow, from: undefined, to: undefined })}
-              className={item.id === range ? "font-extrabold text-brand" : "text-muted hover:text-ink"}
-            >
-              {item.label}
-            </a>
-          ))}
-        </nav>
+        {/* Variant Pills & Custom Date Row */}
+        <div className="mt-5 flex flex-col gap-4 border-t border-line pt-4 md:flex-row md:items-center md:justify-between">
+          {availableFlows.length > 1 ? (
+            <div className="flex flex-wrap items-center gap-1.5 text-xs">
+              <span className="font-bold uppercase tracking-wider text-muted mr-1">Variant:</span>
+              <a
+                href={buildNavUrl({ range: range ?? undefined, flow: "all", from: sp.from, to: sp.to })}
+                className={`rounded-lg px-3 py-1.5 transition ${
+                  activeFlow === "all" ? "bg-brand text-white font-extrabold" : "bg-surface-2 text-muted hover:text-ink"
+                }`}
+              >
+                All Variants
+              </a>
+              {availableFlows.map((f) => (
+                <a
+                  key={f.id}
+                  href={buildNavUrl({ range: range ?? undefined, flow: f.id, from: sp.from, to: sp.to })}
+                  className={`rounded-lg px-3 py-1.5 transition ${
+                    activeFlow === f.id ? "bg-brand text-white font-extrabold" : "bg-surface-2 text-muted hover:text-ink"
+                  }`}
+                >
+                  {f.name}
+                </a>
+              ))}
+            </div>
+          ) : (
+            <div className="text-xs text-muted font-medium">Standard 34-question sequence with memory coupling</div>
+          )}
+
+          {/* Custom Date Form */}
+          <form action="/funnel" className="flex items-center gap-2 text-xs">
+            {activeFlow !== "all" && <input type="hidden" name="flow" value={activeFlow} />}
+            <input
+              type="date"
+              name="from"
+              defaultValue={custom ? dayKey(custom.from) : ""}
+              aria-label="From date"
+              className="rounded-lg border border-line bg-surface px-2.5 py-1 text-ink focus:border-brand focus:outline-none"
+            />
+            <span className="text-muted">to</span>
+            <input
+              type="date"
+              name="to"
+              defaultValue={custom ? dayKey(custom.to) : ""}
+              aria-label="To date"
+              className="rounded-lg border border-line bg-surface px-2.5 py-1 text-ink focus:border-brand focus:outline-none"
+            />
+            <button className="btn btn-primary btn-sm px-3 text-xs">Apply</button>
+          </form>
+        </div>
       </div>
 
-      <form action="/funnel" className="mt-4 flex flex-wrap items-end gap-3 text-sm">
-        {activeFlow !== "all" && <input type="hidden" name="flow" value={activeFlow} />}
-        <label className="flex flex-col gap-1 text-muted">
-          From
-          <input
-            type="date"
-            name="from"
-            defaultValue={custom ? dayKey(custom.from) : ""}
-            className="rounded-xl border border-line bg-white px-3 py-2 text-ink"
-          />
-        </label>
-        <label className="flex flex-col gap-1 text-muted">
-          To
-          <input
-            type="date"
-            name="to"
-            defaultValue={custom ? dayKey(custom.to) : ""}
-            className="rounded-xl border border-line bg-white px-3 py-2 text-ink"
-          />
-        </label>
-        <button className="btn btn-primary">Show</button>
-      </form>
-      <p className="mt-2 text-xs text-muted">Days run from midnight to midnight UTC. The same date in both fields is that one day.</p>
+      {/* Executive KPI Summary Cards */}
+      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        {kpis.map((kpi) => (
+          <div key={kpi.label} className="card p-5">
+            <div className="text-xs font-bold uppercase tracking-wider text-muted">{kpi.label}</div>
+            <div className={`mt-2 text-3xl font-black tracking-tight ${kpi.color}`}>{kpi.value}</div>
+            <div className="mt-1 text-xs text-muted truncate">{kpi.sub}</div>
+          </div>
+        ))}
+      </div>
 
-      {/* Split Test Comparison Scorecard (shown when split tests are configured) */}
+      {/* Visual Macro Milestone Funnel */}
+      <div className="card p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-4">
+          <div>
+            <h2 className="text-base font-extrabold text-ink">Macro Milestone Funnel</h2>
+            <p className="text-xs text-muted">Customer conversion through the critical stages of the acquisition flow.</p>
+          </div>
+        </div>
+
+        <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+          {macro.stages.map((st, i) => {
+            const reach = st.overallRate === null ? 0 : Math.min(st.overallRate, 100);
+            return (
+              <div key={st.id} className="relative flex flex-col justify-between rounded-xl border border-line bg-surface-2/40 p-3.5">
+                <div>
+                  <div className="flex items-center justify-between text-xs text-muted">
+                    <span className="font-semibold">{i + 1}. {st.label}</span>
+                  </div>
+                  <div className="mt-2 text-xl font-black text-ink tabular-nums">{st.people.toLocaleString()}</div>
+                  <div className="mt-0.5 text-xs text-muted tabular-nums">
+                    {continuedLabel(st.overallRate)} reach
+                  </div>
+                </div>
+
+                <div className="mt-3">
+                  {i > 0 && st.conversionFromPrev !== null && (
+                    <div className="mb-1 text-[11px] font-semibold text-muted">
+                      <span className="text-brand font-bold">{st.conversionFromPrev}%</span> transition
+                    </div>
+                  )}
+                  <div className="h-1.5 w-full overflow-hidden rounded-full bg-surface-3">
+                    <div
+                      className="h-full rounded-full bg-gradient-to-r from-brand to-brand-2"
+                      style={{ width: `${reach}%` }}
+                    />
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Split Test Comparison (when split tests are configured) */}
       {availableFlows.length > 1 && (
-        <>
-          <h2 className="mt-10 text-xl font-extrabold">Variant comparison</h2>
-          <p className="mt-1 text-sm text-muted">Side-by-side performance comparison across all configured test funnels.</p>
+        <div className="space-y-3">
+          <div className="flex items-baseline justify-between">
+            <h2 className="text-xl font-extrabold text-ink">Variant Comparison</h2>
+            <p className="text-xs text-muted">Side-by-side performance across all configured test funnels</p>
+          </div>
           <FlowComparisonTable comparison={comparison} activeFlow={activeFlow} />
-        </>
+        </div>
       )}
 
-      {/* Step-by-Step Drop-Off Funnel */}
-      <div className="mt-10 flex items-baseline justify-between">
-        <div>
-          <h2 className="text-xl font-extrabold">
-            {activeFlow === "all" ? "Step-by-step drop-off" : `${flows[activeFlow]?.name ?? activeFlow} steps`}
-          </h2>
-          <p className="mt-1 text-sm text-muted">
-            {activeFlow === "all"
-              ? "All visitors across any flow. For flow-specific screen sequences, select a variant above."
-              : `Exact screen sequence configured for "${flows[activeFlow]?.name}".`}
-          </p>
+      {/* Drop-Off Funnel: Monetization Steps (Always Visible) & Quiz Questions (Accordion) */}
+      <div className="space-y-4">
+        <div className="flex items-baseline justify-between">
+          <div>
+            <h2 className="text-xl font-extrabold text-ink">
+              {activeFlow === "all" ? "Detailed Step-by-Step Drop-Off" : `${flows[activeFlow]?.name ?? activeFlow} Detailed Steps`}
+            </h2>
+            <p className="mt-1 text-xs text-muted">
+              Step retention measures share of first-step visitors. Step Drop highlights drop-off between consecutive screens.
+            </p>
+          </div>
         </div>
+
+        {/* Lead Capture & Monetization Steps (Priority) */}
+        {postQuizRows.length > 0 && (
+          <div className="card overflow-hidden">
+            <div className="border-b border-line bg-surface-2/40 px-5 py-3">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-muted">Results, Lead Capture & Monetization Steps</h3>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-sm">
+                <thead className="border-b border-line bg-surface-2/20 text-xs font-semibold uppercase tracking-wider text-muted">
+                  <tr>
+                    <th className="w-[52%] px-4 py-3">Funnel Step</th>
+                    <th className="px-4 py-3 text-right">Reached</th>
+                    <th className="px-4 py-3 text-right">Retention</th>
+                    <th className="px-4 py-3 text-right">Step Drop</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <StepRows rows={postQuizRows} />
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )}
+
+        {/* Quiz Questions & Screens (Collapsible Accordion to avoid 50-row visual clutter) */}
+        {questionRows.length > 0 && (
+          <details className="group card overflow-hidden" open>
+            <summary className="flex cursor-pointer items-center justify-between px-5 py-3.5 transition hover:bg-surface-2/60 select-none">
+              <div className="flex items-center gap-2.5">
+                <div className="flex h-6 w-6 items-center justify-center rounded-lg bg-surface-2 text-muted group-open:rotate-90 transition-transform">
+                  <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
+                  </svg>
+                </div>
+                <div>
+                  <span className="text-sm font-bold text-ink">
+                    Quiz Questions & Interstitials ({questionRows.length} screens)
+                  </span>
+                </div>
+              </div>
+              <div className="flex items-center gap-3 text-xs">
+                <span className="hidden sm:inline font-medium text-muted">
+                  {questionRows[0]?.people.toLocaleString() ?? 0} started → {questionRows[questionRows.length - 1]?.people.toLocaleString() ?? 0} finished
+                </span>
+                <span className="rounded-md bg-brand/10 px-2 py-0.5 font-bold text-brand">
+                  {continuedLabel(questionRows[questionRows.length - 1]?.continued ?? null)} completed quiz
+                </span>
+              </div>
+            </summary>
+            <div className="border-t border-line overflow-x-auto">
+              <table className="w-full text-left text-sm">
+                <thead className="border-b border-line bg-surface-2/20 text-xs font-semibold uppercase tracking-wider text-muted">
+                  <tr>
+                    <th className="w-[52%] px-4 py-3">Question / Interstitial</th>
+                    <th className="px-4 py-3 text-right">Reached</th>
+                    <th className="px-4 py-3 text-right">Retention</th>
+                    <th className="px-4 py-3 text-right">Step Drop</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <StepRows rows={questionRows} />
+                </tbody>
+              </table>
+            </div>
+          </details>
+        )}
       </div>
 
-      <div className="card mt-4 overflow-x-auto">
-        <table className="w-full table-fixed text-left text-sm">
-          <thead className="text-muted">
-            <tr>
-              <th className="w-[68%] px-4 py-3 font-semibold">Step</th>
-              <th className="px-4 py-3 text-right font-semibold">Reached</th>
-              <th className="px-4 py-3 text-right font-semibold">Continued</th>
-            </tr>
-          </thead>
-          <tbody>
-            <StepRows rows={rows} />
-          </tbody>
-        </table>
-      </div>
-
+      {/* Checkout Form Dwell Time Distribution */}
       <CheckoutForm report={checkout} />
 
-      <h2 className="mt-10 text-xl font-extrabold">Payment methods</h2>
-      <p className="mt-2 text-sm text-muted">
-        Clicked a method counts the button press, including people who left without paying. Bought the trial with and Bought the upsell with are the method Stripe charged. Trial declined or blocked and Upsell declined or blocked are Stripe refusals, counted once per person, including people who later paid.
-      </p>
-      <div className="card mt-6 overflow-x-auto">
-        <table className="w-full table-fixed text-left text-sm">
-          <thead className="text-muted">
-            <tr>
-              <th className="w-[68%] px-4 py-3 font-semibold">Method</th>
-              <th className="px-4 py-3 text-right font-semibold">People</th>
-              <th className="px-4 py-3 text-right font-semibold">Share</th>
-            </tr>
-          </thead>
-          <PaymentGroups groups={methods} />
-        </table>
-      </div>
+      {/* Payment Methods & Risk Analytics */}
+      <PaymentMethodsSection groups={methods} />
     </main>
   );
 }

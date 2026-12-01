@@ -1,7 +1,7 @@
 import { and, count, eq, gte, isNotNull, lt } from "drizzle-orm";
 import { db } from "@/db";
 import { funnelEvents } from "@/db/schema";
-import { getFlowSteps, getQuizFlows, SCREEN_LABELS } from "./quiz-flows";
+import { getFlowSteps, getQuizFlows } from "./quiz-flows";
 
 export const FUNNEL_STEPS = getFlowSteps("default");
 
@@ -25,6 +25,13 @@ const PAY_METHODS = [
   { id: "google", label: "Google Pay" },
   { id: "card", label: "Card" },
 ] as const;
+
+export function rangeSince(range: "7" | "30" | "all" | null | string): Date | null {
+  if (!range || range === "all") return null;
+  const days = Number(range);
+  if (isNaN(days) || days <= 0) return null;
+  return new Date(Date.now() - days * 86_400_000);
+}
 
 function stepCounts(since: Date | null, until: Date | null, flowId?: string | null) {
   const query = db.select({ step: funnelEvents.step, people: count() }).from(funnelEvents);
@@ -93,6 +100,32 @@ export type FunnelRow = {
   people: number;
   /** Share of the first step who reached this one, 0–100+. Null when nobody reached the first step. */
   continued: number | null;
+  /** Drop-off rate from immediately preceding step (0–100%). Null on the first step or when previous had 0 people. */
+  dropFromPrev?: number | null;
+};
+
+export type MacroStage = {
+  id: string;
+  label: string;
+  people: number;
+  overallRate: number | null;
+  conversionFromPrev: number | null;
+  dropFromPrev: number | null;
+};
+
+export type MacroFunnelSummary = {
+  visitors: number;
+  completedQuiz: number;
+  emailLeads: number;
+  openedPayment: number;
+  boughtTrial: number;
+  boughtUpsell: number;
+  completionRate: number | null;
+  emailRate: number | null;
+  checkoutRate: number | null;
+  trialConversionRate: number | null;
+  upsellTakeRate: number | null;
+  stages: MacroStage[];
 };
 
 /** Screen order for the selected flow (or default). */
@@ -100,15 +133,90 @@ export function funnelReport(since: Date | null, until: Date | null = null, flow
   const byStep = stepCounts(since, until, flowId);
   const steps = getFlowSteps(flowId);
   const baseline = steps.length ? (byStep.get(steps[0].id) ?? 0) : 0;
-  return steps.map((step) => {
+  let prevPeople: number | null = null;
+  return steps.map((step, idx) => {
     const people = byStep.get(step.id) ?? 0;
+    let dropFromPrev: number | null = null;
+    if (idx > 0 && prevPeople !== null && prevPeople > 0) {
+      const drop = ((prevPeople - people) / prevPeople) * 100;
+      dropFromPrev = Math.max(0, Math.min(100, Math.round(drop * 10) / 10));
+    }
+    prevPeople = people;
     return {
       id: step.id,
       label: step.label,
       people,
       continued: shareOf(people, baseline),
+      dropFromPrev,
     };
   });
+}
+
+export function macroFunnelReport(
+  since: Date | null,
+  until: Date | null = null,
+  flowId?: string | null,
+  comparison?: FlowComparisonRow[],
+): MacroFunnelSummary {
+  const byStep = stepCounts(since, until, flowId);
+  let visitors = 0;
+  if (flowId && flowId !== "all") {
+    const steps = getFlowSteps(flowId);
+    const firstStepId = steps.length ? steps[0].id : "q01";
+    visitors = byStep.get(firstStepId) ?? 0;
+  } else if (comparison && comparison.length > 0) {
+    visitors = comparison.reduce((sum, c) => sum + c.visitors, 0);
+  } else {
+    visitors = byStep.get("q01") ?? 0;
+  }
+
+  const completedQuiz = byStep.get("analyzing") ?? 0;
+  const emailLeads = byStep.get("email") ?? 0;
+  const openedPayment = byStep.get("checkout") ?? 0;
+  const boughtTrial = byStep.get("trial") ?? 0;
+  const boughtUpsell = byStep.get("upsell") ?? 0;
+
+  const rawStages = [
+    { id: "visitors", label: "Visitors", people: visitors },
+    { id: "completed", label: "Completed Quiz", people: completedQuiz },
+    { id: "email", label: "Email Leads", people: emailLeads },
+    { id: "checkout", label: "Checkout Opened", people: openedPayment },
+    { id: "trial", label: "Trial Bought", people: boughtTrial },
+    { id: "upsell", label: "Booster Upsell", people: boughtUpsell },
+  ];
+
+  let prev = visitors;
+  const stages: MacroStage[] = rawStages.map((stage, idx) => {
+    const overallRate = shareOf(stage.people, visitors);
+    let conversionFromPrev: number | null = null;
+    let dropFromPrev: number | null = null;
+    if (idx > 0 && prev > 0) {
+      conversionFromPrev = Math.min(100, Math.round((stage.people / prev) * 1000) / 10);
+      dropFromPrev = Math.max(0, Math.round(((prev - stage.people) / prev) * 1000) / 10);
+    }
+    prev = stage.people;
+    return {
+      ...stage,
+      overallRate,
+      conversionFromPrev,
+      dropFromPrev,
+    };
+  });
+
+  return {
+    visitors,
+    completedQuiz,
+    emailLeads,
+    openedPayment,
+    boughtTrial,
+    boughtUpsell,
+    completionRate: shareOf(completedQuiz, visitors),
+    emailRate: shareOf(emailLeads, visitors),
+    checkoutRate: shareOf(openedPayment, visitors),
+    trialConversionRate: shareOf(boughtTrial, visitors),
+    upsellTakeRate: shareOf(boughtUpsell, boughtTrial),
+    stages,
+  };
 }
 
 export type FlowComparisonRow = {
