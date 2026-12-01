@@ -562,11 +562,11 @@ function bind(s){
       el.on('loaderror',ev=>showPayError('element',ev&&(ev.error||ev)));
       el.on('change',ev=>{const field=app.querySelector('#coFieldErr');if(!field)return;const parts=ev&&ev.error?payErrorParts(ev.error):null;field.textContent=parts&&/incomplete|is invalid|in the past/i.test(parts.message)?parts.message:''});
       el.mount('#coPay');payMounted=true;app.querySelector('#coPay').classList.add('on')}
-    function showCardFields(){app.querySelector('#cocard').classList.add('open');if(!cardClickTracked){cardClickTracked=true;reach('pay_click_card')}requestAnimationFrame(()=>requestAnimationFrame(mountPay))}
+    function showCardFields(){app.querySelector('#cocard').classList.add('open');if(!cardClickTracked){cardClickTracked=true;reach('pay_click');reach('pay_click_card')}requestAnimationFrame(()=>requestAnimationFrame(mountPay))}
     function mountWallets(){const w=app.querySelector('#coWallets'),or=app.querySelector('#coOr');try{let ex;try{ex=stripeCheckout.createExpressCheckoutElement({buttonHeight:55,paymentMethods:Object.assign({link:'never'},walletChoice())})}catch(e){ex=stripeCheckout.createExpressCheckoutElement()}
       ex.mount(w);w.classList.add('on');or.hidden=false;
       ex.on('ready',ev=>{const m=ev&&ev.availablePaymentMethods;if(m&&!m.applePay&&!m.googlePay){w.classList.remove('on');or.hidden=true}});
-      ex.on('click',ev=>{try{const t=ev&&ev.expressPaymentType;if(t==='apple_pay')reach('pay_click_apple');else if(t==='google_pay')reach('pay_click_google')}catch(e){}if(ev&&typeof ev.resolve==='function')ev.resolve()});
+      ex.on('click',ev=>{try{reach('pay_click');const t=ev&&ev.expressPaymentType;if(t==='apple_pay')reach('pay_click_apple');else if(t==='google_pay')reach('pay_click_google')}catch(e){}if(ev&&typeof ev.resolve==='function')ev.resolve()});
       ex.on('confirm',event=>confirmPay(event))}catch(e){showPayError('wallets',e);w.classList.remove('on');or.hidden=true}}
     async function confirmPay(expressEvent){if(paying||!stripeCheckout)return;if(!payMounted&&!expressEvent)mountPay();
       paying=true;cardBtn.disabled=true;cardBtn.textContent=CT.wait;er.textContent='';const fieldErr=app.querySelector('#coFieldErr');if(fieldErr)fieldErr.textContent='';

@@ -1,4 +1,4 @@
-import { and, count, eq, gte, isNotNull, lt } from "drizzle-orm";
+import { and, count, countDistinct, eq, gte, inArray, isNotNull, lt } from "drizzle-orm";
 import { db } from "@/db";
 import { funnelEvents } from "@/db/schema";
 import { getFlowSteps, getQuizFlows } from "./quiz-flows";
@@ -191,6 +191,8 @@ export function rangeSince(range: "7" | "30" | "all" | null | string): Date | nu
   return new Date(Date.now() - days * 86_400_000);
 }
 
+const PAYMENT_CLICK_STEPS = ["pay_click", "pay_click_apple", "pay_click_google", "pay_click_card"];
+
 function stepCounts(since: Date | null, until: Date | null, flowId?: string | null) {
   const query = db.select({ step: funnelEvents.step, people: count() }).from(funnelEvents);
   const bounds = [
@@ -199,7 +201,21 @@ function stepCounts(since: Date | null, until: Date | null, flowId?: string | nu
     flowId && flowId !== "all" ? eq(funnelEvents.flow, flowId) : null,
   ].filter((bound) => bound !== null);
   const counts = (bounds.length ? query.where(and(...bounds)) : query).groupBy(funnelEvents.step).all();
-  return new Map(counts.map((row) => [row.step, row.people]));
+  const map = new Map(counts.map((row) => [row.step, row.people]));
+
+  // Distinct visitors who clicked ANY payment method (Apple Pay, Google Pay, or Card)
+  const clickBounds = [
+    inArray(funnelEvents.step, PAYMENT_CLICK_STEPS),
+    ...bounds,
+  ];
+  const clickRow = db
+    .select({ people: countDistinct(funnelEvents.sessionId) })
+    .from(funnelEvents)
+    .where(and(...clickBounds))
+    .all();
+  map.set("pay_click", clickRow[0]?.people ?? 0);
+
+  return map;
 }
 
 function shareOf(people: number, baseline: number): number | null {
@@ -276,11 +292,13 @@ export type MacroFunnelSummary = {
   completedQuiz: number;
   emailLeads: number;
   openedPayment: number;
+  clickedPayment: number;
   boughtTrial: number;
   boughtUpsell: number;
   completionRate: number | null;
   emailRate: number | null;
   checkoutRate: number | null;
+  paymentClickRate: number | null;
   trialConversionRate: number | null;
   upsellTakeRate: number | null;
   stages: MacroStage[];
@@ -331,6 +349,7 @@ export function macroFunnelReport(
   const completedQuiz = byStep.get("analyzing") ?? 0;
   const emailLeads = byStep.get("email") ?? 0;
   const openedPayment = byStep.get("checkout") ?? 0;
+  const clickedPayment = byStep.get("pay_click") ?? 0;
   const boughtTrial = byStep.get("trial") ?? 0;
   const boughtUpsell = byStep.get("upsell") ?? 0;
 
@@ -338,7 +357,8 @@ export function macroFunnelReport(
     { id: "visitors", label: "Visitors", people: visitors },
     { id: "completed", label: "Completed Quiz", people: completedQuiz },
     { id: "email", label: "Email Leads", people: emailLeads },
-    { id: "checkout", label: "Checkout Opened", people: openedPayment },
+    { id: "checkout", label: "Viewed Options", people: openedPayment },
+    { id: "pay_click", label: "Clicked Method", people: clickedPayment },
     { id: "trial", label: "Trial Bought", people: boughtTrial },
     { id: "upsell", label: "Booster Upsell", people: boughtUpsell },
   ];
@@ -366,11 +386,13 @@ export function macroFunnelReport(
     completedQuiz,
     emailLeads,
     openedPayment,
+    clickedPayment,
     boughtTrial,
     boughtUpsell,
     completionRate: shareOf(completedQuiz, visitors),
     emailRate: shareOf(emailLeads, visitors),
     checkoutRate: shareOf(openedPayment, visitors),
+    paymentClickRate: shareOf(clickedPayment, visitors),
     trialConversionRate: shareOf(boughtTrial, visitors),
     upsellTakeRate: shareOf(boughtUpsell, boughtTrial),
     stages,
@@ -384,6 +406,7 @@ export type FlowComparisonRow = {
   completedQuiz: number;
   emailLeads: number;
   openedPayment: number;
+  clickedPayment: number;
   boughtTrial: number;
   boughtUpsell: number;
   completionRate: number | null;
@@ -401,6 +424,7 @@ export function funnelComparisonReport(since: Date | null, until: Date | null = 
     const completedQuiz = byStep.get("analyzing") ?? 0;
     const emailLeads = byStep.get("email") ?? 0;
     const openedPayment = byStep.get("checkout") ?? 0;
+    const clickedPayment = byStep.get("pay_click") ?? 0;
     const boughtTrial = byStep.get("trial") ?? 0;
     const boughtUpsell = byStep.get("upsell") ?? 0;
 
@@ -411,6 +435,7 @@ export function funnelComparisonReport(since: Date | null, until: Date | null = 
       completedQuiz,
       emailLeads,
       openedPayment,
+      clickedPayment,
       boughtTrial,
       boughtUpsell,
       completionRate: shareOf(completedQuiz, visitors),
@@ -499,7 +524,7 @@ export function paymentMethodReport(since: Date | null, until: Date | null = nul
     {
       id: "clicks",
       title: "Clicked a method",
-      note: "Share of people who opened payment",
+      note: "Share of people who viewed payment options",
       rows: methodRows("pay_click", byStep, opened),
     },
     {
@@ -517,7 +542,7 @@ export function paymentMethodReport(since: Date | null, until: Date | null = nul
     {
       id: "trial-declined",
       title: "Trial declined or blocked",
-      note: "Share of people who opened payment. Counted once, including people who later paid.",
+      note: "Share of people who viewed payment options. Counted once, including people who later paid.",
       rows: [countRow("pay_declined", "Any method", byStep, opened), ...methodRows("pay_declined", byStep, opened)],
     },
     {

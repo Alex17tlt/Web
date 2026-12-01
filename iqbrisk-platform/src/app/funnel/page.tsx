@@ -179,7 +179,8 @@ function FlowComparisonTable({ comparison, activeFlow }: { comparison: FlowCompa
               <th className="px-4 py-3 text-right">Visitors</th>
               <th className="px-4 py-3 text-right">Completed</th>
               <th className="px-4 py-3 text-right">Leads</th>
-              <th className="px-4 py-3 text-right">Checkout</th>
+              <th className="px-4 py-3 text-right">Viewed Pay</th>
+              <th className="px-4 py-3 text-right">Clicked Pay</th>
               <th className="px-4 py-3 text-right">Trial Bought</th>
               <th className="px-4 py-3 text-right">Conversion</th>
             </tr>
@@ -210,6 +211,7 @@ function FlowComparisonTable({ comparison, activeFlow }: { comparison: FlowCompa
                   <td className="px-4 py-3 text-right tabular-nums">{row.completedQuiz.toLocaleString()}</td>
                   <td className="px-4 py-3 text-right tabular-nums">{row.emailLeads.toLocaleString()}</td>
                   <td className="px-4 py-3 text-right tabular-nums">{row.openedPayment.toLocaleString()}</td>
+                  <td className="px-4 py-3 text-right tabular-nums">{row.clickedPayment.toLocaleString()}</td>
                   <td className="px-4 py-3 text-right tabular-nums font-extrabold text-ink">{row.boughtTrial.toLocaleString()}</td>
                   <td className="px-4 py-3 text-right tabular-nums font-extrabold text-brand">
                     {continuedLabel(row.conversionRate)}
@@ -296,7 +298,7 @@ export default async function FunnelPage({
     {
       label: "Trial Conversion",
       value: continuedLabel(macro.trialConversionRate),
-      sub: `${macro.boughtTrial.toLocaleString()} buyers (${continuedLabel(macro.checkoutRate)} opened checkout)`,
+      sub: `${macro.boughtTrial.toLocaleString()} buyers (${continuedLabel(macro.paymentClickRate)} clicked pay)`,
       color: "text-brand",
     },
     {
@@ -388,7 +390,7 @@ export default async function FunnelPage({
           </div>
         </div>
 
-        <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+        <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-7">
           {macro.stages.map((st, i) => {
             const reach = st.overallRate === null ? 0 : Math.min(st.overallRate, 100);
             return (
