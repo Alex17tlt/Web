@@ -943,7 +943,15 @@ function showPayError(where,err){
   if(er)er.textContent=parts.message;if(field)field.textContent='';
 }
 
-function showDeclinePopup(){
+function lowBalance(err){
+  let code='',decline='',message='';
+  const walk=o=>{if(!o||typeof o!=='object')return;if(!message&&typeof o.message==='string')message=o.message;if(!code&&typeof o.code==='string')code=o.code;if(!decline&&typeof o.decline_code==='string')decline=o.decline_code;if(o.error&&o.error!==o)walk(o.error)};
+  if(typeof err==='string')message=err;else walk(err);
+  if(decline==='insufficient_funds'||code==='insufficient_funds')return true;
+  return /insufficient|nicht ausreichend|fonds insuffisants|fondos insuficientes|saldo insuficiente|fondi insufficienti|yetersiz|残高不足|資金不足|недостаточно средств/i.test(message+' '+code+' '+decline);
+}
+
+function showPayPopup(body){
   const old=document.getElementById('payfail');if(old)old.remove();
   const er=app.querySelector('#coErr'),field=app.querySelector('#coFieldErr');
   if(er)er.textContent='';if(field)field.textContent='';
@@ -955,7 +963,7 @@ function showDeclinePopup(){
   x.type='button';x.className='payx';x.setAttribute('aria-label',(CHROME&&CHROME.close)||'Close');
   x.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
   const h=document.createElement('h2');h.id='payfailh';h.textContent=(CHROME&&CHROME.payFailedTitle)||'Attention!';
-  const p=document.createElement('p');p.textContent=(CHROME&&CHROME.payFailed)||'Your payment method failed; please try a different payment method or a different card';
+  const p=document.createElement('p');p.textContent=body||(CHROME&&CHROME.payFailed)||'Your payment method failed; please try a different payment method or a different card';
   sheet.append(x,h,p);wrap.appendChild(sheet);
   const close=()=>{wrap.remove();document.body.style.overflow='';const btn=app.querySelector('#coCardPay');if(btn)btn.focus()};
   x.onclick=close;
@@ -965,7 +973,11 @@ function showDeclinePopup(){
 }
 
 function notePayResult(expressEvent,err){
-  if(refusedPay(err)){reachDecline(expressEvent);showDeclinePopup();return;}
+  if(lowBalance(err)||refusedPay(err)){
+    reachDecline(expressEvent);
+    showPayPopup(lowBalance(err)?(CHROME&&CHROME.payLowBalance):'');
+    return;
+  }
   showPayError('confirm',err);
 }
 

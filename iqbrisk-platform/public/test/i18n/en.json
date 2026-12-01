@@ -8,6 +8,7 @@
     "cardDeclined": "Your card was declined.",
     "payFailedTitle": "Attention!",
     "payFailed": "Your payment method failed; please try a different payment method or a different card",
+    "payLowBalance": "Your card does not have enough funds; please try a different card or a different payment method",
     "close": "Close",
     "continueNoPay": "Continue without payment",
     "email": "Email",
