@@ -1093,7 +1093,7 @@ function bind(s){
       addEventListener('visibilitychange',onCoVis);addEventListener('pagehide',onCoHide);
       timers.push({c:()=>{onCoHide();clearInterval(tick);removeEventListener('visibilitychange',onCoVis);removeEventListener('pagehide',onCoHide)}})};
     const scrollPay=go2('#pay');
-    ['#getnow','#getnow3'].forEach(q=>app.querySelector(q).onclick=scrollPay); app.querySelector('#offbtn').onclick=go2('.price');
+    ['#getnow','#getnow3','#offbtn'].forEach(q=>app.querySelector(q).onclick=scrollPay);
     // sticky "Get now" bar: visible while neither the main button nor the payment block is on screen
     const fbar=app.querySelector('#fbar'),payEl=app.querySelector('#pay'),mainBtn=app.querySelector('#getnow'),shown=new Set();
     const io=new IntersectionObserver(entries=>{
