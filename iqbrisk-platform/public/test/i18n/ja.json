@@ -6,6 +6,9 @@
     "qCounter": "質問 {n} / {total}",
     "pick": "答えを選んでください:",
     "cardDeclined": "カードが拒否されました。",
+    "payFailedTitle": "ご注意！",
+    "payFailed": "お支払い方法が失敗しました。別のお支払い方法または別のカードをお試しください",
+    "close": "閉じる",
     "continueNoPay": "支払いせずに続ける",
     "email": "メール",
     "cardForm": "カード入力フォーム"

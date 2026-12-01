@@ -555,6 +555,12 @@ function bind(s){
       const nearField=field&&(where==='confirm'||where==='element')&&/incomplete|is invalid|in the past/i.test(parts.message);
       if(nearField){er.textContent='';field.textContent=parts.message;return}
       er.textContent=parts.message;if(field)field.textContent=''}
+    function showDeclinePopup(){const old=document.getElementById('payfail');if(old)old.remove();er.textContent='';const field=app.querySelector('#coFieldErr');if(field)field.textContent='';
+      const wrap=document.createElement('div');wrap.id='payfail';wrap.className='modal';const sheet=document.createElement('div');sheet.className='sheet payfail';sheet.setAttribute('role','dialog');sheet.setAttribute('aria-modal','true');sheet.setAttribute('aria-labelledby','payfailh');
+      const x=document.createElement('button');x.type='button';x.className='payx';x.setAttribute('aria-label',(CHROME&&CHROME.close)||'Close');x.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+      const h=document.createElement('h2');h.id='payfailh';h.textContent=(CHROME&&CHROME.payFailedTitle)||'Attention!';const p=document.createElement('p');p.textContent=(CHROME&&CHROME.payFailed)||'Your payment method failed; please try a different payment method or a different card';
+      sheet.append(x,h,p);wrap.appendChild(sheet);const close=()=>{wrap.remove();document.body.style.overflow=''};x.onclick=close;document.body.appendChild(wrap);document.body.style.overflow='hidden';x.focus()}
+    function notePayResult(expressEvent,err){if(refusedPay(err)){reachDecline(expressEvent);showDeclinePopup();return}showPayError('confirm',err)}
     let payReady=Promise.resolve();
     function mountPay(){if(payMounted||!stripeCheckout)return;const box=app.querySelector('#cocard');if(!box.classList.contains('open'))return;app.querySelector('#coFields').hidden=true;
       const el=stripeCheckout.createPaymentElement({fields:{billingDetails:'never'},wallets:{applePay:'never',googlePay:'never',link:'never'}});
@@ -579,10 +585,10 @@ function bind(s){
         const session=typeof actions.getSession==='function'?actions.getSession():null;
         if(session){void session.currency;void session.minorUnitsAmountDivisor;const tot=session.total&&session.total.total;if(tot){void tot.amount;void tot.minorUnitsAmount}}
         const result=await actions.confirm(expressEvent?{redirect:'if_required',expressCheckoutConfirmEvent:expressEvent}:{redirect:'if_required'});
-        if(result&&result.type==='error'){paying=false;cardBtn.disabled=false;cardBtn.textContent=cardLabel;if(refusedPay(result.error||result))reachDecline(expressEvent);showPayError('confirm',result.error||result);return}
+        if(result&&result.type==='error'){paying=false;cardBtn.disabled=false;cardBtn.textContent=cardLabel;notePayResult(expressEvent,result.error||result);return}
         if(result&&result.type==='success'&&handoffUrl){let ref='';try{ref=new URL(handoffUrl).searchParams.get('ref')||''}catch(e){}fbMatch(sessionEmail||st.email);fbTrack('StartTrial',{value:OFFER.trialPrice,currency:CUR,content_name:'IQ trial'},ref);window.location.href=withFb(handoffUrl);return}
-        paying=false;cardBtn.disabled=false;cardBtn.textContent=cardLabel;if(refusedPay(result))reachDecline(expressEvent);showPayError('confirm',result||'empty result')}
-      catch(e){paying=false;cardBtn.disabled=false;cardBtn.textContent=cardLabel;if(refusedPay(e))reachDecline(expressEvent);showPayError('confirm',e)}}
+        paying=false;cardBtn.disabled=false;cardBtn.textContent=cardLabel;notePayResult(expressEvent,result||'empty result')}
+      catch(e){paying=false;cardBtn.disabled=false;cardBtn.textContent=cardLabel;notePayResult(expressEvent,e)}}
     async function ensureSession(){const v=currentEmail();if(!emailOk(v))return;const email=v.replace(/[<>&"]/g,'');
       if(sessionEmail===email&&(stripeCheckout||redirectUrl))return;if(starting&&pendingEmail===email)return starting;
       let id=getAttempt();if(!id&&MOCK){id='mock-'+Date.now().toString(36);setAttempt(id)}if(!id){er.textContent=CT.noAttempt;return}

@@ -6,6 +6,9 @@
     "qCounter": "Pitanje {n} od {total}",
     "pick": "Odaberi odgovor:",
     "cardDeclined": "Tvoja kartica je odbijena.",
+    "payFailedTitle": "Pažnja!",
+    "payFailed": "Tvoja metoda plaćanja nije uspjela; pokušaj drugu metodu plaćanja ili drugu karticu",
+    "close": "Zatvori",
     "continueNoPay": "Nastavi bez plaćanja",
     "email": "E-mail",
     "cardForm": "Podaci o kartici"

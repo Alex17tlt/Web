@@ -6,6 +6,9 @@
     "qCounter": "Jautājums {n} no {total}",
     "pick": "Izvēlies atbildi:",
     "cardDeclined": "Tava karte tika noraidīta.",
+    "payFailedTitle": "Uzmanību!",
+    "payFailed": "Tavs maksāšanas veids neizdevās; lūdzu, mēģini citu maksāšanas veidu vai citu karti",
+    "close": "Aizvērt",
     "continueNoPay": "Turpināt bez maksas",
     "email": "E-pasts",
     "cardForm": "Kartes dati"

@@ -6,6 +6,9 @@
     "qCounter": "{n} klausimas iš {total}",
     "pick": "Pasirink atsakymą:",
     "cardDeclined": "Tavo kortelė atmesta.",
+    "payFailedTitle": "Dėmesio!",
+    "payFailed": "Tavo mokėjimo būdas nepavyko; pabandyk kitą mokėjimo būdą arba kitą kortelę",
+    "close": "Uždaryti",
     "continueNoPay": "Tęsti be mokėjimo",
     "email": "El. paštas",
     "cardForm": "Kortelės forma"

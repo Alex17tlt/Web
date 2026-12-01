@@ -6,6 +6,9 @@
     "qCounter": "Otázka {n} z {total}",
     "pick": "Vyber svou odpověď:",
     "cardDeclined": "Tvá karta byla zamítnuta.",
+    "payFailedTitle": "Pozor!",
+    "payFailed": "Tvoje platební metoda selhala; zkus jinou platební metodu nebo jinou kartu",
+    "close": "Zavřít",
     "continueNoPay": "Pokračovat bez platby",
     "email": "E-mail",
     "cardForm": "Údaje o kartě"

@@ -6,6 +6,9 @@
     "qCounter": "Soru {n} / {total}",
     "pick": "Cevabını seç:",
     "cardDeclined": "Kartın reddedildi.",
+    "payFailedTitle": "Dikkat!",
+    "payFailed": "Ödeme yöntemin başarısız oldu; lütfen farklı bir ödeme yöntemi veya farklı bir kart dene",
+    "close": "Kapat",
     "continueNoPay": "Ödeme yapmadan devam et",
     "email": "E-posta",
     "cardForm": "Kart bilgileri"

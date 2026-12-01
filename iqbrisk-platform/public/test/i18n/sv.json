@@ -6,6 +6,9 @@
     "qCounter": "Fråga {n} av {total}",
     "pick": "Välj ditt svar:",
     "cardDeclined": "Ditt kort nekades.",
+    "payFailedTitle": "Observera!",
+    "payFailed": "Din betalningsmetod misslyckades; prova en annan betalningsmetod eller ett annat kort",
+    "close": "Stäng",
     "continueNoPay": "Fortsätt utan betalning",
     "email": "E-post",
     "cardForm": "Kortuppgifter"

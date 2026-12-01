@@ -6,6 +6,9 @@
     "qCounter": "Kysymys {n}/{total}",
     "pick": "Valitse vastauksesi:",
     "cardDeclined": "Korttisi hylättiin.",
+    "payFailedTitle": "Huomio!",
+    "payFailed": "Maksutapasi epäonnistui; kokeile toista maksutapaa tai toista korttia",
+    "close": "Sulje",
     "continueNoPay": "Jatka ilman maksua",
     "email": "Sähköposti",
     "cardForm": "Korttilomake"

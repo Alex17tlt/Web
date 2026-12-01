@@ -6,6 +6,9 @@
     "qCounter": "{n}. kérdés, összesen: {total}",
     "pick": "Válaszd ki a választ:",
     "cardDeclined": "A kártyádat elutasították.",
+    "payFailedTitle": "Figyelem!",
+    "payFailed": "A fizetési módod sikertelen volt; próbálj másik fizetési módot vagy másik kártyát",
+    "close": "Bezárás",
     "continueNoPay": "Folytatás fizetés nélkül",
     "email": "E-mail",
     "cardForm": "Kártyaadatok"

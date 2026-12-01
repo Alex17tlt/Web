@@ -6,6 +6,9 @@
     "qCounter": "Domanda {n} di {total}",
     "pick": "Scegli la risposta:",
     "cardDeclined": "La tua carta è stata rifiutata.",
+    "payFailedTitle": "Attenzione!",
+    "payFailed": "Il tuo metodo di pagamento non è andato a buon fine; prova un altro metodo di pagamento o un'altra carta",
+    "close": "Chiudi",
     "continueNoPay": "Continua senza pagamento",
     "email": "Email",
     "cardForm": "Modulo carta"
