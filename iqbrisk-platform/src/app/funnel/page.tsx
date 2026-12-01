@@ -433,7 +433,7 @@ export default async function FunnelPage({
         </div>
       )}
 
-      {/* Drop-Off Funnel: Monetization Steps (Always Visible) & Quiz Questions (Accordion) */}
+      {/* Drop-Off Funnel: Quiz Questions first, then Results / Lead Capture / Monetization */}
       <div className="space-y-4">
         <div className="flex items-baseline justify-between">
           <div>
@@ -445,30 +445,6 @@ export default async function FunnelPage({
             </p>
           </div>
         </div>
-
-        {/* Lead Capture & Monetization Steps (Priority) */}
-        {postQuizRows.length > 0 && (
-          <div className="card overflow-hidden">
-            <div className="border-b border-line bg-surface-2/40 px-5 py-3">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-muted">Results, Lead Capture & Monetization Steps</h3>
-            </div>
-            <div className="overflow-x-auto">
-              <table className="w-full text-left text-sm">
-                <thead className="border-b border-line bg-surface-2/20 text-xs font-semibold uppercase tracking-wider text-muted">
-                  <tr>
-                    <th className="w-[52%] px-4 py-3">Funnel Step</th>
-                    <th className="px-4 py-3 text-right">Reached</th>
-                    <th className="px-4 py-3 text-right">Retention</th>
-                    <th className="px-4 py-3 text-right">Step Drop</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <StepRows rows={postQuizRows} />
-                </tbody>
-              </table>
-            </div>
-          </div>
-        )}
 
         {/* Quiz Questions & Screens (Collapsible Accordion to avoid 50-row visual clutter) */}
         {questionRows.length > 0 && (
@@ -511,6 +487,30 @@ export default async function FunnelPage({
               </table>
             </div>
           </details>
+        )}
+
+        {/* Results, Lead Capture & Monetization Steps */}
+        {postQuizRows.length > 0 && (
+          <div className="card overflow-hidden">
+            <div className="border-b border-line bg-surface-2/40 px-5 py-3">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-muted">Results, Lead Capture & Monetization Steps</h3>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-sm">
+                <thead className="border-b border-line bg-surface-2/20 text-xs font-semibold uppercase tracking-wider text-muted">
+                  <tr>
+                    <th className="w-[52%] px-4 py-3">Funnel Step</th>
+                    <th className="px-4 py-3 text-right">Reached</th>
+                    <th className="px-4 py-3 text-right">Retention</th>
+                    <th className="px-4 py-3 text-right">Step Drop</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <StepRows rows={postQuizRows} />
+                </tbody>
+              </table>
+            </div>
+          </div>
         )}
       </div>
 
