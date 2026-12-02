@@ -654,3 +654,222 @@ export function paymentMethodReport(since: Date | null, until: Date | null = nul
     },
   ];
 }
+
+export type CardMicroStep = {
+  id: string;
+  stepId: string;
+  label: string;
+  sublabel: string;
+  people: number;
+  overallRate: number | null;
+  conversionFromPrev: number | null;
+  dropFromPrev: number | null;
+};
+
+export type CardIssueRow = {
+  id: string;
+  label: string;
+  people: number;
+  rate: number | null;
+};
+
+export type CardCheckoutReport = {
+  openedCard: number;
+  steps: CardMicroStep[];
+  biggestDrop: {
+    fromStep: string;
+    toStep: string;
+    dropPercent: number;
+    insight: string;
+  } | null;
+  validationErrors: CardIssueRow[];
+  declineReasons: CardIssueRow[];
+  loadErrors: number;
+};
+
+const VALIDATION_LABELS: Record<string, string> = {
+  incomplete_number: "Incomplete card number",
+  invalid_number: "Invalid card number",
+  incomplete_cvc: "Incomplete CVC code",
+  invalid_cvc: "Invalid CVC code",
+  incomplete_expiry: "Incomplete expiration date",
+  invalid_expiry_year_past: "Card expired (year in past)",
+  invalid_expiry_month_past: "Card expired (month in past)",
+  incomplete_postal_code: "Incomplete ZIP / Postal code",
+  invalid_postal_code: "Invalid ZIP / Postal code",
+};
+
+const DECLINE_LABELS: Record<string, string> = {
+  insufficient_funds: "Insufficient funds in account",
+  card_declined: "Card declined by issuing bank",
+  do_not_honor: "Do not honor (card issuer blocked)",
+  expired_card: "Card expired",
+  incorrect_cvc: "Incorrect CVC security code",
+  incorrect_number: "Incorrect card number",
+  processing_error: "Temporary bank processing error",
+  authentication_required: "3D Secure / SCA verification failed",
+  payment_intent_authentication_failure: "3D Secure verification failed",
+  generic_decline: "Generic bank decline",
+  highest_risk_level: "Blocked by fraud prevention (Radar)",
+  stolen_card: "Stolen card report",
+  lost_card: "Lost card report",
+  test_mode_decline: "Test mode card decline",
+};
+
+function humanizeCode(code: string, prefix: string): string {
+  const raw = code.startsWith(prefix) ? code.slice(prefix.length) : code;
+  return raw
+    .split("_")
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(" ");
+}
+
+export function cardCheckoutReport(
+  since: Date | null,
+  until: Date | null = null,
+  flowId?: string | null,
+): CardCheckoutReport {
+  const byStep = stepCounts(since, until, flowId);
+  const openedCard = byStep.get("pay_click_card") ?? 0;
+  const cardTrial = byStep.get("trial_card") ?? byStep.get("trial") ?? 0;
+
+  const rawSteps = [
+    {
+      id: "open",
+      stepId: "pay_click_card",
+      label: "Opened Card",
+      sublabel: "Expanded card accordion",
+      people: openedCard,
+    },
+    {
+      id: "ready",
+      stepId: "pay_card_ready",
+      label: "Form Loaded",
+      sublabel: "Stripe element ready & interactive",
+      people: byStep.get("pay_card_ready") ?? 0,
+    },
+    {
+      id: "focus",
+      stepId: "pay_card_focus",
+      label: "Focused Input",
+      sublabel: "Tapped/clicked inside a card field",
+      people: byStep.get("pay_card_focus") ?? 0,
+    },
+    {
+      id: "typing",
+      stepId: "pay_card_typing",
+      label: "Started Typing",
+      sublabel: "Entered at least one card digit",
+      people: byStep.get("pay_card_typing") ?? 0,
+    },
+    {
+      id: "complete",
+      stepId: "pay_card_complete",
+      label: "Valid Card",
+      sublabel: "All fields valid and complete",
+      people: byStep.get("pay_card_complete") ?? 0,
+    },
+    {
+      id: "submit",
+      stepId: "pay_card_submit",
+      label: "Clicked Pay",
+      sublabel: "Submitted checkout form",
+      people: byStep.get("pay_card_submit") ?? 0,
+    },
+    {
+      id: "paid",
+      stepId: "trial_card",
+      label: "Trial Paid",
+      sublabel: "Successfully authorized & bought trial",
+      people: cardTrial,
+    },
+  ];
+
+  let prevPeople = openedCard;
+  let maxDropPercent = 0;
+  let biggestDrop: CardCheckoutReport["biggestDrop"] = null;
+
+  const steps: CardMicroStep[] = rawSteps.map((s, idx) => {
+    const overallRate = shareOf(s.people, openedCard);
+    let conversionFromPrev: number | null = null;
+    let dropFromPrev: number | null = null;
+
+    if (idx > 0 && prevPeople > 0) {
+      conversionFromPrev = Math.min(100, Math.round((s.people / prevPeople) * 1000) / 10);
+      dropFromPrev = Math.max(0, Math.round(((prevPeople - s.people) / prevPeople) * 1000) / 10);
+
+      if (dropFromPrev > maxDropPercent && prevPeople >= 3) {
+        maxDropPercent = dropFromPrev;
+        let insight = "";
+        if (s.id === "ready") {
+          insight = "Stripe Element loading failure or high latency. Visitors bounced before the payment fields appeared.";
+        } else if (s.id === "focus") {
+          insight = "Users opened the card form but left without touching any input. This points to hesitation over the $39.99/mo rebill terms or not having their physical card handy.";
+        } else if (s.id === "typing") {
+          insight = "Users tapped inside a card field but never typed. Likely checked for browser autofill or hesitated upon seeing the inputs.";
+        } else if (s.id === "complete") {
+          insight = "Users started typing but abandoned before completing all fields (number, expiry, CVC). Review the validation errors below.";
+        } else if (s.id === "submit") {
+          insight = "Users filled out valid card details, but never clicked 'Pay'. Check if the submit button was covered by a mobile virtual keyboard or cold feet before confirmation.";
+        } else if (s.id === "paid") {
+          insight = "Users clicked 'Pay', but the transaction was declined or failed. Review the bank decline reasons and submit validation errors below.";
+        }
+
+        biggestDrop = {
+          fromStep: rawSteps[idx - 1].label,
+          toStep: s.label,
+          dropPercent: dropFromPrev,
+          insight,
+        };
+      }
+    }
+    prevPeople = s.people;
+
+    return {
+      ...s,
+      overallRate,
+      conversionFromPrev,
+      dropFromPrev,
+    };
+  });
+
+  const validationErrors: CardIssueRow[] = [];
+  const declineReasons: CardIssueRow[] = [];
+
+  for (const [step, count] of byStep.entries()) {
+    if (count <= 0) continue;
+    if (step.startsWith("val_")) {
+      const code = step.slice(4);
+      const label = VALIDATION_LABELS[code] ?? humanizeCode(code, "");
+      validationErrors.push({
+        id: step,
+        label,
+        people: count,
+        rate: shareOf(count, openedCard),
+      });
+    } else if (step.startsWith("dec_")) {
+      const code = step.slice(4);
+      const label = DECLINE_LABELS[code] ?? humanizeCode(code, "");
+      declineReasons.push({
+        id: step,
+        label,
+        people: count,
+        rate: shareOf(count, openedCard),
+      });
+    }
+  }
+
+  validationErrors.sort((a, b) => b.people - a.people);
+  declineReasons.sort((a, b) => b.people - a.people);
+
+  const loadErrors = byStep.get("pay_card_loaderror") ?? 0;
+
+  return {
+    openedCard,
+    steps,
+    biggestDrop,
+    validationErrors,
+    declineReasons,
+    loadErrors,
+  };
+}

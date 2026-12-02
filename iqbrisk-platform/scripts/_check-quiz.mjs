@@ -3,7 +3,7 @@ import { execFileSync } from "child_process";
 import { fileURLToPath } from "url";
 
 const html = fs.readFileSync(new URL("../public/test/index.html", import.meta.url), "utf8");
-const m = html.match(/<script>\n\{([\s\S]*)\n\}\n<\/script>\n<\/body>/);
+const m = html.match(/<script>\r?\n\{([\s\S]*)\r?\n\}\r?\n<\/script>\r?\n<\/body>/);
 if (!m) throw new Error("script block not found");
 const syntax = new URL("./_quiz-syntax.js", import.meta.url);
 fs.writeFileSync(syntax, m[1]);

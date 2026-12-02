@@ -2,6 +2,7 @@ import { unlockFunnel } from "./actions";
 import { hasFunnelAccess } from "@/lib/funnel-access";
 import { formatMoney } from "@/lib/format";
 import {
+  cardCheckoutReport,
   checkoutFormReport,
   funnelComparisonReport,
   funnelReport,
@@ -9,6 +10,7 @@ import {
   paymentMethodReport,
   resolveDateBounds,
   revenueReport,
+  type CardCheckoutReport,
   type CheckoutFormReport,
   type FunnelRange,
   type FlowComparisonRow,
@@ -104,6 +106,165 @@ function CheckoutForm({ report }: { report: CheckoutFormReport }) {
             </div>
           );
         })}
+      </div>
+    </div>
+  );
+}
+
+function CardCheckoutDiagnostics({ report }: { report: CardCheckoutReport }) {
+  return (
+    <div className="card p-6 space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-4">
+        <div>
+          <div className="flex items-center gap-2">
+            <span className="eyebrow text-brand">Deep Dive</span>
+            {report.loadErrors > 0 ? (
+              <span className="rounded bg-rose-500/10 px-2 py-0.5 text-[10px] font-bold text-rose-600">
+                {report.loadErrors} Stripe Load {report.loadErrors === 1 ? "Error" : "Errors"}
+              </span>
+            ) : (
+              <span className="rounded bg-emerald-500/10 px-2 py-0.5 text-[10px] font-bold text-emerald-600">
+                Stripe Element Healthy
+              </span>
+            )}
+          </div>
+          <h2 className="mt-1 text-xl font-extrabold text-ink">Card Checkout Micro-Funnel & Abandonment</h2>
+          <p className="mt-0.5 text-xs text-muted max-w-2xl">
+            Step-by-step breakdown inside the card payment option to pinpoint exactly where users hesitate, struggle with inputs, or refuse to pay.
+          </p>
+        </div>
+        <div className="flex items-center gap-3 rounded-2xl bg-surface-2 px-4 py-2 border border-line">
+          <div className="text-[11px] font-bold uppercase tracking-wider text-muted">Card Openers</div>
+          <div className="text-xl font-black text-ink">{report.openedCard.toLocaleString()}</div>
+        </div>
+      </div>
+
+      {/* Automated Diagnostic Insight */}
+      {report.biggestDrop && (
+        <div className="rounded-2xl border border-amber-500/30 bg-amber-500/5 p-4 text-xs">
+          <div className="flex items-center gap-2 font-bold text-amber-800">
+            <svg className="h-4 w-4 shrink-0 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span>Primary Abandonment Leak: -{report.biggestDrop.dropPercent}% drop between {report.biggestDrop.fromStep} and {report.biggestDrop.toStep}</span>
+          </div>
+          <p className="mt-1 text-muted pl-6">{report.biggestDrop.insight}</p>
+        </div>
+      )}
+
+      {/* 7-Stage Visual Micro-Funnel */}
+      <div className="space-y-3">
+        <div className="text-xs font-bold uppercase tracking-wider text-muted">Micro-Funnel Progression</div>
+        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-7">
+          {report.steps.map((st, i) => {
+            const reach = st.overallRate === null ? 0 : Math.min(st.overallRate, 100);
+            const hasLeak = st.dropFromPrev !== null && st.dropFromPrev >= 15;
+            return (
+              <div key={st.id} className="relative flex flex-col justify-between rounded-xl border border-line bg-surface-2/40 p-3.5">
+                <div>
+                  <div className="flex items-center justify-between text-[11px] text-muted">
+                    <span className="font-semibold">{i + 1}. {st.label}</span>
+                    {hasLeak && (
+                      <span className="rounded bg-rose-500/10 px-1 py-0.5 text-[9px] font-bold text-rose-600">
+                        -{st.dropFromPrev}%
+                      </span>
+                    )}
+                  </div>
+                  <div className="mt-1 text-lg font-black text-ink tabular-nums">{st.people.toLocaleString()}</div>
+                  <div className="mt-0.5 text-[11px] text-muted tabular-nums">
+                    {continuedLabel(st.overallRate)} reach
+                  </div>
+                  <div className="mt-1 text-[10px] text-muted leading-tight line-clamp-2" title={st.sublabel}>
+                    {st.sublabel}
+                  </div>
+                </div>
+
+                <div className="mt-3">
+                  {i > 0 && st.conversionFromPrev !== null && (
+                    <div className="mb-1 text-[10px] font-medium text-muted">
+                      <span className="font-bold text-ink">{st.conversionFromPrev}%</span> transition
+                    </div>
+                  )}
+                  <div className="h-1.5 w-full overflow-hidden rounded-full bg-surface-3">
+                    <div
+                      className={`h-full rounded-full ${
+                        st.id === "paid"
+                          ? "bg-emerald-500"
+                          : "bg-gradient-to-r from-brand to-brand-2"
+                      }`}
+                      style={{ width: `${reach}%` }}
+                    />
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Side-by-Side Detail Panels: Validation Friction & Rejections */}
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 pt-2">
+        {/* Panel 1: Client Validation Errors */}
+        <div className="rounded-xl border border-line bg-surface-2/20 p-4 flex flex-col justify-between">
+          <div>
+            <div className="flex items-center justify-between">
+              <h3 className="font-bold text-ink text-sm">Form Validation Friction</h3>
+              <span className="text-[10px] font-bold text-muted uppercase tracking-wider">
+                {report.validationErrors.reduce((sum, v) => sum + v.people, 0).toLocaleString()} occurrences
+              </span>
+            </div>
+            <p className="mt-1 text-xs text-muted">
+              Mistakes or incomplete inputs encountered by users before submitting.
+            </p>
+          </div>
+
+          <div className="mt-4 space-y-2">
+            {report.validationErrors.length === 0 ? (
+              <p className="text-xs text-muted py-3 text-center">No validation errors recorded in this date range.</p>
+            ) : (
+              report.validationErrors.map((err) => (
+                <div key={err.id} className="flex items-center justify-between text-xs py-1 border-b border-line/40 last:border-0">
+                  <span className="font-medium text-ink">{err.label}</span>
+                  <span className="tabular-nums font-semibold text-ink">
+                    {err.people.toLocaleString()}{" "}
+                    <span className="text-muted font-normal">({continuedLabel(err.rate)})</span>
+                  </span>
+                </div>
+              ))
+            )}
+          </div>
+        </div>
+
+        {/* Panel 2: Decline & Processor Rejection Reasons */}
+        <div className="rounded-xl border border-line bg-surface-2/20 p-4 flex flex-col justify-between">
+          <div>
+            <div className="flex items-center justify-between">
+              <h3 className="font-bold text-ink text-sm">Bank & Processor Declines</h3>
+              <span className="text-[10px] font-bold text-rose-600 uppercase tracking-wider">
+                {report.declineReasons.reduce((sum, d) => sum + d.people, 0).toLocaleString()} declined
+              </span>
+            </div>
+            <p className="mt-1 text-xs text-muted">
+              Specific refusal codes returned by card issuers, 3D Secure challenges, and risk blocks.
+            </p>
+          </div>
+
+          <div className="mt-4 space-y-2">
+            {report.declineReasons.length === 0 ? (
+              <p className="text-xs text-muted py-3 text-center">No payment declines recorded in this date range.</p>
+            ) : (
+              report.declineReasons.map((dec) => (
+                <div key={dec.id} className="flex items-center justify-between text-xs py-1 border-b border-line/40 last:border-0">
+                  <span className="font-medium text-ink">{dec.label}</span>
+                  <span className="tabular-nums font-semibold text-rose-600">
+                    {dec.people.toLocaleString()}{" "}
+                    <span className="text-muted font-normal">({continuedLabel(dec.rate)})</span>
+                  </span>
+                </div>
+              ))
+            )}
+          </div>
+        </div>
       </div>
     </div>
   );
@@ -451,6 +612,7 @@ export default async function FunnelPage({
   const macro = macroFunnelReport(since, until, selectedFlowId, comparison);
   const methods = paymentMethodReport(since, until, selectedFlowId);
   const checkout = checkoutFormReport(since, until, selectedFlowId);
+  const cardReport = cardCheckoutReport(since, until, selectedFlowId);
 
   // Split steps into quiz questions and post-quiz lead/checkout steps
   const quizEndIndex = rows.findIndex((r) => AFTER_QUIZ_STEPS.includes(r.id));
@@ -636,6 +798,9 @@ export default async function FunnelPage({
 
       {/* Checkout Form Dwell Time Distribution */}
       <CheckoutForm report={checkout} />
+
+      {/* Card Checkout Diagnostics & Abandonment */}
+      <CardCheckoutDiagnostics report={cardReport} />
 
       {/* Payment Methods & Risk Analytics */}
       <PaymentMethodsSection groups={methods} />

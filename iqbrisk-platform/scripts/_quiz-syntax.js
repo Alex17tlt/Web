@@ -468,6 +468,256 @@ function render(){
   bind(s); renderDev(); fitQuiz();
   reach(s.id);
 }
+
+/* ===== STRIPE PRE-LOAD & CHECKOUT SESSION ===== */
+const emailOk=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+let stripeCheckout=null,sessionEmail='',handoffUrl='',redirectUrl='',starting=null,pendingEmail='',paying=false,payMounted=false,gen=0,stripeJs=null,payReady=Promise.resolve(),cardClickTracked=false,cardFocusTracked=false,cardTypingTracked=false,cardCompleteTracked=false;
+const currentEmail=()=>{const ce=app.querySelector('#coem');const editing=ce?ce.querySelector('#em4'):null;return (editing?editing.value:st.email||'').trim()};
+
+function loadStripeJs(){
+  if(window.Stripe)return Promise.resolve();
+  if(stripeJs)return stripeJs;
+  stripeJs=new Promise((res,rej)=>{
+    const s=document.createElement('script');
+    s.src='https://js.stripe.com/clover/stripe.js';
+    s.onload=()=>res();
+    s.onerror=()=>{stripeJs=null;rej(new Error('stripe'))};
+    document.head.appendChild(s);
+  });
+  return stripeJs;
+}
+
+function walletChoice(){
+  const ua=navigator.userAgent||'';
+  const iOS=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  const android=/Android/i.test(ua);
+  if(iOS&&!android)return{applePay:'always',googlePay:'never'};
+  if(android)return{applePay:'never',googlePay:'always'};
+  return{applePay:'always',googlePay:'always'};
+}
+
+function clearStripe(){
+  if(stripeCheckout&&stripeCheckout.destroy){try{stripeCheckout.destroy()}catch(e){}}
+  stripeCheckout=null;payMounted=false;handoffUrl='';redirectUrl='';
+  cardFocusTracked=false;cardTypingTracked=false;cardCompleteTracked=false;
+  const w=app.querySelector('#coWallets'),p=app.querySelector('#coPay');
+  if(w){w.classList.remove('on');w.innerHTML='';}
+  if(p){p.classList.remove('on');p.innerHTML='';}
+  const coOr=app.querySelector('#coOr'),coFields=app.querySelector('#coFields');
+  if(coOr)coOr.hidden=true;
+  if(coFields)coFields.hidden=false;
+}
+
+function payErrorParts(err){
+  let message='',code='';
+  const walk=o=>{if(!o||typeof o!=='object')return;if(!message&&typeof o.message==='string')message=o.message;if(!code&&typeof o.code==='string')code=o.code;if(o.error&&o.error!==o)walk(o.error)};
+  if(typeof err==='string')message=err;else walk(err);
+  message=message.split(/(?<=[.!?])\s+/).filter(s=>s&&!/test card|live mode/i.test(s)).join(' ').trim();
+  if(!message&&/declin|paymentFailed|card_declined|card_error/i.test(code))message=CHROME.cardDeclined;
+  return {message:message||CT.apiErr,code};
+}
+
+function refusedPay(err){
+  let code='',decline='',type='';
+  const walk=o=>{if(!o||typeof o!=='object')return;if(!code&&typeof o.code==='string')code=o.code;if(!decline&&typeof o.decline_code==='string')decline=o.decline_code;if(!type&&typeof o.type==='string')type=o.type;if(o.error&&o.error!==o)walk(o.error)};
+  if(err&&typeof err!=='string')walk(err);
+  if(decline)return true;
+  if(/^(card_declined|expired_card|incorrect_cvc|incorrect_number|incorrect_zip|processing_error|payment_intent_authentication_failure)$/.test(code))return true;
+  if(type==='validation_error'||type==='invalid_request_error')return false;
+  return type==='card_error';
+}
+
+function reachDecline(expressEvent,err){
+  reach('pay_declined');
+  try{
+    const t=expressEvent&&expressEvent.expressPaymentType;
+    if(t==='apple_pay')reach('pay_declined_apple');
+    else if(t==='google_pay')reach('pay_declined_google');
+    else if(!expressEvent)reach('pay_declined_card');
+    let code='',decline='';
+    const walk=o=>{if(!o||typeof o!=='object')return;if(!code&&typeof o.code==='string')code=o.code;if(!decline&&typeof o.decline_code==='string')decline=o.decline_code;if(o.error&&o.error!==o)walk(o.error)};
+    if(err&&typeof err!=='string')walk(err);
+    if(lowBalance(err)&&!decline)decline='insufficient_funds';
+    const c=(decline||code).toLowerCase().replace(/[^a-z0-9_]/g,'_').slice(0,30);
+    if(c)reach('dec_'+c);
+  }catch(e){}
+}
+
+function showPayError(where,err){
+  console.error('[checkout-'+where+']',err);
+  const parts=payErrorParts(err),field=app.querySelector('#coFieldErr');
+  const er=app.querySelector('#coErr');
+  const nearField=field&&(where==='confirm'||where==='element')&&/incomplete|is invalid|in the past/i.test(parts.message);
+  if(nearField){if(er)er.textContent='';if(field)field.textContent=parts.message;return;}
+  if(er)er.textContent=parts.message;if(field)field.textContent='';
+}
+
+function lowBalance(err){
+  let code='',decline='',message='';
+  const walk=o=>{if(!o||typeof o!=='object')return;if(!message&&typeof o.message==='string')message=o.message;if(!code&&typeof o.code==='string')code=o.code;if(!decline&&typeof o.decline_code==='string')decline=o.decline_code;if(o.error&&o.error!==o)walk(o.error)};
+  if(typeof err==='string')message=err;else walk(err);
+  if(decline==='insufficient_funds'||code==='insufficient_funds')return true;
+  return /insufficient|nicht ausreichend|fonds insuffisants|fondos insuficientes|saldo insuficiente|fondi insufficienti|yetersiz|残高不足|資金不足|недостаточно средств/i.test(message+' '+code+' '+decline);
+}
+
+function showPayPopup(body){
+  const old=document.getElementById('payfail');if(old)old.remove();
+  const er=app.querySelector('#coErr'),field=app.querySelector('#coFieldErr');
+  if(er)er.textContent='';if(field)field.textContent='';
+  const wrap=document.createElement('div');
+  wrap.id='payfail';wrap.className='modal';
+  const sheet=document.createElement('div');
+  sheet.className='sheet payfail';sheet.setAttribute('role','dialog');sheet.setAttribute('aria-modal','true');sheet.setAttribute('aria-labelledby','payfailh');
+  const x=document.createElement('button');
+  x.type='button';x.className='payx';x.setAttribute('aria-label',(CHROME&&CHROME.close)||'Close');
+  x.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  const h=document.createElement('h2');h.id='payfailh';h.textContent=(CHROME&&CHROME.payFailedTitle)||'Attention!';
+  const p=document.createElement('p');p.textContent=body||(CHROME&&CHROME.payFailed)||'Your payment method failed; please try a different payment method or a different card';
+  sheet.append(x,h,p);wrap.appendChild(sheet);
+  const close=()=>{wrap.remove();document.body.style.overflow='';const btn=app.querySelector('#coCardPay');if(btn)btn.focus()};
+  x.onclick=close;
+  document.body.appendChild(wrap);
+  document.body.style.overflow='hidden';
+  x.focus();
+}
+
+function notePayResult(expressEvent,err){
+  if(lowBalance(err)||refusedPay(err)){
+    reachDecline(expressEvent,err);
+    showPayPopup(lowBalance(err)?(CHROME&&CHROME.payLowBalance):'');
+    return;
+  }
+  let type='',code='';
+  const walk=o=>{if(!o||typeof o!=='object')return;if(!type&&typeof o.type==='string')type=o.type;if(!code&&typeof o.code==='string')code=o.code;if(o.error&&o.error!==o)walk(o.error)};
+  if(err&&typeof err!=='string')walk(err);
+  if(type==='validation_error'||/incomplete|invalid_/.test(code)){
+    reach('pay_card_val_error');
+    const c=code.toLowerCase().replace(/[^a-z0-9_]/g,'_').slice(0,30);
+    if(c)reach('val_'+c);
+  } else {
+    reach('pay_card_error');
+  }
+  showPayError('confirm',err);
+}
+
+function mountPay(){
+  if(payMounted||!stripeCheckout)return;
+  const box=app.querySelector('#cocard');
+  if(!box||!box.classList.contains('open'))return;
+  const fields=app.querySelector('#coFields');
+  if(fields)fields.hidden=true;
+  const el=stripeCheckout.createPaymentElement({fields:{billingDetails:'never'},wallets:{applePay:'never',googlePay:'never',link:'never'}});
+  payReady=new Promise(resolve=>{let done=false;const finish=()=>{if(!done){done=true;resolve()}};el.on('ready',finish);setTimeout(finish,8000)});
+  el.on('ready',()=>{reach('pay_card_ready')});
+  el.on('loaderror',ev=>{reach('pay_card_loaderror');showPayError('element',ev&&(ev.error||ev))});
+  el.on('focus',()=>{if(!cardFocusTracked){cardFocusTracked=true;reach('pay_card_focus')}});
+  el.on('change',ev=>{
+    if(ev&&!ev.empty&&!cardTypingTracked){cardTypingTracked=true;reach('pay_card_typing')}
+    if(ev&&ev.complete&&!cardCompleteTracked){cardCompleteTracked=true;reach('pay_card_complete')}
+    if(ev&&ev.error&&ev.error.code){const c=String(ev.error.code).toLowerCase().replace(/[^a-z0-9_]/g,'_').slice(0,30);reach('val_'+c)}
+    const field=app.querySelector('#coFieldErr');if(!field)return;
+    const parts=ev&&ev.error?payErrorParts(ev.error):null;
+    field.textContent=parts&&/incomplete|is invalid|in the past/i.test(parts.message)?parts.message:'';
+  });
+  el.mount('#coPay');
+  payMounted=true;
+  app.querySelector('#coPay')?.classList.add('on');
+}
+
+function showCardFields(){
+  const box=app.querySelector('#cocard');
+  if(box)box.classList.add('open');
+  if(!cardClickTracked){cardClickTracked=true;reach('pay_click');reach('pay_click_card');}
+  requestAnimationFrame(()=>requestAnimationFrame(mountPay));
+}
+
+function mountWallets(){
+  const w=app.querySelector('#coWallets'),or=app.querySelector('#coOr');
+  if(!w||!stripeCheckout)return;
+  if(w.children.length>0)return; // Already mounted!
+  try{
+    let ex;
+    try{ex=stripeCheckout.createExpressCheckoutElement({buttonHeight:55,paymentMethods:Object.assign({link:'never'},walletChoice())})}
+    catch(e){ex=stripeCheckout.createExpressCheckoutElement()}
+    ex.mount(w);w.classList.add('on');if(or)or.hidden=false;
+    ex.on('ready',ev=>{const m=ev&&ev.availablePaymentMethods;if(m&&!m.applePay&&!m.googlePay){w.classList.remove('on');if(or)or.hidden=true;}});
+    ex.on('click',ev=>{try{reach('pay_click');const t=ev&&ev.expressPaymentType;if(t==='apple_pay')reach('pay_click_apple');else if(t==='google_pay')reach('pay_click_google');}catch(e){}if(ev&&typeof ev.resolve==='function')ev.resolve();});
+    ex.on('confirm',event=>confirmPay(event));
+  }catch(e){showPayError('wallets',e);w.classList.remove('on');if(or)or.hidden=true;}
+}
+
+async function confirmPay(expressEvent){
+  if(paying||!stripeCheckout)return;
+  if(!payMounted&&!expressEvent)mountPay();
+  const cardBtn=app.querySelector('#coCardPay');
+  paying=true;
+  if(cardBtn){
+    if(!cardBtn.dataset.label)cardBtn.dataset.label=cardBtn.textContent;
+    cardBtn.disabled=true;
+    cardBtn.textContent=CT.wait;
+  }
+  const er=app.querySelector('#coErr'),fieldErr=app.querySelector('#coFieldErr');
+  if(er)er.textContent='';
+  if(fieldErr)fieldErr.textContent='';
+  try{
+    if(!expressEvent)await payReady;
+    const loaded=await stripeCheckout.loadActions();
+    const cardLabel=cardBtn?(cardBtn.dataset.label||CT.cardPay||'Pay'):'Pay';
+    if(!loaded||loaded.type==='error'){paying=false;if(cardBtn){cardBtn.disabled=false;cardBtn.textContent=cardLabel;}showPayError('load',(loaded&&loaded.error)||loaded);return;}
+    const actions=loaded.actions&&typeof loaded.actions.confirm==='function'?loaded.actions:(typeof loaded.confirm==='function'?loaded:null);
+    if(!actions){paying=false;if(cardBtn){cardBtn.disabled=false;cardBtn.textContent=cardLabel;}showPayError('load',loaded);return;}
+    const session=typeof actions.getSession==='function'?actions.getSession():null;
+    if(session){void session.currency;void session.minorUnitsAmountDivisor;const tot=session.total&&session.total.total;if(tot){void tot.amount;void tot.minorUnitsAmount;}}
+    const result=await actions.confirm(expressEvent?{redirect:'if_required',expressCheckoutConfirmEvent:expressEvent}:{redirect:'if_required'});
+    if(result&&result.type==='error'){paying=false;if(cardBtn){cardBtn.disabled=false;cardBtn.textContent=cardLabel;}notePayResult(expressEvent,result.error||result);return;}
+    if(result&&result.type==='success'&&handoffUrl){let ref='';try{ref=new URL(handoffUrl).searchParams.get('ref')||'';}catch(e){}fbMatch(sessionEmail||st.email);fbTrack('StartTrial',{value:OFFER.trialPrice,currency:CUR,content_name:'IQ trial'},ref);window.location.href=withFb(handoffUrl);return;}
+    paying=false;if(cardBtn){cardBtn.disabled=false;cardBtn.textContent=cardLabel;}notePayResult(expressEvent,result||'empty result');
+  }catch(e){
+    paying=false;const cardLabel=cardBtn?(cardBtn.dataset.label||CT.cardPay||'Pay'):'Pay';if(cardBtn){cardBtn.disabled=false;cardBtn.textContent=cardLabel;}notePayResult(expressEvent,e);
+  }
+}
+
+async function ensureSession(overrideEmail){
+  const v=overrideEmail||currentEmail();
+  if(!emailOk(v))return;
+  const email=v.replace(/[<>&"]/g,'');
+  if(sessionEmail===email&&(stripeCheckout||redirectUrl))return;
+  if(starting&&pendingEmail===email)return starting;
+  let id=getAttempt();
+  if(!id&&MOCK){id='mock-'+Date.now().toString(36);setAttempt(id);}
+  if(!id){const er=app.querySelector('#coErr');if(er)er.textContent=CT.noAttempt;return;}
+  const ticket=++gen;pendingEmail=email;
+  if(sessionEmail&&sessionEmail!==email){clearStripe();sessionEmail='';}
+  const stripeReady=loadStripeJs();
+  const job=(async()=>{
+    const body={attemptId:id,email,consent:true,locale:QUIZ_LOCALE,flow:st.flow||'default'};
+    const sid=funnelId();if(sid)body.sessionId=sid;const fb=fbclid();if(fb)body.fbclid=fb;
+    const r=await api('/api/checkout',body);
+    if(ticket!==gen)return;
+    sessionEmail=email;
+    if(r.clientSecret){
+      await stripeReady;
+      if(ticket!==gen)return;
+      const stripe=window.Stripe(r.publishableKey);
+      const init=stripe.initCheckout||stripe.initCheckoutElementsSdk;
+      stripeCheckout=init.call(stripe,{clientSecret:r.clientSecret,elementsOptions:{appearance:{theme:'stripe',variables:{colorPrimary:'#6D3DF2',colorBackground:'#ffffff',colorText:'#17142B',colorDanger:'#D93A5B',fontFamily:'Manrope, sans-serif',borderRadius:'12px'},rules:{'.Error':{color:'#ffffff',fontSize:'0px',lineHeight:'0px'}}}}});
+      handoffUrl=r.handoffUrl;
+      const coFields=app.querySelector('#coFields');
+      if(coFields)coFields.hidden=true;
+      mountWallets();
+      if(app.querySelector('#cocard')?.classList.contains('open'))showCardFields();
+    } else if(r.checkoutUrl){
+      redirectUrl=r.checkoutUrl;
+    } else {
+      throw new Error('checkout');
+    }
+  })();
+  starting=job;
+  try{await job;}
+  catch(e){if(ticket===gen){sessionEmail='';clearStripe();showPayError('session',e);}}
+  finally{if(starting===job)starting=null;}
+}
+
 function bind(s){
   // no <form>: sandboxed frames block form submission, so the button and Enter key call the handler directly
   const onSubmit=fn=>{const g=app.querySelector('#go'),inp=app.querySelector('.field');if(g)g.onclick=fn;if(inp)inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();fn()}}};
@@ -477,18 +727,19 @@ function bind(s){
   if(s.type==='single')app.querySelectorAll('.row').forEach(b=>b.onclick=()=>{app.querySelectorAll('.row').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');st.prof[s.id]=b.dataset.o;save();timers.push(setTimeout(next,320))});
   if(s.type==='likert')app.querySelectorAll('.lkb').forEach(b=>b.onclick=()=>{app.querySelectorAll('.lkb').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');st.prof[s.id]=+b.dataset.n;save();timers.push(setTimeout(next,320))});
   if(s.type==='multi')app.querySelectorAll('.row').forEach(b=>b.onclick=()=>{b.classList.toggle('sel');st.prof[s.id]=[...app.querySelectorAll('.row.sel')].map(x=>x.dataset.o);save();app.querySelector('[data-next]').disabled=!st.prof[s.id].length});
-  if(s.type==='loader')runLoader();
+  if(s.type==='loader'){runLoader();loadStripeJs();}
   if(s.type==='email')app.querySelector('#em').oninput=e=>{st.email=e.target.value.replace(/[<>&"]/g,'');app.querySelector('#er').textContent='';save()};
   if(s.type==='name')app.querySelector('#nm').oninput=e=>{st.name=e.target.value.replace(/[<>&"]/g,'').slice(0,30);save()};
   if(s.type==='email'){let saving=false;onSubmit(async()=>{
     if(saving)return;
     const v=app.querySelector('#em').value.trim(), er=app.querySelector('#er'), btn=app.querySelector('#go');
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){er.textContent=CT.badEmail;return}
+    if(!emailOk(v)){er.textContent=CT.badEmail;return}
     saving=true; if(btn){btn.disabled=true;btn.textContent=CT.wait}
     const email=v.replace(/[<>&"]/g,''); st.email=email; save();
     try{const body={email}; if(st.utm)body.utm=st.utm; await api('/api/quiz/lead',body)}
     catch(e){saving=false; if(btn){btn.disabled=false;btn.textContent=PACK.email.btn} er.textContent=CT.apiErr; return}
     fbMatch(email);fbTrack('Lead');
+    ensureSession(email);
     next();
   })}
   if(s.type==='name')onSubmit(()=>{const v=app.querySelector('#nm').value.trim();if(!v){app.querySelector('#er').textContent='Please enter your name';return}st.name=v.replace(/[<>&"]/g,'').slice(0,30);save();next()});
@@ -496,11 +747,14 @@ function bind(s){
     const go2=q=>()=>app.querySelector(q).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
     const T2=OFFER_TXT,er=app.querySelector('#coErr'),ce=app.querySelector('#coem');
     const PEN='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#6D3DF2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>';
-    const emailOk=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
     function drawCoEm(){ce.innerHTML=`<span>${st.email||''}</span><button class="edb" type="button" id="coEd" aria-label="${T2.edit}">${PEN}</button>`;ce.querySelector('#coEd').onclick=()=>{er.textContent='';ce.innerHTML=`<span class="edf"><input id="em4" type="text" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" value="${st.email}" aria-label="${CHROME.email}"><button type="button" id="emOk2">${T2.saveBtn}</button></span>`;const i=ce.querySelector('#em4');i.focus();
       const ok=()=>{const v=i.value.trim();if(!emailOk(v)){i.style.borderColor='#D93A5B';er.textContent=T2.bad;return}const prev=st.email;st.email=v.replace(/[<>&"]/g,'');save();er.textContent='';drawCoEm();if(st.email!==prev)ensureSession()};
       ce.querySelector('#emOk2').onclick=ok;i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();ok()}}};}
-    let checkoutTracked=false,cardClickTracked=false;
+    let checkoutTracked=false;
+    cardClickTracked=false;
+    cardFocusTracked=false;
+    cardTypingTracked=false;
+    cardCompleteTracked=false;
     let coOn=false,coAt=0,coAcc=0,coSent=-1;
     const coSecs=()=>Math.min(1800,Math.max(0,Math.round((coAcc+(coAt?Date.now()-coAt:0))/1000)));
     function flushCo(){if(!coOn)return;const s=coSecs();if(s===coSent)return;coSent=s;reach('checkout_time',{seconds:s})}
@@ -512,7 +766,7 @@ function bind(s){
       addEventListener('visibilitychange',onCoVis);addEventListener('pagehide',onCoHide);
       timers.push({c:()=>{onCoHide();clearInterval(tick);removeEventListener('visibilitychange',onCoVis);removeEventListener('pagehide',onCoHide)}})};
     const scrollPay=go2('#pay');
-    ['#getnow','#getnow3'].forEach(q=>app.querySelector(q).onclick=scrollPay); app.querySelector('#offbtn').onclick=go2('.price');
+    ['#getnow','#getnow3','#offbtn'].forEach(q=>app.querySelector(q).onclick=scrollPay);
     // sticky "Get now" bar: visible while neither the main button nor the payment block is on screen
     const fbar=app.querySelector('#fbar'),payEl=app.querySelector('#pay'),mainBtn=app.querySelector('#getnow'),shown=new Set();
     const io=new IntersectionObserver(entries=>{
@@ -520,89 +774,13 @@ function bind(s){
       fbar.classList.toggle('on',shown.size===0);
     },{threshold:0,rootMargin:'-148px 0px -88px 0px'});
     io.observe(mainBtn);io.observe(payEl);timers.push({c:()=>io.disconnect()});
-    // Checkout stays on this page. Stripe confirms the card here. A checkoutUrl response (mock, fake provider, already a member) still redirects.
-    const cardBtn=app.querySelector('#coCardPay'),cardLabel=cardBtn.textContent;
-    let stripeCheckout=null,sessionEmail='',handoffUrl='',redirectUrl='',starting=null,pendingEmail='',paying=false,payMounted=false,gen=0,stripeJs=null;
-    const currentEmail=()=>{const editing=ce.querySelector('#em4');return (editing?editing.value:st.email||'').trim()};
-    function loadStripeJs(){if(window.Stripe)return Promise.resolve();if(stripeJs)return stripeJs;stripeJs=new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://js.stripe.com/clover/stripe.js';s.onload=()=>res();s.onerror=()=>{stripeJs=null;rej(new Error('stripe'))};document.head.appendChild(s)});return stripeJs}
-    function walletChoice(){const ua=navigator.userAgent||'';const iOS=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);const android=/Android/i.test(ua);
-      if(iOS&&!android)return{applePay:'always',googlePay:'never'};if(android)return{applePay:'never',googlePay:'always'};return{applePay:'always',googlePay:'always'}}
-    function clearStripe(){if(stripeCheckout&&stripeCheckout.destroy){try{stripeCheckout.destroy()}catch(e){}}stripeCheckout=null;payMounted=false;handoffUrl='';redirectUrl='';
-      const w=app.querySelector('#coWallets'),p=app.querySelector('#coPay');w.classList.remove('on');w.innerHTML='';p.classList.remove('on');p.innerHTML='';
-      app.querySelector('#coOr').hidden=true;app.querySelector('#coFields').hidden=false}
-    // Card fields only. The quiz already has the email, so Stripe's optional contact block (email, mobile, name) stays hidden. Address fields appear only when the card network requires them.
-    // Customers see the decline itself. Stripe's test-card note, step name, and error code stay in the console.
-    function payErrorParts(err){
-      let message='',code='';
-      const walk=o=>{if(!o||typeof o!=='object')return;if(!message&&typeof o.message==='string')message=o.message;if(!code&&typeof o.code==='string')code=o.code;if(o.error&&o.error!==o)walk(o.error)};
-      if(typeof err==='string')message=err;else walk(err);
-      message=message.split(/(?<=[.!?])\s+/).filter(s=>s&&!/test card|live mode/i.test(s)).join(' ').trim();
-      if(!message&&/declin|paymentFailed|card_declined|card_error/i.test(code))message=CHROME.cardDeclined;
-      return {message:message||CT.apiErr,code}}
-    // A half-filled card and a closed wallet sheet are not a Stripe refusal. Issuer declines, Radar blocks, and a failed 3D Secure check are.
-    function refusedPay(err){
-      let code='',decline='',type='';
-      const walk=o=>{if(!o||typeof o!=='object')return;if(!code&&typeof o.code==='string')code=o.code;if(!decline&&typeof o.decline_code==='string')decline=o.decline_code;if(!type&&typeof o.type==='string')type=o.type;if(o.error&&o.error!==o)walk(o.error)};
-      if(err&&typeof err!=='string')walk(err);
-      if(decline)return true;
-      if(/^(card_declined|expired_card|incorrect_cvc|incorrect_number|incorrect_zip|processing_error|payment_intent_authentication_failure)$/.test(code))return true;
-      if(type==='validation_error'||type==='invalid_request_error')return false;
-      return type==='card_error'}
-    function reachDecline(expressEvent){reach('pay_declined');try{const t=expressEvent&&expressEvent.expressPaymentType;if(t==='apple_pay')reach('pay_declined_apple');else if(t==='google_pay')reach('pay_declined_google');else if(!expressEvent)reach('pay_declined_card')}catch(e){}}
-    function showPayError(where,err){
-      console.error('[checkout-'+where+']',err);
-      const parts=payErrorParts(err),field=app.querySelector('#coFieldErr');
-      const nearField=field&&(where==='confirm'||where==='element')&&/incomplete|is invalid|in the past/i.test(parts.message);
-      if(nearField){er.textContent='';field.textContent=parts.message;return}
-      er.textContent=parts.message;if(field)field.textContent=''}
-    function lowBalance(err){let code='',decline='',message='';const walk=o=>{if(!o||typeof o!=='object')return;if(!message&&typeof o.message==='string')message=o.message;if(!code&&typeof o.code==='string')code=o.code;if(!decline&&typeof o.decline_code==='string')decline=o.decline_code;if(o.error&&o.error!==o)walk(o.error)};if(typeof err==='string')message=err;else walk(err);if(decline==='insufficient_funds'||code==='insufficient_funds')return true;return /insufficient|nicht ausreichend|fonds insuffisants|fondos insuficientes|saldo insuficiente|fondi insufficienti|yetersiz|残高不足|資金不足|недостаточно средств/i.test(message+' '+code+' '+decline)}
-    function showPayPopup(body){const old=document.getElementById('payfail');if(old)old.remove();er.textContent='';const field=app.querySelector('#coFieldErr');if(field)field.textContent='';
-      const wrap=document.createElement('div');wrap.id='payfail';wrap.className='modal';const sheet=document.createElement('div');sheet.className='sheet payfail';sheet.setAttribute('role','dialog');sheet.setAttribute('aria-modal','true');sheet.setAttribute('aria-labelledby','payfailh');
-      const x=document.createElement('button');x.type='button';x.className='payx';x.setAttribute('aria-label',(CHROME&&CHROME.close)||'Close');x.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-      const h=document.createElement('h2');h.id='payfailh';h.textContent=(CHROME&&CHROME.payFailedTitle)||'Attention!';const p=document.createElement('p');p.textContent=body||(CHROME&&CHROME.payFailed)||'Your payment method failed; please try a different payment method or a different card';
-      sheet.append(x,h,p);wrap.appendChild(sheet);const close=()=>{wrap.remove();document.body.style.overflow=''};x.onclick=close;document.body.appendChild(wrap);document.body.style.overflow='hidden';x.focus()}
-    function notePayResult(expressEvent,err){if(lowBalance(err)||refusedPay(err)){reachDecline(expressEvent);showPayPopup(lowBalance(err)?(CHROME&&CHROME.payLowBalance):'');return}showPayError('confirm',err)}
-    let payReady=Promise.resolve();
-    function mountPay(){if(payMounted||!stripeCheckout)return;const box=app.querySelector('#cocard');if(!box.classList.contains('open'))return;app.querySelector('#coFields').hidden=true;
-      const el=stripeCheckout.createPaymentElement({fields:{billingDetails:'never'},wallets:{applePay:'never',googlePay:'never',link:'never'}});
-      payReady=new Promise(resolve=>{let done=false;const finish=()=>{if(!done){done=true;resolve()}};el.on('ready',finish);setTimeout(finish,8000)});
-      el.on('loaderror',ev=>showPayError('element',ev&&(ev.error||ev)));
-      el.on('change',ev=>{const field=app.querySelector('#coFieldErr');if(!field)return;const parts=ev&&ev.error?payErrorParts(ev.error):null;field.textContent=parts&&/incomplete|is invalid|in the past/i.test(parts.message)?parts.message:''});
-      el.mount('#coPay');payMounted=true;app.querySelector('#coPay').classList.add('on')}
-    function showCardFields(){app.querySelector('#cocard').classList.add('open');if(!cardClickTracked){cardClickTracked=true;reach('pay_click');reach('pay_click_card')}requestAnimationFrame(()=>requestAnimationFrame(mountPay))}
-    function mountWallets(){const w=app.querySelector('#coWallets'),or=app.querySelector('#coOr');try{let ex;try{ex=stripeCheckout.createExpressCheckoutElement({buttonHeight:55,paymentMethods:Object.assign({link:'never'},walletChoice())})}catch(e){ex=stripeCheckout.createExpressCheckoutElement()}
-      ex.mount(w);w.classList.add('on');or.hidden=false;
-      ex.on('ready',ev=>{const m=ev&&ev.availablePaymentMethods;if(m&&!m.applePay&&!m.googlePay){w.classList.remove('on');or.hidden=true}});
-      ex.on('click',ev=>{try{reach('pay_click');const t=ev&&ev.expressPaymentType;if(t==='apple_pay')reach('pay_click_apple');else if(t==='google_pay')reach('pay_click_google')}catch(e){}if(ev&&typeof ev.resolve==='function')ev.resolve()});
-      ex.on('confirm',event=>confirmPay(event))}catch(e){showPayError('wallets',e);w.classList.remove('on');or.hidden=true}}
-    async function confirmPay(expressEvent){if(paying||!stripeCheckout)return;if(!payMounted&&!expressEvent)mountPay();
-      paying=true;cardBtn.disabled=true;cardBtn.textContent=CT.wait;er.textContent='';const fieldErr=app.querySelector('#coFieldErr');if(fieldErr)fieldErr.textContent='';
-      try{if(!expressEvent)await payReady;
-        const loaded=await stripeCheckout.loadActions();
-        if(!loaded||loaded.type==='error'){paying=false;cardBtn.disabled=false;cardBtn.textContent=cardLabel;showPayError('load',(loaded&&loaded.error)||loaded);return}
-        const actions=loaded.actions&&typeof loaded.actions.confirm==='function'?loaded.actions:(typeof loaded.confirm==='function'?loaded:null);
-        if(!actions){paying=false;cardBtn.disabled=false;cardBtn.textContent=cardLabel;showPayError('load',loaded);return}
-        // customer_email is already on the Checkout Session. Passing email again is rejected, and the default redirect leaves the page before we can show a result.
-        const session=typeof actions.getSession==='function'?actions.getSession():null;
-        if(session){void session.currency;void session.minorUnitsAmountDivisor;const tot=session.total&&session.total.total;if(tot){void tot.amount;void tot.minorUnitsAmount}}
-        const result=await actions.confirm(expressEvent?{redirect:'if_required',expressCheckoutConfirmEvent:expressEvent}:{redirect:'if_required'});
-        if(result&&result.type==='error'){paying=false;cardBtn.disabled=false;cardBtn.textContent=cardLabel;notePayResult(expressEvent,result.error||result);return}
-        if(result&&result.type==='success'&&handoffUrl){let ref='';try{ref=new URL(handoffUrl).searchParams.get('ref')||''}catch(e){}fbMatch(sessionEmail||st.email);fbTrack('StartTrial',{value:OFFER.trialPrice,currency:CUR,content_name:'IQ trial'},ref);window.location.href=withFb(handoffUrl);return}
-        paying=false;cardBtn.disabled=false;cardBtn.textContent=cardLabel;notePayResult(expressEvent,result||'empty result')}
-      catch(e){paying=false;cardBtn.disabled=false;cardBtn.textContent=cardLabel;notePayResult(expressEvent,e)}}
-    async function ensureSession(){const v=currentEmail();if(!emailOk(v))return;const email=v.replace(/[<>&"]/g,'');
-      if(sessionEmail===email&&(stripeCheckout||redirectUrl))return;if(starting&&pendingEmail===email)return starting;
-      let id=getAttempt();if(!id&&MOCK){id='mock-'+Date.now().toString(36);setAttempt(id)}if(!id){er.textContent=CT.noAttempt;return}
-      const ticket=++gen;pendingEmail=email;if(sessionEmail&&sessionEmail!==email){clearStripe();sessionEmail=''}
-      const stripeReady=loadStripeJs();
-      const job=(async()=>{const body={attemptId:id,email,consent:true,locale:QUIZ_LOCALE,flow:st.flow||'default'};const sid=funnelId();if(sid)body.sessionId=sid;const fb=fbclid();if(fb)body.fbclid=fb;const r=await api('/api/checkout',body);if(ticket!==gen)return;sessionEmail=email;
-        if(r.clientSecret){await stripeReady;if(ticket!==gen)return;const stripe=window.Stripe(r.publishableKey);const init=stripe.initCheckout||stripe.initCheckoutElementsSdk;
-          stripeCheckout=init.call(stripe,{clientSecret:r.clientSecret,elementsOptions:{appearance:{theme:'stripe',variables:{colorPrimary:'#6D3DF2',colorBackground:'#ffffff',colorText:'#17142B',colorDanger:'#D93A5B',fontFamily:'Manrope, sans-serif',borderRadius:'12px'},rules:{'.Error':{color:'#ffffff',fontSize:'0px',lineHeight:'0px'}}}}});
-          handoffUrl=r.handoffUrl;app.querySelector('#coFields').hidden=true;mountWallets();if(app.querySelector('#cocard').classList.contains('open'))showCardFields()}
-        else if(r.checkoutUrl)redirectUrl=r.checkoutUrl;else throw new Error('checkout')})();
-      starting=job;try{await job}catch(e){if(ticket===gen){sessionEmail='';clearStripe();showPayError('session',e)}}finally{if(starting===job)starting=null}}
+    const cardBtn=app.querySelector('#coCardPay');
+    if(cardBtn)cardBtn.dataset.label=cardBtn.textContent;
     app.querySelector('#cocard>button').onclick=()=>{const box=app.querySelector('#cocard');if(!payMounted||!box.classList.contains('open'))showCardFields();else box.classList.remove('open')};
-    cardBtn.onclick=async()=>{if(paying)return;const editing=ce.querySelector('#em4');const v=currentEmail();if(!emailOk(v)){er.textContent=CT.badEmail;if(editing){editing.style.borderColor='#D93A5B';editing.focus()}else ce.querySelector('#coEd').focus();return}
+    if(cardBtn)cardBtn.onclick=async()=>{
+      reach('pay_card_submit');
+      if(paying)return;
+      const editing=ce.querySelector('#em4');const v=currentEmail();if(!emailOk(v)){er.textContent=CT.badEmail;if(editing){editing.style.borderColor='#D93A5B';editing.focus()}else ce.querySelector('#coEd').focus();return}
       if(editing){st.email=v.replace(/[<>&"]/g,'');save();drawCoEm()}await ensureSession();if(redirectUrl){window.location.href=withFb(redirectUrl);return}if(stripeCheckout){showCardFields();confirmPay()}};
     const devBypass=QS_.get('bypass')||'';
     const devBtn=app.querySelector('#coDevPay');
@@ -615,8 +793,8 @@ function bind(s){
           if(!r||!r.checkoutUrl)throw new Error('checkout');window.location.href=withFb(r.checkoutUrl)}
         catch(e){paying=false;devBtn.disabled=false;devBtn.textContent=devLabel;showPayError('dev',e)}};}
     drawCoEm();
-    loadStripeJs();
     ensureSession();
+    mountWallets();
     if(REOPEN){REOPEN=false;scrollPay()}
     // reviews carousel
     const rv=app.querySelector('#revs'),dots=[...app.querySelectorAll('.rdots i')];let ri=0;const show=i=>{ri=i;rv.scrollTo({left:rv.children[i].offsetLeft-rv.offsetLeft,behavior:'smooth'})};
@@ -706,4 +884,4 @@ async function loadPack(){QUIZ_LOCALE=pickLocale();const en=await fetch('i18n/en
   };
   window.addEventListener('hashchange',render);
   render();
-})();
+})();
