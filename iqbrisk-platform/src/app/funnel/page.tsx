@@ -112,100 +112,197 @@ function CheckoutForm({ report }: { report: CheckoutFormReport }) {
 }
 
 function CardCheckoutDiagnostics({ report }: { report: CardCheckoutReport }) {
+  const readyStep = report.steps.find((s) => s.id === "ready");
+  const submitStep = report.steps.find((s) => s.id === "submit");
+  const paidStep = report.steps.find((s) => s.id === "paid");
+
+  const summaryKpis = [
+    {
+      label: "Card Openers",
+      value: report.openedCard.toLocaleString(),
+      sub: "Expanded card accordion",
+      color: "text-ink",
+    },
+    {
+      label: "Form Loaded",
+      value: readyStep ? readyStep.people.toLocaleString() : "—",
+      sub: readyStep ? `${continuedLabel(readyStep.overallRate)} reach` : "Awaiting data",
+      color: "text-ink",
+    },
+    {
+      label: "Submit Clicks",
+      value: submitStep ? submitStep.people.toLocaleString() : "—",
+      sub: submitStep ? `${continuedLabel(submitStep.overallRate)} reach` : "Awaiting data",
+      color: "text-brand",
+    },
+    {
+      label: "Card Conversion",
+      value: paidStep ? paidStep.people.toLocaleString() : "—",
+      sub: paidStep ? `${continuedLabel(paidStep.overallRate)} converted` : "Awaiting data",
+      color: "text-emerald-600",
+    },
+  ];
+
   return (
     <div className="card p-6 space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-4">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-line pb-4">
         <div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <span className="eyebrow text-brand">Deep Dive</span>
-            {report.loadErrors > 0 ? (
-              <span className="rounded bg-rose-500/10 px-2 py-0.5 text-[10px] font-bold text-rose-600">
-                {report.loadErrors} Stripe Load {report.loadErrors === 1 ? "Error" : "Errors"}
+            {report.isAwaitingData ? (
+              <span className="rounded bg-brand/10 px-2 py-0.5 text-[10px] font-bold text-brand">
+                Telemetry Initialized
               </span>
             ) : (
               <span className="rounded bg-emerald-500/10 px-2 py-0.5 text-[10px] font-bold text-emerald-600">
-                Stripe Element Healthy
+                Synced Cohort Active
+              </span>
+            )}
+            {report.legacyExcluded > 0 && (
+              <span className="rounded bg-surface-3 px-2 py-0.5 text-[10px] font-medium text-muted" title="Sessions before telemetry rollout lacked loading/interaction tracking and are excluded to keep rates accurate">
+                {report.legacyExcluded} older visits excluded
+              </span>
+            )}
+            {report.loadErrors > 0 && (
+              <span className="rounded bg-rose-500/10 px-2 py-0.5 text-[10px] font-bold text-rose-600">
+                {report.loadErrors} Stripe Load {report.loadErrors === 1 ? "Error" : "Errors"}
               </span>
             )}
           </div>
           <h2 className="mt-1 text-xl font-extrabold text-ink">Card Checkout Micro-Funnel & Abandonment</h2>
           <p className="mt-0.5 text-xs text-muted max-w-2xl">
-            Step-by-step breakdown inside the card payment option to pinpoint exactly where users hesitate, struggle with inputs, or refuse to pay.
+            Step-by-step breakdown inside the card payment form to pinpoint exactly where users hesitate, struggle with inputs, or refuse to pay.
           </p>
         </div>
-        <div className="flex items-center gap-3 rounded-2xl bg-surface-2 px-4 py-2 border border-line">
-          <div className="text-[11px] font-bold uppercase tracking-wider text-muted">Card Openers</div>
-          <div className="text-xl font-black text-ink">{report.openedCard.toLocaleString()}</div>
-        </div>
       </div>
 
-      {/* Automated Diagnostic Insight */}
-      {report.biggestDrop && (
-        <div className="rounded-2xl border border-amber-500/30 bg-amber-500/5 p-4 text-xs">
-          <div className="flex items-center gap-2 font-bold text-amber-800">
-            <svg className="h-4 w-4 shrink-0 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+      {report.isAwaitingData ? (
+        <div className="rounded-2xl border border-brand/20 bg-brand/5 p-8 text-center space-y-3">
+          <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-brand/10 text-brand">
+            <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
-            <span>Primary Abandonment Leak: -{report.biggestDrop.dropPercent}% drop between {report.biggestDrop.fromStep} and {report.biggestDrop.toStep}</span>
           </div>
-          <p className="mt-1 text-muted pl-6">{report.biggestDrop.insight}</p>
+          <h3 className="text-base font-extrabold text-ink">Card Telemetry Initialized & Synchronized</h3>
+          <p className="text-xs text-muted max-w-lg mx-auto leading-relaxed">
+            The new card lifecycle tracking is active. To prevent inaccurate drop-off percentages, {report.legacyExcluded > 0 ? `${report.legacyExcluded} older checkout sessions from before the update are excluded` : "older sessions from before the update are excluded"} because they did not record form loading or input states.
+          </p>
+          <p className="text-xs font-semibold text-brand">
+            As soon as fresh visitors open the card form on the new build, full synchronized micro-funnel stats will display here in real-time.
+          </p>
         </div>
-      )}
-
-      {/* 7-Stage Visual Micro-Funnel */}
-      <div className="space-y-3">
-        <div className="text-xs font-bold uppercase tracking-wider text-muted">Micro-Funnel Progression</div>
-        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-7">
-          {report.steps.map((st, i) => {
-            const reach = st.overallRate === null ? 0 : Math.min(st.overallRate, 100);
-            const hasLeak = st.dropFromPrev !== null && st.dropFromPrev >= 15;
-            return (
-              <div key={st.id} className="relative flex flex-col justify-between rounded-xl border border-line bg-surface-2/40 p-3.5">
-                <div>
-                  <div className="flex items-center justify-between text-[11px] text-muted">
-                    <span className="font-semibold">{i + 1}. {st.label}</span>
-                    {hasLeak && (
-                      <span className="rounded bg-rose-500/10 px-1 py-0.5 text-[9px] font-bold text-rose-600">
-                        -{st.dropFromPrev}%
-                      </span>
-                    )}
-                  </div>
-                  <div className="mt-1 text-lg font-black text-ink tabular-nums">{st.people.toLocaleString()}</div>
-                  <div className="mt-0.5 text-[11px] text-muted tabular-nums">
-                    {continuedLabel(st.overallRate)} reach
-                  </div>
-                  <div className="mt-1 text-[10px] text-muted leading-tight line-clamp-2" title={st.sublabel}>
-                    {st.sublabel}
-                  </div>
-                </div>
-
-                <div className="mt-3">
-                  {i > 0 && st.conversionFromPrev !== null && (
-                    <div className="mb-1 text-[10px] font-medium text-muted">
-                      <span className="font-bold text-ink">{st.conversionFromPrev}%</span> transition
-                    </div>
-                  )}
-                  <div className="h-1.5 w-full overflow-hidden rounded-full bg-surface-3">
-                    <div
-                      className={`h-full rounded-full ${
-                        st.id === "paid"
-                          ? "bg-emerald-500"
-                          : "bg-gradient-to-r from-brand to-brand-2"
-                      }`}
-                      style={{ width: `${reach}%` }}
-                    />
-                  </div>
-                </div>
+      ) : (
+        <>
+          {/* Top KPI Summary Cards */}
+          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+            {summaryKpis.map((kpi) => (
+              <div key={kpi.label} className="rounded-xl border border-line bg-surface-2/30 p-4">
+                <div className="text-[11px] font-bold uppercase tracking-wider text-muted">{kpi.label}</div>
+                <div className={`mt-1 text-2xl font-black tracking-tight ${kpi.color}`}>{kpi.value}</div>
+                <div className="mt-0.5 text-[11px] text-muted">{kpi.sub}</div>
               </div>
-            );
-          })}
-        </div>
-      </div>
+            ))}
+          </div>
+
+          {/* Automated Diagnostic Takeaway Banner */}
+          {report.biggestDrop && (
+            <div className="rounded-2xl border border-amber-500/30 bg-amber-500/5 p-4 text-xs">
+              <div className="flex items-center gap-2 font-bold text-amber-800">
+                <svg className="h-4 w-4 shrink-0 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span>Primary Abandonment Leak: -{report.biggestDrop.dropPercent}% drop between {report.biggestDrop.fromStep} and {report.biggestDrop.toStep}</span>
+              </div>
+              <p className="mt-1 text-muted pl-6">{report.biggestDrop.insight}</p>
+            </div>
+          )}
+
+          {/* Spacious Horizontal Micro-Funnel Pipeline */}
+          <div className="space-y-3">
+            <div className="text-xs font-bold uppercase tracking-wider text-muted">Micro-Funnel Progression</div>
+            <div className="space-y-2.5">
+              {report.steps.map((st, i) => {
+                const reach = st.overallRate === null ? 0 : Math.min(st.overallRate, 100);
+                const hasLeak = st.dropFromPrev !== null && st.dropFromPrev >= 15;
+                const isPaid = st.id === "paid";
+                return (
+                  <div
+                    key={st.id}
+                    className="relative rounded-2xl border border-line bg-surface-2/30 p-4 transition-colors hover:bg-surface-2/50"
+                  >
+                    <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+                      {/* Left: Step Info */}
+                      <div className="flex items-center gap-3.5 md:w-5/12">
+                        <div
+                          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-sm font-black ${
+                            isPaid
+                              ? "bg-emerald-500/15 text-emerald-600 border border-emerald-500/30"
+                              : "bg-brand/10 text-brand border border-brand/20"
+                          }`}
+                        >
+                          {i + 1}
+                        </div>
+                        <div>
+                          <div className="flex items-center gap-2">
+                            <span className="font-extrabold text-ink text-base">{st.label}</span>
+                            {hasLeak && (
+                              <span className="rounded bg-rose-500/10 px-1.5 py-0.5 text-[10px] font-bold text-rose-600">
+                                Drop -{st.dropFromPrev}%
+                              </span>
+                            )}
+                          </div>
+                          <p className="text-xs text-muted mt-0.5">{st.sublabel}</p>
+                        </div>
+                      </div>
+
+                      {/* Center: Wide Progress Bar */}
+                      <div className="md:flex-1 md:px-6">
+                        <div className="flex items-center justify-between text-[11px] font-medium text-muted mb-1.5">
+                          <span>Reach of card openers</span>
+                          <span className="font-bold text-ink">{continuedLabel(st.overallRate)}</span>
+                        </div>
+                        <div className="h-3 w-full overflow-hidden rounded-full bg-surface-3">
+                          <div
+                            className={`h-full rounded-full transition-all duration-300 ${
+                              isPaid ? "bg-emerald-500" : "bg-gradient-to-r from-brand to-brand-2"
+                            }`}
+                            style={{ width: `${Math.max(st.people > 0 ? 2 : 0, reach)}%` }}
+                          />
+                        </div>
+                      </div>
+
+                      {/* Right: Metrics & Conversion */}
+                      <div className="flex items-center justify-between md:justify-end gap-6 md:w-3/12 md:text-right">
+                        {i > 0 && st.conversionFromPrev !== null ? (
+                          <div className="text-left md:text-right">
+                            <div className="text-[10px] font-bold uppercase tracking-wider text-muted">Conversion</div>
+                            <div className="text-xs font-bold text-ink tabular-nums">{st.conversionFromPrev}% transition</div>
+                          </div>
+                        ) : (
+                          <div className="text-left md:text-right">
+                            <div className="text-[10px] font-bold uppercase tracking-wider text-muted">Baseline</div>
+                            <div className="text-xs font-bold text-ink">100% baseline</div>
+                          </div>
+                        )}
+
+                        <div className="min-w-[4rem] text-right">
+                          <div className="text-2xl font-black text-ink tabular-nums">{st.people.toLocaleString()}</div>
+                          <div className="text-xs text-muted font-medium">{continuedLabel(st.overallRate)}</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </>
+      )}
 
       {/* Side-by-Side Detail Panels: Validation Friction & Rejections */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 pt-2">
         {/* Panel 1: Client Validation Errors */}
-        <div className="rounded-xl border border-line bg-surface-2/20 p-4 flex flex-col justify-between">
+        <div className="rounded-xl border border-line bg-surface-2/20 p-5 flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between">
               <h3 className="font-bold text-ink text-sm">Form Validation Friction</h3>
@@ -218,12 +315,12 @@ function CardCheckoutDiagnostics({ report }: { report: CardCheckoutReport }) {
             </p>
           </div>
 
-          <div className="mt-4 space-y-2">
+          <div className="mt-4 space-y-2.5">
             {report.validationErrors.length === 0 ? (
-              <p className="text-xs text-muted py-3 text-center">No validation errors recorded in this date range.</p>
+              <p className="text-xs text-muted py-4 text-center">No validation errors recorded in this date range.</p>
             ) : (
               report.validationErrors.map((err) => (
-                <div key={err.id} className="flex items-center justify-between text-xs py-1 border-b border-line/40 last:border-0">
+                <div key={err.id} className="flex items-center justify-between text-xs py-1.5 border-b border-line/40 last:border-0">
                   <span className="font-medium text-ink">{err.label}</span>
                   <span className="tabular-nums font-semibold text-ink">
                     {err.people.toLocaleString()}{" "}
@@ -236,7 +333,7 @@ function CardCheckoutDiagnostics({ report }: { report: CardCheckoutReport }) {
         </div>
 
         {/* Panel 2: Decline & Processor Rejection Reasons */}
-        <div className="rounded-xl border border-line bg-surface-2/20 p-4 flex flex-col justify-between">
+        <div className="rounded-xl border border-line bg-surface-2/20 p-5 flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between">
               <h3 className="font-bold text-ink text-sm">Bank & Processor Declines</h3>
@@ -249,12 +346,12 @@ function CardCheckoutDiagnostics({ report }: { report: CardCheckoutReport }) {
             </p>
           </div>
 
-          <div className="mt-4 space-y-2">
+          <div className="mt-4 space-y-2.5">
             {report.declineReasons.length === 0 ? (
-              <p className="text-xs text-muted py-3 text-center">No payment declines recorded in this date range.</p>
+              <p className="text-xs text-muted py-4 text-center">No payment declines recorded in this date range.</p>
             ) : (
               report.declineReasons.map((dec) => (
-                <div key={dec.id} className="flex items-center justify-between text-xs py-1 border-b border-line/40 last:border-0">
+                <div key={dec.id} className="flex items-center justify-between text-xs py-1.5 border-b border-line/40 last:border-0">
                   <span className="font-medium text-ink">{dec.label}</span>
                   <span className="tabular-nums font-semibold text-rose-600">
                     {dec.people.toLocaleString()}{" "}

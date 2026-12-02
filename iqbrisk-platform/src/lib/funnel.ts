@@ -685,6 +685,9 @@ export type CardCheckoutReport = {
   validationErrors: CardIssueRow[];
   declineReasons: CardIssueRow[];
   loadErrors: number;
+  syncedFrom: Date | null;
+  legacyExcluded: number;
+  isAwaitingData: boolean;
 };
 
 const VALIDATION_LABELS: Record<string, string> = {
@@ -724,21 +727,68 @@ function humanizeCode(code: string, prefix: string): string {
     .join(" ");
 }
 
+function getTelemetryEpoch(): Date | null {
+  try {
+    const row = db
+      .select({ createdAt: funnelEvents.createdAt })
+      .from(funnelEvents)
+      .where(
+        inArray(funnelEvents.step, [
+          "pay_card_ready",
+          "pay_card_loaderror",
+          "pay_card_focus",
+          "pay_card_typing",
+          "pay_card_complete",
+          "pay_card_submit",
+        ]),
+      )
+      .orderBy(funnelEvents.createdAt)
+      .limit(1)
+      .all();
+    return row[0]?.createdAt ?? null;
+  } catch {
+    return null;
+  }
+}
+
 export function cardCheckoutReport(
   since: Date | null,
   until: Date | null = null,
   flowId?: string | null,
 ): CardCheckoutReport {
-  const byStep = stepCounts(since, until, flowId);
+  const telemetryEpoch = getTelemetryEpoch();
+  const allByStep = stepCounts(since, until, flowId);
+  const totalRawCardOpeners = allByStep.get("pay_click_card") ?? 0;
+
+  // If no new telemetry event has been recorded yet anywhere in the database,
+  // older visits only recorded pay_click_card, which would create a false 100% drop.
+  if (!telemetryEpoch) {
+    return {
+      openedCard: 0,
+      steps: [],
+      biggestDrop: null,
+      validationErrors: [],
+      declineReasons: [],
+      loadErrors: 0,
+      syncedFrom: null,
+      legacyExcluded: totalRawCardOpeners,
+      isAwaitingData: true,
+    };
+  }
+
+  // Synchronize cohort: only include sessions on or after telemetry rollout
+  const syncedSince = since && since > telemetryEpoch ? since : telemetryEpoch;
+  const byStep = stepCounts(syncedSince, until, flowId);
   const openedCard = byStep.get("pay_click_card") ?? 0;
   const cardTrial = byStep.get("trial_card") ?? byStep.get("trial") ?? 0;
+  const legacyExcluded = Math.max(0, totalRawCardOpeners - openedCard);
 
   const rawSteps = [
     {
       id: "open",
       stepId: "pay_click_card",
       label: "Opened Card",
-      sublabel: "Expanded card accordion",
+      sublabel: "Expanded card payment accordion",
       people: openedCard,
     },
     {
@@ -871,5 +921,8 @@ export function cardCheckoutReport(
     validationErrors,
     declineReasons,
     loadErrors,
+    syncedFrom: telemetryEpoch,
+    legacyExcluded,
+    isAwaitingData: false,
   };
 }
