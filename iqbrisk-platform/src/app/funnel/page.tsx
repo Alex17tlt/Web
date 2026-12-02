@@ -255,7 +255,7 @@ function RevenueSection({ report }: { report: RevenueReport }) {
     { label: "Total revenue", value: usd(report.revenueUsdCents) },
     { label: "Paying users", value: report.payingUsers.toLocaleString() },
     { label: "Trial revenue", value: usd(report.trialUsdCents) },
-    { label: "Report revenue", value: usd(report.reportUsdCents) },
+    { label: "Upsell revenue", value: usd(report.reportUsdCents) },
   ];
 
   return (
