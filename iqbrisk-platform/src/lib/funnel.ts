@@ -730,7 +730,7 @@ function humanizeCode(code: string, prefix: string): string {
 function getTelemetryEpoch(): Date | null {
   try {
     const row = db
-      .select({ createdAt: funnelEvents.createdAt })
+      .select({ sessionId: funnelEvents.sessionId, createdAt: funnelEvents.createdAt })
       .from(funnelEvents)
       .where(
         inArray(funnelEvents.step, [
@@ -745,7 +745,13 @@ function getTelemetryEpoch(): Date | null {
       .orderBy(funnelEvents.createdAt)
       .limit(1)
       .all();
-    return row[0]?.createdAt ?? null;
+
+    if (!row[0]) return null;
+
+    // Buffer by 60 seconds to ensure the pay_click_card event (which fires 1-3 seconds
+    // before pay_card_ready while the Stripe element mounts) is not cut off by the timestamp boundary.
+    const earliest = row[0].createdAt;
+    return new Date(earliest.getTime() - 60_000);
   } catch {
     return null;
   }
@@ -779,8 +785,25 @@ export function cardCheckoutReport(
   // Synchronize cohort: only include sessions on or after telemetry rollout
   const syncedSince = since && since > telemetryEpoch ? since : telemetryEpoch;
   const byStep = stepCounts(syncedSince, until, flowId);
-  const openedCard = byStep.get("pay_click_card") ?? 0;
+
+  const cardReady = byStep.get("pay_card_ready") ?? 0;
+  const cardFocus = byStep.get("pay_card_focus") ?? 0;
+  const cardTyping = byStep.get("pay_card_typing") ?? 0;
+  const cardComplete = byStep.get("pay_card_complete") ?? 0;
+  const cardSubmit = byStep.get("pay_card_submit") ?? 0;
   const cardTrial = byStep.get("trial_card") ?? byStep.get("trial") ?? 0;
+
+  // Anyone who loaded, focused, or typed in the card form inherently opened the card.
+  // This guarantees Opened Card is never less than Form Loaded.
+  const openedCard = Math.max(
+    byStep.get("pay_click_card") ?? 0,
+    cardReady,
+    cardFocus,
+    cardTyping,
+    cardComplete,
+    cardSubmit,
+    cardTrial,
+  );
   const legacyExcluded = Math.max(0, totalRawCardOpeners - openedCard);
 
   const rawSteps = [
@@ -796,35 +819,35 @@ export function cardCheckoutReport(
       stepId: "pay_card_ready",
       label: "Form Loaded",
       sublabel: "Stripe element ready & interactive",
-      people: byStep.get("pay_card_ready") ?? 0,
+      people: cardReady,
     },
     {
       id: "focus",
       stepId: "pay_card_focus",
       label: "Focused Input",
       sublabel: "Tapped/clicked inside a card field",
-      people: byStep.get("pay_card_focus") ?? 0,
+      people: cardFocus,
     },
     {
       id: "typing",
       stepId: "pay_card_typing",
       label: "Started Typing",
       sublabel: "Entered at least one card digit",
-      people: byStep.get("pay_card_typing") ?? 0,
+      people: cardTyping,
     },
     {
       id: "complete",
       stepId: "pay_card_complete",
       label: "Valid Card",
       sublabel: "All fields valid and complete",
-      people: byStep.get("pay_card_complete") ?? 0,
+      people: cardComplete,
     },
     {
       id: "submit",
       stepId: "pay_card_submit",
       label: "Clicked Pay",
       sublabel: "Submitted checkout form",
-      people: byStep.get("pay_card_submit") ?? 0,
+      people: cardSubmit,
     },
     {
       id: "paid",
