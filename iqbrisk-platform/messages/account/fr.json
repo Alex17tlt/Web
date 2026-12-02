@@ -14,6 +14,12 @@
       "title": "Adresse e-mail",
       "hint": "Il s'agit de l'adresse utilisée lors du paiement. Pour la modifier, contactez l'assistance."
     },
+    "theme": {
+      "title": "Apparence",
+      "light": "Clair",
+      "dark": "Sombre",
+      "system": "Système"
+    },
     "language": { "title": "Langue", "save": "Enregistrer" },
     "membership": {
       "title": "Abonnement",

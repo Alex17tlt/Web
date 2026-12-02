@@ -1,6 +1,7 @@
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import { Avatar } from "@/components/Avatar";
 import { CancelMembershipButton } from "@/components/CancelMembershipButton";
+import { ThemeSelector } from "@/components/ThemeSelector";
 import { LOCALES, type Locale } from "@/i18n/locales";
 import { requireMember } from "@/lib/auth/session";
 import { AVATARS } from "@/lib/avatars";
@@ -36,10 +37,10 @@ const LANGUAGE_NAMES: Record<Locale, string> = {
 
 const STATUS_BADGE: Record<string, string> = {
   trialing: "bg-brand-soft text-brand",
-  active: "bg-emerald-100 text-emerald-800",
-  canceling: "bg-amber-100 text-amber-800",
+  active: "bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300",
+  canceling: "bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300",
   canceled: "bg-surface-3 text-muted",
-  past_due: "bg-red-100 text-red-800",
+  past_due: "bg-red-100 text-red-800 dark:bg-red-950/60 dark:text-red-300",
 };
 
 type Props = { searchParams: Promise<{ saved?: string; error?: string }> };
@@ -77,10 +78,10 @@ export default async function AccountPage({ searchParams }: Props) {
       </div>
 
       {sp.saved && <p className="notice">{t("saved")}</p>}
-      {sp.error === "username" && <p className="notice bg-red-50 text-red-800">{t("errorUsername")}</p>}
-      {sp.error === "certificateName" && <p className="notice bg-red-50 text-red-800">{tcert("error")}</p>}
+      {sp.error === "username" && <p className="notice bg-red-50 text-red-800 dark:bg-red-950/60 dark:text-red-300">{t("errorUsername")}</p>}
+      {sp.error === "certificateName" && <p className="notice bg-red-50 text-red-800 dark:bg-red-950/60 dark:text-red-300">{tcert("error")}</p>}
       {sp.error === "card" && (
-        <p className="notice bg-red-50 text-red-800">{tb("cardError", { email: config.supportEmail })}</p>
+        <p className="notice bg-red-50 text-red-800 dark:bg-red-950/60 dark:text-red-300">{tb("cardError", { email: config.supportEmail })}</p>
       )}
 
       <div className="grid gap-6 lg:grid-cols-[1.2fr_1fr]">
@@ -163,6 +164,20 @@ export default async function AccountPage({ searchParams }: Props) {
               </select>
               <button className="btn btn-secondary shrink-0">{t("language.save")}</button>
             </form>
+          </section>
+
+          {/* Appearance / Theme */}
+          <section className="card p-6">
+            <h2 className="text-lg font-bold">{t("theme.title")}</h2>
+            <div className="mt-4">
+              <ThemeSelector
+                labels={{
+                  light: t("theme.light"),
+                  dark: t("theme.dark"),
+                  system: t("theme.system"),
+                }}
+              />
+            </div>
           </section>
         </div>
       </div>

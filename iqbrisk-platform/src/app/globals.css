@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* Brand tokens, copied from the landing page (iq-landing-site/assets/css/styles.css) */
 :root {
   --iq-bg: #f7f9fd;
@@ -17,6 +19,24 @@
   --iq-danger: #e5484d;
   --iq-shadow: 0 24px 80px rgba(16, 24, 39, 0.12);
   --iq-shadow-soft: 0 14px 40px rgba(16, 24, 39, 0.08);
+}
+
+.dark {
+  --iq-bg: #090e1a;
+  --iq-surface: #10172a;
+  --iq-surface-2: #19243e;
+  --iq-surface-3: #223254;
+  --iq-text: #f1f5f9;
+  --iq-muted: #94a3b8;
+  --iq-muted-2: #64748b;
+  --iq-line: rgba(255, 255, 255, 0.09);
+  --iq-primary: #4f79ff;
+  --iq-primary-2: #8b5cf6;
+  --iq-primary-soft: rgba(79, 121, 255, 0.18);
+  --iq-accent: #2dd4bf;
+  --iq-danger: #f87171;
+  --iq-shadow: 0 24px 80px rgba(0, 0, 0, 0.65);
+  --iq-shadow-soft: 0 14px 40px rgba(0, 0, 0, 0.4);
 }
 
 /* Exposes the tokens as Tailwind classes: text-muted, bg-surface, border-line, text-brand, shadow-soft… */
@@ -47,6 +67,15 @@
       radial-gradient(circle at 90% 12%, rgba(124, 61, 255, 0.1), transparent 32rem),
       var(--iq-bg);
     background-attachment: fixed;
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+  .dark body {
+    color: var(--iq-text);
+    background:
+      radial-gradient(circle at 10% 0%, rgba(79, 121, 255, 0.14), transparent 32rem),
+      radial-gradient(circle at 90% 12%, rgba(139, 92, 246, 0.14), transparent 36rem),
+      var(--iq-bg);
+    background-attachment: fixed;
   }
   h1, h2, h3 {
     letter-spacing: -0.03em;
@@ -61,6 +90,8 @@
     border-bottom: 1px solid var(--iq-line);
     background: color-mix(in srgb, var(--iq-bg) 82%, transparent);
     backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    transition: background 200ms ease, border-color 200ms ease;
   }
 
   .brand-mark {
@@ -76,6 +107,10 @@
     font-size: 0.8rem;
     font-weight: 900;
     box-shadow: 0 12px 26px rgba(49, 92, 255, 0.32);
+    transition: transform 160ms ease, box-shadow 160ms ease;
+  }
+  .brand-mark:hover {
+    transform: scale(1.05);
   }
 
   .nav-link {
@@ -101,12 +136,26 @@
     border-radius: 28px;
     background: var(--iq-surface);
     box-shadow: var(--iq-shadow-soft);
+    transition: transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 200ms ease, border-color 200ms ease, background 200ms ease;
   }
+  .dark .card {
+    background: linear-gradient(180deg, color-mix(in srgb, var(--iq-surface) 97%, #fff 3%), var(--iq-surface));
+  }
+  .card:hover {
+    border-color: color-mix(in srgb, var(--iq-primary) 35%, var(--iq-line));
+  }
+
   .card-glow {
     background:
       radial-gradient(circle at 15% 0%, rgba(49, 92, 255, 0.12), transparent 22rem),
       var(--iq-surface);
     box-shadow: var(--iq-shadow);
+  }
+  .dark .card-glow {
+    background:
+      radial-gradient(circle at 15% 0%, rgba(79, 121, 255, 0.16), transparent 24rem),
+      linear-gradient(180deg, color-mix(in srgb, var(--iq-surface) 96%, #fff 4%), var(--iq-surface));
+    box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.55), 0 0 36px -8px rgba(79, 121, 255, 0.18);
   }
 
   .btn {
@@ -128,10 +177,13 @@
     text-wrap: balance;
     overflow-wrap: break-word;
     cursor: pointer;
-    transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+    transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease, opacity 160ms ease;
   }
   .btn:hover {
     transform: translateY(-2px);
+  }
+  .btn:active {
+    transform: translateY(0) scale(0.98);
   }
   .btn:disabled {
     opacity: 0.6;
@@ -143,17 +195,24 @@
     background: linear-gradient(135deg, var(--iq-primary), var(--iq-primary-2));
     box-shadow: 0 16px 36px rgba(49, 92, 255, 0.25);
   }
+  .btn-primary:hover {
+    box-shadow: 0 20px 42px rgba(49, 92, 255, 0.35);
+  }
   .btn-secondary {
     color: var(--iq-text);
     background: var(--iq-surface);
     border-color: var(--iq-line);
   }
   .btn-secondary:hover {
+    background: var(--iq-surface-2);
     box-shadow: var(--iq-shadow-soft);
   }
   .btn-ghost {
     color: var(--iq-text);
     background: var(--iq-surface-2);
+  }
+  .btn-ghost:hover {
+    background: var(--iq-surface-3);
   }
   .btn-sm {
     min-height: 38px;
@@ -173,7 +232,7 @@
     background: var(--iq-surface);
     color: var(--iq-text);
     outline: none;
-    transition: border-color 160ms ease, box-shadow 160ms ease;
+    transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
   }
   .input:focus {
     border-color: var(--iq-primary);
@@ -219,6 +278,10 @@
     border-radius: 16px;
     color: var(--iq-primary);
     background: var(--iq-primary-soft);
+    transition: transform 180ms ease, background-color 180ms ease;
+  }
+  .card:hover .icon-tile {
+    transform: scale(1.06);
   }
 
   .score-ring {
@@ -234,6 +297,10 @@
         var(--iq-surface-3) calc(var(--p) * 1%) 100%
       );
     box-shadow: inset 0 0 0 1px var(--iq-line), var(--iq-shadow-soft);
+    transition: box-shadow 300ms ease;
+  }
+  .dark .score-ring {
+    box-shadow: inset 0 0 0 1px var(--iq-line), 0 10px 40px rgba(0, 0, 0, 0.4), 0 0 35px rgba(79, 121, 255, 0.2);
   }
   .score-ring strong {
     line-height: 1;
@@ -261,6 +328,15 @@
   .iq-pop {
     animation: iq-pop 260ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
   }
+  .iq-shake {
+    animation: iq-shake 320ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+  }
+  .iq-pulse {
+    animation: iq-pulse 400ms ease-out both;
+  }
+  .iq-glow {
+    animation: iq-glow 2.5s infinite ease-in-out;
+  }
 }
 
 @keyframes iq-fade {
@@ -275,8 +351,21 @@
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
 }
+@keyframes iq-shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+@keyframes iq-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+@keyframes iq-glow {
+  0%, 100% { box-shadow: 0 0 15px rgba(79, 121, 255, 0.2); }
+  50% { box-shadow: 0 0 30px rgba(79, 121, 255, 0.45); }
+}
 @media (prefers-reduced-motion: reduce) {
-  .iq-fade, .iq-pop, .fill { animation: none; }
+  .iq-fade, .iq-pop, .fill, .iq-shake, .iq-pulse, .iq-glow { animation: none; }
 }
 
 /* Japanese has no case and no word spaces. System fonts cover the glyphs Inter does not. */

@@ -82,7 +82,7 @@ export default async function DashboardPage({ searchParams }: Props) {
 
       {existing && <p className="notice">{tb("alreadyMember")}</p>}
       {error && (
-        <p className="notice bg-red-50 text-red-800">{error === "1" ? t("purchaseError") : error}</p>
+        <p className="notice bg-red-50 text-red-800 dark:bg-red-950/60 dark:text-red-300">{error === "1" ? t("purchaseError") : error}</p>
       )}
 
       <section className="grid gap-6 lg:grid-cols-2">

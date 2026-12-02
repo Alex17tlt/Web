@@ -151,7 +151,12 @@ export function NBackGame({ bests }: Props) {
 
   const total = TRIALS + level;
   const bestScore = best[level];
-  const ring = feedback === "hit" ? "border-accent" : feedback === "wrong" ? "border-danger" : "border-line";
+  const ring =
+    feedback === "hit"
+      ? "border-accent bg-accent/10 shadow-[0_0_30px_rgba(19,184,166,0.3)]"
+      : feedback === "wrong"
+        ? "border-danger bg-danger/10 shadow-[0_0_30px_rgba(229,72,77,0.3)] iq-shake"
+        : "border-line bg-surface shadow-soft";
 
   return (
     <div className="card card-glow p-6 md:p-8">
@@ -190,8 +195,8 @@ export function NBackGame({ bests }: Props) {
       {phase === "playing" && (
         <div className="mt-6 flex flex-col items-center">
           <p className="text-sm font-semibold text-muted">{t("nback.trial", { current: Math.max(index + 1, 1), total })}</p>
-          <div className={`mt-4 grid h-40 w-40 place-items-center rounded-3xl border-4 bg-surface text-7xl font-extrabold transition ${ring}`}>
-            {letter ?? ""}
+          <div className={`mt-4 grid h-40 w-40 place-items-center rounded-3xl border-4 text-7xl font-extrabold select-none transition-all duration-200 ${ring}`}>
+            <span className={letter ? "iq-pop inline-block" : "opacity-0"}>{letter ?? ""}</span>
           </div>
           <button type="button" onClick={respond} className="btn btn-primary mt-6 min-w-48">
             {t("nback.match")}
@@ -200,8 +205,12 @@ export function NBackGame({ bests }: Props) {
       )}
 
       {phase === "done" && result && (
-        <div className="mt-6 text-center">
-          {isBest && <p className="font-extrabold text-brand">{t("newBest")}</p>}
+        <div className="mt-6 text-center iq-pop">
+          {isBest && (
+            <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-brand-soft px-4 py-1.5 text-sm font-extrabold text-brand iq-pulse">
+              ✨ {t("newBest")} ✨
+            </div>
+          )}
           <p className="mt-1 text-muted">
             {t("nback.done", {
               accuracy: formatScore("n-back", result.accuracy, locale),

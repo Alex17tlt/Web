@@ -14,6 +14,12 @@
       "title": "Correo electrónico",
       "hint": "Es el correo que usaste al pagar. Para cambiarlo, contacta con soporte."
     },
+    "theme": {
+      "title": "Aspecto",
+      "light": "Claro",
+      "dark": "Oscuro",
+      "system": "Sistema"
+    },
     "language": { "title": "Idioma", "save": "Guardar" },
     "membership": {
       "title": "Suscripción",

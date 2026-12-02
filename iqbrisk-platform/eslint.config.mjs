@@ -16,6 +16,9 @@ const eslintConfig = defineConfig([
     "public/**",
     "iqbrisk-quiz/**",
     "ru-preview/**",
+    "Funnel*/**",
+    "content/**",
+    "scripts/**",
   ]),
 ]);
 

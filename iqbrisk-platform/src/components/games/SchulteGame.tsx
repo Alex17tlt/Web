@@ -131,17 +131,17 @@ export function SchulteGame({ bests }: Props) {
           {cells.map((n) => {
             const found = n < next;
             const style = found
-              ? "border-transparent bg-brand-soft text-brand/40"
+              ? "border-transparent bg-brand-soft text-brand/40 scale-[0.96] opacity-60"
               : wrong === n
-                ? "border-danger bg-red-50 text-danger"
-                : "border-line bg-surface hover:bg-surface-2";
+                ? "border-danger bg-red-100 text-danger dark:bg-red-950/60 dark:text-red-300 iq-shake"
+                : "border-line bg-surface hover:bg-surface-2 hover:border-brand/40 active:scale-95";
             return (
               <button
                 key={n}
                 type="button"
                 onClick={() => tap(n)}
                 disabled={!playing}
-                className={`aspect-square rounded-2xl border text-lg font-extrabold tabular-nums transition sm:text-2xl ${style}`}
+                className={`aspect-square rounded-2xl border text-lg font-extrabold tabular-nums transition-all duration-150 sm:text-2xl ${style}`}
               >
                 {n}
               </button>
@@ -151,8 +151,12 @@ export function SchulteGame({ bests }: Props) {
       )}
 
       {doneMs !== null && (
-        <div className="mt-6 text-center">
-          {isBest && <p className="font-extrabold text-brand">{t("newBest")}</p>}
+        <div className="mt-6 text-center iq-pop">
+          {isBest && (
+            <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-brand-soft px-4 py-1.5 text-sm font-extrabold text-brand iq-pulse">
+              ✨ {t("newBest")} ✨
+            </div>
+          )}
           <p className="mt-1 text-muted">{t("schulte.done", { time: formatScore("schulte", doneMs, locale), mistakes })}</p>
           <button type="button" onClick={start} className="btn btn-primary mt-4">
             {t("again")}
@@ -165,7 +169,7 @@ export function SchulteGame({ bests }: Props) {
 
 function Stat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-2xl bg-surface-2 p-3">
+    <div className="rounded-2xl border border-line/60 bg-surface-2 p-3 transition-all hover:border-brand/30">
       <p className="text-xs font-bold tracking-wider text-muted uppercase">{label}</p>
       <p className="mt-1 text-xl font-extrabold tabular-nums">{value}</p>
     </div>

@@ -14,6 +14,12 @@
       "title": "E-Mail-Adresse",
       "hint": "Diese E-Mail-Adresse hast du beim Bezahlen verwendet. Wende dich an den Support, um sie zu ändern."
     },
+    "theme": {
+      "title": "Erscheinungsbild",
+      "light": "Hell",
+      "dark": "Dunkel",
+      "system": "System"
+    },
     "language": { "title": "Sprache", "save": "Speichern" },
     "membership": {
       "title": "Mitgliedschaft",

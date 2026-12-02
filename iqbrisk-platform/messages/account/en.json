@@ -14,6 +14,12 @@
       "title": "Email address",
       "hint": "This is the email you used at checkout. To change it, contact support."
     },
+    "theme": {
+      "title": "Appearance",
+      "light": "Light",
+      "dark": "Dark",
+      "system": "System"
+    },
     "language": { "title": "Language", "save": "Save" },
     "membership": {
       "title": "Membership",
