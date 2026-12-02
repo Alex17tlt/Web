@@ -1,5 +1,6 @@
 import { unlockFunnel } from "./actions";
 import { hasFunnelAccess } from "@/lib/funnel-access";
+import { formatMoney } from "@/lib/format";
 import {
   checkoutFormReport,
   funnelComparisonReport,
@@ -7,10 +8,13 @@ import {
   macroFunnelReport,
   paymentMethodReport,
   resolveDateBounds,
+  revenueReport,
   type CheckoutFormReport,
+  type FunnelRange,
   type FlowComparisonRow,
   type FunnelRow,
   type PaymentMethodGroup,
+  type RevenueReport,
 } from "@/lib/funnel";
 import { getQuizFlows, AFTER_QUIZ_STEPS } from "@/lib/quiz-flows";
 import { DateRangeFilter } from "./DateRangeFilter";
@@ -226,20 +230,163 @@ function FlowComparisonTable({ comparison, activeFlow }: { comparison: FlowCompa
   );
 }
 
-function buildNavUrl(params: { range?: string; flow?: string; from?: string; to?: string }) {
+function usd(cents: number) {
+  return formatMoney(cents, "USD", "en");
+}
+
+function RevenueSection({ report }: { report: RevenueReport }) {
+  const rates = `Converted at ${report.usdPerEur} USD per EUR and ${report.usdPerJpy} USD per JPY.`;
+  const skipped = report.skippedCurrencies.length
+    ? ` Charges in ${report.skippedCurrencies.join(", ")} were left out.`
+    : "";
+  const note = `${rates} Trial and report charges only.${skipped}`;
+
+  if (report.payingUsers === 0 || report.arppuUsdCents === null) {
+    return (
+      <div className="card p-6">
+        <h2 className="text-lg font-extrabold text-ink">Average revenue per paying user</h2>
+        <p className="mt-2 text-sm text-muted">No paid charges in this range.</p>
+        <p className="mt-3 text-xs text-muted">{note}</p>
+      </div>
+    );
+  }
+
+  const stats = [
+    { label: "Total revenue", value: usd(report.revenueUsdCents) },
+    { label: "Paying users", value: report.payingUsers.toLocaleString() },
+    { label: "Trial revenue", value: usd(report.trialUsdCents) },
+    { label: "Report revenue", value: usd(report.reportUsdCents) },
+  ];
+
+  return (
+    <div className="space-y-4">
+      <div className="card p-6">
+        <div className="text-xs font-bold uppercase tracking-wider text-muted">ARPPU</div>
+        <div className="mt-2 text-4xl font-black tracking-tight text-brand">{usd(report.arppuUsdCents)}</div>
+        <p className="mt-2 text-sm text-muted">Average revenue per paying user, in US dollars.</p>
+      </div>
+      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        {stats.map((stat) => (
+          <div key={stat.label} className="card p-5">
+            <div className="text-xs font-bold uppercase tracking-wider text-muted">{stat.label}</div>
+            <div className="mt-2 text-2xl font-black tracking-tight text-ink">{stat.value}</div>
+          </div>
+        ))}
+      </div>
+      <p className="text-xs text-muted">{note}</p>
+    </div>
+  );
+}
+
+function buildNavUrl(params: { range?: string; flow?: string; from?: string; to?: string; section?: "funnel" | "revenue" }) {
   const p = new URLSearchParams();
   if (params.range && params.range !== "all") p.set("range", params.range);
   if (params.flow && params.flow !== "all") p.set("flow", params.flow);
+  if (params.section === "revenue") p.set("section", "revenue");
   if (params.from) p.set("from", params.from);
   if (params.to) p.set("to", params.to);
   const q = p.toString();
   return q ? `/funnel?${q}` : "/funnel";
 }
 
+function AnalyticsHeader({
+  section,
+  activeFlow,
+  flows,
+  availableFlows,
+  range,
+  from,
+  to,
+  fromKey,
+  toKey,
+  displayLabel,
+  isCustom,
+  todayKey,
+  yesterdayKey,
+}: {
+  section: "funnel" | "revenue";
+  activeFlow: string;
+  flows: ReturnType<typeof getQuizFlows>;
+  availableFlows: ReturnType<typeof getQuizFlows>[string][];
+  range: FunnelRange | null;
+  from?: string;
+  to?: string;
+  fromKey: string;
+  toKey: string;
+  displayLabel: string;
+  isCustom: boolean;
+  todayKey: string;
+  yesterdayKey: string;
+}) {
+  const link = (flow: string, next: "funnel" | "revenue") =>
+    buildNavUrl({ range: range ?? undefined, flow, from, to, section: next });
+  const pill = (active: boolean) =>
+    `rounded-lg px-3 py-1.5 transition ${active ? "bg-brand text-white font-extrabold" : "bg-surface-2 text-muted hover:text-ink"}`;
+
+  return (
+    <div className="card p-6 space-y-5">
+      <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+        <div>
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="eyebrow">Analytics</span>
+            <a href={link(activeFlow, "funnel")} className={pill(section === "funnel")}>
+              Funnel
+            </a>
+            <a href={link(activeFlow, "revenue")} className={pill(section === "revenue")}>
+              Revenue
+            </a>
+            {activeFlow !== "all" && (
+              <span className="rounded-full bg-brand/10 px-2.5 py-0.5 text-xs font-bold text-brand">
+                {flows[activeFlow]?.name ?? activeFlow}
+              </span>
+            )}
+          </div>
+          <h1 className="mt-2 text-2xl font-black text-ink md:text-3xl">
+            {section === "revenue" ? "Revenue" : "Quiz Funnel & Split Tests"}
+          </h1>
+          <p className="mt-1 text-xs text-muted max-w-xl">
+            {section === "revenue"
+              ? "Average revenue per paying customer, in US dollars."
+              : "Track customer journey progression from quiz landing to member onboarding."}
+          </p>
+        </div>
+
+        {availableFlows.length > 1 && (
+          <div className="flex flex-wrap items-center gap-1.5 text-xs">
+            <span className="font-bold uppercase tracking-wider text-muted mr-1">Variant:</span>
+            <a href={link("all", section)} className={pill(activeFlow === "all")}>
+              All Variants
+            </a>
+            {availableFlows.map((f) => (
+              <a key={f.id} href={link(f.id, section)} className={pill(activeFlow === f.id)}>
+                {f.name}
+              </a>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <div className="border-t border-line pt-4">
+        <DateRangeFilter
+          currentRange={range}
+          fromKey={fromKey}
+          toKey={toKey}
+          activeFlow={activeFlow}
+          section={section}
+          displayLabel={displayLabel}
+          isCustom={isCustom}
+          todayKey={todayKey}
+          yesterdayKey={yesterdayKey}
+        />
+      </div>
+    </div>
+  );
+}
+
 export default async function FunnelPage({
   searchParams,
 }: {
-  searchParams: Promise<{ range?: string; error?: string; from?: string; to?: string; flow?: string }>;
+  searchParams: Promise<{ range?: string; error?: string; from?: string; to?: string; flow?: string; section?: string }>;
 }) {
   const sp = await searchParams;
   if (!(await hasFunnelAccess())) {
@@ -269,9 +416,37 @@ export default async function FunnelPage({
 
   const dateBounds = resolveDateBounds({ range: sp.range, from: sp.from, to: sp.to });
   const { since, until, range, fromKey, toKey, todayKey, yesterdayKey, displayLabel, isCustom } = dateBounds;
+  const section = sp.section === "revenue" ? "revenue" : "funnel";
+  const selectedFlowId = activeFlow === "all" ? null : activeFlow;
+  const header = (
+    <AnalyticsHeader
+      section={section}
+      activeFlow={activeFlow}
+      flows={flows}
+      availableFlows={availableFlows}
+      range={range}
+      from={sp.from}
+      to={sp.to}
+      fromKey={fromKey}
+      toKey={toKey}
+      displayLabel={displayLabel}
+      isCustom={isCustom}
+      todayKey={todayKey}
+      yesterdayKey={yesterdayKey}
+    />
+  );
+
+  if (section === "revenue") {
+    const revenue = revenueReport(since, until, selectedFlowId);
+    return (
+      <main className="mx-auto max-w-6xl px-4 py-8 md:px-8 space-y-8">
+        {header}
+        <RevenueSection report={revenue} />
+      </main>
+    );
+  }
 
   const comparison = funnelComparisonReport(since, until);
-  const selectedFlowId = activeFlow === "all" ? null : activeFlow;
   const rows = funnelReport(since, until, selectedFlowId);
   const macro = macroFunnelReport(since, until, selectedFlowId, comparison);
   const methods = paymentMethodReport(since, until, selectedFlowId);
@@ -311,64 +486,7 @@ export default async function FunnelPage({
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-8 md:px-8 space-y-8">
-      {/* Top Header & Toolbar */}
-      <div className="card p-6 space-y-5">
-        <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="eyebrow">Analytics</span>
-              {activeFlow !== "all" && (
-                <span className="rounded-full bg-brand/10 px-2.5 py-0.5 text-xs font-bold text-brand">
-                  {flows[activeFlow]?.name ?? activeFlow}
-                </span>
-              )}
-            </div>
-            <h1 className="mt-2 text-2xl font-black text-ink md:text-3xl">Quiz Funnel & Split Tests</h1>
-            <p className="mt-1 text-xs text-muted max-w-xl">
-              Track customer journey progression from quiz landing to member onboarding.
-            </p>
-          </div>
-
-          {availableFlows.length > 1 && (
-            <div className="flex flex-wrap items-center gap-1.5 text-xs">
-              <span className="font-bold uppercase tracking-wider text-muted mr-1">Variant:</span>
-              <a
-                href={buildNavUrl({ range: range ?? undefined, flow: "all", from: sp.from, to: sp.to })}
-                className={`rounded-lg px-3 py-1.5 transition ${
-                  activeFlow === "all" ? "bg-brand text-white font-extrabold" : "bg-surface-2 text-muted hover:text-ink"
-                }`}
-              >
-                All Variants
-              </a>
-              {availableFlows.map((f) => (
-                <a
-                  key={f.id}
-                  href={buildNavUrl({ range: range ?? undefined, flow: f.id, from: sp.from, to: sp.to })}
-                  className={`rounded-lg px-3 py-1.5 transition ${
-                    activeFlow === f.id ? "bg-brand text-white font-extrabold" : "bg-surface-2 text-muted hover:text-ink"
-                  }`}
-                >
-                  {f.name}
-                </a>
-              ))}
-            </div>
-          )}
-        </div>
-
-        {/* Modern Date Filter with Today, Yesterday, 7D, 30D, All Time and Custom Range */}
-        <div className="border-t border-line pt-4">
-          <DateRangeFilter
-            currentRange={range}
-            fromKey={fromKey}
-            toKey={toKey}
-            activeFlow={activeFlow}
-            displayLabel={displayLabel}
-            isCustom={isCustom}
-            todayKey={todayKey}
-            yesterdayKey={yesterdayKey}
-          />
-        </div>
-      </div>
+      {header}
 
       {/* Executive KPI Summary Cards */}
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">

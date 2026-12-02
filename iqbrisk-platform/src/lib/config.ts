@@ -26,6 +26,11 @@ export const config = {
     reportCents: 999, // $9.99, €9.99, and ¥999
     trialDays: Number(process.env.TRIAL_DAYS ?? 3),
   },
+  /** List rates for the analytics revenue view. Not the rate Stripe settled that day. */
+  analytics: {
+    usdPerEur: 1.08,
+    usdPerJpy: 0.0067, // about 150 yen per dollar
+  },
   stripe: {
     secretKey: process.env.STRIPE_SECRET_KEY ?? "",
     publishableKey: process.env.STRIPE_PUBLISHABLE_KEY ?? "",

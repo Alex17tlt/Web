@@ -1,6 +1,7 @@
 import { and, count, countDistinct, eq, gte, inArray, isNotNull, lt } from "drizzle-orm";
 import { db } from "@/db";
-import { funnelEvents } from "@/db/schema";
+import { checkouts, funnelEvents, reportPurchases } from "@/db/schema";
+import { config } from "./config";
 import { getFlowSteps, getQuizFlows } from "./quiz-flows";
 
 export const FUNNEL_STEPS = getFlowSteps("default");
@@ -512,6 +513,106 @@ export function checkoutFormReport(since: Date | null, until: Date | null = null
       const people = counted.get(bucket.id) ?? 0;
       return { id: bucket.id, label: bucket.label, people, continued: shareOf(people, opened) };
     }),
+  };
+}
+
+/** USD cents for a charge, or null when the currency has no list rate. JPY amounts are whole yen. */
+export function toUsdCents(amountMinor: number, currency: string): number | null {
+  const code = currency.toUpperCase();
+  if (code === "USD") return amountMinor;
+  if (code === "EUR") return Math.round(amountMinor * config.analytics.usdPerEur);
+  if (code === "JPY") return Math.round(amountMinor * config.analytics.usdPerJpy * 100);
+  return null;
+}
+
+export type RevenueReport = {
+  revenueUsdCents: number;
+  payingUsers: number;
+  /** Null when nobody paid in a known currency. */
+  arppuUsdCents: number | null;
+  trialUsdCents: number;
+  reportUsdCents: number;
+  skippedCurrencies: string[];
+  usdPerEur: number;
+  usdPerJpy: number;
+};
+
+/**
+ * One USD ARPPU for paid trial and report charges.
+ * A refunded report is left out. Renewals are not stored, so they are not included.
+ * A specific flow only counts checkouts whose quiz session used that flow.
+ */
+export function revenueReport(since: Date | null, until: Date | null = null, flowId?: string | null): RevenueReport {
+  const filters = [
+    inArray(checkouts.status, ["paid", "fulfilled"]),
+    since ? gte(checkouts.createdAt, since) : null,
+    until ? lt(checkouts.createdAt, until) : null,
+    flowId && flowId !== "all"
+      ? inArray(
+          checkouts.funnelSessionId,
+          db.select({ sessionId: funnelEvents.sessionId }).from(funnelEvents).where(eq(funnelEvents.flow, flowId)),
+        )
+      : null,
+  ].filter((filter) => filter !== null);
+
+  const rows = db
+    .select({
+      id: checkouts.id,
+      email: checkouts.email,
+      kind: checkouts.kind,
+      amountCents: checkouts.amountCents,
+      currency: checkouts.currency,
+      refundedAt: reportPurchases.refundedAt,
+    })
+    .from(checkouts)
+    .leftJoin(reportPurchases, eq(reportPurchases.checkoutId, checkouts.id))
+    .where(and(...filters))
+    .all();
+
+  const charges = new Map<string, { email: string; kind: "subscription" | "report"; amountCents: number; currency: string; refunded: boolean }>();
+  for (const row of rows) {
+    const existing = charges.get(row.id);
+    if (!existing) {
+      charges.set(row.id, {
+        email: row.email.trim().toLowerCase(),
+        kind: row.kind,
+        amountCents: row.amountCents,
+        currency: row.currency,
+        refunded: row.refundedAt != null,
+      });
+    } else if (row.refundedAt != null) {
+      existing.refunded = true;
+    }
+  }
+
+  const payers = new Set<string>();
+  const skipped = new Set<string>();
+  let revenueUsdCents = 0;
+  let trialUsdCents = 0;
+  let reportUsdCents = 0;
+  for (const charge of charges.values()) {
+    if (charge.refunded) continue;
+    const usd = toUsdCents(charge.amountCents, charge.currency);
+    if (usd == null) {
+      skipped.add(charge.currency.toUpperCase());
+      continue;
+    }
+    revenueUsdCents += usd;
+    if (charge.kind === "report") reportUsdCents += usd;
+    else trialUsdCents += usd;
+    payers.add(charge.email);
+  }
+
+  const payingUsers = payers.size;
+  return {
+    revenueUsdCents,
+    payingUsers,
+    arppuUsdCents: payingUsers > 0 ? Math.round(revenueUsdCents / payingUsers) : null,
+    trialUsdCents,
+    reportUsdCents,
+    skippedCurrencies: [...skipped].sort(),
+    usdPerEur: config.analytics.usdPerEur,
+    usdPerJpy: config.analytics.usdPerJpy,
   };
 }
 
