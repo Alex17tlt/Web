@@ -19,6 +19,7 @@ import {
   type RevenueReport,
 } from "@/lib/funnel";
 import { getQuizFlows, AFTER_QUIZ_STEPS } from "@/lib/quiz-flows";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { DateRangeFilter } from "./DateRangeFilter";
 
 /** Share of the comparison step. Sub-1% stays visible instead of rounding to 0%. */
@@ -609,19 +610,22 @@ function AnalyticsHeader({
           </p>
         </div>
 
-        {availableFlows.length > 1 && (
-          <div className="flex flex-wrap items-center gap-1.5 text-xs">
-            <span className="font-bold uppercase tracking-wider text-muted mr-1">Variant:</span>
-            <a href={link("all", section)} className={pill(activeFlow === "all")}>
-              All Variants
-            </a>
-            {availableFlows.map((f) => (
-              <a key={f.id} href={link(f.id, section)} className={pill(activeFlow === f.id)}>
-                {f.name}
+        <div className="flex flex-wrap items-center gap-2 md:justify-end">
+          {availableFlows.length > 1 && (
+            <div className="flex flex-wrap items-center gap-1.5 text-xs">
+              <span className="font-bold uppercase tracking-wider text-muted mr-1">Variant:</span>
+              <a href={link("all", section)} className={pill(activeFlow === "all")}>
+                All Variants
               </a>
-            ))}
-          </div>
-        )}
+              {availableFlows.map((f) => (
+                <a key={f.id} href={link(f.id, section)} className={pill(activeFlow === f.id)}>
+                  {f.name}
+                </a>
+              ))}
+            </div>
+          )}
+          <ThemeToggle />
+        </div>
       </div>
 
       <div className="border-t border-line pt-4">
@@ -649,7 +653,10 @@ export default async function FunnelPage({
   const sp = await searchParams;
   if (!(await hasFunnelAccess())) {
     return (
-      <main className="flex min-h-screen items-center justify-center px-5 py-12">
+      <main className="relative flex min-h-screen items-center justify-center px-5 py-12">
+        <div className="absolute top-5 right-5">
+          <ThemeToggle />
+        </div>
         <form action={unlockFunnel} className="card w-full max-w-sm space-y-4 p-6">
           <h1 className="text-xl font-extrabold">Quiz funnel</h1>
           <p className="text-sm text-muted">Enter the analytics password to see where people leave the quiz.</p>
@@ -659,7 +666,7 @@ export default async function FunnelPage({
             type="password"
             autoComplete="current-password"
             required
-            className="w-full rounded-xl border border-line bg-white px-3 py-2"
+            className="w-full rounded-xl border border-line bg-surface px-3 py-2 text-ink"
             aria-label="Analytics password"
           />
           <button className="btn btn-primary btn-block">Open</button>
