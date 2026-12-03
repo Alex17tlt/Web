@@ -366,7 +366,6 @@ html.quizfit .compact .pick{margin-bottom:8px}
 .iq-bc-card .iqr-num{display:inline-block;font-variant-numeric:tabular-nums}
 .iq-bc-card.iq-bc-blur .iqr-score-num{filter:blur(20px) contrast(.82);opacity:.92}
 .iq-bc-card.iq-bc-blur .iqr-pill-num{filter:blur(6px)}
-.iq-bc-card.iq-bc-blur .iqr-bar-num{filter:blur(4px)}
 .iq-bc-graph{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;align-items:end;height:180px;padding:32px 6px 8px;border-bottom:1.5px solid #EAE5F8;position:relative}
 .iq-bc-col{display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end;position:relative}
 .iq-bc-bar-wrap{width:100%;height:100%;display:flex;align-items:flex-end;justify-content:center}
@@ -376,11 +375,8 @@ html.quizfit .compact .pick{margin-bottom:8px}
 .iq-bc-tag{position:absolute;top:-28px;z-index:2;display:flex;flex-direction:column;align-items:center}
 .iq-bc-tag span{background:#17142B;color:#fff;font-weight:800;font-size:11px;padding:3px 9px;border-radius:99px;letter-spacing:.02em;box-shadow:0 4px 10px rgba(23,20,43,.25)}
 .iq-bc-tag i{width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:4px solid #17142B;margin-top:-1px}
-.you-bar-val{position:absolute;top:8px;left:0;right:0;text-align:center;color:#fff;font-weight:800;font-size:11.5px}
-.iq-bc-lbl{margin-top:8px;font-size:11.5px;font-weight:700;color:#6E6A85}
+.iq-bc-lbl{margin-top:10px;font-size:11px;font-weight:700;color:#6E6A85;line-height:1.2;text-align:center;padding:0 2px}
 .iq-bc-col.is-you .iq-bc-lbl{color:var(--p);font-weight:800}
-.iq-bc-sublbl{font-size:10px;font-weight:600;color:#9D96B8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.iq-bc-col.is-you .iq-bc-sublbl{color:#17C3A2;font-weight:700}
 .iq-bc-caption{margin:10px 0 0;font-size:11px;color:#9D96B8;font-weight:600}
 .trait-card{margin:18px 0;background:#fff;border:1px solid #DCD0FF;border-radius:20px;padding:20px 16px;box-shadow:0 10px 28px rgba(109,61,242,.07);text-align:left}
 .trait-intro{margin:0 0 14px;font-size:14.5px;line-height:1.55;color:#3A3450}
@@ -1171,20 +1167,17 @@ function initIqBarChart(){
   if (!root) return;
   var score = root.querySelector('.iqr-score-num');
   var pill = root.querySelector('.iqr-pill-num');
-  var barNum = root.querySelector('.iqr-bar-num');
   if (!score) return;
 
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     score.textContent = '124';
     if (pill) pill.textContent = '9';
-    if (barNum) barNum.textContent = '124';
     root.classList.add('iq-bc-blur');
     return;
   }
 
   score.textContent = '72';
   if (pill) pill.textContent = '82';
-  if (barNum) barNum.textContent = '72';
   root.classList.remove('iq-bc-blur');
 
   var START = 400, RISE = 1600, FALL = 1100, TOP = 142, LOW = 78, FINAL = 124;
@@ -1202,19 +1195,16 @@ function initIqBarChart(){
     if (ms < RISE) {
       var val = Math.round(72 + ease(ms / RISE) * (TOP - 72));
       score.textContent = String(val);
-      if (barNum) barNum.textContent = String(val);
       if (pill) pill.textContent = String(Math.max(1, Math.round(100 - (val - 70) * 1.25)));
       rafId = requestAnimationFrame(tick);
     } else if (ms < RISE + FALL) {
       var u = (ms - RISE) / FALL;
       var val2 = Math.round(TOP + (LOW - TOP) * ease(u));
       score.textContent = String(val2);
-      if (barNum) barNum.textContent = String(val2);
       if (pill) pill.textContent = String(Math.max(1, Math.round(100 - (val2 - 70) * 1.25)));
       rafId = requestAnimationFrame(tick);
     } else {
       score.textContent = String(FINAL);
-      if (barNum) barNum.textContent = String(FINAL);
       if (pill) pill.textContent = '9';
       root.classList.add('iq-bc-blur');
     }
