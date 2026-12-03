@@ -6,6 +6,7 @@ import { sendPackEmail, sendWelcomeEmail } from "@/lib/email";
 import { readBrainBoosterPack, PACK_FILENAME } from "@/lib/pack";
 import { recordFunnelStep } from "@/lib/funnel";
 import { getPaymentProvider } from "@/lib/payments";
+import { captureServerEvent } from "@/lib/posthog-server";
 
 export type FulfillResult = { status: "not_found" } | { status: "unpaid" } | { status: "ok"; userId: string };
 
@@ -71,6 +72,11 @@ export async function fulfillCheckout(checkoutId: string): Promise<FulfillResult
   });
 
   if (outcome.isNew) {
+    await captureServerEvent({
+      distinctId: outcome.userId,
+      event: "subscription_started",
+      properties: { payment_provider: checkout.provider, currency, amount_cents: amountCents },
+    });
     await recordPaidStep(checkout, "trial");
     const user = db.select().from(users).where(eq(users.id, outcome.userId)).get()!;
     const paidCheckout = db.select().from(checkouts).where(eq(checkouts.id, checkoutId)).get()!;
@@ -122,6 +128,11 @@ async function fulfillReport(checkoutId: string): Promise<FulfillResult> {
   });
 
   if (fulfilledNow) {
+    await captureServerEvent({
+      distinctId: userId,
+      event: "report_purchased",
+      properties: { payment_provider: checkout.provider, currency, amount_cents: amountCents },
+    });
     await recordPaidStep(checkout, "upsell");
     const user = db.select().from(users).where(eq(users.id, userId)).get();
     const paidCheckout = db.select().from(checkouts).where(eq(checkouts.id, checkoutId)).get();

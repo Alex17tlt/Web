@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
+import posthog from "posthog-js";
 import { CANCEL_REASONS, type CancelReason } from "@/lib/cancel";
 import { acceptRetentionOffer, confirmCancellation } from "./actions";
 
@@ -29,7 +30,12 @@ export function CancelFlow({ accessUntil, offer, supportEmail }: Props) {
     setStep(next);
   }
 
-  function run(kind: "cancel" | "keep", action: () => Promise<{ error: true } | undefined>) {
+  function run(
+    kind: "cancel" | "keep",
+    event: "subscription_canceled" | "retention_offer_accepted",
+    properties: Record<string, boolean | CancelReason | undefined>,
+    action: () => Promise<{ error: true } | undefined>,
+  ) {
     setError(false);
     setPendingKind(kind);
     startTransition(async () => {
@@ -37,12 +43,18 @@ export function CancelFlow({ accessUntil, offer, supportEmail }: Props) {
       if (res?.error) {
         setError(true);
         setPendingKind(null);
+      } else {
+        posthog.capture(event, properties);
       }
     });
   }
 
-  const cancelNow = (shown: boolean) => run("cancel", () => confirmCancellation({ reason, feedback, offerShown: shown }));
-  const keepWithOffer = () => run("keep", () => acceptRetentionOffer({ reason, feedback }));
+  const cancelNow = (shown: boolean) =>
+    run("cancel", "subscription_canceled", { cancellation_reason: reason, retention_offer_shown: shown }, () =>
+      confirmCancellation({ reason, feedback, offerShown: shown }),
+    );
+  const keepWithOffer = () =>
+    run("keep", "retention_offer_accepted", { cancellation_reason: reason }, () => acceptRetentionOffer({ reason, feedback }));
 
   return (
     <div className="mx-auto max-w-2xl">

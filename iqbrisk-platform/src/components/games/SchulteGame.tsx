@@ -2,6 +2,7 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState, useTransition } from "react";
+import posthog from "posthog-js";
 import { saveGameResult } from "@/app/(platform)/games/actions";
 import { formatScore } from "@/lib/games";
 
@@ -84,6 +85,12 @@ export function SchulteGame({ bests }: Props) {
     startTransition(async () => {
       const res = await saveGameResult({ game: "schulte", level: size, score: ms, detail: { mistakes } });
       if ("best" in res) {
+        posthog.capture("game_completed", {
+          game: "schulte",
+          level: size,
+          completion_time_ms: ms,
+          mistakes,
+        });
         setIsBest(res.isBest);
         setBest((b) => ({ ...b, [size]: res.best }));
       }

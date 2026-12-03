@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
-import { AccountOnlyFooter } from "@/components/AccountOnlyFooter";
+import { AccountOnlyFooter, PostHogIdentity } from "@/components/AccountOnlyFooter";
 import { Avatar } from "@/components/Avatar";
 import { Logo } from "@/components/Logo";
 import { NavLinks } from "@/components/NavLinks";
@@ -23,6 +23,7 @@ export default async function PlatformLayout({ children }: { children: React.Rea
 
   return (
     <div className="flex min-h-screen flex-col">
+      <PostHogIdentity user={{ id: user.id, email: user.email, username: user.username, locale: user.locale }} />
       <header className="site-header">
         <div className="mx-auto flex h-[72px] max-w-6xl items-center gap-4 px-5 md:gap-6">
           <Logo href="/dashboard" />

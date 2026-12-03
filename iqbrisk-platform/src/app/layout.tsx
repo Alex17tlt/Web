@@ -3,7 +3,9 @@ import { Inter } from "next/font/google";
 import { cookies } from "next/headers";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getMessages } from "next-intl/server";
+import { PostHogIdentity } from "@/components/AccountOnlyFooter";
 import { config } from "@/lib/config";
+import { getCurrentUser } from "@/lib/auth/session";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin", "latin-ext", "cyrillic", "greek"], variable: "--font-inter", display: "swap" });
@@ -18,6 +20,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   const locale = await getLocale();
   const messages = await getMessages();
   const themeCookie = (await cookies()).get("iqb_theme")?.value;
+  const user = await getCurrentUser();
   const isDark = themeCookie === "dark";
 
   return (
@@ -32,6 +35,13 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
       {/* suppressHydrationWarning: browser extensions (e.g. ColorZilla) inject attributes into <body> */}
       <body suppressHydrationWarning className="min-h-screen font-sans text-ink antialiased">
         <NextIntlClientProvider locale={locale} messages={messages}>
+          <PostHogIdentity
+            user={
+              user
+                ? { id: user.id, email: user.email, username: user.username, locale: user.locale }
+                : null
+            }
+          />
           {children}
         </NextIntlClientProvider>
       </body>

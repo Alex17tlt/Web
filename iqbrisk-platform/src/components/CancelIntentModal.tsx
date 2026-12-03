@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
+import posthog from "posthog-js";
 import { requestCancellationEmail } from "@/app/(platform)/account/cancel/actions";
 
 type Step = "ask" | "sent" | "already";
@@ -25,8 +26,10 @@ export function CancelIntentModal({ supportEmail, onClose }: { supportEmail: str
     setError(false);
     startTransition(async () => {
       const res = await requestCancellationEmail();
-      if (res.status === "sent") setStep("sent");
-      else if (res.status === "already") setStep("already");
+      if (res.status === "sent") {
+        posthog.capture("cancellation_email_requested");
+        setStep("sent");
+      } else if (res.status === "already") setStep("already");
       else setError(true);
     });
   }

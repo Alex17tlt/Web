@@ -1,6 +1,8 @@
 "use client";
 
+import { useEffect } from "react";
 import { usePathname } from "next/navigation";
+import posthog from "posthog-js";
 
 type Props = {
   supportLabel: string;
@@ -12,6 +14,55 @@ type Props = {
   disclaimer: string;
   siteUrl: string;
 };
+
+type IdentifiedUser = {
+  id: string;
+  email: string;
+  username: string;
+  locale: string;
+};
+
+let identifiedUserId: string | null = null;
+
+export function PostHogIdentity({ user }: { user: IdentifiedUser | null }) {
+  useEffect(() => {
+    if (!user || identifiedUserId === user.id) return;
+
+    if (identifiedUserId) posthog.reset();
+    posthog.identify(user.id, {
+      email: user.email,
+      username: user.username,
+      locale: user.locale,
+    });
+    identifiedUserId = user.id;
+  }, [user]);
+
+  return null;
+}
+
+export function PostHogLogoutForm({
+  className,
+  buttonClassName = "hover:text-ink",
+  label,
+}: {
+  className?: string;
+  buttonClassName?: string;
+  label: string;
+}) {
+  return (
+    <form
+      action="/api/auth/logout"
+      method="post"
+      className={className}
+      onSubmit={() => {
+        posthog.reset();
+        identifiedUserId = null;
+      }}
+    >
+      <button className={buttonClassName}>{label}</button>
+    </form>
+  );
+}
 
 /** Site footer is part of the account page only. */
 export function AccountOnlyFooter({
@@ -36,9 +87,7 @@ export function AccountOnlyFooter({
             {supportEmail}
           </a>
         </span>
-        <form action="/api/auth/logout" method="post">
-          <button className="hover:text-ink">{logout}</button>
-        </form>
+        <PostHogLogoutForm label={logout} />
         <nav className="flex flex-wrap gap-4">
           <a href={`${siteUrl}/terms-of-use`} target="_blank" rel="noopener" className="hover:text-ink">
             {terms}

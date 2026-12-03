@@ -9,6 +9,7 @@ import { jsonError, jsonResponse, preflight } from "@/lib/cors";
 import { countryFrom, currencyFor } from "@/lib/geo";
 import { describePaymentError, getPaymentProvider } from "@/lib/payments";
 import { createElementsCheckout } from "@/lib/payments/stripe";
+import { captureServerEvent } from "@/lib/posthog-server";
 import { funnelSessionOk } from "@/lib/funnel";
 import { getLatestSubscription, hasAccess } from "@/lib/queries";
 
@@ -101,6 +102,11 @@ export async function POST(req: Request) {
         funnelSessionId,
       })
       .run();
+    await captureServerEvent({
+      request: req,
+      event: "checkout_started",
+      properties: { payment_provider: "fake", currency, amount_cents: trialMinor },
+    });
     const fbclid = parsed.data.fbclid ? `&fbclid=${parsed.data.fbclid}` : "";
     return jsonResponse(req, { checkoutUrl: appUrl(`/api/auth/handoff?ref=${id}${fbclid}`) });
   }
@@ -123,6 +129,12 @@ export async function POST(req: Request) {
     })
     .returning()
     .get();
+
+  await captureServerEvent({
+    request: req,
+    event: "checkout_started",
+    properties: { payment_provider: provider.name, currency, amount_cents: trialMinor },
+  });
 
   const handoffUrl = appUrl(`/api/auth/handoff?ref=${checkout.id}${parsed.data.fbclid ? `&fbclid=${parsed.data.fbclid}` : ""}`);
   try {

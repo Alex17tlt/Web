@@ -1,7 +1,11 @@
+import { SeverityNumber } from "@opentelemetry/api-logs";
+import { after } from "next/server";
 import { z } from "zod";
 import { db } from "@/db";
 import { quizAttempts } from "@/db/schema";
+import { loggerProvider, posthogLogger } from "@/instrumentation";
 import { jsonError, jsonResponse, preflight } from "@/lib/cors";
+import { captureServerEvent } from "@/lib/posthog-server";
 import { scoreAttempt } from "@/lib/scoring";
 
 const Body = z.object({
@@ -34,7 +38,17 @@ export function OPTIONS(req: Request) {
 
 export async function POST(req: Request) {
   const parsed = Body.safeParse(await req.json().catch(() => null));
-  if (!parsed.success) return jsonError(req, 400, "invalid_body", "Request body does not match the contract.");
+  if (!parsed.success) {
+    posthogLogger?.emit({
+      body: "quiz_attempt_rejected",
+      severityNumber: SeverityNumber.WARN,
+      attributes: { reason: "invalid_body" },
+    });
+    after(async () => {
+      await loggerProvider?.forceFlush().catch(() => {});
+    });
+    return jsonError(req, 400, "invalid_body", "Request body does not match the contract.");
+  }
 
   const { quizVersion, flow, answers, startedAt, finishedAt, utm } = parsed.data;
   const activeFlow = flow || quizVersion;
@@ -54,6 +68,23 @@ export async function POST(req: Request) {
       finishedAt: toDate(finishedAt),
     })
     .run();
+
+  posthogLogger?.emit({
+    body: "quiz_attempt_saved",
+    severityNumber: SeverityNumber.INFO,
+    attributes: {
+      answer_count: answers.length,
+      used_explicit_flow: Boolean(flow),
+    },
+  });
+  await captureServerEvent({
+    request: req,
+    event: "quiz_attempt_completed",
+    properties: { quiz_flow: activeFlow, answer_count: answers.length },
+  });
+  after(async () => {
+    await loggerProvider?.forceFlush().catch(() => {});
+  });
 
   return jsonResponse(req, { attemptId: id });
 }
