@@ -531,7 +531,14 @@
     "reserved": "Alennuksesi on varattu:",
     "min": "min",
     "close": "Sulje",
-    "payWord": "Pay"
+    "payWord": "Pay",
+    "revealIntro": "Vastauksesi heijastavat vahvoja kognitiivisia kykyjä. Ylimmässä prosenttipisteessä vahvuutesi osa-alueilla <b>{l}</b> ja <b>{p}</b> ovat poikkeuksellisia.",
+    "revealSuperior": "Huipputaso (Top 9%)",
+    "revealDesc": "Havaitset nopeasti taustalla olevat symmetriat, rakenteelliset säännöt ja ei-sanalliset yhteydet.",
+    "guarH": "100 % riskitön 30 päivän takuu",
+    "guarP": "Luotamme ÄO-analyysisi tarkkuuteen. Jos et ole täysin tyytyväinen, ota meihin yhteyttä 30 päivän kuluessa saadaksesi täyden hyvityksen ilman kysymyksiä.",
+    "pressH": "Arviointistandardit ja -normit",
+    "tickerU": "todistus avattu"
   },
   "cats": {
     "vis": "Visuaalinen hahmottaminen",

@@ -531,7 +531,14 @@
     "reserved": "Twoja zniżka jest zarezerwowana przez",
     "min": "min",
     "close": "Zamknij",
-    "payWord": "Pay"
+    "payWord": "Pay",
+    "revealIntro": "Twoje odpowiedzi świadczą o wysokich zdolnościach poznawczych. Plasując się w górnym percentylu, Twoje mocne strony w obszarach <b>{l}</b> i <b>{p}</b> są wyjątkowe.",
+    "revealSuperior": "Ponadprzeciętny (Top 9%)",
+    "revealDesc": "Szybko dostrzegasz ukrytą symetrię, reguły strukturalne i zależności niewerbalne.",
+    "guarH": "100% gwarancja zwrotu pieniędzy przez 30 dni",
+    "guarP": "Jesteśmy pewni dokładności Twojej analizy IQ. Jeśli raport nie spełni Twoich oczekiwań, skontaktuj się z nami w ciągu 30 dni, aby otrzymać pełny zwrot bez zadawania pytań.",
+    "pressH": "Standardy i normy psychometryczne",
+    "tickerU": "certyfikat odblokowany"
   },
   "cats": {
     "vis": "Percepcja wzrokowa",

@@ -531,7 +531,14 @@
     "reserved": "Tvoja zľava je rezervovaná na",
     "min": "min",
     "close": "Zavrieť",
-    "payWord": "Pay"
+    "payWord": "Pay",
+    "revealIntro": "Tvoje odpovede odrážajú silné kognitívne schopnosti. V hornom percentile sú tvoje silné stránky v oblastiach <b>{l}</b> a <b>{p}</b> výnimočné.",
+    "revealSuperior": "Nadpriemerné (Top 9%)",
+    "revealDesc": "Rýchlo odhalíš skrytú symetriu, štrukturálne pravidlá a neverbálne súvislosti.",
+    "guarH": "100 % bezriziková záruka 30 dní",
+    "guarP": "Sme si istí presnosťou tvojej analýzy IQ. Ak nebudeš úplne spokojný, kontaktuj nás do 30 dní a vrátime ti plnú sumu bez zbytočných otázok.",
+    "pressH": "Štandardy a normy hodnotenia",
+    "tickerU": "certifikát odomknutý"
   },
   "cats": {
     "vis": "Zrakové vnímanie",

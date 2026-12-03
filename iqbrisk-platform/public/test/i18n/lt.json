@@ -531,7 +531,14 @@
     "reserved": "Jūsų nuolaida rezervuota",
     "min": "min",
     "close": "Uždaryti",
-    "payWord": "Pay"
+    "payWord": "Pay",
+    "revealIntro": "Tavo atsakymai rodo stiprius kognityvinius gebėjimus. Viršutiniame procentilyje tavo stiprybės srityse <b>{l}</b> ir <b>{p}</b> yra išskirtinės.",
+    "revealSuperior": "Išskirtinis (Top 9%)",
+    "revealDesc": "Greitai pastebi paslėptą simetriją, struktūrines taisykles ir neverbalinius dėsningumus.",
+    "guarH": "100 % 30 dienų pinigų grąžinimo garantija",
+    "guarP": "Esame tikri dėl tavo IQ analizės tikslumo. Jei nesi visiškai patenkintas, susisiek su mumis per 30 dienų ir atgausi visus pinigus – be jokių klausimų.",
+    "pressH": "Vertinimo standartai ir normos",
+    "tickerU": "sertifikatas atrakintas"
   },
   "cats": {
     "vis": "Vizualinis suvokimas",

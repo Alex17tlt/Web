@@ -531,7 +531,14 @@
     "reserved": "Dein Rabatt ist reserviert für",
     "min": "Min.",
     "close": "Schließen",
-    "payWord": ""
+    "payWord": "",
+    "revealIntro": "Deine Antworten spiegeln eine ausgeprägte kognitive Begabung wider. Du liegst im oberen Prozentbereich – deine Stärken in <b>{l}</b> und <b>{p}</b> sind außergewöhnlich.",
+    "revealSuperior": "Überdurchschnittlich (Top 9 %)",
+    "revealDesc": "Du erkennst schnell zugrundeliegende Symmetrien, strukturelle Regeln und nicht-verbale Zusammenhänge.",
+    "guarH": "100 % risikofreie 30-Tage-Garantie",
+    "guarP": "Wir sind überzeugt von der Genauigkeit deiner IQ-Analyse. Wenn du mit deinem Bericht nicht vollkommen zufrieden bist, kontaktiere uns innerhalb von 30 Tagen für eine volle Rückerstattung – ohne Wenn und Aber.",
+    "pressH": "Teststandards & Normen",
+    "tickerU": "Zertifikat freigeschaltet"
   },
   "cats": {
     "vis": "Visuelle Wahrnehmung",

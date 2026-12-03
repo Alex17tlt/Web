@@ -531,7 +531,14 @@
     "reserved": "Tu descuento está reservado durante",
     "min": "min",
     "close": "Cerrar",
-    "payWord": ""
+    "payWord": "",
+    "revealIntro": "Tus respuestas reflejan una sólida aptitud cognitiva. Al situarte en el percentil superior, tus fortalezas en <b>{l}</b> y <b>{p}</b> son excepcionales.",
+    "revealSuperior": "Superior (Top 9%)",
+    "revealDesc": "Detectas con rapidez simetrías subyacentes, reglas estructurales y correlaciones no verbales.",
+    "guarH": "Garantía de 30 días 100% sin riesgo",
+    "guarP": "Confiamos plenamente en la precisión de tu análisis de CI. Si no estás completamente satisfecho con tu informe, contáctanos en 30 días para un reembolso completo sin preguntas.",
+    "pressH": "Estándares y normas de evaluación",
+    "tickerU": "certificado desbloqueado"
   },
   "cats": {
     "vis": "Percepción visual",

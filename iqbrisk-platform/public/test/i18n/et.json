@@ -531,7 +531,14 @@
     "reserved": "Sinu soodustus on reserveeritud",
     "min": "min",
     "close": "Sulge",
-    "payWord": "Pay"
+    "payWord": "Pay",
+    "revealIntro": "Sinu vastused peegeldavad tugevat kognitiivset võimekust. Ülemises protsentiilis on sinu tugevused valdkondades <b>{l}</b> ja <b>{p}</b> erakordsed.",
+    "revealSuperior": "Suurepärane (Top 9%)",
+    "revealDesc": "Märkad kiiresti varjatud sümmeetriat, struktuurireegleid ja mitteverbaalseid seoseid.",
+    "guarH": "100% riskivaba 30-päevane garantii",
+    "guarP": "Oleme kindlad sinu IQ-analüüsi täpsuses. Kui sa pole täielikult rahul, võta meiega 30 päeva jooksul ühendust ja saad kogu raha tagasi – küsimusi esitamata.",
+    "pressH": "Hindamisstandardid ja -normid",
+    "tickerU": "sertifikaat avatud"
   },
   "cats": {
     "vis": "Visuaalne taju",

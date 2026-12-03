@@ -788,10 +788,14 @@ offer(){const T=OFFER_TXT,O=OFFER,pct=Math.round((1-O.trialPrice/O.oldPrice)*100
   const ico={lock:'<path d="M7 11V8a5 5 0 0 1 10 0v3"/><rect x="5" y="11" width="14" height="10" rx="2.5"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M8 3v4M16 3v4M4 10h16M9 15l2 2 4-4"/>',chat:'<path d="M5 18l-1 3 4-2h9a3 3 0 0 0 3-3V8a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/>'};
   const gico=['<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>','<path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/>','<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>','<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>'];
   const svgI=(p,c='#6D3DF2')=>`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+  const traitIntro=fill(T.revealIntro||'Your test answers reflect strong cognitive aptitude. Ranking in the upper percentile, your strengths in <b>{l}</b> and <b>{p}</b> are exceptional.',{l:(CATS&&CATS.log)||'logic',p:(CATS&&CATS.pat)||'patterns'});
+  const traitPat=(CATS&&CATS.pat)?`${CATS.pat} & ${(CATS&&CATS.log)||''}`:'Abstract Logic & Patterns';
+  const traitMem=(CATS&&CATS.mem)||'Working Memory & Retention';
+  const traitVis=(CATS&&CATS.vis)||'Spatial Reasoning & Mental Rotation';
   return `<div class="tophold"><div class="dbar2"><span class="clk"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6D3DF2" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="dtx">${T.exp}<b id="tm">15:00</b></span><button id="offbtn">${fill(T.off,{pct})}</button></div></div>
   <div id="iq-reveal" class="iqr-anim iqr-drawn iqr-scan iqr-blur">
     <div class="iqr-head">
-      <h2 class="iqr-title">IQ Score</h2>
+      <h2 class="iqr-title">${T.scale||'IQ Score'}</h2>
       <p class="iqr-score"><span class="iqr-num iqr-score-num">78</span></p>
       <span class="iqr-pill">Top <span class="iqr-num iqr-pill-num">9</span>%</span>
     </div>
@@ -813,7 +817,7 @@ offer(){const T=OFFER_TXT,O=OFFER,pct=Math.round((1-O.trialPrice/O.oldPrice)*100
         <line class="iqr-stem" x1="566" x2="566" y1="55" y2="330" stroke="#C5B5FB" stroke-width="3" stroke-dasharray="7 8" stroke-linecap="round"></line>
         <g class="iqr-you" transform="translate(566,-33)">
           <rect x="-48" y="-26" width="96" height="48" rx="14" fill="#17142B"></rect>
-          <text x="0" y="5" text-anchor="middle" fill="#fff" font-size="20" font-weight="700" font-family="Manrope,sans-serif">You</text>
+          <text x="0" y="5" text-anchor="middle" fill="#fff" font-size="20" font-weight="700" font-family="Manrope,sans-serif">${T.you||'You'}</text>
         </g>
         <circle class="iqr-halo" cx="566" cy="55" r="18" fill="#fff" stroke="#DCD0FF" stroke-width="3"></circle>
         <circle class="iqr-dot" cx="566" cy="55" r="9" fill="#17C3A2"></circle>
@@ -821,19 +825,19 @@ offer(){const T=OFFER_TXT,O=OFFER,pct=Math.round((1-O.trialPrice/O.oldPrice)*100
     </svg>
   </div>
   <div class="trait-card">
-    <p class="trait-intro">Your test answers reflect strong cognitive aptitude. Ranking in the upper percentile, your strengths in <b>abstract logic</b> and <b>visual pattern recognition</b> are exceptional.</p>
+    <p class="trait-intro">${traitIntro}</p>
     <div class="trait-list">
       <div class="trait-item">
-        <div class="trait-meta"><span>Abstract Logic &amp; Patterns</span><span class="trait-val" style="color:var(--g)">Superior (Top 9%)</span></div>
-        <p class="trait-desc">You quickly detect underlying symmetry, structural rules, and non-verbal correlations that most people miss.</p>
+        <div class="trait-meta"><span>${traitPat}</span><span class="trait-val" style="color:var(--g)">${T.revealSuperior||'Superior (Top 9%)'}</span></div>
+        <p class="trait-desc">${T.revealDesc||'You quickly detect underlying symmetry, structural rules, and non-verbal correlations that most people miss.'}</p>
       </div>
       <div class="trait-item trait-blurred" aria-hidden="true">
-        <div class="trait-meta"><span>Working Memory &amp; Retention</span><span class="trait-val" style="color:var(--p)">Locked in Full Report</span></div>
-        <p class="trait-desc">Ability to retain, reorder and retrieve multi-sequence symbols and complex numbers under time pressure.</p>
+        <div class="trait-meta"><span>${traitMem}</span><span class="trait-val" style="color:var(--p)">${T.lockt||'Locked in Full Report'}</span></div>
+        <p class="trait-desc">${T.prof2b||'Unlock the full report to see your exact score in every area.'}</p>
       </div>
       <div class="trait-item trait-blurred" aria-hidden="true">
-        <div class="trait-meta"><span>Spatial Reasoning &amp; Mental Rotation</span><span class="trait-val" style="color:var(--p)">Locked in Full Report</span></div>
-        <p class="trait-desc">High capacity for dimensional manipulation, spatial folding, and cognitive endurance.</p>
+        <div class="trait-meta"><span>${traitVis}</span><span class="trait-val" style="color:var(--p)">${T.lockt||'Locked in Full Report'}</span></div>
+        <p class="trait-desc">${T.prof2b||'Unlock the full report to see your exact score in every area.'}</p>
       </div>
     </div>
   </div>
@@ -842,8 +846,8 @@ offer(){const T=OFFER_TXT,O=OFFER,pct=Math.round((1-O.trialPrice/O.oldPrice)*100
   <div class="price"><div><b>${T.due}</b><small>${fill(T.trial,{d:O.trialDays})}</small><em>${fill(T.save,{pct})}</em></div><div class="pr2"><s>${money(O.oldPrice)}</s><b>${money(O.trialPrice)}</b></div></div>
   <button class="btn" id="getnow">${T.getnow}</button>
   <div class="trust-ticker" aria-hidden="true"><div class="trust-track" id="trustTicker"></div></div>
-  <div class="press-row"><div class="press-title">Assessment Standards &amp; Norms</div><div class="press-logos"><span class="press-pill">WAIS-IV Norms</span><span class="press-pill">Raven Progressive Matrices</span><span class="press-pill">Stanford-Binet Scale</span></div></div>
-  <div class="guar-box"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#17C3A2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg><div><b>100% Risk-Free 30-Day Guarantee</b><p>We're confident in the depth and accuracy of your IQ analysis. If you're not completely satisfied with your cognitive report, simply contact us within 30 days for a full refund — no questions asked.</p></div></div>
+  <div class="press-row"><div class="press-title">${T.pressH||'Assessment Standards & Norms'}</div><div class="press-logos"><span class="press-pill">WAIS-IV Norms</span><span class="press-pill">Raven Progressive Matrices</span><span class="press-pill">Stanford-Binet Scale</span></div></div>
+  <div class="guar-box"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#17C3A2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg><div><b>${T.guarH||'100% Risk-Free 30-Day Guarantee'}</b><p>${T.guarP||"We're confident in the depth and accuracy of your IQ analysis. If you're not completely satisfied with your cognitive report, simply contact us within 30 days for a full refund — no questions asked."}</p></div></div>
   <div class="trust">${[ico.lock,ico.cal,ico.chat].map((p,i)=>`<div>${svgI(p)}<span>${T.trust[i]}</span></div>`).join('')}</div>
   <h2 class="h2">${T.getH}</h2>
   <div class="gets">${T.get.map((g,i)=>`<div><span>${svgI(gico[i])}</span><p>${g}</p></div>`).join('')}</div>
@@ -1241,8 +1245,9 @@ function initTicker(){
     'tom***27@icloud.com', 'sof***98@gmx.de', 'lu***az@gmail.com',
     'ed***ds@outlook.com', 'han***@yahoo.fr', 'fer***@hotmail.es'
   ];
+  var u = (OFFER_TXT && OFFER_TXT.tickerU) || 'certificate unlocked';
   track.innerHTML = emails.concat(emails).map(function(e){
-    return '<span class="trust-item">' + e + ' · certificate unlocked</span>';
+    return '<span class="trust-item">' + e + ' · ' + u + '</span>';
   }).join('');
 }
 

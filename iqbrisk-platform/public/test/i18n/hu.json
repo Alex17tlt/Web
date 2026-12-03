@@ -531,7 +531,14 @@
     "reserved": "A kedvezményedet fenntartjuk:",
     "min": "perc",
     "close": "Bezárás",
-    "payWord": "Pay"
+    "payWord": "Pay",
+    "revealIntro": "Válaszaid kimagasló kognitív képességeket tükröznek. A felső percentilisben a(z) <b>{l}</b> és a(z) <b>{p}</b> terén mutatott erősségeid kivételesek.",
+    "revealSuperior": "Kiemelkedő (Top 9%)",
+    "revealDesc": "Gyorsan felismered a rejtett szimmetriákat, strukturális szabályokat és non-verbális összefüggéseket.",
+    "guarH": "100%-ban kockázatmentes 30 napos garancia",
+    "guarP": "Biztosak vagyunk az IQ-elemzésed pontosságában. Ha nem vagy teljesen elégedett, vedd fel velünk a kapcsolatot 30 napon belül a teljes visszatérítésért – kérdések nélkül.",
+    "pressH": "Értékelési szabványok és normák",
+    "tickerU": "bizonyítvány feloldva"
   },
   "cats": {
     "vis": "Vizuális észlelés",

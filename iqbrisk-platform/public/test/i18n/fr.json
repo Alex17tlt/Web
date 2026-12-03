@@ -531,7 +531,14 @@
     "reserved": "Votre réduction est réservée pendant",
     "min": "min",
     "close": "Fermer",
-    "payWord": ""
+    "payWord": "",
+    "revealIntro": "Vos réponses reflètent de solides aptitudes cognitives. Dans le percentile supérieur, vos points forts en <b>{l}</b> et <b>{p}</b> sont exceptionnels.",
+    "revealSuperior": "Supérieur (Top 9%)",
+    "revealDesc": "Vous décelez rapidement les symétries sous-jacentes, les règles structurelles et les corrélations non verbales.",
+    "guarH": "Garantie 30 jours 100 % sans risque",
+    "guarP": "Nous avons toute confiance dans la précision de votre analyse de QI. Si vous n'êtes pas entièrement satisfait, contactez-nous sous 30 jours pour un remboursement intégral sans justification.",
+    "pressH": "Normes et standards d'évaluation",
+    "tickerU": "certificat débloqué"
   },
   "cats": {
     "vis": "Perception visuelle",
