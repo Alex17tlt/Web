@@ -4,6 +4,7 @@ import { db } from "@/db";
 import { checkouts, users } from "@/db/schema";
 import { attachSession } from "@/lib/auth/session";
 import { appUrl, config } from "@/lib/config";
+import { recordFunnelStep } from "@/lib/funnel";
 import { fulfillCheckout } from "@/lib/fulfillment";
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -20,9 +21,21 @@ export async function GET(req: NextRequest) {
     result = await fulfillCheckout(ref);
   }
   if (result.status === "not_found") return NextResponse.redirect(appUrl("/login"));
-  if (result.status === "unpaid") return NextResponse.redirect(appUrl("/login?pending=1"));
 
   const checkout = db.select().from(checkouts).where(eq(checkouts.id, ref)).get();
+
+  if (result.status === "unpaid") {
+    // The visitor pressed Pay and Stripe did not settle: record it so the gap is attributable.
+    if (checkout?.funnelSessionId) {
+      try {
+        recordFunnelStep(checkout.funnelSessionId, "handoff_pending");
+      } catch (err) {
+        console.error("[handoff] funnel step failed", err);
+      }
+    }
+    return NextResponse.redirect(appUrl("/login?pending=1"));
+  }
+
   const user = db.select().from(users).where(eq(users.id, result.userId)).get();
   const isFresh = !!checkout?.fulfilledAt && Date.now() - checkout.fulfilledAt.getTime() < config.auth.handoffWindowMs;
   if (!checkout || !user || !isFresh) return NextResponse.redirect(appUrl("/login"));

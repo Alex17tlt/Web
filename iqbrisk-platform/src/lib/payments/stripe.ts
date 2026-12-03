@@ -435,6 +435,11 @@ function payKindFromCharge(charge: Stripe.Charge | string | null | undefined): P
   return payKindFromCard(charge.payment_method_details?.card);
 }
 
+/** Wallet/card kind from a failed intent's last_payment_error. Null when the method isn't a card shape. */
+export function payKindFromIntentError(pi: Stripe.PaymentIntent): PayKind | null {
+  return payKindFromMethod(pi.last_payment_error?.payment_method ?? null);
+}
+
 async function kindFromPaymentMethod(pm: Stripe.PaymentMethod | string | null | undefined): Promise<PayKind | null> {
   if (!pm) return null;
   if (typeof pm !== "string") return payKindFromMethod(pm);

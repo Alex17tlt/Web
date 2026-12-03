@@ -648,6 +648,7 @@ function mountWallets(){
 
 async function confirmPay(expressEvent){
   if(paying||!stripeCheckout)return;
+  if(expressEvent)reach('pay_wallet_submit');
   if(!payMounted&&!expressEvent)mountPay();
   const cardBtn=app.querySelector('#coCardPay');
   paying=true;
@@ -663,16 +664,19 @@ async function confirmPay(expressEvent){
     if(!expressEvent)await payReady;
     const loaded=await stripeCheckout.loadActions();
     const cardLabel=cardBtn?(cardBtn.dataset.label||CT.cardPay||'Pay'):'Pay';
-    if(!loaded||loaded.type==='error'){paying=false;if(cardBtn){cardBtn.disabled=false;cardBtn.textContent=cardLabel;}showPayError('load',(loaded&&loaded.error)||loaded);return;}
+    if(!loaded||loaded.type==='error'){reach('pay_confirm_loaderror');paying=false;if(cardBtn){cardBtn.disabled=false;cardBtn.textContent=cardLabel;}showPayError('load',(loaded&&loaded.error)||loaded);return;}
     const actions=loaded.actions&&typeof loaded.actions.confirm==='function'?loaded.actions:(typeof loaded.confirm==='function'?loaded:null);
-    if(!actions){paying=false;if(cardBtn){cardBtn.disabled=false;cardBtn.textContent=cardLabel;}showPayError('load',loaded);return;}
+    if(!actions){reach('pay_confirm_loaderror');paying=false;if(cardBtn){cardBtn.disabled=false;cardBtn.textContent=cardLabel;}showPayError('load',loaded);return;}
     const session=typeof actions.getSession==='function'?actions.getSession():null;
     if(session){void session.currency;void session.minorUnitsAmountDivisor;const tot=session.total&&session.total.total;if(tot){void tot.amount;void tot.minorUnitsAmount;}}
     const result=await actions.confirm(expressEvent?{redirect:'if_required',expressCheckoutConfirmEvent:expressEvent}:{redirect:'if_required'});
     if(result&&result.type==='error'){paying=false;if(cardBtn){cardBtn.disabled=false;cardBtn.textContent=cardLabel;}notePayResult(expressEvent,result.error||result);return;}
-    if(result&&result.type==='success'&&handoffUrl){let ref='';try{ref=new URL(handoffUrl).searchParams.get('ref')||'';}catch(e){}fbMatch(sessionEmail||st.email);fbTrack('StartTrial',{value:OFFER.trialPrice,currency:CUR,content_name:'IQ trial'},ref);window.location.href=withFb(handoffUrl);return;}
+    if(result&&result.type==='success'&&handoffUrl){reach('pay_confirm_success');let ref='';try{ref=new URL(handoffUrl).searchParams.get('ref')||'';}catch(e){}fbMatch(sessionEmail||st.email);fbTrack('StartTrial',{value:OFFER.trialPrice,currency:CUR,content_name:'IQ trial'},ref);window.location.href=withFb(handoffUrl);return;}
+    if(result&&(result.type==='requires_action'||result.status==='requires_action'||result.next_action)){reach('pay_3ds_shown');paying=false;if(cardBtn){cardBtn.disabled=false;cardBtn.textContent=cardLabel;}return;}
+    reach('pay_confirm_unknown');
     paying=false;if(cardBtn){cardBtn.disabled=false;cardBtn.textContent=cardLabel;}notePayResult(expressEvent,result||'empty result');
   }catch(e){
+    reach('pay_confirm_exception');
     paying=false;const cardLabel=cardBtn?(cardBtn.dataset.label||CT.cardPay||'Pay'):'Pay';if(cardBtn){cardBtn.disabled=false;cardBtn.textContent=cardLabel;}notePayResult(expressEvent,e);
   }
 }
