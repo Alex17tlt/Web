@@ -61,6 +61,12 @@ export async function handleStripeEvent(event: Stripe.Event) {
     case "payment_intent.requires_action":
       await recordIntentFailure(event.data.object, "3ds");
       return;
+    case "setup_intent.setup_failed":
+      await recordSetupIntentFailure(event.data.object, "decline");
+      return;
+    case "setup_intent.requires_action":
+      await recordSetupIntentFailure(event.data.object, "3ds");
+      return;
     case "checkout.session.expired": {
       const s = event.data.object;
       await recordExpiredSession(s.client_reference_id ?? s.metadata?.checkoutId ?? null);
@@ -112,6 +118,53 @@ async function recordIntentFailure(pi: Stripe.PaymentIntent, kind: "decline" | "
     if (code) recordFunnelStep(checkout.funnelSessionId, `dec_${code}`);
   } catch (err) {
     console.error("[stripe-webhook] funnel decline step failed", pi.id, err);
+  }
+}
+
+/** Resolves the quiz checkout behind a SetupIntent (used by Elements subscription checkout). */
+async function checkoutFromSetupIntent(si: Stripe.SetupIntent): Promise<Checkout | null> {
+  let id: string | null = si.metadata?.checkoutId ?? null;
+  if (!id && si.customer) {
+    try {
+      const custId = idOf(si.customer);
+      if (custId) {
+        const customer = await stripe().customers.retrieve(custId);
+        if (!customer.deleted && customer.email) {
+          const row = db
+            .select()
+            .from(checkouts)
+            .where(eq(checkouts.email, customer.email))
+            .orderBy(desc(checkouts.createdAt))
+            .limit(1)
+            .get();
+          if (row) id = row.id;
+        }
+      }
+    } catch (err) {
+      console.warn("[stripe-webhook] customer lookup for setup intent failed", si.id, err);
+    }
+  }
+  if (!id) return null;
+  return db.select().from(checkouts).where(eq(checkouts.id, id)).get() ?? null;
+}
+
+async function recordSetupIntentFailure(si: Stripe.SetupIntent, kind: "decline" | "3ds") {
+  try {
+    const checkout = await checkoutFromSetupIntent(si);
+    if (!checkout?.funnelSessionId || !funnelSessionOk(checkout.funnelSessionId)) return;
+    if (checkout.status === "fulfilled") return;
+
+    if (kind === "3ds") {
+      recordFunnelStep(checkout.funnelSessionId, "pay_3ds_required");
+      return;
+    }
+    const lse = si.last_setup_error;
+    recordFunnelStep(checkout.funnelSessionId, "pay_declined");
+    recordFunnelStep(checkout.funnelSessionId, "pay_declined_card");
+    const code = sanitizeCode(String(lse?.decline_code || lse?.code || ""));
+    if (code) recordFunnelStep(checkout.funnelSessionId, `dec_${code}`);
+  } catch (err) {
+    console.error("[stripe-webhook] funnel setup decline step failed", si.id, err);
   }
 }
 

@@ -734,6 +734,8 @@ const VALIDATION_LABELS: Record<string, string> = {
   invalid_expiry_month_past: "Card expired (month in past)",
   incomplete_postal_code: "Incomplete ZIP / Postal code",
   invalid_postal_code: "Invalid ZIP / Postal code",
+  invalid_email: "Invalid email address",
+  incomplete_card: "Incomplete card details",
 };
 
 const DECLINE_LABELS: Record<string, string> = {
@@ -769,6 +771,16 @@ const ERR_LABELS: Record<string, string> = {
   incorrect_zip: "Incorrect ZIP / postal code",
   payment_intent_authentication_failure: "3D Secure verification failed",
   processing_error: "Temporary bank processing error",
+  actions_missing: "Stripe actions unavailable",
+  confirm_unknown: "Unrecognized Stripe response",
+  confirm_exception: "Client payment exception",
+  card_load_error: "Stripe Element failed to load",
+  tab_closed_during_pay: "Tab closed during processing",
+  abandoned_open: "Abandoned (Stripe session open)",
+  session_expired: "Stripe checkout session expired",
+  no_checkout_row: "Abandoned before session created",
+  paid_unmarked: "Paid on Stripe (unmarked in funnel)",
+  checkout_failed: "Stripe checkout failed",
 };
 
 /** Humanizes dec_/val_/err_ codes in one place. */
@@ -1057,20 +1069,30 @@ export function classifyPayOutcome(steps: Set<string>): PayOutcomeClass {
   if ([...steps].some((s) => s.startsWith("dec_") || s.startsWith("pay_declined"))) {
     const codes: string[] = [];
     for (const s of steps) if (s.startsWith("dec_")) codes.push(s.slice(4));
+    if (codes.length === 0) codes.push("card_declined");
     return { id: "declined", codes };
   }
   if ([...steps].some((s) => s.startsWith("val_") || s === "pay_card_val_error")) {
     const codes: string[] = [];
     for (const s of steps) if (s.startsWith("val_")) codes.push(s.slice(4));
+    if (codes.length === 0) codes.push("incomplete_card");
     return { id: "blocked", codes };
   }
-  if (steps.has("pay_confirm_success") || steps.has("handoff_pending")) return { id: "unsettled", codes: [] };
+  if (steps.has("pay_confirm_success") || steps.has("handoff_pending")) return { id: "unsettled", codes: ["paid_unmarked"] };
   if ([...steps].some((s) => ["pay_card_error", "pay_card_loaderror", "pay_confirm_loaderror", "pay_confirm_unknown", "pay_confirm_exception"].includes(s))) {
     const codes: string[] = [];
     for (const s of steps) if (s.startsWith("err_")) codes.push(s.slice(4));
+    if (codes.length === 0) {
+      if (steps.has("pay_confirm_loaderror")) codes.push("actions_missing");
+      else if (steps.has("pay_confirm_unknown")) codes.push("confirm_unknown");
+      else if (steps.has("pay_confirm_exception")) codes.push("confirm_exception");
+      else if (steps.has("pay_card_loaderror")) codes.push("card_load_error");
+      else if (steps.has("pay_card_error")) codes.push("processing_error");
+    }
     return { id: "error", codes };
   }
-  if (THREE_DS_STEPS.some((s) => steps.has(s))) return { id: "threeds", codes: [] };
+  if (THREE_DS_STEPS.some((s) => steps.has(s))) return { id: "threeds", codes: ["payment_intent_authentication_failure"] };
+  if (steps.has("pay_tab_closed")) return { id: "nosignal", codes: ["tab_closed_during_pay"] };
   return { id: "nosignal", codes: [] };
 }
 
@@ -1184,15 +1206,62 @@ export function payFailuresReport(
     trail.push({ step: row.step, at: row.createdAt });
   }
 
+  const sessionIds = [...bySession.keys()];
+  const checkoutsBySession = new Map<string, { status: string; providerRef: string | null }>();
+  if (sessionIds.length > 0) {
+    const chkRows = db
+      .select({
+        funnelSessionId: checkouts.funnelSessionId,
+        status: checkouts.status,
+        providerRef: checkouts.providerRef,
+        createdAt: checkouts.createdAt,
+      })
+      .from(checkouts)
+      .where(inArray(checkouts.funnelSessionId, sessionIds))
+      .all();
+    for (const c of chkRows) {
+      if (!c.funnelSessionId) continue;
+      const prev = checkoutsBySession.get(c.funnelSessionId);
+      if (!prev) checkoutsBySession.set(c.funnelSessionId, c);
+    }
+  }
+
   const failures: PayFailureRow[] = [];
   for (const [sessionId, trail] of bySession) {
     const steps = new Set(trail.map((t) => t.step));
     if (!PAY_SUBMIT_STEPS.some((step) => steps.has(step))) continue; // not a pay-clicker
     if (paidTrial(steps)) continue; // paid — this panel is about the failures
 
-    const { id, codes } = classifyPayOutcome(steps);
+    let { id, codes } = classifyPayOutcome(steps);
     const submitAt = trail.find((t) => (PAY_SUBMIT_STEPS as string[]).includes(t.step))?.at;
-    const code = codes.length ? outcomeCodeLabel(codes[0]) : null;
+    let code = codes.length ? outcomeCodeLabel(codes[0]) : null;
+
+    const chk = checkoutsBySession.get(sessionId);
+
+    if (id === "nosignal") {
+      if (!chk) {
+        code = "Abandoned before session created";
+      } else if (chk.status === "paid" || chk.status === "fulfilled") {
+        id = "unsettled";
+        code = "Paid on Stripe (unmarked in funnel)";
+      } else if (chk.status === "expired" || steps.has("checkout_expired")) {
+        code = "Stripe checkout session expired";
+      } else if (chk.status === "open") {
+        code = steps.has("pay_tab_closed")
+          ? "Tab closed during processing (Stripe session open)"
+          : "Abandoned in-flight (Stripe session open)";
+      } else if (chk.status === "failed") {
+        code = "Stripe checkout failed";
+      } else if (steps.has("pay_tab_closed")) {
+        code = "Tab closed during processing";
+      }
+    } else if (id === "error" && !code) {
+      if (steps.has("pay_confirm_loaderror")) code = "Stripe actions failed to load";
+      else if (steps.has("pay_card_loaderror")) code = "Stripe Element failed to load";
+      else if (steps.has("pay_confirm_unknown")) code = "Unrecognized Stripe response";
+      else if (steps.has("pay_confirm_exception")) code = "Client checkout exception";
+      else if (steps.has("pay_card_error")) code = "Card processing error";
+    }
 
     failures.push({
       sessionId,
