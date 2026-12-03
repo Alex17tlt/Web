@@ -358,25 +358,30 @@ html.quizfit .compact .pick{margin-bottom:8px}
 #coWallets.floating-wallet{position:fixed!important;left:16px!important;right:16px!important;max-width:448px!important;margin:0 auto!important;bottom:calc(12px + env(safe-area-inset-bottom, 0px))!important;z-index:1001!important;box-shadow:0 10px 30px rgba(23,20,43,.35)!important;border-radius:14px!important;background:#fff!important}
 .ffsw-bar{position:fixed;left:0;right:0;bottom:0;pointer-events:none;z-index:1000;background:linear-gradient(to top, rgba(255,255,255,.98) 75%, rgba(255,255,255,0));display:none}
 .ffsw-bar.is-on{display:block}
-#iq-reveal{display:block;width:100%;margin:4px auto 16px;background:#fff;border-radius:22px;padding:22px 16px 16px;border:1px solid #DCD0FF;box-shadow:0 16px 40px rgba(109,61,242,.09);color:var(--p);text-align:center}
-#iq-reveal .iqr-head{display:flex;flex-direction:column;align-items:center;text-align:center}
-#iq-reveal .iqr-title{margin:0;font-size:14px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
-#iq-reveal .iqr-score{margin:4px 0 2px;font-size:clamp(54px,14vw,76px);font-weight:800;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--ink)}
-#iq-reveal .iqr-pill{min-width:96px;margin:8px 0 10px;display:inline-block;padding:6px 18px;border-radius:999px;background:linear-gradient(100deg,#6D3DF2,#17C3A2);color:#fff;font-weight:800;font-size:14px;box-shadow:0 6px 16px rgba(109,61,242,.28)}
-#iq-reveal .iqr-chart{display:block;width:100%;height:auto;margin-top:6px;overflow:visible}
-#iq-reveal .iqr-axis text{font-size:24px;font-weight:700;fill:#9D96B8;text-anchor:middle;font-family:Manrope,sans-serif}
-#iq-reveal .iqr-num{display:inline-block;font-variant-numeric:tabular-nums}
-#iq-reveal.iqr-anim .iqr-num{filter:blur(0);opacity:1;transition:filter .45s ease,opacity .45s ease}
-#iq-reveal.iqr-blur .iqr-num{filter:blur(18px);opacity:.92}
-#iq-reveal.iqr-blur .iqr-score-num{filter:blur(20px) contrast(.82)}
-#iq-reveal.iqr-blur .iqr-pill-num{filter:blur(6px)}
-#iq-reveal.iqr-anim .iqr-marker{opacity:0;transition:opacity .5s ease}
-#iq-reveal.iqr-scan .iqr-marker{opacity:1}
-#iq-reveal.iqr-blur .iqr-marker{filter:url(#iqr-soften)}
-#iq-reveal.iqr-anim .iqr-curve{stroke-dasharray:3000;stroke-dashoffset:3000;transition:stroke-dashoffset 1.4s cubic-bezier(.4,0,.2,1)}
-#iq-reveal.iqr-drawn .iqr-curve{stroke-dashoffset:0}
-#iq-reveal.iqr-anim .iqr-area{opacity:0;transition:opacity .9s ease .6s}
-#iq-reveal.iqr-drawn .iqr-area{opacity:1}
+.iq-bc-card{display:block;width:100%;margin:6px auto 16px;background:#fff;border-radius:22px;padding:22px 14px 16px;border:1px solid #DCD0FF;box-shadow:0 16px 40px rgba(109,61,242,.09);text-align:center}
+.iq-bc-head{display:flex;flex-direction:column;align-items:center;text-align:center;margin-bottom:14px}
+.iq-bc-title{font-size:13px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);margin-bottom:4px}
+.iq-bc-score{font-size:clamp(54px,14vw,76px);font-weight:800;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--ink);margin:2px 0 6px}
+.iq-bc-pill{display:inline-flex;align-items:center;gap:4px;padding:6px 18px;border-radius:999px;background:linear-gradient(100deg,#6D3DF2,#17C3A2);color:#fff;font-weight:800;font-size:14px;box-shadow:0 6px 16px rgba(109,61,242,.28)}
+.iq-bc-card .iqr-num{display:inline-block;font-variant-numeric:tabular-nums}
+.iq-bc-card.iq-bc-blur .iqr-score-num{filter:blur(20px) contrast(.82);opacity:.92}
+.iq-bc-card.iq-bc-blur .iqr-pill-num{filter:blur(6px)}
+.iq-bc-card.iq-bc-blur .iqr-bar-num{filter:blur(4px)}
+.iq-bc-graph{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;align-items:end;height:180px;padding:32px 6px 8px;border-bottom:1.5px solid #EAE5F8;position:relative}
+.iq-bc-col{display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end;position:relative}
+.iq-bc-bar-wrap{width:100%;height:100%;display:flex;align-items:flex-end;justify-content:center}
+.iq-bc-bar{width:min(44px,85%);height:var(--h,30%);background:#EFEBFB;border-radius:8px 8px 3px 3px;transition:height 1.2s cubic-bezier(.34,1.2,.64,1);position:relative}
+.iq-bc-col.is-you .iq-bc-bar{background:linear-gradient(180deg,#17C3A2 0%,#6D3DF2 100%);box-shadow:0 8px 22px rgba(109,61,242,.35);animation:you-pulse 2.6s ease-in-out infinite}
+@keyframes you-pulse{0%,100%{transform:scaleY(1);filter:brightness(1)}50%{transform:scaleY(1.03);filter:brightness(1.1)}}
+.iq-bc-tag{position:absolute;top:-28px;z-index:2;display:flex;flex-direction:column;align-items:center}
+.iq-bc-tag span{background:#17142B;color:#fff;font-weight:800;font-size:11px;padding:3px 9px;border-radius:99px;letter-spacing:.02em;box-shadow:0 4px 10px rgba(23,20,43,.25)}
+.iq-bc-tag i{width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:4px solid #17142B;margin-top:-1px}
+.you-bar-val{position:absolute;top:8px;left:0;right:0;text-align:center;color:#fff;font-weight:800;font-size:11.5px}
+.iq-bc-lbl{margin-top:8px;font-size:11.5px;font-weight:700;color:#6E6A85}
+.iq-bc-col.is-you .iq-bc-lbl{color:var(--p);font-weight:800}
+.iq-bc-sublbl{font-size:10px;font-weight:600;color:#9D96B8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.iq-bc-col.is-you .iq-bc-sublbl{color:#17C3A2;font-weight:700}
+.iq-bc-caption{margin:10px 0 0;font-size:11px;color:#9D96B8;font-weight:600}
 .trait-card{margin:18px 0;background:#fff;border:1px solid #DCD0FF;border-radius:20px;padding:20px 16px;box-shadow:0 10px 28px rgba(109,61,242,.07);text-align:left}
 .trait-intro{margin:0 0 14px;font-size:14.5px;line-height:1.55;color:#3A3450}
 .trait-intro b{color:var(--p)}
@@ -793,36 +798,50 @@ offer(){const T=OFFER_TXT,O=OFFER,pct=Math.round((1-O.trialPrice/O.oldPrice)*100
   const traitMem=(CATS&&CATS.mem)||'Working Memory & Retention';
   const traitVis=(CATS&&CATS.vis)||'Spatial Reasoning & Mental Rotation';
   return `<div class="tophold"><div class="dbar2"><span class="clk"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6D3DF2" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="dtx">${T.exp}<b id="tm">15:00</b></span><button id="offbtn">${fill(T.off,{pct})}</button></div></div>
-  <div id="iq-reveal" class="iqr-anim iqr-drawn iqr-scan iqr-blur">
-    <div class="iqr-head">
-      <h2 class="iqr-title">${T.scale||'IQ Score'}</h2>
-      <p class="iqr-score"><span class="iqr-num iqr-score-num">78</span></p>
-      <span class="iqr-pill">Top <span class="iqr-num iqr-pill-num">9</span>%</span>
+  <div id="iq-barchart" class="iq-bc-card iq-bc-blur">
+    <div class="iq-bc-head">
+      <span class="iq-bc-title">${T.scale||"IQ Score"}</span>
+      <div class="iq-bc-score">
+        <span class="iqr-num iqr-score-num">78</span>
+      </div>
+      <div class="iq-bc-pill">
+        <span>${T.topPill||"Top"}</span>
+        <strong class="iqr-num iqr-pill-num">9</strong>%
+      </div>
     </div>
-    <svg class="iqr-chart" viewBox="0 -108 1140 500" role="img" aria-label="Bell curve of the IQ distribution. The score is hidden.">
-      <defs>
-        <linearGradient id="iqr-fill" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#6D3DF2" stop-opacity=".32"></stop>
-          <stop offset="100%" stop-color="#6D3DF2" stop-opacity=".02"></stop>
-        </linearGradient>
-        <filter id="iqr-soften" x="-30%" y="-30%" width="160%" height="160%">
-          <feGaussianBlur stdDeviation="6"></feGaussianBlur>
-        </filter>
-      </defs>
-      <path class="iqr-area" d="M30.0 317.7L42.0 315.5L54.0 312.9L66.0 310.0L78.0 306.7L90.0 303.0L102.0 298.8L114.0 294.1L126.0 288.9L138.0 283.1L150.0 276.8L162.0 269.8L174.0 262.3L186.0 254.2L198.0 245.5L210.0 236.2L222.0 226.3L234.0 215.9L246.0 205.0L258.0 193.7L270.0 182.0L282.0 170.1L294.0 157.9L306.0 145.6L318.0 133.3L330.0 121.2L342.0 109.3L354.0 97.7L366.0 86.6L378.0 76.1L390.0 66.3L402.0 57.4L414.0 49.4L426.0 42.4L438.0 36.6L450.0 32.0L462.0 28.7L474.0 26.7L486.0 26.0L498.0 26.7L510.0 28.7L522.0 32.0L534.0 36.6L546.0 42.4L558.0 49.4L570.0 57.4L582.0 66.3L594.0 76.1L606.0 86.6L618.0 97.7L630.0 109.3L642.0 121.2L654.0 133.3L666.0 145.6L678.0 157.9L690.0 170.1L702.0 182.0L714.0 193.7L726.0 205.0L738.0 215.9L750.0 226.3L762.0 236.2L774.0 245.5L786.0 254.2L798.0 262.3L810.0 269.8L822.0 276.8L834.0 283.1L846.0 288.9L858.0 294.1L870.0 298.8L882.0 303.0L894.0 306.7L906.0 310.0L918.0 312.9L930.0 315.5L942.0 317.7L954.0 319.6L966.0 321.3L978.0 322.7L990.0 324.0L1002.0 325.0L1014.0 325.9L1026.0 326.6L1038.0 327.2L1050.0 327.8L1062.0 328.2L1074.0 328.5L1086.0 328.8L1098.0 329.1L1110.0 329.3L1110.0 330 L30.0 330 Z" fill="url(#iqr-fill)"></path>
-      <path class="iqr-curve" d="M30.0 317.7L42.0 315.5L54.0 312.9L66.0 310.0L78.0 306.7L90.0 303.0L102.0 298.8L114.0 294.1L126.0 288.9L138.0 283.1L150.0 276.8L162.0 269.8L174.0 262.3L186.0 254.2L198.0 245.5L210.0 236.2L222.0 226.3L234.0 215.9L246.0 205.0L258.0 193.7L270.0 182.0L282.0 170.1L294.0 157.9L306.0 145.6L318.0 133.3L330.0 121.2L342.0 109.3L354.0 97.7L366.0 86.6L378.0 76.1L390.0 66.3L402.0 57.4L414.0 49.4L426.0 42.4L438.0 36.6L450.0 32.0L462.0 28.7L474.0 26.7L486.0 26.0L498.0 26.7L510.0 28.7L522.0 32.0L534.0 36.6L546.0 42.4L558.0 49.4L570.0 57.4L582.0 66.3L594.0 76.1L606.0 86.6L618.0 97.7L630.0 109.3L642.0 121.2L654.0 133.3L666.0 145.6L678.0 157.9L690.0 170.1L702.0 182.0L714.0 193.7L726.0 205.0L738.0 215.9L750.0 226.3L762.0 236.2L774.0 245.5L786.0 254.2L798.0 262.3L810.0 269.8L822.0 276.8L834.0 283.1L846.0 288.9L858.0 294.1L870.0 298.8L882.0 303.0L894.0 306.7L906.0 310.0L918.0 312.9L930.0 315.5L942.0 317.7L954.0 319.6L966.0 321.3L978.0 322.7L990.0 324.0L1002.0 325.0L1014.0 325.9L1026.0 326.6L1038.0 327.2L1050.0 327.8L1062.0 328.2L1074.0 328.5L1086.0 328.8L1098.0 329.1L1110.0 329.3L1110.0 330 L30.0 330 Z" fill="url(#iqr-fill)"></path>
-      <path class="iqr-curve" d="M30.0 317.7L42.0 315.5L54.0 312.9L66.0 310.0L78.0 306.7L90.0 303.0L102.0 298.8L114.0 294.1L126.0 288.9L138.0 283.1L150.0 276.8L162.0 269.8L174.0 262.3L186.0 254.2L198.0 245.5L210.0 236.2L222.0 226.3L234.0 215.9L246.0 205.0L258.0 193.7L270.0 182.0L282.0 170.1L294.0 157.9L306.0 145.6L318.0 133.3L330.0 121.2L342.0 109.3L354.0 97.7L366.0 86.6L378.0 76.1L390.0 66.3L402.0 57.4L414.0 49.4L426.0 42.4L438.0 36.6L450.0 32.0L462.0 28.7L474.0 26.7L486.0 26.0L498.0 26.7L510.0 28.7L522.0 32.0L534.0 36.6L546.0 42.4L558.0 49.4L570.0 57.4L582.0 66.3L594.0 76.1L606.0 86.6L618.0 97.7L630.0 109.3L642.0 121.2L654.0 133.3L666.0 145.6L678.0 157.9L690.0 170.1L702.0 182.0L714.0 193.7L726.0 205.0L738.0 215.9L750.0 226.3L762.0 236.2L774.0 245.5L786.0 254.2L798.0 262.3L810.0 269.8L822.0 276.8L834.0 283.1L846.0 288.9L858.0 294.1L870.0 298.8L882.0 303.0L894.0 306.7L906.0 310.0L918.0 312.9L930.0 315.5L942.0 317.7L954.0 319.6L966.0 321.3L978.0 322.7L990.0 324.0L1002.0 325.0L1014.0 325.9L1026.0 326.6L1038.0 327.2L1050.0 327.8L1062.0 328.2L1074.0 328.5L1086.0 328.8L1098.0 329.1L1110.0 329.3" fill="none" stroke="#6D3DF2" stroke-width="6" stroke-linecap="round"></path>
-      <g class="iqr-axis"><text x="126.0" y="376">70</text><text x="306.0" y="376">85</text><text x="486.0" y="376">100</text><text x="666.0" y="376">115</text><text x="846.0" y="376">130</text><text x="1026.0" y="376">145</text></g>
-      <g class="iqr-marker">
-        <line class="iqr-stem" x1="566" x2="566" y1="55" y2="330" stroke="#C5B5FB" stroke-width="3" stroke-dasharray="7 8" stroke-linecap="round"></line>
-        <g class="iqr-you" transform="translate(566,-33)">
-          <rect x="-48" y="-26" width="96" height="48" rx="14" fill="#17142B"></rect>
-          <text x="0" y="5" text-anchor="middle" fill="#fff" font-size="20" font-weight="700" font-family="Manrope,sans-serif">${T.you||'You'}</text>
-        </g>
-        <circle class="iqr-halo" cx="566" cy="55" r="18" fill="#fff" stroke="#DCD0FF" stroke-width="3"></circle>
-        <circle class="iqr-dot" cx="566" cy="55" r="9" fill="#17C3A2"></circle>
-      </g>
-    </svg>
+    <div class="iq-bc-graph">
+      <div class="iq-bc-col">
+        <div class="iq-bc-bar-wrap"><div class="iq-bc-bar" style="--h:30%"></div></div>
+        <span class="iq-bc-lbl">&lt; 85</span>
+        <span class="iq-bc-sublbl">${(T.names&&T.names[0])||"Low"}</span>
+      </div>
+      <div class="iq-bc-col">
+        <div class="iq-bc-bar-wrap"><div class="iq-bc-bar" style="--h:64%"></div></div>
+        <span class="iq-bc-lbl">85–99</span>
+        <span class="iq-bc-sublbl">${(T.names&&T.names[1])||T.avg||"Avg"}</span>
+      </div>
+      <div class="iq-bc-col">
+        <div class="iq-bc-bar-wrap"><div class="iq-bc-bar" style="--h:90%"></div></div>
+        <span class="iq-bc-lbl">100–114</span>
+        <span class="iq-bc-sublbl">${(T.names&&T.names[1])||T.avg||"Avg"}</span>
+      </div>
+      <div class="iq-bc-col is-you">
+        <div class="iq-bc-tag"><span>${T.you||"You"}</span><i></i></div>
+        <div class="iq-bc-bar-wrap">
+          <div class="iq-bc-bar" style="--h:82%">
+            <span class="you-bar-val iqr-num iqr-bar-num">124</span>
+          </div>
+        </div>
+        <span class="iq-bc-lbl">115–129</span>
+        <span class="iq-bc-sublbl">${(T.names&&T.names[3])||"High"}</span>
+      </div>
+      <div class="iq-bc-col">
+        <div class="iq-bc-bar-wrap"><div class="iq-bc-bar" style="--h:24%"></div></div>
+        <span class="iq-bc-lbl">130+</span>
+        <span class="iq-bc-sublbl">${(T.names&&T.names[4])||T.gen||"Genius"}</span>
+      </div>
+    </div>
+    <p class="iq-bc-caption">${T.legend||"% = share of population across IQ distribution brackets"}</p>
   </div>
   <div class="trait-card">
     <p class="trait-intro">${traitIntro}</p>
@@ -856,7 +875,6 @@ offer(){const T=OFFER_TXT,O=OFFER,pct=Math.round((1-O.trialPrice/O.oldPrice)*100
    ${MOCK?`<p class="mockb">${CT.mock}</p>`:''}
    <div class="coem"><b>${T.emailL}</b><span class="r" id="coem"></span></div>
    <p class="coerr" id="coErr" role="alert"></p>
-   <div class="ffsw-spacer" id="coWalletsSpacer"></div>
    <div id="coWallets"></div>
    <div class="coor" id="coOr">${T.orL}</div>
    <div class="cocard" id="cocard"><button type="button"><svg width="30" height="22" viewBox="0 0 30 22"><rect width="30" height="22" rx="4" fill="#6D3DF2"/><rect y="5" width="30" height="4" fill="#3E1FB5"/><rect x="4" y="14" width="10" height="3" rx="1.5" fill="#fff" opacity=".8"/></svg>${T.payCard}<i></i></button><div class="pmb"><div class="cform" id="coFields" aria-label="${CHROME.cardForm}"><div class="cf full" id="card-number"><span>${T.cn}</span><svg width="22" height="16" viewBox="0 0 22 16" fill="none" stroke="#B7B0CC" stroke-width="1.6"><rect x="1" y="1" width="20" height="14" rx="2.5"/><path d="M1 5.5h20"/></svg></div><div class="cf" id="card-expiry"><span>${T.ce}</span></div><div class="cf" id="card-cvc"><span>${T.cc}</span></div></div><div id="coPay"></div><p class="coerr" id="coFieldErr" role="alert"></p><button class="btn" id="coCardPay" type="button">${fill(T.cardPay,{tp:money(O.trialPrice)})}</button><p class="ssl">${T.ssl}</p></div></div>
@@ -872,7 +890,6 @@ offer(){const T=OFFER_TXT,O=OFFER,pct=Math.round((1-O.trialPrice/O.oldPrice)*100
   <h2 class="h2">${T.faqH}</h2>
   <div class="faq">${T.faq.map(([q,a])=>`<details><summary>${q}<i></i></summary><p>${a}</p></details>`).join('')}</div>
   <div class="fbar" id="fbar"><div><button class="btn" id="getnow3">${T.getnow}</button></div></div>
-  <div class="ffsw-bar" id="ffswBar"></div>
   <nav class="ft">${T.links.map((l,i)=>`<a href="${[LEGAL.terms,LEGAL.privacy,LEGAL.terms,LEGAL.refund][i]}" target="_blank" rel="noopener">${l}</a>`).join('')}</nav>
   <p class="legal">${LEGAL.company}<br>${LEGAL.address}<br><a href="mailto:${LEGAL.email}">${LEGAL.email}</a> · © ${new Date().getFullYear()}</p>
   <div class="offend" aria-hidden="true"></div>`},
@@ -1008,10 +1025,8 @@ function clearStripe(){
   if(stripeCheckout&&stripeCheckout.destroy){try{stripeCheckout.destroy()}catch(e){}}
   stripeCheckout=null;payMounted=false;handoffUrl='';redirectUrl='';
   cardFocusTracked=false;cardTypingTracked=false;cardCompleteTracked=false;
-  const w=app.querySelector('#coWallets'),p=app.querySelector('#coPay'),bar=app.querySelector('#ffswBar'),spacer=app.querySelector('#coWalletsSpacer');
-  if(w){w.classList.remove('on','floating-wallet');w.innerHTML='';}
-  if(spacer){spacer.classList.remove('is-on');spacer.style.height='';}
-  if(bar){bar.classList.remove('is-on');}
+  const w=app.querySelector('#coWallets'),p=app.querySelector('#coPay');
+  if(w){w.classList.remove('on');w.innerHTML='';}
   if(p){p.classList.remove('on');p.innerHTML='';}
   const coOr=app.querySelector('#coOr'),coFields=app.querySelector('#coFields');
   if(coOr)coOr.hidden=true;
@@ -1158,82 +1173,62 @@ function showCardFields(){
   requestAnimationFrame(()=>requestAnimationFrame(mountPay));
 }
 
-function initIqReveal(){
-  var root = document.getElementById('iq-reveal');
+function initIqBarChart(){
+  var root = document.getElementById('iq-barchart');
   if (!root) return;
+  var score = root.querySelector('.iqr-score-num');
+  var pill = root.querySelector('.iqr-pill-num');
+  var barNum = root.querySelector('.iqr-bar-num');
+  if (!score) return;
+
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    root.classList.remove('iqr-anim');
-    root.classList.add('iqr-blur', 'iqr-scan', 'iqr-drawn');
-    var sn = root.querySelector('.iqr-score-num'), pn = root.querySelector('.iqr-pill-num');
-    if (sn) sn.textContent = '126';
-    if (pn) pn.textContent = '9';
+    score.textContent = '124';
+    if (pill) pill.textContent = '9';
+    if (barNum) barNum.textContent = '124';
+    root.classList.add('iq-bc-blur');
     return;
   }
-  var stem = root.querySelector('.iqr-stem'),
-      you = root.querySelector('.iqr-you'),
-      halo = root.querySelector('.iqr-halo'),
-      dot = root.querySelector('.iqr-dot'),
-      score = root.querySelector('.iqr-score-num'),
-      pill = root.querySelector('.iqr-pill-num');
-  if (!stem || !score) return;
 
-  var MEAN = 100, SD = 15, IQ_MIN = 62, IQ_MAX = 152;
-  var X0 = 30, X1 = 1110, BASE = 330, PEAK = 26;
+  score.textContent = '72';
+  if (pill) pill.textContent = '82';
+  if (barNum) barNum.textContent = '72';
+  root.classList.remove('iq-bc-blur');
 
-  function px(iq) { return X0 + (iq - IQ_MIN) / (IQ_MAX - IQ_MIN) * (X1 - X0); }
-  function py(iq) { return BASE - (BASE - PEAK) * Math.exp(-0.5 * Math.pow((iq - MEAN) / SD, 2)); }
-  function cdf(iq) {
-    var z = (iq - MEAN) / (SD * Math.SQRT2), a = Math.abs(z);
-    var t = 1 / (1 + 0.3275911 * a);
-    var e = 1 - (((((1.061405429*t - 1.453152027)*t + 1.421413741)*t - 0.284496736)*t + 0.254829592)*t) * Math.exp(-a*a);
-    return 0.5 * (1 + (z >= 0 ? e : -e));
-  }
-
-  function place(iq, quiet) {
-    var onCurve = Math.max(IQ_MIN, Math.min(IQ_MAX, iq));
-    var X = px(onCurve), Y = py(onCurve);
-    stem.setAttribute('x1', X); stem.setAttribute('x2', X);
-    stem.setAttribute('y1', Y); stem.setAttribute('y2', BASE);
-    you.setAttribute('transform', 'translate(' + X + ',' + (Y - 88) + ')');
-    halo.setAttribute('cx', X); halo.setAttribute('cy', Y);
-    dot.setAttribute('cx', X); dot.setAttribute('cy', Y);
-    if (quiet) return;
-    score.textContent = Math.max(0, Math.round(iq));
-    pill.textContent = Math.max(1, 100 - Math.round(cdf(iq) * 100));
-  }
-
-  root.classList.remove('iqr-blur', 'iqr-scan', 'iqr-drawn');
-  root.classList.add('iqr-anim');
-  place(70);
-  requestAnimationFrame(function(){ root.classList.add('iqr-drawn'); });
-
-  var START = 500, RISE = 1800, FALL = 1400, TOP = 144, LOW = 76;
+  var START = 400, RISE = 1600, FALL = 1100, TOP = 142, LOW = 78, FINAL = 124;
   var ease = function(u){ return 1 - Math.pow(1 - u, 3); };
+  var t0 = performance.now();
+  var rafId;
 
-  setTimeout(function(){
-    root.classList.add('iqr-scan');
-    var t0 = performance.now();
-    var rafId;
-    function tick(now) {
-      if (!root.isConnected) return;
-      var ms = now - t0, s = ms / 1000;
-      var jitter = 2.4 * Math.sin(s * 6.1) + 1.4 * Math.sin(s * 9.7 + 1.2);
-
-      if (ms < RISE) {
-        place(70 + ease(ms / RISE) * (TOP - 70) + jitter * (ms / RISE));
-      } else if (ms < RISE + FALL) {
-        var u = (ms - RISE) / FALL;
-        place(TOP + (LOW - TOP) * ease(u) + jitter);
-      } else {
-        root.classList.add('iqr-blur');
-        var w = 0.5 * Math.sin(s * 0.95) + 0.3 * Math.sin(s * 1.53 + 1.9);
-        place(124 + w * 18 + jitter * 0.35, true);
-      }
+  function tick(now) {
+    if (!root.isConnected) return;
+    var ms = now - t0 - START;
+    if (ms < 0) {
       rafId = requestAnimationFrame(tick);
+      return;
     }
-    rafId = requestAnimationFrame(tick);
-    timers.push({c: function(){ cancelAnimationFrame(rafId); }});
-  }, START);
+    if (ms < RISE) {
+      var val = Math.round(72 + ease(ms / RISE) * (TOP - 72));
+      score.textContent = String(val);
+      if (barNum) barNum.textContent = String(val);
+      if (pill) pill.textContent = String(Math.max(1, Math.round(100 - (val - 70) * 1.25)));
+      rafId = requestAnimationFrame(tick);
+    } else if (ms < RISE + FALL) {
+      var u = (ms - RISE) / FALL;
+      var val2 = Math.round(TOP + (LOW - TOP) * ease(u));
+      score.textContent = String(val2);
+      if (barNum) barNum.textContent = String(val2);
+      if (pill) pill.textContent = String(Math.max(1, Math.round(100 - (val2 - 70) * 1.25)));
+      rafId = requestAnimationFrame(tick);
+    } else {
+      score.textContent = String(FINAL);
+      if (barNum) barNum.textContent = String(FINAL);
+      if (pill) pill.textContent = '9';
+      root.classList.add('iq-bc-blur');
+    }
+  }
+
+  rafId = requestAnimationFrame(tick);
+  timers.push({ c: function(){ cancelAnimationFrame(rafId); } });
 }
 
 function initTicker(){
@@ -1466,7 +1461,7 @@ function bind(s){
     drawCoEm();
     ensureSession();
     mountWallets();
-    initIqReveal();
+    initIqBarChart();
     initTicker();
     updateFloatingWallet();
     window.addEventListener('scroll', updateFloatingWallet, { passive: true });
