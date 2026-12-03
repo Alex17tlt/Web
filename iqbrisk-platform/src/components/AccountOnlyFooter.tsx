@@ -25,6 +25,18 @@ type IdentifiedUser = {
 let identifiedUserId: string | null = null;
 
 export function PostHogIdentity({ user }: { user: IdentifiedUser | null }) {
+  const pathname = usePathname();
+
+  useEffect(() => {
+    if (pathname?.startsWith("/funnel")) {
+      try {
+        if (typeof posthog.stopSessionRecording === "function") {
+          posthog.stopSessionRecording();
+        }
+      } catch {}
+    }
+  }, [pathname]);
+
   useEffect(() => {
     if (!user || identifiedUserId === user.id) return;
 

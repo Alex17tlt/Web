@@ -1232,7 +1232,9 @@ export function payFailuresReport(
     if (!PAY_SUBMIT_STEPS.some((step) => steps.has(step))) continue; // not a pay-clicker
     if (paidTrial(steps)) continue; // paid — this panel is about the failures
 
-    let { id, codes } = classifyPayOutcome(steps);
+    const outcome = classifyPayOutcome(steps);
+    let id = outcome.id;
+    const codes = outcome.codes;
     const submitAt = trail.find((t) => (PAY_SUBMIT_STEPS as string[]).includes(t.step))?.at;
     let code = codes.length ? outcomeCodeLabel(codes[0]) : null;
 
