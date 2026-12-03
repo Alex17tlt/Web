@@ -812,33 +812,26 @@ offer(){const T=OFFER_TXT,O=OFFER,pct=Math.round((1-O.trialPrice/O.oldPrice)*100
     <div class="iq-bc-graph">
       <div class="iq-bc-col">
         <div class="iq-bc-bar-wrap"><div class="iq-bc-bar" style="--h:30%"></div></div>
-        <span class="iq-bc-lbl">&lt; 85</span>
-        <span class="iq-bc-sublbl">${(T.names&&T.names[0])||"Low"}</span>
+        <span class="iq-bc-lbl">${(T.names&&T.names[0])||"Low"}</span>
       </div>
       <div class="iq-bc-col">
         <div class="iq-bc-bar-wrap"><div class="iq-bc-bar" style="--h:64%"></div></div>
-        <span class="iq-bc-lbl">85–99</span>
-        <span class="iq-bc-sublbl">${(T.names&&T.names[1])||T.avg||"Avg"}</span>
+        <span class="iq-bc-lbl">${(T.names&&T.names[1])||T.avg||"Avg"}</span>
       </div>
       <div class="iq-bc-col">
         <div class="iq-bc-bar-wrap"><div class="iq-bc-bar" style="--h:90%"></div></div>
-        <span class="iq-bc-lbl">100–114</span>
-        <span class="iq-bc-sublbl">${(T.names&&T.names[1])||T.avg||"Avg"}</span>
+        <span class="iq-bc-lbl">${(T.names&&T.names[1])||T.avg||"Avg"}</span>
       </div>
       <div class="iq-bc-col is-you">
         <div class="iq-bc-tag"><span>${T.you||"You"}</span><i></i></div>
         <div class="iq-bc-bar-wrap">
-          <div class="iq-bc-bar" style="--h:82%">
-            <span class="you-bar-val iqr-num iqr-bar-num">124</span>
-          </div>
+          <div class="iq-bc-bar" style="--h:82%"></div>
         </div>
-        <span class="iq-bc-lbl">115–129</span>
-        <span class="iq-bc-sublbl">${(T.names&&T.names[3])||"High"}</span>
+        <span class="iq-bc-lbl">${(T.names&&T.names[3])||"High"}</span>
       </div>
       <div class="iq-bc-col">
         <div class="iq-bc-bar-wrap"><div class="iq-bc-bar" style="--h:24%"></div></div>
-        <span class="iq-bc-lbl">130+</span>
-        <span class="iq-bc-sublbl">${(T.names&&T.names[4])||T.gen||"Genius"}</span>
+        <span class="iq-bc-lbl">${(T.names&&T.names[4])||T.gen||"Genius"}</span>
       </div>
     </div>
     <p class="iq-bc-caption">${T.legend||"% = share of population across IQ distribution brackets"}</p>
