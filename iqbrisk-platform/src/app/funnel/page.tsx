@@ -77,7 +77,7 @@ function StepRows({ rows, showDrop = true }: { rows: FunnelRow[]; showDrop?: boo
 function CheckoutForm({ report }: { report: CheckoutFormReport }) {
   const maxBucketCount = Math.max(1, ...report.buckets.map((b) => b.people));
   return (
-    <div className="card p-6">
+    <div className="card p-4 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-4">
         <div>
           <h2 className="text-lg font-extrabold text-ink">Checkout Form Dwell Time</h2>
@@ -276,18 +276,20 @@ function PayFailuresPanel({ failures, clicked }: { failures: FailuresReport; cli
                   {OUTCOME_LABELS[row.outcome] ?? row.outcome}
                 </span>
                 {row.code && <span className="font-semibold text-ink">{row.code}</span>}
-                <details className="ml-auto">
+                <details className="w-full sm:w-auto sm:ml-auto pt-1 sm:pt-0">
                   <summary className="cursor-pointer select-none text-[11px] font-bold uppercase tracking-wider text-muted hover:text-ink">
                     {row.steps.length} pay steps
                   </summary>
                   <ol className="mt-2.5 space-y-2 border-t border-line/40 pt-2.5">
                     {row.steps.map((s, i) => (
-                      <li key={`${s.step}-${i}`} className="flex items-center gap-3">
-                        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-brand/10 text-[11px] font-black text-brand">
+                      <li key={`${s.step}-${i}`} className="flex items-center gap-2 sm:gap-3">
+                        <span className="flex h-5 w-5 sm:h-6 sm:w-6 shrink-0 items-center justify-center rounded-lg bg-brand/10 text-[10px] sm:text-[11px] font-black text-brand">
                           {i + 1}
                         </span>
-                        <span className="font-mono text-[13px] font-semibold text-ink">{s.step}</span>
-                        <span className="ml-auto text-[11px] tabular-nums text-muted">{utcTime(s.at).slice(11)}</span>
+                        <span className="font-mono text-xs sm:text-[13px] font-semibold text-ink min-w-0 truncate sm:overflow-visible" title={s.step}>
+                          {s.step}
+                        </span>
+                        <span className="ml-auto text-[10px] sm:text-[11px] tabular-nums text-muted shrink-0">{utcTime(s.at).slice(11)}</span>
                       </li>
                     ))}
                   </ol>
@@ -348,7 +350,7 @@ function CardCheckoutDiagnostics({
   ];
 
   return (
-    <div className="card p-6 space-y-6">
+    <div className="card p-4 sm:p-6 space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-line pb-4">
         <div>
           <div className="flex flex-wrap items-center gap-2">
@@ -790,7 +792,7 @@ function AnalyticsHeader({
     `rounded-lg px-3 py-1.5 transition ${active ? "bg-brand text-white font-extrabold" : "bg-surface-2 text-muted hover:text-ink"}`;
 
   return (
-    <div className="card p-6 space-y-5">
+    <div className="card p-4 sm:p-6 space-y-5">
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div>
           <div className="flex flex-wrap items-center gap-2">
@@ -911,7 +913,7 @@ export default async function FunnelPage({
   if (section === "revenue") {
     const revenue = revenueReport(since, until, selectedFlowId);
     return (
-      <main className="mx-auto max-w-6xl px-4 py-8 md:px-8 space-y-8">
+      <main className="mx-auto max-w-6xl px-3 sm:px-6 md:px-8 py-6 sm:py-8 space-y-6 sm:space-y-8 overflow-x-hidden">
         {header}
         <RevenueSection report={revenue} />
       </main>
@@ -960,7 +962,7 @@ export default async function FunnelPage({
   ];
 
   return (
-    <main className="mx-auto max-w-6xl px-4 py-8 md:px-8 space-y-8">
+    <main className="mx-auto max-w-6xl px-3 sm:px-6 md:px-8 py-6 sm:py-8 space-y-6 sm:space-y-8 overflow-x-hidden">
       {header}
 
       {/* Executive KPI Summary Cards */}

@@ -125,7 +125,7 @@ export function DateRangeFilter({
       {showCustom && (
         <form
           onSubmit={handleCustomSubmit}
-          className="flex flex-wrap items-center gap-3 rounded-2xl border border-line bg-surface p-3.5 shadow-soft transition-all"
+          className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 rounded-2xl border border-line bg-surface p-3 sm:p-3.5 shadow-soft transition-all"
         >
           <div className="flex items-center gap-2 text-xs font-semibold text-muted">
             <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-brand/10 text-brand">
@@ -141,55 +141,57 @@ export function DateRangeFilter({
             <span>Select Range:</span>
           </div>
 
-          <div className="flex items-center gap-2">
-            <div className="relative flex items-center">
+          <div className="flex flex-col min-[440px]:flex-row min-[440px]:items-center gap-2 w-full sm:w-auto">
+            <div className="relative flex items-center min-w-0 w-full sm:w-auto">
               <span className="pointer-events-none absolute left-3 text-muted text-xs font-medium">From</span>
               <input
                 type="date"
                 value={fromInput}
                 onChange={(e) => setFromInput(e.target.value)}
                 required
-                className="rounded-xl border border-line bg-surface-2 pl-12 pr-3 py-1.5 text-xs font-semibold text-ink shadow-inner transition focus:border-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/20 cursor-pointer"
+                className="w-full sm:w-auto min-w-0 rounded-xl border border-line bg-surface-2 pl-12 pr-2.5 py-1.5 text-xs font-semibold text-ink shadow-inner transition focus:border-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/20 cursor-pointer"
                 aria-label="Start date"
               />
             </div>
 
-            <span className="text-muted font-bold">→</span>
+            <span className="text-muted font-bold text-center hidden min-[440px]:inline sm:inline">→</span>
 
-            <div className="relative flex items-center">
+            <div className="relative flex items-center min-w-0 w-full sm:w-auto">
               <span className="pointer-events-none absolute left-3 text-muted text-xs font-medium">To</span>
               <input
                 type="date"
                 value={toInput}
                 onChange={(e) => setToInput(e.target.value)}
                 required
-                className="rounded-xl border border-line bg-surface-2 pl-8 pr-3 py-1.5 text-xs font-semibold text-ink shadow-inner transition focus:border-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/20 cursor-pointer"
+                className="w-full sm:w-auto min-w-0 rounded-xl border border-line bg-surface-2 pl-9 pr-2.5 py-1.5 text-xs font-semibold text-ink shadow-inner transition focus:border-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/20 cursor-pointer"
                 aria-label="End date"
               />
             </div>
           </div>
 
-          <button type="submit" className="btn btn-primary btn-sm px-4 text-xs font-bold">
+          <button type="submit" className="btn btn-primary btn-sm px-4 py-2 sm:py-1.5 text-xs font-bold w-full sm:w-auto">
             Apply
           </button>
 
           {/* Quick inline shortcut chips */}
-          <div className="flex items-center gap-1.5 text-[11px] text-muted border-l border-line pl-3">
+          <div className="flex items-center gap-1.5 text-[11px] text-muted border-t sm:border-t-0 sm:border-l border-line pt-2.5 sm:pt-0 sm:pl-3 w-full sm:w-auto justify-between sm:justify-start">
             <span className="text-muted-2">Quick:</span>
-            <button
-              type="button"
-              onClick={() => handleQuickSet(todayKey, todayKey)}
-              className="rounded-lg px-2 py-1 bg-surface-2 hover:bg-surface-3 hover:text-ink transition font-medium"
-            >
-              Today
-            </button>
-            <button
-              type="button"
-              onClick={() => handleQuickSet(yesterdayKey, yesterdayKey)}
-              className="rounded-lg px-2 py-1 bg-surface-2 hover:bg-surface-3 hover:text-ink transition font-medium"
-            >
-              Yesterday
-            </button>
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => handleQuickSet(todayKey, todayKey)}
+                className="rounded-lg px-2.5 py-1 bg-surface-2 hover:bg-surface-3 hover:text-ink transition font-medium"
+              >
+                Today
+              </button>
+              <button
+                type="button"
+                onClick={() => handleQuickSet(yesterdayKey, yesterdayKey)}
+                className="rounded-lg px-2.5 py-1 bg-surface-2 hover:bg-surface-3 hover:text-ink transition font-medium"
+              >
+                Yesterday
+              </button>
+            </div>
           </div>
         </form>
       )}
