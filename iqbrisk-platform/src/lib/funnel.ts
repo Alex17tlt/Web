@@ -753,6 +753,29 @@ const DECLINE_LABELS: Record<string, string> = {
   test_mode_decline: "Test mode card decline",
 };
 
+/** Generic Stripe error codes that surface on the pay-confirm path (err_* steps). */
+const ERR_LABELS: Record<string, string> = {
+  api_connection_error: "Stripe network connection error",
+  api_error: "Stripe API error",
+  rate_limit_error: "Stripe rate limit hit",
+  invalid_request_error: "Invalid request to Stripe",
+  webhook_signature_verification_failed: "Webhook signature mismatch",
+  idempotency_error: "Duplicate payment request",
+  charge_already_captured: "Charge already captured",
+  card_declined: "Card declined by issuing bank",
+  expired_card: "Card expired",
+  incorrect_cvc: "Incorrect CVC security code",
+  incorrect_number: "Incorrect card number",
+  incorrect_zip: "Incorrect ZIP / postal code",
+  payment_intent_authentication_failure: "3D Secure verification failed",
+  processing_error: "Temporary bank processing error",
+};
+
+/** Humanizes dec_/val_/err_ codes in one place. */
+function outcomeCodeLabel(code: string): string {
+  return ERR_LABELS[code] ?? DECLINE_LABELS[code] ?? VALIDATION_LABELS[code] ?? humanizeCode(code, "");
+}
+
 function humanizeCode(code: string, prefix: string): string {
   const raw = code.startsWith(prefix) ? code.slice(prefix.length) : code;
   return raw
@@ -1043,7 +1066,9 @@ export function classifyPayOutcome(steps: Set<string>): PayOutcomeClass {
   }
   if (steps.has("pay_confirm_success") || steps.has("handoff_pending")) return { id: "unsettled", codes: [] };
   if ([...steps].some((s) => ["pay_card_error", "pay_card_loaderror", "pay_confirm_loaderror", "pay_confirm_unknown", "pay_confirm_exception"].includes(s))) {
-    return { id: "error", codes: [] };
+    const codes: string[] = [];
+    for (const s of steps) if (s.startsWith("err_")) codes.push(s.slice(4));
+    return { id: "error", codes };
   }
   if (THREE_DS_STEPS.some((s) => steps.has(s))) return { id: "threeds", codes: [] };
   return { id: "nosignal", codes: [] };
@@ -1076,7 +1101,7 @@ export function payOutcomeReport(since: Date | null, until: Date | null = null, 
       label: PAY_OUTCOME_LABELS[id],
       people,
       rate: shareOf(people, clicked),
-      topCode: top ? (DECLINE_LABELS[top[0]] ?? VALIDATION_LABELS[top[0]] ?? humanizeCode(top[0], "")) : null,
+      topCode: top ? outcomeCodeLabel(top[0]) : null,
     };
   });
 
@@ -1106,6 +1131,22 @@ export type PayFailuresReport = { rows: PayFailureRow[]; total: number; shown: n
 export type FailuresReport = PayFailuresReport;
 
 const PAY_FAILURE_TRAIL_CAP = 15;
+
+/** Steps worth showing in the autopsy trail: the checkout/payment lifecycle, not quiz answers (q01…, mword, lk1, …). */
+function isTrailStep(step: string): boolean {
+  return (
+    step.startsWith("pay_") ||
+    step.startsWith("dec_") ||
+    step.startsWith("val_") ||
+    step.startsWith("err_") ||
+    step.startsWith("trial") ||
+    step === "checkout" ||
+    step === "checkout_expired" ||
+    step === "handoff_pending" ||
+    step === "upsell" ||
+    step === "upsell_declined"
+  );
+}
 
 /** How the visitor tried to pay, inferred from which submit/click steps the session has. */
 function payMethod(steps: Set<string>): PayFailureRow["method"] {
@@ -1151,7 +1192,7 @@ export function payFailuresReport(
 
     const { id, codes } = classifyPayOutcome(steps);
     const submitAt = trail.find((t) => (PAY_SUBMIT_STEPS as string[]).includes(t.step))?.at;
-    const code = codes.length ? (DECLINE_LABELS[codes[0]] ?? VALIDATION_LABELS[codes[0]] ?? humanizeCode(codes[0], "")) : null;
+    const code = codes.length ? outcomeCodeLabel(codes[0]) : null;
 
     failures.push({
       sessionId,
@@ -1159,7 +1200,10 @@ export function payFailuresReport(
       method: payMethod(steps),
       outcome: id,
       code,
-      steps: [...trail].sort((a, b) => a.at.getTime() - b.at.getTime()).slice(0, PAY_FAILURE_TRAIL_CAP),
+      steps: [...trail]
+        .filter((t) => isTrailStep(t.step))
+        .sort((a, b) => a.at.getTime() - b.at.getTime())
+        .slice(0, PAY_FAILURE_TRAIL_CAP),
     });
   }
 

@@ -925,6 +925,7 @@ function refusedPay(err){
   return type==='card_error';
 }
 
+function errCode(x){let code='';const walk=o=>{if(!o||typeof o!=='object')return;if(!code&&typeof o.code==='string')code=o.code;if(o.error&&o.error!==o)walk(o.error)};if(x&&typeof x!=='string')walk(x);return code.toLowerCase().replace(/[^a-z0-9_]/g,'_').slice(0,30)}
 function reachDecline(expressEvent,err){
   reach('pay_declined');
   try{
@@ -994,6 +995,8 @@ function notePayResult(expressEvent,err){
     if(c)reach('val_'+c);
   } else {
     reach('pay_card_error');
+    const c=errCode(err);
+    if(c)reach('err_'+c);
   }
   showPayError('confirm',err);
 }
@@ -1062,7 +1065,7 @@ async function confirmPay(expressEvent){
     if(!expressEvent)await payReady;
     const loaded=await stripeCheckout.loadActions();
     const cardLabel=cardBtn?(cardBtn.dataset.label||CT.cardPay||'Pay'):'Pay';
-    if(!loaded||loaded.type==='error'){reach('pay_confirm_loaderror');paying=false;if(cardBtn){cardBtn.disabled=false;cardBtn.textContent=cardLabel;}showPayError('load',(loaded&&loaded.error)||loaded);return;}
+    if(!loaded||loaded.type==='error'){reach('pay_confirm_loaderror');const lc=errCode((loaded&&loaded.error)||loaded);if(lc)reach('err_'+lc);paying=false;if(cardBtn){cardBtn.disabled=false;cardBtn.textContent=cardLabel;}showPayError('load',(loaded&&loaded.error)||loaded);return;}
     const actions=loaded.actions&&typeof loaded.actions.confirm==='function'?loaded.actions:(typeof loaded.confirm==='function'?loaded:null);
     if(!actions){reach('pay_confirm_loaderror');paying=false;if(cardBtn){cardBtn.disabled=false;cardBtn.textContent=cardLabel;}showPayError('load',loaded);return;}
     const session=typeof actions.getSession==='function'?actions.getSession():null;
@@ -1075,6 +1078,7 @@ async function confirmPay(expressEvent){
     paying=false;if(cardBtn){cardBtn.disabled=false;cardBtn.textContent=cardLabel;}notePayResult(expressEvent,result||'empty result');
   }catch(e){
     reach('pay_confirm_exception');
+    const ec=errCode(e);if(ec)reach('err_'+ec);
     paying=false;const cardLabel=cardBtn?(cardBtn.dataset.label||CT.cardPay||'Pay'):'Pay';if(cardBtn){cardBtn.disabled=false;cardBtn.textContent=cardLabel;}notePayResult(expressEvent,e);
   }
 }
