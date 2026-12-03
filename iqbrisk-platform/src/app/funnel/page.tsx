@@ -26,10 +26,13 @@ import { getQuizFlows, AFTER_QUIZ_STEPS } from "@/lib/quiz-flows";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { DateRangeFilter } from "./DateRangeFilter";
 
-/** Share of the comparison step. Sub-1% stays visible instead of rounding to 0%. */
-function continuedLabel(value: number | null | undefined) {
+/** Share of the comparison step. Sub-1% shows exact decimals (0.4%, 0.09%) instead of rounding away. */
+function continuedLabel(value: number | undefined | null) {
   if (value === null || value === undefined) return "—";
-  if (value > 0 && value < 0.5) return "<1%";
+  if (value > 0 && value < 1) {
+    const rounded = Math.round(value * 100) / 100;
+    return rounded > 0 ? `${rounded}%` : "<0.01%";
+  }
   return `${Math.round(value)}%`;
 }
 
@@ -217,6 +220,15 @@ function PayOutcomePanel({ report }: { report: PayOutcomeReport }) {
 
 const METHOD_LABELS: Record<string, string> = { card: "Card", apple: "Apple Pay", google: "Google Pay", wallet: "Wallet" };
 
+const OUTCOME_LABELS: Record<string, string> = {
+  declined: "Declined",
+  blocked: "Form block",
+  unsettled: "Never settled",
+  error: "Payment error",
+  threeds: "3DS abandoned",
+  nosignal: "No signal",
+};
+
 const utcTime = (d: Date) => d.toISOString().slice(0, 19).replace("T", " ");
 
 /** One row per visitor who pressed Pay and never paid: what they used, what broke, and the full step trail. */
@@ -256,12 +268,12 @@ function PayFailuresPanel({ failures, clicked }: { failures: FailuresReport; cli
               </span>
               <span className="font-medium text-muted">{METHOD_LABELS[row.method] ?? row.method}</span>
               <span className={`rounded px-1.5 py-0.5 text-[10px] font-bold ${OUTCOME_BADGE_COLORS[row.outcome] ?? "bg-surface-3 text-muted"}`}>
-                {row.outcome}
+                {OUTCOME_LABELS[row.outcome] ?? row.outcome}
               </span>
-              {row.code && <span className="font-medium text-ink">{row.code}</span>}
+              {row.code && <span className="font-semibold text-ink">{row.code}</span>}
               <details className="ml-auto">
                 <summary className="cursor-pointer select-none text-[10px] font-bold uppercase tracking-wider text-muted hover:text-ink">
-                  {row.steps.length} steps
+                  {row.steps.length} pay steps
                 </summary>
                 <ol className="mt-2 space-y-1 border-t border-line/40 pt-2 font-mono text-[10px] leading-relaxed text-muted">
                   {row.steps.map((s, i) => (
