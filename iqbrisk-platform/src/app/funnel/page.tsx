@@ -26,14 +26,11 @@ import { getQuizFlows, AFTER_QUIZ_STEPS } from "@/lib/quiz-flows";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { DateRangeFilter } from "./DateRangeFilter";
 
-/** Share of the comparison step. Sub-1% shows exact decimals (0.4%, 0.09%) instead of rounding away. */
-function continuedLabel(value: number | undefined | null) {
+/** Share of the comparison step. Always shows two decimals (47.32%, 0.4%, 0.09%). */
+function continuedLabel(value: number | null | undefined) {
   if (value === null || value === undefined) return "—";
-  if (value > 0 && value < 1) {
-    const rounded = Math.round(value * 100) / 100;
-    return rounded > 0 ? `${rounded}%` : "<0.01%";
-  }
-  return `${Math.round(value)}%`;
+  if (value > 0 && value < 0.005) return "<0.01%";
+  return `${(Math.round(value * 100) / 100).toFixed(2)}%`;
 }
 
 function StepRows({ rows, showDrop = true }: { rows: FunnelRow[]; showDrop?: boolean }) {
