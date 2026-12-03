@@ -240,57 +240,70 @@ function PayFailuresPanel({ failures, clicked }: { failures: FailuresReport; cli
   }
 
   return (
-    <div className="rounded-2xl border border-line bg-surface-2/20 p-5">
-      <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-line pb-3">
-        <div>
-          <span className="eyebrow text-rose-600">Failure Autopsy</span>
-          <h3 className="mt-1 text-sm font-extrabold text-ink">Who pressed Pay and did not pay</h3>
-          <p className="mt-0.5 text-xs text-muted">
-            Every non-paying pay-clicker with method, outcome and the exact error trail, newest first.
-          </p>
+    <details className="group rounded-2xl border border-line bg-surface-2/20">
+      <summary className="flex cursor-pointer select-none flex-wrap items-baseline justify-between gap-3 p-5 transition hover:bg-surface-2/40">
+        <div className="flex items-center gap-2.5">
+          <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-surface-2 text-muted transition-transform group-open:rotate-90">
+            <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
+            </svg>
+          </div>
+          <div>
+            <span className="eyebrow text-rose-600">Failure Autopsy</span>
+            <h3 className="mt-1 text-sm font-extrabold text-ink">Who pressed Pay and did not pay</h3>
+            <p className="mt-0.5 text-xs text-muted">
+              Every non-paying pay-clicker with method, outcome and the exact error trail, newest first.
+            </p>
+          </div>
         </div>
         <div className="text-right">
           <div className="text-3xl font-black tracking-tight text-rose-600 tabular-nums">{failures.total.toLocaleString()}</div>
           <div className="text-[10px] font-bold uppercase tracking-wider text-muted-2">failed pay attempts</div>
         </div>
-      </div>
+      </summary>
 
-      <div className="mt-3 space-y-2">
-        {failures.rows.map((row) => (
-          <div key={row.sessionId} className="rounded-xl border border-line/60 bg-surface-2/30 p-3">
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs">
-              <span className="font-bold tabular-nums text-ink">{utcTime(row.clickedAt)}</span>
-              <span className="rounded bg-surface-3 px-1.5 py-0.5 font-mono text-[10px] text-muted" title={row.sessionId}>
-                …{row.sessionId.slice(-8)}
-              </span>
-              <span className="font-medium text-muted">{METHOD_LABELS[row.method] ?? row.method}</span>
-              <span className={`rounded px-1.5 py-0.5 text-[10px] font-bold ${OUTCOME_BADGE_COLORS[row.outcome] ?? "bg-surface-3 text-muted"}`}>
-                {OUTCOME_LABELS[row.outcome] ?? row.outcome}
-              </span>
-              {row.code && <span className="font-semibold text-ink">{row.code}</span>}
-              <details className="ml-auto">
-                <summary className="cursor-pointer select-none text-[10px] font-bold uppercase tracking-wider text-muted hover:text-ink">
-                  {row.steps.length} pay steps
-                </summary>
-                <ol className="mt-2 space-y-1 border-t border-line/40 pt-2 font-mono text-[10px] leading-relaxed text-muted">
-                  {row.steps.map((s, i) => (
-                    <li key={`${s.step}-${i}`}>
-                      <span className="text-ink/70">{s.step}</span> <span className="text-muted-2">@ {utcTime(s.at).slice(11)}</span>
-                    </li>
-                  ))}
-                </ol>
-              </details>
+      <div className="border-t border-line p-5 pt-3">
+        <div className="space-y-2">
+          {failures.rows.map((row) => (
+            <div key={row.sessionId} className="rounded-xl border border-line/60 bg-surface-2/30 p-3">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs">
+                <span className="font-bold tabular-nums text-ink">{utcTime(row.clickedAt)}</span>
+                <span className="rounded bg-surface-3 px-1.5 py-0.5 font-mono text-[10px] text-muted" title={row.sessionId}>
+                  …{row.sessionId.slice(-8)}
+                </span>
+                <span className="font-medium text-muted">{METHOD_LABELS[row.method] ?? row.method}</span>
+                <span className={`rounded px-1.5 py-0.5 text-[10px] font-bold ${OUTCOME_BADGE_COLORS[row.outcome] ?? "bg-surface-3 text-muted"}`}>
+                  {OUTCOME_LABELS[row.outcome] ?? row.outcome}
+                </span>
+                {row.code && <span className="font-semibold text-ink">{row.code}</span>}
+                <details className="ml-auto">
+                  <summary className="cursor-pointer select-none text-[11px] font-bold uppercase tracking-wider text-muted hover:text-ink">
+                    {row.steps.length} pay steps
+                  </summary>
+                  <ol className="mt-2.5 space-y-2 border-t border-line/40 pt-2.5">
+                    {row.steps.map((s, i) => (
+                      <li key={`${s.step}-${i}`} className="flex items-center gap-3">
+                        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-brand/10 text-[11px] font-black text-brand">
+                          {i + 1}
+                        </span>
+                        <span className="font-mono text-[13px] font-semibold text-ink">{s.step}</span>
+                        <span className="ml-auto text-[11px] tabular-nums text-muted">{utcTime(s.at).slice(11)}</span>
+                      </li>
+                    ))}
+                  </ol>
+                </details>
+              </div>
             </div>
-          </div>
-        ))}
-      </div>
+          ))}
+        </div>
 
-      {failures.shown < failures.total && (
-        <p className="mt-3 border-t border-line pt-3 text-[11px] text-muted">
-          Showing {failures.shown} of {failures.total} non-paid pay-clickers (most recent first).
-        </p>
-      )}
-    </div>
+        {failures.shown < failures.total && (
+          <p className="mt-3 border-t border-line pt-3 text-[11px] text-muted">
+            Showing {failures.shown} of {failures.total} non-paid pay-clickers (most recent first).
+          </p>
+        )}
+      </div>
+    </details>
   );
 }
 
