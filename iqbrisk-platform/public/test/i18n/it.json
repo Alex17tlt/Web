@@ -25,8 +25,8 @@
     "btn": "Continua"
   },
   "email": {
-    "title": "Inserisci la tua email per ricevere i <em>risultati del QI</em>",
-    "sub": "Ti invieremo lì il rapporto e il piano personale",
+    "title": "Dove dovremmo inviare il tuo <em>Certificato del QI</em>?",
+    "sub": "Inserisci la tua email per sbloccare l'analisi completa del tuo QI e il tuo profilo cognitivo personale.",
     "privacy": "Rispettiamo la tua privacy e non condividiamo mai la tua email. Leggi la <a href=\"{privacy}\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--p)\">Informativa sulla privacy</a>.",
     "btn": "Vedi i miei risultati"
   },
@@ -106,7 +106,11 @@
     "q01": {
       "title": "Quale quadrato è <em>più scuro</em>?",
       "sub": "Osserva bene prima di rispondere",
-      "options": { "a": "Sinistra", "b": "Destra", "c": "Uguale" }
+      "options": {
+        "a": "Sinistra",
+        "b": "Destra",
+        "c": "Uguale"
+      }
     },
     "q02": {
       "title": "Quanti <em>triangoli</em> trovi?",

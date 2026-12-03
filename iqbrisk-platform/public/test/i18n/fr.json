@@ -25,8 +25,8 @@
     "btn": "Continuer"
   },
   "email": {
-    "title": "Saisissez votre e-mail pour recevoir vos <em>résultats de QI</em>",
-    "sub": "Nous y enverrons votre rapport et votre plan personnel",
+    "title": "Où devons-nous envoyer votre <em>Certificat de QI</em> ?",
+    "sub": "Saisissez votre e-mail pour débloquer votre analyse complète de QI et votre profil cognitif personnel.",
     "privacy": "Nous respectons votre vie privée et ne partageons jamais votre e-mail. Consultez notre <a href=\"{privacy}\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--p)\">Politique de confidentialité</a>.",
     "btn": "Voir mes résultats"
   },
@@ -106,7 +106,11 @@
     "q01": {
       "title": "Quel carré est <em>plus foncé</em> ?",
       "sub": "Regardez bien avant de répondre",
-      "options": { "a": "Gauche", "b": "Droite", "c": "Pareil" }
+      "options": {
+        "a": "Gauche",
+        "b": "Droite",
+        "c": "Pareil"
+      }
     },
     "q02": {
       "title": "Combien de <em>triangles</em> trouvez-vous ?",

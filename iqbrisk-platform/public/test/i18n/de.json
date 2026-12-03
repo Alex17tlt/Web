@@ -25,8 +25,8 @@
     "btn": "Weiter"
   },
   "email": {
-    "title": "Gib deine E-Mail ein, um deine <em>IQ-Ergebnisse</em> zu erhalten",
-    "sub": "Wir senden deinen Bericht und deinen persönlichen Plan dorthin",
+    "title": "Wohin sollen wir dein <em>IQ-Zertifikat</em> senden?",
+    "sub": "Gib deine E-Mail ein, um deine vollständige IQ-Analyse und dein persönliches kognitives Profil freizuschalten.",
     "privacy": "Wir respektieren deine Privatsphäre und geben deine E-Mail nie weiter. Lies unsere <a href=\"{privacy}\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--p)\">Datenschutzerklärung</a>.",
     "btn": "Meine Ergebnisse ansehen"
   },
@@ -106,7 +106,11 @@
     "q01": {
       "title": "Welches Quadrat ist <em>dunkler</em>?",
       "sub": "Schau genau hin, bevor du antwortest",
-      "options": { "a": "Links", "b": "Rechts", "c": "Gleich" }
+      "options": {
+        "a": "Links",
+        "b": "Rechts",
+        "c": "Gleich"
+      }
     },
     "q02": {
       "title": "Wie viele <em>Dreiecke</em> findest du?",
