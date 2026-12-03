@@ -363,7 +363,7 @@ html.quizfit .compact .pick{margin-bottom:8px}
 .iq-bc-title{font-size:13px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);margin-bottom:4px}
 .iq-bc-score{font-size:clamp(54px,14vw,76px);font-weight:800;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--ink);margin:2px 0 6px}
 .iq-bc-pill{display:inline-flex;align-items:center;gap:4px;padding:6px 18px;border-radius:999px;background:linear-gradient(100deg,#6D3DF2,#17C3A2);color:#fff;font-weight:800;font-size:14px;box-shadow:0 6px 16px rgba(109,61,242,.28)}
-.iq-bc-card .iqr-num{display:inline-block;font-variant-numeric:tabular-nums;transition:filter 1.1s cubic-bezier(0.4, 0, 0.2, 1), opacity 1.1s ease}
+.iq-bc-card .iqr-num{display:inline-block;font-variant-numeric:tabular-nums;transition:filter .65s ease,opacity .65s ease}
 .iq-bc-card.iq-bc-blur .iqr-score-num{filter:blur(20px) contrast(.82);opacity:.92}
 .iq-bc-card.iq-bc-blur .iqr-pill-num{filter:blur(6px);opacity:.95}
 .iq-bc-graph{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;align-items:end;height:180px;padding:32px 6px 8px;border-bottom:1.5px solid #EAE5F8;position:relative}
@@ -1170,19 +1170,25 @@ function initIqBarChart(){
   if (!score) return;
 
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    score.textContent = '124';
+    score.textContent = '126';
     if (pill) pill.textContent = '9';
     root.classList.add('iq-bc-blur');
     return;
   }
 
-  score.textContent = '88';
-  if (pill) pill.textContent = '74';
+  score.textContent = '70';
+  if (pill) pill.textContent = '85';
   root.classList.remove('iq-bc-blur');
 
-  var START = 300, RISE = 1400, SETTLE = 1000, BASE = 88, TOP = 138, FINAL = 124;
-  var ease = function(u){ return 1 - Math.pow(1 - u, 3); };
+  var START = 200,
+      RISE_MS = 1800,
+      BLUR_MS = 1050,
+      START_VAL = 70,
+      PEAK_VAL = 132;
+
+  var ease = function(u){ return 1 - Math.pow(1 - u, 2.4); };
   var t0 = performance.now();
+  var blurTriggered = false;
   var rafId;
 
   function tick(now) {
@@ -1192,21 +1198,24 @@ function initIqBarChart(){
       rafId = requestAnimationFrame(tick);
       return;
     }
-    if (ms < RISE) {
-      var val = Math.round(BASE + ease(ms / RISE) * (TOP - BASE));
-      score.textContent = String(val);
-      if (pill) pill.textContent = String(Math.max(1, Math.round(100 - (val - 70) * 1.35)));
-      rafId = requestAnimationFrame(tick);
-    } else if (ms < RISE + SETTLE) {
-      var u = (ms - RISE) / SETTLE;
-      var val2 = Math.round(TOP - ease(u) * (TOP - FINAL));
-      score.textContent = String(val2);
-      if (pill) pill.textContent = String(Math.max(1, Math.round(100 - (val2 - 70) * 1.35)));
+
+    if (ms >= BLUR_MS && !blurTriggered) {
+      blurTriggered = true;
+      root.classList.add('iq-bc-blur');
+    }
+
+    if (ms < RISE_MS) {
+      var progress = ease(ms / RISE_MS);
+      var current = Math.round(START_VAL + progress * (PEAK_VAL - START_VAL));
+      score.textContent = String(current);
+      if (pill) pill.textContent = String(Math.max(1, Math.round(85 - progress * 76)));
       rafId = requestAnimationFrame(tick);
     } else {
-      score.textContent = String(FINAL);
+      var s = (ms - RISE_MS) / 1000;
+      var churn = Math.round(Math.sin(s * 4.2) * 2);
+      score.textContent = String(126 + churn);
       if (pill) pill.textContent = '9';
-      root.classList.add('iq-bc-blur');
+      rafId = requestAnimationFrame(tick);
     }
   }
 
