@@ -1,10 +1,12 @@
 import { desc, eq, sql } from "drizzle-orm";
 import type Stripe from "stripe";
 import { db } from "@/db";
-import { reportPurchases, subscriptions, users } from "@/db/schema";
+import { checkouts, reportPurchases, subscriptions, users } from "@/db/schema";
+import type { Checkout } from "@/db/schema";
 import { sendPaymentFailedEmail, sendRenewalReceiptEmail } from "@/lib/email";
+import { funnelSessionOk, recordFunnelStep } from "@/lib/funnel";
 import { fulfillCheckout } from "@/lib/fulfillment";
-import { idOf, localStatus, periodEnd, stripe } from "./stripe";
+import { idOf, localStatus, payKindFromIntentError, periodEnd, stripe } from "./stripe";
 
 export async function handleStripeEvent(event: Stripe.Event) {
   switch (event.type) {
@@ -53,8 +55,76 @@ export async function handleStripeEvent(event: Stripe.Event) {
     case "invoice.payment_failed":
       await onInvoice(event.data.object, "failed");
       return;
+    case "payment_intent.payment_failed":
+      await recordIntentFailure(event.data.object, "decline");
+      return;
+    case "payment_intent.requires_action":
+      await recordIntentFailure(event.data.object, "3ds");
+      return;
+    case "checkout.session.expired": {
+      const s = event.data.object;
+      await recordExpiredSession(s.client_reference_id ?? s.metadata?.checkoutId ?? null);
+      return;
+    }
     default:
       return; // ignore everything else
+  }
+}
+
+/** Resolves the quiz checkout behind a PaymentIntent. Subscription PIs carry no metadata, so fall back to the session. */
+async function checkoutFromIntent(pi: Stripe.PaymentIntent): Promise<Checkout | null> {
+  let id: string | null = pi.metadata?.checkoutId ?? null;
+  if (!id) {
+    try {
+      const sessions = await stripe().checkout.sessions.list({ payment_intent: pi.id, limit: 1 });
+      const ref: string | null = sessions.data[0]?.client_reference_id ?? sessions.data[0]?.metadata?.checkoutId ?? null;
+      if (ref) id = ref;
+    } catch (err) {
+      console.warn("[stripe-webhook] session lookup for intent failed", pi.id, err);
+    }
+  }
+  if (!id) return null;
+  return db.select().from(checkouts).where(eq(checkouts.id, id)).get() ?? null;
+}
+
+/** Same sanitizer as the quiz client (reachDecline) so client and server write identical step names. */
+const sanitizeCode = (raw: string) => raw.toLowerCase().replace(/[^a-z0-9_]/g, "_").slice(0, 30);
+
+/**
+ * Server-side decline / 3DS telemetry on the quiz funnel.
+ * Never throws: a funnel write failure must not trigger Stripe retries.
+ */
+async function recordIntentFailure(pi: Stripe.PaymentIntent, kind: "decline" | "3ds") {
+  try {
+    const checkout = await checkoutFromIntent(pi);
+    if (!checkout?.funnelSessionId || !funnelSessionOk(checkout.funnelSessionId)) return;
+    if (checkout.status === "fulfilled") return; // late duplicate: a later attempt succeeded
+
+    if (kind === "3ds") {
+      recordFunnelStep(checkout.funnelSessionId, "pay_3ds_required");
+      return;
+    }
+    const lpe = pi.last_payment_error;
+    recordFunnelStep(checkout.funnelSessionId, "pay_declined");
+    const payKind = payKindFromIntentError(pi);
+    if (payKind) recordFunnelStep(checkout.funnelSessionId, `pay_declined_${payKind}`);
+    const code = sanitizeCode(String(lpe?.decline_code || lpe?.code || ""));
+    if (code) recordFunnelStep(checkout.funnelSessionId, `dec_${code}`);
+  } catch (err) {
+    console.error("[stripe-webhook] funnel decline step failed", pi.id, err);
+  }
+}
+
+/** A checkout session that expired without ever being paid. Informational only: joins no pay-outcome bucket. */
+async function recordExpiredSession(checkoutId: string | null) {
+  if (!checkoutId) return;
+  try {
+    const checkout = db.select().from(checkouts).where(eq(checkouts.id, checkoutId)).get();
+    if (!checkout?.funnelSessionId || checkout.status === "fulfilled") return;
+    if (!funnelSessionOk(checkout.funnelSessionId)) return;
+    recordFunnelStep(checkout.funnelSessionId, "checkout_expired");
+  } catch (err) {
+    console.error("[stripe-webhook] funnel expired step failed", checkoutId, err);
   }
 }
 

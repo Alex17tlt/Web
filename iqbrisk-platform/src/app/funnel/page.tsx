@@ -8,14 +8,18 @@ import {
   funnelReport,
   macroFunnelReport,
   paymentMethodReport,
+  payFailuresReport,
+  payOutcomeReport,
   resolveDateBounds,
   revenueReport,
   type CardCheckoutReport,
   type CheckoutFormReport,
+  type FailuresReport,
   type FunnelRange,
   type FlowComparisonRow,
   type FunnelRow,
   type PaymentMethodGroup,
+  type PayOutcomeReport,
   type RevenueReport,
 } from "@/lib/funnel";
 import { getQuizFlows, AFTER_QUIZ_STEPS } from "@/lib/quiz-flows";
@@ -112,7 +116,184 @@ function CheckoutForm({ report }: { report: CheckoutFormReport }) {
   );
 }
 
-function CardCheckoutDiagnostics({ report }: { report: CardCheckoutReport }) {
+const OUTCOME_ICONS: Record<string, string> = {
+  paid: "✅",
+  declined: "🏦",
+  blocked: "✏️",
+  unsettled: "⏳",
+  error: "⚠️",
+  threeds: "🔐",
+  nosignal: "❓",
+};
+
+const OUTCOME_BADGE_COLORS: Record<string, string> = {
+  declined: "bg-rose-500/10 text-rose-600",
+  blocked: "bg-amber-500/10 text-amber-700",
+  unsettled: "bg-sky-500/10 text-sky-600",
+  error: "bg-orange-500/10 text-orange-600",
+  threeds: "bg-violet-500/10 text-violet-600",
+  nosignal: "bg-surface-3 text-muted",
+};
+
+/** One plain sentence under the buckets, built from whichever non-paid bucket is largest. */
+function outcomeSummary(report: PayOutcomeReport) {
+  const { clicked, paid, outcomes } = report;
+  if (clicked === 0) return null;
+  const rest = clicked - paid;
+  if (rest === 0) return <><strong>All {clicked} paid.</strong> Nothing fell out after the Pay button.</>;
+
+  const worst = outcomes
+    .filter((o) => o.id !== "paid" && o.people > 0)
+    .sort((a, b) => b.people - a.people)[0];
+
+  const tail: Record<string, string> = {
+    declined: "that is a card or issuer problem, not a pricing one.",
+    blocked: "they were stopped by the card form before Stripe was called.",
+    unsettled: "Stripe reported success but settlement never arrived — check webhook delivery.",
+    error: "Stripe could not complete the charge — check the load errors below.",
+    threeds: "they were shown a 3D Secure challenge and never finished it.",
+    nosignal: "most likely they closed the tab before the bank confirmed.",
+  };
+
+  return (
+    <>
+      <strong>{paid} of {clicked} paid.</strong>{" "}
+      {worst.id === "nosignal"
+        ? `The other ${rest} left no trace after pressing Pay — ${tail.nosignal}`
+        : `Most of the rest were ${worst.label.toLowerCase()} (${worst.people}) — ${tail[worst.id]}`}
+    </>
+  );
+}
+
+function PayOutcomePanel({ report }: { report: PayOutcomeReport }) {
+  if (report.clicked === 0) return null;
+  const maxPeople = Math.max(1, ...report.outcomes.map((o) => o.people));
+
+  return (
+    <div className="rounded-2xl border border-line bg-surface-2/20 p-5">
+      <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-line pb-3">
+        <div>
+          <span className="eyebrow text-brand">After the Pay button</span>
+          <h3 className="mt-1 text-sm font-extrabold text-ink">What happened after &ldquo;Pay&rdquo;</h3>
+          <p className="mt-0.5 text-xs text-muted">Everyone who pressed Pay, sorted by what came next. Each visitor counts once.</p>
+        </div>
+        <div className="text-right">
+          <div className="text-3xl font-black tracking-tight text-ink tabular-nums">{report.clicked.toLocaleString()}</div>
+          <div className="text-[10px] font-bold uppercase tracking-wider text-muted-2">clicked Pay</div>
+        </div>
+      </div>
+
+      <div className="mt-4 space-y-3">
+        {report.outcomes.map((o) => {
+          const isPaid = o.id === "paid";
+          const bar = (o.people / maxPeople) * 100;
+          return (
+            <div key={o.id} className="grid grid-cols-[22px_1fr_auto] items-center gap-x-3">
+              <span className="text-base leading-none" aria-hidden>{OUTCOME_ICONS[o.id]}</span>
+              <span className="text-[13px] font-semibold text-ink">
+                {o.label}
+                {o.topCode && o.people > 0 && (
+                  <small className="mt-0.5 block text-[11px] font-normal text-muted">{o.topCode}</small>
+                )}
+              </span>
+              <span className="min-w-[3.2rem] text-right text-[13px] font-bold tabular-nums text-ink">
+                {o.people.toLocaleString()} <span className="font-normal text-muted">{continuedLabel(o.rate)}</span>
+              </span>
+              <div className="col-span-2 col-start-2 -mt-1 h-1.5 overflow-hidden rounded-full bg-surface-3">
+                <div
+                  className={`h-full rounded-full ${isPaid ? "bg-accent" : o.people === 0 ? "bg-surface-3" : "bg-gradient-to-r from-brand to-brand-2"}`}
+                  style={{ width: `${bar}%` }}
+                />
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      <p className="mt-4 border-t border-line pt-3 text-[12.5px] leading-relaxed text-muted">{outcomeSummary(report)}</p>
+    </div>
+  );
+}
+
+const METHOD_LABELS: Record<string, string> = { card: "Card", apple: "Apple Pay", google: "Google Pay", wallet: "Wallet" };
+
+const utcTime = (d: Date) => d.toISOString().slice(0, 19).replace("T", " ");
+
+/** One row per visitor who pressed Pay and never paid: what they used, what broke, and the full step trail. */
+function PayFailuresPanel({ failures, clicked }: { failures: FailuresReport; clicked: number }) {
+  if (clicked === 0) return null;
+  if (failures.total === 0) {
+    return (
+      <div className="rounded-2xl border border-emerald-500/20 bg-emerald-500/5 p-5 text-center">
+        <p className="text-xs font-semibold text-emerald-700">All {clicked} pay-clickers paid. No failures to dissect.</p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="rounded-2xl border border-line bg-surface-2/20 p-5">
+      <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-line pb-3">
+        <div>
+          <span className="eyebrow text-rose-600">Failure Autopsy</span>
+          <h3 className="mt-1 text-sm font-extrabold text-ink">Who pressed Pay and did not pay</h3>
+          <p className="mt-0.5 text-xs text-muted">
+            Every non-paying pay-clicker with method, outcome and the exact error trail, newest first.
+          </p>
+        </div>
+        <div className="text-right">
+          <div className="text-3xl font-black tracking-tight text-rose-600 tabular-nums">{failures.total.toLocaleString()}</div>
+          <div className="text-[10px] font-bold uppercase tracking-wider text-muted-2">failed pay attempts</div>
+        </div>
+      </div>
+
+      <div className="mt-3 space-y-2">
+        {failures.rows.map((row) => (
+          <div key={row.sessionId} className="rounded-xl border border-line/60 bg-surface-2/30 p-3">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs">
+              <span className="font-bold tabular-nums text-ink">{utcTime(row.clickedAt)}</span>
+              <span className="rounded bg-surface-3 px-1.5 py-0.5 font-mono text-[10px] text-muted" title={row.sessionId}>
+                …{row.sessionId.slice(-8)}
+              </span>
+              <span className="font-medium text-muted">{METHOD_LABELS[row.method] ?? row.method}</span>
+              <span className={`rounded px-1.5 py-0.5 text-[10px] font-bold ${OUTCOME_BADGE_COLORS[row.outcome] ?? "bg-surface-3 text-muted"}`}>
+                {row.outcome}
+              </span>
+              {row.code && <span className="font-medium text-ink">{row.code}</span>}
+              <details className="ml-auto">
+                <summary className="cursor-pointer select-none text-[10px] font-bold uppercase tracking-wider text-muted hover:text-ink">
+                  {row.steps.length} steps
+                </summary>
+                <ol className="mt-2 space-y-1 border-t border-line/40 pt-2 font-mono text-[10px] leading-relaxed text-muted">
+                  {row.steps.map((s, i) => (
+                    <li key={`${s.step}-${i}`}>
+                      <span className="text-ink/70">{s.step}</span> <span className="text-muted-2">@ {utcTime(s.at).slice(11)}</span>
+                    </li>
+                  ))}
+                </ol>
+              </details>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {failures.shown < failures.total && (
+        <p className="mt-3 border-t border-line pt-3 text-[11px] text-muted">
+          Showing {failures.shown} of {failures.total} non-paid pay-clickers (most recent first).
+        </p>
+      )}
+    </div>
+  );
+}
+
+function CardCheckoutDiagnostics({
+  report,
+  outcomes,
+  failures,
+}: {
+  report: CardCheckoutReport;
+  outcomes: PayOutcomeReport;
+  failures: FailuresReport;
+}) {
   const readyStep = report.steps.find((s) => s.id === "ready");
   const submitStep = report.steps.find((s) => s.id === "submit");
   const paidStep = report.steps.find((s) => s.id === "paid");
@@ -204,6 +385,10 @@ function CardCheckoutDiagnostics({ report }: { report: CardCheckoutReport }) {
               </div>
             ))}
           </div>
+
+          <PayOutcomePanel report={outcomes} />
+
+          <PayFailuresPanel failures={failures} clicked={outcomes.clicked} />
 
           {/* Automated Diagnostic Takeaway Banner */}
           {report.biggestDrop && (
@@ -717,6 +902,8 @@ export default async function FunnelPage({
   const methods = paymentMethodReport(since, until, selectedFlowId);
   const checkout = checkoutFormReport(since, until, selectedFlowId);
   const cardReport = cardCheckoutReport(since, until, selectedFlowId);
+  const outcomes = payOutcomeReport(since, until, selectedFlowId);
+  const failures = payFailuresReport(since, until, selectedFlowId);
 
   // Split steps into quiz questions and post-quiz lead/checkout steps
   const quizEndIndex = rows.findIndex((r) => AFTER_QUIZ_STEPS.includes(r.id));
@@ -904,7 +1091,7 @@ export default async function FunnelPage({
       <CheckoutForm report={checkout} />
 
       {/* Card Checkout Diagnostics & Abandonment */}
-      <CardCheckoutDiagnostics report={cardReport} />
+      <CardCheckoutDiagnostics report={cardReport} outcomes={outcomes} failures={failures} />
 
       {/* Payment Methods & Risk Analytics */}
       <PaymentMethodsSection groups={methods} />

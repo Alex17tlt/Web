@@ -157,7 +157,8 @@ async function recordPaidStep(checkout: Checkout, step: "trial" | "upsell") {
   try {
     recordFunnelStep(sessionId, step);
     const kind = await getPaymentProvider(checkout.provider).paymentMethodKind(checkout);
-    if (kind) recordFunnelStep(sessionId, `${step}_${kind}`);
+    // Unknown kind still needs a row so the card micro-funnel can count this payer.
+    recordFunnelStep(sessionId, `${step}_${kind ?? "unknown"}`);
   } catch (err) {
     console.error("[fulfillment] funnel step failed", err);
   }

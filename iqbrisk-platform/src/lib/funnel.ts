@@ -223,6 +223,40 @@ function shareOf(people: number, baseline: number): number | null {
   return baseline === 0 ? null : (people / baseline) * 100;
 }
 
+/** Steps a session reached, keyed by session id. One row per (session, step) so this is a set. */
+function stepsBySession(since: Date | null, until: Date | null, flowId?: string | null) {
+  const bounds = [
+    since ? gte(funnelEvents.createdAt, since) : null,
+    until ? lt(funnelEvents.createdAt, until) : null,
+    flowId && flowId !== "all" ? eq(funnelEvents.flow, flowId) : null,
+  ].filter((bound) => bound !== null);
+  const query = db.select({ sessionId: funnelEvents.sessionId, step: funnelEvents.step }).from(funnelEvents);
+  const rows = (bounds.length ? query.where(and(...bounds)) : query).all();
+  const map = new Map<string, Set<string>>();
+  for (const row of rows) {
+    let steps = map.get(row.sessionId);
+    if (!steps) map.set(row.sessionId, (steps = new Set()));
+    steps.add(row.step);
+  }
+  return map;
+}
+
+const PAY_SUBMIT_STEPS = ["pay_card_submit", "pay_wallet_submit"];
+
+function paidTrial(steps: Set<string>) {
+  for (const step of steps) if (step === "trial" || step.startsWith("trial_")) return true;
+  return false;
+}
+
+/** Visitors who pressed Pay and then bought the trial. Always a subset of the clickers. */
+function trialPaidAfterClick(since: Date | null, until: Date | null, flowId?: string | null) {
+  let paid = 0;
+  for (const steps of stepsBySession(since, until, flowId).values()) {
+    if (PAY_SUBMIT_STEPS.some((step) => steps.has(step)) && paidTrial(steps)) paid++;
+  }
+  return paid;
+}
+
 export function funnelSessionOk(sessionId: string) {
   return SESSION.test(sessionId);
 }
@@ -727,21 +761,27 @@ function humanizeCode(code: string, prefix: string): string {
     .join(" ");
 }
 
+/** Every step introduced by the card telemetry rollout. The epoch starts at the first one. */
+const TELEMETRY_STEPS = [
+  "pay_card_ready",
+  "pay_card_loaderror",
+  "pay_card_focus",
+  "pay_card_typing",
+  "pay_card_complete",
+  "pay_card_submit",
+  "pay_wallet_submit",
+  "pay_confirm_success",
+  "pay_confirm_loaderror",
+  "pay_confirm_unknown",
+  "pay_confirm_exception",
+];
+
 function getTelemetryEpoch(): Date | null {
   try {
     const row = db
       .select({ sessionId: funnelEvents.sessionId, createdAt: funnelEvents.createdAt })
       .from(funnelEvents)
-      .where(
-        inArray(funnelEvents.step, [
-          "pay_card_ready",
-          "pay_card_loaderror",
-          "pay_card_focus",
-          "pay_card_typing",
-          "pay_card_complete",
-          "pay_card_submit",
-        ]),
-      )
+      .where(inArray(funnelEvents.step, TELEMETRY_STEPS))
       .orderBy(funnelEvents.createdAt)
       .limit(1)
       .all();
@@ -791,7 +831,8 @@ export function cardCheckoutReport(
   const cardTyping = byStep.get("pay_card_typing") ?? 0;
   const cardComplete = byStep.get("pay_card_complete") ?? 0;
   const cardSubmit = byStep.get("pay_card_submit") ?? 0;
-  const cardTrial = byStep.get("trial_card") ?? byStep.get("trial") ?? 0;
+  // Same visitors as "Clicked Pay" who later bought: keeps step 7 a true subset of step 6.
+  const cardTrial = trialPaidAfterClick(syncedSince, until, flowId);
 
   // Anyone who loaded, focused, or typed in the card form inherently opened the card.
   // This guarantees Opened Card is never less than Form Loaded.
@@ -948,4 +989,180 @@ export function cardCheckoutReport(
     legacyExcluded,
     isAwaitingData: false,
   };
+}
+
+export type PayOutcome = {
+  id: string;
+  label: string;
+  people: number;
+  /** Share of people who clicked Pay, 0–100. Null when nobody clicked. */
+  rate: number | null;
+  /** Most common raw code behind this bucket, e.g. "do not honor". */
+  topCode: string | null;
+};
+
+export type PayOutcomeClass = { id: string; codes: string[] };
+
+export type PayOutcomeReport = {
+  clicked: number;
+  paid: number;
+  outcomes: PayOutcome[];
+};
+
+const PAY_OUTCOME_LABELS: Record<string, string> = {
+  paid: "Paid the trial",
+  declined: "Declined by bank",
+  blocked: "Blocked by form",
+  unsettled: "Confirmed, never settled",
+  error: "Payment error",
+  threeds: "3DS challenge abandoned",
+  nosignal: "True no-signal",
+};
+
+/** Display order of the outcome buckets, most desirable first. */
+const PAY_OUTCOME_ORDER = ["paid", "declined", "blocked", "unsettled", "error", "threeds", "nosignal"];
+
+/** Steps that mean the visitor saw a 3D Secure challenge. */
+const THREE_DS_STEPS = ["pay_3ds_required", "pay_3ds_shown"];
+
+/**
+ * Sorts one pay-clicker's step set into what happened after Pay.
+ * Order matters: paid wins, then a real decline, then a form block, then unsettled, error, 3DS, nothing.
+ */
+export function classifyPayOutcome(steps: Set<string>): PayOutcomeClass {
+  if (paidTrial(steps)) return { id: "paid", codes: [] };
+  if ([...steps].some((s) => s.startsWith("dec_") || s.startsWith("pay_declined"))) {
+    const codes: string[] = [];
+    for (const s of steps) if (s.startsWith("dec_")) codes.push(s.slice(4));
+    return { id: "declined", codes };
+  }
+  if ([...steps].some((s) => s.startsWith("val_") || s === "pay_card_val_error")) {
+    const codes: string[] = [];
+    for (const s of steps) if (s.startsWith("val_")) codes.push(s.slice(4));
+    return { id: "blocked", codes };
+  }
+  if (steps.has("pay_confirm_success") || steps.has("handoff_pending")) return { id: "unsettled", codes: [] };
+  if ([...steps].some((s) => ["pay_card_error", "pay_card_loaderror", "pay_confirm_loaderror", "pay_confirm_unknown", "pay_confirm_exception"].includes(s))) {
+    return { id: "error", codes: [] };
+  }
+  if (THREE_DS_STEPS.some((s) => steps.has(s))) return { id: "threeds", codes: [] };
+  return { id: "nosignal", codes: [] };
+}
+
+/**
+ * One row per visitor who pressed Pay, sorted into what happened next.
+ */
+export function payOutcomeReport(since: Date | null, until: Date | null = null, flowId?: string | null): PayOutcomeReport {
+  const buckets = new Map<string, { people: number; codes: Map<string, number> }>();
+  let clicked = 0;
+
+  for (const steps of stepsBySession(since, until, flowId).values()) {
+    if (!PAY_SUBMIT_STEPS.some((step) => steps.has(step))) continue;
+    clicked++;
+
+    const { id, codes } = classifyPayOutcome(steps);
+    let bucket = buckets.get(id);
+    if (!bucket) buckets.set(id, (bucket = { people: 0, codes: new Map() }));
+    bucket.people++;
+    for (const code of codes) bucket.codes.set(code, (bucket.codes.get(code) ?? 0) + 1);
+  }
+
+  const outcomes: PayOutcome[] = PAY_OUTCOME_ORDER.map((id) => {
+    const bucket = buckets.get(id);
+    const people = bucket?.people ?? 0;
+    const top = bucket ? [...bucket.codes.entries()].sort((a, b) => b[1] - a[1])[0] : undefined;
+    return {
+      id,
+      label: PAY_OUTCOME_LABELS[id],
+      people,
+      rate: shareOf(people, clicked),
+      topCode: top ? (DECLINE_LABELS[top[0]] ?? VALIDATION_LABELS[top[0]] ?? humanizeCode(top[0], "")) : null,
+    };
+  });
+
+  return { clicked, paid: buckets.get("paid")?.people ?? 0, outcomes };
+}
+
+// ── Per-session failure table ─────────────────────────────────────────────────
+
+export type PayFailureStep = { step: string; at: Date };
+
+export type PayFailureRow = {
+  sessionId: string;
+  /** When the visitor first pressed Pay. */
+  clickedAt: Date;
+  /** card | apple | google | wallet (wallet = submit without a method-specific click). */
+  method: "card" | "apple" | "google" | "wallet";
+  /** Outcome bucket id from classifyPayOutcome. */
+  outcome: string;
+  /** First dec_/val_ code, humanized. Null when no specific code was recorded. */
+  code: string | null;
+  /** Time-ordered step trail, capped for display. */
+  steps: PayFailureStep[];
+};
+
+export type PayFailuresReport = { rows: PayFailureRow[]; total: number; shown: number };
+/** Short alias used by the funnel page. */
+export type FailuresReport = PayFailuresReport;
+
+const PAY_FAILURE_TRAIL_CAP = 15;
+
+/** How the visitor tried to pay, inferred from which submit/click steps the session has. */
+function payMethod(steps: Set<string>): PayFailureRow["method"] {
+  if (steps.has("pay_card_submit")) return "card";
+  if (steps.has("pay_click_apple")) return "apple";
+  if (steps.has("pay_click_google")) return "google";
+  return "wallet";
+}
+
+/**
+ * Every visitor in range who pressed Pay but did not end up paying,
+ * with the method, the outcome bucket and the exact error trail.
+ */
+export function payFailuresReport(
+  since: Date | null,
+  until: Date | null = null,
+  flowId?: string | null,
+  maxRows = 50,
+): PayFailuresReport {
+  const bounds = [
+    since ? gte(funnelEvents.createdAt, since) : null,
+    until ? lt(funnelEvents.createdAt, until) : null,
+    flowId && flowId !== "all" ? eq(funnelEvents.flow, flowId) : null,
+  ].filter((bound) => bound !== null);
+  const query = db
+    .select({ sessionId: funnelEvents.sessionId, step: funnelEvents.step, createdAt: funnelEvents.createdAt })
+    .from(funnelEvents);
+  const rows = (bounds.length ? query.where(and(...bounds)) : query).all();
+
+  // Session → time-ordered steps (createdAt kept: the table answers "when did what happen")
+  const bySession = new Map<string, { step: string; at: Date }[]>();
+  for (const row of rows) {
+    let trail = bySession.get(row.sessionId);
+    if (!trail) bySession.set(row.sessionId, (trail = []));
+    trail.push({ step: row.step, at: row.createdAt });
+  }
+
+  const failures: PayFailureRow[] = [];
+  for (const [sessionId, trail] of bySession) {
+    const steps = new Set(trail.map((t) => t.step));
+    if (!PAY_SUBMIT_STEPS.some((step) => steps.has(step))) continue; // not a pay-clicker
+    if (paidTrial(steps)) continue; // paid — this panel is about the failures
+
+    const { id, codes } = classifyPayOutcome(steps);
+    const submitAt = trail.find((t) => (PAY_SUBMIT_STEPS as string[]).includes(t.step))?.at;
+    const code = codes.length ? (DECLINE_LABELS[codes[0]] ?? VALIDATION_LABELS[codes[0]] ?? humanizeCode(codes[0], "")) : null;
+
+    failures.push({
+      sessionId,
+      clickedAt: submitAt ?? trail[0].at,
+      method: payMethod(steps),
+      outcome: id,
+      code,
+      steps: [...trail].sort((a, b) => a.at.getTime() - b.at.getTime()).slice(0, PAY_FAILURE_TRAIL_CAP),
+    });
+  }
+
+  failures.sort((a, b) => b.clickedAt.getTime() - a.clickedAt.getTime());
+  return { rows: failures.slice(0, maxRows), total: failures.length, shown: Math.min(failures.length, maxRows) };
 }
