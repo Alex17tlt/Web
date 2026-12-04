@@ -207,7 +207,19 @@ export function rangeSince(range: "7" | "30" | "all" | null | string): Date | nu
   return new Date(Date.now() - days * 86_400_000);
 }
 
-const PAYMENT_CLICK_STEPS = ["pay_click", "pay_click_apple", "pay_click_google", "pay_click_card"];
+const PAYMENT_CLICK_STEPS = [
+  "pay_click",
+  "pay_click_apple",
+  "pay_click_google",
+  "pay_click_card",
+  "pay_wallet_submit",
+  "pay_card_submit",
+  "pay_declined",
+  "trial",
+  "trial_google",
+  "trial_apple",
+  "trial_card",
+];
 
 function stepCounts(since: Date | null, until: Date | null, flowId?: string | null) {
   const query = db.select({ step: funnelEvents.step, people: count() }).from(funnelEvents);
