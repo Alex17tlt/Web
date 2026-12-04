@@ -1287,16 +1287,22 @@ function mountWallets(){
     let ex;
     try{ex=stripeCheckout.createExpressCheckoutElement({buttonHeight:55,paymentMethods:Object.assign({link:'never'},walletChoice())})}
     catch(e){ex=stripeCheckout.createExpressCheckoutElement()}
-    ex.mount(w);w.classList.add('on');if(or)or.hidden=false;
     ex.on('ready',ev=>{const m=ev&&ev.availablePaymentMethods;if(m&&!m.applePay&&!m.googlePay){w.classList.remove('on');if(or)or.hidden=true;}else{updateFloatingWallet();}});
-    ex.on('click',ev=>{try{reach('pay_click');const t=ev&&ev.expressPaymentType;if(t==='apple_pay')reach('pay_click_apple');else if(t==='google_pay')reach('pay_click_google');}catch(e){}if(ev&&typeof ev.resolve==='function')ev.resolve();});
+    ex.on('click',ev=>{try{reach('pay_click');const t=ev&&ev.expressPaymentType;if(t==='apple_pay'||t==='applePay')reach('pay_click_apple');else if(t==='google_pay'||t==='googlePay')reach('pay_click_google');}catch(e){}if(ev&&typeof ev.resolve==='function')ev.resolve();});
     ex.on('confirm',event=>confirmPay(event));
+    ex.mount(w);w.classList.add('on');if(or)or.hidden=false;
   }catch(e){showPayError('wallets',e);w.classList.remove('on');if(or)or.hidden=true;}
 }
 
 async function confirmPay(expressEvent){
   if(paying||!stripeCheckout)return;
-  if(expressEvent)reach('pay_wallet_submit');
+  if(expressEvent){
+    reach('pay_wallet_submit');
+    reach('pay_click');
+    const t=expressEvent.expressPaymentType;
+    if(t==='apple_pay'||t==='applePay')reach('pay_click_apple');
+    else if(t==='google_pay'||t==='googlePay')reach('pay_click_google');
+  }
   if(!payMounted&&!expressEvent)mountPay();
   const cardBtn=app.querySelector('#coCardPay');
   paying=true;

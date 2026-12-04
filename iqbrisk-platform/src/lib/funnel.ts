@@ -750,17 +750,51 @@ export function revenueReport(since: Date | null, until: Date | null = null, flo
   };
 }
 
+/** Distinct visitors who selected or paid with each payment method. Downstream usage implies selection. */
+function methodClickCounts(since: Date | null, until: Date | null, flowId?: string | null): Record<string, number> {
+  const counts: Record<string, number> = { apple: 0, google: 0, card: 0 };
+  for (const steps of stepsBySession(since, until, flowId).values()) {
+    const isGoogle =
+      steps.has("pay_click_google") ||
+      steps.has("trial_google") ||
+      steps.has("pay_declined_google") ||
+      steps.has("upsell_google");
+    const isApple =
+      steps.has("pay_click_apple") ||
+      steps.has("trial_apple") ||
+      steps.has("pay_declined_apple") ||
+      steps.has("upsell_apple");
+    const isCard =
+      steps.has("pay_click_card") ||
+      steps.has("pay_card_ready") ||
+      steps.has("pay_card_submit") ||
+      steps.has("trial_card") ||
+      steps.has("pay_declined_card");
+
+    if (isApple) counts.apple++;
+    if (isGoogle) counts.google++;
+    if (isCard) counts.card++;
+  }
+  return counts;
+}
+
 /** Clicks, the method Stripe charged, then refusals of the trial and the upsell. */
 export function paymentMethodReport(since: Date | null, until: Date | null = null, flowId?: string | null): PaymentMethodGroup[] {
   const byStep = stepCounts(since, until, flowId);
   const opened = byStep.get("checkout") ?? 0;
   const trial = byStep.get("trial") ?? 0;
+  const clicks = methodClickCounts(since, until, flowId);
   return [
     {
       id: "clicks",
       title: "Selected a payment method",
       note: "% of checkout visitors who clicked or opened each payment option",
-      rows: methodRows("pay_click", byStep, opened),
+      rows: PAY_METHODS.map((method) => ({
+        id: `pay_click_${method.id}`,
+        label: method.label,
+        people: clicks[method.id] ?? 0,
+        continued: shareOf(clicks[method.id] ?? 0, opened),
+      })),
     },
     {
       id: "trial",
