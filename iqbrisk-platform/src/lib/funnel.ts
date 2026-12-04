@@ -758,32 +758,32 @@ export function paymentMethodReport(since: Date | null, until: Date | null = nul
   return [
     {
       id: "clicks",
-      title: "Clicked a method",
-      note: "Share of people who viewed payment options",
+      title: "Selected a payment method",
+      note: "% of checkout visitors who clicked or opened each payment option",
       rows: methodRows("pay_click", byStep, opened),
     },
     {
       id: "trial",
       title: "Bought the trial with",
-      note: "Share of people who bought the trial",
+      note: "% of trial buyers who paid with each method",
       rows: methodRows("trial", byStep, trial),
     },
     {
       id: "upsell",
       title: "Bought the upsell with",
-      note: "Share of people who bought the upsell",
+      note: "% of trial buyers who also bought the upsell",
       rows: methodRows("upsell", byStep, trial),
     },
     {
       id: "trial-declined",
       title: "Trial declined or blocked",
-      note: "Share of people who viewed payment options. Counted once, including people who later paid.",
+      note: "% of checkout visitors whose payment attempt was declined or blocked (includes retries)",
       rows: [countRow("pay_declined", "Any method", byStep, opened), ...methodRows("pay_declined", byStep, opened)],
     },
     {
       id: "upsell-declined",
       title: "Upsell declined or blocked",
-      note: "Share of people who bought the trial. Counted once, including people who later bought the upsell.",
+      note: "% of trial buyers whose upsell attempt was declined or blocked",
       rows: [countRow("upsell_declined", "Card", byStep, trial)],
     },
   ];
