@@ -19,7 +19,7 @@ const Body = z.object({
   consent: z.literal(true),
   withdrawalConsent: z.boolean().optional(),
   locale: z.string().max(35).optional(),
-  fbclid: z.string().regex(/^[A-Za-z0-9_-]{1,200}$/).optional(),
+  fbclid: z.string().max(500).optional(),
   devBypass: z.string().max(200).optional(),
   sessionId: z.string().max(80).optional(),
 });
@@ -107,8 +107,8 @@ export async function POST(req: Request) {
       event: "checkout_started",
       properties: { payment_provider: "fake", currency, amount_cents: trialMinor },
     });
-    const fbclid = parsed.data.fbclid ? `&fbclid=${parsed.data.fbclid}` : "";
-    return jsonResponse(req, { checkoutUrl: appUrl(`/api/auth/handoff?ref=${id}${fbclid}`) });
+    const fbParam = parsed.data.fbclid && /^[A-Za-z0-9_-]{1,500}$/.test(parsed.data.fbclid) ? `&fbclid=${encodeURIComponent(parsed.data.fbclid)}` : "";
+    return jsonResponse(req, { checkoutUrl: appUrl(`/api/auth/handoff?ref=${id}${fbParam}`) });
   }
 
   const provider = getPaymentProvider();
@@ -136,7 +136,8 @@ export async function POST(req: Request) {
     properties: { payment_provider: provider.name, currency, amount_cents: trialMinor },
   });
 
-  const handoffUrl = appUrl(`/api/auth/handoff?ref=${checkout.id}${parsed.data.fbclid ? `&fbclid=${parsed.data.fbclid}` : ""}`);
+  const fbParam = parsed.data.fbclid && /^[A-Za-z0-9_-]{1,500}$/.test(parsed.data.fbclid) ? `&fbclid=${encodeURIComponent(parsed.data.fbclid)}` : "";
+  const handoffUrl = appUrl(`/api/auth/handoff?ref=${checkout.id}${fbParam}`);
   try {
     if (provider.name === "stripe") {
       // Stripe replaces this token only when a bank page has to send the browser back.

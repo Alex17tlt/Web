@@ -894,16 +894,16 @@ info2(s){const pc=Math.round(quizBarPct(cur));  // same curve as the header bar
 };
 
 /* ===== PLATFORM API (see QUIZ_API_CONTRACT.md) ===== */
-let qT0=0, REOPEN=false;
-const getAttempt=()=>{try{return localStorage.getItem('iqb_attempt_id')||''}catch(e){return ''}};
-function funnelId(){try{let id=localStorage.getItem('iqb_sid');if(id)return id;id=(crypto.randomUUID?crypto.randomUUID():(Date.now().toString(36)+Math.random().toString(36).slice(2))).slice(0,80);localStorage.setItem('iqb_sid',id);return id}catch(e){return ''}}
+let qT0=0, REOPEN=false, memoryAttemptId='', memoryFunnelId='';
+const getAttempt=()=>{try{return memoryAttemptId||localStorage.getItem('iqb_attempt_id')||''}catch(e){return memoryAttemptId||''}};
+function funnelId(){try{let id=memoryFunnelId||localStorage.getItem('iqb_sid');if(id){memoryFunnelId=id;return id;}id=(crypto.randomUUID?crypto.randomUUID():(Date.now().toString(36)+Math.random().toString(36).slice(2))).slice(0,80);memoryFunnelId=id;localStorage.setItem('iqb_sid',id);return id}catch(e){return memoryFunnelId||''}}
 function reach(step,extra){try{if(window.posthog&&typeof window.posthog.capture==='function')window.posthog.capture('quiz_step',{step,sessionId:funnelId(),...(extra||{})});}catch(e){}if(MOCK||!step)return;const sessionId=funnelId();if(!sessionId)return;try{const body={sessionId,step,flow:st.flow||'default'};if(extra&&extra.seconds!=null)body.seconds=extra.seconds;fetch(API_BASE_URL+'/api/quiz/step',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),keepalive:true}).catch(function(){})}catch(e){}}
 const META='2619855165180420';
 function fbclid(){try{const q=QS_.get('fbclid');if(q)sessionStorage.setItem('iqb_fbclid',q);return q||sessionStorage.getItem('iqb_fbclid')||''}catch(e){return ''}}
 function withFb(url){const fb=fbclid();if(!fb)return url;try{const u=new URL(url);if(!u.searchParams.has('fbclid'))u.searchParams.set('fbclid',fb);return u.toString()}catch(e){return url}}
 function fbMatch(email){if(typeof fbq==='function'&&email)fbq('init',META,{em:email});try{if(email&&window.posthog&&typeof window.posthog.identify==='function')window.posthog.identify(email,{email});}catch(e){}}
 function fbTrack(event,params,eventId){if(typeof fbq!=='function')return;fbq('track',event,params||{},eventId?{eventID:eventId}:undefined)}
-const setAttempt=id=>{try{localStorage.setItem('iqb_attempt_id',id)}catch(e){}};
+const setAttempt=id=>{memoryAttemptId=id;try{localStorage.setItem('iqb_attempt_id',id)}catch(e){}};
 async function api(path,body){
   if(MOCK){await new Promise(r=>setTimeout(r,500));
     if(path==='/api/quiz/lead')return {ok:true};
@@ -1156,6 +1156,7 @@ function mountPay(){
 }
 
 function showCardFields(){
+  try{if(sessionStorage.getItem('iqb_paid'))return;}catch(e){}
   const box=app.querySelector('#cocard');
   if(box)box.classList.add('open');
   if(!cardClickTracked){cardClickTracked=true;reach('pay_click');reach('pay_click_card');}
@@ -1308,7 +1309,7 @@ async function confirmPay(expressEvent){
     if(session){void session.currency;void session.minorUnitsAmountDivisor;const tot=session.total&&session.total.total;if(tot){void tot.amount;void tot.minorUnitsAmount;}}
     const result=await actions.confirm(expressEvent?{redirect:'if_required',expressCheckoutConfirmEvent:expressEvent}:{redirect:'if_required'});
     if(result&&result.type==='error'){paying=false;if(cardBtn){cardBtn.disabled=false;cardBtn.textContent=cardLabel;}notePayResult(expressEvent,result.error||result);return;}
-    if(result&&result.type==='success'&&handoffUrl){reach('pay_confirm_success');paying=false;let ref='';try{ref=new URL(handoffUrl).searchParams.get('ref')||'';}catch(e){}fbMatch(sessionEmail||st.email);fbTrack('StartTrial',{value:OFFER.trialPrice,currency:CUR,content_name:'IQ trial'},ref);window.location.href=withFb(handoffUrl);return;}
+    if(result&&result.type==='success'&&handoffUrl){reach('pay_confirm_success');paying=false;try{sessionStorage.setItem('iqb_paid','1')}catch(e){}let ref='';try{ref=new URL(handoffUrl).searchParams.get('ref')||'';}catch(e){}fbMatch(sessionEmail||st.email);fbTrack('StartTrial',{value:OFFER.trialPrice,currency:CUR,content_name:'IQ trial'},ref);window.location.href=withFb(handoffUrl);return;}
     if(result&&(result.type==='requires_action'||result.status==='requires_action'||result.next_action)){reach('pay_3ds_shown');paying=false;if(cardBtn){cardBtn.disabled=false;cardBtn.textContent=cardLabel;}return;}
     reach('pay_confirm_unknown');
     reach('err_confirm_unknown');

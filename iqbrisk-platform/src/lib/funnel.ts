@@ -271,6 +271,24 @@ function cardTrialPaidAfterClick(since: Date | null, until: Date | null, flowId?
   return paid;
 }
 
+/** Distinct visitors who opened the card form. Excludes post-purchase clicks by users who already paid via a wallet. */
+function cardOpenersCount(since: Date | null, until: Date | null, flowId?: string | null) {
+  let count = 0;
+  for (const steps of stepsBySession(since, until, flowId).values()) {
+    if (!steps.has("pay_click_card")) continue;
+    // Exclude post-purchase accordion clicks from users who already bought via a wallet
+    if (
+      (steps.has("trial_google") || steps.has("trial_apple")) &&
+      !steps.has("pay_card_ready") &&
+      !steps.has("pay_card_submit")
+    ) {
+      continue;
+    }
+    count++;
+  }
+  return count;
+}
+
 export function funnelSessionOk(sessionId: string) {
   return SESSION.test(sessionId);
 }
@@ -875,6 +893,8 @@ export function cardCheckoutReport(
   const syncedSince = since && since > telemetryEpoch ? since : telemetryEpoch;
   const byStep = stepCounts(syncedSince, until, flowId);
 
+  const loadErrors = byStep.get("pay_card_loaderror") ?? 0;
+  const rawOpeners = cardOpenersCount(syncedSince, until, flowId);
   const cardReady = byStep.get("pay_card_ready") ?? 0;
   const cardFocus = byStep.get("pay_card_focus") ?? 0;
   const cardTyping = byStep.get("pay_card_typing") ?? 0;
@@ -886,7 +906,7 @@ export function cardCheckoutReport(
   // Anyone who loaded, focused, or typed in the card form inherently opened the card.
   // This guarantees Opened Card is never less than Form Loaded.
   const openedCard = Math.max(
-    byStep.get("pay_click_card") ?? 0,
+    rawOpeners,
     cardReady,
     cardFocus,
     cardTyping,
@@ -965,7 +985,10 @@ export function cardCheckoutReport(
         maxDropPercent = dropFromPrev;
         let insight = "";
         if (s.id === "ready") {
-          insight = "Stripe Element loading failure or high latency. Visitors bounced before the payment fields appeared.";
+          insight =
+            loadErrors > 0
+              ? `${loadErrors} Stripe Element load failure(s) recorded. Review client error logs below.`
+              : "Zero Stripe load errors recorded. Visitors toggled the accordion and bounced or navigated away before fields rendered.";
         } else if (s.id === "focus") {
           insight = "Users opened the card form but left without touching any input. This points to hesitation over the $39.99/mo rebill terms or not having their physical card handy.";
         } else if (s.id === "typing") {
@@ -1024,8 +1047,6 @@ export function cardCheckoutReport(
 
   validationErrors.sort((a, b) => b.people - a.people);
   declineReasons.sort((a, b) => b.people - a.people);
-
-  const loadErrors = byStep.get("pay_card_loaderror") ?? 0;
 
   return {
     openedCard,
