@@ -1,0 +1,1383 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Offer Screen & Checkout Legal Text Mockup — IQBrisk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #fff;
+      --ink: #17142B;
+      --mut: #6E6A85;
+      --line: #E8E5F3;
+      --soft: #F6F4FD;
+      --p: #6D3DF2;
+      --p2: #5A2FD6;
+      --g: #17C3A2;
+      --grad: linear-gradient(115deg, #6D3DF2 0%, #5D49EE 55%, #17C3A2 100%);
+      --r: 16px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #F4F2F9;
+      color: var(--ink);
+      font: 16px/1.5 Manrope, system-ui, -apple-system, Segoe UI, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Top sticky control banner */
+    .mockup-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #17142B;
+      color: #fff;
+      padding: 12px 18px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    }
+    .mockup-toolbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .mockup-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+    .mockup-badge {
+      background: var(--grad);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+    .mockup-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .ctrl-group {
+      display: inline-flex;
+      align-items: center;
+      background: #25223C;
+      border-radius: 10px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .ctrl-label {
+      font-size: 12px;
+      color: #A9A5BC;
+      margin-right: 6px;
+      padding-left: 6px;
+      font-weight: 600;
+    }
+    .ctrl-btn {
+      border: 0;
+      background: none;
+      color: #CFCBDD;
+      font: 700 12.5px Manrope, sans-serif;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .ctrl-btn:hover {
+      color: #fff;
+      background: rgba(255,255,255,0.08);
+    }
+    .ctrl-btn.active {
+      background: #6D3DF2;
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(109,61,242,0.4);
+    }
+
+    /* Live Playground Header */
+    .playground-bar {
+      background: #201C38;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      color: #fff;
+      padding: 12px 18px;
+    }
+    .playground-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .slider-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+    }
+    .slider-item label {
+      color: #C4BFDB;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .slider-item input[type="range"] {
+      width: 130px;
+      accent-color: #6D3DF2;
+      cursor: pointer;
+    }
+    .slider-val {
+      min-width: 50px;
+      font-weight: 800;
+      color: #17C3A2;
+      font-variant-numeric: tabular-nums;
+      font-size: 13px;
+    }
+    .color-swatch-picker {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .color-swatch-picker input[type="color"] {
+      border: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      cursor: pointer;
+      background: none;
+    }
+
+    /* Main container area */
+    .page-wrap {
+      max-width: 1320px;
+      margin: 24px auto 60px;
+      padding: 0 16px;
+    }
+
+    /* View modes: side-by-side comparison grid */
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* Single view container */
+    .single-view {
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    /* Card wrapper representing phone or viewport */
+    .phone-card {
+      background: #fff;
+      border-radius: 28px;
+      box-shadow: 0 16px 45px rgba(23, 20, 43, 0.08);
+      border: 1px solid #E6E2F0;
+      overflow: hidden;
+      position: relative;
+    }
+    .phone-header-label {
+      padding: 12px 18px;
+      background: #F7F5FC;
+      border-bottom: 1px solid #ECE7F7;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .phone-header-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #17142B;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .badge-rec {
+      background: #E6F8F3;
+      color: #0E9C80;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 99px;
+      border: 1px solid #B0EBDC;
+    }
+    .badge-curr {
+      background: #ECE9F7;
+      color: #6E6A85;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 99px;
+    }
+    .phone-specs {
+      font-size: 11.5px;
+      color: #8C87A5;
+      font-family: monospace;
+      font-weight: 600;
+    }
+
+    /* Inside Phone Content — faithful replica of quiz offer */
+    .phone-screen {
+      padding: 16px;
+      background: #fff;
+    }
+
+    /* Mini top offer bar */
+    .dbar2 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,.97);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 6px 8px 6px 10px;
+      box-shadow: 0 6px 18px rgba(109,61,242,.08);
+      margin-bottom: 14px;
+    }
+    .clk {
+      flex: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #F1ECFF;
+      display: grid;
+      place-items: center;
+    }
+    .dtx {
+      flex: 1;
+      border-left: 1px solid var(--line);
+      padding-left: 10px;
+      font-size: 11px;
+      line-height: 1.2;
+      color: var(--mut);
+      font-weight: 600;
+    }
+    .dtx b {
+      display: block;
+      font-size: 17px;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+    #offbtn {
+      flex: none;
+      border: 0;
+      border-radius: 99px;
+      background: linear-gradient(100deg, #6D3DF2, #5D49EE 45%, #17C3A2);
+      color: #fff;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 9px 15px;
+      box-shadow: 0 6px 16px rgba(109,61,242,.25);
+      cursor: pointer;
+    }
+
+    /* Promo box */
+    .promo {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      border: 1.5px solid #8EE0CB;
+      background: #EFFBF7;
+      border-radius: 14px;
+      padding: 8px 12px;
+      font-size: 13.5px;
+      margin-bottom: 12px;
+    }
+    .pi {
+      flex: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: var(--grad);
+      display: grid;
+      place-items: center;
+    }
+    .pi svg { width: 17px; height: 17px; }
+
+    /* Price box */
+    .price {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border: 2px solid var(--p);
+      background: #FAF8FF;
+      border-radius: 18px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+    .price b { display: block; font-size: 16px; }
+    .price small { display: block; color: var(--mut); font-size: 12px; }
+    .price em { font-style: normal; color: #0E9C80; font-weight: 800; font-size: 13.5px; }
+    .pr2 { text-align: right; white-space: nowrap; }
+    .pr2 s { display: block; color: #A9A5BC; font-size: 13px; }
+    .pr2 b { font-size: 28px; line-height: 1; color: var(--p); letter-spacing: -0.02em; }
+
+    /* EXACT PAYBOX FROM public/test/index.html */
+    .paybox {
+      border: 1px solid #DCD0FF;
+      border-radius: 26px;
+      padding: 18px 16px 16px;
+      background: linear-gradient(180deg, #FFFFFF, #F6F2FF);
+      box-shadow: 0 12px 30px rgba(109,61,242,.08);
+      margin-top: 10px;
+    }
+    .paybox h2 {
+      margin: 0;
+      text-align: center;
+      font-size: 20px;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+      text-wrap: balance;
+    }
+    .paybox h2 em {
+      font-style: normal;
+      color: var(--p);
+    }
+    .cosec {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      margin: 8px 0 12px;
+      font-size: 12.5px;
+      color: var(--mut);
+      font-weight: 600;
+    }
+    .coem {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 0 10px;
+      font-size: 14px;
+      border-bottom: 1px solid #EBE7F7;
+    }
+    .coem b { font-weight: 800; }
+    .coem .r { display: flex; align-items: center; gap: 6px; color: #4B3A8C; font-weight: 600; }
+    
+    .coor {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 10px 0;
+      color: #A9A5BC;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .coor::before, .coor::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+    }
+
+    /* CARD ACCORDION */
+    .cocard {
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-top: 6px;
+      background: #fff;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .cocard.open {
+      border-color: var(--p);
+      box-shadow: 0 8px 20px rgba(109,61,242,.12);
+    }
+    .cocard > button {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      border: 0;
+      background: none;
+      padding: 13px 14px;
+      font-size: 15px;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      color: var(--ink);
+    }
+    .cocard > button i {
+      margin-left: auto;
+      width: 9px;
+      height: 9px;
+      border: solid var(--p);
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+      transition: transform .2s ease;
+    }
+    .cocard.open > button i {
+      transform: rotate(-135deg);
+    }
+    .cocard .pmb {
+      display: none;
+      padding: 0 14px 14px;
+    }
+    .cocard.open .pmb {
+      display: block;
+    }
+
+    .cform {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+      margin-bottom: 12px;
+    }
+    .cf {
+      height: 46px;
+      border-radius: 12px;
+      background: #F2F0F7;
+      border: 1.5px solid #E6E2F0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      color: #A9A3BE;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .cf.full { grid-column: 1/-1; }
+    
+    .btn {
+      display: block;
+      width: 100%;
+      min-height: 52px;
+      border: 0;
+      border-radius: 14px;
+      background: var(--grad);
+      color: #fff;
+      font-weight: 800;
+      font-size: 16px;
+      box-shadow: 0 8px 20px rgba(109,61,242,.26);
+      margin-top: 14px;
+      cursor: pointer;
+      text-align: center;
+      line-height: 52px;
+    }
+    .ssl {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin: 10px 0 0;
+      font-size: 11.5px;
+      color: var(--mut);
+      font-weight: 600;
+    }
+
+    /* THE LEGAL TEXT (.terms4) UNDER THE CARD ACCORDION */
+    .terms4-preview-box {
+      margin-top: 14px;
+      padding: 8px 6px;
+      border-radius: 10px;
+      position: relative;
+      transition: background 0.2s ease;
+    }
+    .terms4-preview-box.highlight {
+      background: rgba(109, 61, 242, 0.05);
+      outline: 1.5px dashed rgba(109, 61, 242, 0.35);
+      outline-offset: 4px;
+    }
+    .terms4 {
+      margin: 0;
+      text-align: justify;
+      text-align-last: center;
+      line-height: 1.5;
+      hyphens: auto;
+      word-break: break-word;
+      transition: font-size 0.15s ease, color 0.15s ease;
+    }
+    .terms4 a {
+      text-decoration: underline;
+      transition: color 0.15s ease;
+    }
+
+    /* Specific variants for comparison */
+    .t4-baseline {
+      font-size: 11.5px;
+      color: #9893AD;
+    }
+    .t4-baseline a { color: #6E6A85; }
+
+    .t4-opt1 {
+      /* Subtle: 11.0px, slightly brighter */
+      font-size: 11px;
+      color: #B4AFC8;
+    }
+    .t4-opt1 a { color: #8D87A6; }
+
+    .t4-opt2 {
+      /* Balanced Recommended: 10.5px, brighter */
+      font-size: 10.5px;
+      color: #C0BCD4;
+    }
+    .t4-opt2 a { color: #9A94B4; }
+
+    .t4-opt3 {
+      /* Crisp & Whiter: 10.0px, visibly whiter */
+      font-size: 10px;
+      color: #CDC8DF;
+    }
+    .t4-opt3 a { color: #A7A1C2; }
+
+    .t4-opt4 {
+      /* Very bright: 10.5px, near white */
+      font-size: 10.5px;
+      color: #DAD6E9;
+    }
+    .t4-opt4 a { color: #B6B0D1; }
+
+    /* Comparison Metrics table below preview */
+    .metrics-bar {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid #ECE7F7;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      font-size: 12px;
+    }
+    .metric-item {
+      background: #F9F8FD;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid #ECE7F7;
+    }
+    .metric-label {
+      color: #8C87A5;
+      font-size: 10.5px;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    .metric-val {
+      font-weight: 800;
+      color: #17142B;
+      font-size: 12.5px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .color-chip {
+      display: inline-block;
+      width: 13px;
+      height: 13px;
+      border-radius: 4px;
+      border: 1px solid rgba(0,0,0,0.15);
+      flex: none;
+    }
+
+    /* Explanatory callout */
+    .approval-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 24px;
+      border: 1.5px solid #DCD0FF;
+      box-shadow: 0 10px 30px rgba(109,61,242,0.06);
+      margin: 30px auto 0;
+      max-width: 960px;
+    }
+    .approval-card h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      color: #17142B;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .approval-card p {
+      margin: 0 0 14px;
+      font-size: 14px;
+      color: #6E6A85;
+      line-height: 1.55;
+    }
+    .code-box {
+      background: #17142B;
+      color: #F1ECFF;
+      padding: 14px 18px;
+      border-radius: 12px;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 13px;
+      line-height: 1.5;
+      overflow-x: auto;
+      position: relative;
+    }
+    .copy-btn {
+      position: absolute;
+      right: 12px;
+      top: 12px;
+      background: #6D3DF2;
+      color: #fff;
+      border: 0;
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: #5A2FD6; }
+
+    @media (max-width: 768px) {
+      .mockup-toolbar-inner { flex-direction: column; align-items: flex-start; }
+      .playground-inner { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Mockup Top Toolbar -->
+  <header class="mockup-toolbar">
+    <div class="mockup-toolbar-inner">
+      <div class="mockup-title">
+        <svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true">
+          <defs>
+            <linearGradient id="upsellLogo" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#6D3DF2"/>
+              <stop offset=".6" stop-color="#5D49EE"/>
+              <stop offset="1" stop-color="#17C3A2"/>
+            </linearGradient>
+          </defs>
+          <rect width="32" height="32" rx="9" fill="url(#upsellLogo)"/>
+          <path d="M18 6l-8 11h6l-2 9 8-11h-6z" fill="#fff"/>
+        </svg>
+        <span>IQBrisk · Checkout Legal Disclaimer Mockup</span>
+        <span class="mockup-badge">Design Preview</span>
+      </div>
+
+      <div class="mockup-controls">
+        <!-- View mode -->
+        <div class="ctrl-group">
+          <span class="ctrl-label">Layout:</span>
+          <button class="ctrl-btn active" id="btnSideBySide" onclick="setLayout('grid')">Side-by-Side</button>
+          <button class="ctrl-btn" id="btnSingle" onclick="setLayout('single')">Single Screen</button>
+        </div>
+
+        <!-- Accordion state toggle -->
+        <div class="ctrl-group">
+          <span class="ctrl-label">Card Accordion:</span>
+          <button class="ctrl-btn active" id="btnAccOpen" onclick="toggleAllAccordions(true)">Open</button>
+          <button class="ctrl-btn" id="btnAccClosed" onclick="toggleAllAccordions(false)">Closed</button>
+        </div>
+
+        <!-- Language toggle -->
+        <div class="ctrl-group">
+          <span class="ctrl-label">Language:</span>
+          <button class="ctrl-btn active" id="lang-de" onclick="setLang('de')">DE (German)</button>
+          <button class="ctrl-btn" id="lang-en" onclick="setLang('en')">EN (English)</button>
+          <button class="ctrl-btn" id="lang-fr" onclick="setLang('fr')">FR (French)</button>
+          <button class="ctrl-btn" id="lang-es" onclick="setLang('es')">ES (Spanish)</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Interactive Live Playground (Real-time tuning) -->
+  <section class="playground-bar">
+    <div class="playground-inner">
+      <div style="display:flex; align-items:center; gap:8px;">
+        <span style="font-weight:800; font-size:14px; color:#fff;">Live Playground:</span>
+        <span style="font-size:12px; color:#A9A5BC;">Fine-tune values and see changes live below</span>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; align-items:center; gap:16px;">
+        <!-- Font Size Slider -->
+        <div class="slider-item">
+          <label for="sliderSize">Font Size:</label>
+          <input type="range" id="sliderSize" min="9.0" max="12.5" step="0.5" value="10.5" oninput="updateCustomStyle()" />
+          <span class="slider-val" id="valSize">10.5px</span>
+        </div>
+
+        <!-- Text Brightness Slider -->
+        <div class="slider-item">
+          <label for="sliderLight">Text Brightness:</label>
+          <input type="range" id="sliderLight" min="60" max="94" step="1" value="78" oninput="updateCustomLightness()" />
+          <span class="slider-val" id="valLight">78%</span>
+        </div>
+
+        <!-- Color Picker -->
+        <div class="color-swatch-picker">
+          <label for="pickerColor" style="color:#C4BFDB; font-size:13px; font-weight:600;">Color:</label>
+          <input type="color" id="pickerColor" value="#C0BCD4" oninput="updateCustomColor(this.value)" />
+          <span class="slider-val" id="valColorHex" style="font-family:monospace;">#C0BCD4</span>
+        </div>
+
+        <!-- Links Color Picker -->
+        <div class="color-swatch-picker">
+          <label for="pickerLinkColor" style="color:#C4BFDB; font-size:13px; font-weight:600;">Link Color:</label>
+          <input type="color" id="pickerLinkColor" value="#9A94B4" oninput="updateCustomLinkColor(this.value)" />
+          <span class="slider-val" id="valLinkHex" style="font-family:monospace;">#9A94B4</span>
+        </div>
+
+        <!-- Highlight Toggle -->
+        <button class="ctrl-btn" id="btnToggleHighlight" style="background:#373255;" onclick="toggleHighlight()">
+          Highlight Text Box
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Page Content -->
+  <main class="page-wrap">
+    
+    <!-- Header introduction -->
+    <div style="text-align:center; max-width:760px; margin:0 auto 28px;">
+      <h1 style="font-size:26px; margin:0 0 8px; letter-spacing:-0.02em;">Offer Screen & Checkout — Legal Text Tuning</h1>
+      <p style="margin:0; color:#6E6A85; font-size:14.5px;">
+        Comparing the current production disclaimer with <strong>slightly smaller font</strong> and <strong>brighter (more white)</strong> shades under the credit card accordion.
+      </p>
+    </div>
+
+    <!-- COMPARISON GRID -->
+    <div class="comparison-grid" id="mainContainer">
+
+      <!-- COLUMN 1: BASELINE (CURRENT) -->
+      <div class="phone-card" id="cardBaseline">
+        <div class="phone-header-label">
+          <div class="phone-header-title">
+            <span>Current Production</span>
+            <span class="badge-curr">Baseline</span>
+          </div>
+          <div class="phone-specs">11.5px · #9893AD</div>
+        </div>
+
+        <div class="phone-screen">
+          <!-- Mini offer topbar -->
+          <div class="dbar2">
+            <span class="clk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6D3DF2" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+            <span class="dtx">Rabatt reserviert für<b id="tm1">14:59</b></span>
+            <button id="offbtn">86 % RABATT</button>
+          </div>
+
+          <!-- Price box -->
+          <div class="price">
+            <div>
+              <b class="t-due">Fällig heute</b>
+              <small class="t-trial">3-Tage-Testphase</small>
+              <em>Spare 86 %</em>
+            </div>
+            <div class="pr2">
+              <s>39,99 €</s>
+              <b>0,99 €</b>
+            </div>
+          </div>
+
+          <!-- Paybox -->
+          <section class="paybox" aria-label="Express Checkout">
+            <h2 class="t-coH">Dein IQ-Bericht ist <em>nur einen Schritt entfernt</em></h2>
+            <div class="cosec">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="#17C3A2"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="t-secure">Sichere Zahlung</span>
+            </div>
+
+            <div class="coem">
+              <b class="t-emailL">E-Mail:</b>
+              <span class="r">alex@example.com</span>
+            </div>
+
+            <div class="coor" class="t-orL">oder</div>
+
+            <!-- Card Accordion -->
+            <div class="cocard open">
+              <button type="button" onclick="toggleAccordion(this)">
+                <svg width="26" height="19" viewBox="0 0 30 22">
+                  <rect width="30" height="22" rx="4" fill="#6D3DF2"/>
+                  <rect y="5" width="30" height="4" fill="#3E1FB5"/>
+                  <rect x="4" y="14" width="10" height="3" rx="1.5" fill="#fff" opacity=".8"/>
+                </svg>
+                <span class="t-payCard">Mit Karte zahlen</span>
+                <i></i>
+              </button>
+              <div class="pmb">
+                <div class="cform">
+                  <div class="cf full"><span class="t-cn">Kartennummer</span><svg width="20" height="14" viewBox="0 0 22 16" fill="none" stroke="#B7B0CC" stroke-width="1.6"><rect x="1" y="1" width="20" height="14" rx="2.5"/><path d="M1 5.5h20"/></svg></div>
+                  <div class="cf"><span class="t-ce">MM / YY</span></div>
+                  <div class="cf"><span class="t-cc">CVC</span></div>
+                </div>
+                <button class="btn t-cardPay" type="button">0,99 € zahlen</button>
+                <p class="ssl t-ssl">256-Bit SSL-Verschlüsselung · Jederzeit kündbar</p>
+              </div>
+            </div>
+
+            <!-- DISCLAIMER UNDER ACCORDION -->
+            <div class="terms4-preview-box">
+              <p class="terms4 t4-baseline t-disc2"></p>
+            </div>
+          </section>
+
+          <!-- Metrics table -->
+          <div class="metrics-bar">
+            <div class="metric-item">
+              <div class="metric-label">Font Size</div>
+              <div class="metric-val">11.5px (Original)</div>
+            </div>
+            <div class="metric-item">
+              <div class="metric-label">Text Color</div>
+              <div class="metric-val">
+                <span class="color-chip" style="background:#9893AD;"></span>
+                #9893AD
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COLUMN 2: OPTION 1 (SUBTLE) -->
+      <div class="phone-card" id="cardOpt1">
+        <div class="phone-header-label">
+          <div class="phone-header-title">
+            <span>Option 1: Subtle</span>
+          </div>
+          <div class="phone-specs">11.0px · #B4AFC8</div>
+        </div>
+
+        <div class="phone-screen">
+          <div class="dbar2">
+            <span class="clk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6D3DF2" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+            <span class="dtx">Rabatt reserviert für<b id="tm2">14:59</b></span>
+            <button id="offbtn">86 % RABATT</button>
+          </div>
+
+          <div class="price">
+            <div>
+              <b class="t-due">Fällig heute</b>
+              <small class="t-trial">3-Tage-Testphase</small>
+              <em>Spare 86 %</em>
+            </div>
+            <div class="pr2">
+              <s>39,99 €</s>
+              <b>0,99 €</b>
+            </div>
+          </div>
+
+          <section class="paybox">
+            <h2 class="t-coH">Dein IQ-Bericht ist <em>nur einen Schritt entfernt</em></h2>
+            <div class="cosec">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="#17C3A2"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="t-secure">Sichere Zahlung</span>
+            </div>
+
+            <div class="coem">
+              <b class="t-emailL">E-Mail:</b>
+              <span class="r">alex@example.com</span>
+            </div>
+
+            <div class="coor" class="t-orL">oder</div>
+
+            <div class="cocard open">
+              <button type="button" onclick="toggleAccordion(this)">
+                <svg width="26" height="19" viewBox="0 0 30 22">
+                  <rect width="30" height="22" rx="4" fill="#6D3DF2"/>
+                  <rect y="5" width="30" height="4" fill="#3E1FB5"/>
+                  <rect x="4" y="14" width="10" height="3" rx="1.5" fill="#fff" opacity=".8"/>
+                </svg>
+                <span class="t-payCard">Mit Karte zahlen</span>
+                <i></i>
+              </button>
+              <div class="pmb">
+                <div class="cform">
+                  <div class="cf full"><span class="t-cn">Kartennummer</span><svg width="20" height="14" viewBox="0 0 22 16" fill="none" stroke="#B7B0CC" stroke-width="1.6"><rect x="1" y="1" width="20" height="14" rx="2.5"/><path d="M1 5.5h20"/></svg></div>
+                  <div class="cf"><span class="t-ce">MM / YY</span></div>
+                  <div class="cf"><span class="t-cc">CVC</span></div>
+                </div>
+                <button class="btn t-cardPay" type="button">0,99 € zahlen</button>
+                <p class="ssl t-ssl">256-Bit SSL-Verschlüsselung · Jederzeit kündbar</p>
+              </div>
+            </div>
+
+            <!-- DISCLAIMER UNDER ACCORDION -->
+            <div class="terms4-preview-box">
+              <p class="terms4 t4-opt1 t-disc2"></p>
+            </div>
+          </section>
+
+          <div class="metrics-bar">
+            <div class="metric-item">
+              <div class="metric-label">Font Size</div>
+              <div class="metric-val">11.0px (-0.5px)</div>
+            </div>
+            <div class="metric-item">
+              <div class="metric-label">Text Color</div>
+              <div class="metric-val">
+                <span class="color-chip" style="background:#B4AFC8;"></span>
+                #B4AFC8
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COLUMN 3: OPTION 2 (BALANCED - RECOMMENDED) -->
+      <div class="phone-card" id="cardOpt2" style="border-color:#6D3DF2; box-shadow:0 16px 45px rgba(109,61,242,0.14);">
+        <div class="phone-header-label" style="background:#F2EDFF; border-bottom-color:#E2D8FF;">
+          <div class="phone-header-title">
+            <span style="color:#6D3DF2;">Option 2: Balanced</span>
+            <span class="badge-rec">Recommended</span>
+          </div>
+          <div class="phone-specs" style="color:#6D3DF2;">10.5px · #C0BCD4</div>
+        </div>
+
+        <div class="phone-screen">
+          <div class="dbar2">
+            <span class="clk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6D3DF2" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+            <span class="dtx">Rabatt reserviert für<b id="tm3">14:59</b></span>
+            <button id="offbtn">86 % RABATT</button>
+          </div>
+
+          <div class="price">
+            <div>
+              <b class="t-due">Fällig heute</b>
+              <small class="t-trial">3-Tage-Testphase</small>
+              <em>Spare 86 %</em>
+            </div>
+            <div class="pr2">
+              <s>39,99 €</s>
+              <b>0,99 €</b>
+            </div>
+          </div>
+
+          <section class="paybox">
+            <h2 class="t-coH">Dein IQ-Bericht ist <em>nur einen Schritt entfernt</em></h2>
+            <div class="cosec">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="#17C3A2"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="t-secure">Sichere Zahlung</span>
+            </div>
+
+            <div class="coem">
+              <b class="t-emailL">E-Mail:</b>
+              <span class="r">alex@example.com</span>
+            </div>
+
+            <div class="coor" class="t-orL">oder</div>
+
+            <div class="cocard open">
+              <button type="button" onclick="toggleAccordion(this)">
+                <svg width="26" height="19" viewBox="0 0 30 22">
+                  <rect width="30" height="22" rx="4" fill="#6D3DF2"/>
+                  <rect y="5" width="30" height="4" fill="#3E1FB5"/>
+                  <rect x="4" y="14" width="10" height="3" rx="1.5" fill="#fff" opacity=".8"/>
+                </svg>
+                <span class="t-payCard">Mit Karte zahlen</span>
+                <i></i>
+              </button>
+              <div class="pmb">
+                <div class="cform">
+                  <div class="cf full"><span class="t-cn">Kartennummer</span><svg width="20" height="14" viewBox="0 0 22 16" fill="none" stroke="#B7B0CC" stroke-width="1.6"><rect x="1" y="1" width="20" height="14" rx="2.5"/><path d="M1 5.5h20"/></svg></div>
+                  <div class="cf"><span class="t-ce">MM / YY</span></div>
+                  <div class="cf"><span class="t-cc">CVC</span></div>
+                </div>
+                <button class="btn t-cardPay" type="button">0,99 € zahlen</button>
+                <p class="ssl t-ssl">256-Bit SSL-Verschlüsselung · Jederzeit kündbar</p>
+              </div>
+            </div>
+
+            <!-- DISCLAIMER UNDER ACCORDION -->
+            <div class="terms4-preview-box">
+              <p class="terms4 t4-opt2 t-disc2"></p>
+            </div>
+          </section>
+
+          <div class="metrics-bar">
+            <div class="metric-item">
+              <div class="metric-label">Font Size</div>
+              <div class="metric-val" style="color:#6D3DF2;">10.5px (-1.0px)</div>
+            </div>
+            <div class="metric-item">
+              <div class="metric-label">Text Color</div>
+              <div class="metric-val">
+                <span class="color-chip" style="background:#C0BCD4;"></span>
+                #C0BCD4 (Brighter)
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COLUMN 4: OPTION 3 (CRISP & WHITER) -->
+      <div class="phone-card" id="cardOpt3">
+        <div class="phone-header-label">
+          <div class="phone-header-title">
+            <span>Option 3: Crisp & Whiter</span>
+          </div>
+          <div class="phone-specs">10.0px · #CDC8DF</div>
+        </div>
+
+        <div class="phone-screen">
+          <div class="dbar2">
+            <span class="clk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6D3DF2" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+            <span class="dtx">Rabatt reserviert für<b id="tm4">14:59</b></span>
+            <button id="offbtn">86 % RABATT</button>
+          </div>
+
+          <div class="price">
+            <div>
+              <b class="t-due">Fällig heute</b>
+              <small class="t-trial">3-Tage-Testphase</small>
+              <em>Spare 86 %</em>
+            </div>
+            <div class="pr2">
+              <s>39,99 €</s>
+              <b>0,99 €</b>
+            </div>
+          </div>
+
+          <section class="paybox">
+            <h2 class="t-coH">Dein IQ-Bericht ist <em>nur einen Schritt entfernt</em></h2>
+            <div class="cosec">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="#17C3A2"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="t-secure">Sichere Zahlung</span>
+            </div>
+
+            <div class="coem">
+              <b class="t-emailL">E-Mail:</b>
+              <span class="r">alex@example.com</span>
+            </div>
+
+            <div class="coor" class="t-orL">oder</div>
+
+            <div class="cocard open">
+              <button type="button" onclick="toggleAccordion(this)">
+                <svg width="26" height="19" viewBox="0 0 30 22">
+                  <rect width="30" height="22" rx="4" fill="#6D3DF2"/>
+                  <rect y="5" width="30" height="4" fill="#3E1FB5"/>
+                  <rect x="4" y="14" width="10" height="3" rx="1.5" fill="#fff" opacity=".8"/>
+                </svg>
+                <span class="t-payCard">Mit Karte zahlen</span>
+                <i></i>
+              </button>
+              <div class="pmb">
+                <div class="cform">
+                  <div class="cf full"><span class="t-cn">Kartennummer</span><svg width="20" height="14" viewBox="0 0 22 16" fill="none" stroke="#B7B0CC" stroke-width="1.6"><rect x="1" y="1" width="20" height="14" rx="2.5"/><path d="M1 5.5h20"/></svg></div>
+                  <div class="cf"><span class="t-ce">MM / YY</span></div>
+                  <div class="cf"><span class="t-cc">CVC</span></div>
+                </div>
+                <button class="btn t-cardPay" type="button">0,99 € zahlen</button>
+                <p class="ssl t-ssl">256-Bit SSL-Verschlüsselung · Jederzeit kündbar</p>
+              </div>
+            </div>
+
+            <!-- DISCLAIMER UNDER ACCORDION -->
+            <div class="terms4-preview-box">
+              <p class="terms4 t4-opt3 t-disc2"></p>
+            </div>
+          </section>
+
+          <div class="metrics-bar">
+            <div class="metric-item">
+              <div class="metric-label">Font Size</div>
+              <div class="metric-val">10.0px (-1.5px)</div>
+            </div>
+            <div class="metric-item">
+              <div class="metric-label">Text Color</div>
+              <div class="metric-val">
+                <span class="color-chip" style="background:#CDC8DF;"></span>
+                #CDC8DF (Whiter)
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Approval & Copy CSS Box -->
+    <div class="approval-card">
+      <h3>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#17C3A2" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+        Ready to Apply to the Real Screen?
+      </h3>
+      <p>
+        Select your preferred option above or adjust the sliders in the top bar. Once you approve, here is the exact CSS that will be applied to <code>.terms4</code> in <code>iqbrisk-platform/public/test/index.html</code>:
+      </p>
+
+      <div class="code-box">
+        <button class="copy-btn" onclick="copyCss()">Copy CSS</button>
+        <pre id="cssPreviewCode" style="margin:0;">/* Recommended (Option 2): slightly smaller font + slightly brighter text */
+.terms4 {
+  margin: 10px 2px 0;
+  text-align: justify;
+  text-align-last: center;
+  font-size: 10.5px; /* down from 11.5px */
+  line-height: 1.5;
+  color: #C0BCD4;   /* brighter/whiter from #9893AD */
+  hyphens: auto;
+}
+.terms4 a {
+  color: #9A94B4;   /* harmonious link color */
+  text-decoration: underline;
+}
+.paybox .terms4 {
+  margin-top: 14px;
+}</pre>
+      </div>
+
+      <div style="margin-top:16px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+        <div style="font-size:13.5px; color:#6E6A85;">
+          Just reply in the chat: <strong>"Approved with Option 2"</strong> (or specify your preferred font size & color) and I'll update the real screen immediately!
+        </div>
+        <button class="ctrl-btn active" style="font-size:14px; padding:10px 20px; border-radius:12px;" onclick="alert('Option 2 selected! Please confirm in the chat to apply to the production code.')">
+          Approve Option 2 (Recommended)
+        </button>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    // Language packs mirroring the real test i18n
+    const I18N = {
+      de: {
+        coH: "Dein IQ-Bericht ist <em>nur einen Schritt entfernt</em>",
+        secure: "Sichere Zahlung",
+        emailL: "E-Mail:",
+        orL: "oder",
+        payCard: "Mit Karte zahlen",
+        cn: "Kartennummer",
+        ce: "MM / YY",
+        cc: "CVC",
+        cardPay: "0,99 € zahlen",
+        ssl: "256-Bit SSL-Verschlüsselung · Jederzeit kündbar",
+        due: "Fällig heute",
+        trial: "3-Tage-Testphase",
+        disc2: 'Indem ich fortfahre, bestätige ich, dass ich die <a href="/terms-of-use" target="_blank">Nutzungsbedingungen</a>, die <a href="/terms-of-use" target="_blank">Abrechnungsbedingungen</a> und die <a href="/refund-policy" target="_blank">Erstattungsrichtlinie</a> gelesen habe und ihnen zustimme. Starte deine 3-tägige Testphase für 0,99 €. Danach werden ab dem 7. Dezember 2026 jeden Monat 39,99 € berechnet, bis du kündigst. Mit dem Kauf willigst du ein, dass wir deine Zahlungsdaten sicher für künftige Abbuchungen speichern. Keine Erstattung für angebrochene Zeiträume. Du kannst dein Abonnement jederzeit in den Kontoeinstellungen oder über den Support unter <a href="mailto:support@iqbrisk.com">support@iqbrisk.com</a> kündigen.'
+      },
+      en: {
+        coH: "Your IQ report is <em>one step away</em>",
+        secure: "Secure payment",
+        emailL: "Email:",
+        orL: "or",
+        payCard: "Pay with card",
+        cn: "Card number",
+        ce: "MM / YY",
+        cc: "CVC",
+        cardPay: "Pay $0.99",
+        ssl: "256-bit SSL encryption · Cancel anytime",
+        due: "Due today",
+        trial: "3-day trial",
+        disc2: 'By continuing I confirm that I have read and agree to the <a href="/terms-of-use" target="_blank">Terms of Use</a>, <a href="/terms-of-use" target="_blank">Billing Terms</a> and <a href="/refund-policy" target="_blank">Refund Policy</a>. Start your 3-day trial for $0.99. After the trial, you\'ll be charged $39.99 every month starting from December 7, 2026 until canceled. By completing your purchase, you consent to us securely storing your payment details for future charges. No refunds for partial periods. You can cancel your subscription anytime via account settings or by contacting support at <a href="mailto:support@iqbrisk.com">support@iqbrisk.com</a>.'
+      },
+      fr: {
+        coH: "Votre rapport de QI est à <em>une étape</em>",
+        secure: "Paiement sécurisé",
+        emailL: "E-mail :",
+        orL: "ou",
+        payCard: "Payer par carte",
+        cn: "Numéro de carte",
+        ce: "MM / AA",
+        cc: "CVC",
+        cardPay: "Payer 0,99 €",
+        ssl: "Cryptage SSL 256 bits · Annulation à tout moment",
+        due: "Dû aujourd'hui",
+        trial: "Essai de 3 jours",
+        disc2: 'En continuant, je confirme avoir lu et accepter les <a href="/terms-of-use" target="_blank">Conditions d\'utilisation</a>, les <a href="/terms-of-use" target="_blank">Conditions de facturation</a> et la <a href="/refund-policy" target="_blank">Politique de remboursement</a>. Commencez votre essai de 3 jours pour 0,99 €. Ensuite, 39,99 € vous seront facturés chaque mois à partir du 7 décembre 2026 jusqu\'à résiliation. En finalisant l\'achat, vous acceptez que nous conservions vos données de paiement en sécurité pour les prélèvements futurs. Aucun remboursement pour les périodes entamées. Vous pouvez résilier à tout moment dans les paramètres du compte ou en écrivant à <a href="mailto:support@iqbrisk.com">support@iqbrisk.com</a>.'
+      },
+      es: {
+        coH: "Tu informe de CI está a <em>un paso</em>",
+        secure: "Pago seguro",
+        emailL: "Correo electrónico:",
+        orL: "o",
+        payCard: "Pagar con tarjeta",
+        cn: "Número de tarjeta",
+        ce: "MM / AA",
+        cc: "CVC",
+        cardPay: "Pagar 0,99 €",
+        ssl: "Cifrado SSL de 256 bits · Cancela cuando quieras",
+        due: "Debido hoy",
+        trial: "Prueba de 3 días",
+        disc2: 'Al continuar confirmo que he leído y acepto los <a href="/terms-of-use" target="_blank">Términos de uso</a>, las <a href="/terms-of-use" target="_blank">Condiciones de facturación</a> y la <a href="/refund-policy" target="_blank">Política de reembolso</a>. Empieza tu prueba de 3 días por 0,99 €. Después se te cobrará 39,99 € cada mes a partir del 7 de diciembre de 2026 hasta que canceles. Al completar la compra, aceptas que guardemos de forma segura tus datos de pago para cargos futuros. No hay reembolsos por periodos parciales. Puedes cancelar la suscripción cuando quieras en los ajustes de la cuenta o escribiendo a <a href="mailto:support@iqbrisk.com">support@iqbrisk.com</a>.'
+      }
+    };
+
+    let curLang = 'de';
+
+    function setLang(lang) {
+      curLang = lang;
+      document.querySelectorAll('[id^="lang-"]').forEach(btn => btn.classList.remove('active'));
+      const activeBtn = document.getElementById('lang-' + lang);
+      if (activeBtn) activeBtn.classList.add('active');
+
+      const data = I18N[lang] || I18N.de;
+      document.querySelectorAll('.t-coH').forEach(el => el.innerHTML = data.coH);
+      document.querySelectorAll('.t-secure').forEach(el => el.textContent = data.secure);
+      document.querySelectorAll('.t-emailL').forEach(el => el.textContent = data.emailL);
+      document.querySelectorAll('.t-orL').forEach(el => el.textContent = data.orL);
+      document.querySelectorAll('.t-payCard').forEach(el => el.textContent = data.payCard);
+      document.querySelectorAll('.t-cn').forEach(el => el.textContent = data.cn);
+      document.querySelectorAll('.t-ce').forEach(el => el.textContent = data.ce);
+      document.querySelectorAll('.t-cc').forEach(el => el.textContent = data.cc);
+      document.querySelectorAll('.t-cardPay').forEach(el => el.textContent = data.cardPay);
+      document.querySelectorAll('.t-ssl').forEach(el => el.textContent = data.ssl);
+      document.querySelectorAll('.t-due').forEach(el => el.textContent = data.due);
+      document.querySelectorAll('.t-trial').forEach(el => el.textContent = data.trial);
+      document.querySelectorAll('.t-disc2').forEach(el => el.innerHTML = data.disc2);
+    }
+
+    // Toggle card accordion
+    function toggleAccordion(btn) {
+      const cocard = btn.closest('.cocard');
+      if (cocard) cocard.classList.toggle('open');
+    }
+
+    function toggleAllAccordions(open) {
+      document.getElementById('btnAccOpen').classList.toggle('active', open);
+      document.getElementById('btnAccClosed').classList.toggle('active', !open);
+      document.querySelectorAll('.cocard').forEach(c => {
+        if (open) c.classList.add('open');
+        else c.classList.remove('open');
+      });
+    }
+
+    // Layout switcher
+    function setLayout(mode) {
+      const container = document.getElementById('mainContainer');
+      document.getElementById('btnSideBySide').classList.toggle('active', mode === 'grid');
+      document.getElementById('btnSingle').classList.toggle('active', mode === 'single');
+
+      if (mode === 'single') {
+        container.style.gridTemplateColumns = '1fr';
+        container.style.maxWidth = '480px';
+        container.style.margin = '0 auto';
+        // Only show Option 2 (Recommended)
+        document.getElementById('cardBaseline').style.display = 'none';
+        document.getElementById('cardOpt1').style.display = 'none';
+        document.getElementById('cardOpt3').style.display = 'none';
+        document.getElementById('cardOpt2').style.display = 'block';
+      } else {
+        container.style.gridTemplateColumns = 'repeat(auto-fit, minmax(360px, 1fr))';
+        container.style.maxWidth = 'none';
+        container.style.margin = '0';
+        document.getElementById('cardBaseline').style.display = 'block';
+        document.getElementById('cardOpt1').style.display = 'block';
+        document.getElementById('cardOpt2').style.display = 'block';
+        document.getElementById('cardOpt3').style.display = 'block';
+      }
+    }
+
+    // Live Custom Playground Updates
+    function updateCustomStyle() {
+      const size = document.getElementById('sliderSize').value;
+      document.getElementById('valSize').textContent = size + 'px';
+      applyLiveStyles();
+    }
+
+    function updateCustomLightness() {
+      const light = document.getElementById('sliderLight').value;
+      document.getElementById('valLight').textContent = light + '%';
+      
+      // Compute hex from HSL (Hue: 252 deg, Sat: 13%, Lightness: light%)
+      const hex = hslToHex(252, 13, parseInt(light, 10));
+      document.getElementById('pickerColor').value = hex;
+      document.getElementById('valColorHex').textContent = hex.toUpperCase();
+
+      // Compute darker link color (15% less lightness)
+      const linkHex = hslToHex(252, 12, Math.max(30, parseInt(light, 10) - 15));
+      document.getElementById('pickerLinkColor').value = linkHex;
+      document.getElementById('valLinkHex').textContent = linkHex.toUpperCase();
+
+      applyLiveStyles();
+    }
+
+    function updateCustomColor(hex) {
+      document.getElementById('valColorHex').textContent = hex.toUpperCase();
+      applyLiveStyles();
+    }
+
+    function updateCustomLinkColor(hex) {
+      document.getElementById('valLinkHex').textContent = hex.toUpperCase();
+      applyLiveStyles();
+    }
+
+    function applyLiveStyles() {
+      const size = document.getElementById('sliderSize').value + 'px';
+      const color = document.getElementById('pickerColor').value;
+      const linkColor = document.getElementById('pickerLinkColor').value;
+
+      // Apply to Option 2 card (our live target)
+      const opt2El = document.querySelector('.t4-opt2');
+      if (opt2El) {
+        opt2El.style.fontSize = size;
+        opt2El.style.color = color;
+      }
+      document.querySelectorAll('.t4-opt2 a').forEach(a => {
+        a.style.color = linkColor;
+      });
+
+      // Update phone spec label
+      const specEl = document.querySelector('#cardOpt2 .phone-specs');
+      if (specEl) {
+        specEl.textContent = size + ' · ' + color.toUpperCase();
+      }
+
+      // Update CSS code preview
+      const code = `/* Customized .terms4 */
+.terms4 {
+  margin: 10px 2px 0;
+  text-align: justify;
+  text-align-last: center;
+  font-size: ${size}; /* adjusted */
+  line-height: 1.5;
+  color: ${color.toUpperCase()};
+  hyphens: auto;
+}
+.terms4 a {
+  color: ${linkColor.toUpperCase()};
+  text-decoration: underline;
+}
+.paybox .terms4 {
+  margin-top: 14px;
+}`;
+      document.getElementById('cssPreviewCode').textContent = code;
+    }
+
+    function toggleHighlight() {
+      const boxes = document.querySelectorAll('.terms4-preview-box');
+      const isHighlighted = boxes[0]?.classList.contains('highlight');
+      boxes.forEach(b => b.classList.toggle('highlight', !isHighlighted));
+      document.getElementById('btnToggleHighlight').style.background = isHighlighted ? '#373255' : '#6D3DF2';
+    }
+
+    function hslToHex(h, s, l) {
+      l /= 100;
+      const a = s * Math.min(l, 1 - l) / 100;
+      const f = n => {
+        const k = (n + h / 30) % 12;
+        const color = l - a * Math.max(Math.min(k - 3, 9 - k, 1), -1);
+        return Math.round(255 * color).toString(16).padStart(2, '0');
+      };
+      return `#${f(0)}${f(8)}${f(4)}`;
+    }
+
+    function copyCss() {
+      const text = document.getElementById('cssPreviewCode').textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.querySelector('.copy-btn');
+        btn.textContent = 'Copied!';
+        setTimeout(() => btn.textContent = 'Copy CSS', 2000);
+      });
+    }
+
+    // Initialize with German
+    setLang('de');
+  </script>
+</body>
+</html>
