@@ -257,6 +257,20 @@ function trialPaidAfterClick(since: Date | null, until: Date | null, flowId?: st
   return paid;
 }
 
+/** Visitors who pressed Pay on the card form and then bought the trial. Always a subset of pay_card_submit. */
+function cardTrialPaidAfterClick(since: Date | null, until: Date | null, flowId?: string | null) {
+  let paid = 0;
+  for (const steps of stepsBySession(since, until, flowId).values()) {
+    if (
+      steps.has("pay_card_submit") &&
+      (steps.has("trial_card") || (paidTrial(steps) && !steps.has("trial_google") && !steps.has("trial_apple")))
+    ) {
+      paid++;
+    }
+  }
+  return paid;
+}
+
 export function funnelSessionOk(sessionId: string) {
   return SESSION.test(sessionId);
 }
@@ -867,7 +881,7 @@ export function cardCheckoutReport(
   const cardComplete = byStep.get("pay_card_complete") ?? 0;
   const cardSubmit = byStep.get("pay_card_submit") ?? 0;
   // Same visitors as "Clicked Pay" who later bought: keeps step 7 a true subset of step 6.
-  const cardTrial = trialPaidAfterClick(syncedSince, until, flowId);
+  const cardTrial = cardTrialPaidAfterClick(syncedSince, until, flowId);
 
   // Anyone who loaded, focused, or typed in the card form inherently opened the card.
   // This guarantees Opened Card is never less than Form Loaded.
