@@ -40,7 +40,10 @@ html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,s
 :lang(ja) h1,:lang(ja) h2,:lang(ja) .h2,:lang(ja) .btn.green,:lang(ja) .opt,:lang(ja) .logo{letter-spacing:normal;text-transform:none}
 button{font:inherit;color:inherit;cursor:pointer}
 .hd{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdrop-filter:blur(8px)}
-.hdi{max-width:480px;margin:0 auto;padding:12px 16px 10px;display:grid;grid-template-columns:44px 1fr 44px;align-items:center}
+.hdi{max-width:480px;margin:0 auto;padding:12px 16px 10px;display:grid;grid-template-columns:44px 1fr auto;align-items:center}
+.hdr-r{justify-self:end}
+.hdr-login{font:700 13px/1 Manrope,sans-serif;color:var(--p);text-decoration:none;padding:6px 10px;border-radius:8px;transition:background .15s;white-space:nowrap}
+.hdr-login:hover{background:var(--soft)}
 .back{width:44px;height:44px;border:0;background:none;border-radius:12px;display:grid;place-items:center}
 .back:hover{background:var(--soft)}.back[hidden]{visibility:hidden;display:grid}
 .logo{display:flex;gap:8px;align-items:center;justify-content:center;font-weight:800;font-size:20px;letter-spacing:-.02em}
@@ -450,7 +453,7 @@ html.quizfit .compact .pick{margin-bottom:8px}
   <div class="hdi">
     <button class="back" id="back" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#17142B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
     <div class="logo"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6D3DF2"/><stop offset=".6" stop-color="#5D49EE"/><stop offset="1" stop-color="#17C3A2"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#lg)"/><path d="M18 6l-8 11h6l-2 9 8-11h-6z" fill="#fff"/></svg><span>IQ<b>Brisk</b></span></div>
-    <div></div>
+    <div class="hdr-r"><a id="hdrLogin" class="hdr-login" href="https://app.iqbrisk.com/login">Log in</a></div>
   </div>
   <div class="bar"><i id="bar"></i></div>
 </header>
@@ -1325,7 +1328,7 @@ async function confirmPay(expressEvent){
     if(session){void session.currency;void session.minorUnitsAmountDivisor;const tot=session.total&&session.total.total;if(tot){void tot.amount;void tot.minorUnitsAmount;}}
     const result=await actions.confirm(expressEvent?{redirect:'if_required',expressCheckoutConfirmEvent:expressEvent}:{redirect:'if_required'});
     if(result&&result.type==='error'){paying=false;if(cardBtn){cardBtn.disabled=false;cardBtn.textContent=cardLabel;}notePayResult(expressEvent,result.error||result);return;}
-    if(result&&result.type==='success'&&handoffUrl){reach('pay_confirm_success');paying=false;try{sessionStorage.setItem('iqb_paid','1')}catch(e){}let ref='';try{ref=new URL(handoffUrl).searchParams.get('ref')||'';}catch(e){}fbMatch(sessionEmail||st.email);fbTrack('StartTrial',{value:OFFER.trialPrice,currency:CUR,content_name:'IQ trial'},ref);window.location.href=withFb(handoffUrl);return;}
+    if(result&&result.type==='success'&&handoffUrl){reach('pay_confirm_success');paying=false;try{sessionStorage.setItem('iqb_paid','1');localStorage.setItem('iqb_has_account','1');localStorage.removeItem('iqb');document.cookie='iqb_has_account=1; path=/; max-age=31536000; SameSite=Lax';}catch(e){}let ref='';try{ref=new URL(handoffUrl).searchParams.get('ref')||'';}catch(e){}fbMatch(sessionEmail||st.email);fbTrack('StartTrial',{value:OFFER.trialPrice,currency:CUR,content_name:'IQ trial'},ref);window.location.replace(withFb(handoffUrl));return;}
     if(result&&(result.type==='requires_action'||result.status==='requires_action'||result.next_action)){reach('pay_3ds_shown');paying=false;if(cardBtn){cardBtn.disabled=false;cardBtn.textContent=cardLabel;}return;}
     reach('pay_confirm_unknown');
     reach('err_confirm_unknown');
@@ -1396,7 +1399,7 @@ function bind(s){
     if(!emailOk(v)){er.textContent=CT.badEmail;return}
     saving=true; if(btn){btn.disabled=true;btn.textContent=CT.wait}
     const email=v.replace(/[<>&"]/g,''); st.email=email; save();
-    try{const body={email}; if(st.utm)body.utm=st.utm; await api('/api/quiz/lead',body)}
+    try{const body={email}; if(st.utm)body.utm=st.utm; const lr=await api('/api/quiz/lead',body); if(lr&&lr.isMember&&lr.loginUrl){window.location.replace(lr.loginUrl);return;}}
     catch(e){saving=false; if(btn){btn.disabled=false;btn.textContent=PACK.email.btn} er.textContent=CT.apiErr; return}
     fbMatch(email);fbTrack('Lead');
     ensureSession(email);
@@ -1449,7 +1452,7 @@ function bind(s){
       }
       if(editing){st.email=v.replace(/[<>&"]/g,'');save();drawCoEm()}
       await ensureSession();
-      if(redirectUrl){window.location.href=withFb(redirectUrl);return}
+      if(redirectUrl){window.location.replace(withFb(redirectUrl));return}
       if(!stripeCheckout)return;
       showCardFields();
       if(cardCompleteTracked)reach('pay_card_submit');
@@ -1464,7 +1467,7 @@ function bind(s){
         const id=getAttempt();if(!id){er.textContent=CT.noAttempt;return}
         paying=true;devBtn.disabled=true;const devLabel=devBtn.textContent;devBtn.textContent=CT.wait;er.textContent='';
         try{const body={attemptId:id,email:st.email.replace(/[<>&"]/g,''),consent:true,locale:QUIZ_LOCALE,devBypass,flow:st.flow||'default'};const sid=funnelId();if(sid)body.sessionId=sid;const fb=fbclid();if(fb)body.fbclid=fb;const r=await api('/api/checkout',body);
-          if(!r||!r.checkoutUrl)throw new Error('checkout');window.location.href=withFb(r.checkoutUrl)}
+          if(!r||!r.checkoutUrl)throw new Error('checkout');window.location.replace(withFb(r.checkoutUrl))}
         catch(e){paying=false;devBtn.disabled=false;devBtn.textContent=devLabel;showPayError('dev',e)}};}
     drawCoEm();
     ensureSession();
@@ -1526,11 +1529,19 @@ function pickLocale(){const list=navigator.languages&&navigator.languages.length
 function fill(s,m){return String(s==null?'':s).replace(/\{(\w+)\}/g,function(_,k){return m[k]==null?'':m[k]})}
 function overlay(base,extra){if(extra==null||typeof extra!=='object')return base;if(Array.isArray(extra))return extra;const out=Array.isArray(base)?base.slice():Object.assign({},base);Object.keys(extra).forEach(function(k){const e=extra[k],b=base&&base[k];out[k]=(e&&typeof e==='object'&&!Array.isArray(e)&&b&&typeof b==='object'&&!Array.isArray(b))?overlay(b,e):e});return out}
 function applyScreenText(){const pack=PACK;if(!pack)return;S.forEach(function(s){const t=pack.screens&&pack.screens[s.id];if(!t)return;if(t.title)s.title=t.title;if(t.sub)s.sub=t.sub;if(t.text)s.text=t.text;if(t.btn)s.btn=t.btn;if(t.opts)s.opts=t.opts.slice();if(t.word&&s.v)s.v=Object.assign({},s.v,{word:t.word})})}
-function applyPack(pack){LOADER_Q=pack.loaderQ;UI2=pack.ui2;CT=pack.ct;OFFER_TXT=pack.offer;CATS=pack.cats;CHROME=pack.chrome;PACK=pack;document.documentElement.lang=QUIZ_LOCALE;const backBtn=document.getElementById('back');if(backBtn)backBtn.setAttribute('aria-label',CHROME.back);const skipBtn=document.getElementById('skiptest');if(skipBtn)skipBtn.textContent=CHROME.skip;applyScreenText()}
+function applyPack(pack){LOADER_Q=pack.loaderQ;UI2=pack.ui2;CT=pack.ct;OFFER_TXT=pack.offer;CATS=pack.cats;CHROME=pack.chrome;PACK=pack;document.documentElement.lang=QUIZ_LOCALE;const backBtn=document.getElementById('back');if(backBtn)backBtn.setAttribute('aria-label',CHROME.back);const skipBtn=document.getElementById('skiptest');if(skipBtn)skipBtn.textContent=CHROME.skip;const loginLink=document.getElementById('hdrLogin');if(loginLink){loginLink.textContent=(CHROME&&CHROME.login)||'Log in';loginLink.href=API_BASE_URL+'/login';}applyScreenText()}
 function applyQuestions(data){const qs=PACK&&PACK.questions||{};data.questions.forEach(function(q){const t=qs[q.id];if(!t)return;if(t.title)q.title=t.title;if(t.sub)q.sub=t.sub;if(t.options)q.options.forEach(function(o){if(t.options[o.id])o.label=t.options[o.id]})})}
 function applyPrompts(data){const p=data.prompts||{};S.forEach(function(s){const x=p[s.id];if(!x)return;s.v=Object.assign({},s.v||{});if(x.word)s.v.word=x.word;if(x.digits)s.v.digits=x.digits;if(x.shapes)s.v.shapes=x.shapes.slice()})}
 async function loadPack(){QUIZ_LOCALE=pickLocale();const en=await fetch('i18n/en.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()});if(QUIZ_LOCALE==='en'){applyPack(en);return}try{const loc=await fetch('i18n/'+QUIZ_LOCALE+'.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()});applyPack(overlay(en,loc))}catch(e){QUIZ_LOCALE='en';applyPack(en)}}
 (async function boot(){
+  const hasAccount = !QS_.get('retake') && !QS_.get('dev') && !QS_.get('bypass') && (
+    localStorage.getItem('iqb_has_account') === '1' ||
+    /(?:^|;\s*)iqb_has_account=1/.test(document.cookie)
+  );
+  if (hasAccount && API_BASE_URL) {
+    window.location.replace(API_BASE_URL + '/login');
+    return;
+  }
   fbclid();
   const u={source:QS_.get('utm_source'),medium:QS_.get('utm_medium'),campaign:QS_.get('utm_campaign')};
   if(u.source||u.medium||u.campaign){st.utm=Object.fromEntries(Object.entries(u).filter(([,v])=>v));save()}

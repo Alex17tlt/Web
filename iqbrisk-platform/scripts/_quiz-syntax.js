@@ -335,13 +335,73 @@ offer(){const T=OFFER_TXT,O=OFFER,pct=Math.round((1-O.trialPrice/O.oldPrice)*100
   const ico={lock:'<path d="M7 11V8a5 5 0 0 1 10 0v3"/><rect x="5" y="11" width="14" height="10" rx="2.5"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M8 3v4M16 3v4M4 10h16M9 15l2 2 4-4"/>',chat:'<path d="M5 18l-1 3 4-2h9a3 3 0 0 0 3-3V8a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/>'};
   const gico=['<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>','<path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/>','<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>','<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>'];
   const svgI=(p,c='#6D3DF2')=>`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+  const traitIntro=fill(T.revealIntro||'Your test answers reflect strong cognitive aptitude. Ranking in the upper percentile, your strengths in <b>{l}</b> and <b>{p}</b> are exceptional.',{l:(CATS&&CATS.log)||'logic',p:(CATS&&CATS.pat)||'patterns'});
+  const traitPat=(CATS&&CATS.pat)?`${CATS.pat} & ${(CATS&&CATS.log)||''}`:'Abstract Logic & Patterns';
+  const traitMem=(CATS&&CATS.mem)||'Working Memory & Retention';
+  const traitVis=(CATS&&CATS.vis)||'Spatial Reasoning & Mental Rotation';
   return `<div class="tophold"><div class="dbar2"><span class="clk"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6D3DF2" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="dtx">${T.exp}<b id="tm">15:00</b></span><button id="offbtn">${fill(T.off,{pct})}</button></div></div>
-  <div class="row5"><svg class="arc" viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="arcg" x1="0" x2="1"><stop offset="0" stop-color="#17C3A2" stop-opacity=".1"/><stop offset=".3" stop-color="#17C3A2" stop-opacity=".7"/><stop offset=".5" stop-color="#8F72F6"/><stop offset=".7" stop-color="#17C3A2" stop-opacity=".7"/><stop offset="1" stop-color="#17C3A2" stop-opacity=".1"/></linearGradient><filter id="arcb"><feGaussianBlur stdDeviation="3"/></filter></defs><path d="M20 88 Q200 -20 380 88" fill="none" stroke="url(#arcg)" stroke-width="6" filter="url(#arcb)" opacity=".6"/><path d="M20 88 Q200 -20 380 88" fill="none" stroke="url(#arcg)" stroke-width="1.6"/></svg>
-   ${['p1','p2','you','p4','p5'].map((k,i)=>`<div class="c5 ${i===2?'you':i===0||i===4?'o':''}"><div class="ph"><img src="${IMG[k]}" alt=""></div><span class="lb">${T.lbl5[i]}</span></div>`).join('')}</div>
+  <div id="iq-barchart" class="iq-bc-card iq-bc-blur">
+    <div class="iq-bc-head">
+      <span class="iq-bc-title">${T.scale||"IQ Score"}</span>
+      <div class="iq-bc-score">
+        <span class="iqr-num iqr-score-num">78</span>
+      </div>
+      <div class="iq-bc-pill">
+        <span>${T.topPill||"Top"}</span>
+        <strong class="iqr-num iqr-pill-num">9</strong>%
+      </div>
+    </div>
+    <div class="iq-bc-graph">
+      <div class="iq-bc-col">
+        <div class="iq-bc-bar-wrap"><div class="iq-bc-bar" style="--h:30%"></div></div>
+        <span class="iq-bc-lbl">&lt; 85</span>
+      </div>
+      <div class="iq-bc-col">
+        <div class="iq-bc-bar-wrap"><div class="iq-bc-bar" style="--h:64%"></div></div>
+        <span class="iq-bc-lbl">85–99</span>
+      </div>
+      <div class="iq-bc-col">
+        <div class="iq-bc-bar-wrap"><div class="iq-bc-bar" style="--h:90%"></div></div>
+        <span class="iq-bc-lbl">${(T.names&&T.names[1])||T.avg||"Average"}</span>
+      </div>
+      <div class="iq-bc-col is-you">
+        <div class="iq-bc-tag"><span>${T.you||"You"}</span><i></i></div>
+        <div class="iq-bc-bar-wrap">
+          <div class="iq-bc-bar" style="--h:82%"></div>
+        </div>
+        <span class="iq-bc-lbl">${(T.names&&T.names[3])||"High"}</span>
+      </div>
+      <div class="iq-bc-col">
+        <div class="iq-bc-bar-wrap"><div class="iq-bc-bar" style="--h:24%"></div></div>
+        <span class="iq-bc-lbl">${(T.names&&T.names[4])||T.gen||"Genius"}</span>
+      </div>
+    </div>
+    <p class="iq-bc-caption">${T.legend||"% = share of population across IQ distribution brackets"}</p>
+  </div>
+  <div class="trait-card">
+    <p class="trait-intro">${traitIntro}</p>
+    <div class="trait-list">
+      <div class="trait-item">
+        <div class="trait-meta"><span>${traitPat}</span><span class="trait-val" style="color:var(--g)">${T.revealSuperior||'Superior (Top 9%)'}</span></div>
+        <p class="trait-desc">${T.revealDesc||'You quickly detect underlying symmetry, structural rules, and non-verbal correlations that most people miss.'}</p>
+      </div>
+      <div class="trait-item trait-blurred" aria-hidden="true">
+        <div class="trait-meta"><span>${traitMem}</span><span class="trait-val" style="color:var(--p)">${T.lockt||'Locked in Full Report'}</span></div>
+        <p class="trait-desc">${T.prof2b||'Unlock the full report to see your exact score in every area.'}</p>
+      </div>
+      <div class="trait-item trait-blurred" aria-hidden="true">
+        <div class="trait-meta"><span>${traitVis}</span><span class="trait-val" style="color:var(--p)">${T.lockt||'Locked in Full Report'}</span></div>
+        <p class="trait-desc">${T.prof2b||'Unlock the full report to see your exact score in every area.'}</p>
+      </div>
+    </div>
+  </div>
   <div class="disc"><h2>${T.discH}</h2><p>${T.discS}</p><img class="dbrain" src="${IMG.brain}" alt=""><div class="dpills">${T.pills.map(p=>`<span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6D3DF2" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>${p}</span>`).join('')}</div></div>
   <div class="promo"><span class="pi">${svgI('<path d="M20 12v8H4v-8M2 7h20v5H2zM12 20V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/>','#fff')}</span><span>${fill(T.promo,{code:O.promo,pct})}</span></div>
   <div class="price"><div><b>${T.due}</b><small>${fill(T.trial,{d:O.trialDays})}</small><em>${fill(T.save,{pct})}</em></div><div class="pr2"><s>${money(O.oldPrice)}</s><b>${money(O.trialPrice)}</b></div></div>
   <button class="btn" id="getnow">${T.getnow}</button>
+  <div class="trust-ticker" aria-hidden="true"><div class="trust-track" id="trustTicker"></div></div>
+  <div class="press-row"><div class="press-title">${T.pressH||'Assessment Standards & Norms'}</div><div class="press-logos"><span class="press-pill">WAIS-IV Norms</span><span class="press-pill">Raven Progressive Matrices</span><span class="press-pill">Stanford-Binet Scale</span></div></div>
+  <div class="guar-box"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#17C3A2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg><div><b>${T.guarH||'100% Risk-Free 30-Day Guarantee'}</b><p>${T.guarP||"We're confident in the depth and accuracy of your IQ analysis. If you're not completely satisfied with your cognitive report, simply contact us within 30 days for a full refund — no questions asked."}</p></div></div>
   <div class="trust">${[ico.lock,ico.cal,ico.chat].map((p,i)=>`<div>${svgI(p)}<span>${T.trust[i]}</span></div>`).join('')}</div>
   <h2 class="h2">${T.getH}</h2>
   <div class="gets">${T.get.map((g,i)=>`<div><span>${svgI(gico[i])}</span><p>${g}</p></div>`).join('')}</div>
@@ -380,16 +440,16 @@ info2(s){const pc=Math.round(quizBarPct(cur));  // same curve as the header bar
 };
 
 /* ===== PLATFORM API (see QUIZ_API_CONTRACT.md) ===== */
-let qT0=0, REOPEN=false;
-const getAttempt=()=>{try{return localStorage.getItem('iqb_attempt_id')||''}catch(e){return ''}};
-function funnelId(){try{let id=localStorage.getItem('iqb_sid');if(id)return id;id=(crypto.randomUUID?crypto.randomUUID():(Date.now().toString(36)+Math.random().toString(36).slice(2))).slice(0,80);localStorage.setItem('iqb_sid',id);return id}catch(e){return ''}}
-function reach(step,extra){if(MOCK||!step)return;const sessionId=funnelId();if(!sessionId)return;try{const body={sessionId,step,flow:st.flow||'default'};if(extra&&extra.seconds!=null)body.seconds=extra.seconds;fetch(API_BASE_URL+'/api/quiz/step',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),keepalive:true}).catch(function(){})}catch(e){}}
+let qT0=0, REOPEN=false, memoryAttemptId='', memoryFunnelId='';
+const getAttempt=()=>{try{return memoryAttemptId||localStorage.getItem('iqb_attempt_id')||''}catch(e){return memoryAttemptId||''}};
+function funnelId(){try{let id=memoryFunnelId||localStorage.getItem('iqb_sid');if(id){memoryFunnelId=id;return id;}id=(crypto.randomUUID?crypto.randomUUID():(Date.now().toString(36)+Math.random().toString(36).slice(2))).slice(0,80);memoryFunnelId=id;localStorage.setItem('iqb_sid',id);return id}catch(e){return memoryFunnelId||''}}
+function reach(step,extra){try{if(window.posthog&&typeof window.posthog.capture==='function')window.posthog.capture('quiz_step',{step,sessionId:funnelId(),...(extra||{})});}catch(e){}if(MOCK||!step)return;const sessionId=funnelId();if(!sessionId)return;try{const body={sessionId,step,flow:st.flow||'default'};if(extra&&extra.seconds!=null)body.seconds=extra.seconds;fetch(API_BASE_URL+'/api/quiz/step',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),keepalive:true}).catch(function(){})}catch(e){}}
 const META='2619855165180420';
 function fbclid(){try{const q=QS_.get('fbclid');if(q)sessionStorage.setItem('iqb_fbclid',q);return q||sessionStorage.getItem('iqb_fbclid')||''}catch(e){return ''}}
 function withFb(url){const fb=fbclid();if(!fb)return url;try{const u=new URL(url);if(!u.searchParams.has('fbclid'))u.searchParams.set('fbclid',fb);return u.toString()}catch(e){return url}}
-function fbMatch(email){if(typeof fbq==='function'&&email)fbq('init',META,{em:email})}
+function fbMatch(email){if(typeof fbq==='function'&&email)fbq('init',META,{em:email});try{if(email&&window.posthog&&typeof window.posthog.identify==='function')window.posthog.identify(email,{email});}catch(e){}}
 function fbTrack(event,params,eventId){if(typeof fbq!=='function')return;fbq('track',event,params||{},eventId?{eventID:eventId}:undefined)}
-const setAttempt=id=>{try{localStorage.setItem('iqb_attempt_id',id)}catch(e){}};
+const setAttempt=id=>{memoryAttemptId=id;try{localStorage.setItem('iqb_attempt_id',id)}catch(e){}};
 async function api(path,body){
   if(MOCK){await new Promise(r=>setTimeout(r,500));
     if(path==='/api/quiz/lead')return {ok:true};
@@ -642,10 +702,118 @@ function mountPay(){
 }
 
 function showCardFields(){
+  try{if(sessionStorage.getItem('iqb_paid'))return;}catch(e){}
   const box=app.querySelector('#cocard');
   if(box)box.classList.add('open');
   if(!cardClickTracked){cardClickTracked=true;reach('pay_click');reach('pay_click_card');}
+  if(!stripeCheckout){ensureSession();return;}
   requestAnimationFrame(()=>requestAnimationFrame(mountPay));
+}
+
+function initIqBarChart(){
+  var root = document.getElementById('iq-barchart');
+  if (!root) return;
+  var score = root.querySelector('.iqr-score-num');
+  var pill = root.querySelector('.iqr-pill-num');
+  if (!score) return;
+
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    score.textContent = '126';
+    if (pill) pill.textContent = '9';
+    root.classList.add('iq-bc-blur');
+    return;
+  }
+
+  score.textContent = '70';
+  if (pill) pill.textContent = '85';
+  root.classList.remove('iq-bc-blur');
+
+  var START = 200,
+      RISE_MS = 1800,
+      BLUR_MS = 680,
+      START_VAL = 70,
+      FINAL_VAL = 125;
+
+  var ease = function(u){ return 1 - Math.pow(1 - u, 2.2); };
+  var t0 = performance.now();
+  var blurTriggered = false;
+  var rafId;
+
+  function tick(now) {
+    if (!root.isConnected) return;
+    var ms = now - t0 - START;
+    if (ms < 0) {
+      rafId = requestAnimationFrame(tick);
+      return;
+    }
+
+    if (ms >= BLUR_MS && !blurTriggered) {
+      blurTriggered = true;
+      root.classList.add('iq-bc-blur');
+    }
+
+    if (ms < RISE_MS) {
+      var progress = ease(ms / RISE_MS);
+      var current = Math.round(START_VAL + progress * (FINAL_VAL - START_VAL));
+      score.textContent = String(current);
+      if (pill) pill.textContent = String(Math.max(1, Math.round(85 - progress * 76)));
+      rafId = requestAnimationFrame(tick);
+    } else {
+      score.textContent = String(FINAL_VAL);
+      if (pill) pill.textContent = '9';
+    }
+  }
+
+  rafId = requestAnimationFrame(tick);
+  timers.push({ c: function(){ cancelAnimationFrame(rafId); } });
+}
+
+function initTicker(){
+  var track = document.getElementById('trustTicker');
+  if (!track || track.children.length) return;
+  var emails = [
+    'anna***@gmail.com', 'mar***iez@yahoo.com', 'steph***ez@gmail.com',
+    'joseph***@outlook.com', 'rio***@protonmail.com', 'amel***@hotmail.com',
+    'tom***27@icloud.com', 'sof***98@gmx.de', 'lu***az@gmail.com',
+    'ed***ds@outlook.com', 'han***@yahoo.fr', 'fer***@hotmail.es'
+  ];
+  var u = (OFFER_TXT && OFFER_TXT.tickerU) || 'certificate unlocked';
+  track.innerHTML = emails.concat(emails).map(function(e){
+    return '<span class="trust-item">' + e + ' · ' + u + '</span>';
+  }).join('');
+}
+
+function updateFloatingWallet(){
+  var w = app.querySelector('#coWallets');
+  var spacer = app.querySelector('#coWalletsSpacer');
+  var bar = app.querySelector('#ffswBar');
+  var payEl = app.querySelector('#pay');
+  var fbar = app.querySelector('#fbar');
+  if (!w || !w.classList.contains('on')) {
+    if (bar) bar.classList.remove('is-on');
+    if (spacer) spacer.classList.remove('is-on');
+    return;
+  }
+  var payRect = payEl ? payEl.getBoundingClientRect() : null;
+  var inView = payRect && payRect.top < window.innerHeight - 60 && payRect.bottom > 80;
+  var isMobile = window.innerWidth <= 640 || ('ontouchstart' in window);
+  var shouldFloat = isMobile && !inView && window.scrollY > 150;
+
+  if (shouldFloat) {
+    if (!w.classList.contains('floating-wallet')) {
+      if (spacer) { spacer.style.height = (w.offsetHeight || 55) + 'px'; spacer.classList.add('is-on'); }
+      w.classList.add('floating-wallet');
+      if (bar) bar.classList.add('is-on');
+      if (fbar) fbar.style.display = 'none';
+    }
+  } else {
+    if (w.classList.contains('floating-wallet')) {
+      w.classList.remove('floating-wallet');
+      if (spacer) { spacer.classList.remove('is-on'); spacer.style.height = ''; }
+      if (bar) bar.classList.remove('is-on');
+      if (fbar) fbar.style.display = '';
+    }
+  }
 }
 
 function mountWallets(){
@@ -656,16 +824,22 @@ function mountWallets(){
     let ex;
     try{ex=stripeCheckout.createExpressCheckoutElement({buttonHeight:55,paymentMethods:Object.assign({link:'never'},walletChoice())})}
     catch(e){ex=stripeCheckout.createExpressCheckoutElement()}
-    ex.mount(w);w.classList.add('on');if(or)or.hidden=false;
-    ex.on('ready',ev=>{const m=ev&&ev.availablePaymentMethods;if(m&&!m.applePay&&!m.googlePay){w.classList.remove('on');if(or)or.hidden=true;}});
-    ex.on('click',ev=>{try{reach('pay_click');const t=ev&&ev.expressPaymentType;if(t==='apple_pay')reach('pay_click_apple');else if(t==='google_pay')reach('pay_click_google');}catch(e){}if(ev&&typeof ev.resolve==='function')ev.resolve();});
+    ex.on('ready',ev=>{const m=ev&&ev.availablePaymentMethods;if(m&&!m.applePay&&!m.googlePay){w.classList.remove('on');if(or)or.hidden=true;}else{updateFloatingWallet();}});
+    ex.on('click',ev=>{try{reach('pay_click');const t=ev&&ev.expressPaymentType;if(t==='apple_pay'||t==='applePay')reach('pay_click_apple');else if(t==='google_pay'||t==='googlePay')reach('pay_click_google');}catch(e){}if(ev&&typeof ev.resolve==='function')ev.resolve();});
     ex.on('confirm',event=>confirmPay(event));
+    ex.mount(w);w.classList.add('on');if(or)or.hidden=false;
   }catch(e){showPayError('wallets',e);w.classList.remove('on');if(or)or.hidden=true;}
 }
 
 async function confirmPay(expressEvent){
   if(paying||!stripeCheckout)return;
-  if(expressEvent)reach('pay_wallet_submit');
+  if(expressEvent){
+    reach('pay_wallet_submit');
+    reach('pay_click');
+    const t=expressEvent.expressPaymentType;
+    if(t==='apple_pay'||t==='applePay')reach('pay_click_apple');
+    else if(t==='google_pay'||t==='googlePay')reach('pay_click_google');
+  }
   if(!payMounted&&!expressEvent)mountPay();
   const cardBtn=app.querySelector('#coCardPay');
   paying=true;
@@ -688,7 +862,7 @@ async function confirmPay(expressEvent){
     if(session){void session.currency;void session.minorUnitsAmountDivisor;const tot=session.total&&session.total.total;if(tot){void tot.amount;void tot.minorUnitsAmount;}}
     const result=await actions.confirm(expressEvent?{redirect:'if_required',expressCheckoutConfirmEvent:expressEvent}:{redirect:'if_required'});
     if(result&&result.type==='error'){paying=false;if(cardBtn){cardBtn.disabled=false;cardBtn.textContent=cardLabel;}notePayResult(expressEvent,result.error||result);return;}
-    if(result&&result.type==='success'&&handoffUrl){reach('pay_confirm_success');paying=false;let ref='';try{ref=new URL(handoffUrl).searchParams.get('ref')||'';}catch(e){}fbMatch(sessionEmail||st.email);fbTrack('StartTrial',{value:OFFER.trialPrice,currency:CUR,content_name:'IQ trial'},ref);window.location.href=withFb(handoffUrl);return;}
+    if(result&&result.type==='success'&&handoffUrl){reach('pay_confirm_success');paying=false;try{sessionStorage.setItem('iqb_paid','1');localStorage.setItem('iqb_has_account','1');localStorage.removeItem('iqb');document.cookie='iqb_has_account=1; path=/; max-age=31536000; SameSite=Lax';}catch(e){}let ref='';try{ref=new URL(handoffUrl).searchParams.get('ref')||'';}catch(e){}fbMatch(sessionEmail||st.email);fbTrack('StartTrial',{value:OFFER.trialPrice,currency:CUR,content_name:'IQ trial'},ref);window.location.replace(withFb(handoffUrl));return;}
     if(result&&(result.type==='requires_action'||result.status==='requires_action'||result.next_action)){reach('pay_3ds_shown');paying=false;if(cardBtn){cardBtn.disabled=false;cardBtn.textContent=cardLabel;}return;}
     reach('pay_confirm_unknown');
     reach('err_confirm_unknown');
@@ -759,7 +933,7 @@ function bind(s){
     if(!emailOk(v)){er.textContent=CT.badEmail;return}
     saving=true; if(btn){btn.disabled=true;btn.textContent=CT.wait}
     const email=v.replace(/[<>&"]/g,''); st.email=email; save();
-    try{const body={email}; if(st.utm)body.utm=st.utm; await api('/api/quiz/lead',body)}
+    try{const body={email}; if(st.utm)body.utm=st.utm; const lr=await api('/api/quiz/lead',body); if(lr&&lr.isMember&&lr.loginUrl){window.location.replace(lr.loginUrl);return;}}
     catch(e){saving=false; if(btn){btn.disabled=false;btn.textContent=PACK.email.btn} er.textContent=CT.apiErr; return}
     fbMatch(email);fbTrack('Lead');
     ensureSession(email);
@@ -810,11 +984,13 @@ function bind(s){
         if(editing){editing.style.borderColor='#D93A5B';editing.focus()}else ce.querySelector('#coEd').focus();
         return;
       }
-      reach('pay_card_submit');
       if(editing){st.email=v.replace(/[<>&"]/g,'');save();drawCoEm()}
       await ensureSession();
-      if(redirectUrl){window.location.href=withFb(redirectUrl);return}
-      if(stripeCheckout){showCardFields();confirmPay()}
+      if(redirectUrl){window.location.replace(withFb(redirectUrl));return}
+      if(!stripeCheckout)return;
+      showCardFields();
+      if(cardCompleteTracked)reach('pay_card_submit');
+      confirmPay();
     };
     window.addEventListener('pagehide',()=>{if(paying)reach('pay_tab_closed');});
     const devBypass=QS_.get('bypass')||'';
@@ -825,11 +1001,16 @@ function bind(s){
         const id=getAttempt();if(!id){er.textContent=CT.noAttempt;return}
         paying=true;devBtn.disabled=true;const devLabel=devBtn.textContent;devBtn.textContent=CT.wait;er.textContent='';
         try{const body={attemptId:id,email:st.email.replace(/[<>&"]/g,''),consent:true,locale:QUIZ_LOCALE,devBypass,flow:st.flow||'default'};const sid=funnelId();if(sid)body.sessionId=sid;const fb=fbclid();if(fb)body.fbclid=fb;const r=await api('/api/checkout',body);
-          if(!r||!r.checkoutUrl)throw new Error('checkout');window.location.href=withFb(r.checkoutUrl)}
+          if(!r||!r.checkoutUrl)throw new Error('checkout');window.location.replace(withFb(r.checkoutUrl))}
         catch(e){paying=false;devBtn.disabled=false;devBtn.textContent=devLabel;showPayError('dev',e)}};}
     drawCoEm();
     ensureSession();
     mountWallets();
+    initIqBarChart();
+    initTicker();
+    updateFloatingWallet();
+    window.addEventListener('scroll', updateFloatingWallet, { passive: true });
+    timers.push({ c: () => window.removeEventListener('scroll', updateFloatingWallet) });
     if(REOPEN){REOPEN=false;scrollPay()}
     // reviews carousel
     const rv=app.querySelector('#revs'),dots=[...app.querySelectorAll('.rdots i')];let ri=0;const show=i=>{ri=i;rv.scrollTo({left:rv.children[i].offsetLeft-rv.offsetLeft,behavior:'smooth'})};
@@ -882,11 +1063,19 @@ function pickLocale(){const list=navigator.languages&&navigator.languages.length
 function fill(s,m){return String(s==null?'':s).replace(/\{(\w+)\}/g,function(_,k){return m[k]==null?'':m[k]})}
 function overlay(base,extra){if(extra==null||typeof extra!=='object')return base;if(Array.isArray(extra))return extra;const out=Array.isArray(base)?base.slice():Object.assign({},base);Object.keys(extra).forEach(function(k){const e=extra[k],b=base&&base[k];out[k]=(e&&typeof e==='object'&&!Array.isArray(e)&&b&&typeof b==='object'&&!Array.isArray(b))?overlay(b,e):e});return out}
 function applyScreenText(){const pack=PACK;if(!pack)return;S.forEach(function(s){const t=pack.screens&&pack.screens[s.id];if(!t)return;if(t.title)s.title=t.title;if(t.sub)s.sub=t.sub;if(t.text)s.text=t.text;if(t.btn)s.btn=t.btn;if(t.opts)s.opts=t.opts.slice();if(t.word&&s.v)s.v=Object.assign({},s.v,{word:t.word})})}
-function applyPack(pack){LOADER_Q=pack.loaderQ;UI2=pack.ui2;CT=pack.ct;OFFER_TXT=pack.offer;CATS=pack.cats;CHROME=pack.chrome;PACK=pack;document.documentElement.lang=QUIZ_LOCALE;const backBtn=document.getElementById('back');if(backBtn)backBtn.setAttribute('aria-label',CHROME.back);const skipBtn=document.getElementById('skiptest');if(skipBtn)skipBtn.textContent=CHROME.skip;applyScreenText()}
+function applyPack(pack){LOADER_Q=pack.loaderQ;UI2=pack.ui2;CT=pack.ct;OFFER_TXT=pack.offer;CATS=pack.cats;CHROME=pack.chrome;PACK=pack;document.documentElement.lang=QUIZ_LOCALE;const backBtn=document.getElementById('back');if(backBtn)backBtn.setAttribute('aria-label',CHROME.back);const skipBtn=document.getElementById('skiptest');if(skipBtn)skipBtn.textContent=CHROME.skip;const loginLink=document.getElementById('hdrLogin');if(loginLink){loginLink.textContent=(CHROME&&CHROME.login)||'Log in';loginLink.href=API_BASE_URL+'/login';}applyScreenText()}
 function applyQuestions(data){const qs=PACK&&PACK.questions||{};data.questions.forEach(function(q){const t=qs[q.id];if(!t)return;if(t.title)q.title=t.title;if(t.sub)q.sub=t.sub;if(t.options)q.options.forEach(function(o){if(t.options[o.id])o.label=t.options[o.id]})})}
 function applyPrompts(data){const p=data.prompts||{};S.forEach(function(s){const x=p[s.id];if(!x)return;s.v=Object.assign({},s.v||{});if(x.word)s.v.word=x.word;if(x.digits)s.v.digits=x.digits;if(x.shapes)s.v.shapes=x.shapes.slice()})}
 async function loadPack(){QUIZ_LOCALE=pickLocale();const en=await fetch('i18n/en.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()});if(QUIZ_LOCALE==='en'){applyPack(en);return}try{const loc=await fetch('i18n/'+QUIZ_LOCALE+'.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()});applyPack(overlay(en,loc))}catch(e){QUIZ_LOCALE='en';applyPack(en)}}
 (async function boot(){
+  const hasAccount = !QS_.get('retake') && !QS_.get('dev') && !QS_.get('bypass') && (
+    localStorage.getItem('iqb_has_account') === '1' ||
+    /(?:^|;\s*)iqb_has_account=1/.test(document.cookie)
+  );
+  if (hasAccount && API_BASE_URL) {
+    window.location.replace(API_BASE_URL + '/login');
+    return;
+  }
   fbclid();
   const u={source:QS_.get('utm_source'),medium:QS_.get('utm_medium'),campaign:QS_.get('utm_campaign')};
   if(u.source||u.medium||u.campaign){st.utm=Object.fromEntries(Object.entries(u).filter(([,v])=>v));save()}
@@ -919,4 +1108,4 @@ async function loadPack(){QUIZ_LOCALE=pickLocale();const en=await fetch('i18n/en
   };
   window.addEventListener('hashchange',render);
   render();
-})();
+})();

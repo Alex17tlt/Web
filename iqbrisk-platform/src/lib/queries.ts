@@ -1,6 +1,6 @@
 import { and, desc, eq, isNotNull, isNull } from "drizzle-orm";
 import { db } from "@/db";
-import { checkouts, quizAttempts, reportPurchases, subscriptions, type Subscription } from "@/db/schema";
+import { checkouts, quizAttempts, reportPurchases, subscriptions, users, type Subscription } from "@/db/schema";
 
 export function getLatestSubscription(userId: string) {
   return db
@@ -15,6 +15,12 @@ export function getLatestSubscription(userId: string) {
 /** past_due keeps access while Stripe retries the card; Stripe cancels when retries run out. */
 export function hasAccess(sub: Subscription) {
   return ["trialing", "active", "canceling", "past_due"].includes(sub.status) && sub.currentPeriodEnd.getTime() > Date.now();
+}
+
+export function activeMember(email: string) {
+  const user = db.select({ id: users.id, email: users.email }).from(users).where(eq(users.email, email)).get();
+  const sub = user ? getLatestSubscription(user.id) : undefined;
+  return user && sub && hasAccess(sub) ? user : null;
 }
 
 /** A detailed-report purchase that has not been refunded. */

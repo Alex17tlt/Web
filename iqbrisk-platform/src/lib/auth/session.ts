@@ -11,6 +11,32 @@ import { getLatestSubscription, hasAccess } from "@/lib/queries";
 import { signToken, verifyToken } from "./tokens";
 
 export const SESSION_COOKIE = "iqb_session";
+export const ACCOUNT_COOKIE = "iqb_has_account";
+
+export function sharedCookieDomain(): string | undefined {
+  if (process.env.NODE_ENV !== "production") return undefined;
+  try {
+    const raw = config.siteUrl || config.appUrl;
+    const hostname = new URL(raw).hostname;
+    const parts = hostname.split(".");
+    if (parts.length >= 2) {
+      return `.${parts.slice(-2).join(".")}`;
+    }
+  } catch {}
+  return undefined;
+}
+
+export function accountCookieOptions() {
+  const domain = sharedCookieDomain();
+  return {
+    path: "/",
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax" as const,
+    httpOnly: false,
+    maxAge: 365 * 24 * 60 * 60,
+    ...(domain ? { domain } : {}),
+  };
+}
 
 const cookieBase = {
   httpOnly: true,
@@ -28,6 +54,7 @@ function sessionToken(user: User) {
 export async function attachSession(res: NextResponse, user: User) {
   res.cookies.set(SESSION_COOKIE, await sessionToken(user), cookieBase);
   res.cookies.set(LOCALE_COOKIE, user.locale, { ...cookieBase, httpOnly: false });
+  res.cookies.set(ACCOUNT_COOKIE, "1", accountCookieOptions());
   return res;
 }
 
@@ -36,6 +63,7 @@ export async function startSession(user: User) {
   const store = await cookies();
   store.set(SESSION_COOKIE, await sessionToken(user), cookieBase);
   store.set(LOCALE_COOKIE, user.locale, { ...cookieBase, httpOnly: false });
+  store.set(ACCOUNT_COOKIE, "1", accountCookieOptions());
 }
 
 export const getCurrentUser = cache(async (): Promise<User | null> => {

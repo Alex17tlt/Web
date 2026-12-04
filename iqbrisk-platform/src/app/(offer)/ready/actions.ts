@@ -3,7 +3,7 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { dashboardReturnPath, issueLoginCode, LOGIN_EMAIL_COOKIE, LOGIN_NEXT_COOKIE } from "@/lib/auth/login-codes";
-import { requireMember, SESSION_COOKIE } from "@/lib/auth/session";
+import { ACCOUNT_COOKIE, accountCookieOptions, requireMember, SESSION_COOKIE } from "@/lib/auth/session";
 import { sendLoginEmail } from "@/lib/email";
 
 const cookieBase = {
@@ -31,6 +31,7 @@ export async function continueFromReady(formData: FormData) {
   const store = await cookies();
   store.set(LOGIN_EMAIL_COOKIE, user.email, cookieBase);
   store.set(LOGIN_NEXT_COOKIE, next, cookieBase);
+  store.set(ACCOUNT_COOKIE, "1", accountCookieOptions());
   store.set(SESSION_COOKIE, "", { ...cookieBase, maxAge: 0 });
   redirect("/login?sent=1");
 }

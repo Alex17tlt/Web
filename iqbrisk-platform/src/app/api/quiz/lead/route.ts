@@ -1,8 +1,10 @@
 import { z } from "zod";
 import { db } from "@/db";
 import { leads } from "@/db/schema";
+import { appUrl } from "@/lib/config";
 import { jsonError, jsonResponse, preflight } from "@/lib/cors";
 import { countryFrom } from "@/lib/geo";
+import { activeMember } from "@/lib/queries";
 
 const Body = z.object({
   email: z.string().trim().toLowerCase().email().max(254),
@@ -29,6 +31,15 @@ export async function POST(req: Request) {
     .values({ id: crypto.randomUUID(), email, utm: tags, country, createdAt: now, updatedAt: now })
     .onConflictDoUpdate({ target: leads.email, set: refresh })
     .run();
+
+  const member = activeMember(email);
+  if (member) {
+    return jsonResponse(req, {
+      ok: true,
+      isMember: true,
+      loginUrl: appUrl(`/login?existing=1&email=${encodeURIComponent(member.email)}`),
+    });
+  }
 
   return jsonResponse(req, { ok: true });
 }

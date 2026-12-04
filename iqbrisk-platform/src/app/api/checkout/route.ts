@@ -11,7 +11,7 @@ import { describePaymentError, getPaymentProvider } from "@/lib/payments";
 import { createElementsCheckout } from "@/lib/payments/stripe";
 import { captureServerEvent } from "@/lib/posthog-server";
 import { funnelSessionOk } from "@/lib/funnel";
-import { getLatestSubscription, hasAccess } from "@/lib/queries";
+import { activeMember, getLatestSubscription, hasAccess } from "@/lib/queries";
 
 const Body = z.object({
   attemptId: z.string().min(1).max(100),
@@ -31,12 +31,6 @@ function devBypassOk(given: string) {
   const a = createHash("sha256").update(secret).digest();
   const b = createHash("sha256").update(given).digest();
   return timingSafeEqual(a, b);
-}
-
-function activeMember(email: string) {
-  const user = db.select({ id: users.id, email: users.email }).from(users).where(eq(users.email, email)).get();
-  const sub = user ? getLatestSubscription(user.id) : undefined;
-  return user && sub && hasAccess(sub) ? user : null;
 }
 
 /** Account email to prefill on the sign-in screen. Prefer the address they just typed when it is a real account. */
