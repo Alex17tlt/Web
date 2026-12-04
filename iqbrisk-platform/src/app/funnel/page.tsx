@@ -803,6 +803,9 @@ function AnalyticsHeader({
         <div>
           <div className="flex flex-wrap items-center gap-2">
             <span className="eyebrow">Analytics</span>
+            <span className="rounded-full bg-surface-3 px-2 py-0.5 text-[10px] font-bold text-muted" title="All reporting dates and metrics are calculated in UTC+3">
+              UTC+3
+            </span>
             <a href={link(activeFlow, "funnel")} className={pill(section === "funnel")}>
               Funnel
             </a>

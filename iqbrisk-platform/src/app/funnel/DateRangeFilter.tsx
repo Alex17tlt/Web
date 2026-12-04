@@ -138,7 +138,7 @@ export function DateRangeFilter({
                 />
               </svg>
             </span>
-            <span>Select Range:</span>
+            <span>Select Range (UTC+3):</span>
           </div>
 
           <div className="flex flex-col min-[440px]:flex-row min-[440px]:items-center gap-2 w-full sm:w-auto">

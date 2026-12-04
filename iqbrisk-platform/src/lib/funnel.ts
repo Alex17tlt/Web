@@ -29,9 +29,13 @@ const PAY_METHODS = [
 
 export type FunnelRange = "today" | "yesterday" | "7" | "30" | "all";
 
+/** Timezone offset for analytics reporting: UTC+3 (e.g. MSK / EEST). */
+export const ANALYTICS_TZ_OFFSET_HOURS = 3;
+export const ANALYTICS_TZ_OFFSET_MS = ANALYTICS_TZ_OFFSET_HOURS * 60 * 60 * 1000;
+
 const DAY_REGEX = /^(\d{4})-(\d{2})-(\d{2})$/;
 
-/** Midnight UTC of a calendar day (YYYY-MM-DD). Invalid dates return null. */
+/** Midnight in UTC+3 of a calendar day (YYYY-MM-DD), returned as UTC Date. Invalid dates return null. */
 export function utcDay(value: string | undefined | null): Date | null {
   if (!value) return null;
   const match = DAY_REGEX.exec(value);
@@ -39,29 +43,38 @@ export function utcDay(value: string | undefined | null): Date | null {
   const year = Number(match[1]);
   const month = Number(match[2]);
   const day = Number(match[3]);
-  const date = new Date(Date.UTC(year, month - 1, day));
-  if (date.getUTCFullYear() !== year || date.getUTCMonth() !== month - 1 || date.getUTCDate() !== day) return null;
-  return date;
+  const utcDate = new Date(Date.UTC(year, month - 1, day));
+  if (utcDate.getUTCFullYear() !== year || utcDate.getUTCMonth() !== month - 1 || utcDate.getUTCDate() !== day) return null;
+  return new Date(utcDate.getTime() - ANALYTICS_TZ_OFFSET_MS);
 }
 
+/** Converts a Date to YYYY-MM-DD string in UTC+3. */
 export function dayKey(date: Date): string {
-  const month = String(date.getUTCMonth() + 1).padStart(2, "0");
-  const day = String(date.getUTCDate()).padStart(2, "0");
-  return `${date.getUTCFullYear()}-${month}-${day}`;
+  const shifted = new Date(date.getTime() + ANALYTICS_TZ_OFFSET_MS);
+  const month = String(shifted.getUTCMonth() + 1).padStart(2, "0");
+  const day = String(shifted.getUTCDate()).padStart(2, "0");
+  return `${shifted.getUTCFullYear()}-${month}-${day}`;
 }
 
+/** Midnight UTC+3 of the current calendar day, returned as UTC Date. */
 export function utcToday(): Date {
   const now = new Date();
-  return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+  const shifted = new Date(now.getTime() + ANALYTICS_TZ_OFFSET_MS);
+  const year = shifted.getUTCFullYear();
+  const month = shifted.getUTCMonth();
+  const day = shifted.getUTCDate();
+  return new Date(Date.UTC(year, month, day) - ANALYTICS_TZ_OFFSET_MS);
 }
 
+/** Midnight UTC+3 of yesterday's calendar day, returned as UTC Date. */
 export function utcYesterday(): Date {
   const today = utcToday();
-  return new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate() - 1));
+  return new Date(today.getTime() - 24 * 60 * 60 * 1000);
 }
 
+/** Advances date by exactly 24 hours (one calendar day in UTC+3). */
 export function nextUtcDay(date: Date): Date {
-  return new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate() + 1));
+  return new Date(date.getTime() + 24 * 60 * 60 * 1000);
 }
 
 export type ResolvedDateBounds = {
@@ -94,9 +107,9 @@ export function resolveDateBounds(params: {
     const [start, end] = fromDay.getTime() <= toDay.getTime() ? [fromDay, toDay] : [toDay, fromDay];
     const sKey = dayKey(start);
     const eKey = dayKey(end);
-    let label = `${sKey} → ${eKey}`;
+    let label = `${sKey} → ${eKey} (UTC+3)`;
     if (sKey === eKey) {
-      label = sKey === todayStr ? `Today (${sKey})` : sKey === yesterdayStr ? `Yesterday (${sKey})` : sKey;
+      label = sKey === todayStr ? `Today (${sKey}, UTC+3)` : sKey === yesterdayStr ? `Yesterday (${sKey}, UTC+3)` : `${sKey} (UTC+3)`;
     }
     return {
       since: start,
@@ -122,7 +135,7 @@ export function resolveDateBounds(params: {
       toKey: todayStr,
       todayKey: todayStr,
       yesterdayKey: yesterdayStr,
-      displayLabel: `Today (${todayStr})`,
+      displayLabel: `Today (${todayStr}, UTC+3)`,
       isCustom: false,
     };
   }
@@ -136,37 +149,39 @@ export function resolveDateBounds(params: {
       toKey: yesterdayStr,
       todayKey: todayStr,
       yesterdayKey: yesterdayStr,
-      displayLabel: `Yesterday (${yesterdayStr})`,
+      displayLabel: `Yesterday (${yesterdayStr}, UTC+3)`,
       isCustom: false,
     };
   }
 
   if (r === "7") {
-    const sevenDaysAgo = new Date(Date.now() - 7 * 86_400_000);
+    const sevenDaysAgo = new Date(today.getTime() - 6 * 86_400_000);
+    const sevenKey = dayKey(sevenDaysAgo);
     return {
       since: sevenDaysAgo,
-      until: null,
+      until: nextUtcDay(today),
       range: "7",
-      fromKey: dayKey(sevenDaysAgo),
+      fromKey: sevenKey,
       toKey: todayStr,
       todayKey: todayStr,
       yesterdayKey: yesterdayStr,
-      displayLabel: `Last 7 days (${dayKey(sevenDaysAgo)} → ${todayStr})`,
+      displayLabel: `Last 7 days (${sevenKey} → ${todayStr}, UTC+3)`,
       isCustom: false,
     };
   }
 
   if (r === "30") {
-    const thirtyDaysAgo = new Date(Date.now() - 30 * 86_400_000);
+    const thirtyDaysAgo = new Date(today.getTime() - 29 * 86_400_000);
+    const thirtyKey = dayKey(thirtyDaysAgo);
     return {
       since: thirtyDaysAgo,
-      until: null,
+      until: nextUtcDay(today),
       range: "30",
-      fromKey: dayKey(thirtyDaysAgo),
+      fromKey: thirtyKey,
       toKey: todayStr,
       todayKey: todayStr,
       yesterdayKey: yesterdayStr,
-      displayLabel: `Last 30 days (${dayKey(thirtyDaysAgo)} → ${todayStr})`,
+      displayLabel: `Last 30 days (${thirtyKey} → ${todayStr}, UTC+3)`,
       isCustom: false,
     };
   }
@@ -180,7 +195,7 @@ export function resolveDateBounds(params: {
     toKey: "",
     todayKey: todayStr,
     yesterdayKey: yesterdayStr,
-    displayLabel: "All time",
+    displayLabel: "All time (UTC+3)",
     isCustom: false,
   };
 }
