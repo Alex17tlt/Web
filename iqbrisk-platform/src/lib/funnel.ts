@@ -257,36 +257,89 @@ function trialPaidAfterClick(since: Date | null, until: Date | null, flowId?: st
   return paid;
 }
 
-/** Visitors who pressed Pay on the card form and then bought the trial. Always a subset of pay_card_submit. */
-function cardTrialPaidAfterClick(since: Date | null, until: Date | null, flowId?: string | null) {
-  let paid = 0;
-  for (const steps of stepsBySession(since, until, flowId).values()) {
-    if (
-      steps.has("pay_card_submit") &&
-      (steps.has("trial_card") || (paidTrial(steps) && !steps.has("trial_google") && !steps.has("trial_apple")))
-    ) {
-      paid++;
-    }
-  }
-  return paid;
+const CARD_ELEMENT_STEPS = ["pay_card_ready", "pay_card_loaderror", "pay_card_focus", "pay_card_typing", "pay_card_complete", "trial_card"];
+
+/** True when Stripe was actually asked to render the card form for this session. */
+function sessionSawCardElement(steps: Set<string>) {
+  return CARD_ELEMENT_STEPS.some((step) => steps.has(step));
 }
 
-/** Distinct visitors who opened the card form. Excludes post-purchase clicks by users who already paid via a wallet. */
-function cardOpenersCount(since: Date | null, until: Date | null, flowId?: string | null) {
-  let count = 0;
+/**
+ * Wallet buyers who later expand the card row. The element never mounts for them,
+ * so they are not card-form visitors.
+ */
+function postPurchaseWalletClick(steps: Set<string>) {
+  return (
+    (steps.has("trial_google") || steps.has("trial_apple")) &&
+    !sessionSawCardElement(steps)
+  );
+}
+
+type CardProgressCounts = {
+  opened: number;
+  ready: number;
+  focus: number;
+  typing: number;
+  complete: number;
+  submit: number;
+  paid: number;
+  loadErrors: number;
+  /** Accordion expanded, but Stripe was never mounted. Placeholder fields only. */
+  accordionWithoutForm: number;
+};
+
+/**
+ * Session-level card progression. Each count is a subset of the one above it.
+ * A Pay click on the placeholder (no Stripe element) does not count as Clicked Pay,
+ * and an accordion open with no element does not count as Opened Card.
+ */
+function cardProgressCounts(since: Date | null, until: Date | null, flowId?: string | null): CardProgressCounts {
+  const counts: CardProgressCounts = {
+    opened: 0,
+    ready: 0,
+    focus: 0,
+    typing: 0,
+    complete: 0,
+    submit: 0,
+    paid: 0,
+    loadErrors: 0,
+    accordionWithoutForm: 0,
+  };
+
   for (const steps of stepsBySession(since, until, flowId).values()) {
-    if (!steps.has("pay_click_card")) continue;
-    // Exclude post-purchase accordion clicks from users who already bought via a wallet
-    if (
-      (steps.has("trial_google") || steps.has("trial_apple")) &&
-      !steps.has("pay_card_ready") &&
-      !steps.has("pay_card_submit")
-    ) {
+    const sawElement = sessionSawCardElement(steps);
+    if (!sawElement) {
+      if (steps.has("pay_click_card") && !postPurchaseWalletClick(steps)) counts.accordionWithoutForm++;
       continue;
     }
-    count++;
+
+    const isCardPaid =
+      steps.has("trial_card") ||
+      (paidTrial(steps) && !steps.has("trial_google") && !steps.has("trial_apple"));
+    const isSubmittedToStripe =
+      isCardPaid ||
+      steps.has("pay_confirm_success") ||
+      steps.has("pay_3ds_shown") ||
+      [...steps].some((s) => s.startsWith("dec_"));
+
+    const complete = steps.has("pay_card_complete") || isSubmittedToStripe;
+    const submit = complete && (steps.has("pay_card_submit") || isSubmittedToStripe);
+    const paid = submit && isCardPaid;
+    const typing = steps.has("pay_card_typing") || complete;
+    const focus = steps.has("pay_card_focus") || typing;
+    const ready = steps.has("pay_card_ready") || focus;
+
+    counts.opened++;
+    if (steps.has("pay_card_loaderror")) counts.loadErrors++;
+    if (ready) counts.ready++;
+    if (focus) counts.focus++;
+    if (typing) counts.typing++;
+    if (complete) counts.complete++;
+    if (submit) counts.submit++;
+    if (paid) counts.paid++;
   }
-  return count;
+
+  return counts;
 }
 
 export function funnelSessionOk(sessionId: string) {
@@ -751,6 +804,8 @@ export type CardCheckoutReport = {
   validationErrors: CardIssueRow[];
   declineReasons: CardIssueRow[];
   loadErrors: number;
+  /** Accordion opens where Stripe never mounted. Kept out of the 7 steps. */
+  accordionWithoutForm: number;
   syncedFrom: Date | null;
   legacyExcluded: number;
   isAwaitingData: boolean;
@@ -883,6 +938,7 @@ export function cardCheckoutReport(
       validationErrors: [],
       declineReasons: [],
       loadErrors: 0,
+      accordionWithoutForm: 0,
       syncedFrom: null,
       legacyExcluded: totalRawCardOpeners,
       isAwaitingData: true,
@@ -893,35 +949,28 @@ export function cardCheckoutReport(
   const syncedSince = since && since > telemetryEpoch ? since : telemetryEpoch;
   const byStep = stepCounts(syncedSince, until, flowId);
 
-  const loadErrors = byStep.get("pay_card_loaderror") ?? 0;
-  const rawOpeners = cardOpenersCount(syncedSince, until, flowId);
-  const cardReady = byStep.get("pay_card_ready") ?? 0;
-  const cardFocus = byStep.get("pay_card_focus") ?? 0;
-  const cardTyping = byStep.get("pay_card_typing") ?? 0;
-  const cardComplete = byStep.get("pay_card_complete") ?? 0;
-  const cardSubmit = byStep.get("pay_card_submit") ?? 0;
-  // Same visitors as "Clicked Pay" who later bought: keeps step 7 a true subset of step 6.
-  const cardTrial = cardTrialPaidAfterClick(syncedSince, until, flowId);
+  const progress = cardProgressCounts(syncedSince, until, flowId);
+  const loadErrors = progress.loadErrors;
+  const cardReady = progress.ready;
+  const cardFocus = progress.focus;
+  const cardTyping = progress.typing;
+  const cardComplete = progress.complete;
+  const cardSubmit = progress.submit;
+  const cardTrial = progress.paid;
+  const openedCard = progress.opened;
+  const accordionWithoutForm = progress.accordionWithoutForm;
 
-  // Anyone who loaded, focused, or typed in the card form inherently opened the card.
-  // This guarantees Opened Card is never less than Form Loaded.
-  const openedCard = Math.max(
-    rawOpeners,
-    cardReady,
-    cardFocus,
-    cardTyping,
-    cardComplete,
-    cardSubmit,
-    cardTrial,
-  );
-  const legacyExcluded = Math.max(0, totalRawCardOpeners - openedCard);
+  // Clicks recorded before card-element telemetry existed. Same-day placeholder
+  // opens are accordionWithoutForm, not "older visits".
+  const legacyUntil = since && since > telemetryEpoch ? since : telemetryEpoch;
+  const legacyExcluded = stepCounts(since, legacyUntil, flowId).get("pay_click_card") ?? 0;
 
   const rawSteps = [
     {
       id: "open",
       stepId: "pay_click_card",
       label: "Opened Card",
-      sublabel: "Expanded card payment accordion",
+      sublabel: "Stripe card form actually opened",
       people: openedCard,
     },
     {
@@ -956,7 +1005,7 @@ export function cardCheckoutReport(
       id: "submit",
       stepId: "pay_card_submit",
       label: "Clicked Pay",
-      sublabel: "Submitted checkout form",
+      sublabel: "Pay pressed after the card was valid",
       people: cardSubmit,
     },
     {
@@ -988,7 +1037,7 @@ export function cardCheckoutReport(
           insight =
             loadErrors > 0
               ? `${loadErrors} Stripe Element load failure(s) recorded. Review client error logs below.`
-              : "Zero Stripe load errors recorded. Visitors toggled the accordion and bounced or navigated away before fields rendered.";
+              : "The Stripe element was opened but never became ready, and no load error was recorded.";
         } else if (s.id === "focus") {
           insight = "Users opened the card form but left without touching any input. This points to hesitation over the $39.99/mo rebill terms or not having their physical card handy.";
         } else if (s.id === "typing") {
@@ -1055,6 +1104,7 @@ export function cardCheckoutReport(
     validationErrors,
     declineReasons,
     loadErrors,
+    accordionWithoutForm,
     syncedFrom: telemetryEpoch,
     legacyExcluded,
     isAwaitingData: false,

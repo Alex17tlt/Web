@@ -326,7 +326,7 @@ function CardCheckoutDiagnostics({
     {
       label: "Card Openers",
       value: report.openedCard.toLocaleString(),
-      sub: "Expanded card accordion",
+      sub: "Stripe form opened",
       color: "text-ink",
     },
     {
@@ -424,6 +424,12 @@ function CardCheckoutDiagnostics({
                 <span>Primary Abandonment Leak: -{report.biggestDrop.dropPercent}% drop between {report.biggestDrop.fromStep} and {report.biggestDrop.toStep}</span>
               </div>
               <p className="mt-1 text-muted pl-6">{report.biggestDrop.insight}</p>
+            </div>
+          )}
+
+          {report.accordionWithoutForm > 0 && (
+            <div className="rounded-2xl border border-line bg-surface-2/40 p-4 text-xs text-muted">
+              {report.accordionWithoutForm === 1 ? "1 visitor" : `${report.accordionWithoutForm} visitors`} expanded the card row before checkout had a Stripe session. Those visits stay out of the 7 steps: the fields on screen were placeholders, and a Pay tap there is left out of Clicked Pay. Stripe recorded no load error because the element was never created.
             </div>
           )}
 
