@@ -1,0 +1,62 @@
+{
+  "ui": {
+    "tag": "10 minutit · 13 küsimust",
+    "title": "Töömälu <em>mahu</em> test",
+    "sub": "13 järjestikuse raskusega ülesannet aktiivse meeldejätmise, asukohtade vahetuse ja mentaalse töötlemise kohta.",
+    "questions": "küsimust",
+    "minutes": "minutit",
+    "areas": "oskusvaldkonda",
+    "start": "Alusta testi",
+    "rules": [
+      "Küsimused muutuvad edenedes raskemaks.",
+      "Lahenda mõttes, ilma paberist mudeliteta.",
+      "Võid küsimuse vahele jätta, kuid tagasi minna ei saa.",
+      "Kui taimer jõuab nulli, test lõpeb."
+    ],
+    "disclaimer": "Sinu ruumilise mõtlemise skoor näitab teenitud punktide osakaalu, kusjuures raskemad küsimused annavad rohkem punkte. See on treeningvahend, mitte standardiseeritud või kliiniline hinnang.",
+    "domains": {
+      "span": "Mälumaht ja meenutamine",
+      "reorder": "Järjestuste manipuleerimine",
+      "exec": "Täidesaatev jälgimine ja vahetused"
+    },
+    "tips": {
+      "span": "Chunk sequences into pairs (e.g. 48 and 27) rather than memorizing individual digits.",
+      "reorder": "To reverse a sequence, anchor the final element immediately and scan backwards in your mind.",
+      "exec": "In multi-step swap puzzles, track only the target object rather than trying to follow all items at once."
+    },
+    "skip": "Jäta vahele",
+    "next": "Edasi",
+    "finish": "Vaata tulemust",
+    "timeout": "Aeg on läbi. Siin on sinu tulemus vastatud küsimuste põhjal.",
+    "yourScore": "Sinu ruumilise mõtlemise skoor",
+    "levels": [
+      {
+        "label": "Erakordne",
+        "text": "Pöörad, voldid ja vahetad vaatenurki kergusega."
+      },
+      {
+        "label": "Tugev",
+        "text": "Sinu ruumilise mõtlemise oskused on baastasemest tunduvalt kõrgemad. Kõige raskemad pööramisülesanded on sinu järgmine samm."
+      },
+      {
+        "label": "Hea",
+        "text": "Saad enamiku ülesannetega hakkama. Regulaarne pööramis- ja võrguülesannete harjutamine viib sind kiiresti edasi."
+      },
+      {
+        "label": "Arenev",
+        "text": "Ruumiline mõtlemine paraneb harjutades kiiresti. Alusta vaatenurga- ja paberiülesannetest."
+      }
+    ],
+    "correct": "Õigeid vastuseid",
+    "time": "Aeg",
+    "strongest": "Tugevaim oskus",
+    "profile": "Sinu profiil",
+    "review": "Vaata vastuseid",
+    "answer": "Vastus",
+    "skipped": "vahele jäetud",
+    "again": "Tee uuesti",
+    "share": "Share result",
+    "shareText": "I scored {score}% on the IQBrisk Working Memory Capacity Test! Can you beat it? iqbrisk.com",
+    "copied": "Copied to clipboard"
+  }
+}

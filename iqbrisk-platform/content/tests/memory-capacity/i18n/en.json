@@ -1,0 +1,51 @@
+{
+  "ui": {
+    "tag": "10 minutes · 13 questions",
+    "title": "Working <em>memory capacity</em> test",
+    "sub": "Thirteen progressive challenges on active sequence recall, position swaps, and mental manipulation under cognitive load (WMI).",
+    "questions": "questions",
+    "minutes": "minutes",
+    "areas": "skill areas",
+    "start": "Start the test",
+    "rules": [
+      "Questions start with simple recall and progress to multi-step mental manipulation.",
+      "Solve entirely in your head without writing down notes.",
+      "You can skip a question, but you cannot go back.",
+      "When the timer reaches zero, the test ends."
+    ],
+    "disclaimer": "Your memory score indicates your operational working memory capacity and mental buffer efficiency under timed conditions. It is a cognitive self-understanding assessment.",
+    "domains": {
+      "span": "Memory span & recall",
+      "reorder": "Sequence manipulation",
+      "exec": "Executive tracking & swaps"
+    },
+    "tips": {
+      "span": "Chunk sequences into pairs (e.g. 48 and 27) rather than memorizing individual digits.",
+      "reorder": "To reverse a sequence, anchor the final element immediately and scan backwards in your mind.",
+      "exec": "In multi-step swap puzzles, track only the target object rather than trying to follow all items at once."
+    },
+    "skip": "Skip",
+    "next": "Next",
+    "finish": "See my result",
+    "timeout": "Time is up. Here is your result for the questions you answered.",
+    "yourScore": "Your working memory score",
+    "levels": [
+      [85, "Exceptional", "Outstanding active buffer capacity; you manipulate complex multi-step information with ease."],
+      [70, "Superior", "Strong central executive control and mental sorting capabilities."],
+      [50, "Solid", "Reliable working memory span. Multi-step relational tracking is your next area for training."],
+      [30, "Developing", "Good direct recall. Practice with mental reversals and swap tracking will increase your mental bandwidth."],
+      [0, "Foundation", "Starting point. Focus on chunking strategies to hold larger sequences without overload."]
+    ],
+    "correct": "Correct answers",
+    "time": "Time",
+    "strongest": "Strongest area",
+    "profile": "Your cognitive profile",
+    "review": "Review the answers",
+    "answer": "Answer",
+    "skipped": "skipped",
+    "again": "Retake test",
+    "share": "Share result",
+    "shareText": "I scored {score}% on the IQBrisk Working Memory Capacity Test! Can you beat it? iqbrisk.com",
+    "copied": "Copied to clipboard"
+  }
+}

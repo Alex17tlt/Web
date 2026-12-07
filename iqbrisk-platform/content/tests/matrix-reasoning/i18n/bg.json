@@ -1,0 +1,116 @@
+{
+  "ui": {
+    "tag": "12 минути · 13 въпроса",
+    "title": "Тест за <em>матрично мислене</em>",
+    "sub": "13 визуални логически задачи, измерващи невербалната флуидна интелигентност.",
+    "questions": "въпроса",
+    "minutes": "минути",
+    "areas": "области на умения",
+    "start": "Започни теста",
+    "rules": [
+      "Въпросите стават по-трудни с напредването.",
+      "Решавай наум, без хартиени модели.",
+      "Можеш да пропуснеш въпрос, но не можеш да се връщаш назад.",
+      "Когато таймерът достигне нула, тестът приключва."
+    ],
+    "disclaimer": "Твоят резултат показва дела на спечелените точки, като по-трудните въпроси носят повече. Това е тренировъчен показател, а не стандартизирана или клинична оценка.",
+    "domains": {
+      "prog": "Прогресия на шаблоните",
+      "bool": "Булева логика и припокриване",
+      "symm": "Симетрия и трансформации"
+    },
+    "tips": {
+      "prog": "Scan rows horizontally first to detect increments, turns, or alternating elements, then check columns to verify.",
+      "bool": "When lines overlap, look for cancellation: features present in both preceding cells often disappear in the third (XOR logic).",
+      "symm": "Look for Latin-square distribution where every row and column must contain exactly one of each geometric attribute."
+    },
+    "skip": "Пропусни",
+    "next": "Напред",
+    "finish": "Виж резултата ми",
+    "timeout": "Времето изтече. Ето твоя резултат за въпросите, на които отговори.",
+    "yourScore": "Твоят резултат",
+    "levels": [
+      {
+        "label": "Изключителен",
+        "text": "Въртиш, сгъваш и сменяш гледни точки с лекота."
+      },
+      {
+        "label": "Силен",
+        "text": "Твоите пространствени умения са доста над основните. Най-трудните ротации са следващата ти стъпка."
+      },
+      {
+        "label": "Стабилен",
+        "text": "Справяш се с повечето задачи. Редовната практика с ротации и мрежи бързо ще те придвижи нагоре."
+      },
+      {
+        "label": "Развиващ се",
+        "text": "Пространственото мислене се подобрява бързо с практика. Започни със задачите за гледна точка и хартия."
+      }
+    ],
+    "correct": "Верни отговори",
+    "time": "Време",
+    "strongest": "Най-силно умение",
+    "profile": "Твоят профил",
+    "review": "Прегледай отговорите",
+    "answer": "Отговор",
+    "skipped": "пропуснат",
+    "again": "Повтори",
+    "share": "Share result",
+    "shareText": "I scored {score}% on the IQBrisk Abstract Matrix Reasoning Test! Can you beat it? iqbrisk.com",
+    "copied": "Copied to clipboard"
+  },
+  "q": [
+    {
+      "q": "Коя опция завършва матрицата?",
+      "why": "Each row adds one dot from left to right. The bottom row has 3 dots, then 4 dots, so the missing cell must have 5 dots."
+    },
+    {
+      "q": "Коя опция завършва матрицата?",
+      "why": "In each row, the arrow rotates 90° clockwise. The bottom row has an arrow pointing right (0°), then pointing down (90°), so the third must point left (180°)."
+    },
+    {
+      "q": "Коя опция завършва матрицата?",
+      "why": "Latin square rule: Every row and column must contain exactly one Circle, one Square, and one Triangle. The bottom row already has Square and Triangle, so the missing shape must be the Circle."
+    },
+    {
+      "q": "Коя опция завършва матрицата?",
+      "why": "Each row adds a horizontal line. The bottom row has 3 lines, then 4 lines, so the missing cell must contain 5 horizontal bars."
+    },
+    {
+      "q": "Коя опция завършва матрицата?",
+      "why": "Two attributes combine: The dot moves clockwise around the corners of the square (top-left → top-right → bottom-right). Meanwhile, the circle in the middle alternates between hollow and solid."
+    },
+    {
+      "q": "Коя опция завършва матрицата?",
+      "why": "Reflection rule: In each row, the middle shape is reflected horizontally in the third column and filled with color."
+    },
+    {
+      "q": "Коя опция завършва матрицата?",
+      "why": "Union addition: In each row, the lines in the first cell and second cell merge together into the third cell without overlapping cancellation."
+    },
+    {
+      "q": "Коя опция завършва матрицата?",
+      "why": "Compound rotation: The outer square rotates 45° each step (square → diamond → square). The inner wedge advances 90° clockwise."
+    },
+    {
+      "q": "Коя опция завършва матрицата?",
+      "why": "Layer hierarchy transform: In each row, the inner nested shape expands to become the outer shape of the next cell, and a new shape enters the center."
+    },
+    {
+      "q": "Коя опция завършва матрицата?",
+      "why": "XOR (Exclusive OR) cancellation rule: Lines that appear in BOTH the first and second cells cancel out. Only lines that appear in exactly one of the two cells survive into the third cell."
+    },
+    {
+      "q": "Коя опция завършва матрицата?",
+      "why": "Vertex arithmetic: In each row, the number of vertices in cell 1 plus cell 2 equals cell 3. Triangle(3) + Square(4) = Heptagon(7). Bottom row has Square(4) + Pentagon(5) = Nonagon with 9 sides."
+    },
+    {
+      "q": "Коя опция завършва матрицата?",
+      "why": "Dual XOR with diagonal shift: Diagonal segments cancel out when present in both left and right cells; the vertical axis flips orientation."
+    },
+    {
+      "q": "Коя опция завършва матрицата?",
+      "why": "Triple attribute Latin Square: Across both rows and columns, each cell must have a unique outer shape (Circle, Square, Diamond), a unique inner shading (Solid, Striped, Hollow), and a unique center dot (0, 1, or 2 dots). Missing cell requires: Circle with Striped fill and 1 center dot."
+    }
+  ]
+}

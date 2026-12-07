@@ -2,6 +2,8 @@
 export const TESTS = [
   { slug: "quick-iq", msg: "quickIq", questions: 15, minutes: 12 },
   { slug: "spatial-thinking", msg: "spatial", questions: 14, minutes: 14 },
+  { slug: "matrix-reasoning", msg: "matrixReasoning", questions: 13, minutes: 12 },
+  { slug: "memory-capacity", msg: "memoryCapacity", questions: 13, minutes: 10 },
 ] as const;
 
 export type TestSlug = (typeof TESTS)[number]["slug"];

@@ -126,6 +126,14 @@
     "spatial": {
       "name": "Spatial thinking test",
       "description": "Drehe Objekte im Kopf, falte Würfel und Papier und stelle dir Bauwerke von einer anderen Seite vor."
+    },
+    "matrixReasoning": {
+      "name": "Matrizen-Denktest",
+      "description": "Dreizehn visuelle Musterrätsel zur Erfassung nonverbaler fluider Intelligenz und induktiver Logik. Völlig sprachfrei."
+    },
+    "memoryCapacity": {
+      "name": "Arbeitsgedächtnis-Test",
+      "description": "Dreizehn progressive Aufgaben zu aktiver Merkfähigkeit, Positionswechseln und mentaler Informationsverarbeitung."
     }
   },
   "legal": { "terms": "Nutzungsbedingungen", "privacy": "Datenschutzerklärung", "refund": "Erstattungsrichtlinie" }

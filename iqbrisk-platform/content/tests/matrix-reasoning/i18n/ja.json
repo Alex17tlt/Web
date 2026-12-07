@@ -1,0 +1,116 @@
+{
+  "ui": {
+    "tag": "12分 · 13問",
+    "title": "抽象<em>マトリクス推理</em>テスト",
+    "sub": "非言語的流動性知能と帰納的論理を測定する13の視覚的パターンパズル。完全言語フリー。",
+    "questions": "問",
+    "minutes": "分",
+    "areas": "スキル領域",
+    "start": "テストを開始",
+    "rules": [
+      "問題は進むにつれて難しくなります。",
+      "紙の模型などは使わず、頭の中だけで解いてください。",
+      "問題をスキップすることはできますが、前の問題には戻れません。",
+      "タイマーがゼロになるとテストは終了します。"
+    ],
+    "disclaimer": "空間スコアは獲得した得点の割合を示しており、難問ほど配点が高くなっています。これはトレーニング指標であり、標準化された臨床的診断ではありません。",
+    "domains": {
+      "prog": "パターンの進行",
+      "bool": "ブール論理と重ね合わせ",
+      "symm": "対称性と幾何学的変換"
+    },
+    "tips": {
+      "prog": "Scan rows horizontally first to detect increments, turns, or alternating elements, then check columns to verify.",
+      "bool": "When lines overlap, look for cancellation: features present in both preceding cells often disappear in the third (XOR logic).",
+      "symm": "Look for Latin-square distribution where every row and column must contain exactly one of each geometric attribute."
+    },
+    "skip": "スキップ",
+    "next": "次へ",
+    "finish": "結果を見る",
+    "timeout": "時間切れです。回答した問題に基づく結果はこちらです。",
+    "yourScore": "あなたの空間認識スコア",
+    "levels": [
+      {
+        "label": "極めて優秀",
+        "text": "回転、折りたたみ、視点切り替えを軽やかにこなすことができます。"
+      },
+      {
+        "label": "優秀",
+        "text": "基礎を大きく上回る高い空間能力を持っています。難度の高い回転問題への挑戦が次のステップです。"
+      },
+      {
+        "label": "堅実",
+        "text": "大半の課題を的確に処理できています。回転や展開図の反復練習でさらにスコアを伸ばせます。"
+      },
+      {
+        "label": "伸びしろあり",
+        "text": "空間認識力は練習次第ですぐに向上します。まずは視点問題や紙折り問題から始めましょう。"
+      }
+    ],
+    "correct": "正解数",
+    "time": "所要時間",
+    "strongest": "最も高いスキル",
+    "profile": "あなたのプロファイル",
+    "review": "回答を確認する",
+    "answer": "解答",
+    "skipped": "スキップ",
+    "again": "もう一度受ける",
+    "share": "Share result",
+    "shareText": "I scored {score}% on the IQBrisk Abstract Matrix Reasoning Test! Can you beat it? iqbrisk.com",
+    "copied": "Copied to clipboard"
+  },
+  "q": [
+    {
+      "q": "マトリクスを完成させる選択肢はどれですか？",
+      "why": "Each row adds one dot from left to right. The bottom row has 3 dots, then 4 dots, so the missing cell must have 5 dots."
+    },
+    {
+      "q": "マトリクスを完成させる選択肢はどれですか？",
+      "why": "In each row, the arrow rotates 90° clockwise. The bottom row has an arrow pointing right (0°), then pointing down (90°), so the third must point left (180°)."
+    },
+    {
+      "q": "マトリクスを完成させる選択肢はどれですか？",
+      "why": "Latin square rule: Every row and column must contain exactly one Circle, one Square, and one Triangle. The bottom row already has Square and Triangle, so the missing shape must be the Circle."
+    },
+    {
+      "q": "マトリクスを完成させる選択肢はどれですか？",
+      "why": "Each row adds a horizontal line. The bottom row has 3 lines, then 4 lines, so the missing cell must contain 5 horizontal bars."
+    },
+    {
+      "q": "マトリクスを完成させる選択肢はどれですか？",
+      "why": "Two attributes combine: The dot moves clockwise around the corners of the square (top-left → top-right → bottom-right). Meanwhile, the circle in the middle alternates between hollow and solid."
+    },
+    {
+      "q": "マトリクスを完成させる選択肢はどれですか？",
+      "why": "Reflection rule: In each row, the middle shape is reflected horizontally in the third column and filled with color."
+    },
+    {
+      "q": "マトリクスを完成させる選択肢はどれですか？",
+      "why": "Union addition: In each row, the lines in the first cell and second cell merge together into the third cell without overlapping cancellation."
+    },
+    {
+      "q": "マトリクスを完成させる選択肢はどれですか？",
+      "why": "Compound rotation: The outer square rotates 45° each step (square → diamond → square). The inner wedge advances 90° clockwise."
+    },
+    {
+      "q": "マトリクスを完成させる選択肢はどれですか？",
+      "why": "Layer hierarchy transform: In each row, the inner nested shape expands to become the outer shape of the next cell, and a new shape enters the center."
+    },
+    {
+      "q": "マトリクスを完成させる選択肢はどれですか？",
+      "why": "XOR (Exclusive OR) cancellation rule: Lines that appear in BOTH the first and second cells cancel out. Only lines that appear in exactly one of the two cells survive into the third cell."
+    },
+    {
+      "q": "マトリクスを完成させる選択肢はどれですか？",
+      "why": "Vertex arithmetic: In each row, the number of vertices in cell 1 plus cell 2 equals cell 3. Triangle(3) + Square(4) = Heptagon(7). Bottom row has Square(4) + Pentagon(5) = Nonagon with 9 sides."
+    },
+    {
+      "q": "マトリクスを完成させる選択肢はどれですか？",
+      "why": "Dual XOR with diagonal shift: Diagonal segments cancel out when present in both left and right cells; the vertical axis flips orientation."
+    },
+    {
+      "q": "マトリクスを完成させる選択肢はどれですか？",
+      "why": "Triple attribute Latin Square: Across both rows and columns, each cell must have a unique outer shape (Circle, Square, Diamond), a unique inner shading (Solid, Striped, Hollow), and a unique center dot (0, 1, or 2 dots). Missing cell requires: Circle with Striped fill and 1 center dot."
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "ui": {
+    "tag": "10 minuta · 13 pitanja",
+    "title": "Test <em>kapaciteta radne memorije</em>",
+    "sub": "13 progresivnih zadataka o aktivnom prisjećanju nizova, zamjenama pozicija i mentalnoj manipulaciji.",
+    "questions": "pitanja",
+    "minutes": "minuta",
+    "areas": "područja vještina",
+    "start": "Započni test",
+    "rules": [
+      "Pitanja postaju teža kako napreduješ.",
+      "Rješavaj u glavi, bez papirnatih modela.",
+      "Možeš preskočiti pitanje, ali se ne možeš vratiti natrag.",
+      "Kada mjerač vremena dođe do nule, test završava."
+    ],
+    "disclaimer": "Tvoj prostorni rezultat prikazuje udio osvojenih bodova, pri čemu teža pitanja vrijede više. Ovo je mjera za vježbu, a ne standardizirana ili klinička procjena.",
+    "domains": {
+      "span": "Opseg memorije i prisjećanje",
+      "reorder": "Manipulacija nizom",
+      "exec": "Izvršno praćenje i zamjene"
+    },
+    "tips": {
+      "span": "Chunk sequences into pairs (e.g. 48 and 27) rather than memorizing individual digits.",
+      "reorder": "To reverse a sequence, anchor the final element immediately and scan backwards in your mind.",
+      "exec": "In multi-step swap puzzles, track only the target object rather than trying to follow all items at once."
+    },
+    "skip": "Preskoči",
+    "next": "Dalje",
+    "finish": "Vidi moj rezultat",
+    "timeout": "Vrijeme je isteklo. Ovo je tvoj rezultat za pitanja na koja si odgovorio.",
+    "yourScore": "Tvoj prostorni rezultat",
+    "levels": [
+      {
+        "label": "Izvrstan",
+        "text": "S lakoćom rotiraš, sklapaš i mijenjaš gledišta."
+      },
+      {
+        "label": "Snažan",
+        "text": "Tvoje prostorne vještine su znatno iznad osnovnih. Najteže rotacije su tvoj sljedeći korak."
+      },
+      {
+        "label": "Solidan",
+        "text": "Rješavaš većinu zadataka. Redovita vježba s rotacijama i mrežama brzo će te unaprijediti."
+      },
+      {
+        "label": "U razvoju",
+        "text": "Prostorno razmišljanje se brzo poboljšava vježbom. Počni sa zadacima gledišta i papira."
+      }
+    ],
+    "correct": "Točni odgovori",
+    "time": "Vrijeme",
+    "strongest": "Najjača vještina",
+    "profile": "Tvoj profil",
+    "review": "Pregledaj odgovore",
+    "answer": "Odgovor",
+    "skipped": "preskočeno",
+    "again": "Ponovi test",
+    "share": "Share result",
+    "shareText": "I scored {score}% on the IQBrisk Working Memory Capacity Test! Can you beat it? iqbrisk.com",
+    "copied": "Copied to clipboard"
+  }
+}

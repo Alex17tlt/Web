@@ -16,6 +16,22 @@ const ICONS: Record<(typeof TESTS)[number]["slug"], React.ReactNode> = {
       <line x1="12" y1="22.08" x2="12" y2="12" />
     </>
   ),
+  "matrix-reasoning": (
+    <>
+      <rect x="3" y="3" width="7" height="7" rx="1.5" />
+      <rect x="14" y="3" width="7" height="7" rx="1.5" />
+      <rect x="3" y="14" width="7" height="7" rx="1.5" />
+      <rect x="14" y="14" width="7" height="7" rx="1.5" strokeDasharray="2 2" />
+      <path d="M17.5 17.5h.01" strokeWidth="2.5" />
+    </>
+  ),
+  "memory-capacity": (
+    <>
+      <circle cx="12" cy="12" r="3" />
+      <path d="M12 2v4M12 18v4M2 12h4M18 12h4" />
+      <path d="M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
+    </>
+  ),
 };
 
 export default async function TestsPage() {

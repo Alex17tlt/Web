@@ -126,7 +126,19 @@
     "spatial": {
       "name": "Spatial thinking test",
       "description": "Faites tourner des objets dans votre tête, pliez des cubes et du papier, et imaginez des structures sous un autre angle."
+    },
+    "matrixReasoning": {
+      "name": "Test de raisonnement matriciel",
+      "description": "Treize énigmes de motifs visuels mesurant l'intelligence fluide non verbale et la logique inductive. Sans barrière linguistique."
+    },
+    "memoryCapacity": {
+      "name": "Capacité de la mémoire de travail",
+      "description": "Treize défis progressifs sur le rappel de séquences, les permutations et la manipulation mentale sous charge cognitive."
     }
   },
-  "legal": { "terms": "Conditions d'utilisation", "privacy": "Politique de confidentialité", "refund": "Politique de remboursement" }
+  "legal": {
+    "terms": "Conditions d'utilisation",
+    "privacy": "Politique de confidentialité",
+    "refund": "Politique de remboursement"
+  }
 }

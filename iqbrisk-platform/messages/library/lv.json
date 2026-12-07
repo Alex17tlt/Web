@@ -61,6 +61,14 @@
     "spatial": {
       "name": "Telpiskās domāšanas tests",
       "description": "Pagriez objektus savā prātā, saloki kubus un papīru, un iztēlojies struktūras no citas puses."
+    },
+    "matrixReasoning": {
+      "name": "Abstraktās matricas spriešanas tests",
+      "description": "Trīspadsmit vizuālu shēmu uzdevumi, kas novērtē neverbālo fluīdo intelektu un loģiku."
+    },
+    "memoryCapacity": {
+      "name": "Darba atmiņas kapacitāte",
+      "description": "Trīspadsmit uzdevumi par aktīvu secību atcerēšanos un mentālu manipulāciju."
     }
   },
   "legal": {

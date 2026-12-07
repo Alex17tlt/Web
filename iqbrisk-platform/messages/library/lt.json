@@ -61,6 +61,14 @@
     "spatial": {
       "name": "Erdvinio mąstymo testas",
       "description": "Mintyse pasuk objektus, lankstyk kubus bei popierių ir įsivaizduok struktūras iš kitos pusės."
+    },
+    "matrixReasoning": {
+      "name": "Abstraktaus matricų mąstymo testas",
+      "description": "Trylika vizualinių dėsningumų užduočių, matuojančių neverbalinį fluidinį intelektą."
+    },
+    "memoryCapacity": {
+      "name": "Darbinės atminties talpa",
+      "description": "Trylika pažangių užduočių apie aktyvų sekų atgaminimą ir protinį apdorojimą."
     }
   },
   "legal": {

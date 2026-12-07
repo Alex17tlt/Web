@@ -61,6 +61,14 @@
     "spatial": {
       "name": "Avaruudellisen hahmottamisen testi",
       "description": "Kääntele esineitä mielessäsi, taittele kuutioita ja paperia sekä hahmota rakenteita eri suunnista."
+    },
+    "matrixReasoning": {
+      "name": "Abstraktin matriisipäättelyn testi",
+      "description": "Kolmetoista visuaalista kuviopäättelytehtävää, jotka mittaavat ei-kielellistä joustavaa älykkyyttä."
+    },
+    "memoryCapacity": {
+      "name": "Työmuistin kapasiteetti",
+      "description": "Kolmetoista progressiivista tehtävää aktiivisesta sarjamuistista ja mielensisäisestä käsittelystä."
     }
   },
   "legal": {

@@ -1,0 +1,116 @@
+{
+  "ui": {
+    "tag": "12 minut · 13 otázek",
+    "title": "Test <em>maticového usuzování</em>",
+    "sub": "13 vizuálních úloh měřících neverbální fluidní inteligenci a induktivní logiku.",
+    "questions": "otázky",
+    "minutes": "minuty",
+    "areas": "dovednostní oblasti",
+    "start": "Spustit test",
+    "rules": [
+      "Otázky jsou postupně těžší.",
+      "Počítej v hlavě, bez papírových modelů.",
+      "Otázku můžeš přeskočit, ale nelze se k ní vrátit.",
+      "Jakmile časovač dosáhne nuly, test končí."
+    ],
+    "disclaimer": "Tvé prostorové skóre ukazuje podíl získaných bodů, přičemž těžší otázky mají vyšší hodnotu. Jde o tréninkové měřítko, nikoliv o standardizované nebo klinické hodnocení.",
+    "domains": {
+      "prog": "Progrese vzorů",
+      "bool": "Booleovská logika a překrývání",
+      "symm": "Symetrie a transformace"
+    },
+    "tips": {
+      "prog": "Scan rows horizontally first to detect increments, turns, or alternating elements, then check columns to verify.",
+      "bool": "When lines overlap, look for cancellation: features present in both preceding cells often disappear in the third (XOR logic).",
+      "symm": "Look for Latin-square distribution where every row and column must contain exactly one of each geometric attribute."
+    },
+    "skip": "Přeskočit",
+    "next": "Další",
+    "finish": "Zobrazit výsledek",
+    "timeout": "Čas vypršel. Zde je tvůj výsledek pro otázky, na které jsi odpověděl.",
+    "yourScore": "Tvé prostorové skóre",
+    "levels": [
+      {
+        "label": "Výjimečné",
+        "text": "Otáčíš, skládáš a měníš úhly pohledu s lehkostí."
+      },
+      {
+        "label": "Silné",
+        "text": "Tvé prostorové dovednosti jsou vysoko nad základy. Nejtěžší rotace jsou tvým dalším krokem."
+      },
+      {
+        "label": "Solidní",
+        "text": "Zvládáš většinu úkolů. Pravidelný trénink rotací a sítí tě rychle posune výš."
+      },
+      {
+        "label": "Rozvíjející se",
+        "text": "Prostorové myšlení se tréninkem rychle zlepšuje. Začni s úkoly na úhly pohledu a papír."
+      }
+    ],
+    "correct": "Správné odpovědi",
+    "time": "Čas",
+    "strongest": "Nejsilnější dovednost",
+    "profile": "Tvůj profil",
+    "review": "Zkontrolovat odpovědi",
+    "answer": "Odpověď",
+    "skipped": "přeskočeno",
+    "again": "Zopakovat",
+    "share": "Share result",
+    "shareText": "I scored {score}% on the IQBrisk Abstract Matrix Reasoning Test! Can you beat it? iqbrisk.com",
+    "copied": "Copied to clipboard"
+  },
+  "q": [
+    {
+      "q": "Která možnost doplňuje matici?",
+      "why": "Each row adds one dot from left to right. The bottom row has 3 dots, then 4 dots, so the missing cell must have 5 dots."
+    },
+    {
+      "q": "Která možnost doplňuje matici?",
+      "why": "In each row, the arrow rotates 90° clockwise. The bottom row has an arrow pointing right (0°), then pointing down (90°), so the third must point left (180°)."
+    },
+    {
+      "q": "Která možnost doplňuje matici?",
+      "why": "Latin square rule: Every row and column must contain exactly one Circle, one Square, and one Triangle. The bottom row already has Square and Triangle, so the missing shape must be the Circle."
+    },
+    {
+      "q": "Která možnost doplňuje matici?",
+      "why": "Each row adds a horizontal line. The bottom row has 3 lines, then 4 lines, so the missing cell must contain 5 horizontal bars."
+    },
+    {
+      "q": "Která možnost doplňuje matici?",
+      "why": "Two attributes combine: The dot moves clockwise around the corners of the square (top-left → top-right → bottom-right). Meanwhile, the circle in the middle alternates between hollow and solid."
+    },
+    {
+      "q": "Která možnost doplňuje matici?",
+      "why": "Reflection rule: In each row, the middle shape is reflected horizontally in the third column and filled with color."
+    },
+    {
+      "q": "Která možnost doplňuje matici?",
+      "why": "Union addition: In each row, the lines in the first cell and second cell merge together into the third cell without overlapping cancellation."
+    },
+    {
+      "q": "Která možnost doplňuje matici?",
+      "why": "Compound rotation: The outer square rotates 45° each step (square → diamond → square). The inner wedge advances 90° clockwise."
+    },
+    {
+      "q": "Která možnost doplňuje matici?",
+      "why": "Layer hierarchy transform: In each row, the inner nested shape expands to become the outer shape of the next cell, and a new shape enters the center."
+    },
+    {
+      "q": "Která možnost doplňuje matici?",
+      "why": "XOR (Exclusive OR) cancellation rule: Lines that appear in BOTH the first and second cells cancel out. Only lines that appear in exactly one of the two cells survive into the third cell."
+    },
+    {
+      "q": "Která možnost doplňuje matici?",
+      "why": "Vertex arithmetic: In each row, the number of vertices in cell 1 plus cell 2 equals cell 3. Triangle(3) + Square(4) = Heptagon(7). Bottom row has Square(4) + Pentagon(5) = Nonagon with 9 sides."
+    },
+    {
+      "q": "Která možnost doplňuje matici?",
+      "why": "Dual XOR with diagonal shift: Diagonal segments cancel out when present in both left and right cells; the vertical axis flips orientation."
+    },
+    {
+      "q": "Která možnost doplňuje matici?",
+      "why": "Triple attribute Latin Square: Across both rows and columns, each cell must have a unique outer shape (Circle, Square, Diamond), a unique inner shading (Solid, Striped, Hollow), and a unique center dot (0, 1, or 2 dots). Missing cell requires: Circle with Striped fill and 1 center dot."
+    }
+  ]
+}

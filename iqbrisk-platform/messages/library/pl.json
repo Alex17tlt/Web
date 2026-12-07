@@ -61,6 +61,14 @@
     "spatial": {
       "name": "Test myślenia przestrzennego",
       "description": "Obracaj obiekty w myślach, składaj kostki i papier oraz wyobrażaj sobie struktury z innej perspektywy."
+    },
+    "matrixReasoning": {
+      "name": "Test rozumowania macierzowego",
+      "description": "Trzynaście wizualnych zagadek mierzących niewerbalną inteligencję płynną i logikę indukcyjną. Całkowicie bezsłowny."
+    },
+    "memoryCapacity": {
+      "name": "Pojemność pamięci roboczej",
+      "description": "Trzynaście progresywnych zadań na aktywne zapamiętywanie sekwencji, zamiany pozycji i manipulację w pamięci."
     }
   },
   "legal": {

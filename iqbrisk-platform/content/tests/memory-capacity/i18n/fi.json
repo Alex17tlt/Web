@@ -1,0 +1,62 @@
+{
+  "ui": {
+    "tag": "10 minuuttia · 13 kysymystä",
+    "title": "Työmuistin <em>kapasiteetin</em> testi",
+    "sub": "13 progressiivista tehtävää aktiivisesta sarjamuistista, paikanvaihdoista ja mielensisäisestä käsittelystä.",
+    "questions": "kysymystä",
+    "minutes": "minuuttia",
+    "areas": "osa-aluetta",
+    "start": "Aloita testi",
+    "rules": [
+      "Kysymykset vaikeutuvat edetessäsi.",
+      "Ratkaise tehtävät päässäsi, ilman paperisia malleja.",
+      "Voit ohittaa kysymyksen, mutta et voi palata takaisin.",
+      "Kun ajastin saavuttaa nollan, testi päättyy."
+    ],
+    "disclaimer": "Avaruudellisen hahmottamisen pisteesi kertoo ansaitsemiesi pisteiden osuuden, jossa vaikeammat kysymykset painottuvat enemmän. Tämä on harjoittelua varten, ei standardoitu tai kliininen arviointi.",
+    "domains": {
+      "span": "Muistin laajuus ja palautus",
+      "reorder": "Sarjojen käsittely",
+      "exec": "Toiminnanohjaus ja paikanvaihdot"
+    },
+    "tips": {
+      "span": "Chunk sequences into pairs (e.g. 48 and 27) rather than memorizing individual digits.",
+      "reorder": "To reverse a sequence, anchor the final element immediately and scan backwards in your mind.",
+      "exec": "In multi-step swap puzzles, track only the target object rather than trying to follow all items at once."
+    },
+    "skip": "Ohita",
+    "next": "Seuraava",
+    "finish": "Katso tulokseni",
+    "timeout": "Aika loppui. Tässä on tuloksesi vastaamistasi kysymyksistä.",
+    "yourScore": "Avaruudellisen hahmottamisen pisteesi",
+    "levels": [
+      {
+        "label": "Poikkeuksellinen",
+        "text": "Kääntelet, taittelet ja vaihdat kuvakulmia vaivatta."
+      },
+      {
+        "label": "Vahva",
+        "text": "Avaruudelliset taitosi ovat selvästi perustasoa ylempänä. Vaikeimmat rotaatiot ovat seuraava kehitysaskeleesi."
+      },
+      {
+        "label": "Vakaa",
+        "text": "Hallitset useimmat tehtävät. Säännöllinen rotaatioiden ja taitosten harjoittelu nostaa tasoasi nopeasti."
+      },
+      {
+        "label": "Kehittyvä",
+        "text": "Avaruudellinen hahmottaminen paranee nopeasti harjoittelemalla. Aloita kuvakulma- ja paperitehtävistä."
+      }
+    ],
+    "correct": "Oikeat vastaukset",
+    "time": "Aika",
+    "strongest": "Vahvin osa-alue",
+    "profile": "Profiilisi",
+    "review": "Tarkista vastaukset",
+    "answer": "Vastaus",
+    "skipped": "ohitettu",
+    "again": "Tee testi uudelleen",
+    "share": "Share result",
+    "shareText": "I scored {score}% on the IQBrisk Working Memory Capacity Test! Can you beat it? iqbrisk.com",
+    "copied": "Copied to clipboard"
+  }
+}

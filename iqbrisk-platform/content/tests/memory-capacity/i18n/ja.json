@@ -1,0 +1,62 @@
+{
+  "ui": {
+    "tag": "10分 · 13問",
+    "title": "ワーキングメモリ<em>容量</em>テスト",
+    "sub": "認知的負荷の下での積極的な数列保持、位置入れ替え、頭の中での操作を測る13の段階的課題。",
+    "questions": "問",
+    "minutes": "分",
+    "areas": "スキル領域",
+    "start": "テストを開始",
+    "rules": [
+      "問題は進むにつれて難しくなります。",
+      "紙の模型などは使わず、頭の中だけで解いてください。",
+      "問題をスキップすることはできますが、前の問題には戻れません。",
+      "タイマーがゼロになるとテストは終了します。"
+    ],
+    "disclaimer": "空間スコアは獲得した得点の割合を示しており、難問ほど配点が高くなっています。これはトレーニング指標であり、標準化された臨床的診断ではありません。",
+    "domains": {
+      "span": "記憶スパンと再生",
+      "reorder": "シーケンスの操作・逆唱",
+      "exec": "実行機能と位置追跡"
+    },
+    "tips": {
+      "span": "Chunk sequences into pairs (e.g. 48 and 27) rather than memorizing individual digits.",
+      "reorder": "To reverse a sequence, anchor the final element immediately and scan backwards in your mind.",
+      "exec": "In multi-step swap puzzles, track only the target object rather than trying to follow all items at once."
+    },
+    "skip": "スキップ",
+    "next": "次へ",
+    "finish": "結果を見る",
+    "timeout": "時間切れです。回答した問題に基づく結果はこちらです。",
+    "yourScore": "あなたの空間認識スコア",
+    "levels": [
+      {
+        "label": "極めて優秀",
+        "text": "回転、折りたたみ、視点切り替えを軽やかにこなすことができます。"
+      },
+      {
+        "label": "優秀",
+        "text": "基礎を大きく上回る高い空間能力を持っています。難度の高い回転問題への挑戦が次のステップです。"
+      },
+      {
+        "label": "堅実",
+        "text": "大半の課題を的確に処理できています。回転や展開図の反復練習でさらにスコアを伸ばせます。"
+      },
+      {
+        "label": "伸びしろあり",
+        "text": "空間認識力は練習次第ですぐに向上します。まずは視点問題や紙折り問題から始めましょう。"
+      }
+    ],
+    "correct": "正解数",
+    "time": "所要時間",
+    "strongest": "最も高いスキル",
+    "profile": "あなたのプロファイル",
+    "review": "回答を確認する",
+    "answer": "解答",
+    "skipped": "スキップ",
+    "again": "もう一度受ける",
+    "share": "Share result",
+    "shareText": "I scored {score}% on the IQBrisk Working Memory Capacity Test! Can you beat it? iqbrisk.com",
+    "copied": "Copied to clipboard"
+  }
+}

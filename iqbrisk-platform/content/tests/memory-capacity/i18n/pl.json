@@ -1,0 +1,62 @@
+{
+  "ui": {
+    "tag": "10 minut · 13 pytań",
+    "title": "Test <em>pojemności pamięci roboczej</em>",
+    "sub": "13 progresywnych zadań na aktywne zapamiętywanie sekwencji, zamiany pozycji i manipulację w pamięci.",
+    "questions": "pytania",
+    "minutes": "minuty",
+    "areas": "obszary umiejętności",
+    "start": "Rozpocznij test",
+    "rules": [
+      "Pytania stają się trudniejsze w miarę postępów.",
+      "Rozwiązuj w pamięci, bez modeli z papieru.",
+      "Możesz pominąć pytanie, ale nie możesz wrócić do poprzednich.",
+      "Gdy licznik czasu osiągnie zero, test się kończy."
+    ],
+    "disclaimer": "Twój wynik przestrzenny pokazuje udział zdobytych punktów, przy czym trudniejsze pytania są wyżej punktowane. Jest to miara treningowa, a nie standaryzowana czy kliniczna ocena.",
+    "domains": {
+      "span": "Pojemność i odtwarzanie",
+      "reorder": "Manipulacja sekwencjami",
+      "exec": "Śledzenie wykonawcze i zamiany"
+    },
+    "tips": {
+      "span": "Chunk sequences into pairs (e.g. 48 and 27) rather than memorizing individual digits.",
+      "reorder": "To reverse a sequence, anchor the final element immediately and scan backwards in your mind.",
+      "exec": "In multi-step swap puzzles, track only the target object rather than trying to follow all items at once."
+    },
+    "skip": "Pomiń",
+    "next": "Dalej",
+    "finish": "Zobacz mój wynik",
+    "timeout": "Czas minął. Oto Twój wynik dla pytań, na które odpowiedziałeś.",
+    "yourScore": "Twój wynik przestrzenny",
+    "levels": [
+      {
+        "label": "Wybitny",
+        "text": "Z łatwością obracasz, składasz i zmieniasz perspektywy."
+      },
+      {
+        "label": "Silny",
+        "text": "Twoje umiejętności przestrzenne są znacznie powyżej podstaw. Najtrudniejsze rotacje to Twój kolejny krok."
+      },
+      {
+        "label": "Solidny",
+        "text": "Radzisz sobie z większością zadań. Regularne ćwiczenia z rotacjami i siatkami szybko podniosą Twój poziom."
+      },
+      {
+        "label": "Rozwijający się",
+        "text": "Myślenie przestrzenne szybko poprawia się dzięki praktyce. Zacznij od zadań z perspektywami i papierem."
+      }
+    ],
+    "correct": "Poprawne odpowiedzi",
+    "time": "Czas",
+    "strongest": "Najsilniejsza umiejętność",
+    "profile": "Twój profil",
+    "review": "Przejrzyj odpowiedzi",
+    "answer": "Odpowiedź",
+    "skipped": "pominięto",
+    "again": "Powtórz",
+    "share": "Share result",
+    "shareText": "I scored {score}% on the IQBrisk Working Memory Capacity Test! Can you beat it? iqbrisk.com",
+    "copied": "Copied to clipboard"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "ui": {
+    "tag": "10 minutter · 13 spørgsmål",
+    "title": "Arbejdshukommelses-<em>kapacitet</em> test",
+    "sub": "13 progressive opgaver om aktiv sekvensgenkaldelse, positionsbyt og mental manipulation.",
+    "questions": "spørgsmål",
+    "minutes": "minutter",
+    "areas": "færdighedsområder",
+    "start": "Start testen",
+    "rules": [
+      "Spørgsmålene bliver sværere undervejs.",
+      "Løs dem i hovedet uden papirmodeller.",
+      "Du kan springe et spørgsmål over, men du kan ikke gå tilbage.",
+      "Når tiden løber ud, slutter testen."
+    ],
+    "disclaimer": "Din rumlige score viser andelen af point, du har optjent, hvor sværere spørgsmål tæller mere. Det er et træningsmål, ikke en standardiseret eller klinisk vurdering.",
+    "domains": {
+      "span": "Hukommelsesspændvidde",
+      "reorder": "Sekvensmanipulation",
+      "exec": "Eksekutiv sporing og byt"
+    },
+    "tips": {
+      "span": "Chunk sequences into pairs (e.g. 48 and 27) rather than memorizing individual digits.",
+      "reorder": "To reverse a sequence, anchor the final element immediately and scan backwards in your mind.",
+      "exec": "In multi-step swap puzzles, track only the target object rather than trying to follow all items at once."
+    },
+    "skip": "Spring over",
+    "next": "Næste",
+    "finish": "Se mit resultat",
+    "timeout": "Tiden er gået. Her er dit resultat for de spørgsmål, du besvarede.",
+    "yourScore": "Din rumlige score",
+    "levels": [
+      {
+        "label": "Enestående",
+        "text": "Du roterer, folder og skifter synsvinkel med lethed."
+      },
+      {
+        "label": "Stærk",
+        "text": "Dine rumlige færdigheder ligger et godt stykke over det grundlæggende. De sværeste rotationer er dit næste skridt."
+      },
+      {
+        "label": "Solid",
+        "text": "Du mestrer de fleste opgaver. Regelmæssig træning med rotationer og net vil hurtigt løfte dig."
+      },
+      {
+        "label": "Under udvikling",
+        "text": "Rumlig forståelse forbedres hurtigt med træning. Start med synsvinkel- og papir-opgaverne."
+      }
+    ],
+    "correct": "Korrekte svar",
+    "time": "Tid",
+    "strongest": "Stærkeste færdighed",
+    "profile": "Din profil",
+    "review": "Gennemse svar",
+    "answer": "Svar",
+    "skipped": "sprunget over",
+    "again": "Tag testen igen",
+    "share": "Share result",
+    "shareText": "I scored {score}% on the IQBrisk Working Memory Capacity Test! Can you beat it? iqbrisk.com",
+    "copied": "Copied to clipboard"
+  }
+}

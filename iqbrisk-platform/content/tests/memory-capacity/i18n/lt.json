@@ -1,0 +1,62 @@
+{
+  "ui": {
+    "tag": "10 minučių · 13 klausimų",
+    "title": "Darbinės <em>atminties talpos</em> testas",
+    "sub": "13 pažangių užduočių apie aktyvų sekų atgaminimą, pozicijų sukeitimą ir protinį apdorojimą.",
+    "questions": "klausimai",
+    "minutes": "minutės",
+    "areas": "įgūdžių sritys",
+    "start": "Pradėti testą",
+    "rules": [
+      "Klausimai sunkėja einant tolyn.",
+      "Spręskite mintyse, be popierinių modelių.",
+      "Galite praleisti klausimą, bet negalėsite grįžti atgal.",
+      "Kai laikmatis pasiekia nulį, testas baigiasi."
+    ],
+    "disclaimer": "Jūsų erdvinio mąstymo įvertinimas rodo surinktų taškų dalį, o sunkesni klausimai vertinami daugiau. Tai lavinimo priemonė, o ne standartizuotas ar klinikinis vertinimas.",
+    "domains": {
+      "span": "Atminties apimtis ir atgaminimas",
+      "reorder": "Sekų manipuliavimas",
+      "exec": "Vykdomasis sekimas ir sukeitimai"
+    },
+    "tips": {
+      "span": "Chunk sequences into pairs (e.g. 48 and 27) rather than memorizing individual digits.",
+      "reorder": "To reverse a sequence, anchor the final element immediately and scan backwards in your mind.",
+      "exec": "In multi-step swap puzzles, track only the target object rather than trying to follow all items at once."
+    },
+    "skip": "Praleisti",
+    "next": "Kitas",
+    "finish": "Pamatyti rezultatą",
+    "timeout": "Laikas baigėsi. Štai jūsų rezultatas už atsakytus klausimus.",
+    "yourScore": "Jūsų erdvinio mąstymo įvertinimas",
+    "levels": [
+      {
+        "label": "Išskirtinis",
+        "text": "Jūs lengvai sukate, lankstote ir keičiate perspektyvas."
+      },
+      {
+        "label": "Stiprus",
+        "text": "Jūsų erdviniai įgūdžiai gerokai viršija pagrindus. Sunkiausi sukimai – jūsų kitas žingsnis."
+      },
+      {
+        "label": "Solidus",
+        "text": "Susidorojate su dauguma užduočių. Reguliari praktika su sukimais ir išklotinėmis greitai jus kilstels aukštyn."
+      },
+      {
+        "label": "Besivystantis",
+        "text": "Erdvinis mąstymas greitai gerėja praktikuojantis. Pradėkite nuo perspektyvų ir popieriaus užduočių."
+      }
+    ],
+    "correct": "Teisingi atsakymai",
+    "time": "Laikas",
+    "strongest": "Stipriausias įgūdis",
+    "profile": "Jūsų profilis",
+    "review": "Peržiūrėti atsakymus",
+    "answer": "Atsakymas",
+    "skipped": "praleista",
+    "again": "Kartoti",
+    "share": "Share result",
+    "shareText": "I scored {score}% on the IQBrisk Working Memory Capacity Test! Can you beat it? iqbrisk.com",
+    "copied": "Copied to clipboard"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "ui": {
+    "tag": "10 minút · 13 otázok",
+    "title": "Test <em>kapacity pracovnej pamäte</em>",
+    "sub": "13 progresívnych úloh na aktívne vybavovanie sekvencií, výmeny pozícií a mentálnu manipuláciu.",
+    "questions": "otázky",
+    "minutes": "minúty",
+    "areas": "oblasti zručností",
+    "start": "Spustiť test",
+    "rules": [
+      "Otázky sú postupne ťažšie.",
+      "Rieš v hlave, bez papierových modelov.",
+      "Otázku môžeš preskočiť, ale vrátiť sa už nedá.",
+      "Keď časovač dosiahne nulu, test končí."
+    ],
+    "disclaimer": "Tvoje priestorové skóre ukazuje podiel získaných bodov, pričom ťažšie otázky majú vyššiu hodnotu. Je to tréningová pomôcka, nie štandardizované alebo klinické hodnotenie.",
+    "domains": {
+      "span": "Kapacita pamäte a vybavenie",
+      "reorder": "Manipulácia so sekvenciami",
+      "exec": "Exekutívne sledovanie a výmeny"
+    },
+    "tips": {
+      "span": "Chunk sequences into pairs (e.g. 48 and 27) rather than memorizing individual digits.",
+      "reorder": "To reverse a sequence, anchor the final element immediately and scan backwards in your mind.",
+      "exec": "In multi-step swap puzzles, track only the target object rather than trying to follow all items at once."
+    },
+    "skip": "Preskočiť",
+    "next": "Ďalej",
+    "finish": "Zobraziť výsledok",
+    "timeout": "Čas vypršal. Tu je tvoj výsledok pre otázky, na ktoré si odpovedal.",
+    "yourScore": "Tvoje priestorové skóre",
+    "levels": [
+      {
+        "label": "Výnimočné",
+        "text": "Otáčaš, skladáš a meníš uhly pohľadu s ľahkosťou."
+      },
+      {
+        "label": "Silné",
+        "text": "Tvoje priestorové zručnosti sú vysoko nad základom. Najťažšie rotácie sú tvoj ďalší krok."
+      },
+      {
+        "label": "Solídne",
+        "text": "Zvládaš väčšinu úloh. Pravidelný tréning rotácií a sietí ťa rýchlo posunie vpred."
+      },
+      {
+        "label": "Rozvíjajúce sa",
+        "text": "Priestorové myslenie sa tréningom rýchlo zlepšuje. Začni s úlohami na uhly pohľadu a papier."
+      }
+    ],
+    "correct": "Správne odpovede",
+    "time": "Čas",
+    "strongest": "Najsilnejšia zručnosť",
+    "profile": "Tvoj profil",
+    "review": "Skontrolovať odpovede",
+    "answer": "Odpoveď",
+    "skipped": "preskočené",
+    "again": "Zopakovať",
+    "share": "Share result",
+    "shareText": "I scored {score}% on the IQBrisk Working Memory Capacity Test! Can you beat it? iqbrisk.com",
+    "copied": "Copied to clipboard"
+  }
+}

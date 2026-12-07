@@ -1,0 +1,62 @@
+{
+  "ui": {
+    "tag": "10 minutter · 13 spørsmål",
+    "title": "Arbeidsminne-<em>kapasitet</em> test",
+    "sub": "13 progressive utfordringer om aktiv sekvensgjenkalling, posisjonsbytte og mental manipulering.",
+    "questions": "spørsmål",
+    "minutes": "minutter",
+    "areas": "ferdighetsområder",
+    "start": "Start testen",
+    "rules": [
+      "Spørsmålene blir vanskeligere underveis.",
+      "Løs oppgavene i hodet, uten papirmodeller.",
+      "Du kan hoppe over et spørsmål, men du kan ikke gå tilbake.",
+      "Når tiden er ute, avsluttes testen."
+    ],
+    "disclaimer": "Din skåre i romforståelse viser andelen poeng du har oppnådd, der vanskeligere spørsmål teller mer. Dette er et treningsverktøy, ikke en standardisert eller klinisk vurdering.",
+    "domains": {
+      "span": "Minnespenn og gjenkalling",
+      "reorder": "Sekvensmanipulering",
+      "exec": "Eksekutiv sporing og bytter"
+    },
+    "tips": {
+      "span": "Chunk sequences into pairs (e.g. 48 and 27) rather than memorizing individual digits.",
+      "reorder": "To reverse a sequence, anchor the final element immediately and scan backwards in your mind.",
+      "exec": "In multi-step swap puzzles, track only the target object rather than trying to follow all items at once."
+    },
+    "skip": "Hopp over",
+    "next": "Neste",
+    "finish": "Se mitt resultat",
+    "timeout": "Tiden er ute. Her er resultatet ditt for spørsmålene du besvarte.",
+    "yourScore": "Din skåre i romforståelse",
+    "levels": [
+      {
+        "label": "Eksepsjonell",
+        "text": "Du roterer, bretter og bytter synsvinkel med letthet."
+      },
+      {
+        "label": "Sterk",
+        "text": "Dine romlige ferdigheter er godt over gjennomsnittet. De vanskeligste rotasjonene er ditt neste steg."
+      },
+      {
+        "label": "Solid",
+        "text": "Du mestrer de fleste oppgaver. Regelmessig trening med rotasjoner og nett vil raskt løfte deg."
+      },
+      {
+        "label": "Under utvikling",
+        "text": "Romforståelse forbedres raskt med trening. Start med synsvinkel- og papiroppgavene."
+      }
+    ],
+    "correct": "Riktige svar",
+    "time": "Tid",
+    "strongest": "Sterkeste ferdighet",
+    "profile": "Din profil",
+    "review": "Gå gjennom svarene",
+    "answer": "Svar",
+    "skipped": "hoppet over",
+    "again": "Ta på nytt",
+    "share": "Share result",
+    "shareText": "I scored {score}% on the IQBrisk Working Memory Capacity Test! Can you beat it? iqbrisk.com",
+    "copied": "Copied to clipboard"
+  }
+}

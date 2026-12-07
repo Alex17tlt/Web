@@ -1,0 +1,62 @@
+{
+  "ui": {
+    "tag": "10 minute · 13 întrebări",
+    "title": "Test de <em>capacitate a memoriei de lucru</em>",
+    "sub": "13 provocări progresive privind reținerea secvențelor, schimburile de poziție și manipularea mentală.",
+    "questions": "întrebări",
+    "minutes": "minute",
+    "areas": "domenii de abilități",
+    "start": "Începe testul",
+    "rules": [
+      "Întrebările devin mai dificile pe parcurs.",
+      "Rezolvă mental, fără modele pe hârtie.",
+      "Poți sări peste o întrebare, dar nu te poți întoarce.",
+      "Când cronometrul ajunge la zero, testul se încheie."
+    ],
+    "disclaimer": "Scorul tău spațial arată ponderea punctelor obținute, întrebările mai grele valorând mai mult. Este o măsură de antrenament, nu o evaluare standardizată sau clinică.",
+    "domains": {
+      "span": "Capacitate de memorie și redare",
+      "reorder": "Manipularea secvențelor",
+      "exec": "Urmărire executivă și schimburi"
+    },
+    "tips": {
+      "span": "Chunk sequences into pairs (e.g. 48 and 27) rather than memorizing individual digits.",
+      "reorder": "To reverse a sequence, anchor the final element immediately and scan backwards in your mind.",
+      "exec": "In multi-step swap puzzles, track only the target object rather than trying to follow all items at once."
+    },
+    "skip": "Sari peste",
+    "next": "Următorul",
+    "finish": "Vezi rezultatul",
+    "timeout": "Timpul a expirat. Iată rezultatul tău pentru întrebările la care ai răspuns.",
+    "yourScore": "Scorul tău spațial",
+    "levels": [
+      {
+        "label": "Excepțional",
+        "text": "Rotești, împăturești și schimbi perspectivele cu ușurință."
+      },
+      {
+        "label": "Puternic",
+        "text": "Abilitățile tale spațiale sunt mult peste nivelul de bază. Cele mai dificile rotații sunt următorul tău pas."
+      },
+      {
+        "label": "Solid",
+        "text": "Te descurci cu majoritatea sarcinilor. Exercițiul regulat cu rotații și desfășurări te va face să progresezi rapid."
+      },
+      {
+        "label": "În dezvoltare",
+        "text": "Gândirea spațială se îmbunătățește rapid prin exercițiu. Începe cu sarcinile de perspectivă și hârtie."
+      }
+    ],
+    "correct": "Răspunsuri corecte",
+    "time": "Timp",
+    "strongest": "Cea mai bună abilitate",
+    "profile": "Profilul tău",
+    "review": "Revizuiește răspunsurile",
+    "answer": "Răspuns",
+    "skipped": "omis",
+    "again": "Reia testul",
+    "share": "Share result",
+    "shareText": "I scored {score}% on the IQBrisk Working Memory Capacity Test! Can you beat it? iqbrisk.com",
+    "copied": "Copied to clipboard"
+  }
+}

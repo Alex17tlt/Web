@@ -61,6 +61,14 @@
     "spatial": {
       "name": "Test priestorového myslenia",
       "description": "Otáčaj objekty v mysli, skladaj kocky a papier a predstav si štruktúry z inej strany."
+    },
+    "matrixReasoning": {
+      "name": "Test maticového uvažovania",
+      "description": "Trinásť vizuálnych vzorových úloh merajúcich neverbálnu fluidnú inteligenciu a induktívnu logiku."
+    },
+    "memoryCapacity": {
+      "name": "Kapacita pracovnej pamäte",
+      "description": "Trinásť progresívnych úloh na aktívne vybavovanie sekvencií a mentálnu manipuláciu."
     }
   },
   "legal": {

@@ -61,6 +61,14 @@
     "spatial": {
       "name": "Uzamsal düşünme testi",
       "description": "Zihninde nesneleri döndür, küpleri ve kağıtları katla ve yapıları başka bir açıdan hayal et."
+    },
+    "matrixReasoning": {
+      "name": "Soyut matris akıl yürütme testi",
+      "description": "Sözel olmayan akıcı zekayı ve tümevarımsal mantığı ölçen 13 görsel örüntü bulmacası."
+    },
+    "memoryCapacity": {
+      "name": "Çalışma belleği kapasitesi testi",
+      "description": "Aktif dizi hatırlama, yer değiştirme ve zihinsel manipülasyon üzerine 13 aşamalı test."
     }
   },
   "legal": {

@@ -126,7 +126,19 @@
     "spatial": {
       "name": "Spatial thinking test",
       "description": "Ruota gli oggetti nella mente, piega cubi e carta e immagina le strutture da un altro lato."
+    },
+    "matrixReasoning": {
+      "name": "Test di ragionamento matriciale",
+      "description": "Tredici puzzle visivi che misurano l'intelligenza fluida non verbale e la logica induttiva. Senza uso di parole."
+    },
+    "memoryCapacity": {
+      "name": "Capacità della memoria di lavoro",
+      "description": "Tredici sfide progressive su ritenzione attiva di sequenze, scambi di posizione e manipolazione mentale."
     }
   },
-  "legal": { "terms": "Termini di utilizzo", "privacy": "Informativa sulla privacy", "refund": "Politica di rimborso" }
+  "legal": {
+    "terms": "Termini di utilizzo",
+    "privacy": "Informativa sulla privacy",
+    "refund": "Politica di rimborso"
+  }
 }

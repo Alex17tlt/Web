@@ -61,6 +61,14 @@
     "spatial": {
       "name": "Teste de pensamento espacial",
       "description": "Roda objetos na tua mente, dobra cubos e papel, e visualiza estruturas de outro ângulo."
+    },
+    "matrixReasoning": {
+      "name": "Teste de raciocínio matricial",
+      "description": "Treze quebra-cabeças de padrões visuais que avaliam a inteligência fluida não verbal e a lógica indutiva."
+    },
+    "memoryCapacity": {
+      "name": "Capacidade de memória de trabalho",
+      "description": "Treze desafios progressivos de retenção de sequências, trocas de posição e manipulação mental."
     }
   },
   "legal": {

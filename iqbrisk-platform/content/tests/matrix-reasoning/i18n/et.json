@@ -1,0 +1,116 @@
+{
+  "ui": {
+    "tag": "12 minutit · 13 küsimust",
+    "title": "Abstraktse <em>maatriksloogika</em> test",
+    "sub": "13 visuaalset mustrimõistatust, mis mõõdavad mitteverbaalset voolavat intelligentsust.",
+    "questions": "küsimust",
+    "minutes": "minutit",
+    "areas": "oskusvaldkonda",
+    "start": "Alusta testi",
+    "rules": [
+      "Küsimused muutuvad edenedes raskemaks.",
+      "Lahenda mõttes, ilma paberist mudeliteta.",
+      "Võid küsimuse vahele jätta, kuid tagasi minna ei saa.",
+      "Kui taimer jõuab nulli, test lõpeb."
+    ],
+    "disclaimer": "Sinu ruumilise mõtlemise skoor näitab teenitud punktide osakaalu, kusjuures raskemad küsimused annavad rohkem punkte. See on treeningvahend, mitte standardiseeritud või kliiniline hinnang.",
+    "domains": {
+      "prog": "Mustrite progressioon",
+      "bool": "Boole'i loogika ja kattuvus",
+      "symm": "Sümmeetria ja teisendused"
+    },
+    "tips": {
+      "prog": "Scan rows horizontally first to detect increments, turns, or alternating elements, then check columns to verify.",
+      "bool": "When lines overlap, look for cancellation: features present in both preceding cells often disappear in the third (XOR logic).",
+      "symm": "Look for Latin-square distribution where every row and column must contain exactly one of each geometric attribute."
+    },
+    "skip": "Jäta vahele",
+    "next": "Edasi",
+    "finish": "Vaata tulemust",
+    "timeout": "Aeg on läbi. Siin on sinu tulemus vastatud küsimuste põhjal.",
+    "yourScore": "Sinu ruumilise mõtlemise skoor",
+    "levels": [
+      {
+        "label": "Erakordne",
+        "text": "Pöörad, voldid ja vahetad vaatenurki kergusega."
+      },
+      {
+        "label": "Tugev",
+        "text": "Sinu ruumilise mõtlemise oskused on baastasemest tunduvalt kõrgemad. Kõige raskemad pööramisülesanded on sinu järgmine samm."
+      },
+      {
+        "label": "Hea",
+        "text": "Saad enamiku ülesannetega hakkama. Regulaarne pööramis- ja võrguülesannete harjutamine viib sind kiiresti edasi."
+      },
+      {
+        "label": "Arenev",
+        "text": "Ruumiline mõtlemine paraneb harjutades kiiresti. Alusta vaatenurga- ja paberiülesannetest."
+      }
+    ],
+    "correct": "Õigeid vastuseid",
+    "time": "Aeg",
+    "strongest": "Tugevaim oskus",
+    "profile": "Sinu profiil",
+    "review": "Vaata vastuseid",
+    "answer": "Vastus",
+    "skipped": "vahele jäetud",
+    "again": "Tee uuesti",
+    "share": "Share result",
+    "shareText": "I scored {score}% on the IQBrisk Abstract Matrix Reasoning Test! Can you beat it? iqbrisk.com",
+    "copied": "Copied to clipboard"
+  },
+  "q": [
+    {
+      "q": "Milline valik täiendab maatriksit?",
+      "why": "Each row adds one dot from left to right. The bottom row has 3 dots, then 4 dots, so the missing cell must have 5 dots."
+    },
+    {
+      "q": "Milline valik täiendab maatriksit?",
+      "why": "In each row, the arrow rotates 90° clockwise. The bottom row has an arrow pointing right (0°), then pointing down (90°), so the third must point left (180°)."
+    },
+    {
+      "q": "Milline valik täiendab maatriksit?",
+      "why": "Latin square rule: Every row and column must contain exactly one Circle, one Square, and one Triangle. The bottom row already has Square and Triangle, so the missing shape must be the Circle."
+    },
+    {
+      "q": "Milline valik täiendab maatriksit?",
+      "why": "Each row adds a horizontal line. The bottom row has 3 lines, then 4 lines, so the missing cell must contain 5 horizontal bars."
+    },
+    {
+      "q": "Milline valik täiendab maatriksit?",
+      "why": "Two attributes combine: The dot moves clockwise around the corners of the square (top-left → top-right → bottom-right). Meanwhile, the circle in the middle alternates between hollow and solid."
+    },
+    {
+      "q": "Milline valik täiendab maatriksit?",
+      "why": "Reflection rule: In each row, the middle shape is reflected horizontally in the third column and filled with color."
+    },
+    {
+      "q": "Milline valik täiendab maatriksit?",
+      "why": "Union addition: In each row, the lines in the first cell and second cell merge together into the third cell without overlapping cancellation."
+    },
+    {
+      "q": "Milline valik täiendab maatriksit?",
+      "why": "Compound rotation: The outer square rotates 45° each step (square → diamond → square). The inner wedge advances 90° clockwise."
+    },
+    {
+      "q": "Milline valik täiendab maatriksit?",
+      "why": "Layer hierarchy transform: In each row, the inner nested shape expands to become the outer shape of the next cell, and a new shape enters the center."
+    },
+    {
+      "q": "Milline valik täiendab maatriksit?",
+      "why": "XOR (Exclusive OR) cancellation rule: Lines that appear in BOTH the first and second cells cancel out. Only lines that appear in exactly one of the two cells survive into the third cell."
+    },
+    {
+      "q": "Milline valik täiendab maatriksit?",
+      "why": "Vertex arithmetic: In each row, the number of vertices in cell 1 plus cell 2 equals cell 3. Triangle(3) + Square(4) = Heptagon(7). Bottom row has Square(4) + Pentagon(5) = Nonagon with 9 sides."
+    },
+    {
+      "q": "Milline valik täiendab maatriksit?",
+      "why": "Dual XOR with diagonal shift: Diagonal segments cancel out when present in both left and right cells; the vertical axis flips orientation."
+    },
+    {
+      "q": "Milline valik täiendab maatriksit?",
+      "why": "Triple attribute Latin Square: Across both rows and columns, each cell must have a unique outer shape (Circle, Square, Diamond), a unique inner shading (Solid, Striped, Hollow), and a unique center dot (0, 1, or 2 dots). Missing cell requires: Circle with Striped fill and 1 center dot."
+    }
+  ]
+}

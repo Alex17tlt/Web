@@ -1,0 +1,62 @@
+{
+  "ui": {
+    "tag": "10 Minuten · 13 Fragen",
+    "title": "Arbeitsgedächtnis-<em>Kapazitätstest</em>",
+    "sub": "13 progressive Aufgaben zu aktiver Merkfähigkeit, Sequenzumkehr und mentaler Manipulation unter kognitiver Last.",
+    "questions": "Fragen",
+    "minutes": "Minuten",
+    "areas": "Kompetenzbereiche",
+    "start": "Test starten",
+    "rules": [
+      "Die Fragen werden im Verlauf schwieriger.",
+      "Löse die Aufgaben im Kopf, ohne Papiermodelle.",
+      "Du kannst eine Frage überspringen, aber nicht zurückgehen.",
+      "Wenn der Timer null erreicht, endet der Test."
+    ],
+    "disclaimer": "Dein Ergebnis beim räumlichen Denken zeigt den Anteil der erreichten Punkte, wobei schwerere Fragen mehr zählen. Es handelt sich um ein Übungsergebnis, nicht um eine standardisierte oder klinische Diagnostik.",
+    "domains": {
+      "span": "Merkspanne & Abruf",
+      "reorder": "Sequenzmanipulation",
+      "exec": "Exekutive Positionsverfolgung"
+    },
+    "tips": {
+      "span": "Chunk sequences into pairs (e.g. 48 and 27) rather than memorizing individual digits.",
+      "reorder": "To reverse a sequence, anchor the final element immediately and scan backwards in your mind.",
+      "exec": "In multi-step swap puzzles, track only the target object rather than trying to follow all items at once."
+    },
+    "skip": "Überspringen",
+    "next": "Weiter",
+    "finish": "Mein Ergebnis anzeigen",
+    "timeout": "Die Zeit ist abgelaufen. Hier ist dein Ergebnis für die beantworteten Fragen.",
+    "yourScore": "Dein Ergebnis für räumliches Denken",
+    "levels": [
+      {
+        "label": "Außergewöhnlich",
+        "text": "Du drehst, faltest und wechselst Blickwinkel mit Leichtigkeit."
+      },
+      {
+        "label": "Stark",
+        "text": "Deine räumlichen Fähigkeiten liegen deutlich über den Grundlagen. Die anspruchsvollsten Rotationen sind dein nächster Schritt."
+      },
+      {
+        "label": "Solide",
+        "text": "Du meisterst die meisten Aufgaben. Regelmäßiges Üben von Rotationen und Würfelnetzen bringt dich schnell voran."
+      },
+      {
+        "label": "Entwicklungsfähig",
+        "text": "Räumliches Denken verbessert sich durch Übung schnell. Beginne am besten mit den Blickwinkel- und Papierfalt-Aufgaben."
+      }
+    ],
+    "correct": "Richtige Antworten",
+    "time": "Zeit",
+    "strongest": "Stärkste Fähigkeit",
+    "profile": "Dein Profil",
+    "review": "Antworten überprüfen",
+    "answer": "Antwort",
+    "skipped": "übersprungen",
+    "again": "Wiederholen",
+    "share": "Share result",
+    "shareText": "I scored {score}% on the IQBrisk Working Memory Capacity Test! Can you beat it? iqbrisk.com",
+    "copied": "Copied to clipboard"
+  }
+}

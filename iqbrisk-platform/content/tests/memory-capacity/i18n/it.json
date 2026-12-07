@@ -1,0 +1,62 @@
+{
+  "ui": {
+    "tag": "10 minuti · 13 domande",
+    "title": "Test di <em>capacità della memoria di lavoro</em>",
+    "sub": "13 sfide progressive su ritenzione attiva di sequenze, scambi di posizione e manipolazione mentale.",
+    "questions": "domande",
+    "minutes": "minuti",
+    "areas": "aree di competenza",
+    "start": "Inizia il test",
+    "rules": [
+      "Le domande diventano più difficili man mano che si procede.",
+      "Risolvi a mente, senza modelli di carta.",
+      "Puoi saltare una domanda, ma non puoi tornare indietro.",
+      "Quando il timer raggiunge lo zero, il test termina."
+    ],
+    "disclaimer": "Il tuo punteggio spaziale indica la percentuale di punti ottenuti; le domande più difficili hanno un peso maggiore. È una misura di allenamento, non una valutazione clinica o standardizzata.",
+    "domains": {
+      "span": "Span di memoria e richiamo",
+      "reorder": "Manipolazione di sequenze",
+      "exec": "Controllo esecutivo e scambi"
+    },
+    "tips": {
+      "span": "Chunk sequences into pairs (e.g. 48 and 27) rather than memorizing individual digits.",
+      "reorder": "To reverse a sequence, anchor the final element immediately and scan backwards in your mind.",
+      "exec": "In multi-step swap puzzles, track only the target object rather than trying to follow all items at once."
+    },
+    "skip": "Salta",
+    "next": "Avanti",
+    "finish": "Visualizza il risultato",
+    "timeout": "Tempo scaduto. Ecco il risultato per le domande a cui hai risposto.",
+    "yourScore": "Il tuo punteggio spaziale",
+    "levels": [
+      {
+        "label": "Eccezionale",
+        "text": "Ruoti, pieghi e cambi punto di vista con estrema facilità."
+      },
+      {
+        "label": "Forte",
+        "text": "Le tue abilità spaziali superano di gran lunga il livello base. Le rotazioni più complesse sono il tuo prossimo obiettivo."
+      },
+      {
+        "label": "Solido",
+        "text": "Gestisci bene la maggior parte dei quesiti. L'allenamento costante con rotazioni e sviluppi ti farà progredire rapidamente."
+      },
+      {
+        "label": "In fase di sviluppo",
+        "text": "Il pensiero spaziale migliora rapidamente con la pratica. Inizia con gli esercizi sui punti di vista e sulla carta piegata."
+      }
+    ],
+    "correct": "Risposte corrette",
+    "time": "Tempo",
+    "strongest": "Abilità più forte",
+    "profile": "Il tuo profilo",
+    "review": "Rivedi le risposte",
+    "answer": "Risposta",
+    "skipped": "saltata",
+    "again": "Ripeti",
+    "share": "Share result",
+    "shareText": "I scored {score}% on the IQBrisk Working Memory Capacity Test! Can you beat it? iqbrisk.com",
+    "copied": "Copied to clipboard"
+  }
+}

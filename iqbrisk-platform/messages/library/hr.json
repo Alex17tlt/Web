@@ -61,6 +61,14 @@
     "spatial": {
       "name": "Test prostornog razmišljanja",
       "description": "Rotiraj objekte u mislima, savijaj kocke i papir te vizualiziraj strukture iz drugog kuta."
+    },
+    "matrixReasoning": {
+      "name": "Test matričnog zaključivanja",
+      "description": "Trinaest vizualnih zagonetki koje mjere neverbalnu fluidnu inteligenciju i induktivnu logiku."
+    },
+    "memoryCapacity": {
+      "name": "Kapacitet radne memorije",
+      "description": "Trinaest progresivnih zadataka o aktivnom prisjećanju nizova i mentalnoj manipulaciji."
     }
   },
   "legal": {

@@ -1,0 +1,116 @@
+{
+  "ui": {
+    "tag": "12 minut · 13 pytań",
+    "title": "Test <em>rozumowania macierzowego</em>",
+    "sub": "13 wizualnych zagadek mierzących niewerbalną inteligencję płynną i logikę indukcyjną. Całkowicie bezsłowny.",
+    "questions": "pytania",
+    "minutes": "minuty",
+    "areas": "obszary umiejętności",
+    "start": "Rozpocznij test",
+    "rules": [
+      "Pytania stają się trudniejsze w miarę postępów.",
+      "Rozwiązuj w pamięci, bez modeli z papieru.",
+      "Możesz pominąć pytanie, ale nie możesz wrócić do poprzednich.",
+      "Gdy licznik czasu osiągnie zero, test się kończy."
+    ],
+    "disclaimer": "Twój wynik przestrzenny pokazuje udział zdobytych punktów, przy czym trudniejsze pytania są wyżej punktowane. Jest to miara treningowa, a nie standaryzowana czy kliniczna ocena.",
+    "domains": {
+      "prog": "Progresja wzorów",
+      "bool": "Logika boolowska i nakładanie",
+      "symm": "Symetria i transformacje"
+    },
+    "tips": {
+      "prog": "Scan rows horizontally first to detect increments, turns, or alternating elements, then check columns to verify.",
+      "bool": "When lines overlap, look for cancellation: features present in both preceding cells often disappear in the third (XOR logic).",
+      "symm": "Look for Latin-square distribution where every row and column must contain exactly one of each geometric attribute."
+    },
+    "skip": "Pomiń",
+    "next": "Dalej",
+    "finish": "Zobacz mój wynik",
+    "timeout": "Czas minął. Oto Twój wynik dla pytań, na które odpowiedziałeś.",
+    "yourScore": "Twój wynik przestrzenny",
+    "levels": [
+      {
+        "label": "Wybitny",
+        "text": "Z łatwością obracasz, składasz i zmieniasz perspektywy."
+      },
+      {
+        "label": "Silny",
+        "text": "Twoje umiejętności przestrzenne są znacznie powyżej podstaw. Najtrudniejsze rotacje to Twój kolejny krok."
+      },
+      {
+        "label": "Solidny",
+        "text": "Radzisz sobie z większością zadań. Regularne ćwiczenia z rotacjami i siatkami szybko podniosą Twój poziom."
+      },
+      {
+        "label": "Rozwijający się",
+        "text": "Myślenie przestrzenne szybko poprawia się dzięki praktyce. Zacznij od zadań z perspektywami i papierem."
+      }
+    ],
+    "correct": "Poprawne odpowiedzi",
+    "time": "Czas",
+    "strongest": "Najsilniejsza umiejętność",
+    "profile": "Twój profil",
+    "review": "Przejrzyj odpowiedzi",
+    "answer": "Odpowiedź",
+    "skipped": "pominięto",
+    "again": "Powtórz",
+    "share": "Share result",
+    "shareText": "I scored {score}% on the IQBrisk Abstract Matrix Reasoning Test! Can you beat it? iqbrisk.com",
+    "copied": "Copied to clipboard"
+  },
+  "q": [
+    {
+      "q": "Która opcja uzupełnia macierz?",
+      "why": "Each row adds one dot from left to right. The bottom row has 3 dots, then 4 dots, so the missing cell must have 5 dots."
+    },
+    {
+      "q": "Która opcja uzupełnia macierz?",
+      "why": "In each row, the arrow rotates 90° clockwise. The bottom row has an arrow pointing right (0°), then pointing down (90°), so the third must point left (180°)."
+    },
+    {
+      "q": "Która opcja uzupełnia macierz?",
+      "why": "Latin square rule: Every row and column must contain exactly one Circle, one Square, and one Triangle. The bottom row already has Square and Triangle, so the missing shape must be the Circle."
+    },
+    {
+      "q": "Która opcja uzupełnia macierz?",
+      "why": "Each row adds a horizontal line. The bottom row has 3 lines, then 4 lines, so the missing cell must contain 5 horizontal bars."
+    },
+    {
+      "q": "Która opcja uzupełnia macierz?",
+      "why": "Two attributes combine: The dot moves clockwise around the corners of the square (top-left → top-right → bottom-right). Meanwhile, the circle in the middle alternates between hollow and solid."
+    },
+    {
+      "q": "Która opcja uzupełnia macierz?",
+      "why": "Reflection rule: In each row, the middle shape is reflected horizontally in the third column and filled with color."
+    },
+    {
+      "q": "Która opcja uzupełnia macierz?",
+      "why": "Union addition: In each row, the lines in the first cell and second cell merge together into the third cell without overlapping cancellation."
+    },
+    {
+      "q": "Która opcja uzupełnia macierz?",
+      "why": "Compound rotation: The outer square rotates 45° each step (square → diamond → square). The inner wedge advances 90° clockwise."
+    },
+    {
+      "q": "Która opcja uzupełnia macierz?",
+      "why": "Layer hierarchy transform: In each row, the inner nested shape expands to become the outer shape of the next cell, and a new shape enters the center."
+    },
+    {
+      "q": "Która opcja uzupełnia macierz?",
+      "why": "XOR (Exclusive OR) cancellation rule: Lines that appear in BOTH the first and second cells cancel out. Only lines that appear in exactly one of the two cells survive into the third cell."
+    },
+    {
+      "q": "Która opcja uzupełnia macierz?",
+      "why": "Vertex arithmetic: In each row, the number of vertices in cell 1 plus cell 2 equals cell 3. Triangle(3) + Square(4) = Heptagon(7). Bottom row has Square(4) + Pentagon(5) = Nonagon with 9 sides."
+    },
+    {
+      "q": "Która opcja uzupełnia macierz?",
+      "why": "Dual XOR with diagonal shift: Diagonal segments cancel out when present in both left and right cells; the vertical axis flips orientation."
+    },
+    {
+      "q": "Która opcja uzupełnia macierz?",
+      "why": "Triple attribute Latin Square: Across both rows and columns, each cell must have a unique outer shape (Circle, Square, Diamond), a unique inner shading (Solid, Striped, Hollow), and a unique center dot (0, 1, or 2 dots). Missing cell requires: Circle with Striped fill and 1 center dot."
+    }
+  ]
+}

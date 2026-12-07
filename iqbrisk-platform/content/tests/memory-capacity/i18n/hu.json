@@ -1,0 +1,62 @@
+{
+  "ui": {
+    "tag": "10 perc · 13 kérdés",
+    "title": "Munkamemória-<em>kapacitás</em> teszt",
+    "sub": "13 fokozatos feladvány az aktív sorozat-visszahívásról, helycserékről és mentális feldolgozásról.",
+    "questions": "kérdés",
+    "minutes": "perc",
+    "areas": "készségterület",
+    "start": "Teszt indítása",
+    "rules": [
+      "A kérdések egyre nehezebbek lesznek.",
+      "Oldd meg fejben, papírmodellek nélkül.",
+      "Kihagyhatsz egy kérdést, de nem léphetsz vissza.",
+      "Amikor az időzítő nullára ér, a teszt véget ér."
+    ],
+    "disclaimer": "A térbeli pontszámod a megszerzett pontok arányát mutatja, ahol a nehezebb kérdések többet érnek. Ez egy fejlesztő mérőszám, nem pedig szabványosított vagy klinikai értékelés.",
+    "domains": {
+      "span": "Memóriaterjedelem és felidézés",
+      "reorder": "Sorozat-manipuláció",
+      "exec": "Végrehajtó követés és cserék"
+    },
+    "tips": {
+      "span": "Chunk sequences into pairs (e.g. 48 and 27) rather than memorizing individual digits.",
+      "reorder": "To reverse a sequence, anchor the final element immediately and scan backwards in your mind.",
+      "exec": "In multi-step swap puzzles, track only the target object rather than trying to follow all items at once."
+    },
+    "skip": "Kihagyás",
+    "next": "Következő",
+    "finish": "Eredmény megtekintése",
+    "timeout": "Lejárt az idő. Íme az eredményed a megválaszolt kérdések alapján.",
+    "yourScore": "Térbeli pontszámod",
+    "levels": [
+      {
+        "label": "Kivételes",
+        "text": "Könnyedén forgatsz, hajtogatsz és váltasz nézőpontot."
+      },
+      {
+        "label": "Erős",
+        "text": "Térbeli készségeid jóval az alapok felett vannak. A következő lépés a legnehezebb forgatások elsajátítása."
+      },
+      {
+        "label": "Megbízható",
+        "text": "A legtöbb feladattal megbirkózol. A forgatások és hálók rendszeres gyakorlása gyorsan előrébb visz."
+      },
+      {
+        "label": "Fejlődő",
+        "text": "A térbeli gondolkodás gyakorlással gyorsan javul. Kezdd a nézőpont- és papírhajtogatási feladatokkal."
+      }
+    ],
+    "correct": "Helyes válaszok",
+    "time": "Idő",
+    "strongest": "Legerősebb készség",
+    "profile": "Profilod",
+    "review": "Válaszok áttekintése",
+    "answer": "Válasz",
+    "skipped": "kihagyva",
+    "again": "Újra",
+    "share": "Share result",
+    "shareText": "I scored {score}% on the IQBrisk Working Memory Capacity Test! Can you beat it? iqbrisk.com",
+    "copied": "Copied to clipboard"
+  }
+}

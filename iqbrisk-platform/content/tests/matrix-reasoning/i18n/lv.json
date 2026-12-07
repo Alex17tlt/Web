@@ -1,0 +1,116 @@
+{
+  "ui": {
+    "tag": "12 minūtes · 13 jautājumi",
+    "title": "Abstraktās <em>matricas spriešanas</em> tests",
+    "sub": "13 vizuālu shēmu uzdevumi, kas novērtē neverbālo fluīdo intelektu un loģiku.",
+    "questions": "jautājumi",
+    "minutes": "minūtes",
+    "areas": "prasmju jomas",
+    "start": "Sākt testu",
+    "rules": [
+      "Jautājumi kļūst grūtāki, virzoties uz priekšu.",
+      "Risini galvā, bez papīra modeļiem.",
+      "Vari izlaist jautājumu, bet nevarēsi atgriezties atpakaļ.",
+      "Kad taimeris sasniedz nulli, tests beidzas."
+    ],
+    "disclaimer": "Tavs telpiskās domāšanas rādītājs atspoguļo iegūto punktu daļu, kur grūtāki jautājumi dod vairāk punktu. Tas ir treniņa rādītājs, nevis standartizēts vai klīnisks novērtējums.",
+    "domains": {
+      "prog": "Paraugu progresija",
+      "bool": "Būla loģika un pārklāšanās",
+      "symm": "Simetrija un transformācijas"
+    },
+    "tips": {
+      "prog": "Scan rows horizontally first to detect increments, turns, or alternating elements, then check columns to verify.",
+      "bool": "When lines overlap, look for cancellation: features present in both preceding cells often disappear in the third (XOR logic).",
+      "symm": "Look for Latin-square distribution where every row and column must contain exactly one of each geometric attribute."
+    },
+    "skip": "Izlaist",
+    "next": "Tālāk",
+    "finish": "Skatīt rezultātu",
+    "timeout": "Laiks beidzies. Šeit ir tavs rezultāts par atbildētajiem jautājumiem.",
+    "yourScore": "Tavs telpiskās domāšanas rādītājs",
+    "levels": [
+      {
+        "label": "Izcils",
+        "text": "Tu viegli griez, loci un maini skatu punktus."
+      },
+      {
+        "label": "Spēcīgs",
+        "text": "Tavas telpiskās prasmes ir krietni virs pamata līmeņa. Nākamais solis ir vissarežģītākās rotācijas."
+      },
+      {
+        "label": "Labs",
+        "text": "Tu tiec galā ar lielāko daļu uzdevumu. Regulāra prakse ar rotācijām un izklājumiem ātri tevi pilnveidos."
+      },
+      {
+        "label": "Attīstāms",
+        "text": "Telpiskā domāšana ātri uzlabojas ar praksi. Sāc ar skatu punktu un papīra locīšanas uzdevumiem."
+      }
+    ],
+    "correct": "Pareizās atbildes",
+    "time": "Laiks",
+    "strongest": "Spēcīgākā prasme",
+    "profile": "Tavs profils",
+    "review": "Pārskatīt atbildes",
+    "answer": "Atbilde",
+    "skipped": "izlaists",
+    "again": "Pārlikt",
+    "share": "Share result",
+    "shareText": "I scored {score}% on the IQBrisk Abstract Matrix Reasoning Test! Can you beat it? iqbrisk.com",
+    "copied": "Copied to clipboard"
+  },
+  "q": [
+    {
+      "q": "Kura opcija pabeidz matricu?",
+      "why": "Each row adds one dot from left to right. The bottom row has 3 dots, then 4 dots, so the missing cell must have 5 dots."
+    },
+    {
+      "q": "Kura opcija pabeidz matricu?",
+      "why": "In each row, the arrow rotates 90° clockwise. The bottom row has an arrow pointing right (0°), then pointing down (90°), so the third must point left (180°)."
+    },
+    {
+      "q": "Kura opcija pabeidz matricu?",
+      "why": "Latin square rule: Every row and column must contain exactly one Circle, one Square, and one Triangle. The bottom row already has Square and Triangle, so the missing shape must be the Circle."
+    },
+    {
+      "q": "Kura opcija pabeidz matricu?",
+      "why": "Each row adds a horizontal line. The bottom row has 3 lines, then 4 lines, so the missing cell must contain 5 horizontal bars."
+    },
+    {
+      "q": "Kura opcija pabeidz matricu?",
+      "why": "Two attributes combine: The dot moves clockwise around the corners of the square (top-left → top-right → bottom-right). Meanwhile, the circle in the middle alternates between hollow and solid."
+    },
+    {
+      "q": "Kura opcija pabeidz matricu?",
+      "why": "Reflection rule: In each row, the middle shape is reflected horizontally in the third column and filled with color."
+    },
+    {
+      "q": "Kura opcija pabeidz matricu?",
+      "why": "Union addition: In each row, the lines in the first cell and second cell merge together into the third cell without overlapping cancellation."
+    },
+    {
+      "q": "Kura opcija pabeidz matricu?",
+      "why": "Compound rotation: The outer square rotates 45° each step (square → diamond → square). The inner wedge advances 90° clockwise."
+    },
+    {
+      "q": "Kura opcija pabeidz matricu?",
+      "why": "Layer hierarchy transform: In each row, the inner nested shape expands to become the outer shape of the next cell, and a new shape enters the center."
+    },
+    {
+      "q": "Kura opcija pabeidz matricu?",
+      "why": "XOR (Exclusive OR) cancellation rule: Lines that appear in BOTH the first and second cells cancel out. Only lines that appear in exactly one of the two cells survive into the third cell."
+    },
+    {
+      "q": "Kura opcija pabeidz matricu?",
+      "why": "Vertex arithmetic: In each row, the number of vertices in cell 1 plus cell 2 equals cell 3. Triangle(3) + Square(4) = Heptagon(7). Bottom row has Square(4) + Pentagon(5) = Nonagon with 9 sides."
+    },
+    {
+      "q": "Kura opcija pabeidz matricu?",
+      "why": "Dual XOR with diagonal shift: Diagonal segments cancel out when present in both left and right cells; the vertical axis flips orientation."
+    },
+    {
+      "q": "Kura opcija pabeidz matricu?",
+      "why": "Triple attribute Latin Square: Across both rows and columns, each cell must have a unique outer shape (Circle, Square, Diamond), a unique inner shading (Solid, Striped, Hollow), and a unique center dot (0, 1, or 2 dots). Missing cell requires: Circle with Striped fill and 1 center dot."
+    }
+  ]
+}

@@ -61,6 +61,14 @@
     "spatial": {
       "name": "Ruumilise mõtlemise test",
       "description": "Pööra objekte mõttes, voldi kuubikuid ja paberit ning kujuta struktuure ette teisest küljest."
+    },
+    "matrixReasoning": {
+      "name": "Abstraktse maatriksloogika test",
+      "description": "Kolmteist visuaalset mustrimõistatust, mis mõõdavad mitteverbaalset voolavat intelligentsust."
+    },
+    "memoryCapacity": {
+      "name": "Töömälu maht",
+      "description": "Kolmteist järjestikuse raskusega ülesannet aktiivse meeldejätmise ja mentaalse töötlemise kohta."
     }
   },
   "legal": {

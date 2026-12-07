@@ -1,0 +1,62 @@
+{
+  "ui": {
+    "tag": "10 minutos · 13 perguntas",
+    "title": "Teste de <em>capacidade de memória de trabalho</em>",
+    "sub": "13 desafios progressivos de retenção ativa de sequências, trocas de posição e manipulação mental.",
+    "questions": "perguntas",
+    "minutes": "minutos",
+    "areas": "áreas de competência",
+    "start": "Iniciar o teste",
+    "rules": [
+      "As perguntas tornam-se mais difíceis à medida que avança.",
+      "Resolva mentalmente, sem modelos de papel.",
+      "Pode saltar uma pergunta, mas não pode voltar atrás.",
+      "Quando o tempo esgota, o teste termina."
+    ],
+    "disclaimer": "A sua pontuação espacial mostra a percentagem de pontos obtidos, sendo que as perguntas mais difíceis valem mais. É uma medida de treino, não uma avaliação clínica ou normalizada.",
+    "domains": {
+      "span": "Capacidade e evocação",
+      "reorder": "Manipulação de sequências",
+      "exec": "Rastreamento executivo e trocas"
+    },
+    "tips": {
+      "span": "Chunk sequences into pairs (e.g. 48 and 27) rather than memorizing individual digits.",
+      "reorder": "To reverse a sequence, anchor the final element immediately and scan backwards in your mind.",
+      "exec": "In multi-step swap puzzles, track only the target object rather than trying to follow all items at once."
+    },
+    "skip": "Saltar",
+    "next": "Seguinte",
+    "finish": "Ver o meu resultado",
+    "timeout": "O tempo esgotou-se. Aqui está o seu resultado para as perguntas que respondeu.",
+    "yourScore": "A sua pontuação espacial",
+    "levels": [
+      {
+        "label": "Excecional",
+        "text": "Roda, dobra e muda de perspetiva com facilidade."
+      },
+      {
+        "label": "Forte",
+        "text": "As suas competências espaciais estão bem acima do básico. As rotações mais difíceis são o seu próximo passo."
+      },
+      {
+        "label": "Sólido",
+        "text": "Lida com a maioria das tarefas. A prática regular com rotações e redes fará com que evolua rapidamente."
+      },
+      {
+        "label": "Em desenvolvimento",
+        "text": "O pensamento espacial melhora rapidamente com a prática. Comece pelas tarefas de perspetiva e papel."
+      }
+    ],
+    "correct": "Respostas corretas",
+    "time": "Tempo",
+    "strongest": "Competência mais forte",
+    "profile": "O seu perfil",
+    "review": "Rever as respostas",
+    "answer": "Resposta",
+    "skipped": "saltada",
+    "again": "Repetir",
+    "share": "Share result",
+    "shareText": "I scored {score}% on the IQBrisk Working Memory Capacity Test! Can you beat it? iqbrisk.com",
+    "copied": "Copied to clipboard"
+  }
+}

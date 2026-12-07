@@ -1,0 +1,116 @@
+{
+  "ui": {
+    "tag": "12 minute · 13 întrebări",
+    "title": "Test de <em>raționament matricial</em>",
+    "sub": "13 puzzle-uri vizuale care măsoară inteligența fluidă non-verbală și logica inductivă.",
+    "questions": "întrebări",
+    "minutes": "minute",
+    "areas": "domenii de abilități",
+    "start": "Începe testul",
+    "rules": [
+      "Întrebările devin mai dificile pe parcurs.",
+      "Rezolvă mental, fără modele pe hârtie.",
+      "Poți sări peste o întrebare, dar nu te poți întoarce.",
+      "Când cronometrul ajunge la zero, testul se încheie."
+    ],
+    "disclaimer": "Scorul tău spațial arată ponderea punctelor obținute, întrebările mai grele valorând mai mult. Este o măsură de antrenament, nu o evaluare standardizată sau clinică.",
+    "domains": {
+      "prog": "Progresia tiparelor",
+      "bool": "Logică booleană și suprapunere",
+      "symm": "Simetrie și transformări"
+    },
+    "tips": {
+      "prog": "Scan rows horizontally first to detect increments, turns, or alternating elements, then check columns to verify.",
+      "bool": "When lines overlap, look for cancellation: features present in both preceding cells often disappear in the third (XOR logic).",
+      "symm": "Look for Latin-square distribution where every row and column must contain exactly one of each geometric attribute."
+    },
+    "skip": "Sari peste",
+    "next": "Următorul",
+    "finish": "Vezi rezultatul",
+    "timeout": "Timpul a expirat. Iată rezultatul tău pentru întrebările la care ai răspuns.",
+    "yourScore": "Scorul tău spațial",
+    "levels": [
+      {
+        "label": "Excepțional",
+        "text": "Rotești, împăturești și schimbi perspectivele cu ușurință."
+      },
+      {
+        "label": "Puternic",
+        "text": "Abilitățile tale spațiale sunt mult peste nivelul de bază. Cele mai dificile rotații sunt următorul tău pas."
+      },
+      {
+        "label": "Solid",
+        "text": "Te descurci cu majoritatea sarcinilor. Exercițiul regulat cu rotații și desfășurări te va face să progresezi rapid."
+      },
+      {
+        "label": "În dezvoltare",
+        "text": "Gândirea spațială se îmbunătățește rapid prin exercițiu. Începe cu sarcinile de perspectivă și hârtie."
+      }
+    ],
+    "correct": "Răspunsuri corecte",
+    "time": "Timp",
+    "strongest": "Cea mai bună abilitate",
+    "profile": "Profilul tău",
+    "review": "Revizuiește răspunsurile",
+    "answer": "Răspuns",
+    "skipped": "omis",
+    "again": "Reia testul",
+    "share": "Share result",
+    "shareText": "I scored {score}% on the IQBrisk Abstract Matrix Reasoning Test! Can you beat it? iqbrisk.com",
+    "copied": "Copied to clipboard"
+  },
+  "q": [
+    {
+      "q": "Care opțiune completează matricea?",
+      "why": "Each row adds one dot from left to right. The bottom row has 3 dots, then 4 dots, so the missing cell must have 5 dots."
+    },
+    {
+      "q": "Care opțiune completează matricea?",
+      "why": "In each row, the arrow rotates 90° clockwise. The bottom row has an arrow pointing right (0°), then pointing down (90°), so the third must point left (180°)."
+    },
+    {
+      "q": "Care opțiune completează matricea?",
+      "why": "Latin square rule: Every row and column must contain exactly one Circle, one Square, and one Triangle. The bottom row already has Square and Triangle, so the missing shape must be the Circle."
+    },
+    {
+      "q": "Care opțiune completează matricea?",
+      "why": "Each row adds a horizontal line. The bottom row has 3 lines, then 4 lines, so the missing cell must contain 5 horizontal bars."
+    },
+    {
+      "q": "Care opțiune completează matricea?",
+      "why": "Two attributes combine: The dot moves clockwise around the corners of the square (top-left → top-right → bottom-right). Meanwhile, the circle in the middle alternates between hollow and solid."
+    },
+    {
+      "q": "Care opțiune completează matricea?",
+      "why": "Reflection rule: In each row, the middle shape is reflected horizontally in the third column and filled with color."
+    },
+    {
+      "q": "Care opțiune completează matricea?",
+      "why": "Union addition: In each row, the lines in the first cell and second cell merge together into the third cell without overlapping cancellation."
+    },
+    {
+      "q": "Care opțiune completează matricea?",
+      "why": "Compound rotation: The outer square rotates 45° each step (square → diamond → square). The inner wedge advances 90° clockwise."
+    },
+    {
+      "q": "Care opțiune completează matricea?",
+      "why": "Layer hierarchy transform: In each row, the inner nested shape expands to become the outer shape of the next cell, and a new shape enters the center."
+    },
+    {
+      "q": "Care opțiune completează matricea?",
+      "why": "XOR (Exclusive OR) cancellation rule: Lines that appear in BOTH the first and second cells cancel out. Only lines that appear in exactly one of the two cells survive into the third cell."
+    },
+    {
+      "q": "Care opțiune completează matricea?",
+      "why": "Vertex arithmetic: In each row, the number of vertices in cell 1 plus cell 2 equals cell 3. Triangle(3) + Square(4) = Heptagon(7). Bottom row has Square(4) + Pentagon(5) = Nonagon with 9 sides."
+    },
+    {
+      "q": "Care opțiune completează matricea?",
+      "why": "Dual XOR with diagonal shift: Diagonal segments cancel out when present in both left and right cells; the vertical axis flips orientation."
+    },
+    {
+      "q": "Care opțiune completează matricea?",
+      "why": "Triple attribute Latin Square: Across both rows and columns, each cell must have a unique outer shape (Circle, Square, Diamond), a unique inner shading (Solid, Striped, Hollow), and a unique center dot (0, 1, or 2 dots). Missing cell requires: Circle with Striped fill and 1 center dot."
+    }
+  ]
+}

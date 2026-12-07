@@ -1,0 +1,62 @@
+{
+  "ui": {
+    "tag": "10 dakika · 13 soru",
+    "title": "Çalışma <em>belleği kapasitesi</em> testi",
+    "sub": "Aktif dizi hatırlama, yer değiştirme ve zihinsel manipülasyon üzerine 13 aşamalı test.",
+    "questions": "soru",
+    "minutes": "dakika",
+    "areas": "beceri alanı",
+    "start": "Testi başlat",
+    "rules": [
+      "Sorular ilerledikçe zorlaşır.",
+      "Kağıt kalem kullanmadan, zihninden çöz.",
+      "Bir soruyu atlayabilirsin ancak geri dönemezsin.",
+      "Süre dolduğunda test sona erer."
+    ],
+    "disclaimer": "Uzamsal skorun, kazandığın puanların oranını gösterir; zor sorular daha fazla puan kazandırır. Bu, standart veya klinik bir değerlendirme değil, bir antrenman ölçümüdür.",
+    "domains": {
+      "span": "Bellek aralığı ve hatırlama",
+      "reorder": "Dizi manipülasyonu",
+      "exec": "Yürütücü takip ve takaslar"
+    },
+    "tips": {
+      "span": "Chunk sequences into pairs (e.g. 48 and 27) rather than memorizing individual digits.",
+      "reorder": "To reverse a sequence, anchor the final element immediately and scan backwards in your mind.",
+      "exec": "In multi-step swap puzzles, track only the target object rather than trying to follow all items at once."
+    },
+    "skip": "Atla",
+    "next": "İleri",
+    "finish": "Sonucumu gör",
+    "timeout": "Süre doldu. Cevapladığın sorular için sonucun burada.",
+    "yourScore": "Uzamsal skorun",
+    "levels": [
+      {
+        "label": "Olağanüstü",
+        "text": "Döndürme, katlama ve bakış açısı değiştirme işlemlerini kolaylıkla yapıyorsun."
+      },
+      {
+        "label": "Güçlü",
+        "text": "Uzamsal becerilerin temel seviyenin oldukça üzerinde. En zor döndürme soruları bir sonraki adımın."
+      },
+      {
+        "label": "Sağlam",
+        "text": "Çoğu görevi başarıyla yapıyorsun. Döndürme ve küp açılımları ile düzenli pratik yapmak seni hızla ileriye taşıyacaktır."
+      },
+      {
+        "label": "Gelişmekte",
+        "text": "Uzamsal düşünme pratikle hızla gelişir. Bakış açısı ve kağıt katlama görevleriyle başla."
+      }
+    ],
+    "correct": "Doğru cevaplar",
+    "time": "Süre",
+    "strongest": "En güçlü becerin",
+    "profile": "Profilin",
+    "review": "Cevapları incele",
+    "answer": "Cevap",
+    "skipped": "atlandı",
+    "again": "Tekrarla",
+    "share": "Share result",
+    "shareText": "I scored {score}% on the IQBrisk Working Memory Capacity Test! Can you beat it? iqbrisk.com",
+    "copied": "Copied to clipboard"
+  }
+}

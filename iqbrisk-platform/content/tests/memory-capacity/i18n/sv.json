@@ -1,0 +1,62 @@
+{
+  "ui": {
+    "tag": "10 minuter · 13 frågor",
+    "title": "Arbetsminnes-<em>kapacitet</em> test",
+    "sub": "13 progressiva utmaningar om aktiv sekvensåterkallning, platsbyten och mental bearbetning.",
+    "questions": "frågor",
+    "minutes": "minuter",
+    "areas": "färdighetsområden",
+    "start": "Starta testet",
+    "rules": [
+      "Frågorna blir svårare ju längre du kommer.",
+      "Lös uppgifterna i huvudet, utan pappersmodeller.",
+      "Du kan hoppa över en fråga, men du kan inte gå tillbaka.",
+      "När timern når noll avslutas testet."
+    ],
+    "disclaimer": "Ditt spatiala resultat visar andelen poäng du tjänat, där svårare frågor ger mer. Det är ett träningsmått, inte en standardiserad eller klinisk bedömning.",
+    "domains": {
+      "span": "Minnesspann och återkallning",
+      "reorder": "Sekvensmanipulering",
+      "exec": "Exekutiv spårning och byten"
+    },
+    "tips": {
+      "span": "Chunk sequences into pairs (e.g. 48 and 27) rather than memorizing individual digits.",
+      "reorder": "To reverse a sequence, anchor the final element immediately and scan backwards in your mind.",
+      "exec": "In multi-step swap puzzles, track only the target object rather than trying to follow all items at once."
+    },
+    "skip": "Hoppa över",
+    "next": "Nästa",
+    "finish": "Se mitt resultat",
+    "timeout": "Tiden är ute. Här är ditt resultat för de frågor du besvarade.",
+    "yourScore": "Ditt spatiala resultat",
+    "levels": [
+      {
+        "label": "Exceptionellt",
+        "text": "Du roterar, viker och byter perspektiv med lätthet."
+      },
+      {
+        "label": "Starkt",
+        "text": "Dina spatiala färdigheter ligger långt över grundnivån. De svåraste rotationerna är ditt nästa steg."
+      },
+      {
+        "label": "Solitt",
+        "text": "Du hanterar de flesta uppgifter. Regelbunden träning med rotationer och nät kommer snabbt att lyfta dig."
+      },
+      {
+        "label": "Under utveckling",
+        "text": "Spatialt tänkande förbättras snabbt med övning. Börja med perspektiv- och pappersuppgifterna."
+      }
+    ],
+    "correct": "Rätta svar",
+    "time": "Tid",
+    "strongest": "Starkaste färdighet",
+    "profile": "Din profil",
+    "review": "Granska svaren",
+    "answer": "Svar",
+    "skipped": "hoppade över",
+    "again": "Gör om",
+    "share": "Share result",
+    "shareText": "I scored {score}% on the IQBrisk Working Memory Capacity Test! Can you beat it? iqbrisk.com",
+    "copied": "Copied to clipboard"
+  }
+}

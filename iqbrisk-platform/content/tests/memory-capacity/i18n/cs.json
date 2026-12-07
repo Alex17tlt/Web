@@ -1,0 +1,62 @@
+{
+  "ui": {
+    "tag": "10 minut · 13 otázek",
+    "title": "Test <em>kapacity pracovní paměti</em>",
+    "sub": "13 progresivních úloh zaměřených na aktivní vybavování sekvencí, výměny pozic a mentální manipulaci.",
+    "questions": "otázky",
+    "minutes": "minuty",
+    "areas": "dovednostní oblasti",
+    "start": "Spustit test",
+    "rules": [
+      "Otázky jsou postupně těžší.",
+      "Počítej v hlavě, bez papírových modelů.",
+      "Otázku můžeš přeskočit, ale nelze se k ní vrátit.",
+      "Jakmile časovač dosáhne nuly, test končí."
+    ],
+    "disclaimer": "Tvé prostorové skóre ukazuje podíl získaných bodů, přičemž těžší otázky mají vyšší hodnotu. Jde o tréninkové měřítko, nikoliv o standardizované nebo klinické hodnocení.",
+    "domains": {
+      "span": "Rozsah paměti a vybavování",
+      "reorder": "Manipulace se sekvencemi",
+      "exec": "Exekutivní sledování a výměny"
+    },
+    "tips": {
+      "span": "Chunk sequences into pairs (e.g. 48 and 27) rather than memorizing individual digits.",
+      "reorder": "To reverse a sequence, anchor the final element immediately and scan backwards in your mind.",
+      "exec": "In multi-step swap puzzles, track only the target object rather than trying to follow all items at once."
+    },
+    "skip": "Přeskočit",
+    "next": "Další",
+    "finish": "Zobrazit výsledek",
+    "timeout": "Čas vypršel. Zde je tvůj výsledek pro otázky, na které jsi odpověděl.",
+    "yourScore": "Tvé prostorové skóre",
+    "levels": [
+      {
+        "label": "Výjimečné",
+        "text": "Otáčíš, skládáš a měníš úhly pohledu s lehkostí."
+      },
+      {
+        "label": "Silné",
+        "text": "Tvé prostorové dovednosti jsou vysoko nad základy. Nejtěžší rotace jsou tvým dalším krokem."
+      },
+      {
+        "label": "Solidní",
+        "text": "Zvládáš většinu úkolů. Pravidelný trénink rotací a sítí tě rychle posune výš."
+      },
+      {
+        "label": "Rozvíjející se",
+        "text": "Prostorové myšlení se tréninkem rychle zlepšuje. Začni s úkoly na úhly pohledu a papír."
+      }
+    ],
+    "correct": "Správné odpovědi",
+    "time": "Čas",
+    "strongest": "Nejsilnější dovednost",
+    "profile": "Tvůj profil",
+    "review": "Zkontrolovat odpovědi",
+    "answer": "Odpověď",
+    "skipped": "přeskočeno",
+    "again": "Zopakovat",
+    "share": "Share result",
+    "shareText": "I scored {score}% on the IQBrisk Working Memory Capacity Test! Can you beat it? iqbrisk.com",
+    "copied": "Copied to clipboard"
+  }
+}

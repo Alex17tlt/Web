@@ -1,0 +1,116 @@
+{
+  "ui": {
+    "tag": "12 minutos · 13 preguntas",
+    "title": "Test de <em>razonamiento matricial</em>",
+    "sub": "13 acertijos de patrones visuales que miden la inteligencia fluida no verbal y la lógica inductiva. Totalmente visual.",
+    "questions": "preguntas",
+    "minutes": "minutos",
+    "areas": "áreas de habilidad",
+    "start": "Comenzar el test",
+    "rules": [
+      "Las preguntas aumentan de dificultad según avanzas.",
+      "Resuelve mentalmente, sin modelos de papel.",
+      "Puedes saltar una pregunta, pero no podrás retroceder.",
+      "Cuando el temporizador llegue a cero, el test finalizará."
+    ],
+    "disclaimer": "Tu puntuación espacial representa el porcentaje de puntos obtenidos; las preguntas más difíciles suman más. Es una herramienta de práctica, no un diagnóstico clínico ni estandarizado.",
+    "domains": {
+      "prog": "Progresión de patrones",
+      "bool": "Lógica booleana y superposición",
+      "symm": "Simetría y transformaciones"
+    },
+    "tips": {
+      "prog": "Scan rows horizontally first to detect increments, turns, or alternating elements, then check columns to verify.",
+      "bool": "When lines overlap, look for cancellation: features present in both preceding cells often disappear in the third (XOR logic).",
+      "symm": "Look for Latin-square distribution where every row and column must contain exactly one of each geometric attribute."
+    },
+    "skip": "Saltar",
+    "next": "Siguiente",
+    "finish": "Ver mi resultado",
+    "timeout": "Se acabó el tiempo. Aquí tienes el resultado de las preguntas respondidas.",
+    "yourScore": "Tu puntuación espacial",
+    "levels": [
+      {
+        "label": "Excepcional",
+        "text": "Rotas, pliegas y alternas ángulos de visión con total facilidad."
+      },
+      {
+        "label": "Avanzado",
+        "text": "Tus habilidades espaciales superan ampliamente los fundamentos básicos. Las rotaciones complejas son tu siguiente reto."
+      },
+      {
+        "label": "Sólido",
+        "text": "Resuelves la mayoría de los ejercicios. Practicar con regularidad rotaciones y desarrollos te impulsará con rapidez."
+      },
+      {
+        "label": "En desarrollo",
+        "text": "La visión espacial progresa rápido con entrenamiento. Empieza centrándote en los ejercicios de perspectiva y doblado."
+      }
+    ],
+    "correct": "Respuestas correctas",
+    "time": "Tiempo",
+    "strongest": "Habilidad más fuerte",
+    "profile": "Tu perfil",
+    "review": "Revisar respuestas",
+    "answer": "Respuesta",
+    "skipped": "omitida",
+    "again": "Repetir",
+    "share": "Share result",
+    "shareText": "I scored {score}% on the IQBrisk Abstract Matrix Reasoning Test! Can you beat it? iqbrisk.com",
+    "copied": "Copied to clipboard"
+  },
+  "q": [
+    {
+      "q": "¿Qué opción completa la matriz?",
+      "why": "Each row adds one dot from left to right. The bottom row has 3 dots, then 4 dots, so the missing cell must have 5 dots."
+    },
+    {
+      "q": "¿Qué opción completa la matriz?",
+      "why": "In each row, the arrow rotates 90° clockwise. The bottom row has an arrow pointing right (0°), then pointing down (90°), so the third must point left (180°)."
+    },
+    {
+      "q": "¿Qué opción completa la matriz?",
+      "why": "Latin square rule: Every row and column must contain exactly one Circle, one Square, and one Triangle. The bottom row already has Square and Triangle, so the missing shape must be the Circle."
+    },
+    {
+      "q": "¿Qué opción completa la matriz?",
+      "why": "Each row adds a horizontal line. The bottom row has 3 lines, then 4 lines, so the missing cell must contain 5 horizontal bars."
+    },
+    {
+      "q": "¿Qué opción completa la matriz?",
+      "why": "Two attributes combine: The dot moves clockwise around the corners of the square (top-left → top-right → bottom-right). Meanwhile, the circle in the middle alternates between hollow and solid."
+    },
+    {
+      "q": "¿Qué opción completa la matriz?",
+      "why": "Reflection rule: In each row, the middle shape is reflected horizontally in the third column and filled with color."
+    },
+    {
+      "q": "¿Qué opción completa la matriz?",
+      "why": "Union addition: In each row, the lines in the first cell and second cell merge together into the third cell without overlapping cancellation."
+    },
+    {
+      "q": "¿Qué opción completa la matriz?",
+      "why": "Compound rotation: The outer square rotates 45° each step (square → diamond → square). The inner wedge advances 90° clockwise."
+    },
+    {
+      "q": "¿Qué opción completa la matriz?",
+      "why": "Layer hierarchy transform: In each row, the inner nested shape expands to become the outer shape of the next cell, and a new shape enters the center."
+    },
+    {
+      "q": "¿Qué opción completa la matriz?",
+      "why": "XOR (Exclusive OR) cancellation rule: Lines that appear in BOTH the first and second cells cancel out. Only lines that appear in exactly one of the two cells survive into the third cell."
+    },
+    {
+      "q": "¿Qué opción completa la matriz?",
+      "why": "Vertex arithmetic: In each row, the number of vertices in cell 1 plus cell 2 equals cell 3. Triangle(3) + Square(4) = Heptagon(7). Bottom row has Square(4) + Pentagon(5) = Nonagon with 9 sides."
+    },
+    {
+      "q": "¿Qué opción completa la matriz?",
+      "why": "Dual XOR with diagonal shift: Diagonal segments cancel out when present in both left and right cells; the vertical axis flips orientation."
+    },
+    {
+      "q": "¿Qué opción completa la matriz?",
+      "why": "Triple attribute Latin Square: Across both rows and columns, each cell must have a unique outer shape (Circle, Square, Diamond), a unique inner shading (Solid, Striped, Hollow), and a unique center dot (0, 1, or 2 dots). Missing cell requires: Circle with Striped fill and 1 center dot."
+    }
+  ]
+}

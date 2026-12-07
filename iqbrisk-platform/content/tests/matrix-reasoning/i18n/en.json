@@ -1,0 +1,66 @@
+{
+  "ui": {
+    "tag": "12 minutes · 13 questions",
+    "title": "Abstract <em>matrix reasoning</em> test",
+    "sub": "Thirteen visual pattern puzzles measuring non-verbal fluid intelligence (Gf) and inductive logic. Completely language-free.",
+    "questions": "questions",
+    "minutes": "minutes",
+    "areas": "skill areas",
+    "start": "Start the test",
+    "rules": [
+      "Questions start simple and increase in difficulty.",
+      "Look for rules across rows (left to right) and down columns (top to bottom).",
+      "You can skip a question, but you cannot go back.",
+      "When the timer reaches zero, the test ends."
+    ],
+    "disclaimer": "Your fluid score reflects your visual-inductive reasoning index on this test battery. It is designed for cognitive self-understanding and practice, not as a clinical diagnosis.",
+    "domains": {
+      "prog": "Pattern progression",
+      "bool": "Boolean logic & overlay",
+      "symm": "Symmetry & transformations"
+    },
+    "tips": {
+      "prog": "Scan rows horizontally first to detect increments, turns, or alternating elements, then check columns to verify.",
+      "bool": "When lines overlap, look for cancellation: features present in both preceding cells often disappear in the third (XOR logic).",
+      "symm": "Look for Latin-square distribution where every row and column must contain exactly one of each geometric attribute."
+    },
+    "skip": "Skip",
+    "next": "Next",
+    "finish": "See my result",
+    "timeout": "Time is up. Here is your result for the questions you answered.",
+    "yourScore": "Your fluid reasoning score",
+    "levels": [
+      [85, "Exceptional", "Outstanding fluid intelligence and complex pattern inductive capability."],
+      [70, "Superior", "Strong abstract problem-solving and rapid logical deduction."],
+      [50, "Solid", "Above average pattern recognition; advanced Boolean overlays are your next growth step."],
+      [30, "Developing", "Good grasp of linear patterns. Regular practice with multi-variable matrices will elevate your score."],
+      [0, "Foundation", "Starting point. Focus on identifying single changes before combining multiple rules."]
+    ],
+    "correct": "Correct answers",
+    "time": "Time",
+    "strongest": "Strongest area",
+    "profile": "Your cognitive profile",
+    "review": "Review the answers",
+    "answer": "Answer",
+    "skipped": "skipped",
+    "again": "Retake test",
+    "share": "Share result",
+    "shareText": "I scored {score}% on the IQBrisk Abstract Matrix Reasoning Test! Can you beat it? iqbrisk.com",
+    "copied": "Copied to clipboard"
+  },
+  "q": [
+    { "q": "Which option completes the matrix?", "why": "Each row adds one dot from left to right. The bottom row has 3 dots, then 4 dots, so the missing cell must have 5 dots." },
+    { "q": "Which option completes the matrix?", "why": "In each row, the arrow rotates 90° clockwise. The bottom row has an arrow pointing right (0°), then pointing down (90°), so the third must point left (180°)." },
+    { "q": "Which option completes the matrix?", "why": "Latin square rule: Every row and column must contain exactly one Circle, one Square, and one Triangle. The bottom row already has Square and Triangle, so the missing shape must be the Circle." },
+    { "q": "Which option completes the matrix?", "why": "Each row adds a horizontal line. The bottom row has 3 lines, then 4 lines, so the missing cell must contain 5 horizontal bars." },
+    { "q": "Which option completes the matrix?", "why": "Two attributes combine: The dot moves clockwise around the corners of the square (top-left → top-right → bottom-right). Meanwhile, the circle in the middle alternates between hollow and solid." },
+    { "q": "Which option completes the matrix?", "why": "Reflection rule: In each row, the middle shape is reflected horizontally in the third column and filled with color." },
+    { "q": "Which option completes the matrix?", "why": "Union addition: In each row, the lines in the first cell and second cell merge together into the third cell without overlapping cancellation." },
+    { "q": "Which option completes the matrix?", "why": "Compound rotation: The outer square rotates 45° each step (square → diamond → square). The inner wedge advances 90° clockwise." },
+    { "q": "Which option completes the matrix?", "why": "Layer hierarchy transform: In each row, the inner nested shape expands to become the outer shape of the next cell, and a new shape enters the center." },
+    { "q": "Which option completes the matrix?", "why": "XOR (Exclusive OR) cancellation rule: Lines that appear in BOTH the first and second cells cancel out. Only lines that appear in exactly one of the two cells survive into the third cell." },
+    { "q": "Which option completes the matrix?", "why": "Vertex arithmetic: In each row, the number of vertices in cell 1 plus cell 2 equals cell 3. Triangle(3) + Square(4) = Heptagon(7). Bottom row has Square(4) + Pentagon(5) = Nonagon with 9 sides." },
+    { "q": "Which option completes the matrix?", "why": "Dual XOR with diagonal shift: Diagonal segments cancel out when present in both left and right cells; the vertical axis flips orientation." },
+    { "q": "Which option completes the matrix?", "why": "Triple attribute Latin Square: Across both rows and columns, each cell must have a unique outer shape (Circle, Square, Diamond), a unique inner shading (Solid, Striped, Hollow), and a unique center dot (0, 1, or 2 dots). Missing cell requires: Circle with Striped fill and 1 center dot." }
+  ]
+}

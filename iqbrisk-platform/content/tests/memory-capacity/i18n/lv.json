@@ -1,0 +1,62 @@
+{
+  "ui": {
+    "tag": "10 minūtes · 13 jautājumi",
+    "title": "Darba <em>atmiņas kapacitātes</em> tests",
+    "sub": "13 uzdevumi par aktīvu secību atcerēšanos, pozīciju maiņu un mentālu manipulāciju.",
+    "questions": "jautājumi",
+    "minutes": "minūtes",
+    "areas": "prasmju jomas",
+    "start": "Sākt testu",
+    "rules": [
+      "Jautājumi kļūst grūtāki, virzoties uz priekšu.",
+      "Risini galvā, bez papīra modeļiem.",
+      "Vari izlaist jautājumu, bet nevarēsi atgriezties atpakaļ.",
+      "Kad taimeris sasniedz nulli, tests beidzas."
+    ],
+    "disclaimer": "Tavs telpiskās domāšanas rādītājs atspoguļo iegūto punktu daļu, kur grūtāki jautājumi dod vairāk punktu. Tas ir treniņa rādītājs, nevis standartizēts vai klīnisks novērtējums.",
+    "domains": {
+      "span": "Atmiņas apjoms un atsaukšana",
+      "reorder": "Secību manipulācija",
+      "exec": "Izpildes izsekošana un maiņa"
+    },
+    "tips": {
+      "span": "Chunk sequences into pairs (e.g. 48 and 27) rather than memorizing individual digits.",
+      "reorder": "To reverse a sequence, anchor the final element immediately and scan backwards in your mind.",
+      "exec": "In multi-step swap puzzles, track only the target object rather than trying to follow all items at once."
+    },
+    "skip": "Izlaist",
+    "next": "Tālāk",
+    "finish": "Skatīt rezultātu",
+    "timeout": "Laiks beidzies. Šeit ir tavs rezultāts par atbildētajiem jautājumiem.",
+    "yourScore": "Tavs telpiskās domāšanas rādītājs",
+    "levels": [
+      {
+        "label": "Izcils",
+        "text": "Tu viegli griez, loci un maini skatu punktus."
+      },
+      {
+        "label": "Spēcīgs",
+        "text": "Tavas telpiskās prasmes ir krietni virs pamata līmeņa. Nākamais solis ir vissarežģītākās rotācijas."
+      },
+      {
+        "label": "Labs",
+        "text": "Tu tiec galā ar lielāko daļu uzdevumu. Regulāra prakse ar rotācijām un izklājumiem ātri tevi pilnveidos."
+      },
+      {
+        "label": "Attīstāms",
+        "text": "Telpiskā domāšana ātri uzlabojas ar praksi. Sāc ar skatu punktu un papīra locīšanas uzdevumiem."
+      }
+    ],
+    "correct": "Pareizās atbildes",
+    "time": "Laiks",
+    "strongest": "Spēcīgākā prasme",
+    "profile": "Tavs profils",
+    "review": "Pārskatīt atbildes",
+    "answer": "Atbilde",
+    "skipped": "izlaists",
+    "again": "Pārlikt",
+    "share": "Share result",
+    "shareText": "I scored {score}% on the IQBrisk Working Memory Capacity Test! Can you beat it? iqbrisk.com",
+    "copied": "Copied to clipboard"
+  }
+}

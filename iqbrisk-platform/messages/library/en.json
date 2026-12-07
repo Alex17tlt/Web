@@ -126,6 +126,14 @@
     "spatial": {
       "name": "Spatial thinking test",
       "description": "Turn objects in your mind, fold cubes and paper, and picture structures from another side."
+    },
+    "matrixReasoning": {
+      "name": "Abstract matrix reasoning",
+      "description": "Thirteen visual pattern puzzles testing pure non-verbal fluid intelligence and inductive logic. Completely language-free."
+    },
+    "memoryCapacity": {
+      "name": "Working memory capacity",
+      "description": "Thirteen progressive challenges on active sequence recall, position swaps, and mental manipulation under cognitive load."
     }
   },
   "legal": { "terms": "Terms of Use", "privacy": "Privacy Policy", "refund": "Refund Policy" }

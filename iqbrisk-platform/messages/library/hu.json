@@ -61,6 +61,14 @@
     "spatial": {
       "name": "Térbeli gondolkodás teszt",
       "description": "Forgasd a tárgyakat a fejedben, hajtogass kockákat és papírt, és képzeld el a szerkezeteket más szögből."
+    },
+    "matrixReasoning": {
+      "name": "Absztrakt mátrixos gondolkodási teszt",
+      "description": "Tizenhárom vizuális mintázatú feladvány, amely a nem-verbális folyékony intelligenciát méri."
+    },
+    "memoryCapacity": {
+      "name": "Munkamemória-kapacitás teszt",
+      "description": "Tizenhárom fokozatos feladvány az aktív sorozat-visszahívásról és mentális feldolgozásról."
     }
   },
   "legal": {

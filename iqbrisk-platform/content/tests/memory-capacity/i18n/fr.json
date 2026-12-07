@@ -1,0 +1,62 @@
+{
+  "ui": {
+    "tag": "10 minutes · 13 questions",
+    "title": "Test de <em>capacité de la mémoire de travail</em>",
+    "sub": "13 défis progressifs sur le rappel de séquences, les permutations et la manipulation mentale sous charge cognitive.",
+    "questions": "questions",
+    "minutes": "minutes",
+    "areas": "domaines de compétences",
+    "start": "Commencer le test",
+    "rules": [
+      "Les questions deviennent de plus en plus difficiles.",
+      "Résolvez mentalement, sans maquette papier.",
+      "Vous pouvez passer une question, mais vous ne pourrez pas revenir en arrière.",
+      "Le test se termine lorsque le chronomètre atteint zéro."
+    ],
+    "disclaimer": "Votre score spatial représente la part des points accumulés, les questions complexes rapportant davantage. Il s'agit d'un entraînement, et non d'une évaluation standardisée ou clinique.",
+    "domains": {
+      "span": "Empar de mémoire et rappel",
+      "reorder": "Manipulation de séquences",
+      "exec": "Suivi exécutif et permutations"
+    },
+    "tips": {
+      "span": "Chunk sequences into pairs (e.g. 48 and 27) rather than memorizing individual digits.",
+      "reorder": "To reverse a sequence, anchor the final element immediately and scan backwards in your mind.",
+      "exec": "In multi-step swap puzzles, track only the target object rather than trying to follow all items at once."
+    },
+    "skip": "Passer",
+    "next": "Suivant",
+    "finish": "Voir mon résultat",
+    "timeout": "Temps écoulé. Voici votre résultat pour les questions traitées.",
+    "yourScore": "Votre score spatial",
+    "levels": [
+      {
+        "label": "Exceptionnel",
+        "text": "Vous pivotez, pliez et changez de point de vue sans aucune difficulté."
+      },
+      {
+        "label": "Avancé",
+        "text": "Vos compétences spatiales dépassent largement les bases. Les rotations complexes représentent votre prochaine étape."
+      },
+      {
+        "label": "Solide",
+        "text": "Vous maîtrisez la majorité des situations. Une pratique régulière des rotations et patrons vous fera rapidement progresser."
+      },
+      {
+        "label": "En développement",
+        "text": "Le repérage spatial s'améliore très vite avec la pratique. Concentrez-vous d'abord sur les perspectives et le pliage de papier."
+      }
+    ],
+    "correct": "Bonnes réponses",
+    "time": "Temps",
+    "strongest": "Point fort",
+    "profile": "Votre profil",
+    "review": "Revoir les réponses",
+    "answer": "Réponse",
+    "skipped": "ignorée",
+    "again": "Recommencer",
+    "share": "Share result",
+    "shareText": "I scored {score}% on the IQBrisk Working Memory Capacity Test! Can you beat it? iqbrisk.com",
+    "copied": "Copied to clipboard"
+  }
+}
