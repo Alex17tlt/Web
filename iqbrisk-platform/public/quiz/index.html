@@ -914,8 +914,10 @@ function reach(step,extra){try{if(window.posthog&&typeof window.posthog.capture=
 const META='2619855165180420';
 function fbclid(){try{const q=QS_.get('fbclid');if(q)sessionStorage.setItem('iqb_fbclid',q);return q||sessionStorage.getItem('iqb_fbclid')||''}catch(e){return ''}}
 function withFb(url){const fb=fbclid();if(!fb)return url;try{const u=new URL(url);if(!u.searchParams.has('fbclid'))u.searchParams.set('fbclid',fb);return u.toString()}catch(e){return url}}
+function fbParams(p){return Object.assign({flow:st.flow||'default',funnel_url:window.location.pathname},p||{})}
 function fbMatch(email){if(typeof fbq==='function'&&email)fbq('init',META,{em:email});try{if(email&&window.posthog&&typeof window.posthog.identify==='function')window.posthog.identify(email,{email});}catch(e){}}
-function fbTrack(event,params,eventId){if(typeof fbq!=='function')return;fbq('track',event,params||{},eventId?{eventID:eventId}:undefined)}
+function fbTrack(event,params,eventId){if(typeof fbq!=='function')return;fbq('track',event,fbParams(params),eventId?{eventID:eventId}:undefined)}
+function fbTrackCustom(event,params){if(typeof fbq!=='function')return;fbq('trackCustom',event,fbParams(params))}
 const setAttempt=id=>{memoryAttemptId=id;try{localStorage.setItem('iqb_attempt_id',id)}catch(e){}};
 async function api(path,body){
   if(MOCK){await new Promise(r=>setTimeout(r,500));
@@ -998,7 +1000,7 @@ function render(){
 
 /* ===== STRIPE PRE-LOAD & CHECKOUT SESSION ===== */
 const emailOk=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
-let stripeCheckout=null,sessionEmail='',handoffUrl='',redirectUrl='',starting=null,pendingEmail='',paying=false,payMounted=false,gen=0,stripeJs=null,payReady=Promise.resolve(),cardClickTracked=false,cardFocusTracked=false,cardTypingTracked=false,cardCompleteTracked=false;
+let stripeCheckout=null,sessionEmail='',handoffUrl='',redirectUrl='',starting=null,pendingEmail='',paying=false,payMounted=false,gen=0,stripeJs=null,payReady=Promise.resolve(),cardClickTracked=false,cardFocusTracked=false,cardTypingTracked=false,cardCompleteTracked=false,offerTracked=false,checkoutTracked=false;
 const currentEmail=()=>{const ce=app.querySelector('#coem');const editing=ce?ce.querySelector('#em4'):null;return (editing?editing.value:st.email||'').trim()};
 
 function loadStripeJs(){
@@ -1172,7 +1174,14 @@ function showCardFields(){
   try{if(sessionStorage.getItem('iqb_paid'))return;}catch(e){}
   const box=app.querySelector('#cocard');
   if(box)box.classList.add('open');
-  if(!cardClickTracked){cardClickTracked=true;reach('pay_click');reach('pay_click_card');}
+  if(!cardClickTracked){
+    cardClickTracked=true;
+    reach('pay_click');
+    reach('pay_click_card');
+    fbMatch(st.email);
+    fbTrack('AddPaymentInfo',{payment_method:'card',value:OFFER.trialPrice,currency:CUR,content_name:'Credit Card'});
+    fbTrackCustom('SelectPaymentMethod',{payment_method:'card',value:OFFER.trialPrice,currency:CUR});
+  }
   if(!stripeCheckout){ensureSession();return;}
   requestAnimationFrame(()=>requestAnimationFrame(mountPay));
 }
@@ -1292,7 +1301,19 @@ function mountWallets(){
     try{ex=stripeCheckout.createExpressCheckoutElement({buttonHeight:55,paymentMethods:Object.assign({link:'never'},walletChoice())})}
     catch(e){ex=stripeCheckout.createExpressCheckoutElement()}
     ex.on('ready',ev=>{const m=ev&&ev.availablePaymentMethods;if(m&&!m.applePay&&!m.googlePay){w.classList.remove('on');if(or)or.hidden=true;}else{updateFloatingWallet();}});
-    ex.on('click',ev=>{try{reach('pay_click');const t=ev&&ev.expressPaymentType;if(t==='apple_pay'||t==='applePay')reach('pay_click_apple');else if(t==='google_pay'||t==='googlePay')reach('pay_click_google');}catch(e){}if(ev&&typeof ev.resolve==='function')ev.resolve();});
+    ex.on('click',ev=>{
+      try{
+        reach('pay_click');
+        const t=ev&&ev.expressPaymentType;
+        const method=(t==='apple_pay'||t==='applePay')?'apple_pay':(t==='google_pay'||t==='googlePay')?'google_pay':'express_wallet';
+        if(t==='apple_pay'||t==='applePay')reach('pay_click_apple');
+        else if(t==='google_pay'||t==='googlePay')reach('pay_click_google');
+        fbMatch(st.email);
+        fbTrack('AddPaymentInfo',{payment_method:method,value:OFFER.trialPrice,currency:CUR,content_name:method});
+        fbTrackCustom('SelectPaymentMethod',{payment_method:method,value:OFFER.trialPrice,currency:CUR});
+      }catch(e){}
+      if(ev&&typeof ev.resolve==='function')ev.resolve();
+    });
     ex.on('confirm',event=>confirmPay(event));
     ex.mount(w);w.classList.add('on');if(or)or.hidden=false;
   }catch(e){showPayError('wallets',e);w.classList.remove('on');if(or)or.hidden=true;}
@@ -1304,8 +1325,11 @@ async function confirmPay(expressEvent){
     reach('pay_wallet_submit');
     reach('pay_click');
     const t=expressEvent.expressPaymentType;
+    const method=(t==='apple_pay'||t==='applePay')?'apple_pay':(t==='google_pay'||t==='googlePay')?'google_pay':'express_wallet';
     if(t==='apple_pay'||t==='applePay')reach('pay_click_apple');
     else if(t==='google_pay'||t==='googlePay')reach('pay_click_google');
+    fbMatch(st.email);
+    fbTrackCustom('ClickPay',{payment_method:method,value:OFFER.trialPrice,currency:CUR});
   }
   if(!payMounted&&!expressEvent)mountPay();
   const cardBtn=app.querySelector('#coCardPay');
@@ -1408,13 +1432,18 @@ function bind(s){
   })}
   if(s.type==='name')onSubmit(()=>{const v=app.querySelector('#nm').value.trim();if(!v){app.querySelector('#er').textContent='Please enter your name';return}st.name=v.replace(/[<>&"]/g,'').slice(0,30);save();next()});
   if(s.type==='offer'){
+    if(!offerTracked){
+      offerTracked=true;
+      fbMatch(st.email);
+      fbTrack('ViewContent',{content_name:'IQ Offer',value:OFFER.trialPrice,currency:CUR});
+      fbTrackCustom('ViewOffer',{content_name:'IQ Offer',value:OFFER.trialPrice,currency:CUR});
+    }
     const go2=q=>()=>app.querySelector(q).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
     const T2=OFFER_TXT,er=app.querySelector('#coErr'),ce=app.querySelector('#coem');
     const PEN='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#6D3DF2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>';
     function drawCoEm(){ce.innerHTML=`<span>${st.email||''}</span><button class="edb" type="button" id="coEd" aria-label="${T2.edit}">${PEN}</button>`;ce.querySelector('#coEd').onclick=()=>{er.textContent='';ce.innerHTML=`<span class="edf"><input id="em4" type="text" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" value="${st.email}" aria-label="${CHROME.email}"><button type="button" id="emOk2">${T2.saveBtn}</button></span>`;const i=ce.querySelector('#em4');i.focus();
       const ok=()=>{const v=i.value.trim();if(!emailOk(v)){i.style.borderColor='#D93A5B';er.textContent=T2.bad;return}const prev=st.email;st.email=v.replace(/[<>&"]/g,'');save();er.textContent='';drawCoEm();if(st.email!==prev)ensureSession()};
       ce.querySelector('#emOk2').onclick=ok;i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();ok()}}};}
-    let checkoutTracked=false;
     cardClickTracked=false;
     cardFocusTracked=false;
     cardTypingTracked=false;
@@ -1425,7 +1454,7 @@ function bind(s){
     function pauseCo(){if(!coAt)return;coAcc+=Date.now()-coAt;coAt=0}
     function onCoVis(){if(document.visibilityState==='hidden'){pauseCo();flushCo()}else if(coOn&&!coAt)coAt=Date.now()}
     function onCoHide(){pauseCo();flushCo()}
-    const trackCheckout=()=>{if(checkoutTracked)return;checkoutTracked=true;coOn=true;coAt=Date.now();fbMatch(st.email);fbTrack('InitiateCheckout',{value:OFFER.trialPrice,currency:CUR,content_name:'IQ trial'});reach('checkout');
+    const trackCheckout=()=>{if(checkoutTracked)return;checkoutTracked=true;coOn=true;coAt=Date.now();fbMatch(st.email);fbTrack('InitiateCheckout',{value:OFFER.trialPrice,currency:CUR,content_name:'IQ trial'});fbTrackCustom('ViewPaymentOptions',{value:OFFER.trialPrice,currency:CUR,content_name:'Payment Options'});reach('checkout');
       const tick=setInterval(()=>{if(document.visibilityState==='visible')flushCo()},15000);
       addEventListener('visibilitychange',onCoVis);addEventListener('pagehide',onCoHide);
       timers.push({c:()=>{onCoHide();clearInterval(tick);removeEventListener('visibilitychange',onCoVis);removeEventListener('pagehide',onCoHide)}})};
@@ -1456,6 +1485,8 @@ function bind(s){
       if(redirectUrl){window.location.replace(withFb(redirectUrl));return}
       if(!stripeCheckout)return;
       showCardFields();
+      fbMatch(st.email);
+      fbTrackCustom('ClickPay',{payment_method:'card',value:OFFER.trialPrice,currency:CUR});
       if(cardCompleteTracked)reach('pay_card_submit');
       confirmPay();
     };
