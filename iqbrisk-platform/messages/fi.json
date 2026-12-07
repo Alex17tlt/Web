@@ -81,7 +81,8 @@
     "error": "Maksua ei voitu suorittaa. Yritä uudelleen.",
     "paymentFailedTitle": "Maksu epäonnistui",
     "paymentFailedBody": "Maksua ei voitu suorittaa. Tarkista korttisi kate tai tiedot ja yritä uudelleen.",
-    "paymentFailedClose": "Yritä uudelleen"
+    "paymentFailedClose": "Yritä uudelleen",
+    "paymentFailedContinue": "Jatka"
   },
   "ready": {
     "title": "Kaikki on <em>valmista!</em>",

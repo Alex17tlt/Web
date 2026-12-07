@@ -81,7 +81,8 @@
     "error": "Nismo uspjeli dovršiti plaćanje. Molimo pokušaj ponovno.",
     "paymentFailedTitle": "Plaćanje nije uspjelo",
     "paymentFailedBody": "Nismo uspjeli dovršiti plaćanje. Provjerite stanje na kartici ili podatke i pokušajte ponovno.",
-    "paymentFailedClose": "Pokušajte ponovno"
+    "paymentFailedClose": "Pokušajte ponovno",
+    "paymentFailedContinue": "Nastavi"
   },
   "ready": {
     "title": "Sve je <em>spremno!</em>",

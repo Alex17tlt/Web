@@ -81,7 +81,8 @@
     "error": "Ödemeyi tamamlayamadık. Lütfen tekrar dene.",
     "paymentFailedTitle": "Ödeme Başarısız",
     "paymentFailedBody": "Ödemeniz tamamlanamadı. Lütfen kart bakiyenizi veya bilgilerinizi kontrol edip tekrar deneyin.",
-    "paymentFailedClose": "Tekrar Dene"
+    "paymentFailedClose": "Tekrar Dene",
+    "paymentFailedContinue": "Devam Et"
   },
   "ready": {
     "title": "Her şey <em>hazır!</em>",

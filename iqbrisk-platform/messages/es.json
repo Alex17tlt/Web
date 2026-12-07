@@ -81,7 +81,8 @@
     "error": "No pudimos completar el pago. Inténtalo de nuevo.",
     "paymentFailedTitle": "Error en el pago",
     "paymentFailedBody": "No pudimos completar tu pago. Por favor, verifica el saldo de tu tarjeta o tus datos e inténtalo de nuevo.",
-    "paymentFailedClose": "Intentar de nuevo"
+    "paymentFailedClose": "Intentar de nuevo",
+    "paymentFailedContinue": "Continuar"
   },
   "ready": {
     "title": "¡Ya está <em>todo listo!</em>",

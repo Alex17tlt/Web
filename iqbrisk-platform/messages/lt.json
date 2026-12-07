@@ -81,7 +81,8 @@
     "error": "Nepavyko atlikti mokėjimo. Prašome bandyti dar kartą.",
     "paymentFailedTitle": "Mokėjimas nepavyko",
     "paymentFailedBody": "Nepavyko užbaigti mokėjimo. Patikrinkite kortelės likutį arba duomenis ir bandykite dar kartą.",
-    "paymentFailedClose": "Bandyti dar kartą"
+    "paymentFailedClose": "Bandyti dar kartą",
+    "paymentFailedContinue": "Tęsti"
   },
   "ready": {
     "title": "Viskas <em>paruošta!</em>",

@@ -81,7 +81,8 @@
     "error": "Nie udało się zrealizować płatności. Spróbuj ponownie.",
     "paymentFailedTitle": "Płatność nie powiodła się",
     "paymentFailedBody": "Nie udało się zrealizować płatności. Sprawdź stan środków na karcie lub dane płatności i spróbuj ponownie.",
-    "paymentFailedClose": "Spróbuj ponownie"
+    "paymentFailedClose": "Spróbuj ponownie",
+    "paymentFailedContinue": "Kontynuuj"
   },
   "ready": {
     "title": "Wszystko <em>gotowe!</em>",

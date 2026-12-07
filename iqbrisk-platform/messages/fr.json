@@ -81,7 +81,8 @@
     "error": "Le paiement n'a pas pu aboutir. Veuillez réessayer.",
     "paymentFailedTitle": "Échec du paiement",
     "paymentFailedBody": "Le paiement n'a pas pu aboutir. Veuillez vérifier le solde de votre carte ou vos coordonnées et réessayer.",
-    "paymentFailedClose": "Réessayer"
+    "paymentFailedClose": "Réessayer",
+    "paymentFailedContinue": "Continuer"
   },
   "ready": {
     "title": "Tout est <em>prêt !</em>",

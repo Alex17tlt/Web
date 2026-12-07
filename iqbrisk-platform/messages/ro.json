@@ -81,7 +81,8 @@
     "error": "Nu am putut finaliza plata. Te rugăm să încerci din nou.",
     "paymentFailedTitle": "Plată eșuată",
     "paymentFailedBody": "Nu am putut finaliza plata. Te rugăm să verifici soldul cardului sau datele introduse și să încerci din nou.",
-    "paymentFailedClose": "Încearcă din nou"
+    "paymentFailedClose": "Încearcă din nou",
+    "paymentFailedContinue": "Continuă"
   },
   "ready": {
     "title": "Ești <em>gata!</em>",

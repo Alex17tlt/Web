@@ -81,7 +81,8 @@
     "error": "Nem sikerült végrehajtani a fizetést. Kérlek, próbáld újra.",
     "paymentFailedTitle": "Sikertelen fizetés",
     "paymentFailedBody": "Nem sikerült feldolgozni a fizetést. Kérjük, ellenőrizd a kártyaegyenlegedet vagy az adataidat, majd próbáld újra.",
-    "paymentFailedClose": "Próbáld újra"
+    "paymentFailedClose": "Próbáld újra",
+    "paymentFailedContinue": "Folytatás"
   },
   "ready": {
     "title": "Minden <em>kész!</em>",

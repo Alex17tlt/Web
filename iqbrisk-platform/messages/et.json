@@ -81,7 +81,8 @@
     "error": "Makse sooritamine ebaõnnestus. Palun proovi uuesti.",
     "paymentFailedTitle": "Makse ebaõnnestus",
     "paymentFailedBody": "Makset ei õnnestunud lõpule viia. Palun kontrolli oma kaardi saldot või andmeid ja proovi uuesti.",
-    "paymentFailedClose": "Proovi uuesti"
+    "paymentFailedClose": "Proovi uuesti",
+    "paymentFailedContinue": "Jätka"
   },
   "ready": {
     "title": "Kõik on <em>valmis!</em>",

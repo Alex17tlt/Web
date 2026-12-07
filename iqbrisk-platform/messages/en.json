@@ -81,7 +81,8 @@
     "error": "We couldn't complete the payment. Please try again.",
     "paymentFailedTitle": "Payment Failed",
     "paymentFailedBody": "We couldn't complete your payment. Please check your card balance or details and try again.",
-    "paymentFailedClose": "Try Again"
+    "paymentFailedClose": "Try Again",
+    "paymentFailedContinue": "Continue"
   },
   "ready": {
     "title": "You're <em>all set!</em>",

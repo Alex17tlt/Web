@@ -81,7 +81,8 @@
     "error": "お支払いを完了できませんでした。もう一度お試しください。",
     "paymentFailedTitle": "お支払いに失敗しました",
     "paymentFailedBody": "お支払いを完了できませんでした。カードの残高や情報をご確認のうえ、もう一度お試しください。",
-    "paymentFailedClose": "もう一度試す"
+    "paymentFailedClose": "もう一度試す",
+    "paymentFailedContinue": "次へ"
   },
   "ready": {
     "title": "<em>準備完了です!</em>",

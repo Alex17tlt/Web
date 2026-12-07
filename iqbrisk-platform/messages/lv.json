@@ -81,7 +81,8 @@
     "error": "Maksājumu neizdevās pabeigt. Lūdzu, mēģini vēlreiz.",
     "paymentFailedTitle": "Maksājums neizdevās",
     "paymentFailedBody": "Neizdevās pabeigt maksājumu. Lūdzu, pārbaudiet kartes atlikumu vai datus un mēģiniet vēlreiz.",
-    "paymentFailedClose": "Mēģināt vēlreiz"
+    "paymentFailedClose": "Mēģināt vēlreiz",
+    "paymentFailedContinue": "Turpināt"
   },
   "ready": {
     "title": "Viss <em>gatavs!</em>",

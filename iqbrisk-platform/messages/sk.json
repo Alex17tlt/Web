@@ -81,7 +81,8 @@
     "error": "Platbu sa nepodarilo dokončiť. Skúste to znova.",
     "paymentFailedTitle": "Platba zlyhala",
     "paymentFailedBody": "Platbu sa nepodarilo dokončiť. Skontrolujte zostatok na karte alebo zadané údaje a skúste to znova.",
-    "paymentFailedClose": "Skúsiť znova"
+    "paymentFailedClose": "Skúsiť znova",
+    "paymentFailedContinue": "Pokračovať"
   },
   "ready": {
     "title": "Všetko je <em>pripravené!</em>",

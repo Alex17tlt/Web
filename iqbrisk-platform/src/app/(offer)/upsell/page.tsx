@@ -44,7 +44,7 @@ const BENEFITS = [
   { key: "price", icon: "tag" },
 ] as const;
 
-type Props = { searchParams: Promise<{ error?: string; trial?: string }> };
+type Props = { searchParams: Promise<{ error?: string; trial?: string; fbclid?: string }> };
 
 export default async function UpsellPage({ searchParams }: Props) {
   const { user } = await requireMember();
@@ -52,7 +52,7 @@ export default async function UpsellPage({ searchParams }: Props) {
   if (!attempt) redirect("/dashboard");
   if (getReportPurchase(attempt.id)) redirect("/ready");
 
-  const { error, trial } = await searchParams;
+  const { error, trial, fbclid } = await searchParams;
   const paidTrial = trial ? getPaidCheckout(trial, user.id, "subscription") : undefined;
   const t = await getTranslations("upsell");
   const sub = getLatestSubscription(user.id);
@@ -64,7 +64,7 @@ export default async function UpsellPage({ searchParams }: Props) {
 
   return (
     <section className={styles.scr}>
-      {error && <UpsellPaymentFailedModal trial={trial} />}
+      {error && <UpsellPaymentFailedModal fbclid={fbclid} />}
       {paidTrial && (
         <MetaPurchase
           value={majorAmount(paidTrial.amountCents, paidTrial.currency)}

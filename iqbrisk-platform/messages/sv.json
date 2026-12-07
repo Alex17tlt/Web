@@ -81,7 +81,8 @@
     "error": "Vi kunde inte genomföra betalningen. Vänligen försök igen.",
     "paymentFailedTitle": "Betalningen misslyckades",
     "paymentFailedBody": "Vi kunde inte slutföra din betalning. Kontrollera ditt kortsaldo eller dina uppgifter och försök igen.",
-    "paymentFailedClose": "Försök igen"
+    "paymentFailedClose": "Försök igen",
+    "paymentFailedContinue": "Fortsätt"
   },
   "ready": {
     "title": "Du är <em>redo!</em>",

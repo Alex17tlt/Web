@@ -81,7 +81,8 @@
     "error": "Vi kunne ikke fullføre betalingen. Vennligst prøv igjen.",
     "paymentFailedTitle": "Betalingen mislyktes",
     "paymentFailedBody": "Vi kunne ikke fullføre betalingen. Vennligst sjekk kortsaldoen eller opplysningene dine og prøv igjen.",
-    "paymentFailedClose": "Prøv igjen"
+    "paymentFailedClose": "Prøv igjen",
+    "paymentFailedContinue": "Fortsett"
   },
   "ready": {
     "title": "Du er <em>klar!</em>",

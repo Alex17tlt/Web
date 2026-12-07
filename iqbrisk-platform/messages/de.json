@@ -81,7 +81,8 @@
     "error": "Die Zahlung konnte nicht abgeschlossen werden. Bitte versuche es erneut.",
     "paymentFailedTitle": "Zahlung fehlgeschlagen",
     "paymentFailedBody": "Die Zahlung konnte nicht abgeschlossen werden. Bitte überprüfe dein Kartenguthaben oder deine Angaben und versuche es erneut.",
-    "paymentFailedClose": "Erneut versuchen"
+    "paymentFailedClose": "Erneut versuchen",
+    "paymentFailedContinue": "Weiter"
   },
   "ready": {
     "title": "Du bist <em>startklar!</em>",

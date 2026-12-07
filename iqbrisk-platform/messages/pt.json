@@ -81,7 +81,8 @@
     "error": "Não conseguimos concluir o pagamento. Por favor, tenta novamente.",
     "paymentFailedTitle": "Falha no pagamento",
     "paymentFailedBody": "Não conseguimos concluir o teu pagamento. Por favor, verifica o saldo do teu cartão ou os teus dados e tenta novamente.",
-    "paymentFailedClose": "Tentar novamente"
+    "paymentFailedClose": "Tentar novamente",
+    "paymentFailedContinue": "Continuar"
   },
   "ready": {
     "title": "Está <em>tudo pronto!</em>",

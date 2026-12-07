@@ -1,11 +1,14 @@
 "use server";
 
 import { eq } from "drizzle-orm";
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { db } from "@/db";
 import { checkouts } from "@/db/schema";
-import { requireMember } from "@/lib/auth/session";
+import { dashboardReturnPath, issueLoginCode, LOGIN_EMAIL_COOKIE, LOGIN_NEXT_COOKIE } from "@/lib/auth/login-codes";
+import { ACCOUNT_COOKIE, accountCookieOptions, requireMember, SESSION_COOKIE } from "@/lib/auth/session";
 import { appUrl, offerFor } from "@/lib/config";
+import { sendLoginEmail } from "@/lib/email";
 import { fulfillCheckout } from "@/lib/fulfillment";
 import { recordFunnelStep } from "@/lib/funnel";
 import { describePaymentError, getPaymentProvider, type SavedCharge } from "@/lib/payments";
@@ -138,3 +141,34 @@ async function finishSavedCharge(
   if (charge.status === "action_required") return charge.url;
   return handoff;
 }
+
+const cookieBase = {
+  httpOnly: true,
+  secure: process.env.NODE_ENV === "production",
+  sameSite: "lax" as const,
+  path: "/",
+  maxAge: 60 * 60,
+};
+
+/** Proceed to login flow from failed upsell: email sign-in code, clear payment session, redirect to /login. */
+export async function continueToLogin(fbclid?: string) {
+  const { user } = await requireMember();
+  const next = dashboardReturnPath(undefined, fbclid);
+
+  const code = issueLoginCode(user.id);
+  if (code) {
+    try {
+      await sendLoginEmail(user, code, next);
+    } catch (err) {
+      console.error("[upsell] login email failed", err);
+    }
+  }
+
+  const store = await cookies();
+  store.set(LOGIN_EMAIL_COOKIE, user.email, cookieBase);
+  store.set(LOGIN_NEXT_COOKIE, next, cookieBase);
+  store.set(ACCOUNT_COOKIE, "1", accountCookieOptions());
+  store.set(SESSION_COOKIE, "", { ...cookieBase, maxAge: 0 });
+  redirect("/login?sent=1");
+}
+
