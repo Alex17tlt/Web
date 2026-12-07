@@ -78,7 +78,10 @@
     "skip": "Nej tack",
     "note": "Tryck på Fortsätt för att få omedelbar åtkomst. Detta är en engångsbetalning, inte en prenumeration.",
     "close": "Stäng",
-    "error": "Vi kunde inte genomföra betalningen. Vänligen försök igen."
+    "error": "Vi kunde inte genomföra betalningen. Vänligen försök igen.",
+    "paymentFailedTitle": "Betalningen misslyckades",
+    "paymentFailedBody": "Vi kunde inte slutföra din betalning. Kontrollera ditt kortsaldo eller dina uppgifter och försök igen.",
+    "paymentFailedClose": "Försök igen"
   },
   "ready": {
     "title": "Du är <em>redo!</em>",

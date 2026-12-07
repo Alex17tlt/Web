@@ -78,7 +78,10 @@
     "skip": "Ei, tänan",
     "note": "Puuduta „Jätka“, et saada kohene ligipääs. See on ühekordne makse, mitte tellimus.",
     "close": "Sulge",
-    "error": "Makse sooritamine ebaõnnestus. Palun proovi uuesti."
+    "error": "Makse sooritamine ebaõnnestus. Palun proovi uuesti.",
+    "paymentFailedTitle": "Makse ebaõnnestus",
+    "paymentFailedBody": "Makset ei õnnestunud lõpule viia. Palun kontrolli oma kaardi saldot või andmeid ja proovi uuesti.",
+    "paymentFailedClose": "Proovi uuesti"
   },
   "ready": {
     "title": "Kõik on <em>valmis!</em>",

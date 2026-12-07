@@ -8,6 +8,7 @@ import { config, offerFor } from "@/lib/config";
 import { formatMoney, majorAmount } from "@/lib/format";
 import { getLatestAttempt, getLatestSubscription, getPaidCheckout, getReportPurchase } from "@/lib/queries";
 import { buyReport } from "./actions";
+import { UpsellPaymentFailedModal } from "./UpsellPaymentFailedModal";
 import styles from "./upsell.module.css";
 
 /** Display-only reference from the funnel. The charge stays config.pricing.reportCents. */
@@ -63,6 +64,7 @@ export default async function UpsellPage({ searchParams }: Props) {
 
   return (
     <section className={styles.scr}>
+      {error && <UpsellPaymentFailedModal trial={trial} />}
       {paidTrial && (
         <MetaPurchase
           value={majorAmount(paidTrial.amountCents, paidTrial.currency)}

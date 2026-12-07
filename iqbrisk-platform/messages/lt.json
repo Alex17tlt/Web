@@ -78,7 +78,10 @@
     "skip": "Ne, ačiū",
     "note": "Bakstelėk „Tęsti“, kad gautum tiesioginę prieigą. Tai vienkartinis mokėjimas, ne prenumerata.",
     "close": "Uždaryti",
-    "error": "Nepavyko atlikti mokėjimo. Prašome bandyti dar kartą."
+    "error": "Nepavyko atlikti mokėjimo. Prašome bandyti dar kartą.",
+    "paymentFailedTitle": "Mokėjimas nepavyko",
+    "paymentFailedBody": "Nepavyko užbaigti mokėjimo. Patikrinkite kortelės likutį arba duomenis ir bandykite dar kartą.",
+    "paymentFailedClose": "Bandyti dar kartą"
   },
   "ready": {
     "title": "Viskas <em>paruošta!</em>",

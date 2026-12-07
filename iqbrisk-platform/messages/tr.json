@@ -78,7 +78,10 @@
     "skip": "Hayır, teşekkürler",
     "note": "Anında erişim için Devam Et'e dokun. Bu tek seferlik bir ödemedir, abonelik değildir.",
     "close": "Kapat",
-    "error": "Ödemeyi tamamlayamadık. Lütfen tekrar dene."
+    "error": "Ödemeyi tamamlayamadık. Lütfen tekrar dene.",
+    "paymentFailedTitle": "Ödeme Başarısız",
+    "paymentFailedBody": "Ödemeniz tamamlanamadı. Lütfen kart bakiyenizi veya bilgilerinizi kontrol edip tekrar deneyin.",
+    "paymentFailedClose": "Tekrar Dene"
   },
   "ready": {
     "title": "Her şey <em>hazır!</em>",

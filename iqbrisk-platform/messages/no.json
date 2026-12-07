@@ -78,7 +78,10 @@
     "skip": "Nei takk",
     "note": "Trykk på Fortsett for å få umiddelbar tilgang. Dette er en engangsbetaling, ikke et abonnement.",
     "close": "Lukk",
-    "error": "Vi kunne ikke fullføre betalingen. Vennligst prøv igjen."
+    "error": "Vi kunne ikke fullføre betalingen. Vennligst prøv igjen.",
+    "paymentFailedTitle": "Betalingen mislyktes",
+    "paymentFailedBody": "Vi kunne ikke fullføre betalingen. Vennligst sjekk kortsaldoen eller opplysningene dine og prøv igjen.",
+    "paymentFailedClose": "Prøv igjen"
   },
   "ready": {
     "title": "Du er <em>klar!</em>",

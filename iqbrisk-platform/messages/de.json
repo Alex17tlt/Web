@@ -6,8 +6,20 @@
     "cancelSubscription": "Verträge hier kündigen",
     "disclaimer": "Nur für Bildungszwecke und zur Selbsteinschätzung. Kein medizinischer, psychologischer oder diagnostischer Test."
   },
-  "nav": { "dashboard": "Übersicht", "courses": "Kurse", "tests": "Tests", "games": "Spiele", "account": "Konto" },
-  "domains": { "reasoning": "Logisches Denken", "memory": "Gedächtnis", "attention": "Aufmerksamkeit", "speed": "Geschwindigkeit", "flexibility": "Flexibilität" },
+  "nav": {
+    "dashboard": "Übersicht",
+    "courses": "Kurse",
+    "tests": "Tests",
+    "games": "Spiele",
+    "account": "Konto"
+  },
+  "domains": {
+    "reasoning": "Logisches Denken",
+    "memory": "Gedächtnis",
+    "attention": "Aufmerksamkeit",
+    "speed": "Geschwindigkeit",
+    "flexibility": "Flexibilität"
+  },
   "login": {
     "title": "Bei IQBrisk anmelden",
     "subtitle": "Gib die E-Mail-Adresse ein, die du beim Bezahlen verwendet hast. Wir senden dir einen Anmeldelink.",
@@ -54,12 +66,22 @@
       "workouts": "30 Tage mit 10-Minuten-Training",
       "price": "Einmaliger Preis: {price}"
     },
-    "cards": ["Memory Mastery", "Tagesübungen", "Logikdrills", "Schnelllesen", "Rätselbuch", "Fokusplan"],
+    "cards": [
+      "Memory Mastery",
+      "Tagesübungen",
+      "Logikdrills",
+      "Schnelllesen",
+      "Rätselbuch",
+      "Fokusplan"
+    ],
     "buy": "Weiter",
     "skip": "Nein, danke",
     "note": "Tippe auf Weiter für sofortigen Zugang. Das ist eine einmalige Zahlung, kein Abo.",
     "close": "Schließen",
-    "error": "Die Zahlung konnte nicht abgeschlossen werden. Bitte versuche es erneut."
+    "error": "Die Zahlung konnte nicht abgeschlossen werden. Bitte versuche es erneut.",
+    "paymentFailedTitle": "Zahlung fehlgeschlagen",
+    "paymentFailedBody": "Die Zahlung konnte nicht abgeschlossen werden. Bitte überprüfe dein Kartenguthaben oder deine Angaben und versuche es erneut.",
+    "paymentFailedClose": "Erneut versuchen"
   },
   "ready": {
     "title": "Du bist <em>startklar!</em>",

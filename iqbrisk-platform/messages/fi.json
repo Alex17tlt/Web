@@ -78,7 +78,10 @@
     "skip": "Ei kiitos",
     "note": "Napauta Jatka saadaksesi välittömän pääsyn. Tämä on kertamaksu, ei tilaus.",
     "close": "Sulje",
-    "error": "Maksua ei voitu suorittaa. Yritä uudelleen."
+    "error": "Maksua ei voitu suorittaa. Yritä uudelleen.",
+    "paymentFailedTitle": "Maksu epäonnistui",
+    "paymentFailedBody": "Maksua ei voitu suorittaa. Tarkista korttisi kate tai tiedot ja yritä uudelleen.",
+    "paymentFailedClose": "Yritä uudelleen"
   },
   "ready": {
     "title": "Kaikki on <em>valmista!</em>",

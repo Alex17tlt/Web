@@ -78,7 +78,10 @@
     "skip": "Não, obrigado",
     "note": "Toca em Continuar para teres acesso imediato. Este é um pagamento único, não uma subscrição.",
     "close": "Fechar",
-    "error": "Não conseguimos concluir o pagamento. Por favor, tenta novamente."
+    "error": "Não conseguimos concluir o pagamento. Por favor, tenta novamente.",
+    "paymentFailedTitle": "Falha no pagamento",
+    "paymentFailedBody": "Não conseguimos concluir o teu pagamento. Por favor, verifica o saldo do teu cartão ou os teus dados e tenta novamente.",
+    "paymentFailedClose": "Tentar novamente"
   },
   "ready": {
     "title": "Está <em>tudo pronto!</em>",

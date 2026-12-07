@@ -78,7 +78,10 @@
     "skip": "Nie, dziękuję",
     "note": "Kliknij Kontynuuj, aby uzyskać natychmiastowy dostęp. To płatność jednorazowa, nie subskrypcja.",
     "close": "Zamknij",
-    "error": "Nie udało się zrealizować płatności. Spróbuj ponownie."
+    "error": "Nie udało się zrealizować płatności. Spróbuj ponownie.",
+    "paymentFailedTitle": "Płatność nie powiodła się",
+    "paymentFailedBody": "Nie udało się zrealizować płatności. Sprawdź stan środków na karcie lub dane płatności i spróbuj ponownie.",
+    "paymentFailedClose": "Spróbuj ponownie"
   },
   "ready": {
     "title": "Wszystko <em>gotowe!</em>",

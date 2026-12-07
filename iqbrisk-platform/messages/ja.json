@@ -6,8 +6,20 @@
     "cancelSubscription": "サブスクリプションを解約",
     "disclaimer": "教育および自己理解を目的としたものです。医学的・心理学的な評価や診断ではありません。"
   },
-  "nav": { "dashboard": "ダッシュボード", "courses": "コース", "tests": "テスト", "games": "ゲーム", "account": "アカウント" },
-  "domains": { "reasoning": "推論力", "memory": "記憶力", "attention": "注意力", "speed": "処理速度", "flexibility": "柔軟性" },
+  "nav": {
+    "dashboard": "ダッシュボード",
+    "courses": "コース",
+    "tests": "テスト",
+    "games": "ゲーム",
+    "account": "アカウント"
+  },
+  "domains": {
+    "reasoning": "推論力",
+    "memory": "記憶力",
+    "attention": "注意力",
+    "speed": "処理速度",
+    "flexibility": "柔軟性"
+  },
   "login": {
     "title": "IQBriskにサインイン",
     "subtitle": "ご購入時に使用したメールアドレスを入力してください。サインイン用のリンクをお送りします。",
@@ -54,12 +66,22 @@
       "workouts": "10分間の脳トレ30日分",
       "price": "買い切り価格: {price}"
     },
-    "cards": ["Memory Mastery", "毎日のトレーニング", "ロジックドリル", "速読", "パズルブック", "集中プラン"],
+    "cards": [
+      "Memory Mastery",
+      "毎日のトレーニング",
+      "ロジックドリル",
+      "速読",
+      "パズルブック",
+      "集中プラン"
+    ],
     "buy": "続ける",
     "skip": "いいえ、結構です",
     "note": "「続ける」をタップすると、すぐにご利用いただけます。1回限りのお支払いで、サブスクリプションではありません。",
     "close": "閉じる",
-    "error": "お支払いを完了できませんでした。もう一度お試しください。"
+    "error": "お支払いを完了できませんでした。もう一度お試しください。",
+    "paymentFailedTitle": "お支払いに失敗しました",
+    "paymentFailedBody": "お支払いを完了できませんでした。カードの残高や情報をご確認のうえ、もう一度お試しください。",
+    "paymentFailedClose": "もう一度試す"
   },
   "ready": {
     "title": "<em>準備完了です!</em>",

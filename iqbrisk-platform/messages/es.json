@@ -6,8 +6,20 @@
     "cancelSubscription": "Cancelar suscripción",
     "disclaimer": "Solo con fines educativos y de autoconocimiento. No es una evaluación médica, psicológica ni diagnóstica."
   },
-  "nav": { "dashboard": "Panel", "courses": "Cursos", "tests": "Tests", "games": "Juegos", "account": "Cuenta" },
-  "domains": { "reasoning": "Razonamiento", "memory": "Memoria", "attention": "Atención", "speed": "Velocidad", "flexibility": "Flexibilidad" },
+  "nav": {
+    "dashboard": "Panel",
+    "courses": "Cursos",
+    "tests": "Tests",
+    "games": "Juegos",
+    "account": "Cuenta"
+  },
+  "domains": {
+    "reasoning": "Razonamiento",
+    "memory": "Memoria",
+    "attention": "Atención",
+    "speed": "Velocidad",
+    "flexibility": "Flexibilidad"
+  },
   "login": {
     "title": "Inicia sesión en IQBrisk",
     "subtitle": "Introduce el correo electrónico que usaste al pagar y te enviaremos un enlace de acceso.",
@@ -54,12 +66,22 @@
       "workouts": "30 días de ejercicios de 10 minutos",
       "price": "Precio único: {price}"
     },
-    "cards": ["Memory Mastery", "Ejercicio diario", "Lógica", "Lectura rápida", "Puzles", "Plan de foco"],
+    "cards": [
+      "Memory Mastery",
+      "Ejercicio diario",
+      "Lógica",
+      "Lectura rápida",
+      "Puzles",
+      "Plan de foco"
+    ],
     "buy": "Continuar",
     "skip": "No, gracias",
     "note": "Toca Continuar para acceder al instante. Es un pago único, no una suscripción.",
     "close": "Cerrar",
-    "error": "No pudimos completar el pago. Inténtalo de nuevo."
+    "error": "No pudimos completar el pago. Inténtalo de nuevo.",
+    "paymentFailedTitle": "Error en el pago",
+    "paymentFailedBody": "No pudimos completar tu pago. Por favor, verifica el saldo de tu tarjeta o tus datos e inténtalo de nuevo.",
+    "paymentFailedClose": "Intentar de nuevo"
   },
   "ready": {
     "title": "¡Ya está <em>todo listo!</em>",

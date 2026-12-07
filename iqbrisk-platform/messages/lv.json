@@ -78,7 +78,10 @@
     "skip": "Nē, paldies",
     "note": "Pieskaries Turpināt, lai iegūtu tūlītēju piekļuvi. Šis ir vienreizējs maksājums, nevis abonements.",
     "close": "Aizvērt",
-    "error": "Maksājumu neizdevās pabeigt. Lūdzu, mēģini vēlreiz."
+    "error": "Maksājumu neizdevās pabeigt. Lūdzu, mēģini vēlreiz.",
+    "paymentFailedTitle": "Maksājums neizdevās",
+    "paymentFailedBody": "Neizdevās pabeigt maksājumu. Lūdzu, pārbaudiet kartes atlikumu vai datus un mēģiniet vēlreiz.",
+    "paymentFailedClose": "Mēģināt vēlreiz"
   },
   "ready": {
     "title": "Viss <em>gatavs!</em>",

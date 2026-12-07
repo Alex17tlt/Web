@@ -78,7 +78,10 @@
     "skip": "Nej tak",
     "note": "Tryk på Fortsæt for at få øjeblikkelig adgang. Dette er en engangsbetaling, ikke et abonnement.",
     "close": "Luk",
-    "error": "Vi kunne ikke gennemføre betalingen. Prøv venligst igen."
+    "error": "Vi kunne ikke gennemføre betalingen. Prøv venligst igen.",
+    "paymentFailedTitle": "Betaling mislykkedes",
+    "paymentFailedBody": "Vi kunne ikke gennemføre din betaling. Tjek venligst din kortsaldo eller dine oplysninger og prøv igen.",
+    "paymentFailedClose": "Prøv igen"
   },
   "ready": {
     "title": "Du er <em>klar!</em>",

@@ -6,8 +6,20 @@
     "cancelSubscription": "Cancel subscription",
     "disclaimer": "For educational and self-understanding purposes only. Not a medical, psychological or diagnostic assessment."
   },
-  "nav": { "dashboard": "Dashboard", "courses": "Courses", "tests": "Tests", "games": "Games", "account": "Account" },
-  "domains": { "reasoning": "Reasoning", "memory": "Memory", "attention": "Attention", "speed": "Speed", "flexibility": "Flexibility" },
+  "nav": {
+    "dashboard": "Dashboard",
+    "courses": "Courses",
+    "tests": "Tests",
+    "games": "Games",
+    "account": "Account"
+  },
+  "domains": {
+    "reasoning": "Reasoning",
+    "memory": "Memory",
+    "attention": "Attention",
+    "speed": "Speed",
+    "flexibility": "Flexibility"
+  },
   "login": {
     "title": "Sign in to IQBrisk",
     "subtitle": "Enter the email you used at checkout and we'll send you a sign-in link.",
@@ -54,12 +66,22 @@
       "workouts": "30 days of 10-minute brain workouts",
       "price": "One-time price: {price}"
     },
-    "cards": ["Memory Mastery", "Daily workouts", "Logic drills", "Speed reading", "Puzzle book", "Focus plan"],
+    "cards": [
+      "Memory Mastery",
+      "Daily workouts",
+      "Logic drills",
+      "Speed reading",
+      "Puzzle book",
+      "Focus plan"
+    ],
     "buy": "Continue",
     "skip": "No, thanks",
     "note": "Tap Continue to get instant access. This is a one-time payment, not a subscription.",
     "close": "Close",
-    "error": "We couldn't complete the payment. Please try again."
+    "error": "We couldn't complete the payment. Please try again.",
+    "paymentFailedTitle": "Payment Failed",
+    "paymentFailedBody": "We couldn't complete your payment. Please check your card balance or details and try again.",
+    "paymentFailedClose": "Try Again"
   },
   "ready": {
     "title": "You're <em>all set!</em>",

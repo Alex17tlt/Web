@@ -78,7 +78,10 @@
     "skip": "Nem, köszönöm",
     "note": "Koppints a Folytatás gombra az azonnali hozzáféréshez. Ez egy egyszeri fizetés, nem előfizetés.",
     "close": "Bezárás",
-    "error": "Nem sikerült végrehajtani a fizetést. Kérlek, próbáld újra."
+    "error": "Nem sikerült végrehajtani a fizetést. Kérlek, próbáld újra.",
+    "paymentFailedTitle": "Sikertelen fizetés",
+    "paymentFailedBody": "Nem sikerült feldolgozni a fizetést. Kérjük, ellenőrizd a kártyaegyenlegedet vagy az adataidat, majd próbáld újra.",
+    "paymentFailedClose": "Próbáld újra"
   },
   "ready": {
     "title": "Minden <em>kész!</em>",

@@ -78,7 +78,10 @@
     "skip": "Ne, děkuji",
     "note": "Klepněte na Pokračovat pro okamžitý přístup. Toto je jednorázová platba, nikoliv předplatné.",
     "close": "Zavřít",
-    "error": "Platbu se nepodařilo dokončit. Zkuste to prosím znovu."
+    "error": "Platbu se nepodařilo dokončit. Zkuste to prosím znovu.",
+    "paymentFailedTitle": "Platba se nezdařila",
+    "paymentFailedBody": "Platbu se nepodařilo dokončit. Zkontrolujte prosím zůstatek na kartě nebo zadané údaje a zkuste to znovu.",
+    "paymentFailedClose": "Zkusit znovu"
   },
   "ready": {
     "title": "Máte <em>vše hotovo!</em>",

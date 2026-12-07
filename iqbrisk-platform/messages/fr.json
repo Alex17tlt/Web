@@ -6,8 +6,20 @@
     "cancelSubscription": "Résilier l'abonnement",
     "disclaimer": "À des fins éducatives et de connaissance de soi uniquement. Il ne s'agit pas d'une évaluation médicale, psychologique ou diagnostique."
   },
-  "nav": { "dashboard": "Tableau de bord", "courses": "Cours", "tests": "Tests", "games": "Jeux", "account": "Compte" },
-  "domains": { "reasoning": "Raisonnement", "memory": "Mémoire", "attention": "Attention", "speed": "Vitesse", "flexibility": "Flexibilité" },
+  "nav": {
+    "dashboard": "Tableau de bord",
+    "courses": "Cours",
+    "tests": "Tests",
+    "games": "Jeux",
+    "account": "Compte"
+  },
+  "domains": {
+    "reasoning": "Raisonnement",
+    "memory": "Mémoire",
+    "attention": "Attention",
+    "speed": "Vitesse",
+    "flexibility": "Flexibilité"
+  },
   "login": {
     "title": "Connexion à IQBrisk",
     "subtitle": "Saisissez l'adresse e-mail utilisée lors du paiement et nous vous enverrons un lien de connexion.",
@@ -54,12 +66,22 @@
       "workouts": "30 jours d'exercices de 10 minutes",
       "price": "Prix unique : {price}"
     },
-    "cards": ["Memory Mastery", "Exercices", "Logique", "Lecture rapide", "Énigmes", "Plan focus"],
+    "cards": [
+      "Memory Mastery",
+      "Exercices",
+      "Logique",
+      "Lecture rapide",
+      "Énigmes",
+      "Plan focus"
+    ],
     "buy": "Continuer",
     "skip": "Non, merci",
     "note": "Appuyez sur Continuer pour un accès immédiat. Paiement unique, pas un abonnement.",
     "close": "Fermer",
-    "error": "Le paiement n'a pas pu aboutir. Veuillez réessayer."
+    "error": "Le paiement n'a pas pu aboutir. Veuillez réessayer.",
+    "paymentFailedTitle": "Échec du paiement",
+    "paymentFailedBody": "Le paiement n'a pas pu aboutir. Veuillez vérifier le solde de votre carte ou vos coordonnées et réessayer.",
+    "paymentFailedClose": "Réessayer"
   },
   "ready": {
     "title": "Tout est <em>prêt !</em>",
