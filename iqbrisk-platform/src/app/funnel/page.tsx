@@ -4,8 +4,10 @@ import { formatMoney } from "@/lib/format";
 import {
   cardCheckoutReport,
   checkoutFormReport,
+  countryDiagnosticsReport,
   funnelComparisonReport,
   funnelReport,
+  getAvailableCountries,
   macroFunnelReport,
   paymentMethodReport,
   payFailuresReport,
@@ -14,6 +16,8 @@ import {
   revenueReport,
   type CardCheckoutReport,
   type CheckoutFormReport,
+  type CountryDiagnostics,
+  type CountryMetricRow,
   type FailuresReport,
   type FunnelRange,
   type FlowComparisonRow,
@@ -25,6 +29,7 @@ import {
 import { getQuizFlows, AFTER_QUIZ_STEPS } from "@/lib/quiz-flows";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { DateRangeFilter } from "./DateRangeFilter";
+import { CountryPicker } from "./CountryPicker";
 
 /** Share of the comparison step. Always shows two decimals (47.32%, 0.4%, 0.09%). */
 function continuedLabel(value: number | null | undefined) {
@@ -752,10 +757,11 @@ function RevenueSection({ report }: { report: RevenueReport }) {
   );
 }
 
-function buildNavUrl(params: { range?: string; flow?: string; from?: string; to?: string; section?: "funnel" | "revenue" }) {
+function buildNavUrl(params: { range?: string; flow?: string; from?: string; to?: string; section?: "funnel" | "revenue"; country?: string }) {
   const p = new URLSearchParams();
   if (params.range && params.range !== "all") p.set("range", params.range);
   if (params.flow && params.flow !== "all") p.set("flow", params.flow);
+  if (params.country && params.country !== "all") p.set("country", params.country);
   if (params.section === "revenue") p.set("section", "revenue");
   if (params.from) p.set("from", params.from);
   if (params.to) p.set("to", params.to);
@@ -763,9 +769,239 @@ function buildNavUrl(params: { range?: string; flow?: string; from?: string; to?
   return q ? `/funnel?${q}` : "/funnel";
 }
 
+function GeoDiagnosticsSection({
+  diagnostics,
+  activeCountry,
+  activeFlow,
+  section,
+  range,
+  from,
+  to,
+}: {
+  diagnostics: CountryDiagnostics;
+  activeCountry: string;
+  activeFlow: string;
+  section: "funnel" | "revenue";
+  range?: string | null;
+  from?: string;
+  to?: string;
+}) {
+  const link = (country: string) =>
+    buildNavUrl({ range: range ?? undefined, flow: activeFlow, from, to, section, country });
+
+  if (diagnostics.allCountries.length === 0) {
+    return (
+      <div className="card p-5">
+        <h3 className="text-sm font-bold uppercase tracking-wider text-muted">Country Performance Diagnostics</h3>
+        <p className="mt-2 text-xs text-muted">No geo-tagged visitor traffic recorded yet in this time range.</p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-4">
+      {/* 2 Quick Diagnostic Callout Cards: Best vs Worst Converting */}
+      <div className="grid gap-4 md:grid-cols-2">
+        {/* Best Converting Countries */}
+        <div className="card p-5 border-emerald-500/20 bg-emerald-500/[0.02]">
+          <div className="flex items-center justify-between border-b border-line pb-3">
+            <div className="flex items-center gap-2">
+              <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-600 font-bold text-xs">
+                🏆
+              </span>
+              <h3 className="text-sm font-extrabold text-ink">Best Converting Geos (High ROI)</h3>
+            </div>
+            <span className="text-[11px] font-bold text-emerald-600 bg-emerald-500/10 px-2 py-0.5 rounded-full">
+              Trial Conversion
+            </span>
+          </div>
+
+          <div className="mt-3 divide-y divide-line/60">
+            {diagnostics.bestConverting.length === 0 ? (
+              <p className="py-4 text-xs text-muted">No paid conversions in this date range yet.</p>
+            ) : (
+              diagnostics.bestConverting.map((c) => {
+                const isSelected = activeCountry === c.country;
+                return (
+                  <div key={c.country} className="flex items-center justify-between py-2.5 text-xs">
+                    <div>
+                      <div className="flex items-center gap-2">
+                        <span className="font-extrabold text-ink">{c.name}</span>
+                        <span className="rounded bg-surface-3 px-1.5 py-0.5 font-mono text-[10px] text-muted">
+                          {c.country}
+                        </span>
+                      </div>
+                      <div className="mt-0.5 text-muted text-[11px]">
+                        {c.boughtTrial} buyer{c.boughtTrial === 1 ? "" : "s"} from {c.visitors.toLocaleString()} visitor{c.visitors === 1 ? "" : "s"}
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <div className="text-right">
+                        <span className="font-black text-emerald-600 text-sm">
+                          {continuedLabel(c.conversionRate)}
+                        </span>
+                      </div>
+                      <a
+                        href={link(isSelected ? "all" : c.country)}
+                        className={`rounded-lg px-2.5 py-1 text-[11px] font-bold transition ${
+                          isSelected
+                            ? "bg-brand text-white shadow-xs"
+                            : "bg-surface-2 text-muted hover:text-ink hover:bg-surface-3"
+                        }`}
+                      >
+                        {isSelected ? "Filtered ✓" : "Filter"}
+                      </a>
+                    </div>
+                  </div>
+                );
+              })
+            )}
+          </div>
+        </div>
+
+        {/* Worst Converting Countries */}
+        <div className="card p-5 border-rose-500/20 bg-rose-500/[0.02]">
+          <div className="flex items-center justify-between border-b border-line pb-3">
+            <div className="flex items-center gap-2">
+              <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-rose-500/10 text-rose-600 font-bold text-xs">
+                ⚠️
+              </span>
+              <h3 className="text-sm font-extrabold text-ink">Worst Converting Geos (Traffic Leaks)</h3>
+            </div>
+            <span className="text-[11px] font-bold text-rose-600 bg-rose-500/10 px-2 py-0.5 rounded-full">
+              Underperforming
+            </span>
+          </div>
+
+          <div className="mt-3 divide-y divide-line/60">
+            {diagnostics.worstConverting.length === 0 ? (
+              <p className="py-4 text-xs text-muted">No high-leakage countries detected.</p>
+            ) : (
+              diagnostics.worstConverting.map((c) => {
+                const isSelected = activeCountry === c.country;
+                return (
+                  <div key={c.country} className="flex items-center justify-between py-2.5 text-xs">
+                    <div>
+                      <div className="flex items-center gap-2">
+                        <span className="font-extrabold text-ink">{c.name}</span>
+                        <span className="rounded bg-surface-3 px-1.5 py-0.5 font-mono text-[10px] text-muted">
+                          {c.country}
+                        </span>
+                      </div>
+                      <div className="mt-0.5 text-muted text-[11px]">
+                        {c.visitors.toLocaleString()} visitor{c.visitors === 1 ? "" : "s"} &bull; {c.emailLeads} lead{c.emailLeads === 1 ? "" : "s"} &bull; {c.boughtTrial} buyer{c.boughtTrial === 1 ? "" : "s"}
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <div className="text-right">
+                        <span className={`font-black text-sm ${c.boughtTrial === 0 ? "text-rose-600 font-bold" : "text-ink"}`}>
+                          {continuedLabel(c.conversionRate)}
+                        </span>
+                      </div>
+                      <a
+                        href={link(isSelected ? "all" : c.country)}
+                        className={`rounded-lg px-2.5 py-1 text-[11px] font-bold transition ${
+                          isSelected
+                            ? "bg-brand text-white shadow-xs"
+                            : "bg-surface-2 text-muted hover:text-ink hover:bg-surface-3"
+                        }`}
+                      >
+                        {isSelected ? "Filtered ✓" : "Filter"}
+                      </a>
+                    </div>
+                  </div>
+                );
+              })
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* Comprehensive Country Performance Table */}
+      <div className="card overflow-hidden">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-surface-2/30 px-5 py-3">
+          <div>
+            <h3 className="text-sm font-bold uppercase tracking-wider text-muted">All Countries Breakdown</h3>
+            <p className="mt-0.5 text-xs text-muted">Complete conversion funnel statistics by visitor country.</p>
+          </div>
+          {activeCountry !== "all" && (
+            <a href={link("all")} className="text-xs font-bold text-brand hover:underline">
+              Show All Countries &rarr;
+            </a>
+          )}
+        </div>
+        <div className="overflow-x-auto">
+          <table className="w-full text-left text-sm">
+            <thead className="border-b border-line bg-surface-2/20 text-xs font-semibold uppercase tracking-wider text-muted">
+              <tr>
+                <th className="px-4 py-3">Country</th>
+                <th className="px-4 py-3 text-right">Visitors</th>
+                <th className="px-4 py-3 text-right">Completed</th>
+                <th className="px-4 py-3 text-right">Leads</th>
+                <th className="px-4 py-3 text-right">Viewed Pay</th>
+                <th className="px-4 py-3 text-right">Trial Buyers</th>
+                <th className="px-4 py-3 text-right">Conversion</th>
+                <th className="px-4 py-3 text-right">Revenue</th>
+                <th className="px-4 py-3 text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {diagnostics.allCountries.map((row) => {
+                const isActive = row.country === activeCountry;
+                return (
+                  <tr
+                    key={row.country}
+                    className={`border-t border-line transition-colors ${
+                      isActive ? "bg-brand/5 font-semibold" : "hover:bg-surface-2/40"
+                    }`}
+                  >
+                    <td className="px-4 py-3">
+                      <div className="flex items-center gap-2">
+                        <span className="font-bold text-ink">{row.name}</span>
+                        <span className="rounded bg-surface-3 px-1.5 py-0.5 font-mono text-xs text-muted">
+                          {row.country}
+                        </span>
+                      </div>
+                    </td>
+                    <td className="px-4 py-3 text-right tabular-nums">{row.visitors.toLocaleString()}</td>
+                    <td className="px-4 py-3 text-right tabular-nums text-muted">{continuedLabel(row.completionRate)}</td>
+                    <td className="px-4 py-3 text-right tabular-nums">{row.emailLeads.toLocaleString()}</td>
+                    <td className="px-4 py-3 text-right tabular-nums">{row.openedPayment.toLocaleString()}</td>
+                    <td className="px-4 py-3 text-right tabular-nums font-extrabold text-ink">{row.boughtTrial.toLocaleString()}</td>
+                    <td className="px-4 py-3 text-right tabular-nums font-extrabold text-brand">
+                      {continuedLabel(row.conversionRate)}
+                    </td>
+                    <td className="px-4 py-3 text-right tabular-nums font-semibold text-ink">
+                      {usd(row.revenueUsdCents)}
+                    </td>
+                    <td className="px-4 py-3 text-right">
+                      <a
+                        href={link(isActive ? "all" : row.country)}
+                        className={`rounded-lg px-2.5 py-1 text-xs font-bold transition ${
+                          isActive
+                            ? "bg-brand text-white shadow-xs"
+                            : "bg-surface-2 text-muted hover:text-ink hover:bg-surface-3"
+                        }`}
+                      >
+                        {isActive ? "Filtered ✓" : "Filter"}
+                      </a>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function AnalyticsHeader({
   section,
   activeFlow,
+  activeCountry,
+  availableCountries,
   flows,
   availableFlows,
   range,
@@ -780,6 +1016,8 @@ function AnalyticsHeader({
 }: {
   section: "funnel" | "revenue";
   activeFlow: string;
+  activeCountry: string;
+  availableCountries: { code: string; name: string }[];
   flows: ReturnType<typeof getQuizFlows>;
   availableFlows: ReturnType<typeof getQuizFlows>[string][];
   range: FunnelRange | null;
@@ -792,8 +1030,8 @@ function AnalyticsHeader({
   todayKey: string;
   yesterdayKey: string;
 }) {
-  const link = (flow: string, next: "funnel" | "revenue") =>
-    buildNavUrl({ range: range ?? undefined, flow, from, to, section: next });
+  const link = (flow: string, next: "funnel" | "revenue", country = activeCountry) =>
+    buildNavUrl({ range: range ?? undefined, flow, from, to, section: next, country });
   const pill = (active: boolean) =>
     `rounded-lg px-3 py-1.5 text-xs font-bold transition ${active ? "bg-brand text-white font-extrabold shadow-sm" : "bg-surface-2 text-muted hover:text-ink"}`;
 
@@ -824,11 +1062,21 @@ function AnalyticsHeader({
                 {flows[activeFlow]?.name ?? activeFlow}
               </span>
             )}
+            {activeCountry !== "all" && (
+              <span className="rounded-full bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-0.5 text-xs font-bold text-emerald-600 flex items-center gap-1.5">
+                <span>Geo: {activeCountry}</span>
+                <a href={link(activeFlow, section, "all")} className="hover:text-emerald-800" title="Clear country filter">✕</a>
+              </span>
+            )}
           </div>
           <h1 className="mt-2 text-2xl font-black text-ink md:text-3xl">
             {activeFlow === "quiz"
-              ? section === "revenue" ? "Revenue: /quiz Experiment" : "Quiz Funnel: /quiz Experiment"
-              : section === "revenue" ? "Revenue" : "Quiz Funnel & Split Tests"}
+              ? section === "revenue"
+                ? `Revenue: /quiz Experiment${activeCountry !== "all" ? ` (${activeCountry})` : ""}`
+                : `Quiz Funnel: /quiz Experiment${activeCountry !== "all" ? ` (${activeCountry})` : ""}`
+              : section === "revenue"
+              ? `Revenue${activeCountry !== "all" ? ` (${activeCountry})` : ""}`
+              : `Quiz Funnel & Split Tests${activeCountry !== "all" ? ` (${activeCountry})` : ""}`}
           </h1>
           <p className="mt-1 text-xs text-muted max-w-xl">
             {activeFlow === "quiz"
@@ -839,7 +1087,18 @@ function AnalyticsHeader({
           </p>
         </div>
 
-        <ThemeToggle />
+        <div className="flex flex-wrap items-center gap-2 md:justify-end">
+          <CountryPicker
+            activeCountry={activeCountry}
+            activeFlow={activeFlow}
+            section={section}
+            range={range}
+            from={from}
+            to={to}
+            availableCountries={availableCountries}
+          />
+          <ThemeToggle />
+        </div>
       </div>
 
       {/* Traffic Source Segmentation Tabs */}
@@ -914,6 +1173,7 @@ function AnalyticsHeader({
           fromKey={fromKey}
           toKey={toKey}
           activeFlow={activeFlow}
+          activeCountry={activeCountry}
           section={section}
           displayLabel={displayLabel}
           isCustom={isCustom}
@@ -928,7 +1188,7 @@ function AnalyticsHeader({
 export default async function FunnelPage({
   searchParams,
 }: {
-  searchParams: Promise<{ range?: string; error?: string; from?: string; to?: string; flow?: string; section?: string }>;
+  searchParams: Promise<{ range?: string; error?: string; from?: string; to?: string; flow?: string; section?: string; country?: string }>;
 }) {
   const sp = await searchParams;
   if (!(await hasFunnelAccess())) {
@@ -959,14 +1219,25 @@ export default async function FunnelPage({
   const availableFlows = Object.values(flows);
   const activeFlow = sp.flow && (sp.flow === "all" || flows[sp.flow]) ? sp.flow : "all";
 
+  const availableCountries = getAvailableCountries();
+  const activeCountry =
+    sp.country && (sp.country === "all" || availableCountries.some((c) => c.code.toLowerCase() === sp.country?.toLowerCase()))
+      ? sp.country.toUpperCase()
+      : "all";
+  const selectedCountry = activeCountry === "all" ? null : activeCountry;
+
   const dateBounds = resolveDateBounds({ range: sp.range, from: sp.from, to: sp.to });
   const { since, until, range, fromKey, toKey, todayKey, yesterdayKey, displayLabel, isCustom } = dateBounds;
   const section = sp.section === "revenue" ? "revenue" : "funnel";
   const selectedFlowId = activeFlow === "all" ? null : activeFlow;
+  const geoDiagnostics = countryDiagnosticsReport(since, until, selectedFlowId);
+
   const header = (
     <AnalyticsHeader
       section={section}
       activeFlow={activeFlow}
+      activeCountry={activeCountry}
+      availableCountries={availableCountries}
       flows={flows}
       availableFlows={availableFlows}
       range={range}
@@ -982,23 +1253,32 @@ export default async function FunnelPage({
   );
 
   if (section === "revenue") {
-    const revenue = revenueReport(since, until, selectedFlowId);
+    const revenue = revenueReport(since, until, selectedFlowId, selectedCountry);
     return (
       <main className="mx-auto max-w-6xl px-3 sm:px-6 md:px-8 py-6 sm:py-8 space-y-6 sm:space-y-8 overflow-x-hidden">
         {header}
         <RevenueSection report={revenue} />
+        <GeoDiagnosticsSection
+          diagnostics={geoDiagnostics}
+          activeCountry={activeCountry}
+          activeFlow={activeFlow}
+          section={section}
+          range={range}
+          from={sp.from}
+          to={sp.to}
+        />
       </main>
     );
   }
 
-  const comparison = funnelComparisonReport(since, until);
-  const rows = funnelReport(since, until, selectedFlowId);
-  const macro = macroFunnelReport(since, until, selectedFlowId, comparison);
-  const methods = paymentMethodReport(since, until, selectedFlowId);
-  const checkout = checkoutFormReport(since, until, selectedFlowId);
-  const cardReport = cardCheckoutReport(since, until, selectedFlowId);
-  const outcomes = payOutcomeReport(since, until, selectedFlowId);
-  const failures = payFailuresReport(since, until, selectedFlowId);
+  const comparison = funnelComparisonReport(since, until, selectedCountry);
+  const rows = funnelReport(since, until, selectedFlowId, selectedCountry);
+  const macro = macroFunnelReport(since, until, selectedFlowId, comparison, selectedCountry);
+  const methods = paymentMethodReport(since, until, selectedFlowId, selectedCountry);
+  const checkout = checkoutFormReport(since, until, selectedFlowId, selectedCountry);
+  const cardReport = cardCheckoutReport(since, until, selectedFlowId, selectedCountry);
+  const outcomes = payOutcomeReport(since, until, selectedFlowId, selectedCountry);
+  const failures = payFailuresReport(since, until, selectedFlowId, selectedCountry);
 
   // Split steps into quiz questions and post-quiz lead/checkout steps
   const quizEndIndex = rows.findIndex((r) => AFTER_QUIZ_STEPS.includes(r.id));
@@ -1009,7 +1289,12 @@ export default async function FunnelPage({
     {
       label: "Total Visitors",
       value: macro.visitors.toLocaleString(),
-      sub: activeFlow === "all" ? "Across all quiz variants" : flows[activeFlow]?.name ?? "Selected variant",
+      sub:
+        activeCountry !== "all"
+          ? `${activeCountry} traffic (${activeFlow === "all" ? "all variants" : flows[activeFlow]?.name ?? "selected variant"})`
+          : activeFlow === "all"
+          ? "Across all quiz variants"
+          : flows[activeFlow]?.name ?? "Selected variant",
       color: "text-ink",
     },
     {
@@ -1100,6 +1385,17 @@ export default async function FunnelPage({
           <FlowComparisonTable comparison={comparison} activeFlow={activeFlow} />
         </div>
       )}
+
+      {/* Geo Performance Diagnostics */}
+      <GeoDiagnosticsSection
+        diagnostics={geoDiagnostics}
+        activeCountry={activeCountry}
+        activeFlow={activeFlow}
+        section={section}
+        range={range}
+        from={sp.from}
+        to={sp.to}
+      />
 
       {/* Drop-Off Funnel: Quiz Questions first, then Results / Lead Capture / Monetization */}
       <div className="space-y-4">

@@ -9,6 +9,7 @@ type Props = {
   fromKey: string;
   toKey: string;
   activeFlow: string;
+  activeCountry?: string;
   section: "funnel" | "revenue";
   displayLabel: string;
   isCustom: boolean;
@@ -24,9 +25,10 @@ const PRESETS: { id: FunnelRange; label: string }[] = [
   { id: "all", label: "All time" },
 ];
 
-function buildUrl(flow: string, section: "funnel" | "revenue", range?: string, from?: string, to?: string) {
+function buildUrl(flow: string, country?: string, section: "funnel" | "revenue" = "funnel", range?: string, from?: string, to?: string) {
   const p = new URLSearchParams();
   if (flow && flow !== "all") p.set("flow", flow);
+  if (country && country !== "all") p.set("country", country);
   if (section === "revenue") p.set("section", "revenue");
   if (range && range !== "all") p.set("range", range);
   if (from) p.set("from", from);
@@ -40,6 +42,7 @@ export function DateRangeFilter({
   fromKey,
   toKey,
   activeFlow,
+  activeCountry,
   section,
   displayLabel,
   isCustom,
@@ -54,14 +57,14 @@ export function DateRangeFilter({
   function handleQuickSet(from: string, to: string) {
     setFromInput(from);
     setToInput(to);
-    router.push(buildUrl(activeFlow, section, undefined, from, to));
+    router.push(buildUrl(activeFlow, activeCountry, section, undefined, from, to));
   }
 
   function handleCustomSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!fromInput || !toInput) return;
     const [start, end] = fromInput <= toInput ? [fromInput, toInput] : [toInput, fromInput];
-    router.push(buildUrl(activeFlow, section, undefined, start, end));
+    router.push(buildUrl(activeFlow, activeCountry, section, undefined, start, end));
   }
 
   return (
@@ -74,11 +77,11 @@ export function DateRangeFilter({
             return (
               <a
                 key={p.id}
-                href={buildUrl(activeFlow, section, p.id)}
+                href={buildUrl(activeFlow, activeCountry, section, p.id)}
                 onClick={(e) => {
                   e.preventDefault();
                   setShowCustom(false);
-                  router.push(buildUrl(activeFlow, section, p.id));
+                  router.push(buildUrl(activeFlow, activeCountry, section, p.id));
                 }}
                 className={`rounded-xl px-3 py-1.5 font-bold transition-all ${
                   isActive

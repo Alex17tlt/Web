@@ -1,0 +1,66 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+
+type Props = {
+  activeCountry: string;
+  activeFlow: string;
+  section: "funnel" | "revenue";
+  range?: string | null;
+  from?: string;
+  to?: string;
+  availableCountries: { code: string; name: string }[];
+};
+
+export function CountryPicker({
+  activeCountry,
+  activeFlow,
+  section,
+  range,
+  from,
+  to,
+  availableCountries,
+}: Props) {
+  const router = useRouter();
+
+  function handleChange(country: string) {
+    const p = new URLSearchParams();
+    if (activeFlow && activeFlow !== "all") p.set("flow", activeFlow);
+    if (country && country !== "all") p.set("country", country);
+    if (section === "revenue") p.set("section", "revenue");
+    if (range && range !== "all") p.set("range", range);
+    if (from) p.set("from", from);
+    if (to) p.set("to", to);
+    const q = p.toString();
+    router.push(q ? `/funnel?${q}` : "/funnel");
+  }
+
+  return (
+    <div className="flex items-center gap-1.5 text-xs">
+      <span className="font-bold uppercase tracking-wider text-muted mr-1">Geo:</span>
+      <select
+        aria-label="Filter by country"
+        value={activeCountry}
+        onChange={(e) => handleChange(e.target.value)}
+        className="rounded-lg border border-line bg-surface-2 px-2.5 py-1.5 text-xs font-bold text-ink shadow-xs transition hover:bg-surface-3 focus:border-brand focus:outline-none cursor-pointer"
+      >
+        <option value="all">🌍 All Countries</option>
+        {availableCountries.map((c) => (
+          <option key={c.code} value={c.code}>
+            {c.code} — {c.name}
+          </option>
+        ))}
+      </select>
+      {activeCountry !== "all" && (
+        <button
+          type="button"
+          onClick={() => handleChange("all")}
+          className="rounded-lg bg-surface-2 px-2 py-1 text-xs text-muted hover:text-ink hover:bg-surface-3 transition"
+          title="Clear country filter"
+        >
+          ✕
+        </button>
+      )}
+    </div>
+  );
+}

@@ -17,6 +17,20 @@ function addFunnelColumns(sqlite: Database.Database) {
   if (!cols.some((col) => col.name === "flow")) {
     sqlite.exec("ALTER TABLE funnel_events ADD COLUMN flow text NOT NULL DEFAULT 'default'");
   }
+  if (!cols.some((col) => col.name === "country")) {
+    sqlite.exec("ALTER TABLE funnel_events ADD COLUMN country text");
+    try {
+      sqlite.exec(`
+        UPDATE funnel_events
+        SET country = (
+          SELECT country FROM checkouts
+          WHERE checkouts.funnel_session_id = funnel_events.session_id AND checkouts.country IS NOT NULL
+          LIMIT 1
+        )
+        WHERE country IS NULL
+      `);
+    } catch {}
+  }
 }
 
 function open() {

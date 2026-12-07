@@ -136,6 +136,7 @@ export const funnelEvents = sqliteTable(
     sessionId: text("session_id").notNull(),
     step: text("step").notNull(),
     flow: text("flow").notNull().default("default"),
+    country: text("country"), // ISO country from the CDN; null if unknown
     /** Seconds on the checkout form for `checkout_time`. Null on every other step. */
     value: integer("value"),
     createdAt: createdAt(),
@@ -143,6 +144,7 @@ export const funnelEvents = sqliteTable(
   (t) => [
     uniqueIndex("funnel_events_session_step_idx").on(t.sessionId, t.step),
     index("funnel_events_flow_step_idx").on(t.flow, t.step),
+    index("funnel_events_country_step_idx").on(t.country, t.step),
   ],
 );
 
