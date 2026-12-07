@@ -1,0 +1,551 @@
+{
+  "intl": "it-IT",
+  "chrome": {
+    "back": "Indietro",
+    "skip": "Vai all'email",
+    "qCounter": "Domanda {n} di {total}",
+    "pick": "Scegli la risposta:",
+    "cardDeclined": "La tua carta è stata rifiutata.",
+    "payFailedTitle": "Attenzione!",
+    "payFailed": "Il tuo metodo di pagamento non è andato a buon fine; prova un altro metodo di pagamento o un'altra carta",
+    "payLowBalance": "La tua carta non ha fondi sufficienti; prova un'altra carta o un altro metodo di pagamento",
+    "close": "Chiudi",
+    "continueNoPay": "Continua senza pagamento",
+    "email": "Email",
+    "cardForm": "Modulo carta",
+    "login": "Accedi"
+  },
+  "half": {
+    "title": "Sei a <em>metà</em>!",
+    "sub": "Hai risposto a {nb} domande su {total}. Le prossime {na} riguardano logica, numeri e forme.",
+    "tips": [
+      "Rispondi d'istinto. Il primo pensiero spesso è quello giusto",
+      "Non c'è un limite di tempo, ma la velocità conta nel punteggio",
+      "Il rapporto completo è pronto subito dopo il test"
+    ],
+    "btn": "Continua"
+  },
+  "email": {
+    "title": "Dove dovremmo inviare il tuo <em>Certificato del QI</em>?",
+    "sub": "Inserisci la tua email per sbloccare l'analisi completa del tuo QI e il tuo profilo cognitivo personale.",
+    "privacy": "Rispettiamo la tua privacy e non condividiamo mai la tua email. Leggi la <a href=\"{privacy}\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--p)\">Informativa sulla privacy</a>.",
+    "btn": "Vedi i miei risultati"
+  },
+  "loader": {
+    "title": "Analisi delle tue <em>risposte</em>",
+    "sub": "Confrontiamo i tuoi risultati con migliaia di partecipanti",
+    "steps": [
+      "Controllo delle risposte",
+      "Calcolo del tuo punteggio QI",
+      "Creazione del tuo piano di allenamento"
+    ],
+    "tips": [
+      "Il tuo punteggio QI con un'analisi dettagliata",
+      "Punti di forza in 4 aree cognitive",
+      "Un piano personale per allenarti ogni giorno"
+    ]
+  },
+  "screens": {
+    "mword": {
+      "title": "Ricorda questa <em>parola</em>",
+      "sub": "Ti servirà più avanti"
+    },
+    "mnum1": {
+      "title": "Ricorda i <em>numeri</em>",
+      "sub": "Te li chiederemo nella schermata successiva"
+    },
+    "lk1": {
+      "title": "Ho una buona memoria per i simboli e il loro ordine"
+    },
+    "mnum2": {
+      "title": "Ricorda i <em>numeri</em>",
+      "sub": "Te li chiederemo nella schermata successiva"
+    },
+    "lk2": {
+      "title": "Abbino e riconosco le forme con facilità"
+    },
+    "mshp": {
+      "title": "Ricorda le <em>forme</em> e il loro ordine",
+      "sub": "Te li chiederemo nella schermata successiva"
+    },
+    "form": {
+      "title": "Il tuo modo di pensare <em>sta prendendo forma</em>",
+      "text": "Ogni risposta affina il tuo ritratto cognitivo: come pensi, ricordi e gestisci la pressione. Ancora poche e l'analisi sarà pronta."
+    },
+    "mnum3": {
+      "title": "Ricorda i <em>numeri</em>",
+      "sub": "Te li chiederemo nella schermata successiva"
+    },
+    "almost": {
+      "title": "Ci sei <em>quasi!</em>",
+      "text": "{pc}% completato. Ancora poche risposte e il tuo profilo QI completo è pronto."
+    },
+    "lk3": {
+      "title": "Non serve essere un genio nato. È la pratica costante che sviluppa davvero la mente"
+    },
+    "lk4": {
+      "title": "Confronto spesso le mie prestazioni con quelle di chi mi sta intorno"
+    },
+    "edu": {
+      "title": "Qual è il tuo livello di <em>istruzione</em>?",
+      "sub": "Lo usiamo per confrontarti con persone come te",
+      "opts": [
+        "Scuola secondaria iniziata",
+        "Diploma",
+        "Istituto tecnico o università",
+        "Laurea",
+        "Laurea magistrale o dottorato"
+      ]
+    },
+    "confirm": {
+      "title": "Confermi le tue <em>risposte?</em>",
+      "text": "Da qui in poi non potrai più cambiare le risposte.",
+      "btn": "Conferma e continua"
+    }
+  },
+  "questions": {
+    "q01": {
+      "title": "Quale quadrato è <em>più scuro</em>?",
+      "sub": "Osserva bene prima di rispondere",
+      "options": {
+        "a": "Sinistra",
+        "b": "Destra",
+        "c": "Uguale"
+      }
+    },
+    "q02": {
+      "title": "Quanti <em>triangoli</em> trovi?",
+      "sub": "Conta i triangoli di ogni dimensione"
+    },
+    "q03": {
+      "title": "Leggi <em>con attenzione</em>",
+      "sub": "Sophia ha 12 palloncini. Volano via tutti tranne 5. Quanti ne restano?"
+    },
+    "q04": {
+      "title": "Quale <em>numero</em> è nascosto?",
+      "sub": "Concentrati sui punti di un altro colore"
+    },
+    "q05": {
+      "title": "Cosa viene <em>dopo</em>?",
+      "sub": "Trova la regola della sequenza"
+    },
+    "q06": {
+      "title": "Qual era l'<em>ultima cifra</em>?",
+      "sub": "A memoria"
+    },
+    "q07": {
+      "title": "Scegli il <em>frammento</em> mancante",
+      "sub": "Guarda l'immagine nel suo insieme"
+    },
+    "q08": {
+      "title": "Scegli il <em>pezzo</em> mancante",
+      "sub": "Guarda le righe e le colonne"
+    },
+    "q09": {
+      "title": "Completa lo <em>schema</em>",
+      "sub": "Quale forma sostituisce il punto interrogativo?"
+    },
+    "q10": {
+      "title": "Quale elemento <em>non c'entra</em>?",
+      "sub": "Guarda tutte le immagini",
+      "options": {
+        "a": "Galassia",
+        "b": "Asteroide",
+        "c": "Stella",
+        "d": "Luna",
+        "e": "Cometa",
+        "f": "Sottomarino"
+      }
+    },
+    "q11": {
+      "title": "Trova il <em>numero mancante</em>",
+      "sub": "Guarda il passo tra i numeri"
+    },
+    "q12": {
+      "title": "Vedi il <em>numero</em>?",
+      "sub": "Prenditi il tempo che ti serve"
+    },
+    "q13": {
+      "title": "Quante <em>forme</em> vedi?",
+      "sub": "Conta ogni cerchio, triangolo e quadrato"
+    },
+    "q14": {
+      "title": "Qual era la <em>4ª cifra</em>?",
+      "sub": "A memoria"
+    },
+    "q15": {
+      "title": "Quale lettera viene <em>dopo</em>?",
+      "sub": "Guarda gli intervalli tra le lettere"
+    },
+    "q16": {
+      "title": "Quanti <em>triangoli viola</em>?",
+      "sub": "Conta solo i triangoli viola"
+    },
+    "q17": {
+      "title": "Quante <em>facce</em> ha un cubo?",
+      "sub": "Immaginalo"
+    },
+    "q18": {
+      "title": "Scegli il <em>pezzo</em> mancante",
+      "sub": "Guarda le righe e le colonne"
+    },
+    "q19": {
+      "title": "Vedi il <em>numero giusto</em>?",
+      "sub": "Questa è un po' più difficile"
+    },
+    "q20": {
+      "title": "Trova il <em>numero mancante</em>",
+      "sub": "Ogni riga segue la stessa regola"
+    },
+    "q21": {
+      "title": "Quale forma era la <em>3ª</em>?",
+      "sub": "A memoria"
+    },
+    "q22": {
+      "title": "Individua le <em>lettere</em> nascoste",
+      "sub": "3 lettere, da sinistra a destra"
+    },
+    "q23": {
+      "title": "Ragiona <em>bene</em>",
+      "sub": "Superi chi è al 3° posto. In che posto sei adesso?",
+      "options": {
+        "a": "1°",
+        "b": "2°",
+        "c": "3°",
+        "d": "4°"
+      }
+    },
+    "q24": {
+      "title": "Cosa viene <em>dopo</em>?",
+      "sub": "Ogni numero dipende dai due precedenti"
+    },
+    "q25": {
+      "title": "Quante <em>cifre</em> vedi?",
+      "sub": "Conta solo i numeri"
+    },
+    "q26": {
+      "title": "Trova la <em>figura mancante</em>",
+      "sub": "Ogni riga e ogni colonna ha ogni forma e ogni colore una sola volta"
+    },
+    "q27": {
+      "title": "Cosa va nello <em>spazio vuoto</em>?",
+      "sub": "Trova la regola"
+    },
+    "q28": {
+      "title": "Qual era la <em>2ª cifra</em>?",
+      "sub": "A memoria"
+    },
+    "q29": {
+      "title": "Completa lo <em>schema</em>",
+      "sub": "Quale pezzo riempie il vuoto?"
+    },
+    "q30": {
+      "title": "Completa lo <em>schema</em>",
+      "sub": "Ogni riga segue la stessa regola"
+    },
+    "q31": {
+      "title": "Cosa viene <em>dopo</em>?",
+      "sub": "Osserva come cambia l'intervallo"
+    },
+    "q32": {
+      "title": "Trova il <em>numero nascosto</em>",
+      "sub": "Guarda bene"
+    },
+    "q33": {
+      "title": "Quale <em>parola</em> ti abbiamo chiesto di ricordare?",
+      "sub": "A memoria"
+    },
+    "q34": {
+      "title": "Qual è l'<em>angolo</em>?",
+      "sub": "Tra le lancette dell'orologio alle 3:00"
+    }
+  },
+  "loaderQ": {
+    "y": "Sì",
+    "n": "No",
+    "q": [
+      {
+        "chip": "Per affinare il tuo piano",
+        "q": "Di solito finisci quello che inizi?",
+        "hint": "La tua risposta ci aiuta a impostare il ritmo giusto per il tuo allenamento"
+      },
+      {
+        "chip": "Ci sei quasi",
+        "q": "Noti spesso dettagli che agli altri sfuggono?",
+        "hint": "Questo ci aiuta a personalizzare il tuo rapporto"
+      }
+    ]
+  },
+  "ui2": {
+    "memChip": "Compito di memoria",
+    "ready": "Sono pronto",
+    "agree": "Quanto sei d'accordo?",
+    "lo": "Per niente",
+    "hi": "Completamente d'accordo",
+    "cont": "Continua"
+  },
+  "ct": {
+    "teaserH": "Il tuo risultato è <em>pronto</em>",
+    "teaserS": "Abbiamo analizzato le tue {n} risposte. Il tuo punteggio QI e il profilo cognitivo completo ti aspettano.",
+    "teaserDom": [
+      "Ragionamento",
+      "Memoria",
+      "Attenzione",
+      "Velocità",
+      "Flessibilità"
+    ],
+    "teaserBtn": "Vedi il mio risultato",
+    "locked": "Bloccato",
+    "emailL": "Email per i tuoi risultati",
+    "emailPh": "your@email.com",
+    "consent": "Accetto una prova a {tp} che si rinnova a {mp}/mese fino alla disdetta.",
+    "links": "Leggi i <a href=\"/terms-of-use\" target=\"_blank\" rel=\"noopener\">Termini di utilizzo</a>, l'<a href=\"/privacy-policy\" target=\"_blank\" rel=\"noopener\">Informativa sulla privacy</a> e la <a href=\"/refund-policy\" target=\"_blank\" rel=\"noopener\">Politica di rimborso</a>.",
+    "submit": "Continua al pagamento",
+    "wait": "Attendi",
+    "retry": "Riprova",
+    "badEmail": "Inserisci un'email valida",
+    "needConsent": "Seleziona la casella per accettare le condizioni",
+    "apiErr": "Qualcosa è andato storto. Riprova.",
+    "noAttempt": "Completa prima il test.",
+    "secureNext": "Completerai il pagamento su una pagina sicura",
+    "mock": "Modalità test: nessun pagamento reale",
+    "saveErr": "Non siamo riusciti a salvare le risposte. Controlla la connessione e riprova.",
+    "saving": "Salvataggio delle risposte",
+    "doneH": "Pagamento completato <em>(modalità test)</em>",
+    "doneS": "Nella modalità reale, la pagina di pagamento porta direttamente alla piattaforma IQBrisk.",
+    "half": "Hai risposto a ${nb} domande su ${QUIZ.length}. Le prossime ${na} riguardano logica, numeri e forme."
+  },
+  "offer": {
+    "h1": "Il tuo risultato QI è <em>pronto!</em>",
+    "calc": "Calcolato dalle tue <b>{n}</b> risposte",
+    "avg": "Media",
+    "you": "Tu",
+    "gen": "Genio",
+    "promo": "Codice <b>{code}</b> applicato: {pct}% di sconto",
+    "left": "Riservato per",
+    "trial": "Prova di {d} giorni",
+    "due": "Totale da pagare oggi",
+    "save": "Risparmia il {pct}%",
+    "cta": "Mostra il mio QI",
+    "saved": "Il tuo risultato è salvato su <b>{email}</b>",
+    "savedNo": "Il tuo risultato è salvato sulla tua email",
+    "trust": [
+      "Pagamento sicuro",
+      "Disdici quando vuoi",
+      "Assistenza cordiale"
+    ],
+    "payH": "Scegli un metodo di pagamento",
+    "methods": [
+      "Apple Pay",
+      "Google Pay",
+      "Carta di credito o debito"
+    ],
+    "mb": [
+      "Pagamento rapido con un tocco",
+      "I dati della carta sono protetti con la crittografia"
+    ],
+    "btn": [
+      "Continua con Apple Pay",
+      "Continua con Google Pay",
+      "Continua con la carta"
+    ],
+    "payph": "Il fornitore di pagamento (Stripe, Paddle, Solidgate) si collega qui",
+    "getH": "Cosa ottieni",
+    "get": [
+      "Guarda i risultati dettagliati e dove ti collochi tra tutti i partecipanti",
+      "Scopri dove brilli: logica, velocità o memoria",
+      "Scopri cosa distingue il tuo modo di pensare",
+      "Sblocca consigli pratici per affinare le tue capacità cognitive"
+    ],
+    "planH": "Il tuo <em>piano di 4 settimane</em> personale",
+    "planSub": "Costruito sui tuoi obiettivi e {t} al giorno",
+    "weeks": [
+      "Oggi",
+      "Settimana 1",
+      "Settimana 2",
+      "Settimana 3",
+      "Settimana 4"
+    ],
+    "illus": "Proiezione illustrativa con allenamento quotidiano",
+    "defGoal": "Pensare più in fretta",
+    "defTime": "10 minuti",
+    "daily": "Allenamenti quotidiani di {t} con giochi e rompicapi",
+    "terms": "Toccando il pulsante e completando l'acquisto, accetti un abbonamento a pagamento con rinnovo automatico. Oggi ti verranno addebitati {tp} per una prova di {d} giorni. Poi l'abbonamento si rinnova da solo a {mp}/mese fino alla disdetta. Puoi disdire quando vuoi nelle impostazioni dell'account. Assistenza: {sup}",
+    "links": [
+      "Termini di utilizzo",
+      "Informativa sulla privacy",
+      "Condizioni di abbonamento",
+      "Politica di rimborso"
+    ],
+    "cmpH": "Come ti confronti",
+    "scale": "Scala QI",
+    "names": [
+      "Sotto la media",
+      "Media",
+      "Tu",
+      "Acuto",
+      "Genio"
+    ],
+    "legend": "% = quota di persone con un punteggio più basso",
+    "exp": "Il tuo sconto scade tra",
+    "off": "{pct}% DI SCONTO",
+    "lbl": [
+      "IQ 132",
+      "Tu",
+      "IQ 160"
+    ],
+    "profH": "Il tuo profilo QI",
+    "prof1": "La tua area più forte è <b>{cat}</b> con il <b>{p}%</b>. La tua area <b>{cat2}</b> può nascondere un vantaggio.",
+    "prof2": "Il profilo cognitivo completo mostra come i tuoi punti di forza lavorano insieme. Sbloccalo per vedere l'analisi intera.",
+    "lbl5": [
+      "Da Vinci",
+      "Marie Curie",
+      "Tu",
+      "Einstein",
+      "Tesla"
+    ],
+    "prof1b": "Abbiamo analizzato 5 aree del tuo pensiero. Il tuo punto di forza è <b>{cat}</b>.",
+    "prof2b": "Sblocca il rapporto completo per vedere il punteggio esatto in ogni area.",
+    "top": "Punto di forza principale",
+    "lockt": "Punteggio nascosto",
+    "getnow": "Ottieni ora",
+    "discH": "Scopri il tuo <em>QI</em>",
+    "discS": "Sblocca il tuo profilo cognitivo completo.",
+    "pills": [
+      "Memoria",
+      "Numeri",
+      "Visivo",
+      "Logica"
+    ],
+    "pmA": [
+      "Pagamenti semplici e privati con Face ID o Touch ID",
+      "Tiene al sicuro i dati finanziari con la crittografia end-to-end",
+      "Protetto dal numero di conto del dispositivo univoco di Apple Pay"
+    ],
+    "pmG": [
+      "Pagamento rapido con le carte salvate nel tuo account Google",
+      "Il numero della carta non ci viene mai comunicato",
+      "Protetto dalla sicurezza di Google"
+    ],
+    "cont": "Continua con",
+    "ssl": "I dati di pagamento sono protetti con crittografia SSL/TLS",
+    "cardBtn": "Paga con carta",
+    "cardNote": "Il modulo carta sicuro del fornitore di pagamento si apre qui",
+    "cardL": "Carta di credito o debito",
+    "revH": "Cosa dicono i nostri utenti",
+    "revs": [
+      {
+        "t": "Più di un numero",
+        "x": "L'analisi mi ha aiutato a capire i risultati oltre un singolo punteggio QI.",
+        "n": "<b>Emily Carter</b>"
+      },
+      {
+        "t": "Chiaro e facile da seguire",
+        "x": "Mi è piaciuto che i risultati fossero spiegati in modo semplice, tutto in un unico profilo visivo.",
+        "n": "<b>James Wilson</b>"
+      },
+      {
+        "t": "Una prospettiva interessante",
+        "x": "Sono arrivato per il punteggio QI e sono rimasto per esplorare i diversi modi in cui penso.",
+        "n": "<b>Sophie Bennett</b>"
+      }
+    ],
+    "revNote": "Recensioni di esempio: sostituirle con opinioni reali prima del lancio",
+    "faqH": "Domande frequenti",
+    "faq": [
+      [
+        "Perché questo test QI è diverso dagli altri online?",
+        "Mescola memoria, logica, numeri e compiti visivi in una sessione breve, e il rapporto scompone il risultato per area invece di un solo numero."
+      ],
+      [
+        "Questo test QI dà risultati accurati?",
+        "Ottieni una stima solida in base alle risposte. Come ogni test online, non è una valutazione clinica, ma è un buon modo per vedere punti di forza e punti deboli."
+      ],
+      [
+        "I miei risultati restano privati?",
+        "Sì. I risultati sono personali e non vengono mostrati a nessun altro. I dettagli sono nell'informativa sulla privacy."
+      ],
+      [
+        "Posso rifare il test più avanti?",
+        "Sì. Puoi rifarlo quando vuoi e confrontare come cambia il risultato."
+      ],
+      [
+        "Cosa trovo nel rapporto QI?",
+        "Il punteggio QI, un'analisi di memoria, logica, numeri e percezione visiva, e consigli su dove puoi migliorare di più."
+      ],
+      [
+        "Mi aiuterà ad affinare la mente?",
+        "Sì. Il piano include brevi esercizi quotidiani sulle aree in cui puoi crescere di più."
+      ]
+    ],
+    "up": {
+      "h": "Brain Boost Pack",
+      "s": "Pensa più in fretta, ricorda di più.",
+      "b": [
+        "Memory Mastery: guida di 66 pagine",
+        "30 giorni di allenamenti per la mente da 10 minuti",
+        "Prezzo unico: {price}"
+      ],
+      "btn": "Continua",
+      "note": "Tocca Continua per l'accesso immediato. È un pagamento unico, non un abbonamento.",
+      "cards": [
+        "Memory Mastery",
+        "Allenamenti quotidiani",
+        "Esercizi di logica",
+        "Lettura veloce",
+        "Libro di rompicapi",
+        "Piano di concentrazione"
+      ]
+    },
+    "termsLinks": "Consulta i <a href=\"{t}\" target=\"_blank\" rel=\"noopener\">Termini di utilizzo</a>, le <a href=\"{t}\" target=\"_blank\" rel=\"noopener\">Condizioni di abbonamento</a> e la <a href=\"{r}\" target=\"_blank\" rel=\"noopener\">Politica di rimborso</a>.",
+    "edit": "Cambia email",
+    "bad": "Inserisci un'email valida",
+    "applyBtn": "Paga con Apple Pay",
+    "saveBtn": "Salva",
+    "disc2": "Continuando confermo di aver letto e di accettare i <a href=\"{t}\" target=\"_blank\" rel=\"noopener\">Termini di utilizzo</a>, le <a href=\"{t}\" target=\"_blank\" rel=\"noopener\">Condizioni di fatturazione</a> e la <a href=\"{r}\" target=\"_blank\" rel=\"noopener\">Politica di rimborso</a>. Inizia la prova di {d} giorni a {tp}. Poi ti verranno addebitati {mp} ogni mese a partire dal {date} fino alla disdetta. Completando l'acquisto, acconsenti a conservare in modo sicuro i dati di pagamento per gli addebiti futuri. Nessun rimborso per periodi parziali. Puoi disdire l'abbonamento quando vuoi dalle impostazioni dell'account o scrivendo a <a href=\"mailto:{sup}\">{sup}</a>.",
+    "cn": "Numero della carta",
+    "ce": "MM / YY",
+    "cc": "CVC",
+    "cardPay": "Paga {tp}",
+    "locale": "it-IT",
+    "up2": {
+      "chip": "Offerta unica",
+      "was": "Prezzo normale",
+      "now": "Oggi",
+      "save": "Risparmia il {pct}%",
+      "no": "No, grazie",
+      "ico": [
+        "book",
+        "cal",
+        "tag"
+      ]
+    },
+    "coH": "Il tuo rapporto QI è a <em>un passo</em>",
+    "secure": "Pagamento sicuro",
+    "item": "Test QI",
+    "discL": "{pct}% di sconto iniziale",
+    "saveL": "Hai appena risparmiato {amt} ({pct}% di sconto)",
+    "emailL": "Email:",
+    "payWith": "Paga con",
+    "orL": "o",
+    "payCard": "Paga con carta",
+    "reserved": "Il tuo sconto è riservato per",
+    "min": "min",
+    "close": "Chiudi",
+    "payWord": "",
+    "revealIntro": "Le tue risposte riflettono una forte attitudine cognitiva. Nel percentile superiore, i tuoi punti di forza in <b>{l}</b> e <b>{p}</b> sono eccezionali.",
+    "revealSuperior": "Superiore (Top 9%)",
+    "revealDesc": "Individui rapidamente simmetrie nascoste, regole strutturali e correlazioni non verbali.",
+    "guarH": "Garanzia 30 giorni 100% senza rischi",
+    "guarP": "Siamo certi dell'accuratezza della tua analisi del QI. Se non sei completamente soddisfatto, contattaci entro 30 giorni per un rimborso completo senza domande.",
+    "pressH": "Standard e norme di valutazione",
+    "tickerU": "certificato sbloccato"
+  },
+  "cats": {
+    "vis": "Percezione visiva",
+    "pat": "Riconoscimento di schemi",
+    "log": "Ragionamento logico",
+    "num": "Abilità numerica",
+    "mem": "Memoria di lavoro"
+  }
+}

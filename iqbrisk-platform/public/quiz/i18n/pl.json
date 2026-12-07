@@ -1,0 +1,551 @@
+{
+  "intl": "pl-PL",
+  "chrome": {
+    "back": "Wstecz",
+    "skip": "Pomiń do e-maila",
+    "qCounter": "Pytanie {n} z {total}",
+    "pick": "Wybierz odpowiedź:",
+    "cardDeclined": "Twoja karta została odrzucona.",
+    "payFailedTitle": "Uwaga!",
+    "payFailed": "Twoja metoda płatności nie powiodła się; spróbuj innej metody płatności lub innej karty",
+    "payLowBalance": "Twoja karta nie ma wystarczających środków; spróbuj innej karty lub innej metody płatności",
+    "close": "Zamknij",
+    "continueNoPay": "Kontynuuj bez płatności",
+    "email": "E-mail",
+    "cardForm": "Formularz karty",
+    "login": "Zaloguj się"
+  },
+  "half": {
+    "title": "Jesteś w <em>połowie</em> drogi!",
+    "sub": "Odpowiedziałeś na {nb} z {total} pytań. Kolejne {na} skupiają się na logice, liczbach i kształtach.",
+    "tips": [
+      "Odpowiadaj instynktownie. Pierwsza myśl jest często właściwa",
+      "Nie ma limitu czasu, ale szybkość wpływa na Twój wynik",
+      "Twój pełny raport będzie gotowy zaraz po teście"
+    ],
+    "btn": "Kontynuuj"
+  },
+  "email": {
+    "title": "Gdzie powinniśmy wysłać Twój <em>Certyfikat IQ</em>?",
+    "sub": "Podaj swój e-mail, aby odblokować pełną analizę IQ i osobisty profil poznawczy.",
+    "privacy": "Szanujemy Twoją prywatność i nigdy nie udostępniamy Twojego e-maila. Zobacz naszą <a href=\"{privacy}\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--p)\">Politykę prywatności</a>.",
+    "btn": "Zobacz moje wyniki"
+  },
+  "loader": {
+    "title": "Analizowanie Twoich <em>odpowiedzi</em>",
+    "sub": "Porównywanie Twoich wyników z tysiącami innych osób",
+    "steps": [
+      "Sprawdzanie odpowiedzi",
+      "Obliczanie Twojego wyniku IQ",
+      "Tworzenie Twojego planu treningowego"
+    ],
+    "tips": [
+      "Twój wynik IQ ze szczegółowym zestawieniem",
+      "Mocne strony w 4 obszarach poznawczych",
+      "Osobisty plan codziennego treningu"
+    ]
+  },
+  "screens": {
+    "mword": {
+      "title": "Zapamiętaj to <em>słowo</em>",
+      "sub": "Będzie Ci potrzebne później"
+    },
+    "mnum1": {
+      "title": "Zapamiętaj <em>liczby</em>",
+      "sub": "Zostaniesz o nie zapytany na następnym ekranie"
+    },
+    "lk1": {
+      "title": "Mam dobrą pamięć do symboli i ich kolejności"
+    },
+    "mnum2": {
+      "title": "Zapamiętaj <em>liczby</em>",
+      "sub": "Zostaniesz o nie zapytany na następnym ekranie"
+    },
+    "lk2": {
+      "title": "Łatwo dopasowuję i rozpoznaję kształty"
+    },
+    "mshp": {
+      "title": "Zapamiętaj <em>kształty</em> i ich kolejność",
+      "sub": "Zostaniesz o nie zapytany na następnym ekranie"
+    },
+    "form": {
+      "title": "Twój wzorzec myślenia <em>nabiera kształtów</em>",
+      "text": "Każda odpowiedź doprecyzowuje Twój portret poznawczy: jak myślisz, zapamiętujesz i radzisz sobie pod presją. Jeszcze tylko kilka pytań i analiza będzie gotowa."
+    },
+    "mnum3": {
+      "title": "Zapamiętaj <em>liczby</em>",
+      "sub": "Zostaniesz o nie zapytany na następnym ekranie"
+    },
+    "almost": {
+      "title": "Już prawie <em>gotowe!</em>",
+      "text": "Ukończono {pc}%. Jeszcze kilka odpowiedzi i Twój pełny profil IQ będzie gotowy."
+    },
+    "lk3": {
+      "title": "Nie musisz być geniuszem. Systematyczna praktyka naprawdę rozwija umysł"
+    },
+    "lk4": {
+      "title": "Często porównuję swoje wyniki z innymi"
+    },
+    "edu": {
+      "title": "Jaki jest Twój poziom <em>wykształcenia</em>?",
+      "sub": "Używamy tego, aby porównać Cię z osobami o podobnym profilu",
+      "opts": [
+        "Niepełne średnie",
+        "Średnie",
+        "Policealne lub zawodowe",
+        "Licencjat",
+        "Magister lub doktor"
+      ]
+    },
+    "confirm": {
+      "title": "Potwierdzasz swoje <em>odpowiedzi?</em>",
+      "text": "Po tym kroku nie będzie można zmienić odpowiedzi.",
+      "btn": "Potwierdź i kontynuuj"
+    }
+  },
+  "questions": {
+    "q01": {
+      "title": "Który kwadrat jest <em>ciemniejszy</em>?",
+      "sub": "Przyjrzyj się uważnie przed udzieleniem odpowiedzi",
+      "options": {
+        "a": "Lewy",
+        "b": "Prawy",
+        "c": "Taki sam"
+      }
+    },
+    "q02": {
+      "title": "Ile <em>trójkątów</em> widzisz?",
+      "sub": "Policz trójkąty każdej wielkości"
+    },
+    "q03": {
+      "title": "Czytaj <em>uważnie</em>",
+      "sub": "Zofia ma 12 balonów. Wszystkie oprócz 5 odleciały. Ile balonów zostało?"
+    },
+    "q04": {
+      "title": "Jaka <em>liczba</em> jest ukryta?",
+      "sub": "Skup się na kropkach w innym kolorze"
+    },
+    "q05": {
+      "title": "Co jest <em>następne</em>?",
+      "sub": "Znajdź regułę rządzącą sekwencją"
+    },
+    "q06": {
+      "title": "Jaka była <em>ostatnia cyfra</em>?",
+      "sub": "Z pamięci"
+    },
+    "q07": {
+      "title": "Wybierz brakujący <em>fragment</em>",
+      "sub": "Spójrz na obrazek jako całość"
+    },
+    "q08": {
+      "title": "Wybierz brakujący <em>element</em>",
+      "sub": "Przyjrzyj się wierszom i kolumnom"
+    },
+    "q09": {
+      "title": "Uzupełnij <em>wzór</em>",
+      "sub": "Który kształt zastępuje znak zapytania?"
+    },
+    "q10": {
+      "title": "Który element <em>nie pasuje</em>?",
+      "sub": "Przyjrzyj się wszystkim obrazkom",
+      "options": {
+        "a": "Galaktyka",
+        "b": "Asteroida",
+        "c": "Gwiazda",
+        "d": "Księżyc",
+        "e": "Kometa",
+        "f": "Łódź podwodna"
+      }
+    },
+    "q11": {
+      "title": "Znajdź <em>brakującą liczbę</em>",
+      "sub": "Spójrz na różnicę między liczbami"
+    },
+    "q12": {
+      "title": "Widzisz tę <em>liczbę</em>?",
+      "sub": "Nie spiesz się"
+    },
+    "q13": {
+      "title": "Ile <em>kształtów</em> widzisz?",
+      "sub": "Policz każde koło, trójkąt i kwadrat"
+    },
+    "q14": {
+      "title": "Jaka była <em>4. cyfra</em>?",
+      "sub": "Z pamięci"
+    },
+    "q15": {
+      "title": "Która litera jest <em>następna</em>?",
+      "sub": "Spójrz na odstępy między literami"
+    },
+    "q16": {
+      "title": "Ile jest <em>fioletowych trójkątów</em>?",
+      "sub": "Policz tylko fioletowe trójkąty"
+    },
+    "q17": {
+      "title": "Ile <em>ścian</em> ma sześcian?",
+      "sub": "Wyobraź to sobie"
+    },
+    "q18": {
+      "title": "Wybierz brakujący <em>element</em>",
+      "sub": "Spójrz na wiersze i kolumny"
+    },
+    "q19": {
+      "title": "Widzisz <em>właściwą liczbę</em>?",
+      "sub": "To zadanie jest nieco trudniejsze"
+    },
+    "q20": {
+      "title": "Znajdź <em>brakującą liczbę</em>",
+      "sub": "Każdy wiersz podlega tej samej zasadzie"
+    },
+    "q21": {
+      "title": "Który kształt był <em>trzeci</em>?",
+      "sub": "Z pamięci"
+    },
+    "q22": {
+      "title": "Znajdź ukryte <em>litery</em>",
+      "sub": "3 litery, od lewej do prawej"
+    },
+    "q23": {
+      "title": "Przemyśl to <em>dokładnie</em>",
+      "sub": "Wyprzedzasz biegacza na 3. miejscu. Na którym miejscu jesteś teraz?",
+      "options": {
+        "a": "1.",
+        "b": "2.",
+        "c": "3.",
+        "d": "4."
+      }
+    },
+    "q24": {
+      "title": "Co jest <em>następne</em>?",
+      "sub": "Każda liczba zależy od dwóch poprzednich"
+    },
+    "q25": {
+      "title": "Ile <em>cyfr</em> widzisz?",
+      "sub": "Policz tylko liczby"
+    },
+    "q26": {
+      "title": "Znajdź <em>brakującą figurę</em>",
+      "sub": "Każdy wiersz i kolumna zawierają każdy kształt i kolor tylko raz"
+    },
+    "q27": {
+      "title": "Co pasuje w <em>puste miejsce</em>?",
+      "sub": "Znajdź regułę"
+    },
+    "q28": {
+      "title": "Jaka była <em>druga cyfra</em>?",
+      "sub": "Z pamięci"
+    },
+    "q29": {
+      "title": "Uzupełnij <em>wzór</em>",
+      "sub": "Który element pasuje w lukę?"
+    },
+    "q30": {
+      "title": "Uzupełnij <em>wzór</em>",
+      "sub": "Każdy wiersz podlega tej samej zasadzie"
+    },
+    "q31": {
+      "title": "Co jest <em>następne</em>?",
+      "sub": "Obserwuj, jak zmienia się odstęp"
+    },
+    "q32": {
+      "title": "Znajdź <em>ukrytą liczbę</em>",
+      "sub": "Przyjrzyj się uważnie"
+    },
+    "q33": {
+      "title": "Jakie <em>słowo</em> kazaliśmy Ci zapamiętać?",
+      "sub": "Z pamięci"
+    },
+    "q34": {
+      "title": "Jaki to <em>kąt</em>?",
+      "sub": "Między wskazówkami zegara o 3:00"
+    }
+  },
+  "loaderQ": {
+    "y": "Tak",
+    "n": "Nie",
+    "q": [
+      {
+        "chip": "Aby dopracować Twój plan",
+        "q": "Czy zazwyczaj kończysz to, co zacząłeś?",
+        "hint": "Twoja odpowiedź pomoże nam ustalić odpowiednie tempo treningu"
+      },
+      {
+        "chip": "Już prawie gotowe",
+        "q": "Czy często zauważasz szczegóły, które umykają innym?",
+        "hint": "To pomoże nam spersonalizować Twój raport"
+      }
+    ]
+  },
+  "ui2": {
+    "memChip": "Zadanie pamięciowe",
+    "ready": "Jestem gotowy",
+    "agree": "W jakim stopniu się zgadzasz?",
+    "lo": "Wcale",
+    "hi": "Całkowicie się zgadzam",
+    "cont": "Kontynuuj"
+  },
+  "ct": {
+    "teaserH": "Twój wynik jest <em>gotowy</em>",
+    "teaserS": "Przeanalizowaliśmy Twoje {n} odpowiedzi. Twój wynik IQ i pełny profil poznawczy już na Ciebie czekają.",
+    "teaserDom": [
+      "Logika",
+      "Pamięć",
+      "Uwaga",
+      "Szybkość",
+      "Elastyczność"
+    ],
+    "teaserBtn": "Zobacz mój wynik",
+    "locked": "Zablokowane",
+    "emailL": "E-mail z wynikami",
+    "emailPh": "your@email.com",
+    "consent": "Zgadzam się na okres próbny {tp}, który odnawia się za {mp}/mies. do momentu anulowania.",
+    "links": "Zapoznaj się z <a href=\"/terms-of-use\" target=\"_blank\" rel=\"noopener\">Regulaminem</a>, <a href=\"/privacy-policy\" target=\"_blank\" rel=\"noopener\">Polityką prywatności</a> oraz <a href=\"/refund-policy\" target=\"_blank\" rel=\"noopener\">Polityką zwrotów</a>.",
+    "submit": "Przejdź do płatności",
+    "wait": "Proszę czekać",
+    "retry": "Spróbuj ponownie",
+    "badEmail": "Podaj poprawny adres e-mail",
+    "needConsent": "Zaznacz pole, aby zaakceptować regulamin",
+    "apiErr": "Coś poszło nie tak. Spróbuj ponownie.",
+    "noAttempt": "Najpierw ukończ test.",
+    "secureNext": "Sfinalizujesz płatność na bezpiecznej stronie",
+    "mock": "Tryb testowy: brak płatności",
+    "saveErr": "Nie udało się zapisać Twoich odpowiedzi. Sprawdź połączenie i spróbuj ponownie.",
+    "saving": "Zapisywanie odpowiedzi",
+    "doneH": "Płatność zakończona <em>(tryb testowy)</em>",
+    "doneS": "W trybie rzeczywistym strona płatności przekierowuje użytkownika bezpośrednio do platformy IQBrisk.",
+    "half": "Odpowiedziałeś na ${nb} z ${QUIZ.length} pytań. Kolejne ${na} skupiają się na logice, liczbach i kształtach."
+  },
+  "offer": {
+    "h1": "Twój wynik IQ jest <em>gotowy!</em>",
+    "calc": "Obliczony na podstawie Twoich <b>{n}</b> odpowiedzi",
+    "avg": "Przeciętny",
+    "you": "Ty",
+    "gen": "Geniusz",
+    "promo": "Kod promocyjny <b>{code}</b> został zastosowany: {pct}% taniej",
+    "left": "Zarezerwowane dla",
+    "trial": "{d}-dniowy okres próbny",
+    "due": "Suma do zapłaty dzisiaj",
+    "save": "Oszczędź {pct}%",
+    "cta": "Poznaj swoje IQ",
+    "saved": "Twój wynik został zapisany na adres <b>{email}</b>",
+    "savedNo": "Twój wynik został zapisany na Twój adres e-mail",
+    "trust": [
+      "Bezpieczna płatność",
+      "Anuluj w dowolnym momencie",
+      "Przyjazne wsparcie"
+    ],
+    "payH": "Wybierz metodę płatności",
+    "methods": [
+      "Apple Pay",
+      "Google Pay",
+      "Karta kredytowa lub debetowa"
+    ],
+    "mb": [
+      "Szybka płatność jednym kliknięciem",
+      "Dane Twojej karty są chronione szyfrowaniem"
+    ],
+    "btn": [
+      "Kontynuuj z Apple Pay",
+      "Kontynuuj z Google Pay",
+      "Kontynuuj kartą"
+    ],
+    "payph": "Dostawca płatności (Stripe, Paddle, Solidgate) łączy się tutaj",
+    "getH": "Co otrzymujesz",
+    "get": [
+      "Sprawdź swoje szczegółowe wyniki i zobacz, gdzie plasujesz się na tle wszystkich uczestników",
+      "Dowiedz się, w czym błyszczysz: logika, szybkość czy pamięć",
+      "Odkryj, co wyróżnia Twój sposób myślenia na tle innych",
+      "Odblokuj praktyczne wskazówki, aby wyostrzyć swoje zdolności poznawcze"
+    ],
+    "planH": "Twój osobisty <em>4-tygodniowy plan</em>",
+    "planSub": "Stworzony w oparciu o Twoje cele i {t} dziennie",
+    "weeks": [
+      "Dzisiaj",
+      "Tydzień 1",
+      "Tydzień 2",
+      "Tydzień 3",
+      "Tydzień 4"
+    ],
+    "illus": "Prognoza ilustracyjna przy codziennym treningu",
+    "defGoal": "Myśl szybciej",
+    "defTime": "10 minut",
+    "daily": "Codzienne {t} treningi z grami i łamigłówkami",
+    "terms": "Klikając przycisk i finalizując zakup, zgadzasz się na płatną subskrypcję z automatycznym odnawianiem. Dzisiaj zostanie pobrana opłata {tp} za {d}-dniowy okres próbny. Po zakończeniu okresu próbnego subskrypcja automatycznie odnawia się w cenie {mp}/miesiąc, aż do momentu anulowania. Możesz anulować w dowolnym momencie w ustawieniach konta. Wsparcie: {sup}",
+    "links": [
+      "Warunki korzystania",
+      "Polityka prywatności",
+      "Warunki subskrypcji",
+      "Polityka zwrotów"
+    ],
+    "cmpH": "Jak wypadasz na tle innych",
+    "scale": "Skala IQ",
+    "names": [
+      "Poniżej średniej",
+      "Średnia",
+      "Ty",
+      "Bystry",
+      "Geniusz"
+    ],
+    "legend": "% = odsetek osób z niższym wynikiem",
+    "exp": "Twój rabat wygasa za",
+    "off": "{pct}% TANIEJ",
+    "lbl": [
+      "IQ 132",
+      "Ty",
+      "IQ 160"
+    ],
+    "profH": "Twój profil IQ",
+    "prof1": "Twoją najmocniejszą stroną jest <b>{cat}</b> z wynikiem <b>{p}%</b>. Twój <b>{cat2}</b> może być Twoim ukrytym atutem.",
+    "prof2": "Twój pełny profil poznawczy pokazuje, jak współpracują Twoje mocne strony. Odblokuj go, aby zobaczyć pełne zestawienie.",
+    "lbl5": [
+      "Da Vinci",
+      "Marie Curie",
+      "Ty",
+      "Einstein",
+      "Tesla"
+    ],
+    "prof1b": "Przeanalizowaliśmy 5 obszarów Twojego myślenia. Twoją wyróżniającą się mocną stroną jest <b>{cat}</b>.",
+    "prof2b": "Odblokuj pełny raport, aby zobaczyć swój dokładny wynik w każdym obszarze.",
+    "top": "Główna zaleta",
+    "lockt": "Wynik ukryty",
+    "getnow": "Pobierz teraz",
+    "discH": "Odkryj swoje <em>IQ</em>",
+    "discS": "Odblokuj swój pełny profil poznawczy.",
+    "pills": [
+      "Pamięć",
+      "Liczby",
+      "Wizualne",
+      "Logika"
+    ],
+    "pmA": [
+      "Łatwe i prywatne płatności dzięki Face ID lub Touch ID",
+      "Chroni Twoje dane finansowe dzięki szyfrowaniu end-to-end",
+      "Chronione przez unikalny numer konta urządzenia Apple Pay"
+    ],
+    "pmG": [
+      "Szybka płatność kartami zapisanymi na Twoim koncie Google",
+      "Twój numer karty nigdy nie jest nam udostępniany",
+      "Chronione przez zabezpieczenia Google"
+    ],
+    "cont": "Kontynuuj z",
+    "ssl": "Twoje dane płatnicze są bezpieczne dzięki szyfrowaniu SSL/TLS",
+    "cardBtn": "Zapłać kartą",
+    "cardNote": "Tutaj otworzy się bezpieczny formularz płatności od Twojego dostawcy",
+    "cardL": "Karta kredytowa lub debetowa",
+    "revH": "Co mówią nasi użytkownicy",
+    "revs": [
+      {
+        "t": "Więcej niż liczba",
+        "x": "To zestawienie pomogło mi zrozumieć moje wyniki poza pojedynczą liczbą IQ.",
+        "n": "<b>Emily Carter</b>"
+      },
+      {
+        "t": "Jasne i łatwe do zrozumienia",
+        "x": "Podobało mi się, że moje wyniki wyjaśniono prosto, a wszystko było w jednym wizualnym profilu.",
+        "n": "<b>James Wilson</b>"
+      },
+      {
+        "t": "Ciekawa perspektywa",
+        "x": "Przyszedłem po wynik IQ, a zostałem, by odkryć różne sposoby mojego myślenia.",
+        "n": "<b>Sophie Bennett</b>"
+      }
+    ],
+    "revNote": "Przykładowe opinie: zastąp prawdziwymi opiniami klientów przed premierą",
+    "faqH": "Często zadawane pytania",
+    "faq": [
+      [
+        "Dlaczego ten test IQ różni się od innych dostępnych online?",
+        "Łączy zadania pamięciowe, logiczne, liczbowe i wizualne w jednej krótkiej sesji, a raport rozbija wynik na obszary zamiast podawać jedną liczbę."
+      ],
+      [
+        "Czy ten test IQ daje dokładne wyniki?",
+        "Otrzymujesz solidne oszacowanie na podstawie swoich odpowiedzi. Jak każdy test online, nie jest to ocena kliniczna, ale świetny sposób na poznanie swoich mocnych i słabych stron."
+      ],
+      [
+        "Czy moje wyniki są prywatne?",
+        "Tak. Twoje wyniki są osobiste i nie są nikomu udostępniane. Szczegóły znajdziesz w naszej Polityce prywatności."
+      ],
+      [
+        "Czy mogę podejść do testu ponownie?",
+        "Tak. Możesz podejść do niego w dowolnym momencie i sprawdzić, jak zmienił się Twój wynik."
+      ],
+      [
+        "Co znajdę w moim raporcie IQ?",
+        "Twój wynik IQ, szczegółową analizę pamięci, logiki, umiejętności liczbowych i percepcji wzrokowej oraz wskazówki, nad czym warto popracować."
+      ],
+      [
+        "Czy to pomoże mi wyostrzyć umysł?",
+        "Tak. Twój plan zawiera krótkie codzienne ćwiczenia, które skupiają się na obszarach z największym potencjałem do rozwoju."
+      ]
+    ],
+    "up": {
+      "h": "Brain Boost Pack",
+      "s": "Myśl szybciej, zapamiętuj więcej.",
+      "b": [
+        "Mistrzostwo Pamięci: 66-stronicowy przewodnik",
+        "30 dni 10-minutowych treningów mózgu",
+        "Cena jednorazowa: {price}"
+      ],
+      "btn": "Kontynuuj",
+      "note": "Kliknij Kontynuuj, aby uzyskać natychmiastowy dostęp. To płatność jednorazowa, nie subskrypcja.",
+      "cards": [
+        "Memory Mastery",
+        "Codzienne treningi",
+        "Ćwiczenia logiczne",
+        "Szybkie czytanie",
+        "Książka z zagadkami",
+        "Plan skupienia"
+      ]
+    },
+    "termsLinks": "Zapoznaj się z naszymi <a href=\"{t}\" target=\"_blank\" rel=\"noopener\">Warunkami użytkowania</a>, <a href=\"{t}\" target=\"_blank\" rel=\"noopener\">Warunkami subskrypcji</a> oraz <a href=\"{r}\" target=\"_blank\" rel=\"noopener\">Polityką zwrotów</a>.",
+    "edit": "Zmień e-mail",
+    "bad": "Podaj prawidłowy adres e-mail",
+    "applyBtn": "Zapłać przez Apple Pay",
+    "saveBtn": "Zapisz",
+    "disc2": "Kontynuując, potwierdzam, że przeczytałem i zgadzam się na <a href=\"{t}\" target=\"_blank\" rel=\"noopener\">Warunki użytkowania</a>, <a href=\"{t}\" target=\"_blank\" rel=\"noopener\">Warunki płatności</a> oraz <a href=\"{r}\" target=\"_blank\" rel=\"noopener\">Politykę zwrotów</a>. Rozpocznij swój {d}-dniowy okres próbny za {tp}. Po zakończeniu okresu próbnego, od {date} będziemy pobierać opłatę {mp} miesięcznie, aż do momentu anulowania. Dokonując zakupu, wyrażasz zgodę na bezpieczne przechowywanie danych karty w celu realizacji przyszłych płatności. Brak zwrotów za częściowe okresy. Subskrypcję możesz anulować w dowolnym momencie w ustawieniach konta lub kontaktując się z obsługą pod adresem <a href=\"mailto:{sup}\">{sup}</a>.",
+    "cn": "Numer karty",
+    "ce": "MM / YY",
+    "cc": "CVC",
+    "cardPay": "Zapłać {tp}",
+    "locale": "pl-PL",
+    "up2": {
+      "chip": "Oferta jednorazowa",
+      "was": "Cena regularna",
+      "now": "Dzisiaj",
+      "save": "Oszczędzasz {pct}%",
+      "no": "Nie, dziękuję",
+      "ico": [
+        "book",
+        "cal",
+        "tag"
+      ]
+    },
+    "coH": "Twój raport IQ jest <em>o krok stąd</em>",
+    "secure": "Bezpieczna płatność",
+    "item": "Test IQ",
+    "discL": "{pct}% zniżki na start",
+    "saveL": "Właśnie zaoszczędziłeś {amt} ({pct}% taniej)",
+    "emailL": "E-mail:",
+    "payWith": "Zapłać przez",
+    "orL": "lub",
+    "payCard": "Zapłać kartą",
+    "reserved": "Twoja zniżka jest zarezerwowana przez",
+    "min": "min",
+    "close": "Zamknij",
+    "payWord": "Pay",
+    "revealIntro": "Twoje odpowiedzi świadczą o wysokich zdolnościach poznawczych. Plasując się w górnym percentylu, Twoje mocne strony w obszarach <b>{l}</b> i <b>{p}</b> są wyjątkowe.",
+    "revealSuperior": "Ponadprzeciętny (Top 9%)",
+    "revealDesc": "Szybko dostrzegasz ukrytą symetrię, reguły strukturalne i zależności niewerbalne.",
+    "guarH": "100% gwarancja zwrotu pieniędzy przez 30 dni",
+    "guarP": "Jesteśmy pewni dokładności Twojej analizy IQ. Jeśli raport nie spełni Twoich oczekiwań, skontaktuj się z nami w ciągu 30 dni, aby otrzymać pełny zwrot bez zadawania pytań.",
+    "pressH": "Standardy i normy psychometryczne",
+    "tickerU": "certyfikat odblokowany"
+  },
+  "cats": {
+    "vis": "Percepcja wzrokowa",
+    "pat": "Rozpoznawanie wzorców",
+    "log": "Rozumowanie logiczne",
+    "num": "Zdolności numeryczne",
+    "mem": "Pamięć robocza"
+  }
+}

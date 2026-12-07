@@ -1,0 +1,551 @@
+{
+  "intl": "et-EE",
+  "chrome": {
+    "back": "Tagasi",
+    "skip": "Jäta vahele ja sisesta e-post",
+    "qCounter": "Küsimus {n}/{total}",
+    "pick": "Vali vastus:",
+    "cardDeclined": "Sinu kaart lükati tagasi.",
+    "payFailedTitle": "Tähelepanu!",
+    "payFailed": "Sinu makseviis ebaõnnestus; proovi teist makseviisi või teist kaarti",
+    "payLowBalance": "Sinu kaardil ei ole piisavalt vahendeid; proovi teist kaarti või teist makseviisi",
+    "close": "Sulge",
+    "continueNoPay": "Jätka makseta",
+    "email": "E-post",
+    "cardForm": "Kaardi andmed",
+    "login": "Logi sisse"
+  },
+  "half": {
+    "title": "Oled <em>poolel teel</em>!",
+    "sub": "Oled vastanud {nb} küsimusele {total}-st. Järgmised {na} keskenduvad loogikale, numbritele ja kujunditele.",
+    "tips": [
+      "Vasta vaistlikult. Sinu esimene mõte on sageli õige",
+      "Ajalimiiti pole, kuid kiirus mõjutab sinu tulemust",
+      "Sinu põhjalik raport on valmis kohe pärast testi"
+    ],
+    "btn": "Jätka"
+  },
+  "email": {
+    "title": "Kuhu peaksime saatma sinu <em>IQ-sertifikaadi</em>?",
+    "sub": "Sisesta e-post, et avada täielik IQ-analüüs ja isiklik kognitiivne profiil.",
+    "privacy": "Austame sinu privaatsust ega jaga kunagi sinu e-posti. Vaata meie <a href=\"{privacy}\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--p)\">privaatsuspoliitikat</a>.",
+    "btn": "Vaata tulemusi"
+  },
+  "loader": {
+    "title": "Analüüsime sinu <em>vastuseid</em>",
+    "sub": "Võrdleme tulemusi tuhandete teiste vastajatega",
+    "steps": [
+      "Kontrollime vastuseid",
+      "Arvutame sinu IQ-skoori",
+      "Koostame treeningplaani"
+    ],
+    "tips": [
+      "Sinu IQ-skoor ja üksikasjalik analüüs",
+      "Tugevused 4 kognitiivses valdkonnas",
+      "Isiklik plaan igapäevaseks treeninguks"
+    ]
+  },
+  "screens": {
+    "mword": {
+      "title": "Jäta see <em>sõna</em> meelde",
+      "sub": "Läheb hiljem vaja"
+    },
+    "mnum1": {
+      "title": "Jäta <em>numbrid</em> meelde",
+      "sub": "Küsime neid järgmisel ekraanil"
+    },
+    "lk1": {
+      "title": "Mul on hea mälu sümbolite ja nende järjekorra osas"
+    },
+    "mnum2": {
+      "title": "Jäta <em>numbrid</em> meelde",
+      "sub": "Küsime neid järgmisel ekraanil"
+    },
+    "lk2": {
+      "title": "Sobitan ja tuvastan kujundeid hõlpsalt"
+    },
+    "mshp": {
+      "title": "Jäta <em>kujundid</em> ja nende järjekord meelde",
+      "sub": "Küsime neid järgmisel ekraanil"
+    },
+    "form": {
+      "title": "Sinu mõtlemismuster <em>kujuneb</em>",
+      "text": "Iga vastus täpsustab sinu kognitiivset profiili: kuidas mõtled, mäletad ja survet talud. Veel vaid mõni küsimus ja analüüs on valmis."
+    },
+    "mnum3": {
+      "title": "Jäta <em>numbrid</em> meelde",
+      "sub": "Küsime neid järgmisel ekraanil"
+    },
+    "almost": {
+      "title": "Peaaegu <em>valmis!</em>",
+      "text": "{pc}% tehtud. Veel paar vastust ja sinu täielik IQ-profiil on valmis."
+    },
+    "lk3": {
+      "title": "Sa ei pea olema geenius. Pidev harjutamine arendab meelt kõige paremini"
+    },
+    "lk4": {
+      "title": "Võrdlen sageli oma sooritust teistega"
+    },
+    "edu": {
+      "title": "Milline on sinu <em>haridustase</em>?",
+      "sub": "Kasutame seda sinu võrdlemiseks sarnaste inimestega",
+      "opts": [
+        "Mõningane keskharidus",
+        "Keskharidus",
+        "Kõrgem kutseharidus või kolledž",
+        "Bakalaureusekraad",
+        "Magistri- või doktorikraad"
+      ]
+    },
+    "confirm": {
+      "title": "Kinnita oma <em>vastused?</em>",
+      "text": "Pärast seda punkti ei saa vastuseid enam muuta.",
+      "btn": "Kinnita ja jätka"
+    }
+  },
+  "questions": {
+    "q01": {
+      "title": "Milline ruut on <em>tumedam</em>?",
+      "sub": "Vaata enne vastamist hoolikalt",
+      "options": {
+        "a": "Vasak",
+        "b": "Parem",
+        "c": "Sama"
+      }
+    },
+    "q02": {
+      "title": "Mitu <em>kolmnurka</em> sa leiad?",
+      "sub": "Loenda igas suuruses kolmnurgad"
+    },
+    "q03": {
+      "title": "Loe <em>hoolikalt</em>",
+      "sub": "Sophiat on 12 õhupalli. Kõik peale 5 lendavad minema. Mitu õhupalli alles jääb?"
+    },
+    "q04": {
+      "title": "Milline <em>number</em> on peidus?",
+      "sub": "Keskendu teist värvi täppidele"
+    },
+    "q05": {
+      "title": "Mis tuleb <em>järgmisena</em>?",
+      "sub": "Leia järjestuse reegel"
+    },
+    "q06": {
+      "title": "Mis oli <em>viimane number</em>?",
+      "sub": "Mälu järgi"
+    },
+    "q07": {
+      "title": "Vali puuduv <em>fragment</em>",
+      "sub": "Vaata pilti tervikuna"
+    },
+    "q08": {
+      "title": "Vali puuduv <em>tükk</em>",
+      "sub": "Vaata ridu ja veerge"
+    },
+    "q09": {
+      "title": "Lõpeta <em>muster</em>",
+      "sub": "Milline kujund asendab küsimärki?"
+    },
+    "q10": {
+      "title": "Milline ese <em>ei sobi siia</em>?",
+      "sub": "Vaata kõiki pilte",
+      "options": {
+        "a": "Galaktika",
+        "b": "Asteroid",
+        "c": "Täht",
+        "d": "Kuu",
+        "e": "Komeet",
+        "f": "Allveelaev"
+      }
+    },
+    "q11": {
+      "title": "Leia <em>puuduv number</em>",
+      "sub": "Vaata numbrite vahelist sammu"
+    },
+    "q12": {
+      "title": "Kas sa näed <em>numbrit</em>?",
+      "sub": "Võta aega"
+    },
+    "q13": {
+      "title": "Mitu <em>kujundit</em> sa näed?",
+      "sub": "Loenda iga ring, kolmnurk ja ruut"
+    },
+    "q14": {
+      "title": "Mis oli <em>4. number</em>?",
+      "sub": "Mälust"
+    },
+    "q15": {
+      "title": "Milline täht tuleb <em>järgmisena</em>?",
+      "sub": "Vaata tähtede vahesid"
+    },
+    "q16": {
+      "title": "Mitu <em>lillat kolmnurka</em>?",
+      "sub": "Loenda ainult lillasid kolmnurki"
+    },
+    "q17": {
+      "title": "Mitu <em>tahku</em> on kuubikul?",
+      "sub": "Kujuta seda vaimusilmas ette"
+    },
+    "q18": {
+      "title": "Vali puuduv <em>tükk</em>",
+      "sub": "Vaata ridu ja veerge"
+    },
+    "q19": {
+      "title": "Kas näed <em>õiget numbrit</em>?",
+      "sub": "See on veidi keerulisem"
+    },
+    "q20": {
+      "title": "Leia <em>puuduv number</em>",
+      "sub": "Iga rida järgib sama reeglit"
+    },
+    "q21": {
+      "title": "Milline kujund oli <em>3.</em>?",
+      "sub": "Mälust"
+    },
+    "q22": {
+      "title": "Leia peidetud <em>tähed</em>",
+      "sub": "3 tähte, vasakult paremale"
+    },
+    "q23": {
+      "title": "Mõtle <em>läbi</em>",
+      "sub": "Sa möödud jooksjast, kes on 3. kohal. Mitmendal kohal sa nüüd oled?",
+      "options": {
+        "a": "1.",
+        "b": "2.",
+        "c": "3.",
+        "d": "4."
+      }
+    },
+    "q24": {
+      "title": "Mis tuleb <em>järgmisena</em>?",
+      "sub": "Iga number sõltub kahest eelnevast"
+    },
+    "q25": {
+      "title": "Mitu <em>numbrit</em> sa näed?",
+      "sub": "Loenda ainult numbreid"
+    },
+    "q26": {
+      "title": "Leia <em>puuduv kujund</em>",
+      "sub": "Igas reas ja veerus on iga kujund ja värv täpselt korra"
+    },
+    "q27": {
+      "title": "Mis sobib <em>tühikusse</em>?",
+      "sub": "Leia reegel"
+    },
+    "q28": {
+      "title": "Milline oli <em>2. number</em>?",
+      "sub": "Mälust"
+    },
+    "q29": {
+      "title": "Lõpeta <em>muster</em>",
+      "sub": "Milline tükk sobib tühimikku?"
+    },
+    "q30": {
+      "title": "Lõpeta <em>muster</em>",
+      "sub": "Iga rida järgib sama reeglit"
+    },
+    "q31": {
+      "title": "Mis tuleb <em>järgmisena</em>?",
+      "sub": "Jälgi, kuidas vahe muutub"
+    },
+    "q32": {
+      "title": "Leia <em>peidetud number</em>",
+      "sub": "Vaata lähemalt"
+    },
+    "q33": {
+      "title": "Millist <em>sõna</em> palusime sul meelde jätta?",
+      "sub": "Mälust"
+    },
+    "q34": {
+      "title": "Kui suur on <em>nurk</em>?",
+      "sub": "Kellaseierite vahel kell 3:00"
+    }
+  },
+  "loaderQ": {
+    "y": "Jah",
+    "n": "Ei",
+    "q": [
+      {
+        "chip": "Sinu plaani täpsustamiseks",
+        "q": "Kas viid tavaliselt alustatu lõpule?",
+        "hint": "Sinu vastus aitab meil valida treeninguks sobiva tempo"
+      },
+      {
+        "chip": "Peaaegu valmis",
+        "q": "Kas märkad sageli detaile, mida teised ei näe?",
+        "hint": "See aitab meil su raportit isikupärastada"
+      }
+    ]
+  },
+  "ui2": {
+    "memChip": "Mälutreening",
+    "ready": "Olen valmis",
+    "agree": "Kui palju sa nõustud?",
+    "lo": "Üldse mitte",
+    "hi": "Täiesti nõus",
+    "cont": "Jätka"
+  },
+  "ct": {
+    "teaserH": "Sinu tulemus on <em>valmis</em>",
+    "teaserS": "Analüüsisime su {n} vastust. Sinu IQ-skoor ja täielik kognitiivne profiil ootavad sind.",
+    "teaserDom": [
+      "Loogika",
+      "Mälu",
+      "Tähelepanu",
+      "Kiirus",
+      "Paindlikkus"
+    ],
+    "teaserBtn": "Vaata tulemust",
+    "locked": "Lukus",
+    "emailL": "E-post tulemuste saamiseks",
+    "emailPh": "your@email.com",
+    "consent": "Nõustun {tp} prooviperioodiga, mis uueneb hinnaga {mp}/kuus, kuni tühistamiseni.",
+    "links": "Loe <a href=\"/terms-of-use\" target=\"_blank\" rel=\"noopener\">kasutustingimusi</a>, <a href=\"/privacy-policy\" target=\"_blank\" rel=\"noopener\">privaatsuspoliitikat</a> ja <a href=\"/refund-policy\" target=\"_blank\" rel=\"noopener\">tagastuspoliitikat</a>.",
+    "submit": "Jätka maksmisega",
+    "wait": "Palun oota",
+    "retry": "Proovi uuesti",
+    "badEmail": "Palun sisesta kehtiv e-posti aadress",
+    "needConsent": "Palun märgi kast, et nõustuda tingimustega",
+    "apiErr": "Midagi läks valesti. Palun proovi uuesti.",
+    "noAttempt": "Palun tee esmalt test lõpuni.",
+    "secureNext": "Viid makse lõpule turvalisel lehel",
+    "mock": "Testrežiim: päris makset ei toimu",
+    "saveErr": "Me ei saanud su vastuseid salvestada. Palun kontrolli ühendust ja proovi uuesti.",
+    "saving": "Salvestame su vastuseid",
+    "doneH": "Makse sooritatud <em>(testrežiim)</em>",
+    "doneS": "Reaalajas suunab makseleht kasutaja otse IQBrisk platvormile.",
+    "half": "Oled vastanud ${nb} küsimusele ${QUIZ.length}-st. Järgmised ${na} keskenduvad loogikale, numbritele ja kujunditele."
+  },
+  "offer": {
+    "h1": "Sinu IQ-tulemus on <em>valmis!</em>",
+    "calc": "Arvutatud su <b>{n}</b> vastuse põhjal",
+    "avg": "Keskmine",
+    "you": "Sina",
+    "gen": "Geenius",
+    "promo": "<b>{code}</b> sooduskood rakendatud: {pct}% soodsam",
+    "left": "Reserveeritud kasutajale",
+    "trial": "{d}-päevane prooviperiood",
+    "due": "Täna tasumisele kuuluv summa",
+    "save": "Säästa {pct}%",
+    "cta": "Avalda minu IQ",
+    "saved": "Sinu tulemus on salvestatud aadressile <b>{email}</b>",
+    "savedNo": "Sinu tulemus on salvestatud sinu e-posti aadressile",
+    "trust": [
+      "Turvaline makse",
+      "Tühista igal ajal",
+      "Sõbralik klienditugi"
+    ],
+    "payH": "Vali makseviis",
+    "methods": [
+      "Apple Pay",
+      "Google Pay",
+      "Krediit- või deebetkaart"
+    ],
+    "mb": [
+      "Kiire ühe puutega makse",
+      "Sinu kaardiandmed on krüpteeritud ja kaitstud"
+    ],
+    "btn": [
+      "Jätka Apple Payga",
+      "Jätka Google Payga",
+      "Jätka kaardiga"
+    ],
+    "payph": "Makseteenuse pakkuja (Stripe, Paddle, Solidgate) ühendub siin",
+    "getH": "Mida sa saad",
+    "get": [
+      "Vaata oma üksikasjalikke tulemusi ja oma kohta kõigi osalejate seas",
+      "Uuri, milles oled tugev: loogika, kiirus või mälu",
+      "Avasta, mis eristab sinu mõtteviisi teistest",
+      "Ava praktilised nipid oma kognitiivsete võimete teravdamiseks"
+    ],
+    "planH": "Sinu isiklik <em>4-nädalane plaan</em>",
+    "planSub": "Koostatud sinu eesmärkide ja {t} päevas põhjal",
+    "weeks": [
+      "Täna",
+      "1. nädal",
+      "2. nädal",
+      "3. nädal",
+      "4. nädal"
+    ],
+    "illus": "Illustratiivne prognoos igapäevase treeninguga",
+    "defGoal": "Mõtle kiiremini",
+    "defTime": "10 minutit",
+    "daily": "Igapäevased {t} treeningud mängude ja mõistatustega",
+    "terms": "Nupule vajutades ja ostu sooritades nõustud tasulise tellimusega, mida uuendatakse automaatselt. Sinu kontolt võetakse täna {tp} {d}-päevase prooviperioodi eest. Pärast prooviperioodi lõppu uueneb tellimus automaatselt hinnaga {mp}/kuus, kuni selle tühistamiseni. Tellimuse saad igal ajal tühistada oma konto seadetes. Tugi: {sup}",
+    "links": [
+      "Kasutustingimused",
+      "Privaatsuspoliitika",
+      "Tellimistingimused",
+      "Tagasimaksepoliitika"
+    ],
+    "cmpH": "Kuidas sa võrdled",
+    "scale": "IQ-skaala",
+    "names": [
+      "Alla keskmise",
+      "Keskmine",
+      "Sina",
+      "Nutikas",
+      "Geenius"
+    ],
+    "legend": "% = nende inimeste osakaal, kellel on madalam tulemus",
+    "exp": "Sinu soodustus aegub",
+    "off": "{pct}% SOODSAM",
+    "lbl": [
+      "IQ 132",
+      "Sina",
+      "IQ 160"
+    ],
+    "profH": "Sinu IQ-profiil",
+    "prof1": "Sinu tugevaim külg on <b>{cat}</b>, mille tulemus on <b>{p}%</b>. Sinu <b>{cat2}</b> võib peita endas varjatud eelise.",
+    "prof2": "Sinu täielik kognitiivne profiil näitab, kuidas Sinu tugevused koos toimivad. Ava see, et näha põhjalikku analüüsi.",
+    "lbl5": [
+      "Da Vinci",
+      "Marie Curie",
+      "Sina",
+      "Einstein",
+      "Tesla"
+    ],
+    "prof1b": "Analüüsisime Sinu mõtlemise 5 valdkonda. Sinu silmapaistvaim tugevus on <b>{cat}</b>.",
+    "prof2b": "Ava täielik raport, et näha oma täpset tulemust igas valdkonnas.",
+    "top": "Peamine tugevus",
+    "lockt": "Tulemus peidetud",
+    "getnow": "Hangi kohe",
+    "discH": "Avasta oma <em>IQ</em>",
+    "discS": "Ava oma täielik kognitiivne profiil.",
+    "pills": [
+      "Mälu",
+      "Numbrid",
+      "Visuaalne",
+      "Loogika"
+    ],
+    "pmA": [
+      "Lihtsad ja privaatsed maksed Face ID või Touch ID-ga",
+      "Hoiab Sinu finantsinfo turvalisena tänu täielikule krüpteerimisele",
+      "Kaitstud Apple Pay unikaalse seadme kontonumbriga"
+    ],
+    "pmG": [
+      "Kiire maksmine Sinu Google'i kontole salvestatud kaartidega",
+      "Sinu kaardinumbrit ei jagata meiega kunagi",
+      "Kaitstud Google'i turvalisusega"
+    ],
+    "cont": "Jätka kasutades",
+    "ssl": "Sinu makseinfo on SSL/TLS-krüpteeringuga kaitstud",
+    "cardBtn": "Maksa kaardiga",
+    "cardNote": "Sinu makseteenuse pakkuja turvaline kaardivorm avaneb siin",
+    "cardL": "Krediit- või deebetkaart",
+    "revH": "Mida meie kasutajad arvavad",
+    "revs": [
+      {
+        "t": "Rohkem kui lihtsalt number",
+        "x": "Analüüs aitas mul oma tulemusi mõista laiemalt kui vaid ühe IQ-numbrina.",
+        "n": "<b>Emily Carter</b>"
+      },
+      {
+        "t": "Selge ja kergesti jälgitav",
+        "x": "Mulle meeldis, et tulemusi selgitati lihtsalt ja kõik oli ühes visuaalses profiilis.",
+        "n": "<b>James Wilson</b>"
+      },
+      {
+        "t": "Huvitav vaatenurk",
+        "x": "Tulin oma IQ-tulemust teada saama, aga jäin uurima erinevaid viise, kuidas ma mõtlen.",
+        "n": "<b>Sophie Bennett</b>"
+      }
+    ],
+    "revNote": "Näidisarvustused: asenda enne avaldamist päris klientide arvustustega",
+    "faqH": "Korduma kippuvad küsimused",
+    "faq": [
+      [
+        "Miks see IQ-test erineb teistest, mida internetist leiab?",
+        "See ühendab mälu-, loogika-, arv- ja visuaalsed ülesanded ühes lühikeses sessioonis ning Sinu raport jaotab tulemuse valdkondade kaupa, selle asemel et anda vaid üks number."
+      ],
+      [
+        "Kas see IQ-test annab täpseid tulemusi?",
+        "Saad kindla hinnangu, mis põhineb Sinu vastustel. Nagu iga veebitest, ei ole see kliiniline hindamine, kuid see on suurepärane viis näha oma tugevusi ja nõrku kohti."
+      ],
+      [
+        "Kas minu tulemused on privaatsed?",
+        "Jah. Sinu tulemused on isiklikud ja neid ei näidata kellelegi teisele. Täpsemalt saad lugeda meie privaatsuspoliitikast."
+      ],
+      [
+        "Kas ma saan testi hiljem uuesti teha?",
+        "Jah. Saad seda igal ajal uuesti teha ja võrrelda, kuidas sinu tulemus muutub."
+      ],
+      [
+        "Mida ma oma IQ-aruandest leian?",
+        "Sinu IQ-skoor, jaotus mälu, loogika, numbrite ja visuaalse taju järgi ning nõuanded, kus saad end kõige rohkem arendada."
+      ],
+      [
+        "Kas see aitab mul oma mõistust teritada?",
+        "Jah. Sinu plaan sisaldab lühikesi igapäevaseid harjutusi, mis keskenduvad valdkondadele, kus sul on kõige rohkem arenguruumi."
+      ]
+    ],
+    "up": {
+      "h": "Brain Boost Pack",
+      "s": "Mõtle kiiremini, mäleta rohkem.",
+      "b": [
+        "Memory Mastery: 66-leheküljeline juhend",
+        "30 päeva 10-minutilisi ajutreeninguid",
+        "Ühekordne hind: {price}"
+      ],
+      "btn": "Jätka",
+      "note": "Puuduta „Jätka“, et saada kohene ligipääs. See on ühekordne makse, mitte tellimus.",
+      "cards": [
+        "Memory Mastery",
+        "Igapäevased treeningud",
+        "Loogikaülesanded",
+        "Kiirlugemine",
+        "Mõistatuste raamat",
+        "Fookuse plaan"
+      ]
+    },
+    "termsLinks": "Tutvu meie <a href=\"{t}\" target=\"_blank\" rel=\"noopener\">kasutustingimuste</a>, <a href=\"{t}\" target=\"_blank\" rel=\"noopener\">tellimistingimuste</a> ja <a href=\"{r}\" target=\"_blank\" rel=\"noopener\">tagastuspoliitikaga</a>.",
+    "edit": "Muuda e-posti",
+    "bad": "Palun sisesta kehtiv e-posti aadress",
+    "applyBtn": "Maksa Apple Payga",
+    "saveBtn": "Salvesta",
+    "disc2": "Jätkates kinnitan, et olen lugenud ja nõustun <a href=\"{t}\" target=\"_blank\" rel=\"noopener\">kasutustingimuste</a>, <a href=\"{t}\" target=\"_blank\" rel=\"noopener\">arveldustingimuste</a> ja <a href=\"{r}\" target=\"_blank\" rel=\"noopener\">tagastuspoliitikaga</a>. Alusta oma {d}-päevast prooviperioodi hinnaga {tp}. Pärast prooviperioodi lõppu hakatakse sinult alates {date} igakuiselt võtma {mp} tasu, kuni tellimuse tühistamiseni. Ostu sooritades nõustud, et säilitame turvaliselt sinu makseandmed tulevasteks makseteks. Osaliste perioodide eest raha ei tagastata. Tellimuse saad igal ajal tühistada konto seadete kaudu või võttes ühendust klienditoega aadressil <a href=\"mailto:{sup}\">{sup}</a>.",
+    "cn": "Kaardi number",
+    "ce": "MM / YY",
+    "cc": "CVC",
+    "cardPay": "Maksa {tp}",
+    "locale": "et-EE",
+    "up2": {
+      "chip": "Ühekordne pakkumine",
+      "was": "Tavahind",
+      "now": "Täna",
+      "save": "Säästa {pct}%",
+      "no": "Ei, tänan",
+      "ico": [
+        "book",
+        "cal",
+        "tag"
+      ]
+    },
+    "coH": "Sinu IQ-aruanne on <em>ühe sammu kaugusel</em>",
+    "secure": "Turvaline makse",
+    "item": "IQ-test",
+    "discL": "{pct}% sissejuhatav soodustus",
+    "saveL": "Säästsid just {amt} ({pct}% soodsamalt)",
+    "emailL": "E-post:",
+    "payWith": "Maksa kasutades",
+    "orL": "või",
+    "payCard": "Maksa kaardiga",
+    "reserved": "Sinu soodustus on reserveeritud",
+    "min": "min",
+    "close": "Sulge",
+    "payWord": "Pay",
+    "revealIntro": "Sinu vastused peegeldavad tugevat kognitiivset võimekust. Ülemises protsentiilis on sinu tugevused valdkondades <b>{l}</b> ja <b>{p}</b> erakordsed.",
+    "revealSuperior": "Suurepärane (Top 9%)",
+    "revealDesc": "Märkad kiiresti varjatud sümmeetriat, struktuurireegleid ja mitteverbaalseid seoseid.",
+    "guarH": "100% riskivaba 30-päevane garantii",
+    "guarP": "Oleme kindlad sinu IQ-analüüsi täpsuses. Kui sa pole täielikult rahul, võta meiega 30 päeva jooksul ühendust ja saad kogu raha tagasi – küsimusi esitamata.",
+    "pressH": "Hindamisstandardid ja -normid",
+    "tickerU": "sertifikaat avatud"
+  },
+  "cats": {
+    "vis": "Visuaalne taju",
+    "pat": "Mustrituvastus",
+    "log": "Loogiline mõtlemine",
+    "num": "Arvutamisoskus",
+    "mem": "Töömälu"
+  }
+}

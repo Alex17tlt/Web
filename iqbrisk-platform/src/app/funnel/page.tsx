@@ -795,7 +795,7 @@ function AnalyticsHeader({
   const link = (flow: string, next: "funnel" | "revenue") =>
     buildNavUrl({ range: range ?? undefined, flow, from, to, section: next });
   const pill = (active: boolean) =>
-    `rounded-lg px-3 py-1.5 transition ${active ? "bg-brand text-white font-extrabold" : "bg-surface-2 text-muted hover:text-ink"}`;
+    `rounded-lg px-3 py-1.5 text-xs font-bold transition ${active ? "bg-brand text-white font-extrabold shadow-sm" : "bg-surface-2 text-muted hover:text-ink"}`;
 
   return (
     <div className="card p-4 sm:p-6 space-y-5">
@@ -806,45 +806,107 @@ function AnalyticsHeader({
             <span className="rounded-full bg-surface-3 px-2 py-0.5 text-[10px] font-bold text-muted" title="All reporting dates and metrics are calculated in UTC+3">
               UTC+3
             </span>
-            <a href={link(activeFlow, "funnel")} className={pill(section === "funnel")}>
-              Funnel
-            </a>
-            <a href={link(activeFlow, "revenue")} className={pill(section === "revenue")}>
-              Revenue
-            </a>
-            {activeFlow !== "all" && (
-              <span className="rounded-full bg-brand/10 px-2.5 py-0.5 text-xs font-bold text-brand">
+            <div className="flex items-center rounded-xl bg-surface-2 p-1 gap-1">
+              <a href={link(activeFlow, "funnel")} className={pill(section === "funnel")}>
+                Funnel
+              </a>
+              <a href={link(activeFlow, "revenue")} className={pill(section === "revenue")}>
+                Revenue
+              </a>
+            </div>
+            {activeFlow === "quiz" && (
+              <span className="rounded-full bg-brand/10 border border-brand/20 px-2.5 py-0.5 text-xs font-bold text-brand">
+                /quiz Experiment
+              </span>
+            )}
+            {activeFlow !== "all" && activeFlow !== "quiz" && (
+              <span className="rounded-full bg-surface-3 px-2.5 py-0.5 text-xs font-bold text-muted">
                 {flows[activeFlow]?.name ?? activeFlow}
               </span>
             )}
           </div>
           <h1 className="mt-2 text-2xl font-black text-ink md:text-3xl">
-            {section === "revenue" ? "Revenue" : "Quiz Funnel & Split Tests"}
+            {activeFlow === "quiz"
+              ? section === "revenue" ? "Revenue: /quiz Experiment" : "Quiz Funnel: /quiz Experiment"
+              : section === "revenue" ? "Revenue" : "Quiz Funnel & Split Tests"}
           </h1>
           <p className="mt-1 text-xs text-muted max-w-xl">
-            {section === "revenue"
+            {activeFlow === "quiz"
+              ? "All funnel and revenue metrics strictly isolated for visitors touching the dedicated /quiz URL."
+              : section === "revenue"
               ? "Average revenue per paying customer, in US dollars."
               : "Track customer journey progression from quiz landing to member onboarding."}
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 md:justify-end">
-          {availableFlows.length > 1 && (
-            <div className="flex flex-wrap items-center gap-1.5 text-xs">
-              <span className="font-bold uppercase tracking-wider text-muted mr-1">Variant:</span>
-              <a href={link("all", section)} className={pill(activeFlow === "all")}>
-                All Variants
+        <ThemeToggle />
+      </div>
+
+      {/* Traffic Source Segmentation Tabs */}
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-xs font-bold uppercase tracking-wider text-muted mr-1">Traffic Tab:</span>
+          <a
+            href={link("all", section)}
+            className={`rounded-lg px-3 py-1.5 text-xs font-bold transition ${
+              activeFlow === "all"
+                ? "bg-ink text-surface shadow-sm"
+                : "bg-surface-2 text-muted hover:text-ink hover:bg-surface-3"
+            }`}
+          >
+            All Traffic
+          </a>
+          <a
+            href={link("default", section)}
+            className={`rounded-lg px-3 py-1.5 text-xs font-bold transition ${
+              activeFlow === "default"
+                ? "bg-ink text-surface shadow-sm"
+                : "bg-surface-2 text-muted hover:text-ink hover:bg-surface-3"
+            }`}
+          >
+            Main (/test)
+          </a>
+          <a
+            href={link("quiz", section)}
+            className={`rounded-lg px-3 py-1.5 text-xs font-bold transition flex items-center gap-1.5 ${
+              activeFlow === "quiz"
+                ? "bg-brand text-white font-extrabold shadow-sm ring-2 ring-brand/30"
+                : "bg-brand/10 text-brand hover:bg-brand/20"
+            }`}
+          >
+            <span className={`inline-block h-2 w-2 rounded-full ${activeFlow === "quiz" ? "bg-white" : "bg-brand"}`} />
+            /quiz (Experiment)
+          </a>
+          {availableFlows
+            .filter((f) => f.id !== "default" && f.id !== "quiz")
+            .map((f) => (
+              <a
+                key={f.id}
+                href={link(f.id, section)}
+                className={`rounded-lg px-3 py-1.5 text-xs font-bold transition ${
+                  activeFlow === f.id
+                    ? "bg-ink text-surface shadow-sm"
+                    : "bg-surface-2 text-muted hover:text-ink hover:bg-surface-3"
+                }`}
+              >
+                {f.name}
               </a>
-              {availableFlows.map((f) => (
-                <a key={f.id} href={link(f.id, section)} className={pill(activeFlow === f.id)}>
-                  {f.name}
-                </a>
-              ))}
-            </div>
-          )}
-          <ThemeToggle />
+            ))}
         </div>
       </div>
+
+      {activeFlow === "quiz" && (
+        <div className="rounded-xl border border-brand/20 bg-brand/5 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div className="flex items-center gap-2">
+            <span className="flex h-2 w-2 rounded-full bg-brand animate-pulse" />
+            <span className="font-bold text-brand">/quiz Experiment Active:</span>
+            <span className="text-muted">Showing statistics exclusively for users who entered through the /quiz funnel.</span>
+          </div>
+          <a href={link("all", section)} className="font-semibold text-brand hover:underline">
+            View All Traffic &rarr;
+          </a>
+        </div>
+      )}
 
       <div className="border-t border-line pt-4">
         <DateRangeFilter

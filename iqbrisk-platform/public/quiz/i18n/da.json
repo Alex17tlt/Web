@@ -1,0 +1,551 @@
+{
+  "intl": "da-DK",
+  "chrome": {
+    "back": "Tilbage",
+    "skip": "Spring til e-mail",
+    "qCounter": "Spørgsmål {n} af {total}",
+    "pick": "Vælg dit svar:",
+    "cardDeclined": "Dit kort blev afvist.",
+    "payFailedTitle": "Bemærk!",
+    "payFailed": "Din betalingsmetode mislykkedes; prøv en anden betalingsmetode eller et andet kort",
+    "payLowBalance": "Dit kort har ikke penge nok; prøv et andet kort eller en anden betalingsmetode",
+    "close": "Luk",
+    "continueNoPay": "Fortsæt uden betaling",
+    "email": "E-mail",
+    "cardForm": "Kortoplysninger",
+    "login": "Log ind"
+  },
+  "half": {
+    "title": "Du er <em>halvvejs</em>!",
+    "sub": "Du har svaret på {nb} af {total} spørgsmål. De næste {na} fokuserer på logik, tal og former.",
+    "tips": [
+      "Svar instinktivt. Din første tanke er ofte den rigtige",
+      "Der er ingen tidsbegrænsning, men hastighed tæller med i din score",
+      "Din fulde rapport er klar lige efter testen"
+    ],
+    "btn": "Fortsæt"
+  },
+  "email": {
+    "title": "Hvor skal vi sende dit <em>IQ-certifikat</em> hen?",
+    "sub": "Indtast din e-mail for at låse op for din fulde IQ-analyse og personlige kognitive profil.",
+    "privacy": "Vi respekterer dit privatliv og deler aldrig din e-mail. Se vores <a href=\"{privacy}\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--p)\">Privatlivspolitik</a>.",
+    "btn": "Se mine resultater"
+  },
+  "loader": {
+    "title": "Analyserer dine <em>svar</em>",
+    "sub": "Sammenligner dine resultater med tusindvis af testtagere",
+    "steps": [
+      "Tjekker svar",
+      "Beregner din IQ-score",
+      "Opbygger din træningsplan"
+    ],
+    "tips": [
+      "Din IQ-score med en detaljeret oversigt",
+      "Styrker inden for 4 kognitive områder",
+      "En personlig plan til daglig træning"
+    ]
+  },
+  "screens": {
+    "mword": {
+      "title": "Husk dette <em>ord</em>",
+      "sub": "Du får brug for det senere"
+    },
+    "mnum1": {
+      "title": "Husk <em>tallene</em>",
+      "sub": "Du bliver spurgt om dem på næste skærmbillede"
+    },
+    "lk1": {
+      "title": "Jeg har en god hukommelse for symboler og deres rækkefølge"
+    },
+    "mnum2": {
+      "title": "Husk <em>tallene</em>",
+      "sub": "Du bliver spurgt om dem på næste skærmbillede"
+    },
+    "lk2": {
+      "title": "Jeg matcher og identificerer nemt former"
+    },
+    "mshp": {
+      "title": "Husk <em>formerne</em> og deres rækkefølge",
+      "sub": "Du bliver spurgt om dem på næste skærmbillede"
+    },
+    "form": {
+      "title": "Dit tankemønster <em>tager form</em>",
+      "text": "Hvert svar forfiner dit kognitive portræt: hvordan du tænker, husker og håndterer pres. Bare et par stykker mere, så er din analyse klar."
+    },
+    "mnum3": {
+      "title": "Husk <em>tallene</em>",
+      "sub": "Du bliver spurgt om dem på næste skærmbillede"
+    },
+    "almost": {
+      "title": "Næsten <em>færdig!</em>",
+      "text": "{pc}% færdig. Et par svar mere, så er din fulde IQ-profil klar."
+    },
+    "lk3": {
+      "title": "Du behøver ikke være et naturtalent. Stabil træning er det, der virkelig udvikler dit sind"
+    },
+    "lk4": {
+      "title": "Jeg sammenligner ofte min præstation med folk omkring mig"
+    },
+    "edu": {
+      "title": "Hvad er dit <em>uddannelsesniveau</em>?",
+      "sub": "Vi bruger det til at sammenligne dig med folk som dig",
+      "opts": [
+        "Noget ungdomsuddannelse",
+        "Gymnasial uddannelse",
+        "Videregående uddannelse eller erhvervsuddannelse",
+        "Bachelorgrad",
+        "Kandidatgrad eller ph.d."
+      ]
+    },
+    "confirm": {
+      "title": "Bekræft dine <em>svar?</em>",
+      "text": "Efter dette punkt kan dine svar ikke ændres.",
+      "btn": "Bekræft og fortsæt"
+    }
+  },
+  "questions": {
+    "q01": {
+      "title": "Hvilken firkant er <em>mørkere</em>?",
+      "sub": "Se godt efter, før du svarer",
+      "options": {
+        "a": "Venstre",
+        "b": "Højre",
+        "c": "Samme"
+      }
+    },
+    "q02": {
+      "title": "Hvor mange <em>trekanter</em> kan du finde?",
+      "sub": "Tæl trekanter i alle størrelser"
+    },
+    "q03": {
+      "title": "Læs <em>grundigt</em>",
+      "sub": "Sophia har 12 balloner. Alle undtagen 5 flyver væk. Hvor mange balloner er der tilbage?"
+    },
+    "q04": {
+      "title": "Hvilket <em>tal</em> er skjult?",
+      "sub": "Fokuser på prikkerne med en anden farve"
+    },
+    "q05": {
+      "title": "Hvad kommer <em>efter</em>?",
+      "sub": "Find reglen bag sekvensen"
+    },
+    "q06": {
+      "title": "Hvad var det <em>sidste ciffer</em>?",
+      "sub": "Fra hukommelsen"
+    },
+    "q07": {
+      "title": "Vælg det manglende <em>fragment</em>",
+      "sub": "Se på billedet som en helhed"
+    },
+    "q08": {
+      "title": "Vælg det manglende <em>stykke</em>",
+      "sub": "Se på rækkerne og kolonnerne"
+    },
+    "q09": {
+      "title": "Færdiggør <em>mønsteret</em>",
+      "sub": "Hvilken form erstatter spørgsmålstegnet?"
+    },
+    "q10": {
+      "title": "Hvilken genstand <em>hører ikke til</em>?",
+      "sub": "Se på alle billederne",
+      "options": {
+        "a": "Galakse",
+        "b": "Asteroide",
+        "c": "Stjerne",
+        "d": "Måne",
+        "e": "Komet",
+        "f": "Ubåd"
+      }
+    },
+    "q11": {
+      "title": "Find det <em>manglende tal</em>",
+      "sub": "Se på springet mellem tallene"
+    },
+    "q12": {
+      "title": "Kan du se <em>tallet</em>?",
+      "sub": "Tag dig god tid"
+    },
+    "q13": {
+      "title": "Hvor mange <em>former</em> ser du?",
+      "sub": "Tæl hver cirkel, trekant og firkant"
+    },
+    "q14": {
+      "title": "Hvad var det <em>4. ciffer</em>?",
+      "sub": "Fra hukommelsen"
+    },
+    "q15": {
+      "title": "Hvilket bogstav kommer <em>efter</em>?",
+      "sub": "Se på mellemrummene mellem bogstaverne"
+    },
+    "q16": {
+      "title": "Hvor mange <em>lilla trekanter</em>?",
+      "sub": "Tæl kun de trekanter, der er lilla"
+    },
+    "q17": {
+      "title": "Hvor mange <em>flader</em> har en terning?",
+      "sub": "Forestil dig det"
+    },
+    "q18": {
+      "title": "Vælg den manglende <em>brik</em>",
+      "sub": "Se på rækkerne og kolonnerne"
+    },
+    "q19": {
+      "title": "Kan du se det <em>rigtige tal</em>?",
+      "sub": "Denne er lidt sværere"
+    },
+    "q20": {
+      "title": "Find det <em>manglende tal</em>",
+      "sub": "Hver række følger samme regel"
+    },
+    "q21": {
+      "title": "Hvilken figur var <em>nr. 3</em>?",
+      "sub": "Fra hukommelsen"
+    },
+    "q22": {
+      "title": "Find de skjulte <em>bogstaver</em>",
+      "sub": "3 bogstaver, fra venstre mod højre"
+    },
+    "q23": {
+      "title": "Tænk dig <em>om</em>",
+      "sub": "Du overhaler løberen på 3. pladsen. Hvilken plads er du på nu?",
+      "options": {
+        "a": "1.",
+        "b": "2.",
+        "c": "3.",
+        "d": "4."
+      }
+    },
+    "q24": {
+      "title": "Hvad kommer <em>efter</em>?",
+      "sub": "Hvert tal afhænger af de to foregående"
+    },
+    "q25": {
+      "title": "Hvor mange <em>cifre</em> ser du?",
+      "sub": "Tæl kun tallene"
+    },
+    "q26": {
+      "title": "Find den <em>manglende figur</em>",
+      "sub": "Hver række og kolonne indeholder hver figur og hver farve én gang"
+    },
+    "q27": {
+      "title": "Hvad hører til i <em>feltet</em>?",
+      "sub": "Find reglen"
+    },
+    "q28": {
+      "title": "Hvad var det <em>2. ciffer</em>?",
+      "sub": "Fra hukommelsen"
+    },
+    "q29": {
+      "title": "Færdiggør <em>mønsteret</em>",
+      "sub": "Hvilken brik passer i hullet?"
+    },
+    "q30": {
+      "title": "Færdiggør <em>mønsteret</em>",
+      "sub": "Hver række følger samme regel"
+    },
+    "q31": {
+      "title": "Hvad kommer <em>efter</em>?",
+      "sub": "Se hvordan mellemrummet ændrer sig"
+    },
+    "q32": {
+      "title": "Find det <em>skjulte tal</em>",
+      "sub": "Se godt efter"
+    },
+    "q33": {
+      "title": "Hvilket <em>ord</em> bad vi dig huske?",
+      "sub": "Fra hukommelsen"
+    },
+    "q34": {
+      "title": "Hvad er <em>vinklen</em>?",
+      "sub": "Mellem urviserne kl. 3:00"
+    }
+  },
+  "loaderQ": {
+    "y": "Ja",
+    "n": "Nej",
+    "q": [
+      {
+        "chip": "For at tilpasse din plan",
+        "q": "Gør du normalt det færdigt, du starter på?",
+        "hint": "Dit svar hjælper os med at sætte det rette tempo for din træning"
+      },
+      {
+        "chip": "Næsten færdig",
+        "q": "Lægger du ofte mærke til detaljer, som andre overser?",
+        "hint": "Dette hjælper os med at personliggøre din rapport"
+      }
+    ]
+  },
+  "ui2": {
+    "memChip": "Hukommelsesopgave",
+    "ready": "Jeg er klar",
+    "agree": "Hvor meget er du enig?",
+    "lo": "Slet ikke",
+    "hi": "Helt enig",
+    "cont": "Fortsæt"
+  },
+  "ct": {
+    "teaserH": "Dit resultat er <em>klar</em>",
+    "teaserS": "Vi har analyseret dine {n} svar. Din IQ-score og fulde kognitive profil venter på dig.",
+    "teaserDom": [
+      "Logik",
+      "Hukommelse",
+      "Opmærksomhed",
+      "Hastighed",
+      "Fleksibilitet"
+    ],
+    "teaserBtn": "Se mit resultat",
+    "locked": "Låst",
+    "emailL": "E-mail for dine resultater",
+    "emailPh": "your@email.com",
+    "consent": "Jeg accepterer en {tp} prøveperiode, der fornyes til {mp}/måned, indtil den opsiges.",
+    "links": "Læs vores <a href=\"/terms-of-use\" target=\"_blank\" rel=\"noopener\">Brugervilkår</a>, <a href=\"/privacy-policy\" target=\"_blank\" rel=\"noopener\">Privatlivspolitik</a> og <a href=\"/refund-policy\" target=\"_blank\" rel=\"noopener\">Refunderingspolitik</a>.",
+    "submit": "Fortsæt til betaling",
+    "wait": "Vent venligst",
+    "retry": "Prøv igen",
+    "badEmail": "Indtast venligst en gyldig e-mail",
+    "needConsent": "Marker venligst feltet for at acceptere vilkårene",
+    "apiErr": "Noget gik galt. Prøv venligst igen.",
+    "noAttempt": "Gennemfør venligst testen først.",
+    "secureNext": "Du gennemfører betalingen på en sikker side",
+    "mock": "Testtilstand: ingen rigtig betaling",
+    "saveErr": "Vi kunne ikke gemme dine svar. Tjek venligst din forbindelse og prøv igen.",
+    "saving": "Gemmer dine svar",
+    "doneH": "Betaling gennemført <em>(testtilstand)</em>",
+    "doneS": "I live-tilstand sender betalingssiden brugeren direkte til IQBrisk-platformen.",
+    "half": "Du har svaret på ${nb} ud af ${QUIZ.length} spørgsmål. De næste ${na} fokuserer på logik, tal og former."
+  },
+  "offer": {
+    "h1": "Dit IQ-resultat er <em>klar!</em>",
+    "calc": "Beregnet ud fra dine <b>{n}</b> svar",
+    "avg": "Gennemsnit",
+    "you": "Dig",
+    "gen": "Genial",
+    "promo": "<b>{code}</b> rabatkode anvendt: {pct}% rabat",
+    "left": "Reserveret til",
+    "trial": "{d}-dages prøveperiode",
+    "due": "Beløb til betaling i dag",
+    "save": "Spar {pct}%",
+    "cta": "Vis min IQ",
+    "saved": "Dit resultat er gemt på <b>{email}</b>",
+    "savedNo": "Dit resultat er gemt på din e-mail",
+    "trust": [
+      "Sikker betaling",
+      "Opsig når som helst",
+      "Venlig support"
+    ],
+    "payH": "Vælg en betalingsmetode",
+    "methods": [
+      "Apple Pay",
+      "Google Pay",
+      "Kredit- eller betalingskort"
+    ],
+    "mb": [
+      "Hurtig betaling med ét tryk",
+      "Dine kortoplysninger er beskyttet med kryptering"
+    ],
+    "btn": [
+      "Fortsæt med Apple Pay",
+      "Fortsæt med Google Pay",
+      "Fortsæt med kort"
+    ],
+    "payph": "Betalingsudbyder (Stripe, Paddle, Solidgate) opretter forbindelse her",
+    "getH": "Hvad du får",
+    "get": [
+      "Se dine detaljerede resultater og find ud af, hvor du rangerer blandt alle deltagere",
+      "Find ud af, hvor du stråler: logik, hastighed eller hukommelse",
+      "Opdag hvad der adskiller dit mindset fra resten",
+      "Lås op for praktiske tips til at skærpe dine kognitive evner"
+    ],
+    "planH": "Din personlige <em>4-ugers plan</em>",
+    "planSub": "Opbygget omkring dine mål og {t} om dagen",
+    "weeks": [
+      "I dag",
+      "Uge 1",
+      "Uge 2",
+      "Uge 3",
+      "Uge 4"
+    ],
+    "illus": "Illustrativ fremskrivning med daglig træning",
+    "defGoal": "Tænk hurtigere",
+    "defTime": "10 minutter",
+    "daily": "Daglige {t} træningspas med spil og gåder",
+    "terms": "Ved at trykke på knappen og gennemføre dit køb, accepterer du et betalt abonnement med automatisk fornyelse. Du bliver opkrævet {tp} i dag for en {d}-dages prøveperiode. Når prøveperioden udløber, fornyes dit abonnement automatisk til {mp}/måned, indtil det opsiges. Du kan opsige når som helst i dine kontoindstillinger. Support: {sup}",
+    "links": [
+      "Brugervilkår",
+      "Privatlivspolitik",
+      "Abonnementsvilkår",
+      "Refunderingspolitik"
+    ],
+    "cmpH": "Hvordan du sammenligner dig",
+    "scale": "IQ-skala",
+    "names": [
+      "Under gennemsnittet",
+      "Gennemsnitlig",
+      "Dig",
+      "Smart",
+      "Genius"
+    ],
+    "legend": "% = andel af personer med en lavere score",
+    "exp": "Din rabat udløber om",
+    "off": "{pct}% RABAT",
+    "lbl": [
+      "IQ 132",
+      "Dig",
+      "IQ 160"
+    ],
+    "profH": "Din IQ-profil",
+    "prof1": "Dit stærkeste område er <b>{cat}</b> med <b>{p}%</b>. Din <b>{cat2}</b> kan rumme et skjult potentiale.",
+    "prof2": "Din fulde kognitive profil viser, hvordan dine styrker arbejder sammen. Lås den op for at se den komplette oversigt.",
+    "lbl5": [
+      "Da Vinci",
+      "Marie Curie",
+      "Dig",
+      "Einstein",
+      "Tesla"
+    ],
+    "prof1b": "Vi har analyseret 5 områder af din tænkning. Din største styrke er <b>{cat}</b>.",
+    "prof2b": "Lås op for den fulde rapport for at se din præcise score på hvert område.",
+    "top": "Topstyrke",
+    "lockt": "Score skjult",
+    "getnow": "Få nu",
+    "discH": "Find din <em>IQ</em>",
+    "discS": "Lås op for din komplette kognitive profil.",
+    "pills": [
+      "Hukommelse",
+      "Tal",
+      "Visuel",
+      "Logik"
+    ],
+    "pmA": [
+      "Nem og privat betaling med Face ID eller Touch ID",
+      "Holder dine finansielle oplysninger sikre med end-to-end kryptering",
+      "Beskyttet af Apple Pays unikke enhedskontonummer"
+    ],
+    "pmG": [
+      "Hurtig betaling med kort gemt på din Google-konto",
+      "Dit kortnummer deles aldrig med os",
+      "Beskyttet af Googles sikkerhed"
+    ],
+    "cont": "Fortsæt med",
+    "ssl": "Dine betalingsoplysninger er sikre med SSL/TLS-kryptering",
+    "cardBtn": "Betal med kort",
+    "cardNote": "Den sikre kortformular fra din betalingsudbyder åbner her",
+    "cardL": "Kredit- eller betalingskort",
+    "revH": "Hvad vores brugere siger",
+    "revs": [
+      {
+        "t": "Mere end et tal",
+        "x": "Oversigten hjalp mig med at forstå mine resultater udover blot et enkelt IQ-tal.",
+        "n": "<b>Emily Carter</b>"
+      },
+      {
+        "t": "Klar og let at følge",
+        "x": "Jeg kunne lide, at mine resultater blev forklaret enkelt, med alt samlet i én visuel profil.",
+        "n": "<b>James Wilson</b>"
+      },
+      {
+        "t": "Et interessant perspektiv",
+        "x": "Jeg kom for at få min IQ-score og blev for at udforske de forskellige måder, jeg tænker på.",
+        "n": "<b>Sophie Bennett</b>"
+      }
+    ],
+    "revNote": "Eksempel på anmeldelser: erstat med rigtige kundeanmeldelser før lancering",
+    "faqH": "Ofte stillede spørgsmål",
+    "faq": [
+      [
+        "Hvorfor er denne IQ-test anderledes end andre, du finder online?",
+        "Den blander hukommelses-, logik-, tal- og visuelle opgaver i én kort session, og din rapport opdeler resultatet efter område i stedet for blot at give dig et enkelt tal."
+      ],
+      [
+        "Giver denne IQ-test præcise resultater?",
+        "Du får et solidt estimat baseret på dine svar. Som enhver anden online test er det ikke en klinisk vurdering, men det er en fantastisk måde at se dine styrker og svagheder på."
+      ],
+      [
+        "Er mine resultater private?",
+        "Ja. Dine resultater er personlige og vises ikke til andre. Du kan læse detaljerne i vores privatlivspolitik."
+      ],
+      [
+        "Kan jeg tage testen igen senere?",
+        "Ja. Du kan tage den igen når som helst og sammenligne, hvordan dit resultat ændrer sig."
+      ],
+      [
+        "Hvad finder jeg i min IQ-rapport?",
+        "Din IQ-score, en opdeling af hukommelse, logik, tal og visuel perception, samt tips til, hvor du kan forbedre dig mest."
+      ],
+      [
+        "Vil dette hjælpe mig med at skærpe mit sind?",
+        "Ja. Din plan indeholder korte daglige øvelser, der fokuserer på de områder, hvor du har mest plads til vækst."
+      ]
+    ],
+    "up": {
+      "h": "Brain Boost Pack",
+      "s": "Tænk hurtigere, husk mere.",
+      "b": [
+        "Memory Mastery: 66-siders guide",
+        "30 dages 10-minutters hjernetræning",
+        "Engangspris: {price}"
+      ],
+      "btn": "Fortsæt",
+      "note": "Tryk på Fortsæt for at få øjeblikkelig adgang. Dette er en engangsbetaling, ikke et abonnement.",
+      "cards": [
+        "Memory Mastery",
+        "Daglig træning",
+        "Logikøvelser",
+        "Hurtiglæsning",
+        "Puslespilsbog",
+        "Fokusplan"
+      ]
+    },
+    "termsLinks": "Se vores <a href=\"{t}\" target=\"_blank\" rel=\"noopener\">brugervilkår</a>, <a href=\"{t}\" target=\"_blank\" rel=\"noopener\">abonnementsvilkår</a> og <a href=\"{r}\" target=\"_blank\" rel=\"noopener\">refunderingspolitik</a>.",
+    "edit": "Skift e-mail",
+    "bad": "Indtast venligst en gyldig e-mail",
+    "applyBtn": "Betal med Apple Pay",
+    "saveBtn": "Gem",
+    "disc2": "Ved at fortsætte bekræfter jeg, at jeg har læst og accepterer <a href=\"{t}\" target=\"_blank\" rel=\"noopener\">brugervilkårene</a>, <a href=\"{t}\" target=\"_blank\" rel=\"noopener\">faktureringsvilkårene</a> og <a href=\"{r}\" target=\"_blank\" rel=\"noopener\">refunderingspolitikken</a>. Start din {d}-dages prøveperiode for {tp}. Efter prøveperioden bliver du opkrævet {mp} hver måned fra {date}, indtil du opsiger. Ved at gennemføre dit køb giver du samtykke til, at vi gemmer dine betalingsoplysninger sikkert til fremtidige opkrævninger. Ingen refusion for delvise perioder. Du kan til enhver tid opsige dit abonnement via kontoindstillinger eller ved at kontakte support på <a href=\"mailto:{sup}\">{sup}</a>.",
+    "cn": "Kortnummer",
+    "ce": "MM / YY",
+    "cc": "CVC",
+    "cardPay": "Betal {tp}",
+    "locale": "da-DK",
+    "up2": {
+      "chip": "Engangstilbud",
+      "was": "Normalpris",
+      "now": "I dag",
+      "save": "Spar {pct}%",
+      "no": "Nej tak",
+      "ico": [
+        "book",
+        "cal",
+        "tag"
+      ]
+    },
+    "coH": "Din IQ-rapport er <em>kun ét skridt væk</em>",
+    "secure": "Sikker betaling",
+    "item": "IQ-test",
+    "discL": "{pct}% introduktionsrabat",
+    "saveL": "Du har lige sparet {amt} ({pct}% rabat)",
+    "emailL": "E-mail:",
+    "payWith": "Betal med",
+    "orL": "eller",
+    "payCard": "Betal med kort",
+    "reserved": "Din rabat er reserveret i",
+    "min": "min",
+    "close": "Luk",
+    "payWord": "Pay",
+    "revealIntro": "Dine svar afspejler stærke kognitive evner. I den øverste percentil er dine styrker inden for <b>{l}</b> og <b>{p}</b> exceptionelle.",
+    "revealSuperior": "Overlegen (Top 9%)",
+    "revealDesc": "Du opdager hurtigt underliggende symmetri, strukturelle regler og ikke-verbale sammenhænge.",
+    "guarH": "100% risikofri 30-dages garanti",
+    "guarP": "Vi er sikre på nøjagtigheden af din IQ-analyse. Er du ikke fuldt ud tilfreds, kontakter du os blot inden for 30 dage for en fuld refusion uden spørgsmål.",
+    "pressH": "Vurderingsstandarder og normer",
+    "tickerU": "certifikat låst op"
+  },
+  "cats": {
+    "vis": "Visuel perception",
+    "pat": "Mønstergenkendelse",
+    "log": "Logisk tænkning",
+    "num": "Numeriske evner",
+    "mem": "Arbejdshukommelse"
+  }
+}

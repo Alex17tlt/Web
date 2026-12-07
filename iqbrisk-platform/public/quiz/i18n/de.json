@@ -1,0 +1,551 @@
+{
+  "intl": "de-DE",
+  "chrome": {
+    "back": "Zurück",
+    "skip": "Zur E-Mail springen",
+    "qCounter": "Frage {n} von {total}",
+    "pick": "Wähle deine Antwort:",
+    "cardDeclined": "Deine Karte wurde abgelehnt.",
+    "payFailedTitle": "Achtung!",
+    "payFailed": "Deine Zahlungsmethode ist fehlgeschlagen; bitte versuche eine andere Zahlungsmethode oder eine andere Karte",
+    "payLowBalance": "Das Guthaben auf deiner Karte reicht nicht aus; bitte versuche eine andere Karte oder eine andere Zahlungsmethode",
+    "close": "Schließen",
+    "continueNoPay": "Ohne Zahlung fortfahren",
+    "email": "E-Mail",
+    "cardForm": "Kartenformular",
+    "login": "Anmelden"
+  },
+  "half": {
+    "title": "Du bist <em>auf halbem Weg</em>!",
+    "sub": "Du hast {nb} von {total} Fragen beantwortet. Die nächsten {na} drehen sich um Logik, Zahlen und Formen.",
+    "tips": [
+      "Antworte aus dem Bauch. Der erste Gedanke stimmt oft",
+      "Es gibt kein Zeitlimit, aber Tempo zählt für deinen Wert",
+      "Dein vollständiger Bericht ist direkt nach dem Test bereit"
+    ],
+    "btn": "Weiter"
+  },
+  "email": {
+    "title": "Wohin sollen wir dein <em>IQ-Zertifikat</em> senden?",
+    "sub": "Gib deine E-Mail ein, um deine vollständige IQ-Analyse und dein persönliches kognitives Profil freizuschalten.",
+    "privacy": "Wir respektieren deine Privatsphäre und geben deine E-Mail nie weiter. Lies unsere <a href=\"{privacy}\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--p)\">Datenschutzerklärung</a>.",
+    "btn": "Meine Ergebnisse ansehen"
+  },
+  "loader": {
+    "title": "Wir analysieren deine <em>Antworten</em>",
+    "sub": "Wir vergleichen deine Ergebnisse mit Tausenden von Teilnehmern",
+    "steps": [
+      "Antworten werden geprüft",
+      "Dein IQ-Wert wird berechnet",
+      "Dein Trainingsplan wird erstellt"
+    ],
+    "tips": [
+      "Dein IQ-Wert mit einer ausführlichen Aufschlüsselung",
+      "Stärken in 4 kognitiven Bereichen",
+      "Ein persönlicher Plan für tägliches Training"
+    ]
+  },
+  "screens": {
+    "mword": {
+      "title": "Merk dir dieses <em>Wort</em>",
+      "sub": "Du brauchst es später"
+    },
+    "mnum1": {
+      "title": "Merk dir die <em>Zahlen</em>",
+      "sub": "Auf dem nächsten Bildschirm fragen wir dich danach"
+    },
+    "lk1": {
+      "title": "Ich merke mir Symbole und ihre Reihenfolge gut"
+    },
+    "mnum2": {
+      "title": "Merk dir die <em>Zahlen</em>",
+      "sub": "Auf dem nächsten Bildschirm fragen wir dich danach"
+    },
+    "lk2": {
+      "title": "Ich erkenne und ordne Formen leicht zu"
+    },
+    "mshp": {
+      "title": "Merk dir die <em>Formen</em> und ihre Reihenfolge",
+      "sub": "Auf dem nächsten Bildschirm fragen wir dich danach"
+    },
+    "form": {
+      "title": "Dein Denkmuster <em>nimmt Form an</em>",
+      "text": "Jede Antwort schärft dein kognitives Profil: wie du denkst, dich erinnerst und mit Druck umgehst. Nur noch ein paar, dann ist deine Auswertung bereit."
+    },
+    "mnum3": {
+      "title": "Merk dir die <em>Zahlen</em>",
+      "sub": "Auf dem nächsten Bildschirm fragen wir dich danach"
+    },
+    "almost": {
+      "title": "Fast <em>geschafft!</em>",
+      "text": "{pc} % geschafft. Noch ein paar Antworten, dann ist dein vollständiges IQ-Profil bereit."
+    },
+    "lk3": {
+      "title": "Du musst kein geborenes Genie sein. Regelmäßiges Üben entwickelt deinen Verstand wirklich"
+    },
+    "lk4": {
+      "title": "Ich vergleiche meine Leistung oft mit den Menschen um mich herum"
+    },
+    "edu": {
+      "title": "Welchen <em>Bildungsabschluss</em> hast du?",
+      "sub": "Damit vergleichen wir dich mit Menschen wie dir",
+      "opts": [
+        "Weiterführende Schule begonnen",
+        "Schulabschluss",
+        "Hochschule oder Berufsausbildung",
+        "Bachelor",
+        "Master oder Promotion"
+      ]
+    },
+    "confirm": {
+      "title": "<em>Antworten</em> bestätigen?",
+      "text": "Danach kannst du deine Antworten nicht mehr ändern.",
+      "btn": "Bestätigen und weiter"
+    }
+  },
+  "questions": {
+    "q01": {
+      "title": "Welches Quadrat ist <em>dunkler</em>?",
+      "sub": "Schau genau hin, bevor du antwortest",
+      "options": {
+        "a": "Links",
+        "b": "Rechts",
+        "c": "Gleich"
+      }
+    },
+    "q02": {
+      "title": "Wie viele <em>Dreiecke</em> findest du?",
+      "sub": "Zähle Dreiecke jeder Größe"
+    },
+    "q03": {
+      "title": "Lies <em>genau</em>",
+      "sub": "Sophia hat 12 Luftballons. Alle bis auf 5 fliegen weg. Wie viele bleiben übrig?"
+    },
+    "q04": {
+      "title": "Welche <em>Zahl</em> ist versteckt?",
+      "sub": "Achte auf die Punkte in einer anderen Farbe"
+    },
+    "q05": {
+      "title": "Was kommt <em>als Nächstes</em>?",
+      "sub": "Finde die Regel hinter der Folge"
+    },
+    "q06": {
+      "title": "Wie lautete die <em>letzte Ziffer</em>?",
+      "sub": "Aus dem Gedächtnis"
+    },
+    "q07": {
+      "title": "Wähle das fehlende <em>Teil</em>",
+      "sub": "Sieh dir das Bild als Ganzes an"
+    },
+    "q08": {
+      "title": "Wähle das fehlende <em>Stück</em>",
+      "sub": "Sieh dir die Zeilen und die Spalten an"
+    },
+    "q09": {
+      "title": "Vervollständige das <em>Muster</em>",
+      "sub": "Welche Form ersetzt das Fragezeichen?"
+    },
+    "q10": {
+      "title": "Welches Element <em>gehört nicht dazu</em>?",
+      "sub": "Sieh dir alle Bilder an",
+      "options": {
+        "a": "Galaxie",
+        "b": "Asteroid",
+        "c": "Stern",
+        "d": "Mond",
+        "e": "Komet",
+        "f": "U-Boot"
+      }
+    },
+    "q11": {
+      "title": "Finde die <em>fehlende Zahl</em>",
+      "sub": "Sieh dir den Schritt zwischen den Zahlen an"
+    },
+    "q12": {
+      "title": "Siehst du die <em>Zahl</em>?",
+      "sub": "Lass dir Zeit"
+    },
+    "q13": {
+      "title": "Wie viele <em>Formen</em> siehst du?",
+      "sub": "Zähle jeden Kreis, jedes Dreieck und jedes Quadrat"
+    },
+    "q14": {
+      "title": "Wie lautete die <em>4. Ziffer</em>?",
+      "sub": "Aus dem Gedächtnis"
+    },
+    "q15": {
+      "title": "Welcher Buchstabe kommt <em>als Nächstes</em>?",
+      "sub": "Sieh dir die Abstände zwischen den Buchstaben an"
+    },
+    "q16": {
+      "title": "Wie viele <em>lila Dreiecke</em>?",
+      "sub": "Zähle nur die Dreiecke, die lila sind"
+    },
+    "q17": {
+      "title": "Wie viele <em>Flächen</em> hat ein Würfel?",
+      "sub": "Stell es dir vor"
+    },
+    "q18": {
+      "title": "Wähle das fehlende <em>Stück</em>",
+      "sub": "Sieh dir die Zeilen und die Spalten an"
+    },
+    "q19": {
+      "title": "Siehst du die <em>richtige Zahl</em>?",
+      "sub": "Diese ist etwas kniffliger"
+    },
+    "q20": {
+      "title": "Finde die <em>fehlende Zahl</em>",
+      "sub": "Jede Zeile folgt derselben Regel"
+    },
+    "q21": {
+      "title": "Welche Form war die <em>3.</em>?",
+      "sub": "Aus dem Gedächtnis"
+    },
+    "q22": {
+      "title": "Finde die versteckten <em>Buchstaben</em>",
+      "sub": "3 Buchstaben, von links nach rechts"
+    },
+    "q23": {
+      "title": "Denk <em>genau</em> nach",
+      "sub": "Du überholst die Läuferin auf Platz 3. Auf welchem Platz bist du jetzt?",
+      "options": {
+        "a": "1.",
+        "b": "2.",
+        "c": "3.",
+        "d": "4."
+      }
+    },
+    "q24": {
+      "title": "Was kommt <em>als Nächstes</em>?",
+      "sub": "Jede Zahl hängt von den beiden davor ab"
+    },
+    "q25": {
+      "title": "Wie viele <em>Ziffern</em> siehst du?",
+      "sub": "Zähle nur die Zahlen"
+    },
+    "q26": {
+      "title": "Finde die <em>fehlende Figur</em>",
+      "sub": "Jede Zeile und jede Spalte enthält jede Form und jede Farbe genau einmal"
+    },
+    "q27": {
+      "title": "Was gehört in die <em>Lücke</em>?",
+      "sub": "Finde die Regel"
+    },
+    "q28": {
+      "title": "Wie lautete die <em>2. Ziffer</em>?",
+      "sub": "Aus dem Gedächtnis"
+    },
+    "q29": {
+      "title": "Vervollständige das <em>Muster</em>",
+      "sub": "Welches Stück passt in die Lücke?"
+    },
+    "q30": {
+      "title": "Vervollständige das <em>Muster</em>",
+      "sub": "Jede Zeile folgt derselben Regel"
+    },
+    "q31": {
+      "title": "Was kommt <em>als Nächstes</em>?",
+      "sub": "Achte darauf, wie sich der Abstand ändert"
+    },
+    "q32": {
+      "title": "Finde die <em>versteckte Zahl</em>",
+      "sub": "Schau genau hin"
+    },
+    "q33": {
+      "title": "Welches <em>Wort</em> solltest du dir merken?",
+      "sub": "Aus dem Gedächtnis"
+    },
+    "q34": {
+      "title": "Wie groß ist der <em>Winkel</em>?",
+      "sub": "Zwischen den Zeigern der Uhr um 3:00"
+    }
+  },
+  "loaderQ": {
+    "y": "Ja",
+    "n": "Nein",
+    "q": [
+      {
+        "chip": "Um deinen Plan zu verfeinern",
+        "q": "Bringst du meist zu Ende, was du anfängst?",
+        "hint": "Deine Antwort hilft uns, das richtige Tempo für dein Training zu wählen"
+      },
+      {
+        "chip": "Fast geschafft",
+        "q": "Fällt dir oft ein Detail auf, das anderen entgeht?",
+        "hint": "Das hilft uns, deinen Bericht persönlicher zu machen"
+      }
+    ]
+  },
+  "ui2": {
+    "memChip": "Gedächtnisaufgabe",
+    "ready": "Ich bin bereit",
+    "agree": "Wie sehr stimmst du zu?",
+    "lo": "Überhaupt nicht",
+    "hi": "Stimme voll zu",
+    "cont": "Weiter"
+  },
+  "ct": {
+    "teaserH": "Dein Ergebnis ist <em>bereit</em>",
+    "teaserS": "Wir haben deine {n} Antworten ausgewertet. Dein IQ-Wert und dein vollständiges kognitives Profil warten auf dich.",
+    "teaserDom": [
+      "Denken",
+      "Gedächtnis",
+      "Aufmerksamkeit",
+      "Tempo",
+      "Flexibilität"
+    ],
+    "teaserBtn": "Mein Ergebnis ansehen",
+    "locked": "Gesperrt",
+    "emailL": "E-Mail für deine Ergebnisse",
+    "emailPh": "your@email.com",
+    "consent": "Ich stimme einer Testphase für {tp} zu, die sich für {mp}/Monat verlängert, bis ich kündige.",
+    "links": "Lies die <a href=\"/terms-of-use\" target=\"_blank\" rel=\"noopener\">Nutzungsbedingungen</a>, die <a href=\"/privacy-policy\" target=\"_blank\" rel=\"noopener\">Datenschutzerklärung</a> und die <a href=\"/refund-policy\" target=\"_blank\" rel=\"noopener\">Erstattungsrichtlinie</a>.",
+    "submit": "Weiter zur Zahlung",
+    "wait": "Bitte warten",
+    "retry": "Erneut versuchen",
+    "badEmail": "Bitte gib eine gültige E-Mail-Adresse ein",
+    "needConsent": "Bitte setze das Häkchen, um den Bedingungen zuzustimmen",
+    "apiErr": "Etwas ist schiefgelaufen. Bitte versuche es erneut.",
+    "noAttempt": "Bitte schließe zuerst den Test ab.",
+    "secureNext": "Du schließt die Zahlung auf einer sicheren Seite ab",
+    "mock": "Testmodus: keine echte Zahlung",
+    "saveErr": "Wir konnten deine Antworten nicht speichern. Bitte prüfe deine Verbindung und versuche es erneut.",
+    "saving": "Deine Antworten werden gespeichert",
+    "doneH": "Zahlung abgeschlossen <em>(Testmodus)</em>",
+    "doneS": "Im Live-Modus leitet die Zahlungsseite direkt zur IQBrisk-Plattform weiter.",
+    "half": "Du hast ${nb} von ${QUIZ.length} Fragen beantwortet. Die nächsten ${na} drehen sich um Logik, Zahlen und Formen."
+  },
+  "offer": {
+    "h1": "Dein IQ-Ergebnis ist <em>bereit!</em>",
+    "calc": "Berechnet aus deinen <b>{n}</b> Antworten",
+    "avg": "Durchschnitt",
+    "you": "Du",
+    "gen": "Genie",
+    "promo": "Aktionscode <b>{code}</b> angewendet: {pct} % Rabatt",
+    "left": "Reserviert für",
+    "trial": "{d}-tägige Testphase",
+    "due": "Heute zu zahlen",
+    "save": "Spare {pct} %",
+    "cta": "Meinen IQ anzeigen",
+    "saved": "Dein Ergebnis ist unter <b>{email}</b> gespeichert",
+    "savedNo": "Dein Ergebnis ist in deiner E-Mail gespeichert",
+    "trust": [
+      "Sichere Zahlung",
+      "Jederzeit kündbar",
+      "Freundlicher Support"
+    ],
+    "payH": "Wähle eine Zahlungsart",
+    "methods": [
+      "Apple Pay",
+      "Google Pay",
+      "Kredit- oder Debitkarte"
+    ],
+    "mb": [
+      "Schnelle Zahlung mit einem Tipp",
+      "Deine Kartendaten sind verschlüsselt geschützt"
+    ],
+    "btn": [
+      "Weiter mit Apple Pay",
+      "Weiter mit Google Pay",
+      "Weiter mit Karte"
+    ],
+    "payph": "Der Zahlungsanbieter (Stripe, Paddle, Solidgate) wird hier verbunden",
+    "getH": "Das bekommst du",
+    "get": [
+      "Sieh dir deine ausführlichen Ergebnisse an und wo du unter allen Teilnehmern liegst",
+      "Finde heraus, wo du glänzt: Logik, Tempo oder Gedächtnis",
+      "Entdecke, was deine Denkweise von anderen unterscheidet",
+      "Schalte praktische Tipps frei, um deine kognitiven Fähigkeiten zu schärfen"
+    ],
+    "planH": "Dein persönlicher <em>4-Wochen-Plan</em>",
+    "planSub": "Abgestimmt auf deine Ziele und {t} am Tag",
+    "weeks": [
+      "Heute",
+      "Woche 1",
+      "Woche 2",
+      "Woche 3",
+      "Woche 4"
+    ],
+    "illus": "Beispielhafte Entwicklung bei täglichem Training",
+    "defGoal": "Schneller denken",
+    "defTime": "10 Minuten",
+    "daily": "Tägliche Übungen von {t} mit Spielen und Rätseln",
+    "terms": "Mit dem Tippen auf die Schaltfläche und dem Abschluss des Kaufs stimmst du einem kostenpflichtigen Abonnement mit automatischer Verlängerung zu. Heute werden {tp} für eine {d}-tägige Testphase berechnet. Danach verlängert sich dein Abonnement automatisch für {mp}/Monat, bis du kündigst. Du kannst jederzeit in den Kontoeinstellungen kündigen. Support: {sup}",
+    "links": [
+      "Nutzungsbedingungen",
+      "Datenschutzerklärung",
+      "Abonnementbedingungen",
+      "Erstattungsrichtlinie"
+    ],
+    "cmpH": "So liegst du im Vergleich",
+    "scale": "IQ-Skala",
+    "names": [
+      "Unter dem Durchschnitt",
+      "Durchschnitt",
+      "Du",
+      "Klug",
+      "Genie"
+    ],
+    "legend": "% = Anteil der Menschen mit einem niedrigeren Wert",
+    "exp": "Dein Rabatt läuft ab in",
+    "off": "{pct} % RABATT",
+    "lbl": [
+      "IQ 132",
+      "Du",
+      "IQ 160"
+    ],
+    "profH": "Dein IQ-Profil",
+    "prof1": "Dein stärkster Bereich ist <b>{cat}</b> mit <b>{p} %</b>. Dein Bereich <b>{cat2}</b> könnte einen verborgenen Vorteil haben.",
+    "prof2": "Dein vollständiges kognitives Profil zeigt, wie deine Stärken zusammenwirken. Schalte es frei, um die ganze Aufschlüsselung zu sehen.",
+    "lbl5": [
+      "Da Vinci",
+      "Marie Curie",
+      "Du",
+      "Einstein",
+      "Tesla"
+    ],
+    "prof1b": "Wir haben 5 Bereiche deines Denkens ausgewertet. Deine herausragende Stärke ist <b>{cat}</b>.",
+    "prof2b": "Schalte den vollständigen Bericht frei, um deinen genauen Wert in jedem Bereich zu sehen.",
+    "top": "Größte Stärke",
+    "lockt": "Wert verborgen",
+    "getnow": "Jetzt holen",
+    "discH": "Entdecke deinen <em>IQ</em>",
+    "discS": "Schalte dein vollständiges kognitives Profil frei.",
+    "pills": [
+      "Gedächtnis",
+      "Zahlen",
+      "Visuell",
+      "Logik"
+    ],
+    "pmA": [
+      "Einfache und private Zahlungen mit Face ID oder Touch ID",
+      "Schützt deine Finanzdaten mit Ende-zu-Ende-Verschlüsselung",
+      "Geschützt durch die eindeutige Gerätenummer von Apple Pay"
+    ],
+    "pmG": [
+      "Schnelle Zahlung mit den Karten in deinem Google-Konto",
+      "Deine Kartennummer wird nie an uns weitergegeben",
+      "Geschützt durch die Sicherheit von Google"
+    ],
+    "cont": "Weiter mit",
+    "ssl": "Deine Zahlungsdaten sind mit SSL/TLS-Verschlüsselung geschützt",
+    "cardBtn": "Mit Karte zahlen",
+    "cardNote": "Das sichere Kartenformular deines Zahlungsanbieters öffnet sich hier",
+    "cardL": "Kredit- oder Debitkarte",
+    "revH": "Das sagen unsere Nutzer",
+    "revs": [
+      {
+        "t": "Mehr als eine Zahl",
+        "x": "Die Aufschlüsselung hat mir geholfen, meine Ergebnisse über einen einzelnen IQ-Wert hinaus zu verstehen.",
+        "n": "<b>Emily Carter</b>"
+      },
+      {
+        "t": "Klar und leicht zu folgen",
+        "x": "Mir hat gefallen, dass meine Ergebnisse einfach erklärt wurden, alles in einem visuellen Profil.",
+        "n": "<b>James Wilson</b>"
+      },
+      {
+        "t": "Eine interessante Sicht",
+        "x": "Ich kam wegen meines IQ-Werts und bin geblieben, um die verschiedenen Arten meines Denkens zu entdecken.",
+        "n": "<b>Sophie Bennett</b>"
+      }
+    ],
+    "revNote": "Beispielbewertungen: vor dem Start durch echte Kundenstimmen ersetzen",
+    "faqH": "Häufige Fragen",
+    "faq": [
+      [
+        "Warum unterscheidet sich dieser IQ-Test von anderen im Internet?",
+        "Er mischt Gedächtnis, Logik, Zahlen und visuelle Aufgaben in einer kurzen Sitzung, und dein Bericht schlüsselt das Ergebnis nach Bereichen auf, statt nur eine Zahl zu nennen."
+      ],
+      [
+        "Liefert dieser IQ-Test genaue Ergebnisse?",
+        "Du bekommst eine solide Schätzung auf Grundlage deiner Antworten. Wie jeder Online-Test ist er keine klinische Untersuchung, aber ein guter Weg, deine Stärken und Schwachstellen zu sehen."
+      ],
+      [
+        "Bleiben meine Ergebnisse privat?",
+        "Ja. Deine Ergebnisse sind persönlich und werden niemand anderem gezeigt. Die Einzelheiten stehen in unserer Datenschutzerklärung."
+      ],
+      [
+        "Kann ich den Test später wiederholen?",
+        "Ja. Du kannst ihn jederzeit wiederholen und vergleichen, wie sich dein Ergebnis verändert."
+      ],
+      [
+        "Was steht in meinem IQ-Bericht?",
+        "Deinen IQ-Wert, eine Aufschlüsselung nach Gedächtnis, Logik, Zahlen und visueller Wahrnehmung sowie Tipps, wo du am meisten zulegen kannst."
+      ],
+      [
+        "Hilft mir das, meinen Verstand zu schärfen?",
+        "Ja. Dein Plan enthält kurze tägliche Übungen für die Bereiche, in denen du am meisten wachsen kannst."
+      ]
+    ],
+    "up": {
+      "h": "Brain Boost Pack",
+      "s": "Schneller denken, mehr behalten.",
+      "b": [
+        "Memory Mastery: Ratgeber, 66 Seiten",
+        "30 Tage Gehirntraining à 10 Minuten",
+        "Einmaliger Preis: {price}"
+      ],
+      "btn": "Weiter",
+      "note": "Tippe auf Weiter, um sofort Zugang zu bekommen. Das ist eine einmalige Zahlung, kein Abonnement.",
+      "cards": [
+        "Memory Mastery",
+        "Tägliche Übungen",
+        "Logikübungen",
+        "Schnelllesen",
+        "Rätselbuch",
+        "Fokusplan"
+      ]
+    },
+    "termsLinks": "Sieh dir unsere <a href=\"{t}\" target=\"_blank\" rel=\"noopener\">Nutzungsbedingungen</a>, <a href=\"{t}\" target=\"_blank\" rel=\"noopener\">Abonnementbedingungen</a> und die <a href=\"{r}\" target=\"_blank\" rel=\"noopener\">Erstattungsrichtlinie</a> an.",
+    "edit": "E-Mail ändern",
+    "bad": "Bitte gib eine gültige E-Mail-Adresse ein",
+    "applyBtn": "Mit Apple Pay zahlen",
+    "saveBtn": "Speichern",
+    "disc2": "Indem ich fortfahre, bestätige ich, dass ich die <a href=\"{t}\" target=\"_blank\" rel=\"noopener\">Nutzungsbedingungen</a>, die <a href=\"{t}\" target=\"_blank\" rel=\"noopener\">Abrechnungsbedingungen</a> und die <a href=\"{r}\" target=\"_blank\" rel=\"noopener\">Erstattungsrichtlinie</a> gelesen habe und ihnen zustimme. Starte deine {d}-tägige Testphase für {tp}. Danach werden ab dem {date} jeden Monat {mp} berechnet, bis du kündigst. Mit dem Kauf willigst du ein, dass wir deine Zahlungsdaten sicher für künftige Abbuchungen speichern. Keine Erstattung für angebrochene Zeiträume. Du kannst dein Abonnement jederzeit in den Kontoeinstellungen oder über den Support unter <a href=\"mailto:{sup}\">{sup}</a> kündigen.",
+    "cn": "Kartennummer",
+    "ce": "MM / YY",
+    "cc": "CVC",
+    "cardPay": "{tp} zahlen",
+    "locale": "de-DE",
+    "up2": {
+      "chip": "Einmaliges Angebot",
+      "was": "Regulärer Preis",
+      "now": "Heute",
+      "save": "Spare {pct} %",
+      "no": "Nein danke",
+      "ico": [
+        "book",
+        "cal",
+        "tag"
+      ]
+    },
+    "coH": "Dein IQ-Bericht ist <em>nur einen Schritt entfernt</em>",
+    "secure": "Sichere Zahlung",
+    "item": "IQ-Test",
+    "discL": "{pct} % Einführungsrabatt",
+    "saveL": "Du hast gerade {amt} gespart ({pct} % Rabatt)",
+    "emailL": "E-Mail:",
+    "payWith": "Bezahlen mit",
+    "orL": "oder",
+    "payCard": "Mit Karte zahlen",
+    "reserved": "Dein Rabatt ist reserviert für",
+    "min": "Min.",
+    "close": "Schließen",
+    "payWord": "",
+    "revealIntro": "Deine Antworten spiegeln eine ausgeprägte kognitive Begabung wider. Du liegst im oberen Prozentbereich – deine Stärken in <b>{l}</b> und <b>{p}</b> sind außergewöhnlich.",
+    "revealSuperior": "Überdurchschnittlich (Top 9 %)",
+    "revealDesc": "Du erkennst schnell zugrundeliegende Symmetrien, strukturelle Regeln und nicht-verbale Zusammenhänge.",
+    "guarH": "100 % risikofreie 30-Tage-Garantie",
+    "guarP": "Wir sind überzeugt von der Genauigkeit deiner IQ-Analyse. Wenn du mit deinem Bericht nicht vollkommen zufrieden bist, kontaktiere uns innerhalb von 30 Tagen für eine volle Rückerstattung – ohne Wenn und Aber.",
+    "pressH": "Teststandards & Normen",
+    "tickerU": "Zertifikat freigeschaltet"
+  },
+  "cats": {
+    "vis": "Visuelle Wahrnehmung",
+    "pat": "Mustererkennung",
+    "log": "Logisches Denken",
+    "num": "Zahlenverständnis",
+    "mem": "Arbeitsgedächtnis"
+  }
+}

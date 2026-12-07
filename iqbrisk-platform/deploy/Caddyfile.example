@@ -7,6 +7,13 @@ iqbrisk.com, www.iqbrisk.com {
 		reverse_proxy 127.0.0.1:3000
 	}
 
+	# Quiz experiment: served by the platform app (public/quiz)
+	redir /quiz /quiz/ 308
+	handle /quiz/* {
+		rewrite /quiz/ /quiz/index.html?{query}
+		reverse_proxy 127.0.0.1:3000
+	}
+
 	handle {
 		# ← your existing landing directives go here (root, file_server, …)
 	}
@@ -23,5 +30,6 @@ app.iqbrisk.com {
 		-Server
 	}
 	redir /test/* https://iqbrisk.com{uri} 308
+	redir /quiz/* https://iqbrisk.com{uri} 308
 	reverse_proxy 127.0.0.1:3000
 }

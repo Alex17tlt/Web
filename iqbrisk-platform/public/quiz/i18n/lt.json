@@ -1,0 +1,551 @@
+{
+  "intl": "lt-LT",
+  "chrome": {
+    "back": "Atgal",
+    "skip": "Praleisti iki el. pašto",
+    "qCounter": "{n} klausimas iš {total}",
+    "pick": "Pasirink atsakymą:",
+    "cardDeclined": "Tavo kortelė atmesta.",
+    "payFailedTitle": "Dėmesio!",
+    "payFailed": "Tavo mokėjimo būdas nepavyko; pabandyk kitą mokėjimo būdą arba kitą kortelę",
+    "payLowBalance": "Tavo kortelėje nepakanka lėšų; pabandyk kitą kortelę arba kitą mokėjimo būdą",
+    "close": "Uždaryti",
+    "continueNoPay": "Tęsti be mokėjimo",
+    "email": "El. paštas",
+    "cardForm": "Kortelės forma",
+    "login": "Prisijungti"
+  },
+  "half": {
+    "title": "Jau <em>įpusėjai</em>!",
+    "sub": "Atsakei į {nb} iš {total} klausimų. Kiti {na} skirti logikai, skaičiams ir formoms.",
+    "tips": [
+      "Atsakyk instinktyviai. Pirma mintis dažnai būna teisinga",
+      "Laiko limito nėra, bet greitis svarbus tavo rezultatui",
+      "Išsami ataskaita bus paruošta iškart po testo"
+    ],
+    "btn": "Tęsti"
+  },
+  "email": {
+    "title": "Kur turėtume išsiųsti tavo <em>IQ sertifikatą</em>?",
+    "sub": "Įvesk el. paštą, kad atrakintum visą IQ analizę ir asmeninį kognityvinį profilį.",
+    "privacy": "Gerbiame tavo privatumą ir niekada nebendriname tavo el. pašto. Peržiūrėk mūsų <a href=\"{privacy}\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--p)\">Privatumo politiką</a>.",
+    "btn": "Žiūrėti rezultatus"
+  },
+  "loader": {
+    "title": "Analizuojame tavo <em>atsakymus</em>",
+    "sub": "Lyginame tavo rezultatus su tūkstančiais kitų dalyvių",
+    "steps": [
+      "Tikriname atsakymus",
+      "Skaičiuojame tavo IQ balą",
+      "Ruošiame tavo treniruočių planą"
+    ],
+    "tips": [
+      "Tavo IQ balas su išsamia analize",
+      "Stipriosios pusės 4 kognityvinėse srityse",
+      "Asmeninis planas kasdienėms treniruotėms"
+    ]
+  },
+  "screens": {
+    "mword": {
+      "title": "Įsimink šį <em>žodį</em>",
+      "sub": "Jo prireiks vėliau"
+    },
+    "mnum1": {
+      "title": "Įsimink <em>skaičius</em>",
+      "sub": "Paklausime apie juos kitame ekrane"
+    },
+    "lk1": {
+      "title": "Turiu gerą atmintį simboliams ir jų tvarkai"
+    },
+    "mnum2": {
+      "title": "Įsimink <em>skaičius</em>",
+      "sub": "Paklausime apie juos kitame ekrane"
+    },
+    "lk2": {
+      "title": "Lengvai atpažįstu ir suderinu formas"
+    },
+    "mshp": {
+      "title": "Įsimink <em>formas</em> ir jų tvarką",
+      "sub": "Paklausime apie jas kitame ekrane"
+    },
+    "form": {
+      "title": "Tavo mąstymo modelis <em>ryškėja</em>",
+      "text": "Kiekvienas atsakymas patikslina tavo kognityvinį portretą: kaip mąstai, įsimeni ir susidoroji su įtampa. Dar tik keli klausimai ir tavo analizė bus paruošta."
+    },
+    "mnum3": {
+      "title": "Įsimink <em>skaičius</em>",
+      "sub": "Paklausime apie juos kitame ekrane"
+    },
+    "almost": {
+      "title": "Jau <em>beveik!</em>",
+      "text": "{pc}% baigta. Dar keli atsakymai ir tavo pilnas IQ profilis bus paruoštas."
+    },
+    "lk3": {
+      "title": "Nebūtina būti genijumi. Nuolatinė praktika iš tikrųjų lavina protą"
+    },
+    "lk4": {
+      "title": "Dažnai lyginu savo pasiekimus su aplinkiniais"
+    },
+    "edu": {
+      "title": "Koks tavo <em>išsilavinimo</em> lygis?",
+      "sub": "Naudojame tai, kad palygintume tave su panašiais žmonėmis",
+      "opts": [
+        "Vidurinis išsilavinimas",
+        "Vidurinė mokykla",
+        "Kolegija arba profesinė mokykla",
+        "Bakalauro laipsnis",
+        "Magistro laipsnis arba daktaro laipsnis"
+      ]
+    },
+    "confirm": {
+      "title": "Patvirtinti <em>atsakymus?</em>",
+      "text": "Po šio žingsnio atsakymų pakeisti nebegalėsi.",
+      "btn": "Patvirtinti ir tęsti"
+    }
+  },
+  "questions": {
+    "q01": {
+      "title": "Kuris kvadratas <em>tamsesnis</em>?",
+      "sub": "Prieš atsakydamas gerai įsižiūrėk",
+      "options": {
+        "a": "Kairysis",
+        "b": "Dešinysis",
+        "c": "Vienodi"
+      }
+    },
+    "q02": {
+      "title": "Kiek <em>trikampių</em> matai?",
+      "sub": "Suskaičiuok visų dydžių trikampius"
+    },
+    "q03": {
+      "title": "Skaityk <em>atidžiai</em>",
+      "sub": "Sofija turi 12 balionų. Visi, išskyrus 5, nuskrido. Kiek balionų liko?"
+    },
+    "q04": {
+      "title": "Koks <em>skaičius</em> paslėptas?",
+      "sub": "Susikoncentruok į kitos spalvos taškus"
+    },
+    "q05": {
+      "title": "Kas <em>toliau</em>?",
+      "sub": "Surask sekos taisyklę"
+    },
+    "q06": {
+      "title": "Koks buvo <em>paskutinis skaitmuo</em>?",
+      "sub": "Iš atminties"
+    },
+    "q07": {
+      "title": "Pasirink trūkstamą <em>fragmentą</em>",
+      "sub": "Pažvelk į paveikslėlį kaip į visumą"
+    },
+    "q08": {
+      "title": "Pasirink trūkstamą <em>detalę</em>",
+      "sub": "Pažvelk į eilutes ir stulpelius"
+    },
+    "q09": {
+      "title": "Užbaik <em>seką</em>",
+      "sub": "Kokia figūra pakeičia klaustuką?"
+    },
+    "q10": {
+      "title": "Kuris elementas <em>netinka</em>?",
+      "sub": "Peržiūrėk visus paveikslėlius",
+      "options": {
+        "a": "Galaktika",
+        "b": "Asteroidas",
+        "c": "Žvaigždė",
+        "d": "Mėnulis",
+        "e": "Kometa",
+        "f": "Povandeninis laivas"
+      }
+    },
+    "q11": {
+      "title": "Surask <em>trūkstamą skaičių</em>",
+      "sub": "Pažvelk į žingsnį tarp skaičių"
+    },
+    "q12": {
+      "title": "Ar matai <em>skaičių</em>?",
+      "sub": "Neskubėk"
+    },
+    "q13": {
+      "title": "Kiek <em>figūrų</em> matai?",
+      "sub": "Suskaičiuok visus apskritimus, trikampius ir kvadratus"
+    },
+    "q14": {
+      "title": "Koks buvo <em>4-as skaitmuo</em>?",
+      "sub": "Iš atminties"
+    },
+    "q15": {
+      "title": "Kuri raidė eina <em>toliau</em>?",
+      "sub": "Pažiūrėk į tarpus tarp raidžių"
+    },
+    "q16": {
+      "title": "Kiek yra <em>violetinių trikampių</em>?",
+      "sub": "Skaičiuok tik violetinius trikampius"
+    },
+    "q17": {
+      "title": "Kiek <em>briaunų</em> turi kubas?",
+      "sub": "Įsivaizduok tai mintyse"
+    },
+    "q18": {
+      "title": "Išrink trūkstamą <em>detalę</em>",
+      "sub": "Pažiūrėk į eilutes ir stulpelius"
+    },
+    "q19": {
+      "title": "Ar matai <em>teisingą skaičių</em>?",
+      "sub": "Šis šiek tiek sudėtingesnis"
+    },
+    "q20": {
+      "title": "Rask <em>trūkstamą skaičių</em>",
+      "sub": "Kiekviena eilutė atitinka tą pačią taisyklę"
+    },
+    "q21": {
+      "title": "Kuri figūra buvo <em>3-ia</em>?",
+      "sub": "Iš atminties"
+    },
+    "q22": {
+      "title": "Rask paslėptas <em>raides</em>",
+      "sub": "3 raidės, iš kairės į dešinę"
+    },
+    "q23": {
+      "title": "Gerai <em>apgalvok</em>",
+      "sub": "Tu aplenki bėgiką, esantį 3-ioje vietoje. Kelintoje vietoje esi dabar?",
+      "options": {
+        "a": "1-a",
+        "b": "2-a",
+        "c": "3-ia",
+        "d": "4-a"
+      }
+    },
+    "q24": {
+      "title": "Kas eina <em>toliau</em>?",
+      "sub": "Kiekvienas skaičius priklauso nuo dviejų prieš jį einančių"
+    },
+    "q25": {
+      "title": "Kiek <em>skaitmenų</em> matai?",
+      "sub": "Skaičiuok tik skaičius"
+    },
+    "q26": {
+      "title": "Rask <em>trūkstamą figūrą</em>",
+      "sub": "Kiekvienoje eilutėje ir stulpelyje kiekviena figūra ir spalva yra po vieną kartą"
+    },
+    "q27": {
+      "title": "Kas tinka į <em>tuščią vietą</em>?",
+      "sub": "Rask taisyklę"
+    },
+    "q28": {
+      "title": "Koks buvo <em>2-as skaitmuo</em>?",
+      "sub": "Iš atminties"
+    },
+    "q29": {
+      "title": "Užbaik <em>seką</em>",
+      "sub": "Kuri detalė tinka į tarpą?"
+    },
+    "q30": {
+      "title": "Užbaik <em>seką</em>",
+      "sub": "Kiekviena eilutė atitinka tą pačią taisyklę"
+    },
+    "q31": {
+      "title": "Kas eina <em>toliau</em>?",
+      "sub": "Stebėk, kaip keičiasi tarpas"
+    },
+    "q32": {
+      "title": "Rask <em>paslėptą skaičių</em>",
+      "sub": "Įdėmiai pažiūrėk"
+    },
+    "q33": {
+      "title": "Kokį <em>žodį</em> prašėme įsiminti?",
+      "sub": "Iš atminties"
+    },
+    "q34": {
+      "title": "Koks yra <em>kampas</em>?",
+      "sub": "Tarp laikrodžio rodyklių 3:00 val."
+    }
+  },
+  "loaderQ": {
+    "y": "Taip",
+    "n": "Ne",
+    "q": [
+      {
+        "chip": "Kad patikslintume tavo planą",
+        "q": "Ar paprastai užbaigi tai, ką pradedi?",
+        "hint": "Tavo atsakymas padeda mums nustatyti tinkamą treniruočių tempą"
+      },
+      {
+        "chip": "Jau beveik viskas",
+        "q": "Ar dažnai pastebi detales, kurias kiti praleidžia?",
+        "hint": "Tai padeda mums personalizuoti tavo ataskaitą"
+      }
+    ]
+  },
+  "ui2": {
+    "memChip": "Atminties užduotis",
+    "ready": "Esu pasiruošęs",
+    "agree": "Kiek sutinki su šiuo teiginiu?",
+    "lo": "Visiškai nesutinku",
+    "hi": "Visiškai sutinku",
+    "cont": "Tęsti"
+  },
+  "ct": {
+    "teaserH": "Tavo rezultatas <em>paruoštas</em>",
+    "teaserS": "Išanalizavome tavo {n} atsakymus. Tavo IQ įvertinimas ir išsamus kognityvinis profilis jau laukia.",
+    "teaserDom": [
+      "Logika",
+      "Atmintis",
+      "Dėmesys",
+      "Greitis",
+      "Lankstumas"
+    ],
+    "teaserBtn": "Žiūrėti rezultatą",
+    "locked": "Užrakinta",
+    "emailL": "El. paštas rezultatams gauti",
+    "emailPh": "your@email.com",
+    "consent": "Sutinku su {tp} bandomuoju laikotarpiu, kuris atsinaujina už {mp}/mėn., kol bus atšauktas.",
+    "links": "Perskaityk <a href=\"/terms-of-use\" target=\"_blank\" rel=\"noopener\">Naudojimosi sąlygas</a>, <a href=\"/privacy-policy\" target=\"_blank\" rel=\"noopener\">Privatumo politiką</a> ir <a href=\"/refund-policy\" target=\"_blank\" rel=\"noopener\">Grąžinimo politiką</a>.",
+    "submit": "Tęsti mokėjimą",
+    "wait": "Prašome palaukti",
+    "retry": "Bandyti dar kartą",
+    "badEmail": "Įvesk galiojantį el. pašto adresą",
+    "needConsent": "Prašome pažymėti langelį, kad sutinki su sąlygomis",
+    "apiErr": "Įvyko klaida. Bandyk dar kartą.",
+    "noAttempt": "Pirmiausia užbaik testą.",
+    "secureNext": "Mokėjimą užbaigsi saugiame puslapyje",
+    "mock": "Testavimo režimas: mokėjimas nevyksta",
+    "saveErr": "Nepavyko išsaugoti tavo atsakymų. Patikrink ryšį ir bandyk dar kartą.",
+    "saving": "Išsaugomi atsakymai",
+    "doneH": "Mokėjimas atliktas <em>(testavimo režimas)</em>",
+    "doneS": "Tikrame režime mokėjimo puslapis nukreipia vartotoją tiesiai į IQBrisk platformą.",
+    "half": "Atsakei į ${nb} iš ${QUIZ.length} klausimų. Kiti ${na} skirti logikai, skaičiams ir formoms."
+  },
+  "offer": {
+    "h1": "Tavo IQ rezultatas <em>paruoštas!</em>",
+    "calc": "Apskaičiuota pagal tavo <b>{n}</b> atsakymus",
+    "avg": "Vidutinis",
+    "you": "Tu",
+    "gen": "Genijus",
+    "promo": "Pritaikytas nuolaidos kodas <b>{code}</b>: {pct}% nuolaida",
+    "left": "Rezervuota",
+    "trial": "{d} dienų bandomasis laikotarpis",
+    "due": "Mokėtina suma šiandien",
+    "save": "Sutaupykite {pct}%",
+    "cta": "Sužinoti mano IQ",
+    "saved": "Jūsų rezultatas išsaugotas adresu <b>{email}</b>",
+    "savedNo": "Jūsų rezultatas išsaugotas jūsų el. pašte",
+    "trust": [
+      "Saugus atsiskaitymas",
+      "Atšaukite bet kada",
+      "Draugiška pagalba"
+    ],
+    "payH": "Pasirinkite mokėjimo būdą",
+    "methods": [
+      "Apple Pay",
+      "Google Pay",
+      "Kredito arba debeto kortelė"
+    ],
+    "mb": [
+      "Greitas atsiskaitymas vienu palietimu",
+      "Jūsų kortelės duomenys apsaugoti šifravimu"
+    ],
+    "btn": [
+      "Tęsti su Apple Pay",
+      "Tęsti su Google Pay",
+      "Tęsti su kortele"
+    ],
+    "payph": "Mokėjimų teikėjas (Stripe, Paddle, Solidgate) jungiasi čia",
+    "getH": "Ką gaunate",
+    "get": [
+      "Peržiūrėkite išsamius rezultatus ir sužinokite savo vietą tarp visų dalyvių",
+      "Sužinokite, kur esate stipriausi: logika, greitis ar atmintis",
+      "Atraskite, kas išskiria jūsų mąstyseną iš kitų",
+      "Gaukite praktinių patarimų, kaip patobulinti savo kognityvinius gebėjimus"
+    ],
+    "planH": "Jūsų asmeninis <em>4 savaičių planas</em>",
+    "planSub": "Sukurta atsižvelgiant į jūsų tikslus ir {t} per dieną",
+    "weeks": [
+      "Šiandien",
+      "1 savaitė",
+      "2 savaitė",
+      "3 savaitė",
+      "4 savaitė"
+    ],
+    "illus": "Iliustracinė prognozė su kasdienėmis treniruotėmis",
+    "defGoal": "Mąstykite greičiau",
+    "defTime": "10 minučių",
+    "daily": "Kasdienės {t} treniruotės su žaidimais ir galvosūkiais",
+    "terms": "Palietę mygtuką ir užbaigę pirkimą, sutinkate su mokama prenumerata su automatiniu pratęsimu. Šiandien už {d} dienų bandomąjį laikotarpį sumokėsite {tp}. Pasibaigus bandomajam laikotarpiui, jūsų prenumerata bus automatiškai pratęsta už {mp}/mėn., kol ją atšauksite. Prenumeratą galite bet kada atšaukti savo paskyros nustatymuose. Pagalba: {sup}",
+    "links": [
+      "Naudojimo sąlygos",
+      "Privatumo politika",
+      "Prenumeratos sąlygos",
+      "Grąžinimo politika"
+    ],
+    "cmpH": "Kaip lyginatės",
+    "scale": "IQ skalė",
+    "names": [
+      "Žemiau vidurkio",
+      "Vidutinis",
+      "Jūs",
+      "Protingas",
+      "Genijus"
+    ],
+    "legend": "% = žmonių dalis, surinkusių mažiau taškų",
+    "exp": "Tavo nuolaida baigiasi po",
+    "off": "{pct}% NUOLAIDA",
+    "lbl": [
+      "IQ 132",
+      "Tu",
+      "IQ 160"
+    ],
+    "profH": "Tavo IQ profilis",
+    "prof1": "Tavo stipriausia sritis yra <b>{cat}</b> su <b>{p}%</b>. Tavo <b>{cat2}</b> gali slėpti paslėptą pranašumą.",
+    "prof2": "Tavo išsamus kognityvinis profilis parodo, kaip tavo stiprybės veikia kartu. Atrakink jį, kad pamatytum visą suskirstymą.",
+    "lbl5": [
+      "Da Vinci",
+      "Marie Curie",
+      "Tu",
+      "Einstein",
+      "Tesla"
+    ],
+    "prof1b": "Išanalizavome 5 tavo mąstymo sritis. Tavo ryškiausia stiprybė yra <b>{cat}</b>.",
+    "prof2b": "Atrakink visą ataskaitą, kad pamatytum tikslų rezultatą kiekvienoje srityje.",
+    "top": "Pagrindinė stiprybė",
+    "lockt": "Rezultatas paslėptas",
+    "getnow": "Gauti dabar",
+    "discH": "Atrask savo <em>IQ</em>",
+    "discS": "Atrakink savo visą kognityvinį profilį.",
+    "pills": [
+      "Atmintis",
+      "Skaičiai",
+      "Vizualinis",
+      "Logika"
+    ],
+    "pmA": [
+      "Lengvi ir privatūs mokėjimai su Face ID arba Touch ID",
+      "Saugo tavo finansinę informaciją naudodami šifravimą",
+      "Apsaugota unikaliu Apple Pay įrenginio numeriu"
+    ],
+    "pmG": [
+      "Greitas atsiskaitymas su Google paskyroje išsaugotomis kortelėmis",
+      "Tavo kortelės numeris niekada nėra bendrinamas su mumis",
+      "Apsaugota Google saugumo"
+    ],
+    "cont": "Tęsti su",
+    "ssl": "Tavo mokėjimo informacija yra saugi naudojant SSL/TLS šifravimą",
+    "cardBtn": "Mokėti kortele",
+    "cardNote": "Čia atsidaro saugi mokėjimo paslaugų teikėjo kortelės forma",
+    "cardL": "Kredito ar debeto kortelė",
+    "revH": "Ką sako mūsų vartotojai",
+    "revs": [
+      {
+        "t": "Daugiau nei skaičius",
+        "x": "Suskirstymas padėjo man suprasti rezultatus geriau nei vienas IQ skaičius.",
+        "n": "<b>Emily Carter</b>"
+      },
+      {
+        "t": "Aiškus ir lengvai suprantamas",
+        "x": "Man patiko, kad rezultatai paaiškinti paprastai, viskas viename vizualiame profilyje.",
+        "n": "<b>James Wilson</b>"
+      },
+      {
+        "t": "Įdomi perspektyva",
+        "x": "Atėjau sužinoti savo IQ, o likau tyrinėti skirtingus savo mąstymo būdus.",
+        "n": "<b>Sophie Bennett</b>"
+      }
+    ],
+    "revNote": "Pavyzdiniai atsiliepimai: prieš paleidimą pakeiskite tikrais klientų atsiliepimais",
+    "faqH": "Dažniausiai užduodami klausimai",
+    "faq": [
+      [
+        "Kodėl šis IQ testas skiriasi nuo kitų internete?",
+        "Jis sujungia atminties, logikos, skaičių ir vizualines užduotis į vieną trumpą sesiją, o ataskaitoje rezultatas suskirstomas pagal sritis, užuot pateikus vieną skaičių."
+      ],
+      [
+        "Ar šis IQ testas pateikia tikslius rezultatus?",
+        "Gauni patikimą įvertinimą pagal savo atsakymus. Kaip ir bet kuris internetinis testas, tai nėra klinikinis vertinimas, bet tai puikus būdas pamatyti savo stipriąsias ir silpnąsias puses."
+      ],
+      [
+        "Ar mano rezultatai išlieka konfidencialūs?",
+        "Taip. Jūsų rezultatai yra asmeniniai ir niekam kitam nerodomi. Išsamią informaciją galite perskaityti mūsų Privatumo politikoje."
+      ],
+      [
+        "Ar galėsiu vėliau pakartoti testą?",
+        "Taip. Galite jį atlikti dar kartą bet kuriuo metu ir palyginti, kaip pasikeitė jūsų rezultatas."
+      ],
+      [
+        "Ką rasiu savo IQ ataskaitoje?",
+        "Jūsų IQ įvertinimą, atminties, logikos, skaičių ir vizualinio suvokimo suskirstymą bei patarimus, kur galite labiausiai patobulėti."
+      ],
+      [
+        "Ar tai padės man lavinti protą?",
+        "Taip. Jūsų plane yra trumpos kasdienės užduotys, skirtos sritims, kuriose turite daugiausiai erdvės tobulėti."
+      ]
+    ],
+    "up": {
+      "h": "Brain Boost Pack",
+      "s": "Mąstyk greičiau, įsimink daugiau.",
+      "b": [
+        "Memory Mastery: 66 puslapių vadovas",
+        "30 dienų po 10 minučių smegenų treniruočių",
+        "Vienkartinė kaina: {price}"
+      ],
+      "btn": "Tęsti",
+      "note": "Bakstelėkite „Tęsti“, kad gautumėte tiesioginę prieigą. Tai vienkartinis mokėjimas, ne prenumerata.",
+      "cards": [
+        "Memory Mastery",
+        "Kasdienės treniruotės",
+        "Logikos užduotys",
+        "Greitasis skaitymas",
+        "Galvosūkių knyga",
+        "Dėmesio planas"
+      ]
+    },
+    "termsLinks": "Peržiūrėkite mūsų <a href=\"{t}\" target=\"_blank\" rel=\"noopener\">Naudojimo sąlygas</a>, <a href=\"{t}\" target=\"_blank\" rel=\"noopener\">Prenumeratos sąlygas</a> ir <a href=\"{r}\" target=\"_blank\" rel=\"noopener\">Pinigų grąžinimo politiką</a>.",
+    "edit": "Keisti el. paštą",
+    "bad": "Įveskite galiojantį el. pašto adresą",
+    "applyBtn": "Mokėti su Apple Pay",
+    "saveBtn": "Išsaugoti",
+    "disc2": "Tęsdamas patvirtinu, kad perskaičiau ir sutinku su <a href=\"{t}\" target=\"_blank\" rel=\"noopener\">Naudojimo sąlygomis</a>, <a href=\"{t}\" target=\"_blank\" rel=\"noopener\">Atsiskaitymo sąlygomis</a> ir <a href=\"{r}\" target=\"_blank\" rel=\"noopener\">Pinigų grąžinimo politika</a>. Pradėkite savo {d} dienų bandomąjį laikotarpį už {tp}. Pasibaigus bandomajam laikotarpiui, nuo {date} kas mėnesį bus nuskaičiuojama {mp}, kol atšauksite. Užbaigdami pirkimą, sutinkate, kad saugiai saugotume jūsų mokėjimo duomenis būsimiems mokesčiams. Už nepilnus laikotarpius pinigai negrąžinami. Prenumeratą galite bet kada atšaukti paskyros nustatymuose arba susisiekę su palaikymo komanda adresu <a href=\"mailto:{sup}\">{sup}</a>.",
+    "cn": "Kortelės numeris",
+    "ce": "MM / YY",
+    "cc": "CVC",
+    "cardPay": "Mokėti {tp}",
+    "locale": "lt-LT",
+    "up2": {
+      "chip": "Vienkartinis pasiūlymas",
+      "was": "Įprasta kaina",
+      "now": "Šiandien",
+      "save": "Sutaupykite {pct}%",
+      "no": "Ne, ačiū",
+      "ico": [
+        "book",
+        "cal",
+        "tag"
+      ]
+    },
+    "coH": "Jūsų IQ ataskaita – <em>tik vienas žingsnis</em>",
+    "secure": "Saugus mokėjimas",
+    "item": "IQ testas",
+    "discL": "{pct}% įžanginė nuolaida",
+    "saveL": "Jūs ką tik sutaupėte {amt} ({pct}% nuolaida)",
+    "emailL": "El. paštas:",
+    "payWith": "Mokėti su",
+    "orL": "arba",
+    "payCard": "Mokėti kortele",
+    "reserved": "Jūsų nuolaida rezervuota",
+    "min": "min",
+    "close": "Uždaryti",
+    "payWord": "Pay",
+    "revealIntro": "Tavo atsakymai rodo stiprius kognityvinius gebėjimus. Viršutiniame procentilyje tavo stiprybės srityse <b>{l}</b> ir <b>{p}</b> yra išskirtinės.",
+    "revealSuperior": "Išskirtinis (Top 9%)",
+    "revealDesc": "Greitai pastebi paslėptą simetriją, struktūrines taisykles ir neverbalinius dėsningumus.",
+    "guarH": "100 % 30 dienų pinigų grąžinimo garantija",
+    "guarP": "Esame tikri dėl tavo IQ analizės tikslumo. Jei nesi visiškai patenkintas, susisiek su mumis per 30 dienų ir atgausi visus pinigus – be jokių klausimų.",
+    "pressH": "Vertinimo standartai ir normos",
+    "tickerU": "sertifikatas atrakintas"
+  },
+  "cats": {
+    "vis": "Vizualinis suvokimas",
+    "pat": "Šablonų atpažinimas",
+    "log": "Loginis mąstymas",
+    "num": "Skaičiavimo gebėjimai",
+    "mem": "Darbinė atmintis"
+  }
+}

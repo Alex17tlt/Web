@@ -1,0 +1,551 @@
+{
+  "intl": "tr-TR",
+  "chrome": {
+    "back": "Geri",
+    "skip": "E-postaya atla",
+    "qCounter": "Soru {n} / {total}",
+    "pick": "Cevabını seç:",
+    "cardDeclined": "Kartın reddedildi.",
+    "payFailedTitle": "Dikkat!",
+    "payFailed": "Ödeme yöntemin başarısız oldu; lütfen farklı bir ödeme yöntemi veya farklı bir kart dene",
+    "payLowBalance": "Kartında yeterli bakiye yok; lütfen farklı bir kart veya farklı bir ödeme yöntemi dene",
+    "close": "Kapat",
+    "continueNoPay": "Ödeme yapmadan devam et",
+    "email": "E-posta",
+    "cardForm": "Kart bilgileri",
+    "login": "Giriş yap"
+  },
+  "half": {
+    "title": "<em>Yolun yarısına</em> geldin!",
+    "sub": "{nb} / {total} soruyu yanıtladın. Kalan {na} soru mantık, sayılar ve şekiller üzerine.",
+    "tips": [
+      "İçgüdülerinle cevapla. İlk aklına gelen genellikle doğrudur",
+      "Süre sınırı yok ama hızın puanını etkiler",
+      "Detaylı raporun testten hemen sonra hazır olacak"
+    ],
+    "btn": "Devam et"
+  },
+  "email": {
+    "title": "<em>IQ Sertifikanızı</em> nereye gönderelim?",
+    "sub": "Tam IQ analizinizi ve kişisel bilişsel profilinizi açmak için e-postanızı girin.",
+    "privacy": "Gizliliğine saygı duyuyoruz ve e-postanı asla paylaşmıyoruz. <a href=\"{privacy}\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--p)\">Gizlilik Politikamızı</a> incele.",
+    "btn": "Sonuçlarımı gör"
+  },
+  "loader": {
+    "title": "<em>Cevapların</em> analiz ediliyor",
+    "sub": "Sonuçların binlerce katılımcıyla karşılaştırılıyor",
+    "steps": [
+      "Cevaplar kontrol ediliyor",
+      "IQ puanın hesaplanıyor",
+      "Eğitim planın oluşturuluyor"
+    ],
+    "tips": [
+      "Detaylı dökümüyle IQ puanın",
+      "4 bilişsel alandaki güçlü yönlerin",
+      "Her gün çalışman için kişisel bir plan"
+    ]
+  },
+  "screens": {
+    "mword": {
+      "title": "Bu <em>kelimeyi</em> hatırla",
+      "sub": "Daha sonra gerekecek"
+    },
+    "mnum1": {
+      "title": "<em>Sayıları</em> hatırla",
+      "sub": "Bir sonraki ekranda sana sorulacaklar"
+    },
+    "lk1": {
+      "title": "Sembolleri ve sıralarını hatırlama konusunda iyiyimdir"
+    },
+    "mnum2": {
+      "title": "<em>Sayıları</em> hatırla",
+      "sub": "Bir sonraki ekranda sana sorulacaklar"
+    },
+    "lk2": {
+      "title": "Şekilleri eşleştirme ve tanımlama konusunda iyiyimdir"
+    },
+    "mshp": {
+      "title": "<em>Şekilleri</em> ve sıralarını hatırla",
+      "sub": "Bir sonraki ekranda sana sorulacaklar"
+    },
+    "form": {
+      "title": "Düşünce yapın <em>şekilleniyor</em>",
+      "text": "Her cevap bilişsel profilini netleştiriyor: nasıl düşündüğün, hatırladığın ve baskıyla nasıl başa çıktığın. Çok az kaldı, analizin hazırlanmak üzere."
+    },
+    "mnum3": {
+      "title": "<em>Sayıları</em> hatırla",
+      "sub": "Bir sonraki ekranda sana sorulacaklar"
+    },
+    "almost": {
+      "title": "Neredeyse <em>tamam!</em>",
+      "text": "%{pc} tamamlandı. Birkaç cevap daha ve tam IQ profilin hazır olacak."
+    },
+    "lk3": {
+      "title": "Doğuştan dahi olmana gerek yok. Zihnini asıl geliştiren şey istikrarlı çalışmadır"
+    },
+    "lk4": {
+      "title": "Performansımı çevremdeki insanlarla sık sık kıyaslarım"
+    },
+    "edu": {
+      "title": "<em>Eğitim</em> seviyen nedir?",
+      "sub": "Seni senin gibi insanlarla karşılaştırmak için kullanıyoruz",
+      "opts": [
+        "Ortaöğretim",
+        "Lise mezunu",
+        "Üniversite veya meslek yüksekokulu",
+        "Lisans derecesi",
+        "Yüksek lisans veya doktora"
+      ]
+    },
+    "confirm": {
+      "title": "<em>Cevaplarını</em> onaylıyor musun?",
+      "text": "Bu noktadan sonra cevapların değiştirilemez.",
+      "btn": "Onayla ve devam et"
+    }
+  },
+  "questions": {
+    "q01": {
+      "title": "Hangi kare daha <em>koyu</em>?",
+      "sub": "Cevap vermeden önce yakından bak",
+      "options": {
+        "a": "Sol",
+        "b": "Sağ",
+        "c": "Aynı"
+      }
+    },
+    "q02": {
+      "title": "Kaç tane <em>üçgen</em> bulabilirsin?",
+      "sub": "Her boyuttaki üçgeni say"
+    },
+    "q03": {
+      "title": "<em>Dikkatlice</em> oku",
+      "sub": "Sophia'nın 12 balonu var. 5 tanesi hariç hepsi uçup gidiyor. Geriye kaç balon kalır?"
+    },
+    "q04": {
+      "title": "Hangi <em>sayı</em> gizli?",
+      "sub": "Farklı renkteki noktalara odaklan"
+    },
+    "q05": {
+      "title": "Sırada ne <em>var</em>?",
+      "sub": "Dizinin arkasındaki kuralı bul"
+    },
+    "q06": {
+      "title": "<em>Son rakam</em> neydi?",
+      "sub": "Hafızandan"
+    },
+    "q07": {
+      "title": "Eksik <em>parçayı</em> seç",
+      "sub": "Resme bir bütün olarak bak"
+    },
+    "q08": {
+      "title": "Eksik <em>parçayı</em> seç",
+      "sub": "Satırlara ve sütunlara bak"
+    },
+    "q09": {
+      "title": "<em>Örüntüyü</em> tamamla",
+      "sub": "Soru işaretinin yerine hangi şekil gelir?"
+    },
+    "q10": {
+      "title": "Hangi öğe <em>gruba ait değil</em>?",
+      "sub": "Tüm resimlere bak",
+      "options": {
+        "a": "Galaksi",
+        "b": "Asteroit",
+        "c": "Yıldız",
+        "d": "Ay",
+        "e": "Kuyruklu yıldız",
+        "f": "Denizaltı"
+      }
+    },
+    "q11": {
+      "title": "<em>Eksik sayıyı</em> bul",
+      "sub": "Sayılar arasındaki adıma bak"
+    },
+    "q12": {
+      "title": "<em>Sayıyı</em> görebiliyor musun?",
+      "sub": "Acele etme"
+    },
+    "q13": {
+      "title": "Kaç tane <em>şekil</em> görüyorsun?",
+      "sub": "Her daireyi, üçgeni ve kareyi say"
+    },
+    "q14": {
+      "title": "<em>4. rakam</em> neydi?",
+      "sub": "Hafızadan"
+    },
+    "q15": {
+      "title": "<em>Sırada</em> hangi harf var?",
+      "sub": "Harfler arasındaki boşluklara bak"
+    },
+    "q16": {
+      "title": "Kaç tane <em>mor üçgen</em> var?",
+      "sub": "Sadece mor olan üçgenleri say"
+    },
+    "q17": {
+      "title": "Bir küpün kaç <em>yüzü</em> vardır?",
+      "sub": "Zihninde canlandır"
+    },
+    "q18": {
+      "title": "Eksik <em>parçayı</em> seç",
+      "sub": "Satırlara ve sütunlara bak"
+    },
+    "q19": {
+      "title": "<em>Doğru sayıyı</em> görebiliyor musun?",
+      "sub": "Bu biraz daha kafa karıştırıcı"
+    },
+    "q20": {
+      "title": "<em>Eksik sayıyı</em> bul",
+      "sub": "Her satır aynı kuralı izler"
+    },
+    "q21": {
+      "title": "Hangi şekil <em>3.</em> sıradaydı?",
+      "sub": "Hafızadan"
+    },
+    "q22": {
+      "title": "Gizli <em>harfleri</em> bul",
+      "sub": "Soldan sağa 3 harf"
+    },
+    "q23": {
+      "title": "Üzerinde <em>düşün</em>",
+      "sub": "3. sıradaki koşucuyu geçiyorsun. Şu an kaçıncı sıradasın?",
+      "options": {
+        "a": "1.",
+        "b": "2.",
+        "c": "3.",
+        "d": "4."
+      }
+    },
+    "q24": {
+      "title": "<em>Sırada</em> ne var?",
+      "sub": "Her sayı kendinden önceki iki sayıya bağlıdır"
+    },
+    "q25": {
+      "title": "Kaç tane <em>rakam</em> görüyorsun?",
+      "sub": "Sadece sayıları say"
+    },
+    "q26": {
+      "title": "<em>Eksik şekli</em> bul",
+      "sub": "Her satır ve sütunda her şekil ve her renk bir kez bulunur"
+    },
+    "q27": {
+      "title": "<em>Boşluğa</em> ne gelmeli?",
+      "sub": "Kuralı bul"
+    },
+    "q28": {
+      "title": "<em>2. rakam</em> neydi?",
+      "sub": "Hafızadan"
+    },
+    "q29": {
+      "title": "<em>Örüntüyü</em> tamamla",
+      "sub": "Boşluğa hangi parça uyar?"
+    },
+    "q30": {
+      "title": "<em>Örüntüyü</em> tamamla",
+      "sub": "Her satır aynı kuralı izler"
+    },
+    "q31": {
+      "title": "<em>Sırada</em> ne var?",
+      "sub": "Boşluğun nasıl değiştiğini izle"
+    },
+    "q32": {
+      "title": "<em>Gizli sayıyı</em> bul",
+      "sub": "Yakından bak"
+    },
+    "q33": {
+      "title": "Hatırlamanı istediğimiz <em>kelime</em> neydi?",
+      "sub": "Hafızadan"
+    },
+    "q34": {
+      "title": "<em>Açı</em> nedir?",
+      "sub": "Saat 3:00'te akrep ve yelkovan arasındaki"
+    }
+  },
+  "loaderQ": {
+    "y": "Evet",
+    "n": "Hayır",
+    "q": [
+      {
+        "chip": "Planını iyileştirmek için",
+        "q": "Başladığın işleri genellikle bitirir misin?",
+        "hint": "Cevabın, eğitim hızını doğru ayarlamamıza yardımcı oluyor"
+      },
+      {
+        "chip": "Az kaldı",
+        "q": "Başkalarının gözden kaçırdığı detayları sık sık fark eder misin?",
+        "hint": "Bu, raporunu kişiselleştirmemize yardımcı olur"
+      }
+    ]
+  },
+  "ui2": {
+    "memChip": "Hafıza görevi",
+    "ready": "Hazırım",
+    "agree": "Ne kadar katılıyorsun?",
+    "lo": "Hiç katılmıyorum",
+    "hi": "Tamamen katılıyorum",
+    "cont": "Devam et"
+  },
+  "ct": {
+    "teaserH": "Sonucun <em>hazır</em>",
+    "teaserS": "{n} cevabını analiz ettik. IQ puanın ve tam bilişsel profilin seni bekliyor.",
+    "teaserDom": [
+      "Akıl Yürütme",
+      "Hafıza",
+      "Dikkat",
+      "Hız",
+      "Esneklik"
+    ],
+    "teaserBtn": "Sonucumu gör",
+    "locked": "Kilitli",
+    "emailL": "Sonuçların için e-posta",
+    "emailPh": "your@email.com",
+    "consent": "İptal edilene kadar {mp}/ay üzerinden yenilenen {tp} deneme süresini kabul ediyorum.",
+    "links": "<a href=\"/terms-of-use\" target=\"_blank\" rel=\"noopener\">Kullanım Koşulları</a>, <a href=\"/privacy-policy\" target=\"_blank\" rel=\"noopener\">Gizlilik Politikası</a> ve <a href=\"/refund-policy\" target=\"_blank\" rel=\"noopener\">İade Politikası</a>'nı oku.",
+    "submit": "Ödemeye devam et",
+    "wait": "Lütfen bekle",
+    "retry": "Tekrar dene",
+    "badEmail": "Lütfen geçerli bir e-posta gir",
+    "needConsent": "Koşulları kabul etmek için lütfen kutucuğu işaretle",
+    "apiErr": "Bir şeyler yanlış gitti. Lütfen tekrar dene.",
+    "noAttempt": "Lütfen önce testi tamamla.",
+    "secureNext": "Ödemeyi güvenli bir sayfada tamamlayacaksın",
+    "mock": "Test modu: gerçek ödeme yok",
+    "saveErr": "Cevaplarını kaydedemedik. Lütfen bağlantını kontrol et ve tekrar dene.",
+    "saving": "Cevapların kaydediliyor",
+    "doneH": "Ödeme tamamlandı <em>(test modu)</em>",
+    "doneS": "Canlı modda ödeme sayfası kullanıcıyı doğrudan IQBrisk platformuna yönlendirir.",
+    "half": "${QUIZ.length} sorudan ${nb} tanesini cevapladın. Sonraki ${na} soru mantık, sayılar ve şekillere odaklanıyor."
+  },
+  "offer": {
+    "h1": "IQ sonucun <em>hazır!</em>",
+    "calc": "<b>{n}</b> cevabından hesaplandı",
+    "avg": "Ortalama",
+    "you": "Sen",
+    "gen": "Dahi",
+    "promo": "<b>{code}</b> promosyon kodu uygulandı: %{pct} indirim",
+    "left": "Şunun için ayrıldı:",
+    "trial": "{d} günlük deneme",
+    "due": "Bugün ödenecek toplam tutar",
+    "save": "%{pct} tasarruf et",
+    "cta": "IQ'mu göster",
+    "saved": "Sonucun <b>{email}</b> adresine kaydedildi",
+    "savedNo": "Sonucun e-posta adresine kaydedildi",
+    "trust": [
+      "Güvenli ödeme",
+      "İstediğin zaman iptal et",
+      "Dost canlısı destek"
+    ],
+    "payH": "Bir ödeme yöntemi seç",
+    "methods": [
+      "Apple Pay",
+      "Google Pay",
+      "Kredi veya banka kartı"
+    ],
+    "mb": [
+      "Hızlı tek dokunuşla ödeme",
+      "Kart bilgilerin şifreleme ile korunmaktadır"
+    ],
+    "btn": [
+      "Apple Pay ile devam et",
+      "Google Pay ile devam et",
+      "Kart ile devam et"
+    ],
+    "payph": "Ödeme sağlayıcısı (Stripe, Paddle, Solidgate) buradan bağlanır",
+    "getH": "Neler alacaksın",
+    "get": [
+      "Detaylı sonuçlarını incele ve tüm katılımcılar arasındaki sıralamanı gör",
+      "Nerede parladığını keşfet: mantık, hız veya hafıza",
+      "Zihniyetini diğerlerinden ayıran şeyin ne olduğunu keşfet",
+      "Bilişsel yeteneklerini keskinleştirmek için pratik ipuçlarının kilidini aç"
+    ],
+    "planH": "Kişisel <em>4 haftalık planın</em>",
+    "planSub": "Hedeflerine ve günde {t} süreye göre oluşturuldu",
+    "weeks": [
+      "Bugün",
+      "1. Hafta",
+      "2. Hafta",
+      "3. Hafta",
+      "4. Hafta"
+    ],
+    "illus": "Günlük antrenman ile tahmini gelişim",
+    "defGoal": "Daha hızlı düşün",
+    "defTime": "10 dakika",
+    "daily": "Oyunlar ve bulmacalarla günlük {t} antrenman",
+    "terms": "Butona dokunup satın alma işlemini tamamlayarak, otomatik yenilemeli ücretli bir aboneliği kabul etmiş olursun. {d} günlük deneme süresi için bugün {tp} tahsil edilecektir. Deneme süresi sona erdikten sonra, aboneliğin iptal edilene kadar aylık {mp} üzerinden otomatik olarak yenilenir. Hesap ayarlarından istediğin zaman iptal edebilirsin. Destek: {sup}",
+    "links": [
+      "Kullanım Koşulları",
+      "Gizlilik Politikası",
+      "Abonelik Koşulları",
+      "İade Politikası"
+    ],
+    "cmpH": "Nasıl karşılaştırılıyorsun",
+    "scale": "IQ ölçeği",
+    "names": [
+      "Ortalamanın altında",
+      "Ortalama",
+      "Sen",
+      "Zeki",
+      "Dahi"
+    ],
+    "legend": "% = sizden daha düşük puan alanların oranı",
+    "exp": "İndiriminizin bitmesine son",
+    "off": "%{pct} İNDİRİM",
+    "lbl": [
+      "IQ 132",
+      "Sen",
+      "IQ 160"
+    ],
+    "profH": "IQ profilin",
+    "prof1": "En güçlü olduğun alan <b>{cat}</b> (%<b>{p}</b>). <b>{cat2}</b> alanın gizli bir yeteneğini barındırıyor olabilir.",
+    "prof2": "Kapsamlı bilişsel profilin, güçlü yönlerinin nasıl bir arada çalıştığını gösterir. Tam dökümü görmek için kilidi aç.",
+    "lbl5": [
+      "Da Vinci",
+      "Marie Curie",
+      "Sen",
+      "Einstein",
+      "Tesla"
+    ],
+    "prof1b": "Düşünme biçimini 5 farklı alanda analiz ettik. Öne çıkan gücün <b>{cat}</b>.",
+    "prof2b": "Her alandaki tam puanını görmek için raporun kilidini aç.",
+    "top": "En güçlü yön",
+    "lockt": "Puan gizli",
+    "getnow": "Hemen al",
+    "discH": "<em>IQ</em>'nu keşfet",
+    "discS": "Kapsamlı bilişsel profilinin kilidini aç.",
+    "pills": [
+      "Hafıza",
+      "Sayılar",
+      "Görsel",
+      "Mantık"
+    ],
+    "pmA": [
+      "Face ID veya Touch ID ile kolay ve gizli ödeme",
+      "Finansal bilgilerini uçtan uca şifreleme ile güvende tutar",
+      "Apple Pay'in benzersiz cihaz hesap numarası ile korunur"
+    ],
+    "pmG": [
+      "Google hesabına kayıtlı kartlarla hızlı ödeme",
+      "Kart numaran bizimle asla paylaşılmaz",
+      "Google güvenliği ile korunur"
+    ],
+    "cont": "Şununla devam et:",
+    "ssl": "Ödeme bilgileriniz SSL/TLS şifrelemesi ile güvendedir",
+    "cardBtn": "Kartla öde",
+    "cardNote": "Ödeme sağlayıcınızın güvenli kart formu burada açılır",
+    "cardL": "Kredi veya banka kartı",
+    "revH": "Kullanıcılarımız ne diyor?",
+    "revs": [
+      {
+        "t": "Bir sayıdan fazlası",
+        "x": "Bu döküm, sonuçlarımı tek bir IQ puanının ötesinde anlamama yardımcı oldu.",
+        "n": "<b>Emily Carter</b>"
+      },
+      {
+        "t": "Net ve anlaşılır",
+        "x": "Sonuçlarımın basitçe açıklanmasını ve her şeyin tek bir görsel profilde sunulmasını sevdim.",
+        "n": "<b>James Wilson</b>"
+      },
+      {
+        "t": "İlginç bir bakış açısı",
+        "x": "IQ puanımı öğrenmek için gelmiştim, düşünme biçimlerimi keşfetmek için kaldım.",
+        "n": "<b>Sophie Bennett</b>"
+      }
+    ],
+    "revNote": "Örnek yorumlar: yayından önce gerçek müşteri yorumlarıyla değiştirin",
+    "faqH": "Sıkça sorulan sorular",
+    "faq": [
+      [
+        "Bu IQ testi internetteki diğerlerinden neden farklı?",
+        "Hafıza, mantık, sayı ve görsel görevleri kısa bir seansta birleştirir ve sonuçlarınızı tek bir sayı yerine alanlara göre ayrıştırarak raporlar."
+      ],
+      [
+        "Bu IQ testi doğru sonuçlar veriyor mu?",
+        "Cevaplarınıza dayalı sağlam bir tahmin alırsınız. Her çevrimiçi test gibi klinik bir değerlendirme değildir, ancak güçlü ve zayıf yönlerinizi görmek için harika bir yoldur."
+      ],
+      [
+        "Sonuçlarım gizli tutuluyor mu?",
+        "Evet. Sonuçların kişiseldir ve başka kimseyle paylaşılmaz. Detayları Gizlilik Politikamızda okuyabilirsin."
+      ],
+      [
+        "Testi daha sonra tekrar çözebilir miyim?",
+        "Evet. İstediğin zaman tekrar çözebilir ve sonucunun nasıl değiştiğini karşılaştırabilirsin."
+      ],
+      [
+        "IQ raporumda neler bulacağım?",
+        "IQ puanın, hafıza, mantık, sayılar ve görsel algı alanlarındaki dökümün ve en çok gelişebileceğin alanlara dair ipuçları."
+      ],
+      [
+        "Bu zihnimi keskinleştirmeme yardımcı olur mu?",
+        "Evet. Planın, en çok gelişime açık olduğun alanlara odaklanan kısa günlük egzersizler içerir."
+      ]
+    ],
+    "up": {
+      "h": "Brain Boost Pack",
+      "s": "Daha hızlı düşün, daha fazlasını hatırla.",
+      "b": [
+        "Hafıza Ustalığı: 66 sayfalık rehber",
+        "30 günlük 10 dakikalık beyin egzersizleri",
+        "Tek seferlik ücret: {price}"
+      ],
+      "btn": "Devam et",
+      "note": "Anında erişim için Devam et'e dokun. Bu tek seferlik bir ödemedir, abonelik değildir.",
+      "cards": [
+        "Memory Mastery",
+        "Günlük egzersizler",
+        "Mantık çalışmaları",
+        "Hızlı okuma",
+        "Bulmaca kitabı",
+        "Odaklanma planı"
+      ]
+    },
+    "termsLinks": "<a href=\"{t}\" target=\"_blank\" rel=\"noopener\">Kullanım Koşullarımızı</a>, <a href=\"{t}\" target=\"_blank\" rel=\"noopener\">Abonelik Koşullarımızı</a> ve <a href=\"{r}\" target=\"_blank\" rel=\"noopener\">İade Politikamızı</a> incele.",
+    "edit": "E-postayı değiştir",
+    "bad": "Lütfen geçerli bir e-posta gir",
+    "applyBtn": "Apple Pay ile öde",
+    "saveBtn": "Kaydet",
+    "disc2": "Devam ederek <a href=\"{t}\" target=\"_blank\" rel=\"noopener\">Kullanım Koşullarını</a>, <a href=\"{t}\" target=\"_blank\" rel=\"noopener\">Ödeme Koşullarını</a> ve <a href=\"{r}\" target=\"_blank\" rel=\"noopener\">İade Politikasını</a> okuduğumu ve kabul ettiğimi onaylıyorum. {d} günlük deneme sürümünü {tp} karşılığında başlat. Deneme süresinden sonra, {date} tarihinden itibaren iptal edilene kadar her ay {mp} tahsil edilecektir. Satın alma işlemini tamamlayarak, gelecekteki ödemeler için ödeme bilgilerini güvenli bir şekilde saklamamıza onay vermiş olursun. Kısmi dönemler için iade yapılmaz. Aboneliğini istediğin zaman hesap ayarlarından veya <a href=\"mailto:{sup}\">{sup}</a> adresinden destek ekibiyle iletişime geçerek iptal edebilirsin.",
+    "cn": "Kart numarası",
+    "ce": "MM / YY",
+    "cc": "CVC",
+    "cardPay": "{tp} öde",
+    "locale": "tr-TR",
+    "up2": {
+      "chip": "Tek seferlik teklif",
+      "was": "Normal fiyat",
+      "now": "Bugün",
+      "save": "%{pct} tasarruf et",
+      "no": "Hayır, teşekkürler",
+      "ico": [
+        "book",
+        "cal",
+        "tag"
+      ]
+    },
+    "coH": "IQ raporuna <em>bir adım kaldı</em>",
+    "secure": "Güvenli ödeme",
+    "item": "IQ Testi",
+    "discL": "%{pct} giriş indirimi",
+    "saveL": "{amt} tasarruf ettin (%{pct} indirim)",
+    "emailL": "E-posta:",
+    "payWith": "Ödeme yöntemi:",
+    "orL": "veya",
+    "payCard": "Kartla öde",
+    "reserved": "İndirimin şu süre için ayrıldı:",
+    "min": "dk",
+    "close": "Kapat",
+    "payWord": "Pay",
+    "revealIntro": "Cevapların güçlü bilişsel yetenekleri yansıtıyor. Üst dilimde yer alarak <b>{l}</b> ve <b>{p}</b> alanlarındaki gücün olağanüstü.",
+    "revealSuperior": "Üstün (İlk %9)",
+    "revealDesc": "Çoğu kişinin kaçırdığı simetrileri, yapısal kuralları ve sözel olmayan bağlantıları hızla fark ediyorsun.",
+    "guarH": "%100 Risksiz 30 Günlük Garanti",
+    "guarP": "IQ analizinizin doğruluğuna güveniyoruz. Raporunuzdan tamamen memnun kalmazsanız, 30 gün içinde bizimle iletişime geçin; sorgusuz sualsiz tam para iadesi yapalım.",
+    "pressH": "Değerlendirme Standartları ve Normları",
+    "tickerU": "sertifika açıldı"
+  },
+  "cats": {
+    "vis": "Görsel algı",
+    "pat": "Örüntü tanıma",
+    "log": "Mantıksal akıl yürütme",
+    "num": "Sayısal yetenek",
+    "mem": "Çalışma belleği"
+  }
+}

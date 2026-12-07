@@ -1,0 +1,551 @@
+{
+  "intl": "hu-HU",
+  "chrome": {
+    "back": "Vissza",
+    "skip": "Ugrás az e-mailhez",
+    "qCounter": "{n}. kérdés, összesen: {total}",
+    "pick": "Válaszd ki a választ:",
+    "cardDeclined": "A kártyádat elutasították.",
+    "payFailedTitle": "Figyelem!",
+    "payFailed": "A fizetési módod sikertelen volt; próbálj másik fizetési módot vagy másik kártyát",
+    "payLowBalance": "A kártyádon nincs elég fedezet; próbálj másik kártyát vagy másik fizetési módot",
+    "close": "Bezárás",
+    "continueNoPay": "Folytatás fizetés nélkül",
+    "email": "E-mail",
+    "cardForm": "Kártyaadatok",
+    "login": "Bejelentkezés"
+  },
+  "half": {
+    "title": "Már <em>félúton</em> vagy!",
+    "sub": "{nb} kérdést válaszoltál meg a {total}-ból. A következő {na} kérdés a logikára, a számokra és az alakzatokra fókuszál.",
+    "tips": [
+      "Válaszolj ösztönösen. Az első gondolatod gyakran a helyes",
+      "Nincs időkorlát, de a sebesség számít a pontszámodnál",
+      "A részletes jelentésed közvetlenül a teszt után elérhető"
+    ],
+    "btn": "Folytatás"
+  },
+  "email": {
+    "title": "Hová küldjük az <em>IQ-bizonyítványodat</em>?",
+    "sub": "Add meg az e-mail címed a teljes IQ-elemzésed és a személyes kognitív profilod feloldásához.",
+    "privacy": "Tiszteletben tartjuk a magánszférádat, és sosem osztjuk meg az e-mail címedet. Tekintsd meg az <a href=\"{privacy}\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--p)\">Adatvédelmi Szabályzatunkat</a>.",
+    "btn": "Eredmények megtekintése"
+  },
+  "loader": {
+    "title": "<em>Válaszaid</em> elemzése",
+    "sub": "Eredményeid összehasonlítása több ezer tesztkitöltővel",
+    "steps": [
+      "Válaszok ellenőrzése",
+      "IQ-pontszám kiszámítása",
+      "Edzésterv összeállítása"
+    ],
+    "tips": [
+      "IQ-pontszámod részletes bontással",
+      "Erősségek 4 kognitív területen",
+      "Személyes terv a mindennapi edzéshez"
+    ]
+  },
+  "screens": {
+    "mword": {
+      "title": "Jegyezd meg ezt a <em>szót</em>",
+      "sub": "Később szükséged lesz rá"
+    },
+    "mnum1": {
+      "title": "Jegyezd meg a <em>számokat</em>",
+      "sub": "A következő képernyőn kérdezni fogunk róluk"
+    },
+    "lk1": {
+      "title": "Jó a memóriám a szimbólumok és sorrendjük terén"
+    },
+    "mnum2": {
+      "title": "Jegyezd meg a <em>számokat</em>",
+      "sub": "A következő képernyőn kérdezni fogunk róluk"
+    },
+    "lk2": {
+      "title": "Könnyen párosítom és azonosítom az alakzatokat"
+    },
+    "mshp": {
+      "title": "Jegyezd meg az <em>alakzatokat</em> és a sorrendjüket",
+      "sub": "A következő képernyőn kérdezni fogunk róluk"
+    },
+    "form": {
+      "title": "Gondolkodási mintázatod <em>formálódik</em>",
+      "text": "Minden válasz pontosítja a kognitív portrédat: hogyan gondolkodsz, emlékezel és kezeled a nyomást. Még néhány kérdés, és az elemzésed kész lesz."
+    },
+    "mnum3": {
+      "title": "Jegyezd meg a <em>számokat</em>",
+      "sub": "A következő képernyőn kérdezni fogunk róluk"
+    },
+    "almost": {
+      "title": "Majdnem <em>kész!</em>",
+      "text": "{pc}% kész. Még néhány válasz, és a teljes IQ-profilod készen áll."
+    },
+    "lk3": {
+      "title": "Nem kell született zseninek lenned. A rendszeres gyakorlás az, ami igazán fejleszti az elmédet"
+    },
+    "lk4": {
+      "title": "Gyakran hasonlítom össze a teljesítményemet a környezetemben lévőkkel"
+    },
+    "edu": {
+      "title": "Mi a <em>legmagasabb</em> iskolai végzettséged?",
+      "sub": "Ezzel hasonlítunk össze a hozzád hasonlókkal",
+      "opts": [
+        "Némi középfokú végzettség",
+        "Érettségi",
+        "Főiskola vagy szakiskola",
+        "Alapdiploma (Bachelor)",
+        "Mesterdiploma vagy PhD"
+      ]
+    },
+    "confirm": {
+      "title": "Megerősíted a <em>válaszaidat?</em>",
+      "text": "Ettől a ponttól kezdve a válaszaid már nem módosíthatók.",
+      "btn": "Megerősítés és folytatás"
+    }
+  },
+  "questions": {
+    "q01": {
+      "title": "Melyik négyzet <em>sötétebb</em>?",
+      "sub": "Nézd meg alaposan, mielőtt válaszolsz",
+      "options": {
+        "a": "Bal",
+        "b": "Jobb",
+        "c": "Ugyanolyan"
+      }
+    },
+    "q02": {
+      "title": "Hány <em>háromszöget</em> találsz?",
+      "sub": "Számold meg minden méretű háromszöget"
+    },
+    "q03": {
+      "title": "Olvasd <em>figyelmesen</em>",
+      "sub": "Sófiának 12 lufija van. Az összes, kivéve 5, elrepül. Hány lufi maradt?"
+    },
+    "q04": {
+      "title": "Melyik <em>szám</em> van elrejtve?",
+      "sub": "Koncentrálj az eltérő színű pontokra"
+    },
+    "q05": {
+      "title": "Mi következik <em>ezután</em>?",
+      "sub": "Találd meg a sorozat szabályát"
+    },
+    "q06": {
+      "title": "Mi volt az <em>utolsó számjegy</em>?",
+      "sub": "Emlékezetből"
+    },
+    "q07": {
+      "title": "Válaszd ki a hiányzó <em>részletet</em>",
+      "sub": "Nézd a képet egészében"
+    },
+    "q08": {
+      "title": "Válaszd ki a hiányzó <em>darabot</em>",
+      "sub": "Figyeld a sorokat és az oszlopokat"
+    },
+    "q09": {
+      "title": "Egészítsd ki a <em>mintát</em>",
+      "sub": "Melyik alakzat helyettesíti a kérdőjelet?"
+    },
+    "q10": {
+      "title": "Melyik elem <em>nem illik a sorba</em>?",
+      "sub": "Nézd meg az összes képet",
+      "options": {
+        "a": "Galaxis",
+        "b": "Aszteroida",
+        "c": "Csillag",
+        "d": "Hold",
+        "e": "Üstökös",
+        "f": "Tengeralattjáró"
+      }
+    },
+    "q11": {
+      "title": "Találd meg a <em>hiányzó számot</em>",
+      "sub": "Figyeld a számok közötti lépést"
+    },
+    "q12": {
+      "title": "Látod a <em>számot</em>?",
+      "sub": "Ne siess"
+    },
+    "q13": {
+      "title": "Hány <em>alakzatot</em> látsz?",
+      "sub": "Számold meg az összes kört, háromszöget és négyzetet"
+    },
+    "q14": {
+      "title": "Mi volt a <em>4. számjegy</em>?",
+      "sub": "Emlékezetből"
+    },
+    "q15": {
+      "title": "Melyik betű következik <em>utána</em>?",
+      "sub": "Figyeld a betűk közötti távolságot"
+    },
+    "q16": {
+      "title": "Hány <em>lila háromszög</em> van?",
+      "sub": "Csak a lila háromszögeket számold"
+    },
+    "q17": {
+      "title": "Hány <em>lapja</em> van egy kockának?",
+      "sub": "Képzeld el magadban"
+    },
+    "q18": {
+      "title": "Válaszd ki a hiányzó <em>darabot</em>",
+      "sub": "Nézd meg a sorokat és az oszlopokat"
+    },
+    "q19": {
+      "title": "Látod a <em>helyes számot</em>?",
+      "sub": "Ez egy kicsit trükkösebb"
+    },
+    "q20": {
+      "title": "Találd meg a <em>hiányzó számot</em>",
+      "sub": "Minden sor ugyanazt a szabályt követi"
+    },
+    "q21": {
+      "title": "Melyik alakzat volt a <em>3.</em>?",
+      "sub": "Emlékezetből"
+    },
+    "q22": {
+      "title": "Keresd meg a rejtett <em>betűket</em>",
+      "sub": "3 betű, balról jobbra"
+    },
+    "q23": {
+      "title": "Gondold <em>végig</em>",
+      "sub": "Megelőzöd a 3. helyen futót. Hanyadik helyen vagy most?",
+      "options": {
+        "a": "1.",
+        "b": "2.",
+        "c": "3.",
+        "d": "4."
+      }
+    },
+    "q24": {
+      "title": "Mi következik <em>utána</em>?",
+      "sub": "Minden szám az előtte lévő kettőtől függ"
+    },
+    "q25": {
+      "title": "Hány <em>számjegyet</em> látsz?",
+      "sub": "Csak a számokat számold"
+    },
+    "q26": {
+      "title": "Találd meg a <em>hiányzó ábrát</em>",
+      "sub": "Minden sorban és oszlopban minden alakzat és szín egyszer szerepel"
+    },
+    "q27": {
+      "title": "Mi illik az <em>üres helyre</em>?",
+      "sub": "Találd meg a szabályt"
+    },
+    "q28": {
+      "title": "Mi volt a <em>2. számjegy</em>?",
+      "sub": "Emlékezetből"
+    },
+    "q29": {
+      "title": "Egészítsd ki a <em>mintát</em>",
+      "sub": "Melyik darab illik a résbe?"
+    },
+    "q30": {
+      "title": "Egészítsd ki a <em>mintát</em>",
+      "sub": "Minden sor ugyanazt a szabályt követi"
+    },
+    "q31": {
+      "title": "Mi következik <em>utána</em>?",
+      "sub": "Figyeld, hogyan változik a rés"
+    },
+    "q32": {
+      "title": "Találd meg a <em>rejtett számot</em>",
+      "sub": "Nézd meg alaposan"
+    },
+    "q33": {
+      "title": "Melyik <em>szót</em> kértük, hogy jegyezd meg?",
+      "sub": "Emlékezetből"
+    },
+    "q34": {
+      "title": "Mekkora a <em>szög</em>?",
+      "sub": "Az óramutatók között 3:00-kor"
+    }
+  },
+  "loaderQ": {
+    "y": "Igen",
+    "n": "Nem",
+    "q": [
+      {
+        "chip": "A terved finomhangolásához",
+        "q": "Általában befejezed, amit elkezdtél?",
+        "hint": "Válaszod segít beállítani a tréninged megfelelő ütemét"
+      },
+      {
+        "chip": "Már majdnem kész",
+        "q": "Gyakran észreveszel olyan részleteket, amiket mások nem?",
+        "hint": "Ez segít személyre szabni a jelentésedet"
+      }
+    ]
+  },
+  "ui2": {
+    "memChip": "Memória feladat",
+    "ready": "Kész vagyok",
+    "agree": "Mennyire értesz egyet?",
+    "lo": "Egyáltalán nem",
+    "hi": "Teljes mértékben egyetértek",
+    "cont": "Folytatás"
+  },
+  "ct": {
+    "teaserH": "Az eredményed <em>kész</em>",
+    "teaserS": "Elemeztük a(z) {n} válaszodat. Az IQ-pontszámod és a teljes kognitív profilod már vár rád.",
+    "teaserDom": [
+      "Logika",
+      "Memória",
+      "Figyelem",
+      "Gyorsaság",
+      "Rugalmasság"
+    ],
+    "teaserBtn": "Eredmény megtekintése",
+    "locked": "Zárolva",
+    "emailL": "E-mail az eredményeidhez",
+    "emailPh": "your@email.com",
+    "consent": "Beleegyezem egy {tp} próbaidőszakba, amely {mp}/hó áron újul meg a lemondásig.",
+    "links": "Olvasd el a <a href=\"/terms-of-use\" target=\"_blank\" rel=\"noopener\">Felhasználási feltételeket</a>, az <a href=\"/privacy-policy\" target=\"_blank\" rel=\"noopener\">Adatvédelmi szabályzatot</a> és a <a href=\"/refund-policy\" target=\"_blank\" rel=\"noopener\">Visszatérítési szabályzatot</a>.",
+    "submit": "Tovább a fizetéshez",
+    "wait": "Kérlek, várj",
+    "retry": "Próbáld újra",
+    "badEmail": "Kérlek, adj meg egy érvényes e-mail címet",
+    "needConsent": "Kérlek, pipáld ki a négyzetet a feltételek elfogadásához",
+    "apiErr": "Valami hiba történt. Kérlek, próbáld újra.",
+    "noAttempt": "Kérlek, először fejezd be a tesztet.",
+    "secureNext": "A fizetést egy biztonságos oldalon fejezheted be",
+    "mock": "Teszt mód: nincs valódi fizetés",
+    "saveErr": "Nem sikerült elmenteni a válaszaidat. Kérlek, ellenőrizd a kapcsolatot és próbáld újra.",
+    "saving": "Válaszok mentése",
+    "doneH": "Fizetés sikeres <em>(teszt mód)</em>",
+    "doneS": "Éles módban a fizetési oldal közvetlenül az IQBrisk platformra irányítja a felhasználót.",
+    "half": "${nb} kérdésre válaszoltál a(z) ${QUIZ.length}-ből. A következő ${na} kérdés a logikára, számokra és alakzatokra fókuszál."
+  },
+  "offer": {
+    "h1": "Az IQ-eredményed <em>kész!</em>",
+    "calc": "A(z) <b>{n}</b> válaszod alapján számítva",
+    "avg": "Átlagos",
+    "you": "Te",
+    "gen": "Zseni",
+    "promo": "<b>{code}</b> kuponkód érvényesítve: {pct}% kedvezmény",
+    "left": "Fenntartva:",
+    "trial": "{d} napos próbaidőszak",
+    "due": "Fizetendő összesen",
+    "save": "Spórolj {pct}%-ot",
+    "cta": "IQ-m felfedése",
+    "saved": "Az eredményedet elmentettük erre a címre: <b>{email}</b>",
+    "savedNo": "Az eredményedet elmentettük az e-mail címedre",
+    "trust": [
+      "Biztonságos fizetés",
+      "Bármikor lemondható",
+      "Barátságos ügyfélszolgálat"
+    ],
+    "payH": "Válassz fizetési módot",
+    "methods": [
+      "Apple Pay",
+      "Google Pay",
+      "Bankkártya vagy hitelkártya"
+    ],
+    "mb": [
+      "Gyors, egyérintéses fizetés",
+      "Kártyaadataidat titkosítás védi"
+    ],
+    "btn": [
+      "Folytatás Apple Pay-jel",
+      "Folytatás Google Pay-jel",
+      "Folytatás kártyával"
+    ],
+    "payph": "Fizetési szolgáltató (Stripe, Paddle, Solidgate) csatlakozik itt",
+    "getH": "Amit kapsz",
+    "get": [
+      "Tekintsd meg részletes eredményeidet, és tudd meg, hol állsz a többi résztvevőhöz képest",
+      "Tudd meg, miben vagy a legjobb: logika, gyorsaság vagy memória",
+      "Fedezd fel, mi teszi egyedivé a gondolkodásmódodat",
+      "Oldj fel gyakorlati tippeket kognitív képességeid fejlesztéséhez"
+    ],
+    "planH": "Személyes <em>4 hetes terved</em>",
+    "planSub": "Céljaidra és napi {t} időtartamra szabva",
+    "weeks": [
+      "Ma",
+      "1. hét",
+      "2. hét",
+      "3. hét",
+      "4. hét"
+    ],
+    "illus": "Szemléltető előrejelzés napi edzéssel",
+    "defGoal": "Gyorsabb gondolkodás",
+    "defTime": "10 perc",
+    "daily": "Napi {t} edzés játékokkal és fejtörőkkel",
+    "terms": "A gombra koppintva és a vásárlást befejezve elfogadod az automatikusan megújuló előfizetést. Ma {tp} összeget számítunk fel a {d} napos próbaidőszakért. A próbaidőszak lejárta után az előfizetésed automatikusan megújul {mp}/hó áron, amíg le nem mondod. A lemondást bármikor megteheted a fiókbeállításokban. Ügyfélszolgálat: {sup}",
+    "links": [
+      "Felhasználási feltételek",
+      "Adatvédelmi szabályzat",
+      "Előfizetési feltételek",
+      "Visszatérítési szabályzat"
+    ],
+    "cmpH": "Hogyan teljesítettél",
+    "scale": "IQ-skála",
+    "names": [
+      "Átlag alatti",
+      "Átlagos",
+      "Te",
+      "Okos",
+      "Zseni"
+    ],
+    "legend": "% = az alacsonyabb pontszámot elérők aránya",
+    "exp": "A kedvezményed lejár:",
+    "off": "{pct}% KEDVEZMÉNY",
+    "lbl": [
+      "IQ 132",
+      "Te",
+      "IQ 160"
+    ],
+    "profH": "IQ-profilod",
+    "prof1": "A legerősebb területed a <b>{cat}</b>, <b>{p}%</b>-os eredménnyel. A <b>{cat2}</b> területen rejtett előnyöd lehet.",
+    "prof2": "A teljes kognitív profilod megmutatja, hogyan működnek együtt az erősségeid. Oldd fel a teljes elemzés megtekintéséhez.",
+    "lbl5": [
+      "Da Vinci",
+      "Marie Curie",
+      "Te",
+      "Einstein",
+      "Tesla"
+    ],
+    "prof1b": "5 gondolkodási területet elemeztünk. A kiemelkedő erősséged a <b>{cat}</b>.",
+    "prof2b": "Oldd fel a teljes jelentést, hogy lásd a pontos pontszámodat minden területen.",
+    "top": "Legfőbb erősség",
+    "lockt": "Pontszám rejtve",
+    "getnow": "Feloldás most",
+    "discH": "Fedezd fel az <em>IQ</em>-dat",
+    "discS": "Oldd fel a teljes kognitív profilodat.",
+    "pills": [
+      "Memória",
+      "Számok",
+      "Vizuális",
+      "Logika"
+    ],
+    "pmA": [
+      "Egyszerű és privát fizetés Face ID-val vagy Touch ID-val",
+      "Végpontok közötti titkosítással védi pénzügyi adataidat",
+      "Az Apple Pay egyedi eszközfiók-számával védve"
+    ],
+    "pmG": [
+      "Gyors fizetés a Google-fiókodba mentett kártyákkal",
+      "A kártyaszámodat soha nem osztjuk meg velünk",
+      "Google biztonsággal védve"
+    ],
+    "cont": "Folytatás ezzel:",
+    "ssl": "Fizetési adataid SSL/TLS titkosítással biztonságban vannak",
+    "cardBtn": "Fizetés kártyával",
+    "cardNote": "A fizetési szolgáltatód biztonságos kártyaűrlapja itt nyílik meg",
+    "cardL": "Hitel- vagy bankkártya",
+    "revH": "Mit mondanak a felhasználóink",
+    "revs": [
+      {
+        "t": "Több mint egy szám",
+        "x": "Az elemzés segített megértenem az eredményeimet egyetlen IQ-számon túl is.",
+        "n": "<b>Emily Carter</b>"
+      },
+      {
+        "t": "Világos és könnyen követhető",
+        "x": "Tetszett, hogy az eredményeimet egyszerűen, egyetlen vizuális profilban magyarázták el.",
+        "n": "<b>James Wilson</b>"
+      },
+      {
+        "t": "Érdekes perspektíva",
+        "x": "Az IQ-pontszámomért jöttem, de maradtam, hogy felfedezzem a gondolkodásom különböző módjait.",
+        "n": "<b>Sophie Bennett</b>"
+      }
+    ],
+    "revNote": "Mintaértékelések: indítás előtt cseréld le valódi vásárlói véleményekre",
+    "faqH": "Gyakran ismételt kérdések",
+    "faq": [
+      [
+        "Miért különbözik ez az IQ-teszt az interneten található többitől?",
+        "Memória-, logika-, szám- és vizuális feladatokat ötvöz egy rövid munkamenetben, a jelentésed pedig területenként bontja le az eredményt, ahelyett, hogy csak egyetlen számot adna."
+      ],
+      [
+        "Pontos eredményeket ad ez az IQ-teszt?",
+        "A válaszaid alapján egy megbízható becslést kapsz. Mint minden online teszt, ez sem klinikai értékelés, de nagyszerű módja az erősségeid és gyengeségeid feltérképezésének."
+      ],
+      [
+        "Bizalmasan kezeled az eredményeimet?",
+        "Igen. Az eredményeid személyesek, azokat senki más nem láthatja. A részleteket az Adatvédelmi szabályzatunkban olvashatod."
+      ],
+      [
+        "Megismételhetem a tesztet később?",
+        "Igen. Bármikor újra kitöltheted, és összehasonlíthatod, hogyan változott az eredményed."
+      ],
+      [
+        "Mit találok az IQ-jelentésemben?",
+        "Az IQ-pontszámodat, a memória, logika, számolás és vizuális észlelés szerinti bontást, valamint tippeket arról, miben fejlődhetsz a legtöbbet."
+      ],
+      [
+        "Segít ez az elmém élesítésében?",
+        "Igen. A terved rövid napi gyakorlatokat tartalmaz, amelyek azokra a területekre fókuszálnak, ahol a legtöbbet fejlődhetsz."
+      ]
+    ],
+    "up": {
+      "h": "Brain Boost Pack",
+      "s": "Gondolkodj gyorsabban, jegyezz meg többet.",
+      "b": [
+        "Memory Mastery: 66 oldalas útmutató",
+        "30 napos, 10 perces agytornák",
+        "Egyszeri díj: {price}"
+      ],
+      "btn": "Folytatás",
+      "note": "Koppints a Folytatás gombra az azonnali hozzáféréshez. Ez egy egyszeri fizetés, nem előfizetés.",
+      "cards": [
+        "Memory Mastery",
+        "Napi edzések",
+        "Logikai feladatok",
+        "Gyorsolvasás",
+        "Rejtvénykönyv",
+        "Fókuszterv"
+      ]
+    },
+    "termsLinks": "Tekintsd meg a <a href=\"{t}\" target=\"_blank\" rel=\"noopener\">Felhasználási feltételeinket</a>, <a href=\"{t}\" target=\"_blank\" rel=\"noopener\">Előfizetési feltételeinket</a> és <a href=\"{r}\" target=\"_blank\" rel=\"noopener\">Visszatérítési szabályzatunkat</a>.",
+    "edit": "E-mail módosítása",
+    "bad": "Kérlek, adj meg egy érvényes e-mail címet",
+    "applyBtn": "Fizetés Apple Pay-jel",
+    "saveBtn": "Mentés",
+    "disc2": "A folytatással megerősítem, hogy elolvastam és elfogadom a <a href=\"{t}\" target=\"_blank\" rel=\"noopener\">Felhasználási feltételeket</a>, a <a href=\"{t}\" target=\"_blank\" rel=\"noopener\">Számlázási feltételeket</a> és a <a href=\"{r}\" target=\"_blank\" rel=\"noopener\">Visszatérítési szabályzatot</a>. Indítsd el a {d} napos próbaidőszakodat {tp} áron. A próbaidőszak után {mp} kerül levonásra minden hónapban, {date} kezdettel, a lemondásig. A vásárlás befejezésével hozzájárulsz, hogy a fizetési adataidat biztonságosan tároljuk a jövőbeli terhelésekhez. Részleges időszakokra nincs visszatérítés. Az előfizetésedet bármikor lemondhatod a fiókbeállításokban vagy az ügyfélszolgálatnál a <a href=\"mailto:{sup}\">{sup}</a> címen.",
+    "cn": "Kártyaszám",
+    "ce": "MM / YY",
+    "cc": "CVC",
+    "cardPay": "Fizetés: {tp}",
+    "locale": "hu-HU",
+    "up2": {
+      "chip": "Egyszeri ajánlat",
+      "was": "Normál ár",
+      "now": "Ma",
+      "save": "Megtakarítás: {pct}%",
+      "no": "Nem, köszönöm",
+      "ico": [
+        "book",
+        "cal",
+        "tag"
+      ]
+    },
+    "coH": "Az IQ-jelentésed <em>már csak egy lépésre van</em>",
+    "secure": "Biztonságos fizetés",
+    "item": "IQ-teszt",
+    "discL": "{pct}% bevezető kedvezmény",
+    "saveL": "Épp most takarítottál meg {amt}-t ({pct}% kedvezmény)",
+    "emailL": "E-mail:",
+    "payWith": "Fizetés ezzel:",
+    "orL": "vagy",
+    "payCard": "Fizetés kártyával",
+    "reserved": "A kedvezményedet fenntartjuk:",
+    "min": "perc",
+    "close": "Bezárás",
+    "payWord": "Pay",
+    "revealIntro": "Válaszaid kimagasló kognitív képességeket tükröznek. A felső percentilisben a(z) <b>{l}</b> és a(z) <b>{p}</b> terén mutatott erősségeid kivételesek.",
+    "revealSuperior": "Kiemelkedő (Top 9%)",
+    "revealDesc": "Gyorsan felismered a rejtett szimmetriákat, strukturális szabályokat és non-verbális összefüggéseket.",
+    "guarH": "100%-ban kockázatmentes 30 napos garancia",
+    "guarP": "Biztosak vagyunk az IQ-elemzésed pontosságában. Ha nem vagy teljesen elégedett, vedd fel velünk a kapcsolatot 30 napon belül a teljes visszatérítésért – kérdések nélkül.",
+    "pressH": "Értékelési szabványok és normák",
+    "tickerU": "bizonyítvány feloldva"
+  },
+  "cats": {
+    "vis": "Vizuális észlelés",
+    "pat": "Mintafelismerés",
+    "log": "Logikus gondolkodás",
+    "num": "Numerikus képesség",
+    "mem": "Munkamemória"
+  }
+}

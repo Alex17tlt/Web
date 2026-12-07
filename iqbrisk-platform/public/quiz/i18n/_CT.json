@@ -1,0 +1,31 @@
+{
+  "teaserH": "Your result is <em>ready</em>",
+  "teaserS": "We analysed your {n} answers. Your IQ score and full cognitive profile are waiting for you.",
+  "teaserDom": [
+    "Reasoning",
+    "Memory",
+    "Attention",
+    "Speed",
+    "Flexibility"
+  ],
+  "teaserBtn": "See my result",
+  "locked": "Locked",
+  "emailL": "Email for your results",
+  "emailPh": "your@email.com",
+  "consent": "I agree to a {tp} trial that renews at {mp}/month until cancelled.",
+  "links": "Read the <a href=\"/terms-of-use\" target=\"_blank\" rel=\"noopener\">Terms of Use</a>, <a href=\"/privacy-policy\" target=\"_blank\" rel=\"noopener\">Privacy Policy</a> and <a href=\"/refund-policy\" target=\"_blank\" rel=\"noopener\">Refund Policy</a>.",
+  "submit": "Continue to payment",
+  "wait": "Please wait",
+  "retry": "Try again",
+  "badEmail": "Please enter a valid email",
+  "needConsent": "Please tick the box to agree to the terms",
+  "apiErr": "Something went wrong. Please try again.",
+  "noAttempt": "Please complete the test first.",
+  "secureNext": "You will finish the payment on a secure page",
+  "mock": "Test mode: no real payment",
+  "saveErr": "We couldn't save your answers. Please check your connection and try again.",
+  "saving": "Saving your answers",
+  "doneH": "Payment completed <em>(test mode)</em>",
+  "doneS": "In live mode the payment page sends the user straight to the IQBrisk platform.",
+  "half": "You've answered ${nb} of ${QUIZ.length} questions. The next ${na} focus on logic, numbers and shapes."
+}
