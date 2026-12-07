@@ -5,8 +5,14 @@ import { z } from "zod";
 import { db } from "@/db";
 import { gameResults } from "@/db/schema";
 import { requireMember } from "@/lib/auth/session";
-import { bestResult } from "@/lib/game-results";
-import { GAME_SLUGS, getGame } from "@/lib/games";
+import {
+  bestResult,
+  getDailyWorkoutProgress,
+  getUserDailyStreak,
+  type DailyStreakInfo,
+  type DailyWorkoutProgress,
+} from "@/lib/game-results";
+import { evaluateTier, GAME_SLUGS, getGame, type TierResult } from "@/lib/games";
 
 const Input = z.object({
   game: z.enum(GAME_SLUGS),
@@ -15,7 +21,16 @@ const Input = z.object({
   detail: z.record(z.string(), z.number()).optional(),
 });
 
-export async function saveGameResult(raw: unknown): Promise<{ best: number; isBest: boolean } | { error: true }> {
+export interface SaveGameResponse {
+  best: number;
+  isBest: boolean;
+  tier: TierResult;
+  xpEarned: number;
+  streak: DailyStreakInfo;
+  dailyWorkout: DailyWorkoutProgress;
+}
+
+export async function saveGameResult(raw: unknown): Promise<SaveGameResponse | { error: true }> {
   const { user } = await requireMember();
   const parsed = Input.safeParse(raw);
   if (!parsed.success) return { error: true };
@@ -23,14 +38,35 @@ export async function saveGameResult(raw: unknown): Promise<{ best: number; isBe
   const { game: slug, level, score, detail } = parsed.data;
   const game = getGame(slug)!;
   if (!(game.levels as readonly number[]).includes(level)) return { error: true };
-  if (game.better === "higher" && score > 100) return { error: true }; // accuracy is a percentage
+  if (game.unit === "percent" && score > 100) return { error: true };
+  if (game.unit === "score" && score > 500) return { error: true };
 
   const previous = bestResult(user.id, slug, level);
+  const isBest = !previous || (game.better === "lower" ? score < previous.score : score > previous.score);
+  const tier = evaluateTier(slug, level, score);
+  const xpEarned = 20 + tier.xpBonus + (isBest ? 15 : 0);
+
   db.insert(gameResults)
-    .values({ id: crypto.randomUUID(), userId: user.id, game: slug, level, score, detail: detail ?? null })
+    .values({
+      id: crypto.randomUUID(),
+      userId: user.id,
+      game: slug,
+      level,
+      score,
+      detail: { ...detail, xpEarned, tier: tier.percentile },
+    })
     .run();
 
-  const isBest = !previous || (game.better === "lower" ? score < previous.score : score > previous.score);
+  const streak = getUserDailyStreak(user.id);
+  const dailyWorkout = getDailyWorkoutProgress(user.id);
+
   revalidatePath("/games", "layout"); // refreshes bests + recent results
-  return { best: isBest || !previous ? score : previous.score, isBest };
+  return {
+    best: isBest || !previous ? score : previous.score,
+    isBest,
+    tier,
+    xpEarned,
+    streak,
+    dailyWorkout,
+  };
 }

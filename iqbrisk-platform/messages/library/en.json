@@ -1,7 +1,7 @@
 {
   "games": {
     "title": "Brain games",
-    "subtitle": "Short daily exercises for focus and memory. Your best results are saved.",
+    "subtitle": "Short daily exercises for focus, memory, and cognitive speed. Your best results are saved.",
     "play": "Play",
     "back": "All games",
     "best": "Best: {score}",
@@ -15,6 +15,37 @@
     "yourBest": "Personal best: {score}",
     "recent": "Recent results",
     "noRecent": "Your results will appear here.",
+    "streak": {
+      "count": "{count} Day Streak",
+      "activeToday": "Streak active! Play tomorrow to keep it going.",
+      "atRisk": "Play today to maintain your {count}-day streak!",
+      "start": "Play a game today to start your daily brain streak!"
+    },
+    "dailyWorkout": {
+      "title": "Daily Brain Workout",
+      "progress": "{completed} of {target} games",
+      "done": "Daily workout complete! +50 XP bonus earned",
+      "recommend": "Recommended next: {game}",
+      "completedTitle": "Workout Complete"
+    },
+    "tier": {
+      "diamond": "Diamond",
+      "gold": "Gold",
+      "silver": "Silver",
+      "bronze": "Bronze",
+      "topPercent": "Top {percent}%"
+    },
+    "celebration": {
+      "title": "Game Finished!",
+      "newBest": "New Personal Record!",
+      "xpEarned": "+{xp} XP",
+      "streakBonus": "Streak Extended!",
+      "streakAt": "{count} Days Active",
+      "dailyWorkoutBonus": "Daily Goal Complete!",
+      "nextGame": "Next Brain Game →",
+      "playAgain": "Play Again",
+      "allGames": "All Games"
+    },
     "schulte": {
       "name": "Schulte table",
       "description": "Find the numbers in order as fast as you can. Trains focus and visual scanning.",
@@ -31,6 +62,40 @@
       "match": "Match",
       "trial": "Letter {current} of {total}",
       "done": "Accuracy {accuracy}: {hits} hits, {misses} missed, {falseAlarms} false alarms."
+    },
+    "memoryMatrix": {
+      "name": "Memory Matrix",
+      "description": "Remember and reproduce flashing tile patterns. Trains spatial working memory.",
+      "instructions": "Watch the grid carefully. When the tiles vanish, tap all the cells that were lit up.",
+      "levelLabel": "{size} × {size}",
+      "trial": "Round {current} of {total}",
+      "done": "Accuracy {accuracy}: {correct} of {total} tiles recalled correctly."
+    },
+    "stroopSwitch": {
+      "name": "Stroop Switch",
+      "description": "Respond rapidly to colors while filtering conflicting words. Trains cognitive flexibility and inhibition.",
+      "instructions": "Look at the prompt carefully. Match either the INK COLOR or the WRITTEN WORD as indicated.",
+      "levelLabel": "Level {level}",
+      "cueInk": "MATCH INK COLOR",
+      "cueWord": "MATCH WORD TEXT",
+      "trial": "Trial {current} of {total}",
+      "done": "Accuracy {accuracy}: {correct} of {total} correct in {avgTime}s average.",
+      "colors": {
+        "red": "Red",
+        "blue": "Blue",
+        "green": "Green",
+        "yellow": "Yellow"
+      }
+    },
+    "symbolMatch": {
+      "name": "Symbol Match",
+      "description": "Match symbols to digits as fast as you can in 60 seconds. Tests mental coding and processing speed.",
+      "instructions": "Use the code key at the top. Tap the corresponding number for each symbol before time runs out.",
+      "levelLabel": "{count} Symbols",
+      "timeLeft": "Time Left",
+      "matches": "Matches",
+      "combo": "Streak",
+      "done": "Completed {count} correct matches in 60 seconds with {mistakes, plural, =0 {no errors} one {# error} other {# errors}}."
     }
   },
   "courses": {

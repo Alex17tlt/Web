@@ -3,8 +3,9 @@
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef, useState, useTransition } from "react";
 import posthog from "posthog-js";
-import { saveGameResult } from "@/app/(platform)/games/actions";
+import { saveGameResult, type SaveGameResponse } from "@/app/(platform)/games/actions";
 import { formatScore } from "@/lib/games";
+import { GameCelebrationModal } from "./GameCelebrationModal";
 
 const LEVELS = [1, 2, 3];
 const LETTERS = "BCDFGHKLMNPQRSTV";
@@ -43,6 +44,7 @@ export function NBackGame({ bests }: Props) {
   const [result, setResult] = useState<Result | null>(null);
   const [isBest, setIsBest] = useState(false);
   const [best, setBest] = useState(bests);
+  const [saveResponse, setSaveResponse] = useState<SaveGameResponse | null>(null);
   const [, startTransition] = useTransition();
 
   // Refs: read by timers and the keyboard handler, which outlive a single render
@@ -97,6 +99,7 @@ export function NBackGame({ bests }: Props) {
     setPhase("playing");
     setResult(null);
     setIsBest(false);
+    setSaveResponse(null);
     setIndex(-1);
     setLetter(null);
     setFeedback(null);
@@ -153,6 +156,7 @@ export function NBackGame({ bests }: Props) {
           false_alarms: falseAlarms,
         });
         setIsBest(res.isBest);
+        setSaveResponse(res);
         setBest((b) => ({ ...b, [n]: res.best }));
       }
     });
@@ -214,24 +218,13 @@ export function NBackGame({ bests }: Props) {
       )}
 
       {phase === "done" && result && (
-        <div className="mt-6 text-center iq-pop">
-          {isBest && (
-            <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-brand-soft px-4 py-1.5 text-sm font-extrabold text-brand iq-pulse">
-              ✨ {t("newBest")} ✨
-            </div>
-          )}
-          <p className="mt-1 text-muted">
-            {t("nback.done", {
-              accuracy: formatScore("n-back", result.accuracy, locale),
-              hits: result.hits,
-              misses: result.misses,
-              falseAlarms: result.falseAlarms,
-            })}
-          </p>
-          <button type="button" onClick={start} className="btn btn-primary mt-4">
-            {t("again")}
-          </button>
-        </div>
+        <GameCelebrationModal
+          slug="n-back"
+          score={result.accuracy}
+          locale={locale}
+          response={saveResponse}
+          onPlayAgain={start}
+        />
       )}
     </div>
   );

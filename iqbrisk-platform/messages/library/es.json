@@ -15,6 +15,37 @@
     "yourBest": "Récord personal: {score}",
     "recent": "Resultados recientes",
     "noRecent": "Tus resultados aparecerán aquí.",
+    "streak": {
+      "count": "{count} días de racha",
+      "activeToday": "¡Racha activa! Juega mañana para continuar.",
+      "atRisk": "¡Juega hoy para mantener tu racha de {count} días!",
+      "start": "¡Juega hoy para comenzar tu racha cerebral!"
+    },
+    "dailyWorkout": {
+      "title": "Entrenamiento diario",
+      "progress": "{completed} de {target} juegos",
+      "done": "¡Objetivo diario completado! +50 XP",
+      "recommend": "Siguiente juego recomendado: {game}",
+      "completedTitle": "Entrenamiento completado"
+    },
+    "tier": {
+      "diamond": "Diamante",
+      "gold": "Oro",
+      "silver": "Plata",
+      "bronze": "Bronce",
+      "topPercent": "Top {percent}%"
+    },
+    "celebration": {
+      "title": "¡Juego completado!",
+      "newBest": "¡Nuevo récord personal!",
+      "xpEarned": "+{xp} XP",
+      "streakBonus": "¡Racha extendida!",
+      "streakAt": "{count} días activos",
+      "dailyWorkoutBonus": "¡Objetivo diario conseguido!",
+      "nextGame": "Siguiente juego →",
+      "playAgain": "Jugar de nuevo",
+      "allGames": "Todos los juegos"
+    },
     "schulte": {
       "name": "Tabla de Schulte",
       "description": "Encuentra los números en orden lo más rápido que puedas. Entrena la concentración y la búsqueda visual.",
@@ -31,6 +62,40 @@
       "match": "Coincide",
       "trial": "Letra {current} de {total}",
       "done": "Precisión {accuracy}: {hits} aciertos, {misses} omitidas, {falseAlarms} falsas alarmas."
+    },
+    "memoryMatrix": {
+      "name": "Matriz de memoria",
+      "description": "Recuerda patrones de casillas iluminadas. Entrena la memoria de trabajo espacial.",
+      "instructions": "Observa el patrón. Cuando se apaguen, toca todas las casillas iluminadas.",
+      "levelLabel": "{size} × {size}",
+      "trial": "Ronda {current} de {total}",
+      "done": "Precisión {accuracy}: {correct} de {total} casillas recordadas correctamente."
+    },
+    "stroopSwitch": {
+      "name": "Stroop Switch",
+      "description": "Responde con rapidez a colores filtrando palabras contradictorias.",
+      "instructions": "Atiende a la indicación: elige el color de la tinta o la palabra escrita.",
+      "levelLabel": "Nivel {level}",
+      "cueInk": "COLOR DE LA TINTA",
+      "cueWord": "PALABRA ESCRITA",
+      "trial": "Intento {current} de {total}",
+      "done": "Precisión {accuracy}: {correct} de {total} aciertos en {avgTime} s de media.",
+      "colors": {
+        "red": "Rojo",
+        "blue": "Azul",
+        "green": "Verde",
+        "yellow": "Amarillo"
+      }
+    },
+    "symbolMatch": {
+      "name": "Coincidencia de símbolos",
+      "description": "Asocia símbolos a dígitos tan rápido como puedas en 60 segundos.",
+      "instructions": "Usa la clave superior. Toca el número correspondiente a cada símbolo antes de que acabe el tiempo.",
+      "levelLabel": "{count} símbolos",
+      "timeLeft": "Tiempo restante",
+      "matches": "Aciertos",
+      "combo": "Racha",
+      "done": "Completados {count} aciertos en 60 segundos con {mistakes, plural, =0 {ningún error} one {# error} other {# errores}}."
     }
   },
   "courses": {

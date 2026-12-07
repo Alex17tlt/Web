@@ -15,6 +15,37 @@
     "yourBest": "Persönlicher Bestwert: {score}",
     "recent": "Letzte Ergebnisse",
     "noRecent": "Deine Ergebnisse erscheinen hier.",
+    "streak": {
+      "count": "{count} Tage Streak",
+      "activeToday": "Streak aktiv! Spiele morgen weiter.",
+      "atRisk": "Spiele heute, um deine {count}-Tage-Serie zu halten!",
+      "start": "Spiele heute, um deine Serie zu starten!"
+    },
+    "dailyWorkout": {
+      "title": "Tägliches Gehirntraining",
+      "progress": "{completed} von {target} Spielen",
+      "done": "Tagesziel erreicht! +50 XP Bonus",
+      "recommend": "Nächstes empfohlenes Spiel: {game}",
+      "completedTitle": "Training abgeschlossen"
+    },
+    "tier": {
+      "diamond": "Diamant",
+      "gold": "Gold",
+      "silver": "Silber",
+      "bronze": "Bronze",
+      "topPercent": "Top {percent}%"
+    },
+    "celebration": {
+      "title": "Spiel beendet!",
+      "newBest": "Neuer persönlicher Rekord!",
+      "xpEarned": "+{xp} XP",
+      "streakBonus": "Serie verlängert!",
+      "streakAt": "{count} Tage aktiv",
+      "dailyWorkoutBonus": "Tagesziel erreicht!",
+      "nextGame": "Nächstes Spiel →",
+      "playAgain": "Nochmal spielen",
+      "allGames": "Alle Spiele"
+    },
     "schulte": {
       "name": "Schulte-Tabelle",
       "description": "Finde die Zahlen der Reihe nach so schnell du kannst. Trainiert Konzentration und visuelles Absuchen.",
@@ -31,6 +62,40 @@
       "match": "Treffer",
       "trial": "Buchstabe {current} von {total}",
       "done": "Genauigkeit {accuracy}: {hits} Treffer, {misses} verpasst, {falseAlarms} Fehlalarme."
+    },
+    "memoryMatrix": {
+      "name": "Gedächtnismatrix",
+      "description": "Merke dir blinkende Muster. Trainiert das räumliche Arbeitsgedächtnis.",
+      "instructions": "Präge dir das Muster ein. Tippe nach dem Erlöschen auf alle markierten Felder.",
+      "levelLabel": "{size} × {size}",
+      "trial": "Runde {current} von {total}",
+      "done": "Genauigkeit {accuracy}: {correct} von {total} Feldern richtig erinnert."
+    },
+    "stroopSwitch": {
+      "name": "Stroop Switch",
+      "description": "Reagiere blitzschnell auf Farben und filtere widersprüchliche Wörter heraus.",
+      "instructions": "Achte auf die Anweisung: Wähle entweder die Schriftfarbe oder das geschriebene Wort.",
+      "levelLabel": "Stufe {level}",
+      "cueInk": "SCHRIFTFARBE WÄHLEN",
+      "cueWord": "WORTBEDEUTUNG WÄHLEN",
+      "trial": "Durchgang {current} von {total}",
+      "done": "Genauigkeit {accuracy}: {correct} von {total} richtig in durchschnittlich {avgTime} s.",
+      "colors": {
+        "red": "Rot",
+        "blue": "Blau",
+        "green": "Grün",
+        "yellow": "Gelb"
+      }
+    },
+    "symbolMatch": {
+      "name": "Symbol-Match",
+      "description": "Ordne Symbole in 60 Sekunden Zahlen zu. Trainiert Verarbeitungsgeschwindigkeit.",
+      "instructions": "Nutze die Legende oben. Tippe so schnell wie möglich die passende Zahl für jedes Symbol.",
+      "levelLabel": "{count} Symbole",
+      "timeLeft": "Verbleibende Zeit",
+      "matches": "Treffer",
+      "combo": "Serie",
+      "done": "Erreichte {count} Treffer in 60 Sekunden mit {mistakes, plural, =0 {keinem Fehler} one {# Fehler} other {# Fehlern}}."
     }
   },
   "courses": {

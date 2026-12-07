@@ -3,8 +3,9 @@
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState, useTransition } from "react";
 import posthog from "posthog-js";
-import { saveGameResult } from "@/app/(platform)/games/actions";
+import { saveGameResult, type SaveGameResponse } from "@/app/(platform)/games/actions";
 import { formatScore } from "@/lib/games";
+import { GameCelebrationModal } from "./GameCelebrationModal";
 
 const SIZES = [4, 5, 6];
 
@@ -36,6 +37,7 @@ export function SchulteGame({ bests }: Props) {
   const [isBest, setIsBest] = useState(false);
   const [wrong, setWrong] = useState<number | null>(null);
   const [best, setBest] = useState(bests);
+  const [saveResponse, setSaveResponse] = useState<SaveGameResponse | null>(null);
   const [, startTransition] = useTransition();
 
   const max = size * size;
@@ -54,6 +56,7 @@ export function SchulteGame({ bests }: Props) {
     setElapsed(0);
     setDoneMs(null);
     setIsBest(false);
+    setSaveResponse(null);
     setStartedAt(Date.now());
   }
 
@@ -64,6 +67,7 @@ export function SchulteGame({ bests }: Props) {
     setDoneMs(null);
     setElapsed(0);
     setMistakes(0);
+    setSaveResponse(null);
   }
 
   function tap(n: number) {
@@ -92,6 +96,7 @@ export function SchulteGame({ bests }: Props) {
           mistakes,
         });
         setIsBest(res.isBest);
+        setSaveResponse(res);
         setBest((b) => ({ ...b, [size]: res.best }));
       }
     });
@@ -158,17 +163,13 @@ export function SchulteGame({ bests }: Props) {
       )}
 
       {doneMs !== null && (
-        <div className="mt-6 text-center iq-pop">
-          {isBest && (
-            <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-brand-soft px-4 py-1.5 text-sm font-extrabold text-brand iq-pulse">
-              ✨ {t("newBest")} ✨
-            </div>
-          )}
-          <p className="mt-1 text-muted">{t("schulte.done", { time: formatScore("schulte", doneMs, locale), mistakes })}</p>
-          <button type="button" onClick={start} className="btn btn-primary mt-4">
-            {t("again")}
-          </button>
-        </div>
+        <GameCelebrationModal
+          slug="schulte"
+          score={doneMs}
+          locale={locale}
+          response={saveResponse}
+          onPlayAgain={start}
+        />
       )}
     </div>
   );
