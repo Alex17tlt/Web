@@ -918,18 +918,25 @@ function GeoDiagnosticsSection({
       </div>
 
       {/* Comprehensive Country Performance Table */}
-      <div className="card overflow-hidden">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-surface-2/30 px-5 py-3">
-          <div>
-            <h3 className="text-sm font-bold uppercase tracking-wider text-muted">All Countries Breakdown</h3>
-            <p className="mt-0.5 text-xs text-muted">Complete conversion funnel statistics by visitor country.</p>
+      <details className="group card overflow-hidden">
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-2 border-b border-line bg-surface-2/30 px-5 py-3 select-none [&::-webkit-details-marker]:hidden">
+          <div className="flex items-center gap-2.5">
+            <div className="flex h-6 w-6 items-center justify-center rounded-lg bg-surface-2 text-muted transition-transform group-open:rotate-90">
+              <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
+              </svg>
+            </div>
+            <div>
+              <h3 className="text-sm font-bold uppercase tracking-wider text-muted">All Countries Breakdown</h3>
+              <p className="mt-0.5 text-xs text-muted">Complete conversion funnel statistics by visitor country.</p>
+            </div>
           </div>
           {activeCountry !== "all" && (
             <a href={link("all")} className="text-xs font-bold text-brand hover:underline">
               Show All Countries &rarr;
             </a>
           )}
-        </div>
+        </summary>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead className="border-b border-line bg-surface-2/20 text-xs font-semibold uppercase tracking-wider text-muted">
@@ -992,7 +999,7 @@ function GeoDiagnosticsSection({
             </tbody>
           </table>
         </div>
-      </div>
+      </details>
     </div>
   );
 }
@@ -1123,7 +1130,7 @@ function AnalyticsHeader({
                 : "bg-surface-2 text-muted hover:text-ink hover:bg-surface-3"
             }`}
           >
-            Main (/test)
+            /test
           </a>
           <a
             href={link("quiz", section)}
@@ -1134,7 +1141,7 @@ function AnalyticsHeader({
             }`}
           >
             <span className={`inline-block h-2 w-2 rounded-full ${activeFlow === "quiz" ? "bg-white" : "bg-brand"}`} />
-            /quiz (Experiment)
+            /quiz
           </a>
           {availableFlows
             .filter((f) => f.id !== "default" && f.id !== "quiz")
@@ -1374,17 +1381,6 @@ export default async function FunnelPage({
           })}
         </div>
       </div>
-
-      {/* Split Test Comparison (when split tests are configured) */}
-      {availableFlows.length > 1 && (
-        <div className="space-y-3">
-          <div className="flex items-baseline justify-between">
-            <h2 className="text-xl font-extrabold text-ink">Variant Comparison</h2>
-            <p className="text-xs text-muted">Side-by-side performance across all configured test funnels</p>
-          </div>
-          <FlowComparisonTable comparison={comparison} activeFlow={activeFlow} />
-        </div>
-      )}
 
       {/* Geo Performance Diagnostics */}
       <GeoDiagnosticsSection
