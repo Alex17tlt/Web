@@ -30,6 +30,7 @@ import { getQuizFlows, AFTER_QUIZ_STEPS } from "@/lib/quiz-flows";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { DateRangeFilter } from "./DateRangeFilter";
 import { CountryPicker } from "./CountryPicker";
+import { MetaAdsSection } from "./MetaAdsSection";
 
 /** Share of the comparison step. Always shows two decimals (47.32%, 0.4%, 0.09%). */
 function continuedLabel(value: number | null | undefined) {
@@ -1227,10 +1228,10 @@ export default async function FunnelPage({
   const activeFlow = sp.flow && (sp.flow === "all" || flows[sp.flow]) ? sp.flow : "all";
 
   const availableCountries = getAvailableCountries();
-  const activeCountry =
-    sp.country && (sp.country === "all" || availableCountries.some((c) => c.code.toLowerCase() === sp.country?.toLowerCase()))
-      ? sp.country.toUpperCase()
-      : "all";
+  const requestedCountry = sp.country?.toUpperCase();
+  const activeCountry = requestedCountry && availableCountries.some((c) => c.code.toUpperCase() === requestedCountry)
+    ? requestedCountry
+    : "all";
   const selectedCountry = activeCountry === "all" ? null : activeCountry;
 
   const dateBounds = resolveDateBounds({ range: sp.range, from: sp.from, to: sp.to });
@@ -1265,6 +1266,7 @@ export default async function FunnelPage({
       <main className="mx-auto max-w-6xl px-3 sm:px-6 md:px-8 py-6 sm:py-8 space-y-6 sm:space-y-8 overflow-x-hidden">
         {header}
         <RevenueSection report={revenue} />
+        <MetaAdsSection activeFlow={activeFlow} selectedCountry={selectedCountry} dateBounds={dateBounds} />
         <GeoDiagnosticsSection
           diagnostics={geoDiagnostics}
           activeCountry={activeCountry}

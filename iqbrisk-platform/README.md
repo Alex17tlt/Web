@@ -32,3 +32,11 @@ Built to follow QUIZ_API_CONTRACT.md.
 5. **Cancelled payment:** `?checkout=cancelled` reopens the paywall popup with the saved attempt. The quiz is not restarted.
 
 The quiz never calls a payment provider and never calculates the IQ.
+
+## Meta Ads reporting
+
+The password-protected `/funnel?section=revenue` page shows Meta ad spend, cost per attributed report purchase, and report purchase value divided by spend (ROAS). Weekly rows use the date of the attributed ad impression, Monday–Sunday in the ad account’s time zone, and the ad set attribution settings. These metrics use Meta’s website `Purchase` event for the one-time report; paid trials, renewals, and sales not attributed by Meta are not included. They do not replace the app's Revenue figures.
+
+1. Put a fresh access token with `ads_read` and access to the selected ad account in `.env.local` for development or `/etc/iqbrisk/iqbrisk.env` in production. Use `META_ACCESS_TOKEN_ZHENYA` for `/test` and `META_ACCESS_TOKEN_QUIZ` for `/quiz`. Do not store tokens in example files or commit them.
+2. Set the corresponding ad account ID and verify which campaigns send to that URL. Set `META_AD_CAMPAIGN_IDS_TEST` or `META_AD_CAMPAIGN_IDS_QUIZ` to comma-separated IDs. Only use `META_AD_ACCOUNT_DEDICATED_TEST=true` or `META_AD_ACCOUNT_DEDICATED_QUIZ=true` **instead** if the entire account belongs to that one funnel. See `deploy/iqbrisk.env.example` for the account ID keys. The scopes must not overlap. `/quiz` can stay unconfigured while `/test` is live.
+3. Restart the app after changing the server environment. Before using the ratios, compare one finished week to Meta Ads Manager with the same campaigns, attribution settings, and impression dates. Use website `Purchase` counts and values, not the separate `StartTrial` event. The Meta panel uses the last 30 days when the app selector is set to All time; custom ranges of up to 90 days are supported.
