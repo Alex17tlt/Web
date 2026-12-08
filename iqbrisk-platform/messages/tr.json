@@ -4,6 +4,8 @@
     "support": "Destek",
     "logout": "Çıkış yap",
     "cancelSubscription": "Aboneliği iptal et",
+    "themeSwitchLight": "Açık moda geç",
+    "themeSwitchDark": "Koyu moda geç",
     "disclaimer": "Yalnızca eğitim ve kişisel gelişim amaçlıdır. Tıbbi, psikolojik veya tanısal bir değerlendirme değildir."
   },
   "nav": {
@@ -43,6 +45,73 @@
     "purchaseError": "Ödemeyi tamamlayamadık. Lütfen tekrar dene.",
     "reportReadyTitle": "Brain Booster Pack'in hazır",
     "reportReadyBody": "Brain Booster Pack'i aldığın için teşekkürler. Buradan indirebilirsin.",
+    "report": {
+      "title": "Bilişsel Değerlendirme Raporu",
+      "subtitle": "Tüm sonuçların: IQ puanın, bilişsel profilin, sıralamaların ve becerilerinin ayrıntılı analizi.",
+      "youLabel": "IQ puanın: {iq, number}",
+      "xAxis": "IQ Puanı",
+      "yAxis": "Olasılık Yoğunluğu",
+      "betterThan": "Geride bıraktığın oran",
+      "betterThanBody": "100 kişilik bir grupta muhtemelen gruptakilerin {percent, number, percent} kadarından daha iyi sonuç alırdın.",
+      "yourScore": "IQ puanın",
+      "range": {
+        "aboveAverage": "Bu sonuçla bilişsel becerilerde “ortalamanın üstü” aralığındasın.",
+        "high": "Bu sonuçla bilişsel becerilerde “yüksek” aralığındasın.",
+        "superior": "Bu sonuçla bilişsel becerilerde “üstün” aralığındasın.",
+        "veryHigh": "Bu sonuçla bilişsel becerilerde “çok yüksek” aralığındasın."
+      },
+      "aboveAverage": "Ortalamanın üstünde",
+      "aboveAverageBody": "Puanın, genel nüfus ortalamasından {points, number} puan daha yüksek.",
+      "meaningTitle": "Bu ne anlama geliyor?",
+      "meaningBody": "{iq, number} IQ puanınla nüfusun yaklaşık {percent, number, percent} kadarından daha iyi sonuç aldın. Bu, 100 olan ortalama IQ değerinden {points, number} puan daha yüksek. Grafikteki kesikli çizgi, puanının normal dağılım eğrisi üzerindeki yerini gösteriyor.",
+      "packTitle": "Brain Booster Pack’ini sakla",
+      "packBodyOwned": "Brain Booster Pack’in hazır. PDF dosyasını istediğin zaman indirebilirsin.",
+      "packBody": "Brain Booster Pack’i PDF olarak edin; dosyayı kaydedip dilediğinde tekrar açabilirsin.",
+      "inviteBadge": "Kişisel bağlantın",
+      "inviteTitle": "Arkadaşlarını davet et",
+      "inviteBody": "Arkadaşlarının IQ puanını merak ediyor musun? Bu bağlantıyı paylaş, onlar da testi çözsün.",
+      "copyLink": "Bağlantıyı kopyala",
+      "copied": "Kopyalandı!",
+      "blueprintTitle": "Bilişsel Becerilerinin Haritası",
+      "blueprintBlurb": "Her bilişsel becerinin günlük hayatta sana ne gibi avantajlar sağladığını ve bu becerileri nasıl etkili kullanabileceğini öğren.",
+      "play": "Oyna · {minutes, number} dk",
+      "start": "Başla · {minutes, number} dk",
+      "startTest": "Testi başlat",
+      "tier": {
+        "building": "Gelişiyor",
+        "solid": "Sağlam",
+        "strong": "Güçlü",
+        "exceptional": "Olağanüstü"
+      },
+      "about": {
+        "reasoning": "Mantık yürütme, yeni sorunları çözmene, hızla uyum sağlamana ve baskı altında isabetli kararlar vermene yardımcı olur. İşte ve hayatta başarılı olmanın en güçlü göstergelerinden biridir.",
+        "memory": "Çalışma belleği, bilgiyi aklında tutmana ve o anda kullanmana yardımcı olur. Odaklanmayı, öğrenmeyi ve karmaşık görevleri yerine getirmeyi destekler.",
+        "attention": "Dikkat, dikkat dağıtıcı unsurları göz ardı etmene ve yaptığın işe odaklanmana yardımcı olur. Ders çalışırken, araç kullanırken ve yoğun odaklanma isteyen işler yaparken çok önemlidir.",
+        "speed": "İşlem hızı, bilgiyi ne kadar çabuk alıp ona tepki verdiğini gösterir. Sohbetlerde, oyunlarda ve günlük kararlarında hızlı davranmana yardımcı olur.",
+        "flexibility": "Bilişsel esneklik, fikirler arasında geçiş yapmana ve kurallar değiştiğinde uyum sağlamana yardımcı olur. Yaratıcılık ve beklenmedik durumlarla başa çıkmak için temel bir beceridir."
+      },
+      "feedback": {
+        "building": "Puanın {score, number}. Gelişmek için epey alanın var. Bu beceri pratikle hızla gelişir, bu yüzden az bir çaba bile fark yaratır.",
+        "solid": "Puanın {score, number}, yani ölçeğin tam ortasındasın. Biraz çabayla en üst seviyeye çıkabilirsin.",
+        "strong": "{score, number} puanla ortalamanın oldukça üzerindesin. Bu beceriye yönelik alıştırmalarla en iyilere yaklaşabilirsin.",
+        "exceptional": "{score, number} puan olağanüstü bir sonuç. Bu beceride şimdiden çoğu kişiden daha hızlısın. Bu avantajını korumak için pratik yapmaya devam et."
+      },
+      "certTitle": "Sertifikan paylaşıma hazır",
+      "certBlurb": "Sertifikanı istediğin zaman indirebilir, doğrulayabilir ve paylaşabilirsin.",
+      "standingTitle": "Dünya Sıralamasındaki Yerin",
+      "standingBlurb": "Bilişsel performansının teste katılan diğer kişilere göre nerede olduğunu gör.",
+      "globalRanking": "Dünya Sıralaması",
+      "localRanking": "Ülke Sıralaması",
+      "bottom": "En düşük",
+      "you": "Sen · yüzdelik dilim: {percentile, number}",
+      "globalLine": "Puanın, benzer testleri çözenlerin yaklaşık {percent, number, percent} kadarının puanından daha yüksek.",
+      "localLine": "Tahminimize göre puanın, bu ülkede ({country}) benzer testleri çözenlerin yaklaşık {percent, number, percent} kadarının puanından daha yüksek.",
+      "roomTitle": "100 kişilik bir grupta",
+      "roomLine": "Bu tür bir değerlendirmede 100 kişi arasında yaklaşık {rank, number}. sırada yer alırdın.",
+      "beyondTitle": "IQ Puanının Ötesine Geç",
+      "beyondBlurb": "Artık IQ puanını biliyorsun. Düşünme biçiminin diğer yönlerini keşfetmek için yeni testler çöz.",
+      "skillScale": "/{max, number}"
+    },
     "reportReadyClose": "Kapat"
   },
   "result": {

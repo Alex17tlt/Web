@@ -31,6 +31,12 @@
       "match": "Zhoda",
       "trial": "Písmeno {current} z {total}",
       "done": "Presnosť {accuracy}: {hits} zásahov, {misses} vynechaných, {falseAlarms} falošných poplachov."
+    },
+    "stroopSwitch": {
+      "name": "Stroop so striedaním pravidiel"
+    },
+    "symbolMatch": {
+      "name": "Priraďovanie symbolov"
     }
   },
   "courses": {

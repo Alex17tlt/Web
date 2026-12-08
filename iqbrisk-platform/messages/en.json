@@ -1,6 +1,8 @@
 {
   "common": {
     "brand": "IQBrisk",
+    "themeSwitchLight": "Switch to light mode",
+    "themeSwitchDark": "Switch to dark mode",
     "support": "Support",
     "logout": "Log out",
     "cancelSubscription": "Cancel subscription",
@@ -47,11 +49,11 @@
     "report": {
       "title": "Cognitive Assessment Report",
       "subtitle": "Your complete results: IQ score, cognitive profile, rankings and detailed skill analysis.",
-      "youLabel": "Your IQ: {iq}",
+      "youLabel": "Your IQ: {iq, number}",
       "xAxis": "IQ Score",
       "yAxis": "Probability Density",
       "betterThan": "Better than",
-      "betterThanBody": "In a room of 100 people, you'd likely outperform {percent}% of them.",
+      "betterThanBody": "In a room of 100 people, you'd likely outperform {percent, number, percent} of them.",
       "yourScore": "Your IQ score",
       "range": {
         "aboveAverage": "This places you in the 'above average' cognitive range.",
@@ -60,9 +62,9 @@
         "veryHigh": "This places you in the 'very high' cognitive range."
       },
       "aboveAverage": "Above average",
-      "aboveAverageBody": "You scored {points} points higher than the general population average.",
+      "aboveAverageBody": "You scored {points, number} points higher than the general population average.",
       "meaningTitle": "What does this mean?",
-      "meaningBody": "Your IQ score of {iq} means you performed better than approximately {percent}% of the population. This is {points} points above the average IQ of 100. The dashed line on the chart shows where your score falls on the normal distribution curve.",
+      "meaningBody": "Your IQ score of {iq, number} means you performed better than approximately {percent, number, percent} of the population. This is {points, number} points above the average IQ of 100. The dashed line on the chart shows where your score falls on the normal distribution curve.",
       "packTitle": "Keep your Brain Booster Pack",
       "packBodyOwned": "Your Brain Booster Pack is ready. Download the PDF any time.",
       "packBody": "Get the Brain Booster Pack as a PDF you can keep and come back to.",
@@ -73,9 +75,10 @@
       "copied": "Copied!",
       "blueprintTitle": "Your Cognitive Blueprint",
       "blueprintBlurb": "See how each cognitive skill translates into real-world advantages and how to apply it effectively.",
-      "play": "Play · {minutes} min",
-      "start": "Start · {minutes} min",
+      "play": "Play · {minutes, number} min",
+      "start": "Start · {minutes, number} min",
       "startTest": "Start test",
+      "skillScale": "/{max, number}",
       "tier": {
         "building": "Growing",
         "solid": "Solid",
@@ -90,10 +93,10 @@
         "flexibility": "Cognitive flexibility helps you switch between ideas and adapt when the rules change. It is key to creativity and handling surprises."
       },
       "feedback": {
-        "building": "You scored {score}, with real room to grow. This skill responds quickly to practice, so a little effort goes a long way.",
-        "solid": "You scored {score}, right in the middle. With some effort you can move into the top tier.",
-        "strong": "At {score}, you're well above average. Targeted practice can push you toward elite territory.",
-        "exceptional": "You scored {score}: exceptional. You already do this faster than most. Keep it sharp to keep your edge."
+        "building": "You scored {score, number}, with real room to grow. This skill responds quickly to practice, so a little effort goes a long way.",
+        "solid": "You scored {score, number}, right in the middle. With some effort you can move into the top tier.",
+        "strong": "At {score, number}, you're well above average. Targeted practice can push you toward elite territory.",
+        "exceptional": "You scored {score, number}: exceptional. You already do this faster than most. Keep it sharp to keep your edge."
       },
       "certTitle": "Your certificate, ready to share.",
       "certBlurb": "Download, verify, and share your achievement at any time.",
@@ -102,9 +105,9 @@
       "globalRanking": "Global Ranking",
       "localRanking": "Local Ranking",
       "bottom": "Bottom",
-      "you": "You · percentile {percentile}",
-      "globalLine": "Your score is higher than approximately {percent}% of people on similar assessments.",
-      "localLine": "Your estimated score is higher than approximately {percent}% of {country} test-takers on similar assessments.",
+      "you": "You · percentile {percentile, number}",
+      "globalLine": "Your score is higher than approximately {percent, number, percent} of people on similar assessments.",
+      "localLine": "Your estimated score is higher than approximately {percent, number, percent} of {country} test-takers on similar assessments.",
       "roomTitle": "In a room of 100 people",
       "roomLine": "You'd rank around {rank, selectordinal, one {#st} two {#nd} few {#rd} other {#th}} out of 100 on this type of assessment.",
       "beyondTitle": "Go Beyond Just Your IQ",

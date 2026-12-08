@@ -4,6 +4,8 @@
     "support": "Support",
     "logout": "Abmelden",
     "cancelSubscription": "Verträge hier kündigen",
+    "themeSwitchLight": "Zum hellen Modus wechseln",
+    "themeSwitchDark": "Zum dunklen Modus wechseln",
     "disclaimer": "Nur für Bildungszwecke und zur Selbsteinschätzung. Kein medizinischer, psychologischer oder diagnostischer Test."
   },
   "nav": {
@@ -43,7 +45,74 @@
     "purchaseError": "Die Zahlung konnte nicht abgeschlossen werden. Bitte versuche es erneut.",
     "reportReadyTitle": "Dein Brain Booster Pack ist bereit",
     "reportReadyBody": "Danke, dass du das Brain Booster Pack geholt hast. Lade es hier herunter.",
-    "reportReadyClose": "Schließen"
+    "reportReadyClose": "Schließen",
+    "report": {
+      "title": "Bericht zur kognitiven Leistungsbewertung",
+      "subtitle": "Deine vollständigen Ergebnisse: IQ-Wert, kognitives Profil, Ranglisten und eine detaillierte Analyse deiner Fähigkeiten.",
+      "youLabel": "Dein IQ: {iq, number}",
+      "xAxis": "IQ-Wert",
+      "yAxis": "Wahrscheinlichkeitsdichte",
+      "betterThan": "Besser als",
+      "betterThanBody": "In einer Gruppe von 100 Personen würdest du wahrscheinlich besser abschneiden als {percent, number, percent} von ihnen.",
+      "yourScore": "Dein IQ-Wert",
+      "range": {
+        "aboveAverage": "Deine kognitive Leistung liegt damit im überdurchschnittlichen Bereich.",
+        "high": "Deine kognitive Leistung liegt damit im hohen Bereich.",
+        "superior": "Deine kognitive Leistung fällt damit in die Kategorie „überlegen“.",
+        "veryHigh": "Deine kognitive Leistung liegt damit im sehr hohen Bereich."
+      },
+      "aboveAverage": "Über dem Durchschnitt",
+      "aboveAverageBody": "Du hast {points, number} Punkte mehr erreicht als der Durchschnitt der Gesamtbevölkerung.",
+      "meaningTitle": "Was bedeutet das?",
+      "meaningBody": "Dein IQ-Wert von {iq, number} bedeutet, dass du besser abgeschnitten hast als etwa {percent, number, percent} der Bevölkerung. Dein Ergebnis liegt {points, number} Punkte über dem durchschnittlichen IQ von 100. Die gestrichelte Linie im Diagramm zeigt, wo dein Ergebnis auf der Kurve der Normalverteilung liegt.",
+      "packTitle": "Dein Brain Booster Pack zum Nachschlagen",
+      "packBodyOwned": "Dein Brain Booster Pack ist bereit. Du kannst das PDF jederzeit herunterladen.",
+      "packBody": "Hol dir das Brain Booster Pack als PDF, das du aufbewahren und jederzeit wieder zur Hand nehmen kannst.",
+      "inviteBadge": "Dein persönlicher Link",
+      "inviteTitle": "Lade deine Freunde ein",
+      "inviteBody": "Möchtest du wissen, welchen IQ jemand aus deinem Freundeskreis hat? Teile diesen Link, damit diese Person ebenfalls am Test teilnehmen kann.",
+      "copyLink": "Link kopieren",
+      "copied": "Link kopiert!",
+      "blueprintTitle": "Dein kognitives Stärkenprofil",
+      "blueprintBlurb": "Erfahre, welche Vorteile dir die einzelnen kognitiven Fähigkeiten im Alltag bringen und wie du sie gezielt einsetzen kannst.",
+      "play": "Spielen · {minutes, number} Min.",
+      "start": "Loslegen · {minutes, number} Min.",
+      "startTest": "Test starten",
+      "tier": {
+        "building": "Ausbaufähig",
+        "solid": "Solide",
+        "strong": "Stark",
+        "exceptional": "Außergewöhnlich"
+      },
+      "about": {
+        "reasoning": "Logisches Denken hilft dir, neue Probleme zu lösen, dich schnell anzupassen und auch unter Druck kluge Entscheidungen zu treffen. Es zählt zu den wichtigsten Faktoren, an denen sich Erfolg im Beruf und im Leben vorhersagen lässt.",
+        "memory": "Dein Arbeitsgedächtnis hilft dir, Informationen kurzzeitig im Kopf zu behalten und direkt zu nutzen. Es ist eine Grundlage dafür, dich zu konzentrieren, zu lernen und komplexe Aufgaben zu bewältigen.",
+        "attention": "Aufmerksamkeit hilft dir, Ablenkungen auszublenden und bei der Sache zu bleiben. Sie ist unverzichtbar beim Lernen, beim Autofahren und bei Aufgaben, die viel Konzentration erfordern.",
+        "speed": "Die Verarbeitungsgeschwindigkeit gibt an, wie schnell du Informationen aufnimmst und darauf reagierst. Sie hilft dir, in Gesprächen, beim Spielen und bei alltäglichen Entscheidungen schnell zu reagieren.",
+        "flexibility": "Kognitive Flexibilität hilft dir, zwischen verschiedenen Ideen zu wechseln und dich an neue Regeln anzupassen. Sie ist wichtig für Kreativität und den Umgang mit Überraschungen."
+      },
+      "feedback": {
+        "building": "Du hast {score, number} Punkte erreicht und noch viel Spielraum nach oben. Diese Fähigkeit lässt sich schnell trainieren: Schon ein wenig Übung bringt dich weiter.",
+        "solid": "Mit {score, number} Punkten liegst du genau im Mittelfeld. Mit etwas Einsatz kannst du in die Spitzengruppe aufsteigen.",
+        "strong": "Mit {score, number} Punkten liegst du deutlich über dem Durchschnitt. Gezieltes Training kann dich näher an die Spitze bringen.",
+        "exceptional": "Du hast {score, number} Punkte erreicht – ein außergewöhnliches Ergebnis. Du bist darin bereits schneller als die meisten. Bleib in Übung, um deinen Vorsprung zu halten."
+      },
+      "skillScale": "von {max, number}",
+      "certTitle": "Dein Zertifikat ist bereit zum Teilen.",
+      "certBlurb": "Du kannst dein Zertifikat jederzeit herunterladen, überprüfen und teilen.",
+      "standingTitle": "Dein Ergebnis im weltweiten Vergleich",
+      "standingBlurb": "Sieh, wie deine kognitive Leistung im Vergleich zu anderen Testteilnehmenden abschneidet.",
+      "globalRanking": "Weltweite Rangliste",
+      "localRanking": "Rangliste nach Land",
+      "bottom": "Unteres Ende",
+      "you": "Du · Perzentil {percentile, number}",
+      "globalLine": "Dein Ergebnis ist höher als das von etwa {percent, number, percent} der Personen, die ähnliche Tests absolviert haben.",
+      "localLine": "Dein geschätztes Ergebnis ist höher als das von etwa {percent, number, percent} der Personen, die im selben Land ({country}) ähnliche Tests absolviert haben.",
+      "roomTitle": "In einer Gruppe von 100 Personen",
+      "roomLine": "Bei dieser Art von Test lägst du ungefähr auf Platz {rank, number} von 100.",
+      "beyondTitle": "Entdecke mehr als deinen IQ",
+      "beyondBlurb": "Dein IQ-Ergebnis steht fest. Entdecke mit weiteren Tests andere Facetten deines Denkens."
+    }
   },
   "result": {
     "title": "Dein Ergebnis ist da",

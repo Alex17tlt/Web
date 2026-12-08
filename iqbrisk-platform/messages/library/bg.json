@@ -31,6 +31,12 @@
       "match": "Съвпадение",
       "trial": "Буква {current} от {total}",
       "done": "Точност {accuracy}: {hits} попадения, {misses} пропуснати, {falseAlarms} фалшиви сигнала."
+    },
+    "stroopSwitch": {
+      "name": "Струп със смяна на правилото"
+    },
+    "symbolMatch": {
+      "name": "Свързване на символи"
     }
   },
   "courses": {

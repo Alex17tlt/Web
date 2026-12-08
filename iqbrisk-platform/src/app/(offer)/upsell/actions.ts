@@ -27,9 +27,9 @@ function recordUpsellDeclined(sessionId: string | null) {
 }
 
 function reportErrorPath(err: unknown, trial = "", dashboard = false) {
+  if (dashboard) return "/dashboard?error=1";
   const q = new URLSearchParams();
   q.set("error", describePaymentError(err).slice(0, 500));
-  if (dashboard) return `/dashboard?${q}`;
   if (trial) q.set("trial", trial);
   return `/upsell?${q}`;
 }

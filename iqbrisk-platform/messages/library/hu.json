@@ -31,6 +31,12 @@
       "match": "Match",
       "trial": "{current} / {total} betű",
       "done": "Pontosság {accuracy}: {hits} találat, {misses} kihagyás, {falseAlarms} téves riasztás."
+    },
+    "stroopSwitch": {
+      "name": "Stroop váltakozó szabályokkal"
+    },
+    "symbolMatch": {
+      "name": "Szimbólumpárosítás"
     }
   },
   "courses": {

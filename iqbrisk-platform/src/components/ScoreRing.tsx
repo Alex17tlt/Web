@@ -1,5 +1,6 @@
 "use client";
 
+import { useFormatter } from "next-intl";
 import { useEffect, useState, type CSSProperties } from "react";
 
 /**
@@ -17,6 +18,7 @@ export function ScoreRing({
   size?: number;
   animate?: boolean;
 }) {
+  const format = useFormatter();
   const [currentValue, setCurrentValue] = useState(animate ? 0 : value);
   const [currentFill, setCurrentFill] = useState(animate ? 0 : fill);
 
@@ -65,7 +67,7 @@ export function ScoreRing({
 
   return (
     <div className="score-ring relative select-none" style={style}>
-      <strong style={{ fontSize: Math.round(size * 0.3) }}>{currentValue}</strong>
+      <strong style={{ fontSize: Math.round(size * 0.3) }}>{format.number(currentValue)}</strong>
     </div>
   );
 }

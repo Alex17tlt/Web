@@ -1,11 +1,13 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { getStoredTheme, setStoredTheme } from "@/lib/theme";
 
 const emptySubscribe = () => () => {};
 
 export function ThemeToggle({ className = "" }: { className?: string }) {
+  const t = useTranslations("common");
   const isMounted = useSyncExternalStore(emptySubscribe, () => true, () => false);
   const [theme, setTheme] = useState<"light" | "dark">("light");
 
@@ -34,15 +36,16 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
     setStoredTheme(next);
   }
 
+  const label = t(theme === "dark" ? "themeSwitchLight" : "themeSwitchDark");
+
   return (
     <button
       type="button"
       onClick={toggle}
-      aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-      title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+      aria-label={label}
+      title={label}
       className={`group relative flex h-9 w-9 items-center justify-center rounded-full border border-line bg-surface text-muted transition hover:border-brand/40 hover:bg-surface-2 hover:text-ink active:scale-95 ${className}`}
     >
-      <span className="sr-only">Toggle theme</span>
       <svg
         className={`h-4 w-4 transition-transform duration-300 ${
           isMounted && theme === "dark" ? "rotate-0 scale-100" : "-rotate-90 scale-0 absolute"

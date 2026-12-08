@@ -1,3 +1,4 @@
+import { useFormatter } from "next-intl";
 import { curveHeight } from "@/lib/report-metrics";
 
 type Props = { iq: number; youLabel: string; xLabel: string; yLabel: string };
@@ -16,6 +17,7 @@ const y = (h: number) => BOTTOM - h * (BOTTOM - TOP);
 
 /** Normal distribution (mean 100, sd 15) with a marker at the member's IQ. Pure SVG, no chart library. */
 export function BellCurve({ iq, youLabel, xLabel, yLabel }: Props) {
+  const format = useFormatter();
   const points: [number, number][] = [];
   for (let v = MIN; v <= MAX; v += 1) points.push([x(v), y(curveHeight(v))]);
   const line = points.map(([px, py], i) => `${i ? "L" : "M"}${px.toFixed(1)} ${py.toFixed(1)}`).join(" ");
@@ -36,7 +38,7 @@ export function BellCurve({ iq, youLabel, xLabel, yLabel }: Props) {
         <g key={t}>
           <line x1={LEFT} x2={RIGHT} y1={y(t / 100)} y2={y(t / 100)} className="stroke-line" strokeWidth={t === 0 ? 1.5 : 1} strokeDasharray={t === 0 ? undefined : "2 5"} />
           <text x={LEFT - 10} y={y(t / 100) + 4} textAnchor="end" className="fill-muted-2" fontSize="12">
-            {t}%
+            {format.number(t / 100, { style: "percent" })}
           </text>
         </g>
       ))}
@@ -45,7 +47,7 @@ export function BellCurve({ iq, youLabel, xLabel, yLabel }: Props) {
         <g key={t}>
           <line x1={x(t)} x2={x(t)} y1={TOP} y2={BOTTOM} className="stroke-line" strokeDasharray="3 5" />
           <text x={x(t)} y={BOTTOM + 20} textAnchor="middle" className="fill-muted" fontSize="13">
-            {t}
+            {format.number(t)}
           </text>
         </g>
       ))}

@@ -4,7 +4,9 @@
     "support": "サポート",
     "logout": "ログアウト",
     "cancelSubscription": "サブスクリプションを解約",
-    "disclaimer": "教育および自己理解を目的としたものです。医学的・心理学的な評価や診断ではありません。"
+    "disclaimer": "教育および自己理解を目的としたものです。医学的・心理学的な評価や診断ではありません。",
+    "themeSwitchLight": "ライトモードに切り替え",
+    "themeSwitchDark": "ダークモードに切り替え"
   },
   "nav": {
     "dashboard": "ダッシュボード",
@@ -43,7 +45,74 @@
     "purchaseError": "お支払いを完了できませんでした。もう一度お試しください。",
     "reportReadyTitle": "Brain Booster Packの準備ができました",
     "reportReadyBody": "Brain Booster Packをご購入いただきありがとうございます。こちらからダウンロードできます。",
-    "reportReadyClose": "閉じる"
+    "reportReadyClose": "閉じる",
+    "report": {
+      "title": "認知能力評価レポート",
+      "subtitle": "IQスコア、認知プロフィール、順位、スキル別の詳しい分析をまとめたレポートです。",
+      "youLabel": "あなたのIQ：{iq, number}",
+      "xAxis": "IQスコア",
+      "yAxis": "確率密度",
+      "betterThan": "上回った割合",
+      "betterThanBody": "100人が同じ部屋にいたとしたら、あなたはそのうち{percent, number, percent}の人を上回ると考えられます。",
+      "yourScore": "あなたのIQスコア",
+      "range": {
+        "aboveAverage": "認知能力は「平均以上」の範囲に入ります。",
+        "high": "認知能力は「高い」の範囲に入ります。",
+        "superior": "認知能力は「優れている」の範囲に入ります。",
+        "veryHigh": "認知能力は「非常に高い」の範囲に入ります。"
+      },
+      "aboveAverage": "平均以上",
+      "aboveAverageBody": "あなたのスコアは、一般人口の平均を{points, number}ポイント上回っています。",
+      "meaningTitle": "この結果は何を意味しますか？",
+      "meaningBody": "あなたのIQスコアは{iq, number}で、全人口のおよそ{percent, number, percent}の人を上回る結果です。平均IQの100より{points, number}ポイント高いスコアです。グラフの破線は、正規分布曲線上であなたのスコアがどこに位置するかを示しています。",
+      "packTitle": "Brain Booster Packを手元に保存",
+      "packBodyOwned": "Brain Booster Packの準備ができました。PDFはいつでもダウンロードできます。",
+      "packBody": "Brain Booster PackをPDFで入手すれば、手元に保存してあとから見返せます。",
+      "inviteBadge": "あなた専用のリンク",
+      "inviteTitle": "友達を招待する",
+      "inviteBody": "友達のIQが気になりますか？このリンクを共有すれば、友達もテストを受けられます。",
+      "copyLink": "リンクをコピー",
+      "copied": "コピーしました！",
+      "blueprintTitle": "認知スキルと日常での活かし方",
+      "blueprintBlurb": "それぞれの認知スキルが日常のどんな場面に役立ち、どう活かせるかを見てみましょう。",
+      "play": "プレイ・{minutes, number}分",
+      "start": "開始・{minutes, number}分",
+      "startTest": "テストを開始",
+      "tier": {
+        "building": "伸びしろあり",
+        "solid": "安定",
+        "strong": "優秀",
+        "exceptional": "非常に優秀"
+      },
+      "about": {
+        "reasoning": "推論力は、初めての問題を解き、変化にすばやく対応し、プレッシャーの中でも的確に判断するために役立ちます。仕事や生活でどれだけ力を発揮できるかを予測するうえで、特に重要な指標の一つです。",
+        "memory": "ワーキングメモリ（作業記憶）は、必要な情報を一時的に覚えて、その場で使うための力です。集中や学習、複雑な課題への対応を支えます。",
+        "attention": "注意力は、気を散らすものを意識から外し、目の前の課題に集中するための力です。勉強や運転、集中力が求められる作業に欠かせません。",
+        "speed": "処理速度は、情報を取り込み、それに反応するまでの速さです。会話やゲーム、日常の判断ですばやく対応するのに役立ちます。",
+        "flexibility": "認知の柔軟性は、考え方を切り替えたり、ルールの変化に適応したりする力です。創造性を発揮し、予想外の出来事に対応するうえで大切です。"
+      },
+      "feedback": {
+        "building": "スコアは{score, number}点です。まだ大きく伸ばせる余地があります。このスキルは練習の効果が出やすく、少しの取り組みでも上達を期待できます。",
+        "solid": "スコアは{score, number}点で、全体の中ほどです。少しずつ練習を重ねれば、上位を目指せます。",
+        "strong": "スコアは{score, number}点で、平均を大きく上回っています。このスキルを重点的に鍛えることで、トップ層に近づけます。",
+        "exceptional": "スコアは{score, number}点。非常に優秀な結果です。このスキルでは、すでに多くの人よりすばやく対応できています。練習を続けて、その強みを維持しましょう。"
+      },
+      "certTitle": "証明書を共有できます",
+      "certBlurb": "証明書はいつでもダウンロード、有効性の確認、共有ができます。",
+      "standingTitle": "あなたの世界での順位",
+      "standingBlurb": "あなたの認知能力テストの成績を、ほかの受検者と比べてみましょう。",
+      "globalRanking": "世界での順位",
+      "localRanking": "国内での順位",
+      "bottom": "下位",
+      "you": "あなた・第{percentile, number}パーセンタイル",
+      "globalLine": "あなたのスコアは、同種のテストを受けた人のおよそ{percent, number, percent}を上回っています。",
+      "localLine": "あなたの推定スコアは、{country}で同種のテストを受けた人のおよそ{percent, number, percent}を上回っています。",
+      "roomTitle": "100人が同じ部屋にいたら",
+      "roomLine": "この種のテストでは、100人中およそ{rank, number}位に入ると考えられます。",
+      "beyondTitle": "IQだけではわからない一面へ",
+      "beyondBlurb": "IQの結果がわかったら、ほかのテストで自分の思考のさまざまな側面を探ってみましょう。",
+      "skillScale": "/{max, number}"
+    }
   },
   "result": {
     "title": "結果の準備ができました",

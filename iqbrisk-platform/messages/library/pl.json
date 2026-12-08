@@ -31,6 +31,12 @@
       "match": "Dopasuj",
       "trial": "Litera {current} z {total}",
       "done": "Dokładność {accuracy}: {hits} trafień, {misses} pominięć, {falseAlarms} fałszywych alarmów."
+    },
+    "stroopSwitch": {
+      "name": "Stroop ze zmianą reguły"
+    },
+    "symbolMatch": {
+      "name": "Dopasowywanie symboli"
     }
   },
   "courses": {

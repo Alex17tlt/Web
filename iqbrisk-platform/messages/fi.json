@@ -4,7 +4,9 @@
     "support": "Tuki",
     "logout": "Kirjaudu ulos",
     "cancelSubscription": "Peruuta tilaus",
-    "disclaimer": "Vain koulutus- ja itsetuntemustarkoituksiin. Ei lääketieteellinen, psykologinen tai diagnostinen arviointi."
+    "disclaimer": "Vain koulutus- ja itsetuntemustarkoituksiin. Ei lääketieteellinen, psykologinen tai diagnostinen arviointi.",
+    "themeSwitchLight": "Vaihda vaaleaan tilaan",
+    "themeSwitchDark": "Vaihda tummaan tilaan"
   },
   "nav": {
     "dashboard": "Kojelauta",
@@ -43,7 +45,74 @@
     "purchaseError": "Maksua ei voitu suorittaa. Yritä uudelleen.",
     "reportReadyTitle": "Brain Booster Packisi on valmis",
     "reportReadyBody": "Kiitos Brain Booster Packin hankinnasta. Lataa se tästä.",
-    "reportReadyClose": "Sulje"
+    "reportReadyClose": "Sulje",
+    "report": {
+      "title": "Kognitiivisen testin raportti",
+      "subtitle": "Kaikki tuloksesi: ÄO-tulos, kognitiivinen profiili, sijoitukset ja yksityiskohtainen taitoanalyysi.",
+      "youLabel": "ÄO-tuloksesi: {iq, number}",
+      "xAxis": "ÄO-tulos",
+      "yAxis": "Todennäköisyystiheys",
+      "betterThan": "Parempi kuin",
+      "betterThanBody": "Jos huoneessa olisi 100 ihmistä, pärjäisit todennäköisesti paremmin kuin {percent, number, percent} heistä.",
+      "yourScore": "ÄO-tuloksesi",
+      "range": {
+        "aboveAverage": "Tämä sijoittaa sinut kognitiivisten tulosten luokkaan ”yli keskitason”.",
+        "high": "Tämä sijoittaa sinut kognitiivisten tulosten luokkaan ”korkea”.",
+        "superior": "Tämä sijoittaa sinut kognitiivisten tulosten luokkaan ”erinomainen”.",
+        "veryHigh": "Tämä sijoittaa sinut kognitiivisten tulosten luokkaan ”erittäin korkea”."
+      },
+      "aboveAverage": "Yli keskitason",
+      "aboveAverageBody": "Tuloksesi oli {points, number} pistettä väestön keskiarvoa korkeampi.",
+      "meaningTitle": "Mitä tämä tarkoittaa?",
+      "meaningBody": "ÄO-tuloksella {iq, number} pärjäsit paremmin kuin noin {percent, number, percent} väestöstä. Tuloksesi on {points, number} pistettä keskimääräistä älykkyysosamäärää (100) korkeampi. Kaavion katkoviiva näyttää, mihin kohtaan normaalijakauman käyrää tuloksesi sijoittuu.",
+      "packTitle": "Tallenna Brain Booster Packisi",
+      "packBodyOwned": "Brain Booster Packisi on valmis. Voit ladata PDF-tiedoston milloin tahansa.",
+      "packBody": "Hanki Brain Booster Pack PDF-tiedostona, niin voit tallentaa sen ja palata siihen myöhemmin.",
+      "inviteBadge": "Henkilökohtainen linkkisi",
+      "inviteTitle": "Kutsu ystäväsi",
+      "inviteBody": "Haluatko tietää ystäväsi ÄO:n? Jaa linkki, niin ystäväsikin voi tehdä testin.",
+      "copyLink": "Kopioi linkki",
+      "copied": "Kopioitu!",
+      "blueprintTitle": "Kognitiiviset taitosi käytännössä",
+      "blueprintBlurb": "Katso, mitä hyötyä kustakin kognitiivisesta taidosta on arjessa ja miten voit hyödyntää sitä parhaiten.",
+      "play": "Pelaa · {minutes, number} min",
+      "start": "Aloita · {minutes, number} min",
+      "startTest": "Aloita testi",
+      "tier": {
+        "building": "Kehittyvä",
+        "solid": "Vakaa",
+        "strong": "Vahva",
+        "exceptional": "Poikkeuksellinen"
+      },
+      "about": {
+        "reasoning": "Päättely auttaa ratkaisemaan uusia ongelmia, sopeutumaan nopeasti ja tekemään järkeviä päätöksiä paineen alla. Se ennustaa vahvasti menestymistä työssä ja muilla elämänalueilla.",
+        "memory": "Työmuistin avulla pidät tietoa mielessä ja käytät sitä juuri silloin, kun sitä tarvitset. Se tukee keskittymistä, oppimista ja monimutkaisten tehtävien hoitamista.",
+        "attention": "Tarkkaavaisuus auttaa sivuuttamaan häiriötekijät ja keskittymään käsillä olevaan tehtävään. Se on tärkeää opiskelussa, autoa ajaessa ja syvää keskittymistä vaativassa työssä.",
+        "speed": "Tiedonkäsittelyn nopeus kertoo, kuinka nopeasti omaksut tietoa ja reagoit siihen. Se auttaa sinua reagoimaan nopeasti keskusteluissa, peleissä ja arjen päätöksissä.",
+        "flexibility": "Kognitiivinen joustavuus auttaa vaihtamaan näkökulmaa ja sopeutumaan, kun säännöt muuttuvat. Se on tärkeää luovuudelle ja yllättävistä tilanteista selviytymiselle."
+      },
+      "feedback": {
+        "building": "Tuloksesi oli {score, number} pistettä, joten kehittymisen varaa on. Tämä taito kehittyy nopeasti harjoittelemalla, joten pienikin panostus auttaa paljon.",
+        "solid": "Tuloksesi oli {score, number} pistettä eli keskitasoa. Harjoittelemalla voit nousta parhaiden joukkoon.",
+        "strong": "Tuloksellasi {score, number} olet selvästi keskitason yläpuolella. Kohdennettu harjoittelu voi viedä sinut lähemmäs huippua.",
+        "exceptional": "Tuloksesi oli {score, number} pistettä: poikkeuksellinen suoritus. Olet jo useimpia nopeampi tässä taidossa. Harjoittele säännöllisesti, niin säilytät etumatkasi."
+      },
+      "certTitle": "Todistuksesi on valmis jaettavaksi",
+      "certBlurb": "Voit ladata, tarkistaa ja jakaa todistuksesi milloin tahansa.",
+      "standingTitle": "Sijoituksesi maailmassa",
+      "standingBlurb": "Katso, miten kognitiivinen suorituksesi vertautuu muiden testin tehneiden tuloksiin.",
+      "globalRanking": "Maailmanlaajuinen sijoitus",
+      "localRanking": "Sijoitus omassa maassasi",
+      "bottom": "Alin",
+      "you": "Sinä · persentiili {percentile, number}",
+      "globalLine": "Tuloksesi ylittää noin {percent, number, percent} vastaavia testejä tehneiden tuloksista.",
+      "localLine": "Arvioitu tuloksesi ylittää noin {percent, number, percent} vastaavia testejä tehneiden tuloksista maassa {country}.",
+      "roomTitle": "Huoneessa, jossa on 100 ihmistä",
+      "roomLine": "Olisit tällaisessa testissä suunnilleen sijalla {rank, number} sadasta.",
+      "beyondTitle": "Tutustu muuhunkin kuin ÄO:hon",
+      "beyondBlurb": "Nyt tiedät ÄO-tuloksesi. Tutustu ajattelusi muihin puoliin tekemällä lisää testejä.",
+      "skillScale": "/{max, number}"
+    }
   },
   "result": {
     "title": "Tuloksesi on valmis",

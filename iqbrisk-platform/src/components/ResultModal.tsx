@@ -1,6 +1,6 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useFormatter, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import { markResultSeen } from "@/app/(platform)/dashboard/actions";
@@ -17,6 +17,7 @@ type Props = {
 
 export function ResultModal({ cert, certificateUrl, openOnLoad, triggerLabel, onClosed }: Props) {
   const t = useTranslations("result");
+  const format = useFormatter();
   const router = useRouter();
   const [open, setOpen] = useState(openOnLoad);
   const [copied, setCopied] = useState(false);
@@ -33,7 +34,7 @@ export function ResultModal({ cert, certificateUrl, openOnLoad, triggerLabel, on
   }
 
   async function share() {
-    const text = t("shareText", { iq: cert.iq });
+    const text = t("shareText", { iq: format.number(cert.iq) });
     if (typeof navigator.share === "function") {
       try {
         await navigator.share({ title: "IQBrisk", text, url: cert.verifyUrl });
@@ -56,6 +57,7 @@ export function ResultModal({ cert, certificateUrl, openOnLoad, triggerLabel, on
       {open && (
         <div
           role="dialog"
+          aria-label={t("title")}
           aria-modal="true"
           onClick={close}
           className="iq-fade fixed inset-0 z-50 overflow-y-auto bg-[#101827]/55 p-4 backdrop-blur-sm"

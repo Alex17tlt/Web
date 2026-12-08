@@ -31,6 +31,12 @@
       "match": "Sutampa",
       "trial": "Raidė {current} iš {total}",
       "done": "Tikslumas {accuracy}: {hits} pataikymai, {misses} praleista, {falseAlarms} klaidingi paspaudimai."
+    },
+    "stroopSwitch": {
+      "name": "Stroopo užduotis su kintančiomis taisyklėmis"
+    },
+    "symbolMatch": {
+      "name": "Simbolių susiejimas"
     }
   },
   "courses": {

@@ -72,7 +72,7 @@
       "done": "Précision {accuracy} : {correct} sur {total} cases rappelées avec succès."
     },
     "stroopSwitch": {
-      "name": "Stroop Switch",
+      "name": "Stroop à consigne variable",
       "description": "Réagissez vite aux couleurs en filtrant les mots contradictoires.",
       "instructions": "Suivez la consigne : sélectionnez la couleur de l'encre ou le mot écrit.",
       "levelLabel": "Niveau {level}",
@@ -120,11 +120,11 @@
     "open": "Ouvrir",
     "meta": "{questions} questions · {minutes} min",
     "quickIq": {
-      "name": "Quick IQ test",
+      "name": "Test de QI rapide",
       "description": "Quinze questions sur les suites, la logique, les nombres, les mots et les formes. Une estimation rapide de votre niveau et de vos points forts."
     },
     "spatial": {
-      "name": "Spatial thinking test",
+      "name": "Test de raisonnement spatial",
       "description": "Faites tourner des objets dans votre tête, pliez des cubes et du papier, et imaginez des structures sous un autre angle."
     },
     "matrixReasoning": {

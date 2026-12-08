@@ -31,6 +31,12 @@
       "match": "Podudaranje",
       "trial": "Slovo {current} od {total}",
       "done": "Točnost {accuracy}: {hits} pogodaka, {misses} promašaja, {falseAlarms} lažnih uzbuna."
+    },
+    "stroopSwitch": {
+      "name": "Stroop s promjenom pravila"
+    },
+    "symbolMatch": {
+      "name": "Uparivanje simbola"
     }
   },
   "courses": {

@@ -31,6 +31,12 @@
       "match": "Sakrīt",
       "trial": "Burts {current} no {total}",
       "done": "Precizitāte {accuracy}: {hits} trāpījumi, {misses} garām, {falseAlarms} viltus trauksmes."
+    },
+    "stroopSwitch": {
+      "name": "Strūpa uzdevums ar mainīgiem noteikumiem"
+    },
+    "symbolMatch": {
+      "name": "Simbolu savietošana"
     }
   },
   "courses": {

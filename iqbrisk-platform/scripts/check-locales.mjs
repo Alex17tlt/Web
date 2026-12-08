@@ -12,8 +12,9 @@ const ALL_LOCALES = [
 ];
 
 const MESSAGE_DIRS = [
-  "messages", "messages/account", "messages/billing", "messages/cancel",
-  "messages/certificate", "messages/library", "messages/login-code", "messages/report",
+  // Same order as loadMessages; an entire namespace can be replaced by a later file.
+  "messages", "messages/account", "messages/cancel", "messages/login-code",
+  "messages/certificate", "messages/billing", "messages/report", "messages/library",
 ];
 
 const readJson = (rel) => JSON.parse(fs.readFileSync(path.join(root, rel), "utf8"));
@@ -69,6 +70,23 @@ const extractTags = (s) => (String(s).match(/<\/?[a-z][^>]*>/gi) || []).join("|"
 
 let errors = 0;
 
+function checkMessage(en, loc, label) {
+  if (typeof loc !== "string") {
+    console.error(`MISSING KEY ${label}`);
+    errors++;
+    return;
+  }
+  if (!hasBalancedBraces(loc)) { console.error(`UNBALANCED BRACES ${label}`); errors++; }
+  if (extractPlaceholders(en) !== extractPlaceholders(loc)) {
+    console.error(`PLACEHOLDER MISMATCH ${label}\n  en : ${en}\n  loc: ${loc}`);
+    errors++;
+  }
+  if (extractTags(en) !== extractTags(loc)) {
+    console.error(`TAG MISMATCH ${label}\n  en : ${en}\n  loc: ${loc}`);
+    errors++;
+  }
+}
+
 function checkJsonPair(enRel, locRel) {
   const locAbs = path.join(root, locRel);
   if (!fs.existsSync(locAbs)) {
@@ -81,18 +99,7 @@ function checkJsonPair(enRel, locRel) {
   const en = flat(enObj);
   const loc = flat(locObj);
 
-  for (const k of Object.keys(en)) {
-    if (!(k in loc)) { console.error(`MISSING KEY ${locRel}: ${k}`); errors++; continue; }
-    if (!hasBalancedBraces(loc[k])) { console.error(`UNBALANCED BRACES ${locRel}: ${k}`); errors++; }
-    if (extractPlaceholders(en[k]) !== extractPlaceholders(loc[k])) {
-      console.error(`PLACEHOLDER MISMATCH ${locRel}: ${k}\n  en : ${en[k]}\n  loc: ${loc[k]}`);
-      errors++;
-    }
-    if (extractTags(en[k]) !== extractTags(loc[k])) {
-      console.error(`TAG MISMATCH ${locRel}: ${k}\n  en : ${en[k]}\n  loc: ${loc[k]}`);
-      errors++;
-    }
-  }
+  for (const k of Object.keys(en)) checkMessage(en[k], loc[k], `${locRel}: ${k}`);
   for (const k of Object.keys(loc)) {
     if (!(k in en)) { console.error(`EXTRA KEY ${locRel}: ${k}`); errors++; }
   }
@@ -121,6 +128,65 @@ function checkCoursePair(enRel, locRel, lang) {
     console.error(`LESSON COUNT MISMATCH ${locRel}`);
     errors++;
   }
+}
+
+async function checkDashboard() {
+  const { createTranslator } = await import("next-intl");
+  const loadRaw = (lang) => Object.assign({}, ...MESSAGE_DIRS.map((dir) => readJson(`${dir}/${lang}.json`)));
+  const en = flat(loadRaw("en"));
+  const keys = Object.keys(en).filter((key) =>
+    /^(dashboard|result|domains|nav|legal|certificate\.pdf)\./.test(key) ||
+    /^common\.(disclaimer|logout|support|themeSwitchLight|themeSwitchDark)$/.test(key) ||
+    key === "billing.alreadyMember" || key === "tests.meta" ||
+    /^tests\.(quickIq|spatial|matrixReasoning|memoryCapacity)\.(name|description)$/.test(key) ||
+    /^games\.(nback|schulte|symbolMatch|stroopSwitch)\.name$/.test(key),
+  );
+  const sample = {
+    iq: 115, percent: 0.84, percentile: 84, points: 15, rank: 16, max: 100,
+    minutes: 3, score: 72, questions: 15, name: "Sample", date: "2026-12-08",
+  };
+  const percentKeys = new Set(["betterThanBody", "meaningBody", "globalLine", "localLine"]
+    .map((key) => `dashboard.report.${key}`));
+
+  for (const locale of ["en", ...ALL_LOCALES]) {
+    const messages = loadRaw(locale);
+    const raw = flat(messages);
+    const country = new Intl.DisplayNames([locale], { type: "region" }).of("DE");
+    const percent = new Intl.NumberFormat(locale, { style: "percent" }).format(sample.percent);
+    const values = { ...sample, country };
+    let messageKey;
+    const t = createTranslator({
+      locale,
+      messages,
+      onError(error) {
+        console.error(`ICU ERROR [${locale}] ${messageKey}: ${error.message}`);
+        errors++;
+      },
+    });
+    for (const key of keys) {
+      const message = raw[key]?.trim();
+      checkMessage(en[key], message || undefined, `[${locale}] ${key}`);
+      if (!message) continue;
+      messageKey = key;
+      // Link/rich-text tags are checked above; only plain strings use t().
+      if (extractTags(message)) continue;
+      const output = t(key, values);
+      if (percentKeys.has(key) && !output.includes(percent)) {
+        console.error(`PERCENT FORMAT MISMATCH [${locale}] ${key}: ${output}`);
+        errors++;
+      }
+      if (key === "dashboard.report.roomLine") {
+        for (const rank of [1, 2, 3, 11, 21]) t(key, { ...values, rank });
+      }
+    }
+  }
+  console.log(errors ? `Dashboard check failed with ${errors} error(s).`
+    : `OK: ${keys.length} dashboard keys validated in ${ALL_LOCALES.length + 1} locales.`);
+}
+
+if (process.argv.includes("--dashboard")) {
+  await checkDashboard();
+  process.exit(errors ? 1 : 0);
 }
 
 for (const lang of ALL_LOCALES) {

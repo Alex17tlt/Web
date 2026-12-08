@@ -4,7 +4,9 @@
     "support": "Kundestøtte",
     "logout": "Logg ut",
     "cancelSubscription": "Avslutt abonnement",
-    "disclaimer": "Kun for utdanningsformål og selvforståelse. Ikke en medisinsk, psykologisk eller diagnostisk vurdering."
+    "disclaimer": "Kun for utdanningsformål og selvforståelse. Ikke en medisinsk, psykologisk eller diagnostisk vurdering.",
+    "themeSwitchLight": "Bytt til lys modus",
+    "themeSwitchDark": "Bytt til mørk modus"
   },
   "nav": {
     "dashboard": "Dashbord",
@@ -43,7 +45,74 @@
     "purchaseError": "Vi kunne ikke fullføre betalingen. Vennligst prøv igjen.",
     "reportReadyTitle": "Din Brain Booster Pack er klar",
     "reportReadyBody": "Takk for at du kjøpte Brain Booster Pack. Last den ned her.",
-    "reportReadyClose": "Lukk"
+    "reportReadyClose": "Lukk",
+    "report": {
+      "title": "Rapport om den kognitive testen din",
+      "subtitle": "Alle resultatene dine: IQ-poengsum, kognitiv profil, rangeringer og en detaljert analyse av ferdighetene dine.",
+      "youLabel": "Din IQ: {iq, number}",
+      "xAxis": "IQ-poengsum",
+      "yAxis": "Sannsynlighetstetthet",
+      "betterThan": "Bedre enn",
+      "betterThanBody": "I et rom med 100 personer ville du sannsynligvis prestert bedre enn {percent, number, percent} av dem.",
+      "yourScore": "Din IQ-poengsum",
+      "range": {
+        "aboveAverage": "Det plasserer deg i det kognitive området «over gjennomsnittet».",
+        "high": "Det plasserer deg i det «høye» kognitive området.",
+        "superior": "Det plasserer deg i det «fremragende» kognitive området.",
+        "veryHigh": "Det plasserer deg i det «svært høye» kognitive området."
+      },
+      "aboveAverage": "Over gjennomsnittet",
+      "aboveAverageBody": "Du fikk {points, number} poeng mer enn gjennomsnittet i befolkningen.",
+      "meaningTitle": "Hva betyr dette?",
+      "meaningBody": "Med en IQ-poengsum på {iq, number} presterte du bedre enn omtrent {percent, number, percent} av befolkningen. Det er {points, number} poeng over gjennomsnittlig IQ på 100. Den stiplede linjen i grafen viser hvor poengsummen din ligger på normalfordelingskurven.",
+      "packTitle": "Ta vare på Brain Booster Pack",
+      "packBodyOwned": "Brain Booster Pack er klar. Du kan laste ned PDF-en når som helst.",
+      "packBody": "Få Brain Booster Pack som PDF, så du kan lagre den og finne den fram igjen senere.",
+      "inviteBadge": "Din personlige lenke",
+      "inviteTitle": "Inviter vennene dine",
+      "inviteBody": "Nysgjerrig på en venns IQ? Del lenken, så kan vennen din også ta testen.",
+      "copyLink": "Kopier lenken",
+      "copied": "Kopiert!",
+      "blueprintTitle": "Dine kognitive ferdigheter i praksis",
+      "blueprintBlurb": "Se hvordan hver kognitive ferdighet kan hjelpe deg i hverdagen, og hvordan du best kan bruke den.",
+      "play": "Spill · {minutes, number} min",
+      "start": "Start · {minutes, number} min",
+      "startTest": "Start testen",
+      "tier": {
+        "building": "I utvikling",
+        "solid": "Solid",
+        "strong": "Sterk",
+        "exceptional": "Eksepsjonell"
+      },
+      "about": {
+        "reasoning": "Logisk tenkning hjelper deg med å løse nye problemer, tilpasse deg raskt og ta gode beslutninger under press. Det er en av de beste indikatorene på hvor godt du vil klare deg i arbeidslivet og ellers i livet.",
+        "memory": "Arbeidsminnet hjelper deg med å holde på og bruke informasjon her og nå. Det gjør det lettere å konsentrere seg, lære og håndtere komplekse oppgaver.",
+        "attention": "Oppmerksomhet hjelper deg med å stenge ute forstyrrelser og holde fokus på oppgaven. Det er viktig når du studerer, kjører bil eller jobber konsentrert.",
+        "speed": "Prosesseringshastighet handler om hvor raskt du tar inn informasjon og reagerer på den. Det hjelper deg å reagere raskt i samtaler, spill og hverdagens beslutninger.",
+        "flexibility": "Kognitiv fleksibilitet hjelper deg med å veksle mellom ideer og tilpasse deg når reglene endrer seg. Det er viktig for kreativiteten og for å håndtere det uventede."
+      },
+      "feedback": {
+        "building": "Du fikk {score, number} poeng og har godt rom for å utvikle deg. Denne ferdigheten kan forbedres raskt med øvelse, så selv litt innsats kan gjøre stor forskjell.",
+        "solid": "Du fikk {score, number} poeng og ligger midt på treet. Med litt innsats kan du komme deg opp blant de beste.",
+        "strong": "Med {score, number} poeng ligger du godt over gjennomsnittet. Målrettet trening kan bringe deg nær eliten.",
+        "exceptional": "Du fikk {score, number} poeng: eksepsjonelt. Du er allerede raskere enn de fleste til dette. Hold ferdigheten ved like for å beholde forspranget."
+      },
+      "certTitle": "Sertifikatet ditt er klart til å deles",
+      "certBlurb": "Du kan laste ned, bekrefte og dele sertifikatet ditt når som helst.",
+      "standingTitle": "Din plassering på verdensbasis",
+      "standingBlurb": "Se hvordan du presterer kognitivt sammenlignet med andre som har tatt testen.",
+      "globalRanking": "Global plassering",
+      "localRanking": "Plassering i landet ditt",
+      "bottom": "Lavest",
+      "you": "Deg · persentil {percentile, number}",
+      "globalLine": "Poengsummen din er høyere enn resultatet til omtrent {percent, number, percent} av dem som har tatt lignende tester.",
+      "localLine": "Den beregnede poengsummen din er høyere enn resultatet til omtrent {percent, number, percent} av dem som har tatt lignende tester i {country}.",
+      "roomTitle": "I et rom med 100 personer",
+      "roomLine": "På denne typen test ville du vært omtrent nummer {rank, number} av 100.",
+      "beyondTitle": "Utforsk mer enn bare IQ",
+      "beyondBlurb": "Nå kjenner du IQ-resultatet ditt. Utforsk andre sider ved måten du tenker på med flere tester.",
+      "skillScale": "/{max, number}"
+    }
   },
   "result": {
     "title": "Resultatet ditt er klart",

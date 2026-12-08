@@ -4,7 +4,9 @@
     "support": "Atbalsts",
     "logout": "Izrakstīties",
     "cancelSubscription": "Atcelt abonementu",
-    "disclaimer": "Tikai izglītojošiem un pašizziņas mērķiem. Nav medicīnisks, psiholoģisks vai diagnostisks novērtējums."
+    "disclaimer": "Tikai izglītojošiem un pašizziņas mērķiem. Nav medicīnisks, psiholoģisks vai diagnostisks novērtējums.",
+    "themeSwitchLight": "Pārslēgties uz gaišo režīmu",
+    "themeSwitchDark": "Pārslēgties uz tumšo režīmu"
   },
   "nav": {
     "dashboard": "Informācijas panelis",
@@ -43,7 +45,74 @@
     "purchaseError": "Mēs nevarējām apstrādāt maksājumu. Lūdzu, mēģini vēlreiz.",
     "reportReadyTitle": "Tavs Brain Booster Pack ir gatavs",
     "reportReadyBody": "Paldies, ka iegādājies Brain Booster Pack. Lejupielādē to šeit.",
-    "reportReadyClose": "Aizvērt"
+    "reportReadyClose": "Aizvērt",
+    "report": {
+      "title": "Kognitīvo spēju novērtējuma pārskats",
+      "subtitle": "Tavi pilnie rezultāti: IQ rādītājs, kognitīvais profils, vietas rangā un detalizēta prasmju analīze.",
+      "youLabel": "Tavs IQ: {iq, number}",
+      "xAxis": "IQ rādītājs",
+      "yAxis": "Varbūtības blīvums",
+      "betterThan": "Labāk nekā",
+      "betterThanBody": "Ja telpā būtu 100 cilvēku, tu, visticamāk, sasniegtu labāku rezultātu nekā {percent, number, percent} no viņiem.",
+      "yourScore": "Tavs IQ rādītājs",
+      "range": {
+        "aboveAverage": "Tavs rezultāts atbilst kognitīvo spēju līmenim «virs vidējā».",
+        "high": "Tavs rezultāts atbilst augstam kognitīvo spēju līmenim.",
+        "superior": "Tavs rezultāts atbilst izcilam kognitīvo spēju līmenim.",
+        "veryHigh": "Tavs rezultāts atbilst ļoti augstam kognitīvo spēju līmenim."
+      },
+      "aboveAverage": "Virs vidējā",
+      "aboveAverageBody": "Tavs rezultāts par {points, number} punktiem pārsniedz vidējo rādītāju iedzīvotāju vidū.",
+      "meaningTitle": "Ko tas nozīmē?",
+      "meaningBody": "Tavs IQ rādītājs {iq, number} nozīmē, ka tavs rezultāts ir labāks nekā aptuveni {percent, number, percent} iedzīvotāju. Tas ir par {points, number} punktiem virs vidējā IQ, kas ir 100. Pārtrauktā līnija diagrammā rāda, kur uz normālsadalījuma līknes atrodas tavs rezultāts.",
+      "packTitle": "Saglabā savu Brain Booster Pack",
+      "packBodyOwned": "Tavs Brain Booster Pack ir gatavs. PDF failu vari lejupielādēt jebkurā laikā.",
+      "packBody": "Iegūsti Brain Booster Pack PDF formātā, lai vari to saglabāt un vēlāk pārskatīt.",
+      "inviteBadge": "Tava personīgā saite",
+      "inviteTitle": "Uzaicini draugus",
+      "inviteBody": "Vēlies uzzināt drauga IQ? Kopīgo saiti, lai arī draugs var izpildīt testu.",
+      "copyLink": "Kopēt saiti",
+      "copied": "Nokopēts!",
+      "blueprintTitle": "Tavas kognitīvās prasmes ikdienā",
+      "blueprintBlurb": "Uzzini, kā katra kognitīvā prasme noder ikdienā un kā to vislabāk izmantot.",
+      "play": "Spēlēt · {minutes, number} min",
+      "start": "Sākt · {minutes, number} min",
+      "startTest": "Sākt testu",
+      "tier": {
+        "building": "Attīstās",
+        "solid": "Stabils līmenis",
+        "strong": "Augsts līmenis",
+        "exceptional": "Izcils līmenis"
+      },
+      "about": {
+        "reasoning": "Loģiskā domāšana palīdz risināt jaunas problēmas, ātri pielāgoties un pieņemt pārdomātus lēmumus saspringtās situācijās. Tā ir viens no labākajiem rādītājiem, pēc kuriem var prognozēt panākumus darbā un citās dzīves jomās.",
+        "memory": "Darba atmiņa palīdz īslaicīgi paturēt prātā informāciju un uzreiz to izmantot. Tā palīdz koncentrēties, mācīties un tikt galā ar sarežģītiem uzdevumiem.",
+        "attention": "Uzmanība palīdz neļauties traucēkļiem un koncentrēties uz uzdevumu. Tā ir būtiska mācoties, vadot auto un veicot darbu, kas prasa dziļu koncentrēšanos.",
+        "speed": "Informācijas apstrādes ātrums rāda, cik ātri uztver informāciju un reaģē uz to. Tas palīdz ātri reaģēt sarunās, spēlēs un ikdienas lēmumu pieņemšanā.",
+        "flexibility": "Kognitīvā elastība palīdz pārslēgties no vienas idejas uz citu un pielāgoties, kad mainās noteikumi. Tā ir svarīga radošumam un spējai tikt galā ar negaidītām situācijām."
+      },
+      "feedback": {
+        "building": "Tavs rezultāts ir {score, number} punkti, un tev vēl ir daudz iespēju augt. Vingrinoties šī prasme uzlabojas ātri, tāpēc pat neliela piepūle var dot jūtamu rezultātu.",
+        "solid": "Tavs rezultāts ir {score, number} punkti, pašā vidū. Ar nelielu piepūli vari pacelties starp labākajiem.",
+        "strong": "Ar {score, number} punktiem tavs rezultāts ir krietni virs vidējā. Mērķtiecīgi vingrinoties, vari pietuvoties pašiem labākajiem.",
+        "exceptional": "Tavs rezultāts ir {score, number} punkti — izcili! Šajā uzdevumā tu jau esi ātrāks par vairumu. Turpini vingrināties, lai saglabātu savu pārsvaru."
+      },
+      "certTitle": "Sertifikāts ir gatavs kopīgošanai",
+      "certBlurb": "Jebkurā laikā vari lejupielādēt sertifikātu, pārbaudīt tā derīgumu un to kopīgot.",
+      "standingTitle": "Tava vieta pasaules rangā",
+      "standingBlurb": "Apskati, kā tavs kognitīvo spēju novērtējums izskatās salīdzinājumā ar citu testa dalībnieku rezultātiem.",
+      "globalRanking": "Vieta pasaules rangā",
+      "localRanking": "Vieta savas valsts rangā",
+      "bottom": "Zemākie rezultāti",
+      "you": "Tu · procentile {percentile, number}",
+      "globalLine": "Tavs rezultāts pārsniedz aptuveni {percent, number, percent} līdzīgu testu dalībnieku rezultātus.",
+      "localLine": "Tavs aplēstais rezultāts pārsniedz aptuveni {percent, number, percent} līdzīgu testu dalībnieku rezultātus šajā valstī: {country}.",
+      "roomTitle": "Telpā ar 100 cilvēkiem",
+      "roomLine": "Šādā testā tava vieta būtu aptuveni {rank, number}. no 100.",
+      "beyondTitle": "Iepazīsti sevi plašāk par IQ",
+      "beyondBlurb": "Tagad tu zini savu IQ rezultātu. Izpildi citus testus, lai iepazītu arī citas savas domāšanas puses.",
+      "skillScale": "/{max, number}"
+    }
   },
   "result": {
     "title": "Tavs rezultāts ir gatavs",

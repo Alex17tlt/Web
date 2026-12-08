@@ -50,13 +50,14 @@ export default async function DashboardPage({ searchParams }: Props) {
   const format = await getFormatter();
 
   if (!attempt) return <div className="card p-8 text-muted">{t("noResult")}</div>;
-  const cert = await buildCertificate(user, attempt);
+  const cert = await buildCertificate(user, attempt, locale);
   const report = getReportPurchase(attempt.id);
   const ownsReport = !!report;
   const isPrepaid = paidReport?.cardFunding === "prepaid";
 
   const iq = attempt.iqScore;
   const percentile = attempt.percentile;
+  const percent = percentile / 100;
   const points = iq - MEAN;
   const country = getUserCountry(user.id);
   const countryName = country ? (new Intl.DisplayNames([locale], { type: "region" }).of(country) ?? country) : null;
@@ -83,24 +84,24 @@ export default async function DashboardPage({ searchParams }: Props) {
 
         {existing && <p className="notice">{tb("alreadyMember")}</p>}
         {error && (
-          <p className="notice bg-red-50 text-red-800 dark:bg-red-950/60 dark:text-red-300">{error === "1" ? t("purchaseError") : error}</p>
+          <p className="notice bg-red-50 text-red-800 dark:bg-red-950/60 dark:text-red-300">{t("purchaseError")}</p>
         )}
 
         <div className="rounded-3xl border border-line bg-surface">
           <section aria-labelledby="dashboard-score" className="grid lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
             <div className="rounded-t-3xl border-b border-line bg-brand-soft p-5 sm:p-8 lg:rounded-tr-none lg:border-r lg:border-b-0">
               <h2 id="dashboard-score" className="font-semibold text-muted">{tr("yourScore")}</h2>
-              <p className="mt-1 text-6xl leading-none font-extrabold tracking-tight tabular-nums sm:text-7xl">{iq}</p>
+              <p className="mt-1 text-6xl leading-none font-extrabold tracking-tight tabular-nums sm:text-7xl">{format.number(iq)}</p>
               <p className="mt-2 font-semibold">{tr(`range.${iqRange(iq)}`)}</p>
               <dl className="mt-5 grid grid-cols-2 gap-4 border-t border-line pt-4 sm:mt-6">
                 <div className="min-w-0">
                   <dt className="text-sm font-semibold">{tr("betterThan")}</dt>
-                  <dd className="mt-1 text-2xl font-bold tabular-nums">{percentile}%</dd>
-                  <dd className="mt-1 text-sm text-muted">{tr("betterThanBody", { percent: percentile })}</dd>
+                  <dd className="mt-1 text-2xl font-bold tabular-nums">{format.number(percent, { style: "percent" })}</dd>
+                  <dd className="mt-1 text-sm text-muted">{tr("betterThanBody", { percent })}</dd>
                 </div>
                 <div className="min-w-0">
                   <dt className="text-sm font-semibold">{tr("aboveAverage")}</dt>
-                  <dd className="mt-1 text-2xl font-bold tabular-nums">+{points}</dd>
+                  <dd className="mt-1 text-2xl font-bold tabular-nums">{format.number(points, { signDisplay: "exceptZero" })}</dd>
                   <dd className="mt-1 text-sm text-muted">{tr("aboveAverageBody", { points })}</dd>
                 </div>
               </dl>
@@ -110,7 +111,7 @@ export default async function DashboardPage({ searchParams }: Props) {
             </div>
             <div className="border-t border-line px-5 py-4 sm:px-8 lg:col-span-2">
               <h3 className="font-bold">{tr("meaningTitle")}</h3>
-              <p className="mt-1 max-w-4xl text-sm text-muted">{tr("meaningBody", { iq, percent: percentile, points })}</p>
+              <p className="mt-1 max-w-4xl text-sm text-muted">{tr("meaningBody", { iq, percent, points })}</p>
             </div>
           </section>
 
@@ -142,7 +143,7 @@ export default async function DashboardPage({ searchParams }: Props) {
             percent={percentile}
             bottomLabel={tr("bottom")}
             youLabel={tr("you", { percentile })}
-            line={tr("globalLine", { percent: percentile })}
+            line={tr("globalLine", { percent })}
             roomTitle={tr("roomTitle")}
             roomLine={room(percentile)}
           />
@@ -153,7 +154,7 @@ export default async function DashboardPage({ searchParams }: Props) {
               percent={local}
               bottomLabel={tr("bottom")}
               youLabel={tr("you", { percentile: local })}
-              line={tr("localLine", { percent: local, country: countryName })}
+              line={tr("localLine", { percent: local / 100, country: countryName })}
               roomTitle={tr("roomTitle")}
               roomLine={room(local)}
             />
@@ -173,6 +174,7 @@ export default async function DashboardPage({ searchParams }: Props) {
               <SkillCard
                 key={d}
                 score={score}
+                scaleLabel={tr("skillScale", { max: 100 })}
                 name={td(d)}
                 tier={tr(`tier.${tier}`)}
                 about={tr(`about.${d}`)}
@@ -195,7 +197,7 @@ export default async function DashboardPage({ searchParams }: Props) {
             <a href={`/api/certificate/${attempt.id}`} className="btn btn-primary">
               {tres("download")}
             </a>
-            <ShareButton url={cert.verifyUrl} text={tres("shareText", { iq })} label={tres("share")} copiedLabel={tr("copied")} />
+            <ShareButton url={cert.verifyUrl} text={tres("shareText", { iq: format.number(iq) })} label={tres("share")} copiedLabel={tr("copied")} />
             <DashboardPopups
               cert={cert}
               certificateUrl={`/api/certificate/${attempt.id}`}

@@ -31,6 +31,12 @@
       "match": "Match",
       "trial": "Kirjain {current} / {total}",
       "done": "Tarkkuus {accuracy}: {hits} osumaa, {misses} ohi, {falseAlarms} virhehälytystä."
+    },
+    "stroopSwitch": {
+      "name": "Stroop vaihtuvilla säännöillä"
+    },
+    "symbolMatch": {
+      "name": "Symbolien yhdistäminen"
     }
   },
   "courses": {

@@ -4,7 +4,9 @@
     "support": "Tugi",
     "logout": "Logi välja",
     "cancelSubscription": "Tühista tellimus",
-    "disclaimer": "Ainult hariduslikel ja enesearendamise eesmärkidel. See ei ole meditsiiniline, psühholoogiline ega diagnostiline hinnang."
+    "disclaimer": "Ainult hariduslikel ja enesearendamise eesmärkidel. See ei ole meditsiiniline, psühholoogiline ega diagnostiline hinnang.",
+    "themeSwitchLight": "Lülitu heledale režiimile",
+    "themeSwitchDark": "Lülitu tumedale režiimile"
   },
   "nav": {
     "dashboard": "Töölaud",
@@ -43,7 +45,74 @@
     "purchaseError": "Makse sooritamine ebaõnnestus. Palun proovi uuesti.",
     "reportReadyTitle": "Sinu Brain Booster Pack on valmis",
     "reportReadyBody": "Täname, et hankisid Brain Booster Packi. Laadi see siit alla.",
-    "reportReadyClose": "Sulge"
+    "reportReadyClose": "Sulge",
+    "report": {
+      "title": "Kognitiivse testi aruanne",
+      "subtitle": "Kõik sinu tulemused: IQ-skoor, kognitiivne profiil, kohad edetabelis ja üksikasjalik oskuste analüüs.",
+      "youLabel": "Sinu IQ: {iq, number}",
+      "xAxis": "IQ-skoor",
+      "yAxis": "Tõenäosustihedus",
+      "betterThan": "Parem kui",
+      "betterThanBody": "Kui ruumis oleks 100 inimest, edestaksid tõenäoliselt {percent, number, percent} neist.",
+      "yourScore": "Sinu IQ-skoor",
+      "range": {
+        "aboveAverage": "See asetab su kognitiivsete tulemuste vahemikku „üle keskmise“.",
+        "high": "See asetab su kognitiivsete tulemuste vahemikku „kõrge“.",
+        "superior": "See asetab su kognitiivsete tulemuste vahemikku „suurepärane“.",
+        "veryHigh": "See asetab su kognitiivsete tulemuste vahemikku „väga kõrge“."
+      },
+      "aboveAverage": "Üle keskmise",
+      "aboveAverageBody": "Sinu tulemus oli rahvastiku keskmisest {points, number} punkti kõrgem.",
+      "meaningTitle": "Mida see tähendab?",
+      "meaningBody": "Sinu IQ-skoor {iq, number} tähendab, et su tulemus oli parem kui ligikaudu {percent, number, percent} rahvastikust. See on {points, number} punkti üle keskmise IQ, mis on 100. Katkendjoon graafikul näitab, kuhu sinu tulemus normaaljaotuse kõveral jääb.",
+      "packTitle": "Salvesta oma Brain Booster Pack",
+      "packBodyOwned": "Sinu Brain Booster Pack on valmis. PDF-faili saad igal ajal alla laadida.",
+      "packBody": "Hangi Brain Booster Pack PDF-failina, et see alles hoida ja selle juurde hiljem tagasi tulla.",
+      "inviteBadge": "Sinu isiklik link",
+      "inviteTitle": "Kutsu sõbrad",
+      "inviteBody": "Tahad teada oma sõbra IQ-d? Jaga linki, et ka tema saaks testi teha.",
+      "copyLink": "Kopeeri link",
+      "copied": "Kopeeritud!",
+      "blueprintTitle": "Sinu kognitiivsed oskused praktikas",
+      "blueprintBlurb": "Vaata, millist kasu igast kognitiivsest oskusest igapäevaelus on ja kuidas seda kõige paremini kasutada.",
+      "play": "Mängi · {minutes, number} min",
+      "start": "Alusta · {minutes, number} min",
+      "startTest": "Alusta testi",
+      "tier": {
+        "building": "Arenev",
+        "solid": "Kindel",
+        "strong": "Tugev",
+        "exceptional": "Erakordne"
+      },
+      "about": {
+        "reasoning": "Loogiline mõtlemine aitab sul lahendada uusi probleeme, kiiresti kohaneda ja pinge all häid otsuseid teha. See on üks parimaid näitajaid, mille järgi ennustada edu tööl ja muudes eluvaldkondades.",
+        "memory": "Töömälu aitab sul teavet meeles hoida ja seda kohe kasutada. See toetab keskendumist, õppimist ja keeruliste ülesannetega toimetulekut.",
+        "attention": "Tähelepanu aitab sul häirivad tegurid kõrvale jätta ja käsil olevale ülesandele keskenduda. See on oluline õppimisel, autojuhtimisel ja süvenemist nõudva töö tegemisel.",
+        "speed": "Infotöötluse kiirus näitab, kui kiiresti sa teavet vastu võtad ja sellele reageerid. See aitab sul kiiresti reageerida vestlustes, mängudes ja igapäevaste otsuste tegemisel.",
+        "flexibility": "Kognitiivne paindlikkus aitab sul mõtete vahel ümber lülituda ja reeglite muutudes kohaneda. See on oluline nii loovuse kui ka ootamatustega toimetuleku jaoks."
+      },
+      "feedback": {
+        "building": "Said {score, number} punkti, nii et arenguruumi on. See oskus areneb harjutades kiiresti, seega aitab juba väike pingutus palju.",
+        "solid": "Said {score, number} punkti ja oled tulemuste poolest keskel. Väikese pingutusega võid jõuda parimate hulka.",
+        "strong": "Tulemusega {score, number} oled tublisti üle keskmise. Sihipärane harjutamine võib sind tipptasemele lähemale viia.",
+        "exceptional": "Said {score, number} punkti: erakordne tulemus. Oled selles juba enamikust kiirem. Hoia oskust vormis, et edu säilitada."
+      },
+      "certTitle": "Sinu tunnistus on jagamiseks valmis",
+      "certBlurb": "Saad oma tunnistuse igal ajal alla laadida, selle kehtivust kontrollida ja seda jagada.",
+      "standingTitle": "Sinu koht maailmas",
+      "standingBlurb": "Vaata, kuidas sinu kognitiivse testi tulemus teiste testitegijate omaga võrreldes paistab.",
+      "globalRanking": "Koht maailmas",
+      "localRanking": "Koht sinu riigis",
+      "bottom": "Madalaim",
+      "you": "Sina · protsentiil {percentile, number}",
+      "globalLine": "Sinu tulemus ületab ligikaudu {percent, number, percent} sarnaste testide tegijate tulemustest.",
+      "localLine": "Sinu hinnanguline tulemus ületab ligikaudu {percent, number, percent} sarnaste testide tegijate tulemustest riigis {country}.",
+      "roomTitle": "Kui ruumis on 100 inimest",
+      "roomLine": "Sellises testis oleksid 100 inimese seas ligikaudu kohal {rank, number}.",
+      "beyondTitle": "Avasta enamat kui oma IQ",
+      "beyondBlurb": "Nüüd tead oma IQ-tulemust. Tee veel teste, et avastada oma mõtlemise teisi külgi.",
+      "skillScale": "/{max, number}"
+    }
   },
   "result": {
     "title": "Sinu tulemus on valmis",

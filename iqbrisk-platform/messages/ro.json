@@ -4,6 +4,8 @@
     "support": "Asistență",
     "logout": "Deconectare",
     "cancelSubscription": "Anulează abonamentul",
+    "themeSwitchLight": "Comută la modul luminos",
+    "themeSwitchDark": "Comută la modul întunecat",
     "disclaimer": "Doar în scopuri educaționale și de autocunoaștere. Nu reprezintă o evaluare medicală, psihologică sau de diagnostic."
   },
   "nav": {
@@ -43,7 +45,74 @@
     "purchaseError": "Nu am putut finaliza plata. Te rugăm să încerci din nou.",
     "reportReadyTitle": "Brain Booster Pack este gata",
     "reportReadyBody": "Mulțumim pentru achiziționarea Brain Booster Pack. Descarcă-l de aici.",
-    "reportReadyClose": "Închide"
+    "reportReadyClose": "Închide",
+    "report": {
+      "title": "Raport de evaluare cognitivă",
+      "subtitle": "Rezultatele tale complete: scorul IQ, profilul cognitiv, clasamentele și analiza detaliată a abilităților tale.",
+      "youLabel": "IQ-ul tău: {iq, number}",
+      "xAxis": "Scor IQ",
+      "yAxis": "Densitate de probabilitate",
+      "betterThan": "Mai bine decât",
+      "betterThanBody": "Într-un grup de 100 de persoane, probabil ai obține un rezultat mai bun decât {percent, number, percent} dintre ele.",
+      "yourScore": "Scorul tău IQ",
+      "range": {
+        "aboveAverage": "Acest rezultat îți plasează performanța cognitivă la un nivel peste medie.",
+        "high": "Acest rezultat îți plasează performanța cognitivă la un nivel ridicat.",
+        "superior": "Acest rezultat îți plasează performanța cognitivă la un nivel superior.",
+        "veryHigh": "Acest rezultat îți plasează performanța cognitivă la un nivel foarte ridicat."
+      },
+      "aboveAverage": "Peste medie",
+      "aboveAverageBody": "Ai depășit media populației generale. Diferența în puncte: {points, number}.",
+      "meaningTitle": "Ce înseamnă asta?",
+      "meaningBody": "Scorul tău IQ de {iq, number} înseamnă că ai obținut un rezultat mai bun decât aproximativ {percent, number, percent} din populație. Diferența în puncte față de media IQ de 100 este de {points, number} în favoarea ta. Linia întreruptă de pe grafic arată unde se situează scorul tău pe curba distribuției normale.",
+      "packTitle": "Păstrează-ți Brain Booster Pack la îndemână",
+      "packBodyOwned": "Brain Booster Pack este gata. Poți descărca PDF-ul oricând.",
+      "packBody": "Obține Brain Booster Pack în format PDF, ca să îl poți păstra și consulta oricând.",
+      "inviteBadge": "Linkul tău personal",
+      "inviteTitle": "Invită-ți prietenii",
+      "inviteBody": "Te întrebi ce IQ are un prieten? Trimite-i acest link ca să poată face și el testul.",
+      "copyLink": "Copiază linkul",
+      "copied": "Link copiat!",
+      "blueprintTitle": "Harta abilităților tale cognitive",
+      "blueprintBlurb": "Descoperă ce avantaje îți oferă fiecare abilitate cognitivă în viața de zi cu zi și cum o poți folosi eficient.",
+      "play": "Joacă · {minutes, number} min",
+      "start": "Începe · {minutes, number} min",
+      "startTest": "Începe testul",
+      "tier": {
+        "building": "În dezvoltare",
+        "solid": "Nivel solid",
+        "strong": "Nivel ridicat",
+        "exceptional": "Nivel excepțional"
+      },
+      "about": {
+        "reasoning": "Raționamentul te ajută să rezolvi probleme noi, să te adaptezi rapid și să iei decizii bune sub presiune. Este unul dintre cei mai buni indicatori ai reușitei în viața profesională și personală.",
+        "memory": "Memoria de lucru te ajută să reții informații și să le folosești pe moment. Este esențială pentru concentrare, învățare și rezolvarea sarcinilor complexe.",
+        "attention": "Atenția te ajută să ignori distragerile și să rămâi concentrat la ceea ce faci. Este esențială când înveți, conduci sau faci o activitate care cere multă concentrare.",
+        "speed": "Viteza de procesare arată cât de repede asimilezi informații și reacționezi la ele. Te ajută să reacționezi prompt în conversații, în jocuri și când iei decizii în viața de zi cu zi.",
+        "flexibility": "Flexibilitatea cognitivă te ajută să treci de la o idee la alta și să te adaptezi când se schimbă regulile. Este esențială pentru creativitate și pentru a face față situațiilor neașteptate."
+      },
+      "feedback": {
+        "building": "Scorul tău este {score, number} și ai loc să progresezi. Această abilitate se dezvoltă rapid prin exercițiu, așa că poți face progrese chiar și cu puțin efort.",
+        "solid": "Cu un scor de {score, number}, te situezi chiar la mijloc. Cu puțin efort, poți ajunge în grupa celor cu cele mai bune rezultate.",
+        "strong": "Cu un scor de {score, number}, ești cu mult peste medie. Exercițiile axate pe această abilitate te pot apropia de nivelul celor mai buni.",
+        "exceptional": "Ai obținut un scor excepțional: {score, number}. Deja te descurci mai repede decât majoritatea. Continuă să exersezi ca să îți păstrezi avantajul."
+      },
+      "skillScale": "din {max, number}",
+      "certTitle": "Certificatul tău este gata de distribuit.",
+      "certBlurb": "Poți oricând să descarci și să verifici certificatul și să distribui rezultatul obținut.",
+      "standingTitle": "Poziția ta în clasamentul mondial",
+      "standingBlurb": "Vezi cum se compară performanța ta cognitivă cu cea a altor persoane care au dat testul.",
+      "globalRanking": "Clasament mondial",
+      "localRanking": "Clasament pe țară",
+      "bottom": "Coada clasamentului",
+      "you": "Tu · percentila {percentile, number}",
+      "globalLine": "Scorul tău este mai mare decât cel obținut de aproximativ {percent, number, percent} dintre persoanele care au dat teste similare.",
+      "localLine": "Scorul tău estimat este mai mare decât cel obținut de aproximativ {percent, number, percent} dintre persoanele care au dat teste similare în aceeași țară ({country}).",
+      "roomTitle": "Într-un grup de 100 de persoane",
+      "roomLine": "La acest tip de evaluare, te-ai situa aproximativ pe locul {rank, number} din 100.",
+      "beyondTitle": "Descoperă mai mult decât IQ-ul tău",
+      "beyondBlurb": "Acum îți cunoști scorul IQ. Explorează și alte aspecte ale modului tău de a gândi cu ajutorul altor teste."
+    }
   },
   "result": {
     "title": "Rezultatul tău este gata",

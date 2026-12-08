@@ -3,6 +3,7 @@ import { ScoreRing } from "@/components/ScoreRing";
 
 type Props = {
   score: number;
+  scaleLabel: string;
   name: string;
   tier: string;
   about: string;
@@ -15,7 +16,7 @@ type Props = {
   primary?: boolean;
 };
 
-export function SkillCard({ score, name, tier, about, feedback, actionName, actionLabel, href, plainLink, primary }: Props) {
+export function SkillCard({ score, scaleLabel, name, tier, about, feedback, actionName, actionLabel, href, plainLink, primary }: Props) {
   const btn = `btn btn-sm shrink-0 ${primary ? "btn-primary" : "btn-secondary"}`;
   return (
     <article className="card p-5 sm:p-6">
@@ -23,7 +24,7 @@ export function SkillCard({ score, name, tier, about, feedback, actionName, acti
         <div className="flex items-center gap-4 sm:flex-col sm:items-center sm:gap-2">
           <div className="flex flex-col items-center">
             <ScoreRing value={score} fill={score} size={88} />
-            <span className="mt-1 text-xs text-muted-2">/100</span>
+            <span className="mt-1 text-xs text-muted-2">{scaleLabel}</span>
           </div>
           <div className="sm:text-center">
             <h3 className="text-lg font-bold">{name}</h3>

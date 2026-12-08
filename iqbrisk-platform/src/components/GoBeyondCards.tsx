@@ -1,4 +1,4 @@
-import { getTranslations } from "next-intl/server";
+import { getFormatter, getTranslations } from "next-intl/server";
 import { TESTS } from "@/lib/tests";
 
 const ICONS: Record<(typeof TESTS)[number]["slug"], React.ReactNode> = {
@@ -35,6 +35,7 @@ const ICONS: Record<(typeof TESTS)[number]["slug"], React.ReactNode> = {
 export async function GoBeyondCards() {
   const t = await getTranslations("tests");
   const td = await getTranslations("dashboard");
+  const format = await getFormatter();
   return (
     <div className="grid gap-4 sm:grid-cols-2">
       {TESTS.map((test) => (
@@ -47,7 +48,7 @@ export async function GoBeyondCards() {
           </span>
           <h3 className="mt-4 text-lg font-bold">{t(`${test.msg}.name`)}</h3>
           <p className="mt-2 flex-1 text-sm text-muted">{t(`${test.msg}.description`)}</p>
-          <p className="mt-1 text-xs text-muted-2">{t("meta", { questions: test.questions, minutes: test.minutes })}</p>
+          <p className="mt-1 text-xs text-muted-2">{t("meta", { questions: format.number(test.questions), minutes: format.number(test.minutes) })}</p>
           <span className="mt-4 text-sm font-bold text-brand">
             {td("report.startTest")} <span className="inline-block transition group-hover:translate-x-1">→</span>
           </span>

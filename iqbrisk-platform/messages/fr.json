@@ -4,6 +4,8 @@
     "support": "Assistance",
     "logout": "Se déconnecter",
     "cancelSubscription": "Résilier l'abonnement",
+    "themeSwitchLight": "Passer en mode clair",
+    "themeSwitchDark": "Passer en mode sombre",
     "disclaimer": "À des fins éducatives et de connaissance de soi uniquement. Il ne s'agit pas d'une évaluation médicale, psychologique ou diagnostique."
   },
   "nav": {
@@ -43,7 +45,74 @@
     "purchaseError": "Le paiement n'a pas abouti. Veuillez réessayer.",
     "reportReadyTitle": "Votre Brain Booster Pack est prêt",
     "reportReadyBody": "Merci d'avoir pris le Brain Booster Pack. Téléchargez-le ici.",
-    "reportReadyClose": "Fermer"
+    "reportReadyClose": "Fermer",
+    "report": {
+      "title": "Rapport d’évaluation cognitive",
+      "subtitle": "Vos résultats complets : score de QI, profil cognitif, classements et analyse détaillée de vos aptitudes.",
+      "youLabel": "Votre QI : {iq, number}",
+      "xAxis": "Score de QI",
+      "yAxis": "Densité de probabilité",
+      "betterThan": "Mieux que",
+      "betterThanBody": "Dans un groupe de 100 personnes, vous obtiendriez probablement un meilleur résultat que {percent, number, percent} d’entre elles.",
+      "yourScore": "Votre score de QI",
+      "range": {
+        "aboveAverage": "Ce résultat situe votre performance cognitive dans la catégorie « au-dessus de la moyenne ».",
+        "high": "Ce résultat situe votre performance cognitive dans la catégorie « élevée ».",
+        "superior": "Ce résultat situe votre performance cognitive dans la catégorie « supérieure ».",
+        "veryHigh": "Ce résultat situe votre performance cognitive dans la catégorie « très élevée »."
+      },
+      "aboveAverage": "Au-dessus de la moyenne",
+      "aboveAverageBody": "Votre score dépasse de {points, number} points la moyenne de la population générale.",
+      "meaningTitle": "Qu’est-ce que cela signifie ?",
+      "meaningBody": "Votre score de QI de {iq, number} signifie que vous avez obtenu un meilleur résultat qu’environ {percent, number, percent} de la population. Il dépasse de {points, number} points le QI moyen, qui est de 100. La ligne en pointillés sur le graphique indique où se situe votre score sur la courbe de la distribution normale.",
+      "packTitle": "Gardez votre Brain Booster Pack à portée de main",
+      "packBodyOwned": "Votre Brain Booster Pack est prêt. Vous pouvez télécharger le PDF à tout moment.",
+      "packBody": "Obtenez le Brain Booster Pack au format PDF pour le conserver et le consulter quand vous le souhaitez.",
+      "inviteBadge": "Votre lien personnel",
+      "inviteTitle": "Invitez vos amis",
+      "inviteBody": "Vous aimeriez connaître le QI d’un ami ? Partagez ce lien pour lui permettre de passer le test à son tour.",
+      "copyLink": "Copier le lien",
+      "copied": "Lien copié !",
+      "blueprintTitle": "Le détail de vos aptitudes cognitives",
+      "blueprintBlurb": "Découvrez les avantages que vous apporte chaque aptitude cognitive au quotidien et comment l’utiliser efficacement.",
+      "play": "Jouer · {minutes, number} min",
+      "start": "Commencer · {minutes, number} min",
+      "startTest": "Commencer le test",
+      "tier": {
+        "building": "En progression",
+        "solid": "Solide",
+        "strong": "Très bon niveau",
+        "exceptional": "Exceptionnel"
+      },
+      "about": {
+        "reasoning": "Le raisonnement vous aide à résoudre des problèmes nouveaux, à vous adapter rapidement et à prendre de bonnes décisions sous pression. C’est l’un des meilleurs indicateurs de réussite dans la vie professionnelle et personnelle.",
+        "memory": "La mémoire de travail vous aide à garder des informations en tête et à les utiliser sur le moment. Elle joue un rôle essentiel dans la concentration, l’apprentissage et la réalisation de tâches complexes.",
+        "attention": "L’attention vous aide à écarter les distractions et à rester concentré sur votre tâche. Elle est indispensable pour étudier, conduire et mener à bien un travail exigeant une forte concentration.",
+        "speed": "La vitesse de traitement correspond à la rapidité avec laquelle vous assimilez une information et y réagissez. Elle vous aide à faire preuve de vivacité dans les conversations, les jeux et les décisions du quotidien.",
+        "flexibility": "La flexibilité cognitive vous permet de passer d’une idée à l’autre et de vous adapter lorsque les règles changent. Elle est essentielle à la créativité et à la gestion des imprévus."
+      },
+      "feedback": {
+        "building": "Vous avez obtenu {score, number} points et avez une réelle marge de progression. Cette aptitude se développe vite avec la pratique : un petit effort peut déjà faire une grande différence.",
+        "solid": "Avec {score, number} points, vous vous situez dans la moyenne. Avec un peu d’effort, vous pouvez rejoindre le groupe de tête.",
+        "strong": "Avec {score, number} points, vous êtes bien au-dessus de la moyenne. Un entraînement ciblé peut vous rapprocher des meilleurs résultats.",
+        "exceptional": "Vous avez obtenu {score, number} points : c’est exceptionnel. Vous êtes déjà plus rapide que la plupart des gens. Continuez à vous entraîner pour garder votre avance."
+      },
+      "skillScale": "sur {max, number}",
+      "certTitle": "Votre certificat est prêt à être partagé.",
+      "certBlurb": "Téléchargez votre certificat, vérifiez-le et partagez votre réussite à tout moment.",
+      "standingTitle": "Votre position dans le classement mondial",
+      "standingBlurb": "Comparez vos performances cognitives à celles des autres personnes ayant passé le test.",
+      "globalRanking": "Classement mondial",
+      "localRanking": "Classement par pays",
+      "bottom": "Bas du classement",
+      "you": "Vous · centile {percentile, number}",
+      "globalLine": "Votre score est supérieur à celui d’environ {percent, number, percent} des personnes ayant passé des évaluations similaires.",
+      "localLine": "Votre score estimé est supérieur à celui d’environ {percent, number, percent} des personnes ayant passé des évaluations similaires dans le même pays ({country}).",
+      "roomTitle": "Dans un groupe de 100 personnes",
+      "roomLine": "Pour ce type d’évaluation, vous occuperiez environ la place {rank, number} sur 100.",
+      "beyondTitle": "Allez au-delà de votre QI",
+      "beyondBlurb": "Vous connaissez maintenant votre résultat de QI. Explorez d’autres facettes de votre façon de penser en passant de nouveaux tests."
+    }
   },
   "result": {
     "title": "Votre résultat est prêt",

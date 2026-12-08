@@ -31,6 +31,12 @@
       "match": "Match",
       "trial": "Bogstav {current} af {total}",
       "done": "Nøjagtighed {accuracy}: {hits} hits, {misses} missede, {falseAlarms} falske alarmer."
+    },
+    "stroopSwitch": {
+      "name": "Stroop med skiftende regler"
+    },
+    "symbolMatch": {
+      "name": "Match symbolerne"
     }
   },
   "courses": {

@@ -31,6 +31,12 @@
       "match": "Eşleşti",
       "trial": "{total} harften {current}. harf",
       "done": "Doğruluk {accuracy}: {hits} isabet, {misses} kaçırılan, {falseAlarms} yanlış alarm."
+    },
+    "stroopSwitch": {
+      "name": "Değişen Kurallarla Stroop"
+    },
+    "symbolMatch": {
+      "name": "Sembol Eşleştirme"
     }
   },
   "courses": {

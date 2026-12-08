@@ -4,6 +4,8 @@
     "support": "Wsparcie",
     "logout": "Wyloguj",
     "cancelSubscription": "Anuluj subskrypcję",
+    "themeSwitchLight": "Przełącz na tryb jasny",
+    "themeSwitchDark": "Przełącz na tryb ciemny",
     "disclaimer": "Tylko do celów edukacyjnych i samopoznawczych. Nie jest to ocena medyczna, psychologiczna ani diagnostyczna."
   },
   "nav": {
@@ -43,6 +45,73 @@
     "purchaseError": "Nie udało się sfinalizować płatności. Spróbuj ponownie.",
     "reportReadyTitle": "Twój Brain Booster Pack jest gotowy",
     "reportReadyBody": "Dziękujemy za zakup Brain Booster Pack. Pobierz go tutaj.",
+    "report": {
+      "title": "Raport oceny funkcji poznawczych",
+      "subtitle": "Twoje pełne wyniki: wynik IQ, profil poznawczy, pozycje w rankingach i szczegółowa analiza umiejętności.",
+      "youLabel": "Twoje IQ: {iq, number}",
+      "xAxis": "Wynik IQ",
+      "yAxis": "Gęstość prawdopodobieństwa",
+      "betterThan": "Wynik lepszy niż",
+      "betterThanBody": "W grupie 100 osób Twój wynik byłby prawdopodobnie lepszy od wyników {percent, number, percent} z nich.",
+      "yourScore": "Twój wynik IQ",
+      "range": {
+        "aboveAverage": "Twój wynik mieści się w przedziale „powyżej średniej”.",
+        "high": "Twój wynik mieści się w przedziale „wysokim”.",
+        "superior": "Twój wynik mieści się w przedziale „wybitnym”.",
+        "veryHigh": "Twój wynik mieści się w przedziale „bardzo wysokim”."
+      },
+      "aboveAverage": "Powyżej średniej",
+      "aboveAverageBody": "Twój wynik jest o {points, number} pkt wyższy od średniej dla całej populacji.",
+      "meaningTitle": "Co to oznacza?",
+      "meaningBody": "Twój wynik IQ ({iq, number}) jest lepszy od wyników około {percent, number, percent} populacji. To o {points, number} pkt więcej niż średnie IQ wynoszące 100. Przerywana linia na wykresie pokazuje położenie Twojego wyniku na krzywej rozkładu normalnego.",
+      "packTitle": "Zachowaj swój Brain Booster Pack",
+      "packBodyOwned": "Twój Brain Booster Pack jest gotowy. Możesz pobrać go jako PDF w dowolnym momencie.",
+      "packBody": "Pobierz Brain Booster Pack w formacie PDF, by zachować go i wracać do niego w razie potrzeby.",
+      "inviteBadge": "Twój osobisty link",
+      "inviteTitle": "Zaproś znajomych",
+      "inviteBody": "Ciekawi Cię IQ Twoich znajomych? Udostępnij im ten link, by też mogli rozwiązać test.",
+      "copyLink": "Kopiuj link",
+      "copied": "Skopiowano!",
+      "blueprintTitle": "Mapa Twoich umiejętności poznawczych",
+      "blueprintBlurb": "Sprawdź, jakie korzyści w codziennym życiu daje każda umiejętność poznawcza i jak z niej skutecznie korzystać.",
+      "play": "Zagraj · {minutes, number} min",
+      "start": "Rozpocznij · {minutes, number} min",
+      "startTest": "Rozpocznij test",
+      "tier": {
+        "building": "W rozwoju",
+        "solid": "Solidny",
+        "strong": "Wysoki",
+        "exceptional": "Wyjątkowy"
+      },
+      "about": {
+        "reasoning": "Logiczne myślenie pomaga rozwiązywać nowe problemy, szybko się dostosowywać i podejmować trafne decyzje pod presją. To jeden z najlepszych wskaźników przyszłych sukcesów w pracy i życiu.",
+        "memory": "Pamięć robocza pozwala na bieżąco przechowywać i wykorzystywać informacje. Wspiera koncentrację, naukę i wykonywanie złożonych zadań.",
+        "attention": "Uwaga pomaga ignorować to, co rozprasza, i trzymać się zadania. Jest niezbędna podczas nauki, prowadzenia samochodu i pracy wymagającej skupienia.",
+        "speed": "Szybkość przetwarzania określa, jak szybko przyswajasz informacje i na nie reagujesz. Przydaje się w rozmowach, grach i przy codziennych decyzjach.",
+        "flexibility": "Elastyczność poznawcza pozwala zmieniać tok myślenia i dostosowywać się, gdy zmieniają się zasady. Ma kluczowe znaczenie dla kreatywności i radzenia sobie z niespodziankami."
+      },
+      "feedback": {
+        "building": "Twój wynik to {score, number}. Masz sporo miejsca na rozwój. Ta umiejętność szybko się poprawia dzięki ćwiczeniom, więc nawet trochę wysiłku daje efekty.",
+        "solid": "Twój wynik ({score, number}) plasuje Cię pośrodku skali. Przy odrobinie wysiłku możesz osiągnąć najwyższy poziom.",
+        "strong": "Z wynikiem {score, number} jesteś znacznie powyżej średniej. Ćwiczenia ukierunkowane na tę umiejętność mogą zbliżyć Cię do najlepszych.",
+        "exceptional": "Twój wynik ({score, number}) jest wyjątkowy. Radzisz sobie szybciej niż większość osób. Ćwicz dalej, by zachować tę przewagę."
+      },
+      "certTitle": "Twój certyfikat jest gotowy do udostępnienia",
+      "certBlurb": "W każdej chwili możesz pobrać certyfikat, zweryfikować go i pochwalić się swoim osiągnięciem.",
+      "standingTitle": "Twoja pozycja na świecie",
+      "standingBlurb": "Zobacz, jak Twój wynik wypada na tle innych osób, które wzięły udział w teście.",
+      "globalRanking": "Ranking światowy",
+      "localRanking": "Ranking krajowy",
+      "bottom": "Najniżej",
+      "you": "Ty · percentyl {percentile, number}",
+      "globalLine": "Twój wynik jest wyższy od wyników około {percent, number, percent} osób, które rozwiązały podobne testy.",
+      "localLine": "Szacujemy, że Twój wynik jest wyższy od wyników około {percent, number, percent} osób z tego kraju ({country}), które rozwiązały podobne testy.",
+      "roomTitle": "W grupie 100 osób",
+      "roomLine": "W tego typu teście Twoja pozycja w grupie 100 osób to mniej więcej miejsce {rank, number}.",
+      "beyondTitle": "Nie tylko IQ",
+      "beyondBlurb": "Znasz już swój wynik IQ. Rozwiąż kolejne testy, aby odkryć inne aspekty swojego sposobu myślenia.",
+      "skillScale": "/{max, number}"
+    },
     "reportReadyClose": "Zamknij"
   },
   "result": {

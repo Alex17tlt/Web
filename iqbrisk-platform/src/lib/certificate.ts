@@ -87,10 +87,10 @@ export function findCertificate(input: string) {
   );
 }
 
-/** Everything the PDF and the /result preview need, translated into the user's language. */
-export async function buildCertificate(user: User, attempt: QuizAttempt) {
+/** Certificate data defaults to the member's saved language; an embedded preview can use the request locale. */
+export async function buildCertificate(user: User, attempt: QuizAttempt, displayLocale = user.locale) {
   const code = ensureCertificateCode(attempt);
-  const { locale, t } = await translatorFor(user.locale);
+  const { locale, t } = await translatorFor(displayLocale);
   const url = verifyUrl(code);
   return {
     locale,
@@ -106,7 +106,7 @@ export async function buildCertificate(user: User, attempt: QuizAttempt) {
       subtitle: t("certificate.pdf.subtitle"),
       certifies: t("certificate.pdf.certifies"),
       completed: t("certificate.pdf.completed"),
-      percentile: t("certificate.pdf.percentile", { percentile: attempt.percentile }),
+      percentile: t("certificate.pdf.percentile", { percentile: new Intl.NumberFormat(locale).format(attempt.percentile) }),
       date: t("certificate.pdf.date"),
       id: t("certificate.pdf.id"),
       verify: t("certificate.pdf.verify"),

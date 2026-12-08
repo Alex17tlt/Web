@@ -4,7 +4,9 @@
     "support": "Pagalba",
     "logout": "Atsijungti",
     "cancelSubscription": "Atšaukti prenumeratą",
-    "disclaimer": "Skirta tik švietimo ir savęs pažinimo tikslais. Tai nėra medicininis, psichologinis ar diagnostinis vertinimas."
+    "disclaimer": "Skirta tik švietimo ir savęs pažinimo tikslais. Tai nėra medicininis, psichologinis ar diagnostinis vertinimas.",
+    "themeSwitchLight": "Perjungti į šviesų režimą",
+    "themeSwitchDark": "Perjungti į tamsų režimą"
   },
   "nav": {
     "dashboard": "Prietaisų skydelis",
@@ -43,7 +45,74 @@
     "purchaseError": "Nepavyko užbaigti mokėjimo. Prašome bandyti dar kartą.",
     "reportReadyTitle": "Tavo Brain Booster Pack paruoštas",
     "reportReadyBody": "Dėkojame, kad įsigijai Brain Booster Pack. Atsisiųsk jį čia.",
-    "reportReadyClose": "Uždaryti"
+    "reportReadyClose": "Uždaryti",
+    "report": {
+      "title": "Pažintinių gebėjimų vertinimo ataskaita",
+      "subtitle": "Visi tavo rezultatai: IQ balas, pažintinių gebėjimų profilis, vietos reitinguose ir išsami įgūdžių analizė.",
+      "youLabel": "Tavo IQ: {iq, number}",
+      "xAxis": "IQ balas",
+      "yAxis": "Tikimybės tankis",
+      "betterThan": "Geriau nei",
+      "betterThanBody": "Jei kambaryje būtų 100 žmonių, tikėtina, kad pasirodytum geriau nei {percent, number, percent} jų.",
+      "yourScore": "Tavo IQ balas",
+      "range": {
+        "aboveAverage": "Tavo rezultatas patenka į pažintinių gebėjimų intervalą „aukštesnis už vidutinį“.",
+        "high": "Tavo rezultatas patenka į pažintinių gebėjimų intervalą „aukštas“.",
+        "superior": "Tavo rezultatas patenka į pažintinių gebėjimų intervalą „puikus“.",
+        "veryHigh": "Tavo rezultatas patenka į pažintinių gebėjimų intervalą „labai aukštas“."
+      },
+      "aboveAverage": "Aukščiau vidurkio",
+      "aboveAverageBody": "Tavo rezultatas yra {points, number} balų aukštesnis už bendrą gyventojų vidurkį.",
+      "meaningTitle": "Ką tai reiškia?",
+      "meaningBody": "Tavo IQ balas ({iq, number}) rodo, kad pasirodei geriau nei maždaug {percent, number, percent} gyventojų. Tai yra {points, number} balų daugiau už vidutinį IQ, kuris siekia 100. Brūkšninė linija diagramoje rodo, kurioje normaliojo skirstinio kreivės vietoje yra tavo rezultatas.",
+      "packTitle": "Išsaugok savo Brain Booster Pack",
+      "packBodyOwned": "Tavo Brain Booster Pack paruoštas. PDF failą gali atsisiųsti bet kada.",
+      "packBody": "Įsigyk Brain Booster Pack PDF formatu, kad galėtum jį išsaugoti ir peržiūrėti vėliau.",
+      "inviteBadge": "Tavo asmeninė nuoroda",
+      "inviteTitle": "Pakviesk draugus",
+      "inviteBody": "Įdomu, koks tavo draugo IQ? Pasidalyk nuoroda, kad ir draugas galėtų atlikti testą.",
+      "copyLink": "Kopijuoti nuorodą",
+      "copied": "Nukopijuota!",
+      "blueprintTitle": "Tavo pažintiniai gebėjimai praktikoje",
+      "blueprintBlurb": "Sužinok, kuo kiekvienas pažintinis gebėjimas praverčia kasdieniame gyvenime ir kaip jį geriausiai panaudoti.",
+      "play": "Žaisti · {minutes, number} min.",
+      "start": "Pradėti · {minutes, number} min.",
+      "startTest": "Pradėti testą",
+      "tier": {
+        "building": "Besivystantis",
+        "solid": "Tvirtas",
+        "strong": "Stiprus",
+        "exceptional": "Išskirtinis"
+      },
+      "about": {
+        "reasoning": "Loginis mąstymas padeda spręsti naujas problemas, greitai prisitaikyti ir priimti apgalvotus sprendimus esant įtampai. Tai vienas patikimiausių rodiklių, leidžiančių numatyti sėkmę darbe ir kitose gyvenimo srityse.",
+        "memory": "Darbinė atmintis padeda trumpam išlaikyti informaciją mintyse ir ja pasinaudoti čia ir dabar. Ji padeda susikaupti, mokytis ir atlikti sudėtingas užduotis.",
+        "attention": "Dėmesys padeda atsiriboti nuo trikdžių ir susitelkti į užduotį. Jis būtinas mokantis, vairuojant ir dirbant darbą, kuriam reikia didelio susikaupimo.",
+        "speed": "Informacijos apdorojimo greitis parodo, kaip greitai priimi informaciją ir į ją reaguoji. Jis padeda greitai reaguoti bendraujant, žaidžiant ir priimant kasdienius sprendimus.",
+        "flexibility": "Pažintinis lankstumas padeda pereiti nuo vienos minties prie kitos ir prisitaikyti pasikeitus taisyklėms. Jis svarbus kūrybiškumui ir gebėjimui susidoroti su netikėtumais."
+      },
+      "feedback": {
+        "building": "Tavo rezultatas – {score, number}. Yra nemažai erdvės tobulėti. Šis įgūdis greitai lavėja treniruojantis, todėl net nedidelės pastangos gali daug duoti.",
+        "solid": "Tavo rezultatas – {score, number}, pačiame viduryje. Įdėjus šiek tiek pastangų, galima pakilti tarp geriausiųjų.",
+        "strong": "Tavo rezultatas ({score, number}) gerokai viršija vidurkį. Kryptingai treniruodamasis gali priartėti prie aukščiausio lygio.",
+        "exceptional": "Tavo rezultatas – {score, number}. Tai išskirtinis pasiekimas. Su šia užduotimi jau susidoroji greičiau nei dauguma. Treniruokis ir toliau, kad išlaikytum pranašumą."
+      },
+      "certTitle": "Tavo sertifikatas paruoštas bendrinti",
+      "certBlurb": "Bet kada gali atsisiųsti sertifikatą, patikrinti jo galiojimą ir juo pasidalyti.",
+      "standingTitle": "Tavo vieta pasaulio reitinge",
+      "standingBlurb": "Sužinok, kaip tavo pažintinių gebėjimų rezultatai atrodo, palyginti su kitų testo dalyvių rezultatais.",
+      "globalRanking": "Vieta pasaulio reitinge",
+      "localRanking": "Vieta šalies reitinge",
+      "bottom": "Žemiausi rezultatai",
+      "you": "Tu · procentilis {percentile, number}",
+      "globalLine": "Tavo rezultatas aukštesnis nei maždaug {percent, number, percent} panašius testus atlikusių žmonių.",
+      "localLine": "Tavo apytikslis rezultatas aukštesnis nei maždaug {percent, number, percent} panašius testus atlikusių žmonių šioje šalyje: {country}.",
+      "roomTitle": "Kambaryje, kuriame yra 100 žmonių",
+      "roomLine": "Tokiame teste užimtum maždaug {rank, number}-ąją vietą iš 100.",
+      "beyondTitle": "Pažink save plačiau nei pagal IQ",
+      "beyondBlurb": "Dabar žinai savo IQ rezultatą. Atlik daugiau testų ir atrask kitas savo mąstymo puses.",
+      "skillScale": "/{max, number}"
+    }
   },
   "result": {
     "title": "Tavo rezultatas paruoštas",

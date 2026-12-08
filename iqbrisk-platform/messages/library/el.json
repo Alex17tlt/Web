@@ -31,6 +31,12 @@
       "match": "Ταίριασμα",
       "trial": "Γράμμα {current} από {total}",
       "done": "Ακρίβεια {accuracy}: {hits} επιτυχίες, {misses} αστοχίες, {falseAlarms} λανθασμένες επιλογές."
+    },
+    "stroopSwitch": {
+      "name": "Stroop με εναλλαγή κανόνων"
+    },
+    "symbolMatch": {
+      "name": "Αντιστοίχιση συμβόλων"
     }
   },
   "courses": {

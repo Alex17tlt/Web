@@ -4,6 +4,8 @@
     "support": "Podpora",
     "logout": "Odhlásit se",
     "cancelSubscription": "Zrušit předplatné",
+    "themeSwitchLight": "Přepnout na světlý režim",
+    "themeSwitchDark": "Přepnout na tmavý režim",
     "disclaimer": "Pouze pro vzdělávací účely a sebepoznání. Nejedná se o lékařské, psychologické ani diagnostické hodnocení."
   },
   "nav": {
@@ -43,6 +45,73 @@
     "purchaseError": "Platbu se nepodařilo dokončit. Zkus to prosím znovu.",
     "reportReadyTitle": "Tvůj Brain Booster Pack je připraven",
     "reportReadyBody": "Díky za pořízení Brain Booster Packu. Stáhni si ho zde.",
+    "report": {
+      "title": "Zpráva o hodnocení kognitivních schopností",
+      "subtitle": "Tvé kompletní výsledky: skóre IQ, kognitivní profil, umístění v žebříčcích a podrobný rozbor dovedností.",
+      "youLabel": "Tvé IQ: {iq, number}",
+      "xAxis": "Skóre IQ",
+      "yAxis": "Hustota pravděpodobnosti",
+      "betterThan": "Lepší výsledek než",
+      "betterThanBody": "Ve skupině 100 lidí by tvůj výsledek byl nejspíš lepší než u {percent, number, percent} z nich.",
+      "yourScore": "Tvé skóre IQ",
+      "range": {
+        "aboveAverage": "Svým výsledkem spadáš do pásma „nadprůměrné“ úrovně kognitivních schopností.",
+        "high": "Svým výsledkem spadáš do pásma „vysoké“ úrovně kognitivních schopností.",
+        "superior": "Svým výsledkem spadáš do pásma „výrazně vysoké“ úrovně kognitivních schopností.",
+        "veryHigh": "Svým výsledkem spadáš do pásma „velmi vysoké“ úrovně kognitivních schopností."
+      },
+      "aboveAverage": "Nadprůměrný výsledek",
+      "aboveAverageBody": "Tvé skóre je o {points, number} bodů vyšší než průměr běžné populace.",
+      "meaningTitle": "Co to znamená?",
+      "meaningBody": "Tvé skóre IQ {iq, number} je lepší než výsledek přibližně {percent, number, percent} populace. To je o {points, number} bodů více než průměrné IQ 100. Přerušovaná čára v grafu ukazuje, kde na křivce normálního rozdělení leží tvůj výsledek.",
+      "packTitle": "Ulož si svůj Brain Booster Pack",
+      "packBodyOwned": "Tvůj Brain Booster Pack je připraven. PDF si můžeš kdykoli stáhnout.",
+      "packBody": "Získej Brain Booster Pack ve formátu PDF, který si můžeš uložit a kdykoli se k němu vrátit.",
+      "inviteBadge": "Tvůj osobní odkaz",
+      "inviteTitle": "Pozvi přátele",
+      "inviteBody": "Zajímá tě IQ někoho z přátel? Sdílej s nimi tento odkaz, aby si test mohli udělat taky.",
+      "copyLink": "Zkopírovat odkaz",
+      "copied": "Zkopírováno!",
+      "blueprintTitle": "Mapa tvých kognitivních schopností",
+      "blueprintBlurb": "Zjisti, v čem ti jednotlivé kognitivní schopnosti pomáhají v běžném životě a jak je co nejlépe využít.",
+      "play": "Hrát · {minutes, number} min",
+      "start": "Začít · {minutes, number} min",
+      "startTest": "Spustit test",
+      "tier": {
+        "building": "Rozvíjející se",
+        "solid": "Solidní",
+        "strong": "Silná",
+        "exceptional": "Výjimečná"
+      },
+      "about": {
+        "reasoning": "Logické uvažování ti pomáhá řešit nové problémy, rychle se přizpůsobovat a správně se rozhodovat pod tlakem. Patří mezi nejlepší ukazatele budoucího úspěchu v práci i v životě.",
+        "memory": "Pracovní paměť ti pomáhá udržet si informace a hned je využít. Podporuje soustředění, učení a zvládání složitých úkolů.",
+        "attention": "Pozornost pomáhá odfiltrovat rušivé podněty a držet se úkolu. Je nezbytná při studiu, řízení i práci, která vyžaduje hluboké soustředění.",
+        "speed": "Rychlost zpracování udává, jak rychle přijímáš informace a reaguješ na ně. Uplatní se v rozhovorech, při hrách i v každodenním rozhodování.",
+        "flexibility": "Kognitivní flexibilita ti pomáhá měnit způsob uvažování a přizpůsobit se, když se změní pravidla. Je klíčová pro kreativitu a zvládání nečekaných situací."
+      },
+      "feedback": {
+        "building": "Tvé skóre je {score, number} a máš velký prostor ke zlepšení. Tato schopnost se tréninkem zlepšuje rychle, takže i trocha úsilí se vyplatí.",
+        "solid": "Tvé skóre {score, number} leží uprostřed škály. S trochou úsilí se můžeš posunout na nejvyšší úroveň.",
+        "strong": "Se skóre {score, number} jsi výrazně nad průměrem. Cílený trénink tě může přiblížit k nejlepším.",
+        "exceptional": "Tvé skóre {score, number} je výjimečné. V této dovednosti jsi rychlejší než většina ostatních. Pokračuj v tréninku a udrž si náskok."
+      },
+      "certTitle": "Tvůj certifikát je připraven ke sdílení",
+      "certBlurb": "Certifikát si můžeš kdykoli stáhnout, ověřit a sdílet.",
+      "standingTitle": "Tvé umístění ve světě",
+      "standingBlurb": "Podívej se, jak si tvůj výsledek stojí ve srovnání s ostatními účastníky testu.",
+      "globalRanking": "Světový žebříček",
+      "localRanking": "Žebříček v dané zemi",
+      "bottom": "Nejnižší",
+      "you": "Ty · percentil {percentile, number}",
+      "globalLine": "Tvé skóre je vyšší než u přibližně {percent, number, percent} lidí, kteří absolvovali podobné testy.",
+      "localLine": "Odhadujeme, že tvé skóre je vyšší než u přibližně {percent, number, percent} účastníků podobných testů z této země ({country}).",
+      "roomTitle": "Ve skupině 100 lidí",
+      "roomLine": "V tomto typu testu by ti ve skupině 100 lidí patřilo přibližně místo číslo {rank, number}.",
+      "beyondTitle": "Nejde jen o IQ",
+      "beyondBlurb": "Své skóre IQ už znáš. Pomocí dalších testů prozkoumej i jiné stránky svého myšlení.",
+      "skillScale": "/{max, number}"
+    },
     "reportReadyClose": "Zavřít"
   },
   "result": {

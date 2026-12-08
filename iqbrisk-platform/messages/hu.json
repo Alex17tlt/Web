@@ -4,6 +4,8 @@
     "support": "Ügyfélszolgálat",
     "logout": "Kijelentkezés",
     "cancelSubscription": "Előfizetés lemondása",
+    "themeSwitchLight": "Váltás világos módra",
+    "themeSwitchDark": "Váltás sötét módra",
     "disclaimer": "Kizárólag oktatási és önismereti célokra. Nem minősül orvosi, pszichológiai vagy diagnosztikai értékelésnek."
   },
   "nav": {
@@ -43,6 +45,73 @@
     "purchaseError": "Nem sikerült végrehajtani a fizetést. Kérjük, próbáld újra.",
     "reportReadyTitle": "A Brain Booster Pack készen áll",
     "reportReadyBody": "Köszönjük, hogy beszerezted a Brain Booster Pack-et. Töltsd le innen.",
+    "report": {
+      "title": "Jelentés a kognitív felmérésről",
+      "subtitle": "A teljes eredményed: IQ-pontszám, kognitív profil, rangsorbeli helyezések és a képességeid részletes elemzése.",
+      "youLabel": "Az IQ-d: {iq, number}",
+      "xAxis": "IQ-pontszám",
+      "yAxis": "Valószínűségsűrűség",
+      "betterThan": "Ennyien értek el rosszabb eredményt",
+      "betterThanBody": "Egy 100 fős csoportban várhatóan {percent, number, percent} lenne azok aránya, akiknél jobb eredményt érnél el.",
+      "yourScore": "Az IQ-pontszámod",
+      "range": {
+        "aboveAverage": "Ezzel az eredménnyel az „átlag feletti” kognitív tartományba esel.",
+        "high": "Ezzel az eredménnyel a „magas” kognitív tartományba esel.",
+        "superior": "Ezzel az eredménnyel a „kiemelkedő” kognitív tartományba esel.",
+        "veryHigh": "Ezzel az eredménnyel a „nagyon magas” kognitív tartományba esel."
+      },
+      "aboveAverage": "Átlag felett",
+      "aboveAverageBody": "A pontszámod ennyivel haladja meg a teljes népesség átlagát: {points, number} pont.",
+      "meaningTitle": "Mit jelent ez?",
+      "meaningBody": "Az IQ-pontszámod {iq, number}. Ez azt jelenti, hogy a népességben körülbelül {percent, number, percent} azok aránya, akiknél jobb eredményt értél el. A 100-as átlagos IQ-hoz képest ennyivel szereztél többet: {points, number} pont. A szaggatott vonal a grafikonon mutatja, hol helyezkedik el a pontszámod a normáleloszlás görbéjén.",
+      "packTitle": "Őrizd meg a Brain Booster Pack csomagodat",
+      "packBodyOwned": "A Brain Booster Pack készen áll. A PDF-et bármikor letöltheted.",
+      "packBody": "Szerezd be a Brain Booster Pack csomagot PDF-ben, hogy elmenthesd és bármikor újra elővehesd.",
+      "inviteBadge": "A személyes linked",
+      "inviteTitle": "Hívd meg a barátaidat",
+      "inviteBody": "Kíváncsi vagy a barátaid IQ-jára? Oszd meg velük ezt a linket, hogy ők is kitölthessék a tesztet.",
+      "copyLink": "Link másolása",
+      "copied": "Másolva!",
+      "blueprintTitle": "Gondolkodási képességeid térképe",
+      "blueprintBlurb": "Nézd meg, hogyan segítenek a mindennapokban az egyes kognitív képességek, és hogyan használhatod őket a leghatékonyabban.",
+      "play": "Játék indítása · {minutes, number} perc",
+      "start": "Kezdés · {minutes, number} perc",
+      "startTest": "Teszt indítása",
+      "tier": {
+        "building": "Fejlődő",
+        "solid": "Stabil",
+        "strong": "Erős",
+        "exceptional": "Kivételes"
+      },
+      "about": {
+        "reasoning": "A logikus gondolkodás segít új problémákat megoldani, gyorsan alkalmazkodni és nyomás alatt is jó döntéseket hozni. Ez az egyik legjobb előrejelzője annak, mennyire boldogulsz a munkában és az életben.",
+        "memory": "A munkamemória segít észben tartani és azonnal felhasználni az információkat. Fontos a koncentrációhoz, a tanuláshoz és az összetett feladatok elvégzéséhez.",
+        "attention": "A figyelem segít kiszűrni a zavaró ingereket, és az adott feladatra összpontosítani. Nélkülözhetetlen tanuláskor, vezetéskor és az elmélyült munkához.",
+        "speed": "A feldolgozási sebesség azt mutatja meg, milyen gyorsan fogadod be az információkat és reagálsz rájuk. Jól jön beszélgetés, játék és hétköznapi döntések közben.",
+        "flexibility": "A kognitív rugalmasság segít nézőpontot váltani és alkalmazkodni, ha változnak a szabályok. A kreativitásban és a váratlan helyzetek kezelésében is kulcsszerepe van."
+      },
+      "feedback": {
+        "building": "A pontszámod {score, number}, így még bőven van lehetőséged fejlődni. Ez a képesség gyorsan javul: már kevés gyakorlás is sokat számít.",
+        "solid": "A pontszámod {score, number}, vagyis a mezőny közepén állsz. Némi gyakorlással a legjobbak közé kerülhetsz.",
+        "strong": "A pontszámod {score, number}, ami jóval átlag feletti. Célzott gyakorlással megközelítheted az élmezőnyt.",
+        "exceptional": "A pontszámod {score, number}: kivételes. Ebben már most gyorsabb vagy a legtöbb embernél. Gyakorolj tovább, hogy megőrizd az előnyöd."
+      },
+      "certTitle": "A tanúsítványod készen áll a megosztásra",
+      "certBlurb": "Bármikor letöltheted, ellenőrizheted és megoszthatod a tanúsítványodat.",
+      "standingTitle": "A helyezésed világszerte",
+      "standingBlurb": "Nézd meg, hol állsz a tesztet kitöltők között a kognitív teljesítményed alapján.",
+      "globalRanking": "Világranglista",
+      "localRanking": "Országos ranglista",
+      "bottom": "Legalacsonyabb",
+      "you": "Te · percentilis: {percentile, number}",
+      "globalLine": "A hasonló teszteket kitöltők körében hozzávetőleg {percent, number, percent} azok aránya, akiknél magasabb pontszámot értél el.",
+      "localLine": "A becslés szerint ebben az országban ({country}) a hasonló teszteket kitöltők körében hozzávetőleg {percent, number, percent} azok aránya, akiknél magasabb pontszámot értél el.",
+      "roomTitle": "Egy 100 fős csoportban",
+      "roomLine": "Egy ilyen felmérésen 100 ember közül nagyjából ez lenne a helyezésed: {rank, number}.",
+      "beyondTitle": "Fedezd fel, mi van az IQ-n túl",
+      "beyondBlurb": "Az IQ-eredményedet már ismered. Próbálj ki további teszteket, hogy a gondolkodásod más oldalait is megismerd.",
+      "skillScale": "/{max, number}"
+    },
     "reportReadyClose": "Bezárás"
   },
   "result": {

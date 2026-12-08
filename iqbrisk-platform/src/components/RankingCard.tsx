@@ -1,3 +1,5 @@
+import { useFormatter } from "next-intl";
+
 const SEGMENTS = 50;
 
 type Props = {
@@ -13,14 +15,16 @@ type Props = {
 
 /** Segmented bar: filled up to the member's percentile, with a marker at their position. */
 export function RankingCard({ title, flag, percent, bottomLabel, youLabel, line, roomTitle, roomLine }: Props) {
-  const filled = Math.round((percent / 100) * SEGMENTS);
+  const format = useFormatter();
+  const fraction = percent / 100;
+  const filled = Math.round(fraction * SEGMENTS);
   return (
     <div className="card p-6">
       <p className="flex items-center gap-2 text-lg font-bold">
         {title}
         {flag && <span aria-hidden="true">{flag}</span>}
       </p>
-      <p className="mt-4 text-4xl font-extrabold text-brand tabular-nums">{percent}%</p>
+      <p className="mt-4 text-4xl font-extrabold text-brand tabular-nums">{format.number(fraction, { style: "percent" })}</p>
 
       <div className="mt-4 flex h-6 items-end gap-[2px]" aria-hidden="true">
         {Array.from({ length: SEGMENTS }, (_, i) => (

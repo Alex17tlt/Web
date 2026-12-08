@@ -4,6 +4,8 @@
     "support": "Soporte",
     "logout": "Cerrar sesión",
     "cancelSubscription": "Cancelar suscripción",
+    "themeSwitchLight": "Cambiar al modo claro",
+    "themeSwitchDark": "Cambiar al modo oscuro",
     "disclaimer": "Solo con fines educativos y de autoconocimiento. No es una evaluación médica, psicológica ni diagnóstica."
   },
   "nav": {
@@ -43,7 +45,74 @@
     "purchaseError": "No se pudo completar el pago. Inténtalo de nuevo.",
     "reportReadyTitle": "Tu Brain Booster Pack está listo",
     "reportReadyBody": "Gracias por obtener el Brain Booster Pack. Descárgalo aquí.",
-    "reportReadyClose": "Cerrar"
+    "reportReadyClose": "Cerrar",
+    "report": {
+      "title": "Informe de evaluación cognitiva",
+      "subtitle": "Tus resultados completos: puntuación de CI, perfil cognitivo, clasificaciones y análisis detallado de tus habilidades.",
+      "youLabel": "Tu CI: {iq, number}",
+      "xAxis": "Puntuación de CI",
+      "yAxis": "Densidad de probabilidad",
+      "betterThan": "Mejor que",
+      "betterThanBody": "En un grupo de 100 personas, probablemente obtendrías un mejor resultado que el {percent, number, percent} de ellas.",
+      "yourScore": "Tu puntuación de CI",
+      "range": {
+        "aboveAverage": "Este resultado sitúa tu rendimiento cognitivo en el rango «por encima de la media».",
+        "high": "Este resultado sitúa tu rendimiento cognitivo en el rango «alto».",
+        "superior": "Este resultado sitúa tu rendimiento cognitivo en el rango «superior».",
+        "veryHigh": "Este resultado sitúa tu rendimiento cognitivo en el rango «muy alto»."
+      },
+      "aboveAverage": "Por encima de la media",
+      "aboveAverageBody": "Tu puntuación supera en {points, number} puntos la media de la población general.",
+      "meaningTitle": "¿Qué significa esto?",
+      "meaningBody": "Tu puntuación de CI de {iq, number} indica que obtuviste un mejor resultado que aproximadamente el {percent, number, percent} de la población. Está {points, number} puntos por encima del CI medio de 100. La línea discontinua del gráfico muestra dónde se sitúa tu puntuación en la curva de distribución normal.",
+      "packTitle": "Guarda tu Brain Booster Pack",
+      "packBodyOwned": "Tu Brain Booster Pack está listo. Puedes descargar el PDF en cualquier momento.",
+      "packBody": "Obtén el Brain Booster Pack en PDF para guardarlo y volver a consultarlo cuando quieras.",
+      "inviteBadge": "Tu enlace personal",
+      "inviteTitle": "Invita a tus amigos",
+      "inviteBody": "¿Te da curiosidad saber el CI de algún amigo? Comparte este enlace para que también pueda hacer el test.",
+      "copyLink": "Copiar enlace",
+      "copied": "¡Enlace copiado!",
+      "blueprintTitle": "Tu mapa cognitivo",
+      "blueprintBlurb": "Descubre qué ventajas te aporta cada habilidad cognitiva en la vida real y cómo aprovecharla eficazmente.",
+      "play": "Jugar · {minutes, number} min",
+      "start": "Empezar · {minutes, number} min",
+      "startTest": "Empezar el test",
+      "tier": {
+        "building": "En desarrollo",
+        "solid": "Nivel sólido",
+        "strong": "Nivel alto",
+        "exceptional": "Nivel excepcional"
+      },
+      "about": {
+        "reasoning": "El razonamiento te ayuda a resolver problemas nuevos, adaptarte con rapidez y tomar buenas decisiones bajo presión. Es uno de los mejores indicadores del éxito en el trabajo y en la vida.",
+        "memory": "La memoria de trabajo te permite mantener información en mente y utilizarla en el momento. Es fundamental para concentrarte, aprender y afrontar tareas complejas.",
+        "attention": "La atención te ayuda a dejar de lado las distracciones y a centrarte en la tarea. Es esencial para estudiar, conducir y realizar trabajos que exigen mucha concentración.",
+        "speed": "La velocidad de procesamiento es la rapidez con la que asimilas información y respondes a ella. Te ayuda a reaccionar con agilidad en conversaciones, juegos y decisiones cotidianas.",
+        "flexibility": "La flexibilidad cognitiva te ayuda a pasar de una idea a otra y a adaptarte cuando cambian las reglas. Es clave para la creatividad y para afrontar los imprevistos."
+      },
+      "feedback": {
+        "building": "Has obtenido {score, number} puntos y tienes un buen margen de mejora. Esta habilidad mejora deprisa con la práctica, así que un poco de esfuerzo puede dar mucho de sí.",
+        "solid": "Con {score, number} puntos, estás justo en la media. Con algo de esfuerzo puedes situarte entre los mejores.",
+        "strong": "Con {score, number} puntos, estás muy por encima de la media. Practicar esta habilidad de forma específica puede acercarte a los niveles más altos.",
+        "exceptional": "Has obtenido {score, number} puntos: un resultado excepcional. Ya lo haces más rápido que la mayoría. Sigue practicando para mantener tu ventaja."
+      },
+      "skillScale": "de {max, number}",
+      "certTitle": "Tu certificado está listo para compartir.",
+      "certBlurb": "Descarga y verifica tu certificado y comparte tu logro en cualquier momento.",
+      "standingTitle": "Tu posición en la clasificación mundial",
+      "standingBlurb": "Compara tu rendimiento cognitivo con el de otras personas que han hecho el test.",
+      "globalRanking": "Clasificación mundial",
+      "localRanking": "Clasificación por país",
+      "bottom": "Parte baja",
+      "you": "Tú · percentil {percentile, number}",
+      "globalLine": "Tu puntuación supera la de aproximadamente el {percent, number, percent} de las personas que han realizado evaluaciones similares.",
+      "localLine": "Tu puntuación estimada supera la de aproximadamente el {percent, number, percent} de las personas que han realizado evaluaciones similares en el mismo país ({country}).",
+      "roomTitle": "En un grupo de 100 personas",
+      "roomLine": "En este tipo de evaluación, ocuparías aproximadamente el puesto {rank, number} de 100.",
+      "beyondTitle": "Ve más allá de tu CI",
+      "beyondBlurb": "Ya conoces tu puntuación de CI. Ahora explora otras facetas de tu forma de pensar con más tests."
+    }
   },
   "result": {
     "title": "Tu resultado está listo",

@@ -31,6 +31,12 @@
       "match": "Corresponder",
       "trial": "Letra {current} de {total}",
       "done": "Precisão {accuracy}: {hits} acertos, {misses} falhas, {falseAlarms} falsos alarmes."
+    },
+    "stroopSwitch": {
+      "name": "Stroop com mudança de regra"
+    },
+    "symbolMatch": {
+      "name": "Associação de símbolos"
     }
   },
   "courses": {

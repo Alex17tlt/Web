@@ -31,6 +31,12 @@
       "match": "一致",
       "trial": "{total}文字中{current}文字目",
       "done": "正答率 {accuracy}: 正解 {hits}、見逃し {misses}、誤反応 {falseAlarms}。"
+    },
+    "stroopSwitch": {
+      "name": "ルール切り替えストループ"
+    },
+    "symbolMatch": {
+      "name": "記号合わせ"
     }
   },
   "courses": {

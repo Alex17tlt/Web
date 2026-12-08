@@ -31,6 +31,12 @@
       "match": "Potrivire",
       "trial": "Litera {current} din {total}",
       "done": "Acuratețe {accuracy}: {hits} reușite, {misses} ratate, {falseAlarms} alarme false."
+    },
+    "stroopSwitch": {
+      "name": "Stroop cu reguli alternante"
+    },
+    "symbolMatch": {
+      "name": "Asocierea simbolurilor"
     }
   },
   "courses": {

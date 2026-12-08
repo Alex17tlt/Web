@@ -72,7 +72,7 @@
       "done": "Precisión {accuracy}: {correct} de {total} casillas recordadas correctamente."
     },
     "stroopSwitch": {
-      "name": "Stroop Switch",
+      "name": "Stroop con cambio de regla",
       "description": "Responde con rapidez a colores filtrando palabras contradictorias.",
       "instructions": "Atiende a la indicación: elige el color de la tinta o la palabra escrita.",
       "levelLabel": "Nivel {level}",
@@ -120,11 +120,11 @@
     "open": "Abrir",
     "meta": "{questions} preguntas · {minutes} min",
     "quickIq": {
-      "name": "Quick IQ test",
+      "name": "Test rápido de CI",
       "description": "Quince preguntas de patrones, lógica, números, palabras y formas. Una estimación breve de tu nivel y de tus puntos fuertes."
     },
     "spatial": {
-      "name": "Spatial thinking test",
+      "name": "Test de razonamiento espacial",
       "description": "Gira objetos mentalmente, pliega cubos y papel, e imagina estructuras desde otro ángulo."
     },
     "matrixReasoning": {

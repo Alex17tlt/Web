@@ -31,6 +31,12 @@
       "match": "Shoda",
       "trial": "Písmeno {current} z {total}",
       "done": "Přesnost {accuracy}: {hits} zásahů, {misses} chyb, {falseAlarms} falešných poplachů."
+    },
+    "stroopSwitch": {
+      "name": "Stroop se střídáním pravidel"
+    },
+    "symbolMatch": {
+      "name": "Přiřazování symbolů"
     }
   },
   "courses": {

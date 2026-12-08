@@ -31,6 +31,12 @@
       "match": "Sobib",
       "trial": "Täht {current} / {total}",
       "done": "Täpsus {accuracy}: {hits} tabamust, {misses} möödalasku, {falseAlarms} valehäiret."
+    },
+    "stroopSwitch": {
+      "name": "Stroopi test vahelduvate reeglitega"
+    },
+    "symbolMatch": {
+      "name": "Sümbolite sobitamine"
     }
   },
   "courses": {

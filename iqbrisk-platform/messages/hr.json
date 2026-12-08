@@ -4,6 +4,8 @@
     "support": "Podrška",
     "logout": "Odjava",
     "cancelSubscription": "Otkaži pretplatu",
+    "themeSwitchLight": "Prebaci na svijetli način rada",
+    "themeSwitchDark": "Prebaci na tamni način rada",
     "disclaimer": "Samo za edukativne svrhe i samoprocjenu. Nije medicinska, psihološka ili dijagnostička procjena."
   },
   "nav": {
@@ -43,6 +45,73 @@
     "purchaseError": "Nismo uspjeli dovršiti uplatu. Molimo pokušaj ponovno.",
     "reportReadyTitle": "Tvoj Brain Booster Pack je spreman",
     "reportReadyBody": "Hvala što si nabavio/la Brain Booster Pack. Preuzmi ga ovdje.",
+    "report": {
+      "title": "Izvješće o procjeni kognitivnih sposobnosti",
+      "subtitle": "Tvoji potpuni rezultati: IQ rezultat, kognitivni profil, poredak i detaljna analiza sposobnosti.",
+      "youLabel": "Tvoj IQ: {iq, number}",
+      "xAxis": "IQ rezultat",
+      "yAxis": "Gustoća vjerojatnosti",
+      "betterThan": "Bolji rezultat od",
+      "betterThanBody": "U skupini od 100 ljudi tvoj bi rezultat vjerojatno bio bolji od rezultata {percent, number, percent} njih.",
+      "yourScore": "Tvoj IQ rezultat",
+      "range": {
+        "aboveAverage": "Tvoj rezultat pripada rasponu „iznad prosjeka” za kognitivne sposobnosti.",
+        "high": "Tvoj rezultat pripada „visokom” rasponu kognitivnih sposobnosti.",
+        "superior": "Tvoj rezultat pripada „izrazito visokom” rasponu kognitivnih sposobnosti.",
+        "veryHigh": "Tvoj rezultat pripada „vrlo visokom” rasponu kognitivnih sposobnosti."
+      },
+      "aboveAverage": "Iznad prosjeka",
+      "aboveAverageBody": "Tvoj rezultat nadmašuje prosjek opće populacije za {points, number} bodova.",
+      "meaningTitle": "Što to znači?",
+      "meaningBody": "Tvoj IQ rezultat od {iq, number} bolji je od rezultata približno {percent, number, percent} populacije. To je {points, number} bodova više od prosječnog IQ-a od 100. Isprekidana linija na grafikonu pokazuje gdje se tvoj rezultat nalazi na krivulji normalne raspodjele.",
+      "packTitle": "Sačuvaj svoj Brain Booster Pack",
+      "packBodyOwned": "Tvoj Brain Booster Pack je spreman. PDF možeš preuzeti u bilo kojem trenutku.",
+      "packBody": "Nabavi Brain Booster Pack u PDF formatu kako bi ga mogao sačuvati i vratiti mu se kad god zatreba.",
+      "inviteBadge": "Tvoja osobna poveznica",
+      "inviteTitle": "Pozovi prijatelje",
+      "inviteBody": "Zanima te koliki je IQ tvojih prijatelja? Podijeli s njima ovu poveznicu kako bi i oni mogli riješiti test.",
+      "copyLink": "Kopiraj poveznicu",
+      "copied": "Kopirano!",
+      "blueprintTitle": "Karta tvojih kognitivnih sposobnosti",
+      "blueprintBlurb": "Saznaj koje ti prednosti svaka kognitivna sposobnost donosi u svakodnevnom životu i kako ih najbolje iskoristiti.",
+      "play": "Igraj · {minutes, number} min",
+      "start": "Započni · {minutes, number} min",
+      "startTest": "Započni test",
+      "tier": {
+        "building": "U razvoju",
+        "solid": "Solidna",
+        "strong": "Snažna",
+        "exceptional": "Iznimna"
+      },
+      "about": {
+        "reasoning": "Logičko zaključivanje pomaže ti rješavati nove probleme, brzo se prilagođavati i donositi dobre odluke pod pritiskom. Jedan je od najboljih pokazatelja budućeg uspjeha na poslu i u životu.",
+        "memory": "Radno pamćenje pomaže ti zadržati informacije i odmah ih upotrijebiti. Važno je za koncentraciju, učenje i obavljanje složenih zadataka.",
+        "attention": "Pažnja ti pomaže zanemariti ono što te ometa i ostati usredotočen na zadatak. Neophodna je za učenje, vožnju i rad koji traži duboku koncentraciju.",
+        "speed": "Brzina obrade pokazuje koliko brzo primaš informacije i reagiraš na njih. Pomaže ti brzo reagirati u razgovoru, igrama i pri donošenju svakodnevnih odluka.",
+        "flexibility": "Kognitivna fleksibilnost pomaže ti prebaciti se s jedne ideje na drugu i prilagoditi se promjeni pravila. Ključna je za kreativnost i snalaženje u neočekivanim situacijama."
+      },
+      "feedback": {
+        "building": "Tvoj rezultat je {score, number}, uz dosta prostora za napredak. Ova se sposobnost brzo razvija vježbom, pa i malo truda donosi rezultate.",
+        "solid": "Tvoj rezultat od {score, number} nalazi se na sredini ljestvice. Uz malo truda možeš dosegnuti najvišu razinu.",
+        "strong": "S rezultatom od {score, number} znatno si iznad prosjeka. Ciljane vježbe mogu te približiti najboljima.",
+        "exceptional": "Tvoj rezultat od {score, number} je izniman. U ovoj si vještini već brži od većine. Nastavi vježbati kako bi zadržao prednost."
+      },
+      "certTitle": "Tvoj je certifikat spreman za dijeljenje",
+      "certBlurb": "Certifikat možeš preuzeti, provjeriti i podijeliti u bilo kojem trenutku.",
+      "standingTitle": "Tvoj položaj u svjetskom poretku",
+      "standingBlurb": "Pogledaj kako se tvoj rezultat uspoređuje s rezultatima drugih sudionika testa.",
+      "globalRanking": "Svjetski poredak",
+      "localRanking": "Poredak u zemlji",
+      "bottom": "Najniže",
+      "you": "Ti · percentil {percentile, number}",
+      "globalLine": "Tvoj je rezultat viši od rezultata približno {percent, number, percent} ljudi koji su rješavali slične testove.",
+      "localLine": "Prema procjeni, tvoj je rezultat viši od rezultata približno {percent, number, percent} sudionika sličnih testova iz ove zemlje ({country}).",
+      "roomTitle": "U skupini od 100 ljudi",
+      "roomLine": "Na ovakvom testu u skupini od 100 ljudi tvoje bi mjesto u poretku bilo približno {rank, number}.",
+      "beyondTitle": "Istraži više od samog IQ-a",
+      "beyondBlurb": "Svoj IQ rezultat već znaš. Riješi još testova i upoznaj druge strane svojeg načina razmišljanja.",
+      "skillScale": "/{max, number}"
+    },
     "reportReadyClose": "Zatvori"
   },
   "result": {
