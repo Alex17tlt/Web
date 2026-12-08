@@ -6,10 +6,8 @@ import { GoBeyondCards } from "@/components/GoBeyondCards";
 import { InviteLink } from "@/components/InviteLink";
 import { MetaPurchase } from "@/components/MetaPurchase";
 import { RankingCard } from "@/components/RankingCard";
-import { ReportSection } from "@/components/ReportSection";
 import { ShareButton } from "@/components/ShareButton";
 import { SkillCard } from "@/components/SkillCard";
-import { StatCard } from "@/components/StatCard";
 import { buyReport } from "@/app/(offer)/upsell/actions";
 import { requireMember } from "@/lib/auth/session";
 import { buildCertificate } from "@/lib/certificate";
@@ -67,7 +65,7 @@ export default async function DashboardPage({ searchParams }: Props) {
   const inviteUrl = `${config.siteUrl}/?ref=${referralCode(user.id)}`;
 
   return (
-    <div className="space-y-14">
+    <div className="space-y-10 sm:space-y-14">
       {paidReport && !isPrepaid && (
         <MetaPurchase
           value={majorAmount(paidReport.amountCents, paidReport.currency)}
@@ -77,65 +75,94 @@ export default async function DashboardPage({ searchParams }: Props) {
         />
       )}
 
-      <header className="text-center">
-        <h1 className="text-3xl font-extrabold md:text-4xl">{tr("title")}</h1>
-        <p className="mx-auto mt-3 max-w-2xl text-muted">{tr("subtitle")}</p>
-      </header>
+      <div className="space-y-5 sm:space-y-6">
+        <header>
+          <h1 className="text-3xl font-extrabold sm:text-4xl">{tr("title")}</h1>
+          <p className="mt-2 max-w-2xl text-muted">{tr("subtitle")}</p>
+        </header>
 
-      {existing && <p className="notice">{tb("alreadyMember")}</p>}
-      {error && (
-        <p className="notice bg-red-50 text-red-800 dark:bg-red-950/60 dark:text-red-300">{error === "1" ? t("purchaseError") : error}</p>
-      )}
-
-      {/* Bell curve + the three headline numbers */}
-      <section className="space-y-6">
-        <div className="card p-4 sm:p-6">
-          <BellCurve iq={iq} youLabel={tr("youLabel", { iq })} xLabel={tr("xAxis")} yLabel={tr("yAxis")} />
-        </div>
-        <div className="grid gap-4 md:grid-cols-3">
-          <StatCard title={tr("betterThan")} value={`${percentile}%`} body={tr("betterThanBody", { percent: percentile })} />
-          <StatCard title={tr("yourScore")} value={String(iq)} body={tr(`range.${iqRange(iq)}`)} highlight />
-          <StatCard title={tr("aboveAverage")} value={`+${points}`} body={tr("aboveAverageBody", { points })} />
-        </div>
-        <div className="card p-6">
-          <h2 className="text-lg font-bold">{tr("meaningTitle")}</h2>
-          <p className="mt-2 text-sm text-muted">{tr("meaningBody", { iq, percent: percentile, points })}</p>
-        </div>
-      </section>
-
-      {/* Brain Booster Pack: keeps the existing buy / download logic */}
-      <section className="card flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h2 className="text-lg font-bold">{tr("packTitle")}</h2>
-          <p className="mt-1 text-sm text-muted">{ownsReport ? tr("packBodyOwned") : tr("packBody")}</p>
-        </div>
-        {ownsReport ? (
-          <a href={`/api/report/${attempt.id}`} className="btn btn-primary shrink-0">
-            {t("downloadReport")}
-          </a>
-        ) : (
-          <form action={buyReport} className="shrink-0">
-            <input type="hidden" name="from" value="dashboard" />
-            <button className="btn btn-primary" type="submit">
-              {t("unlockReport")}
-            </button>
-          </form>
+        {existing && <p className="notice">{tb("alreadyMember")}</p>}
+        {error && (
+          <p className="notice bg-red-50 text-red-800 dark:bg-red-950/60 dark:text-red-300">{error === "1" ? t("purchaseError") : error}</p>
         )}
-      </section>
 
-      {/* Invite friends. Link carries a stable ?ref= code; attribution isn't tracked yet. */}
-      <section className="card card-glow grid gap-6 p-6 md:p-8 lg:grid-cols-2 lg:items-center">
-        <div>
-          <span className="eyebrow">{tr("inviteBadge")}</span>
-          <h2 className="mt-3 text-2xl font-extrabold">{tr("inviteTitle")}</h2>
-          <p className="mt-2 text-muted">{tr("inviteBody")}</p>
+        <div className="rounded-3xl border border-line bg-surface">
+          <section aria-labelledby="dashboard-score" className="grid lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+            <div className="rounded-t-3xl border-b border-line bg-brand-soft p-5 sm:p-8 lg:rounded-tr-none lg:border-r lg:border-b-0">
+              <h2 id="dashboard-score" className="font-semibold text-muted">{tr("yourScore")}</h2>
+              <p className="mt-1 text-6xl leading-none font-extrabold tracking-tight tabular-nums sm:text-7xl">{iq}</p>
+              <p className="mt-2 font-semibold">{tr(`range.${iqRange(iq)}`)}</p>
+              <dl className="mt-5 grid grid-cols-2 gap-4 border-t border-line pt-4 sm:mt-6">
+                <div className="min-w-0">
+                  <dt className="text-sm font-semibold">{tr("betterThan")}</dt>
+                  <dd className="mt-1 text-2xl font-bold tabular-nums">{percentile}%</dd>
+                  <dd className="mt-1 text-sm text-muted">{tr("betterThanBody", { percent: percentile })}</dd>
+                </div>
+                <div className="min-w-0">
+                  <dt className="text-sm font-semibold">{tr("aboveAverage")}</dt>
+                  <dd className="mt-1 text-2xl font-bold tabular-nums">+{points}</dd>
+                  <dd className="mt-1 text-sm text-muted">{tr("aboveAverageBody", { points })}</dd>
+                </div>
+              </dl>
+            </div>
+            <div className="grid min-w-0 place-items-center px-2 py-4 sm:p-6">
+              <BellCurve iq={iq} youLabel={tr("youLabel", { iq })} xLabel={tr("xAxis")} yLabel={tr("yAxis")} />
+            </div>
+            <div className="border-t border-line px-5 py-4 sm:px-8 lg:col-span-2">
+              <h3 className="font-bold">{tr("meaningTitle")}</h3>
+              <p className="mt-1 max-w-4xl text-sm text-muted">{tr("meaningBody", { iq, percent: percentile, points })}</p>
+            </div>
+          </section>
+
+          <section className="grid gap-3 rounded-b-3xl border-t border-line bg-surface-2 px-5 py-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-6 sm:px-8">
+            <div>
+              <h2 className="font-bold">{tr("packTitle")}</h2>
+              <p className="mt-1 text-sm text-muted">{ownsReport ? tr("packBodyOwned") : tr("packBody")}</p>
+            </div>
+            {ownsReport ? (
+              <a href={`/api/report/${attempt.id}`} className="btn btn-primary justify-self-start">
+                {t("downloadReport")}
+              </a>
+            ) : (
+              <form action={buyReport}>
+                <input type="hidden" name="from" value="dashboard" />
+                <button className="btn btn-primary" type="submit">
+                  {t("unlockReport")}
+                </button>
+              </form>
+            )}
+          </section>
         </div>
-        <InviteLink url={inviteUrl} display={inviteUrl.replace(/^https?:\/\//, "")} copyLabel={tr("copyLink")} copiedLabel={tr("copied")} />
-      </section>
+      </div>
 
-      {/* One card per skill, each with a way to train it */}
-      <ReportSection title={tr("blueprintTitle")} blurb={tr("blueprintBlurb")}>
-        <div className="space-y-5">
+      <DashboardSection title={tr("standingTitle")} blurb={tr("standingBlurb")}>
+        <div className={country && countryName && local !== null ? "grid gap-4 md:grid-cols-2" : undefined}>
+          <RankingCard
+            title={tr("globalRanking")}
+            percent={percentile}
+            bottomLabel={tr("bottom")}
+            youLabel={tr("you", { percentile })}
+            line={tr("globalLine", { percent: percentile })}
+            roomTitle={tr("roomTitle")}
+            roomLine={room(percentile)}
+          />
+          {country && countryName && local !== null && (
+            <RankingCard
+              title={tr("localRanking")}
+              flag={flagOf(country)}
+              percent={local}
+              bottomLabel={tr("bottom")}
+              youLabel={tr("you", { percentile: local })}
+              line={tr("localLine", { percent: local, country: countryName })}
+              roomTitle={tr("roomTitle")}
+              roomLine={room(local)}
+            />
+          )}
+        </div>
+      </DashboardSection>
+
+      <DashboardSection title={tr("blueprintTitle")} blurb={tr("blueprintBlurb")}>
+        <div className="grid gap-4 lg:grid-cols-2 lg:[&>article]:grid lg:[&>article]:min-w-0 lg:[&>article]:grid-rows-[1fr_auto]">
           {DOMAINS.map((d) => {
             const score = attempt.domainScores[d];
             const tier = skillTier(score);
@@ -159,11 +186,10 @@ export default async function DashboardPage({ searchParams }: Props) {
             );
           })}
         </div>
-      </ReportSection>
+      </DashboardSection>
 
-      {/* Certificate, inline */}
-      <ReportSection title={tr("certTitle")} blurb={tr("certBlurb")}>
-        <div className="space-y-5">
+      <DashboardSection title={tr("certTitle")} blurb={tr("certBlurb")}>
+        <div className="max-w-3xl space-y-4">
           <CertificatePreview cert={cert} />
           <div className="flex flex-wrap gap-3">
             <a href={`/api/certificate/${attempt.id}`} className="btn btn-primary">
@@ -181,38 +207,33 @@ export default async function DashboardPage({ searchParams }: Props) {
           </div>
           <p className="text-xs text-muted-2">{format.dateTime(attempt.createdAt, { dateStyle: "long" })}</p>
         </div>
-      </ReportSection>
+      </DashboardSection>
 
-      {/* Standing */}
-      <ReportSection title={tr("standingTitle")} blurb={tr("standingBlurb")}>
-        <div className="grid gap-4 md:grid-cols-2">
-          <RankingCard
-            title={tr("globalRanking")}
-            percent={percentile}
-            bottomLabel={tr("bottom")}
-            youLabel={tr("you", { percentile })}
-            line={tr("globalLine", { percent: percentile })}
-            roomTitle={tr("roomTitle")}
-            roomLine={room(percentile)}
-          />
-          {country && countryName && local !== null && (
-            <RankingCard
-              title={tr("localRanking")}
-              flag={flagOf(country)}
-              percent={local}
-              bottomLabel={tr("bottom")}
-              youLabel={tr("you", { percentile: local })}
-              line={tr("localLine", { percent: local, country: countryName })}
-              roomTitle={tr("roomTitle")}
-              roomLine={room(local)}
-            />
-          )}
-        </div>
-      </ReportSection>
-
-      <ReportSection title={tr("beyondTitle")} blurb={tr("beyondBlurb")}>
+      <DashboardSection title={tr("beyondTitle")} blurb={tr("beyondBlurb")}>
         <GoBeyondCards />
-      </ReportSection>
+      </DashboardSection>
+
+      {/* Link carries a stable ?ref= code; attribution isn't tracked yet. */}
+      <section className="max-w-3xl space-y-4 rounded-2xl border border-line bg-surface-2 p-5 sm:p-6">
+        <div>
+          <p className="text-xs font-semibold text-muted">{tr("inviteBadge")}</p>
+          <h2 className="mt-1 text-xl font-bold">{tr("inviteTitle")}</h2>
+          <p className="mt-1 text-sm text-muted">{tr("inviteBody")}</p>
+        </div>
+        <InviteLink url={inviteUrl} display={inviteUrl.replace(/^https?:\/\//, "")} copyLabel={tr("copyLink")} copiedLabel={tr("copied")} />
+      </section>
     </div>
+  );
+}
+
+function DashboardSection({ title, blurb, children }: { title: string; blurb: string; children: React.ReactNode }) {
+  return (
+    <section className="space-y-5 border-t border-line pt-6 sm:pt-8">
+      <header className="max-w-2xl">
+        <h2 className="text-2xl font-extrabold sm:text-3xl">{title}</h2>
+        <p className="mt-2 text-muted">{blurb}</p>
+      </header>
+      {children}
+    </section>
   );
 }
