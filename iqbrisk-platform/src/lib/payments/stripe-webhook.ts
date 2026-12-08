@@ -1,11 +1,12 @@
-import { desc, eq, sql } from "drizzle-orm";
+import { desc, eq, or, sql } from "drizzle-orm";
 import type Stripe from "stripe";
 import { db } from "@/db";
-import { checkouts, reportPurchases, subscriptions, users } from "@/db/schema";
+import { checkouts, reportPurchases, subscriptions, subscriptionRenewals, users } from "@/db/schema";
 import type { Checkout } from "@/db/schema";
 import { sendPaymentFailedEmail, sendRenewalReceiptEmail } from "@/lib/email";
 import { funnelSessionOk, recordFunnelStep } from "@/lib/funnel";
 import { fulfillCheckout } from "@/lib/fulfillment";
+import { captureServerEvent } from "@/lib/posthog-server";
 import { idOf, localStatus, payKindFromIntentError, periodEnd, stripe } from "./stripe";
 
 export async function handleStripeEvent(event: Stripe.Event) {
@@ -25,6 +26,7 @@ export async function handleStripeEvent(event: Stripe.Event) {
     case "charge.refunded": {
       const charge = event.data.object;
       if (await refundReportCharge(charge)) return; // the $9.99 report only; membership stays
+      await refundRenewalCharge(charge);
       if (charge.refunded) await revokeCustomer(idOf(charge.customer)); // full refunds only
       return;
     }
@@ -33,6 +35,7 @@ export async function handleStripeEvent(event: Stripe.Event) {
       if (!chargeId) return;
       const charge = await stripe().charges.retrieve(chargeId);
       if (await refundReportCharge(charge, true)) return;
+      await refundRenewalCharge(charge, true);
       await revokeCustomer(idOf(charge.customer));
       return;
     }
@@ -213,6 +216,35 @@ async function refundReportCharge(charge: Stripe.Charge, force = false) {
   return true;
 }
 
+/** A renewal charge refund marks the renewal row as refunded. */
+async function refundRenewalCharge(charge: Stripe.Charge, force = false) {
+  const paymentId = idOf(charge.payment_intent);
+  const invoiceId = idOf((charge as unknown as { invoice?: IdRef }).invoice ?? null);
+  if (!paymentId && !invoiceId) return false;
+
+  const conditions = [
+    paymentId ? eq(subscriptionRenewals.providerPaymentId, paymentId) : null,
+    invoiceId ? eq(subscriptionRenewals.providerInvoiceId, invoiceId) : null,
+  ].filter((c): c is NonNullable<typeof c> => c !== null);
+
+  if (conditions.length === 0) return false;
+
+  const renewal = db
+    .select()
+    .from(subscriptionRenewals)
+    .where(conditions.length === 1 ? conditions[0] : or(...conditions)!)
+    .get();
+
+  if (!renewal) return false;
+  if ((force || charge.refunded) && !renewal.refundedAt) {
+    db.update(subscriptionRenewals)
+      .set({ refundedAt: new Date(), status: "refunded" })
+      .where(eq(subscriptionRenewals.id, renewal.id))
+      .run();
+  }
+  return true;
+}
+
 /** Full refund or chargeback: cancel now, end access, invalidate every session + email link. */
 async function revokeCustomer(customerId: string | null) {
   if (!customerId) return;
@@ -255,6 +287,7 @@ type InvoiceShape = {
   currency?: string;
   number?: string | null;
   hosted_invoice_url?: string | null;
+  payment_intent?: IdRef;
   attempt_count?: number;
   status_transitions?: { paid_at?: number | null };
   subscription?: IdRef;
@@ -274,6 +307,51 @@ async function onInvoice(invoice: Stripe.Invoice, kind: "paid" | "failed") {
   const user = local ? db.select().from(users).where(eq(users.id, local.userId)).get() : undefined;
   if (!local || !user) return;
   const currency = (inv.currency ?? local.currency ?? "usd").toUpperCase();
+
+  if (kind === "paid" && inv.amount_paid) {
+    const paidAt = new Date((inv.status_transitions?.paid_at ?? Math.floor(Date.now() / 1000)) * 1000);
+    const paymentIntentId = idOf(inv.payment_intent ?? null);
+    const checkout = local.checkoutId
+      ? db.select({ country: checkouts.country }).from(checkouts).where(eq(checkouts.id, local.checkoutId)).get()
+      : null;
+
+    try {
+      db.insert(subscriptionRenewals)
+        .values({
+          id: crypto.randomUUID(),
+          subscriptionId: local.id,
+          userId: user.id,
+          checkoutId: local.checkoutId ?? null,
+          provider: "stripe",
+          providerInvoiceId: inv.id,
+          providerPaymentId: paymentIntentId,
+          amountCents: inv.amount_paid,
+          currency,
+          status: "paid",
+          country: checkout?.country ?? null,
+          paidAt,
+        })
+        .onConflictDoNothing()
+        .run();
+    } catch (err) {
+      console.error("[stripe] recording renewal failed", inv.id, err);
+    }
+
+    try {
+      await captureServerEvent({
+        distinctId: user.id,
+        event: "subscription_renewed",
+        properties: {
+          amount_cents: inv.amount_paid,
+          currency,
+          invoice_id: inv.id,
+          subscription_id: local.id,
+        },
+      });
+    } catch (err) {
+      console.error("[stripe] renewal telemetry failed", inv.id, err);
+    }
+  }
 
   try {
     if (kind === "paid" && inv.amount_paid) {

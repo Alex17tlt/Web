@@ -1,6 +1,6 @@
-import { and, count, countDistinct, eq, gte, inArray, isNotNull, lt } from "drizzle-orm";
+import { and, count, countDistinct, eq, gte, inArray, isNotNull, isNull, lt } from "drizzle-orm";
 import { db } from "@/db";
-import { checkouts, funnelEvents, reportPurchases } from "@/db/schema";
+import { checkouts, funnelEvents, reportPurchases, subscriptionRenewals, users } from "@/db/schema";
 import { config } from "./config";
 import { getFlowSteps, getQuizFlows } from "./quiz-flows";
 
@@ -701,15 +701,17 @@ export type RevenueReport = {
   arppuUsdCents: number | null;
   trialUsdCents: number;
   reportUsdCents: number;
+  renewalUsdCents: number;
+  renewalsCount: number;
   skippedCurrencies: string[];
   usdPerEur: number;
   usdPerJpy: number;
 };
 
 /**
- * One USD ARPPU for paid trial and report charges.
- * A refunded report is left out. Renewals are not stored, so they are not included.
- * A specific flow only counts checkouts whose quiz session used that flow.
+ * One USD ARPPU for paid trial, report, and subscription renewal charges.
+ * A refunded report or renewal is left out.
+ * A specific flow only counts checkouts/renewals whose quiz session used that flow.
  */
 export function revenueReport(since: Date | null, until: Date | null = null, flowId?: string | null, country?: string | null): RevenueReport {
   const filters = [
@@ -755,11 +757,48 @@ export function revenueReport(since: Date | null, until: Date | null = null, flo
     }
   }
 
+  const renewalFilters = [
+    eq(subscriptionRenewals.status, "paid"),
+    isNull(subscriptionRenewals.refundedAt),
+    since ? gte(subscriptionRenewals.paidAt, since) : null,
+    until ? lt(subscriptionRenewals.paidAt, until) : null,
+    country && country !== "all" ? eq(subscriptionRenewals.country, country) : null,
+    flowId && flowId !== "all"
+      ? inArray(
+          subscriptionRenewals.checkoutId,
+          db
+            .select({ id: checkouts.id })
+            .from(checkouts)
+            .where(
+              inArray(
+                checkouts.funnelSessionId,
+                db.select({ sessionId: funnelEvents.sessionId }).from(funnelEvents).where(eq(funnelEvents.flow, flowId)),
+              ),
+            ),
+        )
+      : null,
+  ].filter((f) => f !== null);
+
+  const renewalRows = db
+    .select({
+      id: subscriptionRenewals.id,
+      amountCents: subscriptionRenewals.amountCents,
+      currency: subscriptionRenewals.currency,
+      email: users.email,
+    })
+    .from(subscriptionRenewals)
+    .leftJoin(users, eq(users.id, subscriptionRenewals.userId))
+    .where(and(...renewalFilters))
+    .all();
+
   const payers = new Set<string>();
   const skipped = new Set<string>();
   let revenueUsdCents = 0;
   let trialUsdCents = 0;
   let reportUsdCents = 0;
+  let renewalUsdCents = 0;
+  let renewalsCount = 0;
+
   for (const charge of charges.values()) {
     if (charge.refunded) continue;
     const usd = toUsdCents(charge.amountCents, charge.currency);
@@ -773,6 +812,20 @@ export function revenueReport(since: Date | null, until: Date | null = null, flo
     payers.add(charge.email);
   }
 
+  for (const renewal of renewalRows) {
+    const usd = toUsdCents(renewal.amountCents, renewal.currency);
+    if (usd == null) {
+      skipped.add(renewal.currency.toUpperCase());
+      continue;
+    }
+    revenueUsdCents += usd;
+    renewalUsdCents += usd;
+    renewalsCount++;
+    if (renewal.email) {
+      payers.add(renewal.email.trim().toLowerCase());
+    }
+  }
+
   const payingUsers = payers.size;
   return {
     revenueUsdCents,
@@ -780,6 +833,8 @@ export function revenueReport(since: Date | null, until: Date | null = null, flo
     arppuUsdCents: payingUsers > 0 ? Math.round(revenueUsdCents / payingUsers) : null,
     trialUsdCents,
     reportUsdCents,
+    renewalUsdCents,
+    renewalsCount,
     skippedCurrencies: [...skipped].sort(),
     usdPerEur: config.analytics.usdPerEur,
     usdPerJpy: config.analytics.usdPerJpy,
@@ -1491,11 +1546,17 @@ export function getAvailableCountries(): { code: string; name: string }[] {
       .from(checkouts)
       .where(isNotNull(checkouts.country))
       .all();
+    const renewalRows = db
+      .selectDistinct({ country: subscriptionRenewals.country })
+      .from(subscriptionRenewals)
+      .where(isNotNull(subscriptionRenewals.country))
+      .all();
 
     const displayNames = new Intl.DisplayNames(["en"], { type: "region" });
     const codeSet = new Set<string>();
     for (const r of rows) if (r.country) codeSet.add(r.country);
     for (const r of checkoutRows) if (r.country) codeSet.add(r.country);
+    for (const r of renewalRows) if (r.country) codeSet.add(r.country);
 
     return Array.from(codeSet)
       .map((code) => {
@@ -1573,10 +1634,50 @@ export function countryDiagnosticsReport(
   const revMap = new Map<string, number>();
   for (const r of revRows) {
     if (r.refundedAt != null) continue;
-    let usdCents = r.amountCents;
-    if (r.currency === "EUR") usdCents = Math.round(r.amountCents * config.analytics.usdPerEur);
-    else if (r.currency === "JPY") usdCents = Math.round(r.amountCents * config.analytics.usdPerJpy * 100);
-    revMap.set(r.country!, (revMap.get(r.country!) ?? 0) + usdCents);
+    const usdCents = toUsdCents(r.amountCents, r.currency);
+    if (usdCents != null) {
+      revMap.set(r.country!, (revMap.get(r.country!) ?? 0) + usdCents);
+    }
+  }
+
+  const renewalRevBounds = [
+    eq(subscriptionRenewals.status, "paid"),
+    isNull(subscriptionRenewals.refundedAt),
+    since ? gte(subscriptionRenewals.paidAt, since) : null,
+    until ? lt(subscriptionRenewals.paidAt, until) : null,
+    isNotNull(subscriptionRenewals.country),
+    flowId && flowId !== "all"
+      ? inArray(
+          subscriptionRenewals.checkoutId,
+          db
+            .select({ id: checkouts.id })
+            .from(checkouts)
+            .where(
+              inArray(
+                checkouts.funnelSessionId,
+                db.select({ sessionId: funnelEvents.sessionId }).from(funnelEvents).where(eq(funnelEvents.flow, flowId)),
+              ),
+            ),
+        )
+      : null,
+  ].filter((b) => b !== null);
+
+  const renewalRevRows = db
+    .select({
+      country: subscriptionRenewals.country,
+      amountCents: subscriptionRenewals.amountCents,
+      currency: subscriptionRenewals.currency,
+    })
+    .from(subscriptionRenewals)
+    .where(and(...renewalRevBounds))
+    .all();
+
+  for (const r of renewalRevRows) {
+    if (!r.country) continue;
+    const usdCents = toUsdCents(r.amountCents, r.currency);
+    if (usdCents != null) {
+      revMap.set(r.country, (revMap.get(r.country) ?? 0) + usdCents);
+    }
   }
 
   const displayNames = new Intl.DisplayNames(["en"], { type: "region" });

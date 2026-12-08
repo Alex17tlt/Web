@@ -33,6 +33,31 @@ function addFunnelColumns(sqlite: Database.Database) {
   }
 }
 
+function ensureSubscriptionRenewalsTable(sqlite: Database.Database) {
+  sqlite.exec(`
+    CREATE TABLE IF NOT EXISTS subscription_renewals (
+      id text PRIMARY KEY NOT NULL,
+      subscription_id text NOT NULL REFERENCES subscriptions(id),
+      user_id text NOT NULL REFERENCES users(id),
+      checkout_id text REFERENCES checkouts(id),
+      provider text NOT NULL,
+      provider_invoice_id text,
+      provider_payment_id text,
+      amount_cents integer NOT NULL,
+      currency text NOT NULL,
+      status text NOT NULL DEFAULT 'paid',
+      country text,
+      paid_at integer,
+      refunded_at integer,
+      created_at integer NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS subscription_renewals_sub_idx ON subscription_renewals(subscription_id);
+    CREATE INDEX IF NOT EXISTS subscription_renewals_user_idx ON subscription_renewals(user_id);
+    CREATE INDEX IF NOT EXISTS subscription_renewals_checkout_idx ON subscription_renewals(checkout_id);
+    CREATE UNIQUE INDEX IF NOT EXISTS subscription_renewals_provider_invoice_idx ON subscription_renewals(provider_invoice_id);
+  `);
+}
+
 function open() {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   const sqlite = new Database(file);
@@ -40,6 +65,7 @@ function open() {
   sqlite.pragma("foreign_keys = ON");
   sqlite.pragma("busy_timeout = 5000");
   addFunnelColumns(sqlite);
+  ensureSubscriptionRenewalsTable(sqlite);
   return drizzle(sqlite, { schema });
 }
 

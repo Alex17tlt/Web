@@ -129,6 +129,32 @@ export const cancellations = sqliteTable("cancellations", {
   createdAt: createdAt(),
 });
 
+export const subscriptionRenewals = sqliteTable(
+  "subscription_renewals",
+  {
+    id: text("id").primaryKey(),
+    subscriptionId: text("subscription_id").notNull().references(() => subscriptions.id),
+    userId: text("user_id").notNull().references(() => users.id),
+    checkoutId: text("checkout_id").references(() => checkouts.id),
+    provider: text("provider").notNull(),
+    providerInvoiceId: text("provider_invoice_id"),
+    providerPaymentId: text("provider_payment_id"),
+    amountCents: integer("amount_cents").notNull(),
+    currency: text("currency").notNull(),
+    status: text("status", { enum: ["paid", "failed", "refunded"] }).notNull().default("paid"),
+    country: text("country"), // ISO country code; from checkout or invoice
+    paidAt: integer("paid_at", { mode: "timestamp_ms" }),
+    refundedAt: integer("refunded_at", { mode: "timestamp_ms" }),
+    createdAt: createdAt(),
+  },
+  (t) => [
+    index("subscription_renewals_sub_idx").on(t.subscriptionId),
+    index("subscription_renewals_user_idx").on(t.userId),
+    index("subscription_renewals_checkout_idx").on(t.checkoutId),
+    uniqueIndex("subscription_renewals_provider_invoice_idx").on(t.providerInvoiceId),
+  ],
+);
+
 /** One row per visitor per quiz step. No email, answers, or score. */
 export const funnelEvents = sqliteTable(
   "funnel_events",
@@ -179,5 +205,6 @@ export type QuizAttempt = typeof quizAttempts.$inferSelect;
 export type Checkout = typeof checkouts.$inferSelect;
 export type ReportPurchase = typeof reportPurchases.$inferSelect;
 export type Subscription = typeof subscriptions.$inferSelect;
+export type SubscriptionRenewal = typeof subscriptionRenewals.$inferSelect;
 export type GameResult = typeof gameResults.$inferSelect;
 export type FunnelEvent = typeof funnelEvents.$inferSelect;

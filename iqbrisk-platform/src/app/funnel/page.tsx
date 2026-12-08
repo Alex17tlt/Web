@@ -719,7 +719,7 @@ function RevenueSection({ report }: { report: RevenueReport }) {
   const skipped = report.skippedCurrencies.length
     ? ` Charges in ${report.skippedCurrencies.join(", ")} were left out.`
     : "";
-  const note = `${rates} Trial and report charges only.${skipped}`;
+  const note = `${rates} Includes trial, upsell, and renewal charges.${skipped}`;
 
   if (report.payingUsers === 0 || report.arppuUsdCents === null) {
     return (
@@ -736,6 +736,7 @@ function RevenueSection({ report }: { report: RevenueReport }) {
     { label: "Paying users", value: report.payingUsers.toLocaleString() },
     { label: "Trial revenue", value: usd(report.trialUsdCents) },
     { label: "Upsell revenue", value: usd(report.reportUsdCents) },
+    { label: "Renewal revenue", value: usd(report.renewalUsdCents) },
   ];
 
   return (
@@ -745,7 +746,7 @@ function RevenueSection({ report }: { report: RevenueReport }) {
         <div className="mt-2 text-4xl font-black tracking-tight text-brand">{usd(report.arppuUsdCents)}</div>
         <p className="mt-2 text-sm text-muted">Average revenue per paying user, in US dollars.</p>
       </div>
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
         {stats.map((stat) => (
           <div key={stat.label} className="card p-5">
             <div className="text-xs font-bold uppercase tracking-wider text-muted">{stat.label}</div>
