@@ -2,7 +2,6 @@ import { createHash } from "node:crypto";
 import { z } from "zod";
 
 const GRAPH_API = "https://graph.facebook.com/v24.0";
-const WEBSITE_PURCHASE = "offsite_conversion.fb_pixel_purchase";
 const DAY_MS = 86_400_000;
 export const META_MAX_DAYS = 90;
 const CACHE_MS = 5 * 60_000;
@@ -22,22 +21,15 @@ type ReadyScope = {
 };
 export type MetaScope = ReadyScope | { status: "not-configured" | "invalid-scope" };
 export type MetaDateRange = { from: string; to: string };
-export type MetaMetrics = {
-  spend: number;
-  purchases: number | null;
-  purchaseValue: number | null;
-  cpa: number | null;
-  roas: number | null;
-};
-type MetaWeek = MetaMetrics & MetaDateRange & { partial: boolean };
+export type MetaWeekRange = MetaDateRange & { partial: boolean };
+type MetaSpendWeek = MetaWeekRange & { spend: number };
 export type MetaReport =
   | {
       status: "ready";
       currency: string;
       timeZone: string;
-      hasActivity: boolean;
-      total: MetaMetrics;
-      weeks: MetaWeek[];
+      spend: number;
+      weeks: MetaSpendWeek[];
     }
   | { status: "not-configured" | "invalid-scope" | "invalid-range" | "unavailable" };
 
@@ -92,15 +84,12 @@ export function isMetaDateRangeValid({ from, to }: MetaDateRange) {
 const amount = z.union([z.string().regex(/^\d+(?:\.\d+)?$/), z.number()])
   .transform(Number)
   .pipe(z.number().nonnegative());
-const action = z.object({ action_type: z.string(), value: z.unknown() });
 const insightsPage = z.object({
   data: z.array(z.object({
     date_start: z.string(),
     spend: amount,
     account_currency: z.string().optional(),
     campaign_id: z.string().optional(),
-    actions: z.array(action).optional(),
-    action_values: z.array(action).optional(),
   })),
   paging: z.object({
     next: z.string().optional(),
@@ -108,34 +97,20 @@ const insightsPage = z.object({
   }).optional(),
 });
 const accountSchema = z.object({ currency: z.string().regex(/^[A-Z]{3}$/), timezone_name: z.string().min(1) });
-type Totals = Omit<MetaMetrics, "cpa" | "roas">;
 
-function purchaseAmount(actions: z.infer<typeof action>[] | undefined) {
-  const matches = actions?.filter((entry) => entry.action_type === WEBSITE_PURCHASE) ?? [];
-  if (matches.length > 1) throw new Error("Unexpected duplicate purchase action");
-  return matches[0] ? amount.parse(matches[0].value) : undefined;
+/** Inclusive calendar ranges, newest first. UTC here is just for date-key arithmetic. */
+export function metaWeekRanges(range: MetaDateRange): MetaWeekRange[] {
+  if (!isMetaDateRangeValid(range)) return [];
+  const weeks: MetaWeekRange[] = [];
+  const end = dayNumber(range.to);
+  for (let start = dayNumber(range.from); start <= end;) {
+    const weekday = (new Date(start).getUTCDay() + 6) % 7;
+    const stop = Math.min(end, start + (6 - weekday) * DAY_MS);
+    weeks.unshift({ from: dayKey(start), to: dayKey(stop), partial: stop - start !== 6 * DAY_MS });
+    start = stop + DAY_MS;
+  }
+  return weeks;
 }
-
-function addNullable(left: number | null, right: number | null) {
-  return left === null || right === null ? null : left + right;
-}
-
-function add(target: Totals, item: Totals) {
-  target.spend += item.spend;
-  target.purchases = addNullable(target.purchases, item.purchases);
-  target.purchaseValue = addNullable(target.purchaseValue, item.purchaseValue);
-}
-
-function metrics(totals: Totals): MetaMetrics {
-  const { spend, purchases, purchaseValue } = totals;
-  return {
-    ...totals,
-    cpa: purchases !== null && purchases > 0 ? spend / purchases : null,
-    roas: purchaseValue !== null && spend > 0 ? purchaseValue / spend : null,
-  };
-}
-
-const emptyTotals = (): Totals => ({ spend: 0, purchases: 0, purchaseValue: 0 });
 
 async function fetchReport(scope: ReadyScope, range: MetaDateRange, fetcher: typeof fetch) {
   const signal = AbortSignal.timeout(7_000);
@@ -155,12 +130,10 @@ async function fetchReport(scope: ReadyScope, range: MetaDateRange, fetcher: typ
   new Intl.DateTimeFormat("en", { timeZone }); // Reject invalid timezone identifiers.
 
   const query = new URLSearchParams({
-    fields: ["date_start", "spend", "account_currency", "actions", "action_values", ...(scope.campaignIds ? ["campaign_id"] : [])].join(","),
+    fields: ["date_start", "spend", "account_currency", ...(scope.campaignIds ? ["campaign_id"] : [])].join(","),
     level: scope.campaignIds ? "campaign" : "account",
     time_range: JSON.stringify({ since: range.from, until: range.to }),
     time_increment: "1",
-    action_report_time: "impression",
-    use_unified_attribution_setting: "true",
     limit: "500",
   });
   const campaignIds = scope.campaignIds && new Set(scope.campaignIds);
@@ -168,7 +141,7 @@ async function fetchReport(scope: ReadyScope, range: MetaDateRange, fetcher: typ
     query.set("filtering", JSON.stringify([{ field: "campaign.id", operator: "IN", value: scope.campaignIds }]));
   }
 
-  const days = new Map<string, Totals>();
+  const days = new Map<string, number>();
   const seenRows = new Set<string>();
   const seenCursors = new Set<string>();
   for (let page = 1; ; page++) {
@@ -185,17 +158,7 @@ async function fetchReport(scope: ReadyScope, range: MetaDateRange, fetcher: typ
       const identity = `${key}/${row.campaign_id ?? ""}`;
       if (seenRows.has(identity)) throw new Error("Duplicate Meta Insights row");
       seenRows.add(identity);
-      const count = purchaseAmount(row.actions);
-      const value = purchaseAmount(row.action_values);
-      const day = days.get(key) ?? emptyTotals();
-      add(day, {
-        spend: row.spend,
-        // Meta omits the action when there are no purchases. If the other field
-        // reports activity, a missing counterpart is unknown, not zero.
-        purchases: count ?? ((value ?? 0) > 0 ? null : 0),
-        purchaseValue: value ?? ((count ?? 0) > 0 ? null : 0),
-      });
-      days.set(key, day);
+      days.set(key, (days.get(key) ?? 0) + row.spend);
     }
     if (!paging?.next) break;
     const after = paging.cursors?.after;
@@ -205,27 +168,18 @@ async function fetchReport(scope: ReadyScope, range: MetaDateRange, fetcher: typ
     query.set("after", after);
   }
 
-  const total = emptyTotals();
-  const weeks: MetaWeek[] = [];
-  const end = dayNumber(range.to);
-  for (let start = dayNumber(range.from); start <= end;) {
-    const weekday = (new Date(start).getUTCDay() + 6) % 7;
-    const stop = Math.min(end, start + (6 - weekday) * DAY_MS);
-    const week = emptyTotals();
-    for (let day = start; day <= stop; day += DAY_MS) {
-      const daily = days.get(dayKey(day));
-      if (daily) add(week, daily);
+  const weeks = metaWeekRanges(range).map((week): MetaSpendWeek => {
+    let spend = 0;
+    for (let day = dayNumber(week.from), end = dayNumber(week.to); day <= end; day += DAY_MS) {
+      spend += days.get(dayKey(day)) ?? 0;
     }
-    add(total, week);
-    weeks.unshift({ ...metrics(week), from: dayKey(start), to: dayKey(stop), partial: stop - start !== 6 * DAY_MS });
-    start = stop + DAY_MS;
-  }
+    return { ...week, spend };
+  });
   return {
     status: "ready" as const,
     currency: account.currency,
     timeZone,
-    hasActivity: total.spend !== 0 || total.purchases !== 0 || total.purchaseValue !== 0,
-    total: metrics(total),
+    spend: weeks.reduce((sum, week) => sum + week.spend, 0),
     weeks,
   };
 }
