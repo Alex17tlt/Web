@@ -35,7 +35,7 @@ The quiz never calls a payment provider and never calculates the IQ.
 
 ## Meta Ads reporting
 
-The password-protected `/funnel?section=revenue` page uses Meta for ad spend and the server database for confirmed paid trials, paid reports, and report revenue. **Blended trial CPA** is Meta spend divided by paid trials; **blended report ROAS** is report revenue divided by Meta spend, using the app’s configured USD/EUR/JPY rates where needed. Payments can come from any traffic source, not just Meta. Weeks run Monday–Sunday in the ad account’s time zone and use payment fulfillment dates, not the week the customer saw an ad. If Meta is unavailable, the panel shows payments on the app’s UTC+3 calendar without ad ratios.
+The password-protected `/funnel?section=revenue` page uses Meta for ad spend and the server database for confirmed paid trials, paid reports, and report revenue. **Blended trial CPA** is Meta spend divided by paid trials; **blended report ROAS** is report revenue divided by Meta spend, using the app’s configured USD/EUR/JPY rates where needed. Payments can come from any traffic source, not just Meta. Totals follow the date picker using the ad account’s time zone and count payments by fulfillment date, not when the customer saw an ad. If Meta is unavailable, the panel shows payments on the app’s UTC+3 calendar without ad ratios.
 
 Payment counts use fulfilled, positive Stripe charges matched to the purchase’s recorded funnel flow. Legacy or unknown flows, free/fake checkouts, and renewals are excluded. Report sales exclude recorded full refunds and disputes, not partial refunds or fees. Paid trial counts are gross of refunds. These figures do not replace the app’s existing Revenue report.
 
