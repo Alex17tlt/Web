@@ -15,6 +15,8 @@ export type VerifiedPayment =
       currency?: string;
       /** Set for a one-time report payment. */
       paymentIntentId?: string | null;
+      /** Card funding type: credit, debit, prepaid, unknown */
+      cardFunding?: string | null;
     };
 
 /** `priceCents` is what the member pays each month for `months`, then the regular price resumes. */

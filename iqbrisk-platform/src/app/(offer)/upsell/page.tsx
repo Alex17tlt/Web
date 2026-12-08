@@ -54,6 +54,7 @@ export default async function UpsellPage({ searchParams }: Props) {
 
   const { error, trial, fbclid } = await searchParams;
   const paidTrial = trial ? getPaidCheckout(trial, user.id, "subscription") : undefined;
+  const isPrepaid = paidTrial?.cardFunding === "prepaid";
   const t = await getTranslations("upsell");
   const sub = getLatestSubscription(user.id);
   const currency = (sub?.currency ?? config.pricing.currency).toUpperCase();
@@ -65,7 +66,7 @@ export default async function UpsellPage({ searchParams }: Props) {
   return (
     <section className={styles.scr}>
       {error && <UpsellPaymentFailedModal fbclid={fbclid} />}
-      {paidTrial && (
+      {paidTrial && !isPrepaid && (
         <MetaPurchase
           value={majorAmount(paidTrial.amountCents, paidTrial.currency)}
           currency={paidTrial.currency.toUpperCase()}

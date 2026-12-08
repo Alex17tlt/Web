@@ -862,7 +862,7 @@ async function confirmPay(expressEvent){
     if(session){void session.currency;void session.minorUnitsAmountDivisor;const tot=session.total&&session.total.total;if(tot){void tot.amount;void tot.minorUnitsAmount;}}
     const result=await actions.confirm(expressEvent?{redirect:'if_required',expressCheckoutConfirmEvent:expressEvent}:{redirect:'if_required'});
     if(result&&result.type==='error'){paying=false;if(cardBtn){cardBtn.disabled=false;cardBtn.textContent=cardLabel;}notePayResult(expressEvent,result.error||result);return;}
-    if(result&&result.type==='success'&&handoffUrl){reach('pay_confirm_success');paying=false;try{sessionStorage.setItem('iqb_paid','1');localStorage.setItem('iqb_has_account','1');localStorage.removeItem('iqb');document.cookie='iqb_has_account=1; path=/; max-age=31536000; SameSite=Lax';}catch(e){}let ref='';try{ref=new URL(handoffUrl).searchParams.get('ref')||'';}catch(e){}fbMatch(sessionEmail||st.email);fbTrack('StartTrial',{value:OFFER.trialPrice,currency:CUR,content_name:'IQ trial'},ref);window.location.replace(withFb(handoffUrl));return;}
+    if(result&&result.type==='success'&&handoffUrl){reach('pay_confirm_success');paying=false;try{sessionStorage.setItem('iqb_paid','1');localStorage.setItem('iqb_has_account','1');localStorage.removeItem('iqb');document.cookie='iqb_has_account=1; path=/; max-age=31536000; SameSite=Lax';}catch(e){}fbMatch(sessionEmail||st.email);window.location.replace(withFb(handoffUrl));return;}
     if(result&&(result.type==='requires_action'||result.status==='requires_action'||result.next_action)){reach('pay_3ds_shown');paying=false;if(cardBtn){cardBtn.disabled=false;cardBtn.textContent=cardLabel;}return;}
     reach('pay_confirm_unknown');
     reach('err_confirm_unknown');

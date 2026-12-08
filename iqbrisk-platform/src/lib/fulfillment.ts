@@ -64,7 +64,14 @@ export async function fulfillCheckout(checkoutId: string): Promise<FulfillResult
       .run();
     tx.update(quizAttempts).set({ userId: user.id }).where(eq(quizAttempts.id, fresh.attemptId)).run();
     tx.update(checkouts)
-      .set({ status: "fulfilled", userId: user.id, fulfilledAt: new Date(), amountCents, currency })
+      .set({
+        status: "fulfilled",
+        userId: user.id,
+        fulfilledAt: new Date(),
+        amountCents,
+        currency,
+        cardFunding: payment.cardFunding ?? fresh.cardFunding ?? null,
+      })
       .where(eq(checkouts.id, fresh.id))
       .run();
 
@@ -121,7 +128,13 @@ async function fulfillReport(checkoutId: string): Promise<FulfillResult> {
         .run();
     }
     tx.update(checkouts)
-      .set({ status: "fulfilled", fulfilledAt: new Date(), amountCents, currency })
+      .set({
+        status: "fulfilled",
+        fulfilledAt: new Date(),
+        amountCents,
+        currency,
+        cardFunding: payment.cardFunding ?? fresh.cardFunding ?? null,
+      })
       .where(eq(checkouts.id, fresh.id))
       .run();
     fulfilledNow = true;

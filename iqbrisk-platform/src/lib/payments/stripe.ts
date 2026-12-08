@@ -267,8 +267,10 @@ async function chargeSavedCard(input: SavedChargeInput): Promise<SavedCharge> {
 }
 
 async function verifyReportIntent(paymentIntentId: string): Promise<VerifiedPayment> {
-  const pi = await stripe().paymentIntents.retrieve(paymentIntentId);
+  const pi = await stripe().paymentIntents.retrieve(paymentIntentId, { expand: ["payment_method"] });
   if (pi.status !== "succeeded") return { paid: false };
+  const pm = pi.payment_method;
+  const cardFunding = (typeof pm === "object" && pm !== null ? pm.card?.funding : null) ?? null;
   return {
     paid: true,
     customerId: idOf(pi.customer),
@@ -278,21 +280,32 @@ async function verifyReportIntent(paymentIntentId: string): Promise<VerifiedPaym
     currentPeriodEnd: new Date(),
     amountCents: pi.amount_received || pi.amount,
     currency: pi.currency.toUpperCase(),
+    cardFunding,
   };
 }
 
 async function verifyReportInvoice(invoiceId: string): Promise<VerifiedPayment> {
   const invoice = await stripe().invoices.retrieve(invoiceId, { expand: ["payments.data.payment.payment_intent"] });
   if (invoice.status !== "paid") return { paid: false };
+  const piId = invoicePaymentIntentId(invoice);
+  let cardFunding: string | null = null;
+  if (piId) {
+    try {
+      const pi = await stripe().paymentIntents.retrieve(piId, { expand: ["payment_method"] });
+      const pm = pi.payment_method;
+      cardFunding = (typeof pm === "object" && pm !== null ? pm.card?.funding : null) ?? null;
+    } catch {}
+  }
   return {
     paid: true,
     customerId: idOf(invoice.customer),
     subscriptionId: null,
-    paymentIntentId: invoicePaymentIntentId(invoice),
+    paymentIntentId: piId,
     status: "active",
     currentPeriodEnd: new Date(),
     amountCents: invoice.amount_paid,
     currency: invoice.currency?.toUpperCase(),
+    cardFunding,
   };
 }
 
@@ -490,6 +503,27 @@ async function kindFromReport(checkout: Checkout): Promise<PayKind | null> {
   return null;
 }
 
+async function fundingFromMethodOrSub(customerId: string | null, sub: Stripe.Subscription | null): Promise<string | null> {
+  const pm = sub && typeof sub !== "string" ? sub.default_payment_method : null;
+  if (pm && typeof pm !== "string" && pm.card?.funding) {
+    return pm.card.funding;
+  }
+  const pmId = idOf(pm);
+  if (pmId) {
+    try {
+      const loaded = await stripe().paymentMethods.retrieve(pmId);
+      if (loaded.card?.funding) return loaded.card.funding;
+    } catch {}
+  }
+  if (customerId) {
+    try {
+      const list = await stripe().paymentMethods.list({ customer: customerId, type: "card", limit: 1 });
+      if (list.data[0]?.card?.funding) return list.data[0].card.funding;
+    } catch {}
+  }
+  return null;
+}
+
 export const stripeProvider: PaymentProvider = {
   name: "stripe",
 
@@ -536,9 +570,14 @@ export const stripeProvider: PaymentProvider = {
     if (checkout.kind === "report") {
       if (checkout.providerRef.startsWith("pi_")) return verifyReportIntent(checkout.providerRef);
       if (checkout.providerRef.startsWith("in_")) return verifyReportInvoice(checkout.providerRef);
-      const session = await stripe().checkout.sessions.retrieve(checkout.providerRef);
+      const session = await stripe().checkout.sessions.retrieve(checkout.providerRef, {
+        expand: ["payment_intent.payment_method"],
+      });
       const paid = session.status === "complete" && session.payment_status === "paid";
       if (!paid) return { paid: false };
+      const pi = session.payment_intent;
+      const pm = typeof pi === "object" && pi !== null ? pi.payment_method : null;
+      const cardFunding = (typeof pm === "object" && pm !== null ? pm.card?.funding : null) ?? null;
       return {
         paid: true,
         customerId: idOf(session.customer),
@@ -548,24 +587,31 @@ export const stripeProvider: PaymentProvider = {
         currentPeriodEnd: new Date(),
         amountCents: session.amount_total ?? undefined,
         currency: session.currency?.toUpperCase(),
+        cardFunding,
       };
     }
 
-    const session = await stripe().checkout.sessions.retrieve(checkout.providerRef, { expand: ["subscription"] });
+    const session = await stripe().checkout.sessions.retrieve(checkout.providerRef, {
+      expand: ["subscription.default_payment_method"],
+    });
 
     const paid =
       session.status === "complete" && (session.payment_status === "paid" || session.payment_status === "no_payment_required");
     const sub = session.subscription;
     if (!paid || !sub || typeof sub === "string") return { paid: false };
 
+    const customerId = idOf(session.customer);
+    const cardFunding = await fundingFromMethodOrSub(customerId, sub);
+
     return {
       paid: true,
-      customerId: idOf(session.customer),
+      customerId,
       subscriptionId: sub.id,
       status: sub.status === "active" ? "active" : "trialing",
       currentPeriodEnd: periodEnd(sub),
       amountCents: session.amount_total ?? undefined,
       currency: session.currency?.toUpperCase(),
+      cardFunding,
     };
   },
 

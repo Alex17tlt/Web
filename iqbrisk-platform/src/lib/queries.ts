@@ -57,6 +57,19 @@ export function getFunnelSessionForUser(userId: string) {
   );
 }
 
+/** Country (ISO code) from the member's most recent checkout that recorded one. */
+export function getUserCountry(userId: string) {
+  return (
+    db
+      .select({ country: checkouts.country })
+      .from(checkouts)
+      .where(and(eq(checkouts.userId, userId), isNotNull(checkouts.country)))
+      .orderBy(desc(checkouts.createdAt))
+      .limit(1)
+      .get()?.country ?? null
+  );
+}
+
 export function getLatestAttempt(userId: string) {
   return db
     .select()

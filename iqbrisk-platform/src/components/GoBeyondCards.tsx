@@ -1,0 +1,58 @@
+import { getTranslations } from "next-intl/server";
+import { TESTS } from "@/lib/tests";
+
+const ICONS: Record<(typeof TESTS)[number]["slug"], React.ReactNode> = {
+  "quick-iq": (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <polyline points="12 7 12 12 15 14" />
+    </>
+  ),
+  "spatial-thinking": (
+    <>
+      <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+      <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+      <line x1="12" y1="22.08" x2="12" y2="12" />
+    </>
+  ),
+  "matrix-reasoning": (
+    <>
+      <rect x="3" y="3" width="7" height="7" rx="1.5" />
+      <rect x="14" y="3" width="7" height="7" rx="1.5" />
+      <rect x="3" y="14" width="7" height="7" rx="1.5" />
+      <rect x="14" y="14" width="7" height="7" rx="1.5" strokeDasharray="2 2" />
+    </>
+  ),
+  "memory-capacity": (
+    <>
+      <circle cx="12" cy="12" r="3" />
+      <path d="M12 2v4M12 18v4M2 12h4M18 12h4" />
+    </>
+  ),
+};
+
+/** Links to the tests we already have. */
+export async function GoBeyondCards() {
+  const t = await getTranslations("tests");
+  const td = await getTranslations("dashboard");
+  return (
+    <div className="grid gap-4 sm:grid-cols-2">
+      {TESTS.map((test) => (
+        // Tests are full HTML documents, so a plain anchor is needed (same as the Tests page).
+        <a key={test.slug} href={`/tests/${test.slug}/index.html`} className="card group flex flex-col p-6">
+          <span className="icon-tile">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              {ICONS[test.slug]}
+            </svg>
+          </span>
+          <h3 className="mt-4 text-lg font-bold">{t(`${test.msg}.name`)}</h3>
+          <p className="mt-2 flex-1 text-sm text-muted">{t(`${test.msg}.description`)}</p>
+          <p className="mt-1 text-xs text-muted-2">{t("meta", { questions: test.questions, minutes: test.minutes })}</p>
+          <span className="mt-4 text-sm font-bold text-brand">
+            {td("report.startTest")} <span className="inline-block transition group-hover:translate-x-1">→</span>
+          </span>
+        </a>
+      ))}
+    </div>
+  );
+}

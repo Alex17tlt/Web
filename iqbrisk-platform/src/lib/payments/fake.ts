@@ -16,6 +16,7 @@ export const fakeProvider: PaymentProvider = {
 
   async verifyCheckout(checkout) {
     if (checkout.status === "pending") return { paid: false };
+    const cardFunding = checkout.email.toLowerCase().includes("prepaid") ? "prepaid" : "credit";
     if (checkout.kind === "report") {
       return {
         paid: true as const,
@@ -24,6 +25,7 @@ export const fakeProvider: PaymentProvider = {
         paymentIntentId: `fake_pi_${checkout.id}`,
         status: "active" as const,
         currentPeriodEnd: new Date(),
+        cardFunding,
       };
     }
     return {
@@ -32,6 +34,7 @@ export const fakeProvider: PaymentProvider = {
       subscriptionId: `fake_sub_${checkout.id}`,
       status: "trialing",
       currentPeriodEnd: new Date(Date.now() + config.pricing.trialDays * 86_400_000),
+      cardFunding,
     };
   },
 
