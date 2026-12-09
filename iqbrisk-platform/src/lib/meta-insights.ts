@@ -8,6 +8,7 @@ const CACHE_MS = 5 * 60_000;
 const MAX_CACHE_ENTRIES = 64;
 const MAX_PAGES = 20;
 const MAX_CAMPAIGNS = 50;
+const MAX_ACCOUNTS = 10;
 const ID = /^\d{1,24}$/;
 
 export const META_FUNNELS = ["/test", "/quiz"] as const;
@@ -16,7 +17,8 @@ type MetaFunnel = (typeof META_FUNNELS)[number];
 type ReadyScope = {
   status: "ready";
   token: string;
-  accountId: string;
+  accountId: string; // Primary account ID (first sorted ID), retained for backward-compatibility
+  accountIds: string[];
   campaignIds: string[] | null; // null means an explicitly dedicated account
 };
 export type MetaScope = ReadyScope | { status: "not-configured" | "invalid-scope" };
@@ -37,28 +39,38 @@ type Environment = Readonly<Record<string, string | undefined>>;
 
 function readScope(env: Environment, suffix: "TEST" | "QUIZ", tokenName: string): MetaScope {
   const token = env[tokenName]?.trim();
-  const accountId = env[`META_AD_ACCOUNT_ID_${suffix}`]?.trim().replace(/^act_/, "");
+  const rawAccounts = env[`META_AD_ACCOUNT_ID_${suffix}`]?.trim();
   const campaigns = env[`META_AD_CAMPAIGN_IDS_${suffix}`]?.trim();
   const dedicated = env[`META_AD_ACCOUNT_DEDICATED_${suffix}`]?.trim();
-  if (!token || !accountId) return { status: "not-configured" };
+  if (!token || !rawAccounts) return { status: "not-configured" };
+
+  const accountIds = [...new Set(
+    rawAccounts
+      .split(",")
+      .map((id) => id.trim().replace(/^act_/, ""))
+      .filter(Boolean)
+  )].sort();
 
   const campaignIds = campaigns ? [...new Set(campaigns.split(",").map((id) => id.trim()))].sort() : null;
   if (
-    !ID.test(accountId) ||
+    accountIds.length === 0 ||
+    accountIds.length > MAX_ACCOUNTS ||
+    accountIds.some((id) => !ID.test(id)) ||
     (dedicated && dedicated !== "true" && dedicated !== "false") ||
     (campaignIds && (dedicated === "true" || campaignIds.length > MAX_CAMPAIGNS || campaignIds.some((id) => !ID.test(id))))
   ) {
     return { status: "invalid-scope" };
   }
   if (!campaignIds && dedicated !== "true") return { status: "not-configured" };
-  return { status: "ready", token, accountId, campaignIds };
+  return { status: "ready", token, accountId: accountIds[0], accountIds, campaignIds };
 }
 
 export function readMetaScopes(env: Environment): Record<MetaFunnel, MetaScope> {
   const test = readScope(env, "TEST", "META_ACCESS_TOKEN_ZHENYA");
   const quiz = readScope(env, "QUIZ", "META_ACCESS_TOKEN_QUIZ");
   if (
-    test.status === "ready" && quiz.status === "ready" && test.accountId === quiz.accountId &&
+    test.status === "ready" && quiz.status === "ready" &&
+    test.accountIds.some((id) => quiz.accountIds.includes(id)) &&
     (!test.campaignIds || !quiz.campaignIds || test.campaignIds.some((id) => quiz.campaignIds?.includes(id)))
   ) {
     return { "/test": { status: "invalid-scope" }, "/quiz": { status: "invalid-scope" } };
@@ -113,8 +125,7 @@ export function metaWeekRanges(range: MetaDateRange): MetaWeekRange[] {
 }
 
 async function fetchReport(scope: ReadyScope, range: MetaDateRange, fetcher: typeof fetch) {
-  const signal = AbortSignal.timeout(7_000);
-  const accountUrl = `${GRAPH_API}/act_${scope.accountId}`;
+  const signal = AbortSignal.timeout(10_000);
   const getJSON = async (url: string) => {
     const response = await fetcher(url, {
       headers: { Authorization: `Bearer ${scope.token}` },
@@ -125,9 +136,26 @@ async function fetchReport(scope: ReadyScope, range: MetaDateRange, fetcher: typ
     if (!response.ok) throw new Error("Meta Insights request failed");
     return response.json();
   };
-  const account = accountSchema.parse(await getJSON(`${accountUrl}?fields=currency,timezone_name`));
-  const timeZone = account.timezone_name;
-  new Intl.DateTimeFormat("en", { timeZone }); // Reject invalid timezone identifiers.
+
+  const accounts = await Promise.all(
+    scope.accountIds.map(async (accountId) => {
+      const accountUrl = `${GRAPH_API}/act_${accountId}`;
+      const account = accountSchema.parse(await getJSON(`${accountUrl}?fields=currency,timezone_name`));
+      new Intl.DateTimeFormat("en", { timeZone: account.timezone_name }); // Reject invalid timezone identifiers.
+      return { accountId, accountUrl, currency: account.currency, timeZone: account.timezone_name };
+    })
+  );
+
+  const primaryCurrency = accounts[0].currency;
+  const primaryTimeZone = accounts[0].timeZone;
+  for (const acc of accounts) {
+    if (acc.currency !== primaryCurrency) {
+      throw new Error("Mismatched account currency across Meta ad accounts");
+    }
+    if (acc.timeZone !== primaryTimeZone) {
+      throw new Error("Mismatched account timezone across Meta ad accounts");
+    }
+  }
 
   const query = new URLSearchParams({
     fields: ["date_start", "spend", "account_currency", ...(scope.campaignIds ? ["campaign_id"] : [])].join(","),
@@ -143,43 +171,49 @@ async function fetchReport(scope: ReadyScope, range: MetaDateRange, fetcher: typ
 
   const days = new Map<string, number>();
   const seenRows = new Set<string>();
-  const seenCursors = new Set<string>();
-  for (let page = 1; ; page++) {
-    const { data, paging } = insightsPage.parse(await getJSON(`${accountUrl}/insights?${query}`));
-    for (const row of data) {
-      const key = row.date_start;
-      if (
-        !Number.isFinite(dayNumber(key)) || key < range.from || key > range.to ||
-        (row.account_currency && row.account_currency !== account.currency) ||
-        (campaignIds && (!row.campaign_id || !campaignIds.has(row.campaign_id)))
-      ) {
-        throw new Error("Unexpected Meta Insights row scope");
+
+  await Promise.all(
+    accounts.map(async ({ accountId, accountUrl }) => {
+      const accountQuery = new URLSearchParams(query);
+      const seenCursors = new Set<string>();
+      for (let page = 1; ; page++) {
+        const { data, paging } = insightsPage.parse(await getJSON(`${accountUrl}/insights?${accountQuery}`));
+        for (const row of data) {
+          const key = row.date_start;
+          if (
+            !Number.isFinite(dayNumber(key)) || key < range.from || key > range.to ||
+            (row.account_currency && row.account_currency !== primaryCurrency) ||
+            (campaignIds && (!row.campaign_id || !campaignIds.has(row.campaign_id)))
+          ) {
+            throw new Error("Unexpected Meta Insights row scope");
+          }
+          const identity = `${accountId}/${key}/${row.campaign_id ?? ""}`;
+          if (seenRows.has(identity)) throw new Error("Duplicate Meta Insights row");
+          seenRows.add(identity);
+          days.set(key, (days.get(key) ?? 0) + row.spend);
+        }
+        if (!paging?.next) break;
+        const after = paging.cursors?.after;
+        if (page >= MAX_PAGES || !after || seenCursors.has(after)) throw new Error("Incomplete Meta Insights pagination");
+        seenCursors.add(after);
+        // Do not follow an upstream pagination URL with the bearer credential attached.
+        accountQuery.set("after", after);
       }
-      const identity = `${key}/${row.campaign_id ?? ""}`;
-      if (seenRows.has(identity)) throw new Error("Duplicate Meta Insights row");
-      seenRows.add(identity);
-      days.set(key, (days.get(key) ?? 0) + row.spend);
-    }
-    if (!paging?.next) break;
-    const after = paging.cursors?.after;
-    if (page >= MAX_PAGES || !after || seenCursors.has(after)) throw new Error("Incomplete Meta Insights pagination");
-    seenCursors.add(after);
-    // Do not follow an upstream pagination URL with the bearer credential attached.
-    query.set("after", after);
-  }
+    })
+  );
 
   const weeks = metaWeekRanges(range).map((week): MetaSpendWeek => {
     let spend = 0;
     for (let day = dayNumber(week.from), end = dayNumber(week.to); day <= end; day += DAY_MS) {
       spend += days.get(dayKey(day)) ?? 0;
     }
-    return { ...week, spend };
+    return { ...week, spend: Math.round(spend * 100) / 100 };
   });
   return {
     status: "ready" as const,
-    currency: account.currency,
-    timeZone,
-    spend: weeks.reduce((sum, week) => sum + week.spend, 0),
+    currency: primaryCurrency,
+    timeZone: primaryTimeZone,
+    spend: Math.round(weeks.reduce((sum, week) => sum + week.spend, 0) * 100) / 100,
     weeks,
   };
 }
@@ -191,7 +225,7 @@ export function createMetaInsightsLoader(fetcher: typeof fetch = fetch) {
     if (scope.status !== "ready") return { status: scope.status };
     if (!isMetaDateRangeValid(range)) return { status: "invalid-range" };
     const tokenId = createHash("sha256").update(scope.token).digest("hex");
-    const key = JSON.stringify([tokenId, scope.accountId, scope.campaignIds, range.from, range.to]);
+    const key = JSON.stringify([tokenId, scope.accountIds, scope.campaignIds, range.from, range.to]);
     const cached = cache.get(key);
     if (cached && cached.expires > Date.now()) return cached.report;
     try {

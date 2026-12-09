@@ -34,7 +34,7 @@ function mockMeta(...pages) {
 test("resolves isolated scopes, including separate campaigns on one account", () => {
   assert.deepEqual(readMetaScopes(testEnv)["/quiz"], { status: "not-configured" });
   assert.deepEqual(testScope, {
-    status: "ready", token: "dummy-test-token", accountId: "123", campaignIds: ["1234", "789"],
+    status: "ready", token: "dummy-test-token", accountId: "123", accountIds: ["123"], campaignIds: ["1234", "789"],
   });
   assert.equal(readMetaScopes({ ...testEnv, ...quizEnv })["/quiz"].status, "ready");
   assert.deepEqual(readMetaScopes({ ...testEnv, ...quizEnv, META_AD_CAMPAIGN_IDS_QUIZ: "789,999" }), {
@@ -44,6 +44,21 @@ test("resolves isolated scopes, including separate campaigns on one account", ()
     "/test": { status: "invalid-scope" }, "/quiz": { status: "invalid-scope" },
   });
   assert.equal(readMetaScopes({ ...testEnv, META_AD_CAMPAIGN_IDS_TEST: "bad" })["/test"].status, "invalid-scope");
+});
+
+test("supports multiple ad accounts per funnel and rejects >10 accounts or invalid IDs", () => {
+  const multiEnv = {
+    ...testEnv,
+    META_AD_ACCOUNT_ID_TEST: "act_1088021524238624, 1853749862494864, act_1088021524238624",
+  };
+  const scope = readMetaScopes(multiEnv)["/test"];
+  assert.equal(scope.status, "ready");
+  assert.deepEqual(scope.accountIds, ["1088021524238624", "1853749862494864"]);
+  assert.equal(scope.accountId, "1088021524238624");
+
+  assert.equal(readMetaScopes({ ...testEnv, META_AD_ACCOUNT_ID_TEST: "123,bad_id" })["/test"].status, "invalid-scope");
+  const eleven = Array.from({ length: 11 }, (_, i) => String(100 + i)).join(",");
+  assert.equal(readMetaScopes({ ...testEnv, META_AD_ACCOUNT_ID_TEST: eleven })["/test"].status, "invalid-scope");
 });
 
 test("requests only scoped daily spend, paginates safely, and sums by week", async () => {
@@ -116,4 +131,76 @@ test("date bounds are inclusive and invalid ranges or scopes never make a reques
   assert.deepEqual(await load(testScope, { from: range.to, to: range.from }), { status: "invalid-range" });
   assert.deepEqual(await load({ status: "not-configured" }, range), { status: "not-configured" });
   assert.equal(calls.length, 0);
+});
+
+test("aggregates daily spend across multiple ad accounts for the same funnel", async () => {
+  const multiScope = readMetaScopes({
+    ...testEnv,
+    META_AD_ACCOUNT_ID_TEST: "123, 456",
+    META_AD_CAMPAIGN_IDS_TEST: "",
+    META_AD_ACCOUNT_DEDICATED_TEST: "true",
+  })["/test"];
+
+  const calls = [];
+  const load = createMetaInsightsLoader(async (url, options) => {
+    const parsed = new URL(url);
+    calls.push({ url: parsed, options });
+    if (!parsed.pathname.endsWith("/insights")) {
+      return Response.json(account);
+    }
+    if (parsed.pathname.includes("/act_123/insights")) {
+      return Response.json({
+        data: [
+          { date_start: "2026-11-29", spend: "50.00" },
+          { date_start: "2026-11-30", spend: "25.00" },
+        ],
+      });
+    }
+    if (parsed.pathname.includes("/act_456/insights")) {
+      return Response.json({
+        data: [
+          { date_start: "2026-11-29", spend: "30.00" },
+          { date_start: "2026-12-01", spend: "45.00" },
+        ],
+      });
+    }
+    return Response.json({ data: [] });
+  });
+
+  const report = await load(multiScope, range);
+  assert.equal(report.status, "ready");
+  assert.equal(report.currency, "USD");
+  assert.equal(report.timeZone, "America/New_York");
+  assert.equal(report.spend, 150);
+  assert.deepEqual(report.weeks, [
+    { from: "2026-11-30", to: "2026-12-01", partial: true, spend: 70 },
+    { from: "2026-11-29", to: "2026-11-29", partial: true, spend: 80 },
+  ]);
+});
+
+test("rejects accounts with mismatched currency or timezone across multiple accounts", async () => {
+  const multiScope = readMetaScopes({
+    ...testEnv,
+    META_AD_ACCOUNT_ID_TEST: "123, 456",
+    META_AD_CAMPAIGN_IDS_TEST: "",
+    META_AD_ACCOUNT_DEDICATED_TEST: "true",
+  })["/test"];
+
+  const loadCurrencyMismatch = createMetaInsightsLoader(async (url) => {
+    const parsed = new URL(url);
+    if (parsed.pathname.includes("/act_123")) {
+      return Response.json({ currency: "USD", timezone_name: "America/New_York" });
+    }
+    return Response.json({ currency: "EUR", timezone_name: "America/New_York" });
+  });
+  assert.deepEqual(await loadCurrencyMismatch(multiScope, range), { status: "unavailable" });
+
+  const loadTzMismatch = createMetaInsightsLoader(async (url) => {
+    const parsed = new URL(url);
+    if (parsed.pathname.includes("/act_123")) {
+      return Response.json({ currency: "USD", timezone_name: "America/New_York" });
+    }
+    return Response.json({ currency: "USD", timezone_name: "Europe/London" });
+  });
+  assert.deepEqual(await loadTzMismatch(multiScope, range), { status: "unavailable" });
 });
