@@ -1,6 +1,9 @@
 import { getTranslations } from "next-intl/server";
+import { MetaPurchase } from "@/components/MetaPurchase";
 import { requireMember } from "@/lib/auth/session";
 import { config } from "@/lib/config";
+import { majorAmount } from "@/lib/format";
+import { getPaidCheckout } from "@/lib/queries";
 import { continueFromReady } from "./actions";
 import styles from "../upsell/upsell.module.css";
 
@@ -12,10 +15,20 @@ type Props = { searchParams: Promise<{ report?: string; fbclid?: string }> };
 export default async function ReadyPage({ searchParams }: Props) {
   const { user } = await requireMember();
   const { report, fbclid } = await searchParams;
+  const paidReport = report ? getPaidCheckout(report, user.id, "report") : undefined;
+  const isPrepaid = paidReport?.cardFunding === "prepaid";
   const t = await getTranslations("ready");
 
   return (
     <div className={styles.appw}>
+      {paidReport && !isPrepaid && (
+        <MetaPurchase
+          value={majorAmount(paidReport.amountCents, paidReport.currency)}
+          currency={paidReport.currency.toUpperCase()}
+          eventId={paidReport.id}
+          contentName="Brain Booster Pack"
+        />
+      )}
       <div className={styles.appic}>
         <svg width="132" height="96" viewBox="0 0 132 96" aria-hidden="true">
           <defs>
