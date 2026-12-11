@@ -18,7 +18,7 @@ em{font-style:normal;background:var(--grad);-webkit-background-clip:text;backgro
 #app{max-width:520px;margin:0 auto;padding:0 16px 40px;min-height:100vh}
 .hd{position:sticky;top:0;z-index:5;background:rgba(247,249,253,.94);backdrop-filter:blur(8px);margin:0 -16px;padding:12px 16px}
 .hdi{display:flex;align-items:center;gap:12px}
-.logo{display:flex;gap:8px;align-items:center;font-weight:800;font-size:19px;letter-spacing:-.02em}
+.logo{display:flex;gap:8px;align-items:center;font-weight:800;font-size:19px;letter-spacing:-.02em;text-decoration:none;color:inherit}.x{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;border:0;background:var(--soft);flex:none;text-decoration:none;color:inherit}
 .logo b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .pbar{flex:1;height:7px;border-radius:9px;background:var(--line);overflow:hidden}.pbar i{display:block;height:100%;background:var(--grad);transition:width .4s}
 .cnt{font-weight:800;font-size:13.5px;color:var(--mut);white-space:nowrap}
@@ -143,6 +143,7 @@ loadContent().then(function(D){
 const U = D.ui, C = D.content;
 const app = document.getElementById('app');
 const LOGO = `<svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#315cff"/><stop offset="1" stop-color="#7c3dff"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#lg)"/><path d="M18 6l-8 11h6l-2 9 8-11h-6z" fill="#fff"/></svg>`;
+const BACK = `<a class="x" href="/tests" aria-label="Back to tests"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></a>`;
 const SEC = ['micro', 'subtle', 'text', 'situ', 'words'];
 const rnd = n => Math.random() * n | 0;
 const pick = a => a[rnd(a.length)];
@@ -156,7 +157,7 @@ document.addEventListener('visibilitychange', () => { paused = document.hidden; 
 const sleep = ms => new Promise((res, rej) => { const id = runId; let left = ms, last = performance.now();
   const tick = t => { if(id !== runId) return rej('cancel'); if(!paused) left -= t - last; last = t; left <= 0 ? res() : requestAnimationFrame(tick); };
   requestAnimationFrame(tick); });
-const header = i => `<header class="hd"><div class="hdi"><span class="cnt">${fill(U.partOf, {n:i + 1, t:SEC.length})}</span><div class="pbar"><i style="width:${i / SEC.length * 100}%"></i></div></div></header>`;
+const header = i => `<header class="hd"><div class="hdi">${BACK}<span class="cnt">${fill(U.partOf, {n:i + 1, t:SEC.length})}</span><div class="pbar"><i style="width:${i / SEC.length * 100}%"></i></div></div></header>`;
 const R = {faces:[], text:[], situ:[], words:[]}, X = {micro:[], smile:0, smileN:0};
 
 /* ---------- procedural animated face ---------- */
@@ -217,7 +218,7 @@ const dots = (n, t) => `<div class="qdots">${[...Array(t)].map((_, k) => `<b cla
 /* ---------- intro & flow ---------- */
 function intro(){
   runId++;
-  app.innerHTML = `<header class="hd"><div class="hdi"><div class="logo">${LOGO}<span>IQ<b>Brisk</b></span></div></div></header>
+  app.innerHTML = `<header class="hd"><div class="hdi">${BACK}<a class="logo" href="/tests">${LOGO}<span>IQ<b>Brisk</b></span></a></div></header>
   <section class="hero"><span class="tag">${U.tag}</span><h1>${U.title}</h1><p class="lead">${U.desc}</p>
   <div class="herofaces">${faceBox('h1')}${faceBox('h2')}${faceBox('h3')}</div>
   <div class="meta"><div><b>${SEC.length}</b><span>${U.parts}</span></div><div><b>${D.minutes}</b><span>${U.minutes}</span></div><div><b>4</b><span>${U.skills}</span></div></div>
@@ -354,13 +355,13 @@ function result(){
   const lvl = U.levels.find(l => idx >= l[0]), type = idx >= 85 ? U.types.master : idx < 35 ? U.types.low : U.types[best];
   const caught = X.micro.filter(m => m.ok), fastest = caught.length ? Math.min(...caught.map(m => m.d)) : null;
   const r = 64, cc = 2 * Math.PI * r;
-  app.innerHTML = `<header class="hd"><div class="hdi"><div class="logo">${LOGO}<span>IQ<b>Brisk</b></span></div></div></header>
+  app.innerHTML = `<header class="hd"><div class="hdi">${BACK}<a class="logo" href="/tests">${LOGO}<span>IQ<b>Brisk</b></span></a></div></header>
   <section class="res"><div class="resface">${faceBox()}</div><div class="rr sm"><svg width="120" height="120" viewBox="0 0 150 150"><circle cx="75" cy="75" r="${r}" fill="none" stroke="#e6edf8" stroke-width="12"/><circle id="arc" cx="75" cy="75" r="${r}" fill="none" stroke="url(#lg)" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 ${cc}" transform="rotate(-90 75 75)"/></svg><div><b id="num">0</b><span>/100</span></div></div>
   <span class="lvl">${lvl[1]}</span><div class="kick" style="margin-top:10px">${U.yourType}</div><h2 style="margin:0 0 6px">${type[0]}</h2><p style="margin:0;font-weight:600;color:#5e6b7d">${type[1]}</p></section>
   <div class="card"><h3>${U.profile}</h3>${keys.map(k => `<div class="dom"><div class="t">${U.domains[k]}<span>${Math.round(dom[k] * 100)}%</span></div><div class="trk"><i class="gr" style="width:${Math.max(3, dom[k] * 100)}%"></i></div></div>`).join('')}</div>
   <div class="card"><h3>${U.numbers}</h3><div class="stat">${U.stMicro}<b>${caught.length}/${X.micro.length}</b></div><div class="stat">${U.stFast}<b>${fastest ? fastest + ' ' + U.ms : '—'}</b></div><div class="stat">${U.stSmile}<b>${X.smile}/${X.smileN}</b></div><div class="stat">${U.stText}<b>${R.text.filter(x => x).length}/${R.text.length}</b></div><div class="stat">${U.stSitu}<b>${R.situ.filter(x => x).length}/${R.situ.length}</b></div></div>
   <div class="tip"><b>${U.blind}</b><p>${U.tips[weak]}</p></div>
-  <button class="btn ghost" id="again" style="margin-top:6px">${U.again}</button><p class="note">${U.disclaimer}</p>`;
+  <div style="display:flex;gap:10px;margin-top:10px"><button class="btn ghost" id="again" style="flex:1">${U.again}</button><a class="btn" href="/tests" style="flex:1;display:grid;place-items:center;text-decoration:none">← Tests</a></div><p class="note">${U.disclaimer}</p>`;
   const f = new Face(app.querySelector('.resface .fg'), SKIN[0]); f.to(P('happy'), 900).catch(() => {});
   app.querySelector('#arc').animate([{strokeDasharray:`0 ${cc}`}, {strokeDasharray:`${cc * idx / 100} ${cc}`}], {duration:1200, fill:'forwards', easing:'cubic-bezier(.3,.7,.3,1)'});
   app.querySelectorAll('.gr').forEach((b, k) => b.animate([{transform:'scaleX(0)'}, {transform:'none'}], {duration:800, delay:200 + k * 90, easing:'cubic-bezier(.3,.7,.3,1)', fill:'backwards'}));

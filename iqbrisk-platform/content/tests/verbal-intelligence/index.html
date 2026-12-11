@@ -18,7 +18,7 @@ em{font-style:normal;background:var(--grad);-webkit-background-clip:text;backgro
 #app{max-width:600px;margin:0 auto;padding:0 18px 110px;min-height:100vh}
 .hd{position:sticky;top:0;z-index:5;background:rgba(247,249,253,.94);backdrop-filter:blur(8px);margin:0 -18px;padding:12px 18px}
 .hdi{display:flex;align-items:center;gap:12px}
-.logo{display:flex;gap:8px;align-items:center;font-weight:800;font-size:19px;letter-spacing:-.02em}
+.logo{display:flex;gap:8px;align-items:center;font-weight:800;font-size:19px;letter-spacing:-.02em;text-decoration:none;color:inherit}.x{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;border:0;background:var(--soft);flex:none;text-decoration:none;color:inherit}
 .logo b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .pbar{flex:1;height:7px;border-radius:9px;background:var(--line);overflow:hidden}.pbar i{display:block;height:100%;background:var(--grad);transition:width .3s}
 .tm{font-weight:800;font-variant-numeric:tabular-nums;font-size:14px;color:var(--p);background:#e7eeff;border-radius:99px;padding:5px 10px;white-space:nowrap}
@@ -176,6 +176,7 @@ loadContent().then(function(T){
 const U = T.ui, Q = T.q;
 const app = document.getElementById('app');
 const LOGO = `<svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#315cff"/><stop offset="1" stop-color="#7c3dff"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#lg)"/><path d="M18 6l-8 11h6l-2 9 8-11h-6z" fill="#fff"/></svg>`;
+const BACK = `<a class="x" href="/tests" aria-label="Back to tests"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></a>`;
 const TOTAL = T.minutes * 60;
 let st = {}, rt = null, rapidT0 = 0, hiddenAt = 0;
 const fmt = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
@@ -197,7 +198,7 @@ document.addEventListener('visibilitychange', () => {
 });
 function intro(){
   clearInterval(st.timer); clearInterval(rt); st = {};
-  app.innerHTML = header(`<div class="logo">${LOGO}<span>IQ<b>Brisk</b></span></div>`) + `
+  app.innerHTML = header(`${BACK}<a class="logo" href="/tests">${LOGO}<span>IQ<b>Brisk</b></span></a>`) + `
   <section class="hero"><span class="tag">${U.tag}</span><h1>${U.title}</h1>
   <div class="story"><p>${U.story}</p></div>
   <div class="meta"><div><b>${Q.length}</b><span>${U.questions}</span></div><div><b>${T.minutes}</b><span>${U.minutes}</span></div><div><b>${Object.keys(U.domains).length}</b><span>${U.formats}</span></div></div>
@@ -269,7 +270,7 @@ function question(){
   if(q.type === 'rapid') body = `<div class="rapid" id="rp"><div class="rdone"><b>⚡ ${q.items.length} · ${q.secs}${U.sec}</b>${U.rapidReady}</div><button class="btn" id="rgo" style="margin-top:12px">${U.rapidGo}</button></div>`;
   if(q.type === 'hot') body = `<p class="miss" id="ms"></p>`;
   if(q.type === 'drag') body = `<div class="mock drag" id="dg"></div><div class="dstat"><span id="mv">${U.moves} 0/1</span><button class="link" id="dr" style="padding:0">${U.reset}</button></div>`;
-  app.innerHTML = header(`<span class="mut" style="font-weight:800;font-size:14px">${st.i + 1}/${Q.length}</span><div class="pbar"><i style="width:${st.i / Q.length * 100}%"></i></div><span class="tm${left <= 60 ? ' low' : ''}" id="tm">${fmt(left)}</span>`) + `
+  app.innerHTML = header(`${BACK}<span class="mut" style="font-weight:800;font-size:14px;flex:none">${st.i + 1}/${Q.length}</span><div class="pbar"><i style="width:${st.i / Q.length * 100}%"></i></div><span class="tm${left <= 60 ? ' low' : ''}" id="tm">${fmt(left)}</span>`) + `
   ${q.story ? `<p class="ctx">${q.story}</p>` : ''}
   <div class="qk">${U.domains[q.d]}</div><p class="qt">${q.q}</p>${q.vis ? `<div class="mock">${q.vis}</div>` : ''}${q.hint ? `<p class="hint2">${q.hint}</p>` : ''}${body}
   <div class="foot"><div class="in"><button class="link" id="sk">${U.skip}</button><button class="btn" id="nx" disabled style="opacity:.4">${st.i === Q.length - 1 ? U.finish : U.next}</button></div></div>`;
@@ -318,7 +319,7 @@ function result(timeout){
   const doms = Object.keys(U.domains).map(d => { const qs = Q.filter(q => q.d === d), s = qs.reduce((m, q) => m + frac(q, st.ans[Q.indexOf(q)]), 0); return {d, s, n:qs.length, r:s / qs.length}; });
   const best = doms.slice().sort((a, b) => b.r - a.r)[0], weak = doms.slice().sort((a, b) => a.r - b.r)[0];
   const P = score >= 85 ? U.personas.master : score < 40 ? U.personas.trusting : U.personas[best.d];
-  app.innerHTML = header(`<div class="logo">${LOGO}<span>IQ<b>Brisk</b></span></div>`) + `
+  app.innerHTML = header(`${BACK}<a class="logo" href="/tests">${LOGO}<span>IQ<b>Brisk</b></span></a>`) + `
   ${timeout ? `<p class="box" style="margin-top:14px">${U.timeout}</p>` : ''}
   <section class="persona"><div class="pk">${U.yourType}</div><h2>${P[0]}</h2><p>${P[1]}</p><p class="bs"><b>${U.blind}:</b> ${U.tips[weak.d]}</p></section>
   <section class="score"><div class="qk" style="margin:0">${U.yourScore}</div><div class="big"><em>${score}</em><span style="font-size:28px;color:#7a8797">/100</span></div>
@@ -327,7 +328,7 @@ function result(timeout){
   <div class="card"><h2>${U.profile}</h2>${doms.map(x => `<div class="dbar"><div class="h">${U.domains[x.d]}<span>${Math.round(x.r * 100)}%</span></div><div class="t"><i style="width:${Math.max(4, x.r * 100)}%"></i></div></div>`).join('')}</div>
   <div class="card"><details><summary>${U.review} ↓</summary>${Q.map((q, k) => { const f = frac(q, st.ans[k]), sk = st.ans[k] === null; return `<div class="rv"><div class="h"><span class="d${f > 0 && f < 1 ? ' part' : ''}" style="background:${f === 1 ? '#13b8a6' : sk ? '#b7c0ce' : '#E5484D'}">${k + 1}</span><span>${q.q.replace(/<[^>]+>/g, '')}</span></div><p><b>${U.answer}: ${answerText(q)}</b>${sk ? ' · ' + U.skipped : f > 0 && f < 1 ? ' · ' + U.partial.replace('{p}', Math.round(f * 100)) : ''}<br>${q.why}</p></div>`; }).join('')}</details></div>
   <p class="note">${U.disclaimer}</p>
-  <div class="foot"><div class="in one"><button class="btn" id="again">${U.again}</button></div></div>`;
+  <div class="foot"><div class="in"><button class="btn ghost" id="again" style="padding:0 18px">${U.again}</button><a class="btn" href="/tests" style="display:grid;place-items:center;text-decoration:none">← Tests</a></div></div>`;
   app.querySelector('#again').onclick = intro;
   window.scrollTo(0, 0);
 }

@@ -102,7 +102,7 @@ function home(){
   const L = C.lessons, n = L.filter(l => st.done[l.id]).length;
   const nextI = L.findIndex(l => !st.done[l.id]);
   const mins = L.reduce((a, l) => a + l.min, 0);
-  app.innerHTML = `<header class="hd"><div class="hdi"><a class="logo" href="#/">${LOGO}<span>IQ<b>Brisk</b></span></a></div></header>
+  app.innerHTML = `<header class="hd"><div class="hdi"><a class="x" href="/courses" aria-label="Back to courses"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#17142B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></a><a class="logo" href="/courses">${LOGO}<span>IQ<b>Brisk</b></span></a></div></header>
   <section class="hero"><span class="tag">${U.course}</span><h1>${C.title}</h1><p>${C.sub}</p><img src="brain.jpg" alt="">
     <div class="meta"><span>${ICON.book}${fill(U.nLessons,{n:L.length})}</span><span>${ICON.clock}${fill(U.minutes,{n:mins})}</span><span>${ICON.bolt}${U.level}</span></div>
     <div class="prog"><div class="pb"><i style="width:${n / L.length * 100}%"></i></div><b>${fill(U.progress,{n, t:L.length})}</b></div>
