@@ -1,0 +1,192 @@
+{
+  "ui": {
+    "tag": "Visuellt minne · 10 minuter",
+    "title": "Hur bra är ditt <em>visuella minne</em>?",
+    "desc": "Animerade scener, blinkande mönster, rörliga objekt och dolda förändringar. Sex korta utmaningar visar hur mycket dina ögon verkligen minns och vilken typ av visuellt minne som är din starkaste.",
+    "parts": "delar",
+    "minutes": "minuter",
+    "skills": "färdigheter",
+    "start": "Starta testet",
+    "go": "Starta",
+    "partOf": "Del {n} av {t}",
+    "rules": [
+      "Varje del börjar med en kort demo av vad du ska göra.",
+      "Titta noga: de flesta saker visas bara en gång.",
+      "Mönstren blir längre när du lyckas.",
+      "Allt pausas om du lämnar appen."
+    ],
+    "disclaimer": "Dina resultat är ett träningsmått baserat på klassiska minnesuppgifter som Corsi-block, mönsteråterkallning, förändringsdetektering och objektspårning. De är inte en klinisk eller standardiserad bedömning.",
+    "sec": {
+      "corsi": {
+        "name": "Sekvensminne",
+        "title": "Upprepa sekvensen",
+        "instr": "Blocken tänds ett i taget. Tryck sedan på dem i samma ordning. Varje lyckat försök ger ett block till."
+      },
+      "scene1": {
+        "name": "Scenminne",
+        "title": "En dag i parken",
+        "instr": "Titta på en kort animerad scen i cirka 10 sekunder. Svara sedan på frågor om vad du såg.",
+        "qKite": "Vilken färg hade draken?",
+        "qBirds": "Hur många fåglar flög över himlen?",
+        "qBike": "Åt vilket håll cyklade cyklisten?",
+        "qDog": "Vad jagade hunden?",
+        "things": [
+          {
+            "k": "ball",
+            "name": "En boll"
+          },
+          {
+            "k": "frisbee",
+            "name": "En frisbee"
+          },
+          {
+            "k": "stick",
+            "name": "En pinne"
+          },
+          {
+            "k": "bone",
+            "name": "Ett ben"
+          }
+        ]
+      },
+      "matrix": {
+        "name": "Mönsterminne",
+        "title": "Kom ihåg mönstret",
+        "instr": "Vissa rutor vänder på sig en kort stund. Kom ihåg var de befann sig och tryck sedan på samma rutor. Mönstret växer allt eftersom."
+      },
+      "change": {
+        "name": "Förändringsdetektering",
+        "title": "Vad har förändrats?",
+        "instr": "Titta på hyllorna. Efter ett snabbt blink kommer en sak att vara annorlunda: en ny färg, ett objekt som försvunnit eller ett helt nytt. Tryck där förändringen skedde.",
+        "miss": {
+          "color": "Missat: ett objekt bytte färg här.",
+          "gone": "Missat: ett objekt försvann härifrån.",
+          "new": "Missat: ett nytt objekt dök upp här."
+        }
+      },
+      "mot": {
+        "name": "Rörelsespårning",
+        "title": "Följ bollarna",
+        "instr": "Några bollar tänds. Sedan ser alla likadana ut och börjar röra på sig. Håll koll på dem och hitta dem när de stannar."
+      },
+      "scene2": {
+        "name": "Scenminne",
+        "title": "En regnig kväll",
+        "instr": "En animerad scen till, den här gången i staden på natten. Kom ihåg så mycket du kan.",
+        "qTram": "Vilket nummer fanns på spårvagnen?",
+        "qWin": "Hur många fönster tändes?",
+        "qUmb": "Vilken färg hade paraplyet?",
+        "qClock": "Vilken tid visade gatuklockan?"
+      }
+    },
+    "watch": "Titta",
+    "yourTurn": "Din tur",
+    "level": "Längd {n}",
+    "correct": "Rätt!",
+    "wrong": "Inte riktigt",
+    "cells": "{n} plattor",
+    "tapCells": "Tryck på {n} plattor",
+    "gotOf": "{n} av {t} rätt",
+    "remember": "Kom ihåg",
+    "tapChanged": "Tryck på det som ändrats",
+    "trackThese": "Kom ihåg dessa {n}",
+    "follow": "Följ dem",
+    "findThese": "Hitta de {n} bollarna",
+    "sceneHint": "Frågorna kommer efter scenen",
+    "colors": [
+      {
+        "k": "red",
+        "hex": "#E5484D",
+        "name": "Röd"
+      },
+      {
+        "k": "blue",
+        "hex": "#3E63DD",
+        "name": "Blå"
+      },
+      {
+        "k": "yellow",
+        "hex": "#F2C230",
+        "name": "Gul"
+      },
+      {
+        "k": "green",
+        "hex": "#17A85A",
+        "name": "Grön"
+      }
+    ],
+    "left": "← Vänster",
+    "right": "Höger →",
+    "levels": [
+      [
+        92,
+        "Som en kamera"
+      ],
+      [
+        80,
+        "Enastående"
+      ],
+      [
+        62,
+        "Stark"
+      ],
+      [
+        42,
+        "Typisk"
+      ],
+      [
+        0,
+        "Under uppbyggnad"
+      ]
+    ],
+    "types": {
+      "master": [
+        "Kameraminnet",
+        "Mönster, scener, sekvenser och rörliga objekt: ditt visuella minne behåller nästan allting."
+      ],
+      "low": [
+        "Helhetsmänniskan",
+        "Du tar till dig helheten snarare än detaljerna. Korta dagliga minnesspel skärper snabbt ditt visuella minne."
+      ],
+      "sequence": [
+        "Sekvensmästaren",
+        "Du minns ordningen på saker: steg, rutter och sekvenser fastnar hos dig."
+      ],
+      "pattern": [
+        "Mönsterbevararen",
+        "Du håller layouter och mönster i huvudet med lätthet, som ett foto av var allting var."
+      ],
+      "detail": [
+        "Detaljfångaren",
+        "Du upptäcker och minns detaljer som andra missar: färger, siffror och små förändringar."
+      ],
+      "tracking": [
+        "Rörelsespåraren",
+        "Du följer rörliga saker väl och håller koll på flera objekt samtidigt."
+      ]
+    },
+    "yourType": "Din visuella minnestyp",
+    "profile": "Din profil",
+    "domains": {
+      "sequence": "Sekvensminne",
+      "pattern": "Mönsterminne",
+      "detail": "Detaljer & förändringar",
+      "tracking": "Rörelsespårning"
+    },
+    "numbers": "Dina siffror",
+    "stCorsi": "Längsta upprepade sekvens",
+    "stMatrix": "Störst ihågkommet mönster",
+    "stScenes": "Rätta scenefrågor",
+    "stChange": "Upptäckta förändringar",
+    "stMot": "Korrekt följda bollar",
+    "blind": "Din blinda fläck",
+    "tips": {
+      "sequence": "när du behöver komma ihåg en ordning, säg den i en rytm eller gör om den till en kort berättelse.",
+      "pattern": "gruppera rutor i former, som en linje, ett hörn eller en bokstav, i stället för att komma ihåg dem en i taget.",
+      "detail": "skanna en scen med flit: färger först, sedan siffror, sedan allt som rör sig. Att namnge detaljer hjälper dem att fastna.",
+      "tracking": "håll blicken på mitten mellan målen och följ gruppen som en enda form."
+    },
+    "again": "Gör testet igen"
+  },
+  "minutes": 10
+}

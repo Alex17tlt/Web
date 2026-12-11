@@ -7,6 +7,11 @@ import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 const TARGET_LOCALES = {
+  es: { name: "Spanish", bcp47: "es-ES" },
+  fr: { name: "French", bcp47: "fr-FR" },
+  de: { name: "German", bcp47: "de-DE" },
+  it: { name: "Italian", bcp47: "it-IT" },
+  ja: { name: "Japanese", bcp47: "ja-JP" },
   pt: { name: "Portuguese (European)", bcp47: "pt-PT" },
   pl: { name: "Polish", bcp47: "pl-PL" },
   tr: { name: "Turkish", bcp47: "tr-TR" },
@@ -28,6 +33,8 @@ const TARGET_LOCALES = {
 
 const args = process.argv.slice(2);
 const force = args.includes("--force");
+const dryRun = args.includes("--dry-run");
+const newContent = args.includes("--new-content");
 const onlyArg = args.find((a) => a.startsWith("--locales="));
 const selectedLocales = onlyArg
   ? onlyArg.slice("--locales=".length).split(",").map((s) => s.trim()).filter(Boolean)
@@ -38,11 +45,11 @@ for (const loc of selectedLocales) {
 }
 
 const OPENROUTER_KEY = process.env.OPENROUTER_API_KEY;
-if (!OPENROUTER_KEY) {
+if (!OPENROUTER_KEY && !dryRun) {
   console.error("Error: Set OPENROUTER_API_KEY in your environment first.");
   process.exit(1);
 }
-const MODEL = process.env.MODEL || "google/gemini-3.1-flash-lite";
+const MODEL = process.env.MODEL || "z-ai/glm-5.3-flash";
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -187,6 +194,23 @@ function shouldSkipGeneric(_p, val) {
   return false;
 }
 
+function shouldSkipMemberTest(p, val) {
+  if (shouldSkipGeneric(p, val)) return true;
+  if (/\.(type|k|hex|id|d)$/.test(p)) return true;
+  if (/^q\[\d+\]\.items\[\d+\]\.t$/.test(p)) return true;
+  if (/^#[0-9A-Fa-f]{3,8}$/.test(String(val).trim())) return true;
+  if (/gradient\(/.test(val)) return true;
+  return false;
+}
+
+function shouldSkipIndependent(p, val) {
+  if (shouldSkipCourse(p, val)) return true;
+  if (/\.(type|k|hex|id|topic|c|bg)$/.test(p)) return true;
+  if (/^#[0-9A-Fa-f]{3,8}$/.test(String(val).trim())) return true;
+  if (/gradient\(/.test(val)) return true;
+  return false;
+}
+
 function collectStrings(obj, skipFn, prefix = "", list = []) {
   if (typeof obj === "string") {
     if (!skipFn(prefix, obj)) list.push({ path: prefix, text: obj });
@@ -247,6 +271,9 @@ async function translateEntries(entries, langCode, meta, contextNote = "") {
       const idx = cursor++;
       const chunk = chunks[idx];
       const payload = { items: Object.fromEntries(chunk.map((e, i) => [String(i), e.text])) };
+      const started = Date.now();
+      const tick = () => new Date().toLocaleTimeString("en-GB", { hour12: false });
+      console.log(`    ${tick()}  chunk ${idx + 1}/${chunks.length}  requesting ${chunk.length} strings`);
       const res = await callJsonLLM(systemPrompt, payload);
       const outItems = res?.items || {};
 
@@ -258,24 +285,32 @@ async function translateEntries(entries, langCode, meta, contextNote = "") {
         else resultByPath[entry.path] = fixEdgeWhitespace(entry.text, candidate);
       });
 
-      if (failed.length > 0) {
+      const took = ((Date.now() - started) / 1000).toFixed(1);
+      console.log(`    ${tick()}  chunk ${idx + 1}/${chunks.length}  received${failed.length ? `, ${failed.length} to repair` : ""}  ${took}s`);
+      let pending = failed;
+      for (let attempt = 1; pending.length > 0 && attempt <= 4; attempt++) {
+        console.log(`    ${tick()}  chunk ${idx + 1}/${chunks.length}  repair ${attempt}/4 for ${pending.length} strings`);
         const repairPrompt =
           systemPrompt +
-          "\nCRITICAL FIX: Your previous attempt had placeholder or HTML tag mismatches. Match every {placeholder}, ${var}, and HTML tag (<...>) from the English string character-for-character!";
+          "\nCRITICAL FIX: Your previous attempt had placeholder or HTML tag mismatches. Match every {placeholder}, ${var}, and HTML tag (<...>) from the English string character-for-character, in the same order. Do not drop <b> or </b>.";
         const repairPayload = {
-          items: Object.fromEntries(failed.map((f) => [String(f.i), f.entry.text])),
+          items: Object.fromEntries(pending.map((f) => [String(f.i), f.entry.text])),
         };
         const repaired = (await callJsonLLM(repairPrompt, repairPayload))?.items || {};
-        for (const f of failed) {
+        const still = [];
+        for (const f of pending) {
           const cand2 = repaired[String(f.i)];
           const err2 = validatePair(f.entry.text, cand2);
-          if (err2) {
-            throw new Error(
-              `Validation failed after retry on [${langCode}] ${f.entry.path}: ${err2}\n  EN: ${f.entry.text}\n  OUT: ${cand2}`,
-            );
-          }
-          resultByPath[f.entry.path] = fixEdgeWhitespace(f.entry.text, cand2);
+          if (err2) still.push({ ...f, err: err2, candidate: cand2 });
+          else resultByPath[f.entry.path] = fixEdgeWhitespace(f.entry.text, cand2);
         }
+        pending = still;
+      }
+      if (pending.length > 0) {
+        const f = pending[0];
+        throw new Error(
+          `Validation failed after retry on [${langCode}] ${f.entry.path}: ${f.err}\n  EN: ${f.entry.text}\n  OUT: ${f.candidate}`,
+        );
       }
     }
   }
@@ -323,12 +358,16 @@ async function translateJsonFile(relEn, relOut, langCode, meta, mode = "generic"
     return;
   }
   const src = JSON.parse(fs.readFileSync(path.join(root, relEn), "utf8"));
-  const skipFn = mode === "quiz" ? shouldSkipQuiz : shouldSkipGeneric;
+  const skipFn = mode === "quiz" ? shouldSkipQuiz : mode === "member-test" ? shouldSkipMemberTest : shouldSkipGeneric;
   const entries = collectStrings(src, skipFn);
   const note =
     mode === "quiz"
       ? `Note: In questions.q10.options, a..e are space objects and f ("Submarine") is the odd one out. In questions.q23, overtaking 3rd place puts you in 3rd place (option c). In questions.q33.options, keep all 6 options as distinct single concrete nouns, with option d translating "Station".`
-      : "";
+      : mode === "member-test"
+        ? `Note: These are scored member tests. Translate each option on its own and leave the correct option in the same position. In the verbal test, leave the English words being judged in English, including words inside HTML such as CANDID.`
+        : "";
+  const chunks = Math.max(1, Math.ceil(entries.length / 45));
+  console.log(`    ${entries.length} strings, ${chunks} chunk${chunks === 1 ? "" : "s"} of up to 45, 3 at a time`);
   const map = await translateEntries(entries, langCode, meta, note);
   const out = applyTranslations(structuredClone(src), map);
 
@@ -348,7 +387,7 @@ async function translateJsonFile(relEn, relOut, langCode, meta, mode = "generic"
   console.log(`  [wrote] ${relOut} (${entries.length} strings)`);
 }
 
-async function translateCourseFile(relEn, relOut, langCode, meta, isSharpMind = false) {
+async function translateCourseFile(relEn, relOut, langCode, meta, isSharpMind = false, skipFn = shouldSkipCourse, extraNote) {
   const outPath = path.join(root, relOut);
   if (!force && fs.existsSync(outPath)) {
     console.log(`  [skip] ${relOut}`);
@@ -359,11 +398,13 @@ async function translateCourseFile(relEn, relOut, langCode, meta, isSharpMind = 
   vm.runInNewContext(code, sandbox);
   const src = sandbox.window.COURSE;
 
-  const entries = collectStrings(src, shouldSkipCourse);
-  const note = isSharpMind
+  const entries = collectStrings(src, skipFn);
+  const note = extraNote || (isSharpMind
     ? `Note: In ui.colors, "name" is ALL-CAPS colour word displayed in the Stroop test and "btn" is Title-Case button label. In wordpick exercises (words & decoys), keep all 10 words and 10 decoys as distinct concrete everyday nouns. For Latin alphabet sequences A,C,E,G and Z,X,V,T, clarify "in the Latin alphabet" in why/intro if ${meta.name} uses a non-Latin script.`
-    : `Note: Keep Big Five scales.*.short labels very short (max 8-10 chars) so they fit around the radar SVG.`;
+    : `Note: Keep Big Five scales.*.short labels very short (max 8-10 chars) so they fit around the radar SVG.`);
 
+  const chunks = Math.max(1, Math.ceil(entries.length / 45));
+  console.log(`    ${entries.length} strings, ${chunks} chunk${chunks === 1 ? "" : "s"} of up to 45, 3 at a time`);
   const map = await translateEntries(entries, langCode, meta, note);
   const out = applyTranslations(structuredClone(src), map);
   out.lang = langCode;
@@ -377,6 +418,56 @@ async function translateCourseFile(relEn, relOut, langCode, meta, isSharpMind = 
   console.log(`  [wrote] ${relOut} (${entries.length} strings)`);
 }
 
+function walkStrings(obj, prefix, list) {
+  if (typeof obj === "string") list.push(prefix);
+  else if (Array.isArray(obj)) obj.forEach((v, i) => walkStrings(v, `${prefix}[${i}]`, list));
+  else if (obj && typeof obj === "object") {
+    for (const k of Object.keys(obj)) walkStrings(obj[k], prefix ? `${prefix}.${k}` : k, list);
+  }
+  return list;
+}
+
+function setDot(obj, dotPath, value) {
+  const parts = dotPath.split(".");
+  let cur = obj;
+  for (let i = 0; i < parts.length - 1; i++) {
+    if (!cur[parts[i]] || typeof cur[parts[i]] !== "object") cur[parts[i]] = {};
+    cur = cur[parts[i]];
+  }
+  cur[parts[parts.length - 1]] = value;
+}
+
+/** Fill catalog keys added to en.json without retranslating an existing locale file. */
+async function translateMissingJson(relEn, relOut, langCode, meta) {
+  const outPath = path.join(root, relOut);
+  const src = JSON.parse(fs.readFileSync(path.join(root, relEn), "utf8"));
+  const dest = JSON.parse(fs.readFileSync(outPath, "utf8"));
+  const present = new Set(walkStrings(dest, "", []));
+  const catalogPrefixes = [
+    "courses.independentMind.",
+    "tests.verbalIntelligence.",
+    "tests.visualMemory.",
+    "tests.focusConcentration.",
+    "tests.emotionalIntelligence.",
+  ];
+  const missing = collectStrings(src, shouldSkipGeneric).filter(
+    (entry) => !present.has(entry.path) && catalogPrefixes.some((prefix) => entry.path.startsWith(prefix)),
+  );
+  if (!missing.length) {
+    console.log(`  [library up to date] ${relOut}`);
+    return;
+  }
+  const map = await translateEntries(
+    missing,
+    langCode,
+    meta,
+    "Note: These are short catalog card titles and descriptions.",
+  );
+  for (const entry of missing) setDot(dest, entry.path, map[entry.path]);
+  fs.writeFileSync(outPath, JSON.stringify(dest, null, 2) + "\n", "utf8");
+  console.log(`  [merged] ${relOut} (+${missing.length})`);
+}
+
 const MESSAGE_DIRS = [
   "messages",
   "messages/account",
@@ -388,7 +479,111 @@ const MESSAGE_DIRS = [
   "messages/report",
 ];
 
+const NEW_TESTS = ["verbal-intelligence", "visual-memory", "focus-concentration", "emotional-intelligence"];
+const CARD_PATHS = [
+  "courses.independentMind.name",
+  "courses.independentMind.description",
+  "tests.verbalIntelligence.name",
+  "tests.verbalIntelligence.description",
+  "tests.visualMemory.name",
+  "tests.visualMemory.description",
+  "tests.focusConcentration.name",
+  "tests.focusConcentration.description",
+  "tests.emotionalIntelligence.name",
+  "tests.emotionalIntelligence.description",
+];
+
+function cardsMissing(lang) {
+  const file = path.join(root, `messages/library/${lang}.json`);
+  if (!fs.existsSync(file)) return CARD_PATHS.length;
+  const present = new Set(walkStrings(JSON.parse(fs.readFileSync(file, "utf8")), "", []));
+  return CARD_PATHS.filter((p) => !present.has(p)).length;
+}
+
+function fmtDuration(ms) {
+  const s = Math.max(0, Math.round(ms / 1000));
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  if (m >= 60) return `${Math.floor(m / 60)}h ${m % 60}m`;
+  return m ? `${m}m ${String(r).padStart(2, "0")}s` : `${r}s`;
+}
+
+async function translateNewContent() {
+  const rows = selectedLocales.map((lang) => {
+    const tests = Object.fromEntries(NEW_TESTS.map((slug) => [
+      slug,
+      !force && fs.existsSync(path.join(root, `content/tests/${slug}/i18n/${lang}.json`)),
+    ]));
+    const course = !force && fs.existsSync(path.join(root, `content/courses/independent-mind/independent-${lang}.js`));
+    const cards = !force && cardsMissing(lang) === 0;
+    return { lang, tests, course, cards };
+  });
+
+  console.log(`New content translation`);
+  console.log(`Model: ${MODEL}`);
+  console.log(`Locales (${selectedLocales.length}): ${selectedLocales.join(", ")}`);
+  if (force) console.log(`--force is on: test and course files that already exist will be translated again.`);
+  console.log(`\nAlready finished files are skipped. Ctrl+C is safe; run the same command again to continue.\n`);
+  const col = (value) => String(value).padEnd(8);
+  console.log(`${col("locale")} ${col("verbal")} ${col("visual")} ${col("focus")} ${col("emotion")} ${col("course")} ${col("cards")}`);
+  for (const row of rows) {
+    const mark = (done) => col(done ? "ok" : "todo");
+    console.log(
+      `${col(row.lang)} ${mark(row.tests["verbal-intelligence"])} ${mark(row.tests["visual-memory"])} ${mark(row.tests["focus-concentration"])} ${mark(row.tests["emotional-intelligence"])} ${mark(row.course)} ${mark(row.cards)}`,
+    );
+  }
+
+  const jobs = [];
+  for (const row of rows) {
+    for (const slug of NEW_TESTS) {
+      if (!row.tests[slug]) jobs.push({ lang: row.lang, label: slug, kind: "test", slug });
+    }
+    if (!row.course) jobs.push({ lang: row.lang, label: "independent-mind", kind: "course" });
+    if (!row.cards) jobs.push({ lang: row.lang, label: "library cards", kind: "cards" });
+  }
+
+  const doneLocales = rows.filter((row) => NEW_TESTS.every((slug) => row.tests[slug]) && row.course && row.cards).length;
+  console.log(`\n${doneLocales}/${rows.length} locales already complete. ${jobs.length} files left.`);
+  if (!jobs.length) {
+    console.log("Nothing to translate. Run: node scripts/check-locales.mjs");
+    return;
+  }
+  if (dryRun) {
+    console.log("Dry run only. Nothing was sent to OpenRouter.");
+    return;
+  }
+
+  console.log("The course file is the slow one (about 900 strings). Each chunk line means a request is in flight.\n");
+  const started = Date.now();
+  for (let i = 0; i < jobs.length; i++) {
+    const job = jobs[i];
+    const meta = TARGET_LOCALES[job.lang];
+    console.log(`\n[${i + 1}/${jobs.length}] ${job.lang}  ${meta.name}  ${job.label}  |  ${jobs.length - i - 1} after this  |  elapsed ${fmtDuration(Date.now() - started)}`);
+    if (job.kind === "test") {
+      await translateJsonFile(`content/tests/${job.slug}/i18n/en.json`, `content/tests/${job.slug}/i18n/${job.lang}.json`, job.lang, meta, "member-test");
+    } else if (job.kind === "course") {
+      await translateCourseFile(
+        "content/courses/independent-mind/independent-en.js",
+        `content/courses/independent-mind/independent-${job.lang}.js`,
+        job.lang,
+        meta,
+        false,
+        shouldSkipIndependent,
+        "Note: Keep answer positions and step types. Translate the situations, questions and explanations. Keep placeholder tokens such as {n}, {o} and {name}.",
+      );
+    } else {
+      await translateMissingJson("messages/library/en.json", `messages/library/${job.lang}.json`, job.lang, meta);
+    }
+  }
+
+  console.log(`\nDone in ${fmtDuration(Date.now() - started)}. Run: node scripts/check-locales.mjs`);
+}
+
 (async function main() {
+  if (newContent) {
+    await translateNewContent();
+    return;
+  }
   console.log(`Using provider=openrouter, model=${MODEL}`);
   console.log(`Locales (${selectedLocales.length}): ${selectedLocales.join(", ")}\n`);
 
@@ -404,6 +599,19 @@ const MESSAGE_DIRS = [
     await translateJsonFile("content/tests/spatial-thinking/i18n/en.json", `content/tests/spatial-thinking/i18n/${lang}.json`, lang, meta, "test");
     await translateCourseFile("content/courses/sharp-mind/content-en.js", `content/courses/sharp-mind/content-${lang}.js`, lang, meta, true);
     await translateCourseFile("content/courses/beyond-iq/portrait-en.js", `content/courses/beyond-iq/portrait-${lang}.js`, lang, meta, false);
+    for (const slug of ["verbal-intelligence", "visual-memory", "focus-concentration", "emotional-intelligence"]) {
+      await translateJsonFile(`content/tests/${slug}/i18n/en.json`, `content/tests/${slug}/i18n/${lang}.json`, lang, meta, "member-test");
+    }
+    await translateCourseFile(
+      "content/courses/independent-mind/independent-en.js",
+      `content/courses/independent-mind/independent-${lang}.js`,
+      lang,
+      meta,
+      false,
+      shouldSkipIndependent,
+      "Note: Keep answer positions and step types. Translate the situations, questions and explanations. Keep placeholder tokens such as {n}, {o} and {name}.",
+    );
+    await translateMissingJson("messages/library/en.json", `messages/library/${lang}.json`, lang, meta);
   }
 
   console.log("\nDone! Run: node scripts/check-locales.mjs");

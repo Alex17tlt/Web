@@ -1,0 +1,425 @@
+{
+  "ui": {
+    "tag": "Sözel zeka · 14 dakika",
+    "title": "Sözel <em>zeka</em> testi",
+    "story": "Kelime bilgisi, analojiler, şaşırtmalı cümleler ve gizli anlamlar içeren kısa metinler. İngilizceye ne kadar hakim olduğunu ve en güçlü sözel becerinin hangisi olduğunu keşfet.",
+    "questions": "görev",
+    "minutes": "dakika",
+    "formats": "beceri",
+    "start": "Teste başla",
+    "rules": [
+      "Bazı görevlerin birden fazla doğru cevabı olabilir: hepsini seç.",
+      "1. görev 16 saniyelik bir hız turudur.",
+      "Bir görevi atlayabilirsin ancak geri dönemezsin.",
+      "Uygulamadan çıkarsan süre durur."
+    ],
+    "disclaimer": "Puanın, kazandığın puanların oranını gösterir; zor görevler daha fazla puan kazandırır ve birden fazla cevabı olan görevlerde kısmi puan verilir. Bu, İngilizce konuşanlar için bir eğitim ölçümüdür, standart bir değerlendirme değildir.",
+    "domains": {
+      "vocab": "Kelime bilgisi",
+      "relations": "Kelime ilişkileri",
+      "precision": "Dil hassasiyeti",
+      "comprehension": "Okuma ve çıkarım"
+    },
+    "tips": {
+      "vocab": "her gün alışık olduğun konuların dışında biraz oku ve her seferinde bilmediğin bir kelimeye bak.",
+      "relations": "bir analoji veya liste ile karşılaştığında, seçeneklere bakmadan önce aradaki bağlantıyı (\"-de yaşar\", \"ölçer\", \"bir türüdür\") tam olarak belirle.",
+      "precision": "cümleleri iki kez oku: birincisinde anlam için, ikincisinde their/there, affect/effect gibi küçük kelimeler ve \"despite\" gibi sinyal kelimeleri için.",
+      "comprehension": "metnin gerçekte ne söylediğini sor ve bunu muhtemel görünenlerden veya zaten inandıklarından ayır."
+    },
+    "personas": {
+      "master": [
+        "Kelime Ustası",
+        "Kelimeleri hassasiyetle kullanıyorsun: zengin kelime dağarcığı, keskin bir okuma yeteneği ve dilin nasıl işlediğine dair bir his."
+      ],
+      "trusting": [
+        "Kelime Kaşifi",
+        "Çoğunlukla günlük dile güveniyorsun. Daha geniş kapsamlı okumak ve kelime seçimine dikkat etmek sözel becerilerini hızla geliştirecektir."
+      ],
+      "vocab": [
+        "Yürüyen Sözlük",
+        "Kelime dağarcığın en güçlü yanın: kesin ve daha az yaygın kelimeleri biliyor ve onları iyi kullanıyorsun."
+      ],
+      "relations": [
+        "Kelime Bağlayıcı",
+        "Kelimelerin birbiriyle nasıl ilişkili olduğunu çabucak görüyorsun: analojiler, kategoriler ve tek olanı bulma senin için doğal bir süreç."
+      ],
+      "precision": [
+        "Keskin Editör",
+        "Başkalarının gözden kaçırdıklarını fark ediyorsun: yanlış kelimeler, bozuk mantık ve bir cümleye tam uyan o kelime."
+      ],
+      "comprehension": [
+        "Derin Okur",
+        "Satır aralarını okuyorsun: ton, çıkarım ve bir metnin gerçekte ne söylediği, ne eksik ne fazla."
+      ]
+    },
+    "yourType": "Sözel tipin",
+    "blind": "Kör nokta",
+    "clues": "Tamamen doğru",
+    "skip": "Atla",
+    "next": "İleri",
+    "finish": "Bitir",
+    "timeout": "Süre doldu. İşte geldiğin nokta.",
+    "reset": "Sıralamayı sıfırla",
+    "missHint": "Belirli bir kelimeye dokun",
+    "fact": "Gerçek kelime",
+    "opinion": "Kelime değil",
+    "sec": " sn",
+    "rapidReady": "Olabildiğince hızlı karar ver. Dokunduğunda süre başlar.",
+    "rapidGo": "Turu başlat",
+    "rapidGood": "Harika iş!",
+    "rapidBad": "Hızlandıkça zorlaştı. Cevaplar için incelemeye bak.",
+    "yourScore": "Sözel zeka puanın",
+    "time": "Süre",
+    "strongest": "En güçlü becerin",
+    "profile": "Profilin",
+    "review": "Cevaplarını incele",
+    "answer": "Cevap",
+    "skipped": "atlandı",
+    "partial": "kısmen doğru ({p}%)",
+    "again": "Testi tekrar çöz"
+  },
+  "q": [
+    {
+      "type": "rapid",
+      "d": "vocab",
+      "w": 1,
+      "secs": 16,
+      "need": 7,
+      "q": "Yıldırım turu: bu <b>gerçek bir İngilizce kelime</b> mi? Hedef: 16 saniyede en az 8'de 7.",
+      "items": [
+        {
+          "t": "luminous",
+          "f": 1
+        },
+        {
+          "t": "glimmerous",
+          "f": 0
+        },
+        {
+          "t": "candid",
+          "f": 1
+        },
+        {
+          "t": "plausitive",
+          "f": 0
+        },
+        {
+          "t": "gregarious",
+          "f": 1
+        },
+        {
+          "t": "fendulous",
+          "f": 0
+        },
+        {
+          "t": "meticulous",
+          "f": 1
+        },
+        {
+          "t": "brontile",
+          "f": 0
+        }
+      ],
+      "why": "Gerçek: luminous (parlak), candid (açık sözlü), gregarious (sosyal), meticulous (çok titiz). Glimmerous, plausitive, fendulous ve brontile uydurmadır."
+    },
+    {
+      "type": "pick",
+      "d": "relations",
+      "w": 1,
+      "vis": "<div class=\"triad\">BIRD : NEST = BEE : ?</div>",
+      "q": "Analojiyi tamamla.",
+      "opts": [
+        "Honey",
+        "Flower",
+        "Hive",
+        "Sting"
+      ],
+      "a": 2,
+      "why": "Kuşun yaşadığı yere yuva denir; arının yaşadığı yere de kovan denir."
+    },
+    {
+      "type": "pick",
+      "d": "vocab",
+      "w": 1,
+      "vis": "<div class=\"triad\">CANDID</div>",
+      "q": "Hangi kelime anlamca en yakındır?",
+      "opts": [
+        "Frank",
+        "Careful",
+        "Sweet",
+        "Hidden"
+      ],
+      "a": 0,
+      "why": "Candid, açık ve dürüst olmak, düşündüğünü söylemek demektir: frank."
+    },
+    {
+      "type": "hot",
+      "d": "precision",
+      "w": 1,
+      "q": "<b>Yanlış</b> kullanılan kelimeye dokun.",
+      "vis": "<div class=\"passage big\"><span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"0\">Their</span> <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"1\">going</span> to the museum after <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"2\">lunch</span>, so we'll meet them <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"3\">there</span>.</div>",
+      "hint": "Bir kelimeye dokun",
+      "zones": [
+        "Their",
+        "going",
+        "lunch",
+        "there"
+      ],
+      "a": 0,
+      "why": "\"They're\" (they are) olmalıydı. \"Their\" \"onlara ait\" demektir. Sondaki \"there\" doğrudur."
+    },
+    {
+      "type": "pick",
+      "d": "comprehension",
+      "w": 1,
+      "vis": "<div class=\"passage\">\"Oh, wonderful,\" said Sam, looking at the flat tyre. \"Exactly what I needed today.\"</div>",
+      "q": "Sam'in tonu en iyi nasıl tanımlanır?",
+      "opts": [
+        "Grateful",
+        "Sarcastic",
+        "Excited",
+        "Relieved"
+      ],
+      "a": 1,
+      "why": "Kastettiğinin tam tersini söylüyor: patlak lastik kesinlikle \"harika\" değildir."
+    },
+    {
+      "type": "pick",
+      "d": "comprehension",
+      "w": 1,
+      "vis": "<div class=\"passage\">Lena checked the weather app three times before leaving. She packed an umbrella, took it out again, then put it back in her bag.</div>",
+      "q": "Lena hakkında ne çıkarım yapabilirsin?",
+      "opts": [
+        "Şemsiyeleri çok seviyor",
+        "Şiddetli yağmur yağıyordu",
+        "İşe geç kalmıştı",
+        "Yağmurun yağıp yağmayacağından emin değildi"
+      ],
+      "a": 3,
+      "why": "Hava durumunu tekrar tekrar kontrol edip şemsiye konusunda fikrini değiştirmesi kararsızlığını gösterir."
+    },
+    {
+      "type": "pick",
+      "d": "relations",
+      "w": 2,
+      "vis": "<div class=\"triad\">YAZAR : ROMAN = BESTECİ : ?</div>",
+      "q": "Analojiyi tamamla.",
+      "opts": [
+        "Orkestra",
+        "Senfoni",
+        "Piyano",
+        "Şef"
+      ],
+      "a": 1,
+      "why": "Bir yazar roman yaratır; bir besteci senfoni yaratır. Orkestra onu icra eder, şef yönetir."
+    },
+    {
+      "type": "pick",
+      "d": "vocab",
+      "w": 2,
+      "vis": "<div class=\"triad\">EPHEMERAL</div>",
+      "q": "Hangi kelime anlamca en yakındır?",
+      "opts": [
+        "Cennet gibi",
+        "Kırılgan",
+        "Kısa ömürlü",
+        "Görünmez"
+      ],
+      "a": 2,
+      "why": "Ephemeral, sabun köpüğü veya bir akım gibi çok kısa süren anlamına gelir."
+    },
+    {
+      "type": "hot",
+      "d": "precision",
+      "w": 2,
+      "q": "<b>Yanlış</b> kullanılan kelimeye dokun.",
+      "vis": "<div class=\"passage big\">We need to <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"0\">make sure</span> the new <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"1\">policy</span> doesn't <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"2\">effect</span> our <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"3\">customers</span>.</div>",
+      "hint": "Bir kelimeye dokun",
+      "zones": [
+        "make sure",
+        "policy",
+        "effect",
+        "customers"
+      ],
+      "a": 2,
+      "why": "Fiil \"affect\" (etkilemek) olmalıdır. \"Effect\" genellikle isimdir: bir değişimin sonucu."
+    },
+    {
+      "type": "pick",
+      "d": "comprehension",
+      "w": 2,
+      "vis": "<div class=\"passage\">Müze pazar günleri ücretsiz girişe geçtiğinden beri, pazar günü ziyaretçi sayıları üç katına çıktı, hafta içi sayıları ise aynı kaldı.</div>",
+      "q": "Hangi ifade en iyi şekilde desteklenmektedir?",
+      "opts": [
+        "Ücretsiz giriş daha fazla pazar ziyaretçisi çekti",
+        "Müze artık daha çok para kazanıyor",
+        "Hafta içi ziyaretçileri pazara kaydı",
+        "İnsanlar genel olarak hafta sonlarını tercih ediyor"
+      ],
+      "a": 0,
+      "why": "Hafta içi sayıları aynı kaldığı için insanlar sadece gün değiştirmedi. Para veya genel olarak hafta sonları hakkında hiçbir şey bilmiyoruz."
+    },
+    {
+      "type": "pick",
+      "d": "relations",
+      "w": 2,
+      "vis": "<div class=\"triad\">ANKLE · WRIST · THIGH · KNEE</div>",
+      "q": "Hangi kelime gruba ait değildir?",
+      "opts": [
+        "Ankle",
+        "Wrist",
+        "Knee",
+        "Thigh"
+      ],
+      "a": 3,
+      "why": "Ankle, wrist ve knee eklemdir. Thigh bacağın bir parçasıdır, eklem değildir."
+    },
+    {
+      "type": "pick",
+      "d": "vocab",
+      "w": 2,
+      "vis": "<div class=\"triad\">FRUGAL</div>",
+      "q": "Hangi kelime anlamca <b>zıttır</b>?",
+      "opts": [
+        "Fakir",
+        "Savurgan",
+        "Katı",
+        "Tembel"
+      ],
+      "a": 1,
+      "why": "Tutumlu, parayı dikkatli harcayan demektir. Zıttı savurgandır. Fakir olmak az paraya sahip olmakla ilgilidir, parayı nasıl harcadığınla değil."
+    },
+    {
+      "type": "pick",
+      "d": "precision",
+      "w": 2,
+      "vis": "<div class=\"passage\">Eleştirmenlerin ______ yorumlarına rağmen, film izleyiciler tarafından büyük bir başarı yakaladı.</div>",
+      "q": "Boşluğa en uygun kelime hangisidir?",
+      "opts": [
+        "övgü dolu",
+        "uzun",
+        "sert",
+        "dürüst"
+      ],
+      "a": 2,
+      "why": "\"Rağmen\" ifadesi başarıyla bir zıtlık olduğunu gösterir, bu yüzden yorumlar olumsuz olmalıdır: sert (scathing)."
+    },
+    {
+      "type": "pick",
+      "d": "comprehension",
+      "w": 2,
+      "vis": "<div class=\"passage\">Sınavı geçen her öğrenci tekrar oturumuna katılmadı.</div>",
+      "q": "Hangi ifade kesinlikle doğrudur?",
+      "opts": [
+        "Katılan hiçbir öğrenci geçemedi",
+        "Geçen bazı öğrenciler katılmadı",
+        "Katılan tüm öğrenciler geçti",
+        "Öğrencilerin çoğu oturumu kaçırdı"
+      ],
+      "a": 1,
+      "why": "\"Geçen her öğrenci katılmadı\" ifadesi, geçen en az bir öğrencinin katılmadığı anlamına gelir. Bundan başka bir sonuç çıkmaz."
+    },
+    {
+      "type": "pick",
+      "d": "relations",
+      "w": 3,
+      "vis": "<div class=\"triad\">TERMOMETRE : SICAKLIK = ODOMETRE : ?</div>",
+      "q": "Analojiyi tamamla.",
+      "opts": [
+        "Hız",
+        "Mesafe",
+        "Zaman",
+        "Basınç"
+      ],
+      "a": 1,
+      "why": "Termometre sıcaklığı ölçer; odometre katedilen mesafeyi ölçer. Hız göstergesi (speedometer) hızı ölçer."
+    },
+    {
+      "type": "multi",
+      "d": "vocab",
+      "w": 3,
+      "vis": "<div class=\"triad\">çok küçük</div>",
+      "q": "\"Çok küçük\" anlamına gelen <b>her</b> kelimeyi seç.",
+      "hint": "Uyanların hepsini seç",
+      "opts": [
+        "minuscule",
+        "copious",
+        "diminutive",
+        "voluminous",
+        "infinitesimal"
+      ],
+      "a": [
+        0,
+        2,
+        4
+      ],
+      "why": "Minuscule, diminutive ve infinitesimal kelimelerinin hepsi minik anlamına gelir. Copious bol, voluminous ise çok büyük demektir."
+    },
+    {
+      "type": "pick",
+      "d": "precision",
+      "w": 3,
+      "vis": "<div class=\"passage\">Tanık ______ idi: anlattığı her seferde ifadesi değişiyordu, bu yüzden jüri ifadenin ______ olduğuna kanaat getirdi.</div>",
+      "q": "Hangi kelime çifti en iyi uyar?",
+      "opts": [
+        "tutarlı … ikna edici",
+        "gergin … etkileyici",
+        "güvenilmez … şüpheli",
+        "dürüst … inandırıcı"
+      ],
+      "a": 2,
+      "why": "Sürekli değişen bir hikaye tanığı güvenilmez kılar, bu yüzden jüri ondan şüphe duyar. Sadece bu çift cümlenin her iki kısmına da uyar."
+    },
+    {
+      "type": "pick",
+      "d": "comprehension",
+      "w": 3,
+      "vis": "<div class=\"passage\">Yeni müdür geldiğinde, ofis kaptansız bir gemiden üç kaptanlı bir gemiye dönüştü.</div>",
+      "q": "Yazar neyi ima ediyor?",
+      "opts": [
+        "Ofis nihayet düzenli hale geldi",
+        "Yeni gelen kişi kimin yetkili olduğu konusunda kafa karışıklığına yol açtı",
+        "Ekip daha büyük bir ofise taşındı",
+        "Yönetici iki asistan işe aldı"
+      ],
+      "a": 1,
+      "why": "Öncesinde kimse liderlik etmiyordu; sonrasında ise çok fazla kişi lider olmaya çalıştı. Her iki görsel de net bir liderlik eksikliğini tanımlıyor."
+    },
+    {
+      "type": "pick",
+      "d": "relations",
+      "w": 3,
+      "vis": "<div class=\"triad\">Hangi çift eşleşmiyor?</div>",
+      "q": "Her çift bir hayvanı ve o hayvan grubunun adını içeriyor.",
+      "opts": [
+        "Aslanlar – sürü (pride)",
+        "Kurtlar – sürü (pack)",
+        "İnekler – sürü (flock)",
+        "Kargalar – sürü (murder)"
+      ],
+      "a": 2,
+      "why": "İnek grubu için \"sürü\" (herd) kullanılır. \"Flock\" koyunlar ve kuşlar için kullanılır. Kargalar için \"murder\" terimi ise gerçek (ve tuhaf) bir terimdir."
+    },
+    {
+      "type": "order",
+      "d": "precision",
+      "w": 3,
+      "q": "Cümlelere <b>mantıklı bir hikaye</b> oluşturacak sırayla dokun. Her doğru konum puan kazandırır.",
+      "hint": "Sırayla dokun: 1 = ilk cümle",
+      "opts": [
+        "Haftalar sonra, bit pazarında küçük kilitli bir kutu fark etti.",
+        "Maya, büyükannesinin tavan arasında eski bir anahtar buldu.",
+        "Şaşırtıcı bir şekilde, anahtar kutuyu açtı.",
+        "Evdeki hiçbir kapıya uymadı."
+      ],
+      "a": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "why": "Anahtar bulundu → hiçbir kapıya uymuyor → kilitli bir kutu ortaya çıkıyor → anahtar onu açıyor. Her cümledeki \"o\" (it), kendinden öncekine işaret ediyor."
+    }
+  ],
+  "minutes": 14
+}

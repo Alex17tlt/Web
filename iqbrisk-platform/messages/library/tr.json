@@ -53,6 +53,10 @@
     "sharpMind": {
       "name": "Keskin Zihin Temelleri",
       "description": "Her derste bir egzersiz içeren, pratik hafıza, mantık ve odaklanma eğitimi üzerine altı ders."
+    },
+    "independentMind": {
+      "name": "Bağımsız Zihin",
+      "description": "Grup baskısı, otorite ve roller üzerine on beş ders. Nasıl davrandığını gör ve bağımsızlık profilini çıkar."
     }
   },
   "tests": {
@@ -75,6 +79,22 @@
     "memoryCapacity": {
       "name": "Çalışma belleği kapasitesi testi",
       "description": "Aktif dizi hatırlama, yer değiştirme ve zihinsel manipülasyon üzerine 13 aşamalı test."
+    },
+    "verbalIntelligence": {
+      "name": "Sözel zeka testi",
+      "description": "Kelime bilgisi, analojiler, şaşırtmalı cümleler ve kısa metinler üzerine yirmi görev. En güçlü sözel becerinin profili."
+    },
+    "visualMemory": {
+      "name": "Görsel hafıza testi",
+      "description": "Sahneler, yanıp sönen desenler, hareketli nesneler ve gizli değişimlerle altı zorlu görev."
+    },
+    "focusConcentration": {
+      "name": "Odaklanma ve dikkat testi",
+      "description": "Tepki, sabır, dikkat dağıtıcılar ve şekiller hareket ederken sayma üzerine beş zorlu görev."
+    },
+    "emotionalIntelligence": {
+      "name": "Duygusal zeka testi",
+      "description": "Anlık yüz ifadeleri, gerçek ve nazik gülümsemeler, mesaj tonu ve günlük durumlar üzerine beş zorlu görev."
     }
   },
   "legal": {

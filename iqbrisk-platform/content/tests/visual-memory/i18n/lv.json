@@ -1,0 +1,192 @@
+{
+  "ui": {
+    "tag": "Vizuālā atmiņa · 10 minūtes",
+    "title": "Cik laba ir tava <em>vizuālā atmiņa</em>?",
+    "desc": "Animētas ainas, mirgojoši raksti, kustīgi objekti un slēptas izmaiņas. Seši īsi izaicinājumi parādīs, cik daudz tavas acis patiesi atceras un kāda veida vizuālā atmiņa ir tev spēcīgākā.",
+    "parts": "daļas",
+    "minutes": "minūtes",
+    "skills": "prasmes",
+    "start": "Sākt testu",
+    "go": "Sākt",
+    "partOf": "Daļa {n} no {t}",
+    "rules": [
+      "Katra daļa sākas ar īsu demonstrāciju, ko darīt.",
+      "Vēro uzmanīgi: lielāko daļu lietu parāda tikai vienreiz.",
+      "Raksti kļūst garāki, kad tev veicas.",
+      "Viss apstājas, ja pamet lietotni."
+    ],
+    "disclaimer": "Tavi rezultāti ir treniņa mērs, kas balstīts klasiskos atmiņas uzdevumos, piemēram, Corsi blokos, rakstu atcerē, izmaiņu pamanīšanā un objektu izsekošanā. Tie nav klīnisks vai standartizēts novērtējums.",
+    "sec": {
+      "corsi": {
+        "name": "Secības atmiņa",
+        "title": "Atkārto secību",
+        "instr": "Bloki iedegsies viens pēc otra. Tad uzklikšķini uz tiem tajā pašā secībā. Katrs panākums pievieno vēl vienu bloku."
+      },
+      "scene1": {
+        "name": "Ainu atmiņa",
+        "title": "Diena parkā",
+        "instr": "Vēro īsu animētu ainu apmēram 10 sekundes. Tad atbildi uz jautājumiem par to, ko redzēji.",
+        "qKite": "Kāda krāsa bija pūķim?",
+        "qBirds": "Cik putni lidoja pāri debesīm?",
+        "qBike": "Kurā virzienā brauca velosipēdists?",
+        "qDog": "Ko dzināja suns?",
+        "things": [
+          {
+            "k": "ball",
+            "name": "Bumba"
+          },
+          {
+            "k": "frisbee",
+            "name": "Frisbī"
+          },
+          {
+            "k": "stick",
+            "name": "Nūja"
+          },
+          {
+            "k": "bone",
+            "name": "Kauls"
+          }
+        ]
+      },
+      "matrix": {
+        "name": "Rakstu atmiņa",
+        "title": "Atceries rakstu",
+        "instr": "Dažas flīzes uz brīdi apgriezīsies. Atceries, kur tās bija, tad uzklikšķini uz tām pašām flīzēm. Raksts aug, kamēr tev veicas."
+      },
+      "change": {
+        "name": "Izmaiņu pamanīšana",
+        "title": "Kas mainījās?",
+        "instr": "Apskaties plauktus. Pēc ātra mirkļa viena lieta būs citāda: jauna krāsa, pazudis objekts vai jauns. Uzklikšķini tur, kur mainījās.",
+        "miss": {
+          "color": "Izlaists: šeit objekts mainīja krāsu.",
+          "gone": "Izlaists: no šejienes pazuda objekts.",
+          "new": "Izlaists: šeit parādījās jauns objekts."
+        }
+      },
+      "mot": {
+        "name": "Kustības izsekošana",
+        "title": "Seko līdzi bumbām",
+        "instr": "Dažas bumbas iedegsies. Tad tās visas izskatīsies vienādas un sāks kustēties. Neatskaties no tām un atrodi tās, kad tās apstāsies."
+      },
+      "scene2": {
+        "name": "Ainu atmiņa",
+        "title": "Lietains vakars",
+        "instr": "Vēl viena animēta aina, šoreiz pilsētā naktī. Atceries pēc iespējas vairāk.",
+        "qTram": "Kāds numurs bija tramvajam?",
+        "qWin": "Cik logi iedegās?",
+        "qUmb": "Kādas krāsas bija lietussargs?",
+        "qClock": "Cikos rādīja ielas pulkstenis?"
+      }
+    },
+    "watch": "Skatīties",
+    "yourTurn": "Tava kārta",
+    "level": "Garums {n}",
+    "correct": "Pareizi!",
+    "wrong": "Gandrīz",
+    "cells": "{n} flīzes",
+    "tapCells": "Uzspied uz {n} flīzēm",
+    "gotOf": "{n} no {t} pareizi",
+    "remember": "Atceries",
+    "tapChanged": "Uzspied, kas mainījās",
+    "trackThese": "Atceries šīs {n}",
+    "follow": "Seko līdzi",
+    "findThese": "Atrodi {n} bumbas",
+    "sceneHint": "Jautājumi sekos pēc ainas",
+    "colors": [
+      {
+        "k": "red",
+        "hex": "#E5484D",
+        "name": "Sarkans"
+      },
+      {
+        "k": "blue",
+        "hex": "#3E63DD",
+        "name": "Zils"
+      },
+      {
+        "k": "yellow",
+        "hex": "#F2C230",
+        "name": "Dzeltens"
+      },
+      {
+        "k": "green",
+        "hex": "#17A85A",
+        "name": "Zaļš"
+      }
+    ],
+    "left": "← Pa kreisi",
+    "right": "Pa labi →",
+    "levels": [
+      [
+        92,
+        "Kā kamera"
+      ],
+      [
+        80,
+        "Izcils"
+      ],
+      [
+        62,
+        "Spēcīgs"
+      ],
+      [
+        42,
+        "Tipisks"
+      ],
+      [
+        0,
+        "Attīstās"
+      ]
+    ],
+    "types": {
+      "master": [
+        "Kameras prāts",
+        "Raksti, ainas, secības un kustīgi objekti: tava vizuālā atmiņa patur gandrīz visu."
+      ],
+      "low": [
+        "Kopainas vērotājs",
+        "Tu uztver kopainu, nevis detaļas. Īsas ikdienas atmiņas spēles ātri asinās tavu vizuālo atmiņu."
+      ],
+      "sequence": [
+        "Secību meistars",
+        "Tu atceries lietu kārtību: soļi, maršruti un secības tev paliek atmiņā."
+      ],
+      "pattern": [
+        "Rakstu glabātājs",
+        "Tu viegli paturi galvā izkārtojumus un rakstus — it kā fotogrāfiju, kur viss bija savās vietās."
+      ],
+      "detail": [
+        "Detaļu pamanītājs",
+        "Tu pamani un atceries detaļas, ko citi palaiž garām: krāsas, skaitļus un sīkas izmaiņas."
+      ],
+      "tracking": [
+        "Kustību izsekotājs",
+        "Tu labi seko līdzi kustībai un vienlaikus izseko vairākus objektus."
+      ]
+    },
+    "yourType": "Tavs vizuālās atmiņas tips",
+    "profile": "Tavs profils",
+    "domains": {
+      "sequence": "Secību atmiņa",
+      "pattern": "Rakstu atmiņa",
+      "detail": "Detaļas un izmaiņas",
+      "tracking": "Kustību izsekošana"
+    },
+    "numbers": "Tavi rādītāji",
+    "stCorsi": "Garākā atkārtotā secība",
+    "stMatrix": "Lielākais iegaumētais raksts",
+    "stScenes": "Pareizās atbildes par ainu",
+    "stChange": "Pamanītas izmaiņas",
+    "stMot": "Pareizi izsekotas bumbas",
+    "blind": "Tavs aklais punkts",
+    "tips": {
+      "sequence": "kad vajag iegaumēt kārtību, izsaki to ritmā vai pārvērs par īsu stāstu.",
+      "pattern": "apvieno flīzes formās, piemēram, līnijā, stūrī vai burtā, nevis iegaumē tās pa vienai.",
+      "detail": "apzināti izlasi ainu: vispirms krāsas, tad skaitļi, tad viss, kas kustas. Detaļu nosaukšana palīdz tās labāk iegaumēt.",
+      "tracking": "turi skatienu centrā starp mērķiem un izseko grupu kā vienu formu."
+    },
+    "again": "Kārtot testu vēlreiz"
+  },
+  "minutes": 10
+}

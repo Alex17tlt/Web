@@ -1,0 +1,158 @@
+{
+  "ui": {
+    "tag": "Fokus i koncentracija · 8 minuta",
+    "title": "Koliko je jaka tvoja <em>pažnja</em>?",
+    "desc": "Brze reakcije, sat koji testira tvoje strpljenje, ometajući skočni prozori i potok oblika u pokretu. Pet animiranih izazova pokazuje koliko dobro držiš pažnju i što je prekida.",
+    "parts": "dijelova",
+    "minutes": "minuta",
+    "skills": "vještina",
+    "start": "Započni test",
+    "go": "Počni",
+    "partOf": "Dio {n} od {t}",
+    "confirm": "Potvrdi",
+    "rules": [
+      "Pronađi miran trenutak: svaki dio traži tvoju punu pažnju.",
+      "Svaki dio počinje kratkom demonstracijom što trebaš raditi.",
+      "Neki dijelovi su brzi. Reagiraj što brže i točnije možeš.",
+      "Sve se pauzira ako napustiš aplikaciju, i taj se trenutak ne računa."
+    ],
+    "disclaimer": "Tvoji rezultati su mjera treniranja temeljena na klasičnim zadacima pažnje poput go/no-go, sat budnosti, flanker zadatak, vizualno pretraživanje i brojanje pod ometanjem. Nisu klinička ni dijagnostička procjena.",
+    "sec": {
+      "gonogo": {
+        "name": "Kontrola impulsa",
+        "title": "Tapni, ali ne na crveno",
+        "chip": "Tapni sve mjehuriće osim crvenih",
+        "hint": "Tapni bilo gdje u okviru",
+        "instr": "Mjehurići će brzo iskakati. Tapni za svaki mjehurić, ali se suzdrži kad se pojavi crveni. Brzina i samokontrola oba se računaju."
+      },
+      "clock": {
+        "name": "Budnost",
+        "title": "Prati točku",
+        "chip": "Ulovi dvostruke skokove",
+        "btn": "Dvostruki skok!",
+        "instr": "Točka se kreće oko kruga korak po korak. Ponekad preskoči dva koraka odjednom. Tapni gumb svaki put kad vidiš dvostruki skok. Traje oko minutu."
+      },
+      "flanker": {
+        "name": "Otpornost na ometanje",
+        "title": "Slijedi srednju strelicu",
+        "chip": "Samo srednja strelica",
+        "instr": "Pojavljuje se red strelica. Tapni samo smjer srednje strelice. Zanemari strelice oko nje i zanemari sve skočne prozore koji pokušavaju privući tvoju pažnju."
+      },
+      "search": {
+        "name": "Brzina pretraživanja",
+        "title": "Pronađi drugačiji prsten",
+        "chip": "Pronađi onaj drugačiji",
+        "instr": "Mnogo se prstenova otvara na isti način. Jedan je okrenut drugačije. Pronađi ga i dodirni što brže možeš. Ekran je svaki put sve gušći."
+      },
+      "stream": {
+        "name": "Istrajno brojanje",
+        "title": "Prebroji zelene dijamante",
+        "chip": "Broji zelene dijamante",
+        "q": "Koliko zelenih dijamantata si vidio/vidjela?",
+        "instr": "Oblici će padati 20 sekundi. Broji samo zelene dijamante. Zeleni krugovi i drugi dijamanti se ne računaju."
+      }
+    },
+    "tapHere": "Područje tapkanja",
+    "ms": " ms",
+    "done": "Gotovo!",
+    "left": "Lijevo",
+    "right": "Desno",
+    "sec_s": " s",
+    "foundIn": "Pronađeno za {s} s",
+    "timeUp": "Vrijeme je isteklo",
+    "wrong": "Nije to",
+    "notes": [
+      "Nova poruka",
+      "Podsjetnik",
+      "Popust istječe danas!",
+      "Mia je poslala fotografiju"
+    ],
+    "noteTxt": [
+      "Hej, imaš li vremena kasnije?",
+      "Sastanak za 5 minuta",
+      "Dodirni da vidiš ponudu",
+      "👀 Ovo moraš vidjeti"
+    ],
+    "levels": [
+      [
+        88,
+        "Precizno"
+      ],
+      [
+        72,
+        "Snažno"
+      ],
+      [
+        55,
+        "Stabilno"
+      ],
+      [
+        38,
+        "Lutajuće"
+      ],
+      [
+        0,
+        "Raspršeno"
+      ]
+    ],
+    "types": {
+      "master": [
+        "Laser fokus",
+        "Reagiraš brzo i precizno, a teško te je omesti. Pažnju održavaš dugo vremena i uključuješ je točno onda kada treba."
+      ],
+      "low": [
+        "Um koji luta",
+        "Pažnja ti brzo skače s jedne stvari na drugu. To pomaže kreativnosti, ali usredotočen rad traži par jednostavnih navika koje će ga zaštititi."
+      ],
+      "control": [
+        "Mirna ruka",
+        "Samokontrola ti je snaga: rijetko reagiraš prije nego što razmisliš, čak i pod vremenskim pritiskom."
+      ],
+      "vigilance": [
+        "Stražar pažnje",
+        "Dugo ostaješ na oprezu i uočavaš čak i rijetke signale koji drugima promaknu."
+      ],
+      "distraction": [
+        "Blokator buke",
+        "Iskačuće obavijesti i nered na tebe jedva utječu. Fokusiraš se na ono što je važno i ignoriraš sve ostalo."
+      ],
+      "speed": [
+        "Brzi skener",
+        "Brzo pronalaziš ono što tražiš i brzo reagiraš, čak i na pretrpanom ekranu."
+      ]
+    },
+    "yourType": "Tvoj tip fokusa",
+    "profile": "Tvoj profil",
+    "domains": {
+      "control": "Kontrola impulsa",
+      "vigilance": "Održana pažnja",
+      "distraction": "Otpornost na ometanje",
+      "speed": "Brzina i pretraga"
+    },
+    "curveH": "Tvoj fokus tijekom vremena",
+    "curveL": [
+      "Prva polovica",
+      "Druga polovica"
+    ],
+    "curveDrop": "Pažnja ti je pala u drugoj polovici zadatka budnosti. Kratke pauze svakih 25 do 45 minuta mogu ti pomoći da je održiš.",
+    "curveRise": "Pažnja ti se izoštravala kako je zadatak odmicao: treba ti kratko zagrijavanje da dođeš do punog fokusa.",
+    "curveFlat": "Pažnja ti je ostala stabilna od početka do kraja.",
+    "numbers": "Tvoji brojevi",
+    "stRT": "Prosječno vrijeme reakcije",
+    "stFalse": "Dodiri na crvene mjehuriće",
+    "stMissed": "Propušteni mjehurići",
+    "stClock": "Uhvaćeni dvostruki skokovi",
+    "stCost": "Usporenje zbog ometanja",
+    "stSearch": "Prosječno vrijeme pretraživanja",
+    "stCount": "Tvoj broj / stvarni broj",
+    "blind": "Tvoja slijepa pjega",
+    "tips": {
+      "control": "kad osjetiš poriv da reagiraš, napravi pauzu od pola sekunde. Brzina je beskorisna ako je akcija pogrešna.",
+      "vigilance": "za duge, jednolične zadatke postavi tajmer za kratke pauze i mijenjaj položaj ili zadatak svakih pola sata.",
+      "distraction": "isključi obavijesti tijekom fokusiranog rada i drži otvoren samo jedan prozor. Svaki skočni prozor te košta više od sekunde.",
+      "speed": "pretražuj po fiksnom obrascu, redak po redak, umjesto da gledaš nasumce. To čini pretraživanje bržim i pouzdanijim."
+    },
+    "again": "Ponovi test"
+  },
+  "minutes": 8
+}

@@ -1,0 +1,425 @@
+{
+  "ui": {
+    "tag": "Verbaalne intelligents · 14 minutit",
+    "title": "Verbaalse <em>intelligentsi</em> test",
+    "story": "Sõnavara, analoogiad, keerulised laused ja lühitekstid peidetud tähendusega. Selgita välja, kui terav on su inglise keele valdamine ja milline verbaalne oskus on sinu tugevaim.",
+    "questions": "ülesannet",
+    "minutes": "minutit",
+    "formats": "oskust",
+    "start": "Alusta testi",
+    "rules": [
+      "Mõnel ülesandel on mitu õiget vastust: vali kõik ära.",
+      "Ülesanne 1 on 16-sekundiline välkvoor.",
+      "Ülesande võid vahele jätta, aga tagasi minna ei saa.",
+      "Taimer peatub, kui lahkud rakendusest."
+    ],
+    "disclaimer": "Sinu skoor näitab, mitu protsenti punktidest sa kogusid: raskemad ülesanded annavad rohkem punkte ja osaline õige vastus loeb samuti. See on inglise keele kõnelejatele mõeldud treeningmõõt, mitte standardiseeritud hindamine.",
+    "domains": {
+      "vocab": "Sõnavara",
+      "relations": "Sõnaseosed",
+      "precision": "Keeletäpsus",
+      "comprehension": "Lugemine"
+    },
+    "tips": {
+      "vocab": "loed iga päev veidi ka tavapärastest teemadest väljaspool ja otsid iga kord ühe tundmatu sõna üles.",
+      "relations": "kui kohtad analoogiat või loendit, nimeta enne valikute vaatamist täpne seos üles (\"elab\", \"mõõdab\", \"on üks liik\").",
+      "precision": "loed laused kaks korda: üks kord tähenduse, teine kord väikeste sõnade nagu their/there, affect/effect ja signaalsõnade nagu \"despite\" jaoks.",
+      "comprehension": "küsi, mida tekst tegelikult ütleb, ja eralda seda sellest, mis tundub tõenäoline või mida sa juba usud."
+    },
+    "personas": {
+      "master": [
+        "Sõnameister",
+        "Sa käsitled sõnu täpselt: rikkalik sõnavara, terav lugemine ja taju selle kohta, kuidas keel tegelikult toimib."
+      ],
+      "trusting": [
+        "Sõnauurija",
+        "Sa tugined peamiselt igapäevakeelele. Laiem lugemine ja tähelepanu sõnavalikule kasvatavad sinu verbaalseid oskusi kiiresti."
+      ],
+      "vocab": [
+        "Kõndiv sõnaraamat",
+        "Sinu sõnavara on sinu tugevus: tead täpseid ja harvemini kasutatavaid sõnu ning kasutad neid osavalt."
+      ],
+      "relations": [
+        "Sõnade ühendaja",
+        "Sa näed kiiresti, kuidas sõnad omavahel seotud on: analoogiad, kategooriad ja õige valiku leidmine tulevad sulle loomulikult."
+      ],
+      "precision": [
+        "Terav toimetaja",
+        "Sa märkad seda, mida teised ei märka: valesid sõnu, katkist loogikat ja just seda sõna, mis lausesse täpselt sobib."
+      ],
+      "comprehension": [
+        "Sügav lugeja",
+        "Sa loed ridade vahelt: tooni, järeldusi ja seda, mida tekst tegelikult ütleb – mitte rohkem ega vähem."
+      ]
+    },
+    "yourType": "Sinu verbaalne tüüp",
+    "blind": "Pime koht",
+    "clues": "Täiesti õige",
+    "skip": "Jäta vahele",
+    "next": "Edasi",
+    "finish": "Lõpeta",
+    "timeout": "Aeg sai otsa. Siin on, kui kaugele sa jõudsid.",
+    "reset": "Lähtesta järjestus",
+    "missHint": "Puuduta kindlat sõna",
+    "fact": "Päris sõna",
+    "opinion": "Ei ole sõna",
+    "sec": " s",
+    "rapidReady": "Otsusta nii kiiresti kui suudad. Taimer käivitub, kui puudutad.",
+    "rapidGo": "Alusta vooru",
+    "rapidGood": "Terav töö!",
+    "rapidBad": "Kiirusega läheb keeruliseks. Vastused leiad ülevaatusest.",
+    "yourScore": "Sinu verbaalse intelligentsuse skoor",
+    "time": "Aeg",
+    "strongest": "Tugevaim oskus",
+    "profile": "Sinu profiil",
+    "review": "Vaata oma vastused üle",
+    "answer": "Vastus",
+    "skipped": "vahele jäetud",
+    "partial": "osaliselt õige ({p}%)",
+    "again": "Tee test uuesti"
+  },
+  "q": [
+    {
+      "type": "rapid",
+      "d": "vocab",
+      "w": 1,
+      "secs": 16,
+      "need": 7,
+      "q": "Välkvoor: kas see on <b>päris inglise sõna</b>? Eesmärk: vähemalt 7 8-st 16 sekundiga.",
+      "items": [
+        {
+          "t": "luminous",
+          "f": 1
+        },
+        {
+          "t": "glimmerous",
+          "f": 0
+        },
+        {
+          "t": "candid",
+          "f": 1
+        },
+        {
+          "t": "plausitive",
+          "f": 0
+        },
+        {
+          "t": "gregarious",
+          "f": 1
+        },
+        {
+          "t": "fendulous",
+          "f": 0
+        },
+        {
+          "t": "meticulous",
+          "f": 1
+        },
+        {
+          "t": "brontile",
+          "f": 0
+        }
+      ],
+      "why": "Päris sõnad: luminous (helendav), candid (avameelne), gregarious (seltskondlik), meticulous (eriti hoolas). Glimmerous, plausitive, fendulous ja brontile on väljamõeldud."
+    },
+    {
+      "type": "pick",
+      "d": "relations",
+      "w": 1,
+      "vis": "<div class=\"triad\">BIRD : NEST = BEE : ?</div>",
+      "q": "Lõpeta analoogia.",
+      "opts": [
+        "Honey",
+        "Flower",
+        "Hive",
+        "Sting"
+      ],
+      "a": 2,
+      "why": "\"nest\" on koht, kus lind elab; \"hive\" on koht, kus mesilane elab."
+    },
+    {
+      "type": "pick",
+      "d": "vocab",
+      "w": 1,
+      "vis": "<div class=\"triad\">CANDID</div>",
+      "q": "Milline sõna on tähenduse poolest kõige lähedasem?",
+      "opts": [
+        "Frank",
+        "Careful",
+        "Sweet",
+        "Hidden"
+      ],
+      "a": 0,
+      "why": "Candid tähendab avatud ja ausat — öeldes välja, mida tõeliselt mõtled: frank."
+    },
+    {
+      "type": "hot",
+      "d": "precision",
+      "w": 1,
+      "q": "Puuduta sõna, mida on kasutatud <b>valesti</b>.",
+      "vis": "<div class=\"passage big\"><span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"0\">Their</span> <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"1\">going</span> to the museum after <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"2\">lunch</span>, so we'll meet them <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"3\">there</span>.</div>",
+      "hint": "Puuduta sõna",
+      "zones": [
+        "Their",
+        "going",
+        "lunch",
+        "there"
+      ],
+      "a": 0,
+      "why": "Õige oleks \"They're\" (nad on) going. \"Their\" tähendab \"neile kuuluvat\". \"There\" lause lõpus on õige."
+    },
+    {
+      "type": "pick",
+      "d": "comprehension",
+      "w": 1,
+      "vis": "<div class=\"passage\">\"Oh, wonderful,\" said Sam, looking at the flat tyre. \"Exactly what I needed today.\"</div>",
+      "q": "Sami tooni kirjeldaks kõige paremini kui...",
+      "opts": [
+        "Grateful",
+        "Sarcastic",
+        "Excited",
+        "Relieved"
+      ],
+      "a": 1,
+      "why": "Ta ütleb just vastupidist sellele, mida ta mõtleb: läbistatud rehv ei ole ju üldse \"wonderful\"."
+    },
+    {
+      "type": "pick",
+      "d": "comprehension",
+      "w": 1,
+      "vis": "<div class=\"passage\">Lena checked the weather app three times before leaving. She packed an umbrella, took it out again, then put it back in her bag.</div>",
+      "q": "Mida saad Lena kohta järeldada?",
+      "opts": [
+        "Ta armastab vihmavarje",
+        "Väljas sadas tugevalt",
+        "Ta jäi tööle hiljaks",
+        "Ta polnud kindel, kas vihma sadab"
+      ],
+      "a": 3,
+      "why": "See, et ta vaatab ilmaennustust ikka ja jälle ning muudab arvamust vihmavaru võtmise osas, näitab ebakindlust."
+    },
+    {
+      "type": "pick",
+      "d": "relations",
+      "w": 2,
+      "vis": "<div class=\"triad\">AUTHOR : NOVEL = COMPOSER : ?</div>",
+      "q": "Täienda analoogiat.",
+      "opts": [
+        "Orkester",
+        "Sümfoonia",
+        "Klaver",
+        "Dirigent"
+      ],
+      "a": 1,
+      "why": "Autor loob romaani; helilooja loob sümfoonia. Orkester esitab teost, dirigent juhatab orkestrit."
+    },
+    {
+      "type": "pick",
+      "d": "vocab",
+      "w": 2,
+      "vis": "<div class=\"triad\">EPHEMERAL</div>",
+      "q": "Milline sõna on tähenduselt kõige lähedasem?",
+      "opts": [
+        "Taevane",
+        "Habras",
+        "Lühiajaline",
+        "Nähtamatu"
+      ],
+      "a": 2,
+      "why": "Ephemeral tähendab väga lühiajalist, näiteks seebimull või moetrend."
+    },
+    {
+      "type": "hot",
+      "d": "precision",
+      "w": 2,
+      "q": "Puuduta sõna, mis on kasutatud <b>valesti</b>.",
+      "vis": "<div class=\"passage big\">We need to <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"0\">make sure</span> the new <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"1\">policy</span> doesn't <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"2\">effect</span> our <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"3\">customers</span>.</div>",
+      "hint": "Puuduta sõna",
+      "zones": [
+        "make sure",
+        "policy",
+        "effect",
+        "customers"
+      ],
+      "a": 2,
+      "why": "Tegusõna on „affect“ (mõjutama). „Effect“ on tavaliselt nimisõna: muudatuse tulemus."
+    },
+    {
+      "type": "pick",
+      "d": "comprehension",
+      "w": 2,
+      "vis": "<div class=\"passage\">Kui muuseum võttis pühapäevadel kasutusele tasuta sissepääsu, on pühapäevane külastajate arv kolmekordistunud, samal ajal kui nädalapäevadel on arvud jäänud samaks.</div>",
+      "q": "Milline väide on kõige paremini põhjendatud?",
+      "opts": [
+        "Tasuta sissepääs tõi pühapäevale juurde külastajaid",
+        "Muuseum teenib nüüd rohkem raha",
+        "Argipäevased külastajad kolisid üle pühapäevale",
+        "Inimesed eelistavad üldiselt nädalavahetusi"
+      ],
+      "a": 0,
+      "why": "Argipäevade külastajate arv on jäänud samaks, seega pole inimesed lihtsalt päevi vahetanud. Muuseumi sissetulekute ja nädalavahetuste üldise eelistuse kohta me midagi ei tea."
+    },
+    {
+      "type": "pick",
+      "d": "relations",
+      "w": 2,
+      "vis": "<div class=\"triad\">ANKLE · WRIST · THIGH · KNEE</div>",
+      "q": "Milline sõna ei kuulu hulka?",
+      "opts": [
+        "Pahkluu",
+        "Randm",
+        "Põlv",
+        "Reie"
+      ],
+      "a": 3,
+      "why": "Pahkluu, randm ja põlv on liigesed. Reie on jala osa, mitte liiges."
+    },
+    {
+      "type": "pick",
+      "d": "vocab",
+      "w": 2,
+      "vis": "<div class=\"triad\">FRUGAL</div>",
+      "q": "Milline sõna on tähenduselt <b>vastupidine</b>?",
+      "opts": [
+        "Vaene",
+        "Raiskav",
+        "Karm",
+        "Laisk"
+      ],
+      "a": 1,
+      "why": "Frugal tähendab rahaga säästlikku ümberkäimist. Selle vastand on wasteful. Poor viitab aga raha vähesusele, mitte sellele, kuidas sa raha kulutad."
+    },
+    {
+      "type": "pick",
+      "d": "precision",
+      "w": 2,
+      "vis": "<div class=\"passage\">Despite the critics' ______ reviews, the film was a huge success with audiences.</div>",
+      "q": "Milline sõna sobib lünka kõige paremini?",
+      "opts": [
+        "glowing",
+        "lengthy",
+        "scathing",
+        "honest"
+      ],
+      "a": 2,
+      "why": "„Despite“ viitab vastandusele eduga, seega pidid arvustused olema negatiivsed: scathing."
+    },
+    {
+      "type": "pick",
+      "d": "comprehension",
+      "w": 2,
+      "vis": "<div class=\"passage\">Mitte iga eksami läbinud üliõpilane ei osalenud kordamistunnil.</div>",
+      "q": "Milline väide on tingimata tõene?",
+      "opts": [
+        "Mitte ükski osalenud üliõpilane ei läbinud eksamit",
+        "Mõned eksami läbinud üliõpilased ei osalenud tunnil",
+        "Kõik osalenud üliõpilased läbisid eksami",
+        "Enamik üliõpilasi jäi tunnist eemale"
+      ],
+      "a": 1,
+      "why": "Väide „mitte iga eksami läbinud ei osalenud“ tähendab, et vähemalt üks eksami läbinud üliõpilane ei osalenud. Rohkem midagi järeldada ei saa."
+    },
+    {
+      "type": "pick",
+      "d": "relations",
+      "w": 3,
+      "vis": "<div class=\"triad\">THERMOMETER : TEMPERATURE = ODOMETER : ?</div>",
+      "q": "Lõpeta analoogia.",
+      "opts": [
+        "Speed",
+        "Distance",
+        "Time",
+        "Pressure"
+      ],
+      "a": 1,
+      "why": "Thermometer ehk termomeeter mõõdab temperatuuri; odometer ehk odomeeter mõõdab läbitud vahemaad. Speedometer ehk kiirusmõõtja aga mõõdab kiirust."
+    },
+    {
+      "type": "multi",
+      "d": "vocab",
+      "w": 3,
+      "vis": "<div class=\"triad\">väga väike</div>",
+      "q": "Vali <b>kõik</b> sõnad, mis tähendavad „väga väike“.",
+      "hint": "Vali kõik sobivad vastused",
+      "opts": [
+        "minuscule",
+        "copious",
+        "diminutive",
+        "voluminous",
+        "infinitesimal"
+      ],
+      "a": [
+        0,
+        2,
+        4
+      ],
+      "why": "Minuscule, diminutive ja infinitesimal tähendavad kõik „üliväikest“. Copious tähendab „rohket“ ja voluminous „väga suurt“."
+    },
+    {
+      "type": "pick",
+      "d": "precision",
+      "w": 3,
+      "vis": "<div class=\"passage\">The witness was ______: her account changed every time she told it, so the jury found it ______.</div>",
+      "q": "Milline sõnapaar sobib kõige paremini?",
+      "opts": [
+        "consistent … convincing",
+        "nervous … moving",
+        "unreliable … doubtful",
+        "honest … credible"
+      ],
+      "a": 2,
+      "why": "Pidevalt muutuv lugu teeb tunnistaja ebausaldusväärseks (unreliable), mistõttu žürii peab juttu kahtlaseks. Ainult see sõnapaar sobib mõlemasse lünka."
+    },
+    {
+      "type": "pick",
+      "d": "comprehension",
+      "w": 3,
+      "vis": "<div class=\"passage\">Kui uus juht saabus, muutus kontor laevast ilma kaptenita laevaks kolme kapteniga.</div>",
+      "q": "Mida autor vihjab?",
+      "opts": [
+        "Kontor muutus lõpuks korrastatuks",
+        "Uue juhi saabumine tekitas segaduse selles, kes tegelikult juhib",
+        "Meeskond kolis suuremasse kontorisse",
+        "Juhataja võttis tööle kaks assistenti"
+      ],
+      "a": 1,
+      "why": "Varem ei juhtinud keegi; pärast üritas juhtida liiga palju inimesi. Mõlemad pildid kirjeldavad selge juhtimise puudumist."
+    },
+    {
+      "type": "pick",
+      "d": "relations",
+      "w": 3,
+      "vis": "<div class=\"triad\">Milline paar ei sobi kokku?</div>",
+      "q": "Iga paar koosneb loomast ja sõnast, mis tähistab nende gruppi.",
+      "opts": [
+        "Lõvid – kari",
+        "Hundid – salk",
+        "Lehmad – parv",
+        "Varesed – murder"
+      ],
+      "a": 2,
+      "why": "Lehmade grupp on kari. Sõna „parv“ kasutatakse hoopis lindude ja lammaste kohta. Vareste rühma ingliskeelne nimetus on „murder“ – tõeline (ja kummaline) termin."
+    },
+    {
+      "type": "order",
+      "d": "precision",
+      "w": 3,
+      "q": "Puuduta laused järjekorras, mis moodustab <b>loogilise loo</b>. Iga õige positsioon annab punkte.",
+      "hint": "Puuduta järjekorras: 1 = esimene lause",
+      "opts": [
+        "Nädalaid hiljem märkas ta kirbuturul väikest lukustatud kasti.",
+        "Maya leidis vanaema pööningult vana võtme.",
+        "Tema üllatuseks avas võti selle.",
+        "See ei sobinud ühegi maja ukse juurde."
+      ],
+      "a": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "why": "Leiti võti → see ei sobi ühegi ukse juurde → ilmub lukustatud kast → võti avab selle. Iga lause „see“ viitab tagasi eelmisele lausele."
+    }
+  ],
+  "minutes": 14
+}

@@ -18,7 +18,7 @@ const TYPES: Record<string, string> = {
   ".jpeg": "image/jpeg",
 };
 
-const EN_SCRIPTS = ["content-en.js", "portrait-en.js"];
+const EN_SCRIPTS = ["content-en.js", "portrait-en.js", "independent-en.js"];
 
 /** Point index.html at content-<locale>.js when that file exists. */
 async function localizeHtml(html: string, root: string, locale: string): Promise<string> {

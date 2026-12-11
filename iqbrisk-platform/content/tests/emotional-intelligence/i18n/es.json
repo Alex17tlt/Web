@@ -1,0 +1,330 @@
+{
+  "ui": {
+    "tag": "Inteligencia emocional · 10 minutos",
+    "title": "¿Qué tan bien <em>lees las emociones</em>?",
+    "desc": "Caras animadas que muestran un sentimiento por una fracción de segundo, sonrisas que podrían no ser reales, mensajes con un tono oculto y situaciones cotidianas. Comprueba con qué precisión lees a los demás.",
+    "parts": "partes",
+    "minutes": "minutos",
+    "skills": "habilidades",
+    "start": "Comenzar el test",
+    "go": "Empezar",
+    "partOf": "Parte {n} de {t}",
+    "ms": "ms",
+    "rules": [
+      "Observa las caras con atención: algunas emociones duran menos de medio segundo.",
+      "Guíate por tu primera impresión.",
+      "Las respuestas reflejan lo que la mayoría de la gente sentiría o consideraría útil.",
+      "Todo se pausará si sales de la aplicación."
+    ],
+    "disclaimer": "Tus resultados son una medida de entrenamiento inspirada en investigaciones sobre el reconocimiento de emociones, microexpresiones y comprensión emocional. Las caras son ilustraciones animadas, no fotos. Esta no es una evaluación clínica o estandarizada.",
+    "sec": {
+      "micro": {
+        "name": "Microexpresiones",
+        "title": "Atrapa el destello",
+        "instr": "Una cara tranquila mostrará una emoción por solo una fracción de segundo y luego volverá a la neutralidad. Elige lo que viste. Los destellos son cada vez más cortos."
+      },
+      "subtle": {
+        "name": "Señales sutiles",
+        "title": "¿Real o educada?",
+        "instr": "Algunas sonrisas son genuinas, otras son solo educadas. Algunos sentimientos se muestran apenas un poco. Mira los ojos, no solo la boca."
+      },
+      "text": {
+        "name": "Tono en los mensajes",
+        "title": "Lee entre líneas",
+        "instr": "Mensajes cortos de amigos y colegas. Descubre cómo se siente realmente el remitente, no solo lo que dicen las palabras."
+      },
+      "situ": {
+        "name": "Personas y situaciones",
+        "title": "¿Qué están sintiendo?",
+        "instr": "Historias cortas cotidianas. Decide qué siente la persona y cuál es la mejor forma de responder."
+      },
+      "words": {
+        "name": "Vocabulario emocional",
+        "title": "Ponle nombre con precisión",
+        "instr": "Elige la palabra más precisa para un sentimiento y ordénalos según su intensidad."
+      }
+    },
+    "watchFace": "Observa la cara",
+    "whatSaw": "¿Qué viste?",
+    "emos": {
+      "happy": "Feliz",
+      "sad": "Triste",
+      "angry": "Enojado",
+      "afraid": "Asustado",
+      "surprised": "Sorprendido",
+      "disgusted": "Disgustado"
+    },
+    "subtle": {
+      "happy": "Complacido",
+      "sad": "Un poco decaído",
+      "angry": "Irritado",
+      "afraid": "Inquieto",
+      "disgusted": "Desanimado"
+    },
+    "smileQ": "¿Qué sonrisa es genuina?",
+    "leftF": "Izquierda",
+    "rightF": "Correcto",
+    "subQ": "¿Qué es lo que probablemente siente esta persona?",
+    "textQ": "¿Cómo se siente probablemente quien envía el mensaje?",
+    "orderHint": "Ordena: 1 = el más leve",
+    "levels": [
+      [
+        88,
+        "Excepcional"
+      ],
+      [
+        72,
+        "Alto"
+      ],
+      [
+        55,
+        "Bueno"
+      ],
+      [
+        38,
+        "En desarrollo"
+      ],
+      [
+        0,
+        "Emergente"
+      ]
+    ],
+    "types": {
+      "master": [
+        "Experto en emociones",
+        "Lees rostros, mensajes y situaciones con una precisión poco común, y sabes qué decir cuando es importante."
+      ],
+      "low": [
+        "Lógica primero",
+        "Te centras más en los hechos que en los sentimientos. Unos pocos hábitos para notar las emociones mejorarán aún más tus conversaciones y decisiones."
+      ],
+      "faces": [
+        "Lector de rostros",
+        "Captas expresiones fugaces y distingues una sonrisa real de una educada."
+      ],
+      "text": [
+        "Detective de tono",
+        "Escuchas el sentimiento detrás de los mensajes cortos, incluso cuando las palabras dicen otra cosa."
+      ],
+      "situ": [
+        "Lector de personas",
+        "Entiendes lo que otros sienten en situaciones reales y respondes de una manera que ayuda."
+      ],
+      "words": [
+        "Maestro de las palabras",
+        "Nombras los sentimientos con precisión, lo que te ayuda a entenderlos y gestionarlos."
+      ]
+    },
+    "yourType": "Tu tipo de inteligencia emocional",
+    "profile": "Tu perfil",
+    "domains": {
+      "faces": "Lectura de rostros",
+      "text": "Tono en mensajes",
+      "situ": "Entender situaciones",
+      "words": "Vocabulario emocional"
+    },
+    "numbers": "Tus números",
+    "stMicro": "Microexpresiones captadas",
+    "stFast": "Flash más corto captado",
+    "stSmile": "Sonrisas reales detectadas",
+    "stText": "Tonos de mensaje leídos correctamente",
+    "stSitu": "Situaciones leídas correctamente",
+    "blind": "Tu punto ciego",
+    "tips": {
+      "faces": "en las conversaciones, mira los ojos y las cejas, no solo la boca: muestran sentimientos que la gente intenta ocultar.",
+      "text": "antes de responder a un mensaje corto, pregúntate qué sentiría quien lo envía en su situación. Corto y seco suele significar disgusto.",
+      "situ": "cuando alguien comparta un problema, empieza con empatía (\"eso suena difícil\") antes de dar consejos o hacer comparaciones.",
+      "words": "intenta nombrar tus sentimientos con más precisión: \"irritado\" y \"decepcionado\" requieren acciones diferentes."
+    },
+    "again": "Haz la prueba de nuevo"
+  },
+  "content": {
+    "text": [
+      {
+        "ctx": "Le preguntaste a una amiga si le gustó tu regalo de cumpleaños.",
+        "who": "Emma",
+        "msg": "Oh. Gracias.",
+        "opts": [
+          "Encantada",
+          "Decepcionada",
+          "Asustada",
+          "Sorprendido y feliz"
+        ],
+        "a": 1
+      },
+      {
+        "ctx": "Tu colega responde después de que te pasaste de la fecha límite por segunda vez.",
+        "who": "Daniel",
+        "msg": "Genial. Simplemente genial. 🙃",
+        "opts": [
+          "Satisfecho",
+          "Confundido",
+          "Frustrado",
+          "Aliviado"
+        ],
+        "a": 2
+      },
+      {
+        "ctx": "Una amiga tuvo su entrevista de trabajo final ayer.",
+        "who": "Sofia",
+        "msg": "¡¡¡No puedo creer que realmente conseguí el trabajo!!! 😭😭",
+        "opts": [
+          "Desconsolado",
+          "Extasiado",
+          "Nervioso",
+          "Enojado"
+        ],
+        "a": 1
+      },
+      {
+        "ctx": "Cancelaste los planes de cena con tu pareja a último minuto.",
+        "who": "Alex",
+        "msg": "Está bien. Haz lo que quieras.",
+        "opts": [
+          "Sinceramente bien",
+          "Emocionado",
+          "Herido y molesto",
+          "Aburrido"
+        ],
+        "a": 2
+      },
+      {
+        "ctx": "Tu compañero de equipo, una hora antes de una presentación importante para un cliente.",
+        "who": "Ryan",
+        "msg": "¿Y si lo odian? Sigo revisando las diapositivas una y otra vez...",
+        "opts": [
+          "Confiado",
+          "Ansioso",
+          "Enojado",
+          "Indiferente"
+        ],
+        "a": 1
+      }
+    ],
+    "situ": [
+      {
+        "icon": "📊",
+        "lines": [
+          "Alex pasó dos semanas preparando una presentación.",
+          "Diez minutos antes de la reunión, esta se cancela.",
+          "Su jefe dice: \"No te preocupes, no es para tanto\"."
+        ],
+        "q": "¿Qué es lo más probable que sienta Alex?",
+        "opts": [
+          "Aliviado de no tener que presentar",
+          "Decepcionado y frustrado",
+          "Culpable por la cancelación",
+          "Orgulloso de su trabajo"
+        ],
+        "a": 1
+      },
+      {
+        "icon": "✈️",
+        "lines": [
+          "La mejor amiga de Mia se muda a otro país.",
+          "En la fiesta de despedida, Mia ríe y bromea toda la noche.",
+          "De camino a casa, está muy callada."
+        ],
+        "q": "¿Qué es lo más probable que sienta Mia?",
+        "opts": [
+          "Solo feliz: fue una gran fiesta",
+          "Feliz por su amiga, pero triste por perderla cerca",
+          "Enojada con su amiga por irse",
+          "Nada en especial: seguirán en contacto"
+        ],
+        "a": 1
+      },
+      {
+        "icon": "🏆",
+        "lines": [
+          "El jefe de Sam lo elogia frente a todo el equipo por un proyecto.",
+          "La mayor parte del trabajo la hizo en realidad Lena, que se sienta a su lado.",
+          "Lena no dice nada y mira su portátil."
+        ],
+        "q": "¿Cómo es más probable que se sienta Lena?",
+        "opts": [
+          "Herida e ignorada",
+          "Orgullosa de Sam",
+          "Aliviada de que nadie la notara",
+          "Aburrida por la reunión"
+        ],
+        "a": 0
+      },
+      {
+        "icon": "🐶",
+        "lines": [
+          "Una amiga te llama, disgustada.",
+          "Su perro está muy enfermo y el veterinario no está seguro de si se recuperará."
+        ],
+        "q": "¿Qué es lo primero más útil que puedes decir?",
+        "opts": [
+          "\"¡No te preocupes, estoy segura de que todo saldrá bien!\"",
+          "\"Lo siento muchísimo. Eso suena realmente duro. ¿Cómo lo estás llevando?\"",
+          "\"Al menos lo has tenido durante muchos años.\"",
+          "\"Mi perro también estuvo enfermo una vez, y fue incluso peor.\""
+        ],
+        "a": 1
+      },
+      {
+        "icon": "✉️",
+        "lines": [
+          "Tarde por la noche recibes un correo electrónico grosero e injusto de un cliente.",
+          "Sientes que tu cara se calienta. Estás furioso."
+        ],
+        "q": "¿Qué es lo más inteligente que puedes hacer?",
+        "opts": [
+          "Responder de inmediato y decirles exactamente lo que piensas",
+          "Reenviarlo a tu equipo con un comentario enfadado",
+          "Escribir un borrador, dejarlo reposar y responder con calma por la mañana",
+          "Ignorar al cliente por completo durante una semana"
+        ],
+        "a": 2
+      }
+    ],
+    "words": [
+      {
+        "type": "order",
+        "q": "Ordena estos sentimientos, del más leve al más intenso.",
+        "items": [
+          "Irritado",
+          "Enfadado",
+          "Furioso"
+        ]
+      },
+      {
+        "type": "pick",
+        "ctx": "Al mirar fotos antiguas de tu infancia, sientes un anhelo cálido y ligeramente triste por aquellos días.",
+        "q": "¿Qué palabra describe mejor este sentimiento?",
+        "opts": [
+          "Envidioso",
+          "Nostálgico",
+          "Avergonzado",
+          "Indiferente"
+        ],
+        "a": 1
+      },
+      {
+        "type": "order",
+        "q": "Ordena estos sentimientos, del más leve al más intenso.",
+        "items": [
+          "Satisfecho",
+          "Feliz",
+          "Eufórico"
+        ]
+      },
+      {
+        "type": "pick",
+        "ctx": "El día antes de una prueba médica, sigues preocupado de que puedan encontrar algo malo.",
+        "q": "¿Qué palabra describe mejor este sentimiento?",
+        "opts": [
+          "Exultante",
+          "Resentido",
+          "Aprensivo",
+          "Avergonzado"
+        ],
+        "a": 2
+      }
+    ]
+  },
+  "minutes": 10
+}

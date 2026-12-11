@@ -1,0 +1,158 @@
+{
+  "ui": {
+    "tag": "Uzmanība un koncentrācija · 8 minūtes",
+    "title": "Cik spēcīga ir tava <em>uzmanība</em>?",
+    "desc": "Ātras reakcijas, pulkstenis, kas pārbauda tavu pacietību, uzmanību novērsoši uznirstošie logi un kustīgu figūru plūsma. Pieci animēti izaicinājumi parāda, cik labi tu noturi uzmanību un kas to izjauc.",
+    "parts": "daļas",
+    "minutes": "minūtes",
+    "skills": "prasmes",
+    "start": "Sākt testu",
+    "go": "Sākt",
+    "partOf": "{n}. daļa no {t}",
+    "confirm": "Apstiprināt",
+    "rules": [
+      "Atrodi klusu brīdi: katrai daļai vajag visu tavu uzmanību.",
+      "Katra daļa sākas ar īsu demonstrāciju, ko darīt.",
+      "Dažas daļas ir ātras. Reaģē pēc iespējas ātri un precīzi.",
+      "Viss apstājas, ja pamet lietotni, un šis brīdis netiek ieskaitīts."
+    ],
+    "disclaimer": "Tavi rezultāti ir treniņu rādītājs, kas balstīts klasiskos uzmanības uzdevumos, piemēram, go/no-go, modrības pulkstenī, flanker uzdevumā, vizuālajā meklēšanā un skaitīšanā ar traucējumiem. Tie nav klīnisks vai diagnostisks novērtējums.",
+    "sec": {
+      "gonogo": {
+        "name": "Impulsu kontrole",
+        "title": "Spied, bet ne sarkano",
+        "chip": "Spied uz visiem burbuļiem, izņemot sarkano",
+        "hint": "Spied jebkur lodziņā",
+        "instr": "Burbuļi parādīsies ātri. Spied uz katra burbuļa, bet atturies, kad parādās sarkans. Svarīgi ir gan ātrums, gan paškontrole."
+      },
+      "clock": {
+        "name": "Modrība",
+        "title": "Vēro punktu",
+        "chip": "Pamanī dubultlēcienus",
+        "btn": "Dubultlēciens!",
+        "instr": "Punkts pārvietojas pa apli pa vienam solim. Dažreiz tas lec divus soļus uzreiz. Spied pogu katru reizi, kad redzi dubultlēcienu. Tas aizņem apmēram minūti."
+      },
+      "flanker": {
+        "name": "Noturība pret traucējumiem",
+        "title": "Seko vidējai bultiņai",
+        "chip": "Tikai vidējā bultiņa",
+        "instr": "Parādās bultiņu rinda. Spied tikai vidējās bultiņas virzienā. Neievēro bultiņas ap to un neievēro uznirstošos logus, kas mēģina novērst tavu uzmanību."
+      },
+      "search": {
+        "name": "Meklēšanas ātrums",
+        "title": "Atrodi atšķirīgo gredzenu",
+        "chip": "Atrodi atšķirīgo",
+        "instr": "Daudzi gredzeni atveras vienādi. Viens ir pagriezts citādi. Atrodi to un spied pēc iespējas ātrāk. Ekrānā ar katru reizi parādās arvien vairāk."
+      },
+      "stream": {
+        "name": "Nepārtraukta skaitīšana",
+        "title": "Skaiti zaļos rombus",
+        "chip": "Skaiti zaļos rombus",
+        "q": "Cik zaļos rombus tu redzēji?",
+        "instr": "Figūras kritīs 20 sekundes. Skaiti tikai zaļos rombus. Zaļie apļi un pārējie rombi netiek ieskaitīti."
+      }
+    },
+    "tapHere": "Spiešanas laukums",
+    "ms": " ms",
+    "done": "Gatavs!",
+    "left": "Pa kreisi",
+    "right": "Pa labi",
+    "sec_s": " s",
+    "foundIn": "Atrasts {s} s laikā",
+    "timeUp": "Laiks ir beidzies",
+    "wrong": "Nē, ne šis",
+    "notes": [
+      "Jauns ziņojums",
+      "Atgādinājums",
+      "Akcija beidzas šodien!",
+      "Mia nosūtīja foto"
+    ],
+    "noteTxt": [
+      "Čau, vai tev vēlāk ir brīvs?",
+      "Sanāksme pēc 5 minūtēm",
+      "Pieskaries, lai apskatītu piedāvājumu",
+      "👀 Tev tas jāredz"
+    ],
+    "levels": [
+      [
+        88,
+        "Ļoti asa"
+      ],
+      [
+        72,
+        "Spēcīga"
+      ],
+      [
+        55,
+        "Noturīga"
+      ],
+      [
+        38,
+        "Klīstoša"
+      ],
+      [
+        0,
+        "Izklaidīga"
+      ]
+    ],
+    "types": {
+      "master": [
+        "Lāzera fokuss",
+        "Ātrs, precīzs un grūti novēršams. Tu ilgi noturi uzmanību un ieslēdz to tieši tad, kad nepieciešams."
+      ],
+      "low": [
+        "Brīvi klīdošs prāts",
+        "Tava uzmanība ātri pāriet no viena uz otru. Tas palīdz radošumam, bet koncentrētam darbam nepieciešami daži vienkārši ieradumi, kas to pasargā."
+      ],
+      "control": [
+        "Stabila roka",
+        "Tava paškontrole ir tava stiprā puse: tu reti reaģē pirms padomā, pat laika spiedienā."
+      ],
+      "vigilance": [
+        "Sargs",
+        "Tu ilgu laiku paliec modrs un pamani retus signālus, ko citi palaiž garām."
+      ],
+      "distraction": [
+        "Trokšņu bloķētājs",
+        "Uznirstošie logi un juceklis tevi gandrīz neskar. Tu pieķeries tam, kas ir svarīgi, un pārējo ignorē."
+      ],
+      "speed": [
+        "Ātrs skenētājs",
+        "Tu ātri atrodi to, ko meklē, un strauji reaģē, pat ja ekrāns ir pilns ar informāciju."
+      ]
+    },
+    "yourType": "Tavs fokusa tips",
+    "profile": "Tavs profils",
+    "domains": {
+      "control": "Impulsu kontrole",
+      "vigilance": "Noturīga uzmanība",
+      "distraction": "Izturība pret traucēkļiem",
+      "speed": "Ātrums un meklēšana"
+    },
+    "curveH": "Tavs fokuss laika gaitā",
+    "curveL": [
+      "Pirmā puse",
+      "Otrā puse"
+    ],
+    "curveDrop": "Tava uzmanība modrības uzdevuma otrajā pusē samazinājās. Īsi pārtraukumi ik pēc 25 līdz 45 minūtēm var palīdzēt to noturēt.",
+    "curveRise": "Uzdevumam ritot, tu kļuvi arvien asāks: tev vajag īsu iesildīšanos, lai sasniegtu pilnu fokusu.",
+    "curveFlat": "Tava uzmanība bija stabila no sākuma līdz beigām.",
+    "numbers": "Tavi skaitļi",
+    "stRT": "Vidējais reakcijas laiks",
+    "stFalse": "Pieskārieni sarkanajiem burbuļiem",
+    "stMissed": "Izlaistie burbuļi",
+    "stClock": "Noķertie dubultlēcieni",
+    "stCost": "Palēninājums traucēkļu dēļ",
+    "stSearch": "Vidējais meklēšanas laiks",
+    "stCount": "Tavs rezultāts / reālais rezultāts",
+    "blind": "Tavs akli plankums",
+    "tips": {
+      "control": "kad jūti vēlmi rīkoties, paņem pussekundes pauzi. Ātrums ir bezjēdzīgs, ja darbība ir nepareiza.",
+      "vigilance": "garos, vienmuļos uzdevumos uzliec taimeri īsiem pārtraukumiem un maini pozu vai uzdevumu ik pēc pusstundas.",
+      "distraction": "koncentrēta darba laikā izslēdzi paziņojumus un atstāj atvērtu tikai vienu logu. Katrs uznirstošais logs tev izmaksā vairāk par sekundi.",
+      "speed": "skenē pēc noteikta parauga, rindu pa rindai, nevis skaties apkārt haotiski. Tā meklēšana kļūst ātrāka un uzticamāka."
+    },
+    "again": "Veic testu vēlreiz"
+  },
+  "minutes": 8
+}

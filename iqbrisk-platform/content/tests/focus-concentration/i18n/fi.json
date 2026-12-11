@@ -1,0 +1,158 @@
+{
+  "ui": {
+    "tag": "Keskittyminen ja tarkkaavaisuus · 8 minuuttia",
+    "title": "Kuinka vahva <em>keskittymiskykysi</em> on?",
+    "desc": "Nopeat reaktiot, kärsivyyttä testaava kello, häiritsevät ponnahdusviestit ja virta liikkuvia muotoja. Viisi animoitua haastetta näyttävät, kuinka hyvin pidät huomiosi koossa – ja mikä sen rikkoo.",
+    "parts": "osaa",
+    "minutes": "minuuttia",
+    "skills": "taitoa",
+    "start": "Aloita testi",
+    "go": "Aloita",
+    "partOf": "Osa {n} / {t}",
+    "confirm": "Vahvista",
+    "rules": [
+      "Valitse rauhallinen hetki: jokainen osa vaatii täyden huomiosi.",
+      "Jokainen osa alkaa lyhyellä demolla, joka näyttää, mitä tehdään.",
+      "Muutama osa on nopea. Reagoi niin nopeasti ja tarkasti kuin pystyt.",
+      "Kaikki pysähtyy, jos poistut sovelluksesta, eikä sitä hetkeä lasketa."
+    ],
+    "disclaimer": "Tuloksesi ovat harjoitusmitta, joka perustuu klassisiin tarkkaavaisuustehtäviin, kuten go/no-go-tehtävään, valppauskelloon, flanker-tehtävään, visuaaliseen hakuun ja laskemiseen häiriöiden alla. Ne eivät ole kliininen tai diagnostinen arvio.",
+    "sec": {
+      "gonogo": {
+        "name": "Impulssikontrolli",
+        "title": "Napauta, mutta ei punaista",
+        "chip": "Napauta kaikkia kuplia paitsi punaisia",
+        "hint": "Napauta missä tahansa laatikossa",
+        "instr": "Kuplia ilmestyy nopeasti. Napauta jokaista kuplaa, mutta pidättäydy, kun punainen ilmestyy. Sekä nopeus että itsekontrolli lasketaan."
+      },
+      "clock": {
+        "name": "Valppaus",
+        "title": "Seuraa pistettä",
+        "chip": "Huomaa kaksoishypyt",
+        "btn": "Kaksoishyppy!",
+        "instr": "Piste liikkuu ympyrässä yhden askeleen kerrallaan. Joskus se hyppää kaksi askelta kerralla. Napauta nappia aina, kun näet kaksoishypyn. Kestää noin minuutin."
+      },
+      "flanker": {
+        "name": "Häiriönsietokyky",
+        "title": "Seuraa keskimmäistä nuolta",
+        "chip": "Vain keskimmäinen nuoli",
+        "instr": "Nuolet ilmestyvät riviin. Napauta vain keskimmäisen nuolen suuntaa. Ohita sen ympärillä olevat nuolet sekä ponnahdusviestit, jotka yrittävät herättää huomiosi."
+      },
+      "search": {
+        "name": "Hakunopeus",
+        "title": "Etsi erilainen rengas",
+        "chip": "Etsi erilainen",
+        "instr": "Monet renkaat avautuvat samalla tavalla. Yksi on käännettynä eri tavalla. Etsi se ja napauta sitä niin nopeasti kuin pystyt. Ruutu täyttyy joka kierroksella enemmän."
+      },
+      "stream": {
+        "name": "Jatkuva laskenta",
+        "title": "Laske vihreät timantit",
+        "chip": "Laske vihreät timantit",
+        "q": "Kuinka monta vihreää timanttia näit?",
+        "instr": "Muotoja putoaa 20 sekunnin ajan. Laske vain vihreät timantit. Vihreät ympyrät ja muut timantit eivät mene laskuun."
+      }
+    },
+    "tapHere": "Napautusalue",
+    "ms": " ms",
+    "done": "Valmis!",
+    "left": "Vasen",
+    "right": "Oikea",
+    "sec_s": " s",
+    "foundIn": "Löytyi ajassa {s} s",
+    "timeUp": "Aika loppui",
+    "wrong": "Ei tuota",
+    "notes": [
+      "Uusi viesti",
+      "Muistutus",
+      "Alennus päättyy tänään!",
+      "Mia lähetti valokuvan"
+    ],
+    "noteTxt": [
+      "Hei, onko sinulla myöhemmin aikaa?",
+      "Kokous 5 minuutin kuluttua",
+      "Napauta nähdäksesi tarjouksen",
+      "👀 Tätä on pakko nähdä"
+    ],
+    "levels": [
+      [
+        88,
+        "Terävä"
+      ],
+      [
+        72,
+        "Vahva"
+      ],
+      [
+        55,
+        "Vakaa"
+      ],
+      [
+        38,
+        "Harhaileva"
+      ],
+      [
+        0,
+        "Hajanainen"
+      ]
+    ],
+    "types": {
+      "master": [
+        "Lasertarkka keskittyminen",
+        "Nopea, tarkka ja vaikeasti häirittävä. Keskityt pitkiä aikoja kerralla ja kytket huomion päälle täsmälleen silloin, kun sitä tarvitaan."
+      ],
+      "low": [
+        "Vapaasti vaeltava mieli",
+        "Huomiosi siirtyy nopeasti asiasta toiseen. Se auttaa luovuutta, mutta keskittyminen vaatii muutamia yksinkertaisia tapoja, jotka suojaavat sitä."
+      ],
+      "control": [
+        "Vakaa käsi",
+        "Itsehillintäsi on vahvuutesi: reagoit harvoin ennen kuin ehdit ajatella, edes aikapaineen alla."
+      ],
+      "vigilance": [
+        "Valpas vartija",
+        "Pysyt valppaana pitkiä aikoja ja huomaat harvinaisia signaaleja, jotka muilta jäävät huomaamatta."
+      ],
+      "distraction": [
+        "Melun estäjä",
+        "Ponnahdusikkunat ja sekasotku eivät juuri horjuta sinua. Lukitset huomiosi olennaiseen ja ohitat loput."
+      ],
+      "speed": [
+        "Nopea skannaaja",
+        "Löydät etsimäsi nopeasti ja reagoit ripeästi, vaikka näyttö olisi täynnä asioita."
+      ]
+    },
+    "yourType": "Keskittymistyylisi",
+    "profile": "Profiilisi",
+    "domains": {
+      "control": "Impulssikontrolli",
+      "vigilance": "Huomion kestävyys",
+      "distraction": "Häiriönsietokyky",
+      "speed": "Nopeus ja haku"
+    },
+    "curveH": "Keskittymisesi ajan kuluessa",
+    "curveL": [
+      "Ensimmäinen puolisko",
+      "Toinen puolisko"
+    ],
+    "curveDrop": "Huomiosi laski valppautehtävän toisella puoliskolla. Lyhyet tauot 25–45 minuutin välein auttavat sinua ylläpitämään huomiota.",
+    "curveRise": "Terävöidyit tehtävän edetessä: tarvitset lyhyen lämmittelyn päästäksesi täyteen keskittymiseen.",
+    "curveFlat": "Huomiosi pysyi vakaana alusta loppuun.",
+    "numbers": "Lukusi",
+    "stRT": "Keskimääräinen reaktioaika",
+    "stFalse": "Napautukset punaisiin kupliin",
+    "stMissed": "Ohitetut kuplat",
+    "stClock": "Kiinniotetut kaksoishypyt",
+    "stCost": "Hidastuminen häiriöistä",
+    "stSearch": "Keskimääräinen hakuaika",
+    "stCount": "Oma lukumääräsi / todellinen lukumäärä",
+    "blind": "Sokea pisteesi",
+    "tips": {
+      "control": "kun tunnet tarvetta reagoida, pidä puolen sekunnin tauko. Nopeus ei auta, jos toiminta on väärä.",
+      "vigilance": "kun teet pitkiä ja yksitoikkoisia tehtäviä, aseta ajastin lyhyille tauoille ja vaihda asentoa tai tehtävää puolen tunnin välein.",
+      "distraction": "kytke ilmoitukset pois päältä keskittyneen työn ajaksi ja pidä vain yksi ikkuna auki. Jokainen ponnahdus vie sinulta yli sekunnin.",
+      "speed": "tutki kuva kiinteässä järjestyksessä rivi kerrallaan sen sijaan, että katselisit satunnaisesti ympäriinsä. Se tekee hausta nopeampaa ja luotettavampaa."
+    },
+    "again": "Tee testi uudelleen"
+  },
+  "minutes": 8
+}

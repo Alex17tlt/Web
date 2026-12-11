@@ -1,0 +1,330 @@
+{
+  "ui": {
+    "tag": "Emocionālā inteliģence · 10 minūtes",
+    "title": "Cik labi tu <em>atpazīsti emocijas</em>?",
+    "desc": "Animētas sejas, kas uz mirkli parāda jūtu, smaidi, kas var nebūt īsti, ziņas ar slēptu toni un ikdienas situācijas. Uzzini, cik precīzi tu izlasi cilvēkus.",
+    "parts": "daļas",
+    "minutes": "minūtes",
+    "skills": "prasmes",
+    "start": "Sākt testu",
+    "go": "Sākt",
+    "partOf": "{n}. daļa no {t}",
+    "ms": "ms",
+    "rules": [
+      "Raugi rūpīgi sejās: dažas emocijas ilgst mazāk par pussekundi.",
+      "Paļaujies uz pirmo iespaidu.",
+      "Atbildes atspoguļo to, ko lielākā daļa cilvēku justu vai uzskatītu par noderīgu.",
+      "Viss apstājas, ja pamet lietotni."
+    ],
+    "disclaimer": "Tavi rezultāti ir treniņu rādītājs, kas iedvesmots no pētījumiem par emociju atpazīšanu, mikroizteiksmēm un emocionālo izpratni. Sejas ir animētas ilustrācijas, nevis fotogrāfijas. Šis nav klīnisks vai standartizēts novērtējums.",
+    "sec": {
+      "micro": {
+        "name": "Mikroizteiksmes",
+        "title": "Pamanī uzplaiksnījumu",
+        "instr": "Mierīga seja uz mirkli parāda emociju un tad atgriežas neitrālā. Izvēlies to, ko redzēji. Uzplaiksnījumi kļūst arvien īsāki."
+      },
+      "subtle": {
+        "name": "Smalkie signāli",
+        "title": "Īsts vai pieklājīgs?",
+        "instr": "Daži smaidi ir īsti, daži tikai pieklājīgi. Dažas jūtas parādās tikai nedaudz. Raugi acīs, ne tikai mutē."
+      },
+      "text": {
+        "name": "Ziņu tonis",
+        "title": "Lasi starp rindām",
+        "instr": "Īsas ziņas no draugiem un kolēģiem. Noskaidro, kā sūtītājs jūtas patiesībā, ne tikai to, ko saka vārdi."
+      },
+      "situ": {
+        "name": "Cilvēki un situācijas",
+        "title": "Ko viņi jūt?",
+        "instr": "Īsti ikdienas stāsti. Izlemj, ko cilvēks jūt, un kā vislabāk atbildēt."
+      },
+      "words": {
+        "name": "Emociju vārdu krājums",
+        "title": "Nosauc precīzi",
+        "instr": "Izvēlies precīzāko vārdu jūtai un sakārto jūtas pēc spēka."
+      }
+    },
+    "watchFace": "Vēro seju",
+    "whatSaw": "Ko redzēji?",
+    "emos": {
+      "happy": "Prieks",
+      "sad": "Skumjas",
+      "angry": "Dusmas",
+      "afraid": "Bailes",
+      "surprised": "Pārsteigums",
+      "disgusted": "Riebums"
+    },
+    "subtle": {
+      "happy": "Apmierināts",
+      "sad": "Mazliet skumjš",
+      "angry": "Kairināts",
+      "afraid": "Nemierīgs",
+      "disgusted": "Aizvainots"
+    },
+    "smileQ": "Kurš smaids ir īsts?",
+    "leftF": "Pa kreisi",
+    "rightF": "Pareizi",
+    "subQ": "Ko šis cilvēks, visticamāk, jūt?",
+    "textQ": "Kā, visticamāk, jūtas sūtītājs?",
+    "orderHint": "Uzsit secībā: 1 = vismaigākais",
+    "levels": [
+      [
+        88,
+        "Izcils"
+      ],
+      [
+        72,
+        "Augsts"
+      ],
+      [
+        55,
+        "Labs"
+      ],
+      [
+        38,
+        "Attīstās"
+      ],
+      [
+        0,
+        "Iezīmējas"
+      ]
+    ],
+    "types": {
+      "master": [
+        "Emociju eksperts",
+        "Tu izlasi sejas, ziņas un situācijas ar neparastu precizitāti un zini, ko teikt, kad tas ir svarīgi."
+      ],
+      "low": [
+        "Vispirms loģika",
+        "Tevi vairāk interesē fakti nekā emocijas. Daži ieradumi emociju pamanīšanai padarīs tavas sarunas un lēmumus vēl labākus."
+      ],
+      "faces": [
+        "Seju lasītājs",
+        "Tu pamanāmi mirkļa sejas izteiksmes un atšķir īstu smaidu no pieklājīga smaida."
+      ],
+      "text": [
+        "Toņu detektīvs",
+        "Tu sadzird emociju aiz īsām ziņām, pat ja vārdi saka ko citu."
+      ],
+      "situ": [
+        "Cilvēku lasītājs",
+        "Tu saproti, ko citi jūt reālās situācijās, un atbildi tā, lai tiešām palīdzētu."
+      ],
+      "words": [
+        "Emociju vārdu meistars",
+        "Tu precīzi nosauci emocijas, un tas palīdz tās saprast un vadīt."
+      ]
+    },
+    "yourType": "Tavs emocionālā intelekta tips",
+    "profile": "Tavs profils",
+    "domains": {
+      "faces": "Seju lasīšana",
+      "text": "Tonis ziņās",
+      "situ": "Situāciju izpratne",
+      "words": "Emociju vārdu krājums"
+    },
+    "numbers": "Tavi rādītāji",
+    "stMicro": "Pamanītās mikroizteiksmes",
+    "stFast": "Īsākais mirklis, ko pamanīji",
+    "stSmile": "Pamanīti īsti smaidi",
+    "stText": "Pareizi nolasīti ziņu toņi",
+    "stSitu": "Pareizi nolasītas situācijas",
+    "blind": "Tavs aklais punkts",
+    "tips": {
+      "faces": "sarunās pievērs uzmanību acīm un uzacīm, ne tikai mutei: tās atklāj emocijas, ko cilvēki mēģina slēpt.",
+      "text": "pirms atbildēt uz īsu ziņu, padomā, ko sūtītājs justos viņa situācijā. Īsa un vienmuļa ziņa bieži nozīmē sarūgtinājumu.",
+      "situ": "kad kāds dalās ar problēmu, sāc ar empātiju (\"tas skan grūti\"), nevis uzreiz ar padomiem vai salīdzinājumiem.",
+      "words": "mēģini nosaukt savas emocijas precīzāk: \"kaitināts\" un \"sarūgtināts\" prasa dažādas rīcības."
+    },
+    "again": "Veic testu vēlreiz"
+  },
+  "content": {
+    "text": [
+      {
+        "ctx": "Tu pajautāji draudzenei, vai viņai patika tava dzimšanas dienas dāvana.",
+        "who": "Emma",
+        "msg": "Ak. Paldies.",
+        "opts": [
+          "Priecīgs",
+          "Sarūgtināts",
+          "Bail",
+          "Pārsteigts un laimīgs"
+        ],
+        "a": 1
+      },
+      {
+        "ctx": "Jūsu kolēģis atbild pēc tam, kad otro reizi nokavējāt termiņu.",
+        "who": "Daniel",
+        "msg": "Lieliski. Vienkārši lieliski. 🙃",
+        "opts": [
+          "Apmierināts",
+          "Apjucis",
+          "Frustrēts",
+          "Atvieglots"
+        ],
+        "a": 2
+      },
+      {
+        "ctx": "Draudzene vakar bija pēdējā darba intervijā.",
+        "who": "Sofia",
+        "msg": "Nevaru noticēt, ka tiešām dabūju darbu!!! 😭😭",
+        "opts": [
+          "Satriekts",
+          "Pārpilns prieka",
+          "Nervozs",
+          "Sajūsmā"
+        ],
+        "a": 1
+      },
+      {
+        "ctx": "Jūs pēdējā brīdī atcēlāt vakariņas ar savu partneri.",
+        "who": "Alex",
+        "msg": "Nav ko darīt. Dari, ko gribi.",
+        "opts": [
+          "Patiesi mierīgs",
+          "Sajūsmā",
+          "Aizvainots un sarūgtināts",
+          "Garlaicīgi"
+        ],
+        "a": 2
+      },
+      {
+        "ctx": "Tavs komandas biedrs, stundu pirms lielā klienta prezentācijas.",
+        "who": "Ryan",
+        "msg": "Ko ja viņiem nepatiks? Es atkal un atkal pārbaudu slaidus…",
+        "opts": [
+          "Pašpārliecināts",
+          "Nemierīgs",
+          "Sajūsmā",
+          "Vienaldzīgs"
+        ],
+        "a": 1
+      }
+    ],
+    "situ": [
+      {
+        "icon": "📊",
+        "lines": [
+          "Alex divas nedēļas gatavoja prezentāciju.",
+          "Desmit minūtes pirms tikšanās tā tiek atcelta.",
+          "Viņa vadītājs saka: \"Nekas, tas nav liels darījums.\""
+        ],
+        "q": "Ko Alex visdrīzāk jūt?",
+        "opts": [
+          "Atvieglojumu, ka nav jāprezentē",
+          "Vīlušies un frustrēti",
+          "Vainas apziņu par atcelšanu",
+          "Lepnību par savu darbu"
+        ],
+        "a": 1
+      },
+      {
+        "icon": "✈️",
+        "lines": [
+          "Mia labākā draudzene pārceļas uz citu valsti.",
+          "Atvadīšanās ballītē Mia smejas un joko visu vakaru.",
+          "Ceļā mājup viņa ir ļoti klusa."
+        ],
+        "q": "Ko Mia visdrīzāk jūt?",
+        "opts": [
+          "Tikai prieku: ballīte bija lieliska",
+          "Prieku par draudzeni, bet skumjas, ka viņa būs tālu",
+          "Dusmas uz draudzeni, ka viņa aiziet",
+          "Nekā īpaša: viņas turpinās sazināties"
+        ],
+        "a": 1
+      },
+      {
+        "icon": "🏆",
+        "lines": [
+          "Sema priekšnieks visas komandas priekšā slavē viņu par projektu.",
+          "Lielāko daļu darba patiesībā paveica Lena, kas sēž blakus viņam.",
+          "Lena neko nesaka un skatās savā klēpjdatorā."
+        ],
+        "q": "Kā Lena visdrīzāk jūtas?",
+        "opts": [
+          "Aizvainota un nepamanīta",
+          "Lepna par Samu",
+          "Atvieglota, ka neviens viņu nepamanīja",
+          "Garlaikojusies sanāksmē"
+        ],
+        "a": 0
+      },
+      {
+        "icon": "🐶",
+        "lines": [
+          "Tev zvana draudzene, kas ir ļoti satraukta.",
+          "Viņas suns ir ļoti slims, un veterinārārsts nav pārliecināts, vai viņš atveseļosies."
+        ],
+        "q": "Ko vislabāk pateikt vispirms?",
+        "opts": [
+          "\"Neraizojies, viss noteikti būs kārtībā!\"",
+          "\"Man ļoti žēl. Tas izklausās patiešām grūti. Kā tu to izturi?\"",
+          "\"Vismaz tev viņš ir bijis daudzus gadus.\"",
+          "\"Arī man suns reiz slimoja, un tas bija vēl sliktāk.\""
+        ],
+        "a": 1
+      },
+      {
+        "icon": "✉️",
+        "lines": [
+          "Vēlā naktī tu no klienta saņem rupju un netaisnīgu e-pastu.",
+          "Tu jūti, ka seja tev kļūst karsta. Tavā sirdī vārās dusmas."
+        ],
+        "q": "Ko būtu visgudrāk darīt?",
+        "opts": [
+          "Uzreiz atbildēt un pateikt viņiem, ko tu tiešām domā",
+          "Pārsūtīt to savai komandai ar dusmīgu komentāru",
+          "Uzrakstīt melnrakstu, atstāt to pa nakti un no rīta mierīgi atbildēt",
+          "Pilnīgi ignorēt klientu veselu nedēļu"
+        ],
+        "a": 2
+      }
+    ],
+    "words": [
+      {
+        "type": "order",
+        "q": "Sarindo šīs izjūtas no vieglākās līdz spēcīgākajai.",
+        "items": [
+          "Kaitinājums",
+          "Dusmas",
+          "Trakums"
+        ]
+      },
+      {
+        "type": "pick",
+        "ctx": "Skatoties vecās fotogrāfijas no savas bērnības, tu jūti siltas, nedaudz skumjas ilgas pēc tām dienām.",
+        "q": "Kurš vārds vislabāk atbilst šai izjūtai?",
+        "opts": [
+          "Skaudība",
+          "Nostalģija",
+          "Kauns",
+          "Vienaldzība"
+        ],
+        "a": 1
+      },
+      {
+        "type": "order",
+        "q": "Sarindo šīs izjūtas no vieglākās līdz spēcīgākajai.",
+        "items": [
+          "Apmierinātība",
+          "Prieks",
+          "Ekstāze"
+        ]
+      },
+      {
+        "type": "pick",
+        "ctx": "Dienu pirms veselības pārbaudes tu nepārtraukti uztraucies, ka varētu atklāt kaut ko sliktu.",
+        "q": "Kurš vārds vislabāk atbilst šai izjūtai?",
+        "opts": [
+          "Pārpriecāts",
+          "Aizvainots",
+          "Bažīgs",
+          "Apmulsis"
+        ],
+        "a": 2
+      }
+    ]
+  },
+  "minutes": 10
+}

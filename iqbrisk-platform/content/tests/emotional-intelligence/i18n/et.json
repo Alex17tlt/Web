@@ -1,0 +1,330 @@
+{
+  "ui": {
+    "tag": "Emotsionaalne intelligentsus · 10 minutit",
+    "title": "Kui hästi oskad sa <em>emotsioone lugeda</em>?",
+    "desc": "Animeeritud näod, mis näitavad tunnet vaid murdosa sekundi jooksul, naeratused, mis ei pruugi olla päris, sõnumid peidetud tooniga ja igapäevased olukorrad. Vaata, kui täpselt sa inimesi loed.",
+    "parts": "osa",
+    "minutes": "minutit",
+    "skills": "oskust",
+    "start": "Alusta testi",
+    "go": "Alusta",
+    "partOf": "Osa {n} / {t}",
+    "ms": "ms",
+    "rules": [
+      "Vaata nägusid tähelepanelikult: mõned emotsioonid kestavad vähem kui pool sekundit.",
+      "Järgi oma esimest muljet.",
+      "Vastused peegeldavad seda, mida enamik inimesi tunneks või peaks kasulikuks.",
+      "Kõik peatub, kui lahkud rakendusest."
+    ],
+    "disclaimer": "Sinu tulemused on treeningmõõdik, mis põhineb emotsioonide äratundmise, mikroväljenduste ja emotsionaalse mõistmise uurimistööl. Näod on animeeritud illustratsioonid, mitte fotod. See ei ole kliiniline ega standardiseeritud hindamine.",
+    "sec": {
+      "micro": {
+        "name": "Mikroväljendused",
+        "title": "Püüa välk kinni",
+        "instr": "Rahulik nägu näitab emotsiooni vaid murdosa sekundit ja läheb seejärel tagasi neutraalseks. Vali, mida nägid. Välgud muutuvad üha lühemaks."
+      },
+      "subtle": {
+        "name": "Peened signaalid",
+        "title": "Päris või viisakas?",
+        "instr": "Mõned naeratused on päris, mõned ainult viisakad. Mõned tunded näitavad end vaid pisut. Vaata silmi, mitte ainult suud."
+      },
+      "text": {
+        "name": "Toon sõnumites",
+        "title": "Loe ridade vahelt",
+        "instr": "Lühisõnumid sõpradelt ja kolleegidelt. Arva välja, kuidas saatja tegelikult tunneb, mitte ainult see, mida sõnad ütlevad."
+      },
+      "situ": {
+        "name": "Inimesed ja olukorrad",
+        "title": "Mida nad tunnevad?",
+        "instr": "Lühikesed igapäevased lood. Otsusta, mida inimene tunneb ja kuidas kõige paremini reageerida."
+      },
+      "words": {
+        "name": "Emotsioonide sõnavara",
+        "title": "Nimeta täpselt",
+        "instr": "Vali tundele kõige täpsem sõna ja järjesta tunded tugevuse järgi."
+      }
+    },
+    "watchFace": "Vaata nägu",
+    "whatSaw": "Mida sa nägid?",
+    "emos": {
+      "happy": "Rõõmus",
+      "sad": "Kurb",
+      "angry": "Vihane",
+      "afraid": "Hirmul",
+      "surprised": "Üllatunud",
+      "disgusted": "Vastikustunne"
+    },
+    "subtle": {
+      "happy": "Rahul",
+      "sad": "Veidi kurvameelne",
+      "angry": "Ärritunud",
+      "afraid": "Rahutu",
+      "disgusted": "Jahmatanud"
+    },
+    "smileQ": "Milline naeratus on päris?",
+    "leftF": "Vasakul",
+    "rightF": "Õige",
+    "subQ": "Mida see inimene kõige tõenäolisemalt tunneb?",
+    "textQ": "Kuidas saatja kõige tõenäolisemalt tunneb?",
+    "orderHint": "Puuduta järjekorras: 1 = kõige leebem",
+    "levels": [
+      [
+        88,
+        "Erakordne"
+      ],
+      [
+        72,
+        "Kõrge"
+      ],
+      [
+        55,
+        "Hea"
+      ],
+      [
+        38,
+        "Arenduv"
+      ],
+      [
+        0,
+        "Algav"
+      ]
+    ],
+    "types": {
+      "master": [
+        "Emotsiooniekspert",
+        "Sa loed nägusid, sõnumeid ja olukordi erakordse täpsusega ning tead, mida tähtsal hetkel öelda."
+      ],
+      "low": [
+        "Loogika esiplaanil",
+        "Keskendud pigem faktidele kui tunnetele. Mõned harjumused emotsioonide märkamiseks muudavad sinu vestlused ja otsused veelgi paremaks."
+      ],
+      "faces": [
+        "Näolugeja",
+        "Sa märkad mööduvaid ilmeid ja eristad ehtsat naeratust viisakast."
+      ],
+      "text": [
+        "Toonidetektiiv",
+        "Sa tajud lühikeste sõnumite taga olevat tunnet, isegi kui sõnad ütlevad midagi muud."
+      ],
+      "situ": [
+        "Inimeste lugeja",
+        "Sa mõistad, mida teised reaalsetes olukordades tunnevad, ja vastad viisil, mis aitab."
+      ],
+      "words": [
+        "Emotsioonide sõnasepp",
+        "Sa nimetad tundeid täpselt, mis aitab sul neid mõista ja hallata."
+      ]
+    },
+    "yourType": "Sinu emotsionaalse intelligentsi tüüp",
+    "profile": "Sinu profiil",
+    "domains": {
+      "faces": "Nägude lugemine",
+      "text": "Toon sõnumites",
+      "situ": "Olukordade mõistmine",
+      "words": "Emotsioonide sõnavara"
+    },
+    "numbers": "Sinu numbrid",
+    "stMicro": "Märkatud mikroilmed",
+    "stFast": "Lühim välk, mille märkasid",
+    "stSmile": "Märgatud ehtsad naeratused",
+    "stText": "Õigesti loetud sõnumitoonid",
+    "stSitu": "Õigesti loetud olukorrad",
+    "blind": "Sinu pimekoht",
+    "tips": {
+      "faces": "vestlustes vaata silmade ja kulmude poole, mitte ainult suule: just nemad näitavad tundeid, mida inimesed püüavad varjata.",
+      "text": "enne lühisõnumile vastamist mõtle, mida saatja tema olukorras tunneks. Lühike ja tuim tähendab sageli pahameelt.",
+      "situ": "kui keegi jagab probleemi, alusta kaastundega („see kõlab raske“) enne nõuandeid või võrdlusi.",
+      "words": "proovi oma tundeid täpsemalt nimetada: „ärritunud“ ja „pettunud“ nõuavad erinevaid reaktsioone."
+    },
+    "again": "Tee test uuesti"
+  },
+  "content": {
+    "text": [
+      {
+        "ctx": "Küsisid sõbrannalt, kas talle meeldis sinu sünnipäevakingitus.",
+        "who": "Emma",
+        "msg": "Ah. Aitäh.",
+        "opts": [
+          "Vaimustunud",
+          "Pettunud",
+          "Hirmul",
+          "Üllatatud ja rõõmus"
+        ],
+        "a": 1
+      },
+      {
+        "ctx": "Kolleeg vastab pärast seda, kui sa tähtajaga teist korda hiljaks jäid.",
+        "who": "Daniel",
+        "msg": "Suurepärane. Lihtsalt suurepärane. 🙃",
+        "opts": [
+          "Rahul",
+          "Segaduses",
+          "Frustreeritud",
+          "Kergendunud"
+        ],
+        "a": 2
+      },
+      {
+        "ctx": "Sõbrannal oli eile viimane töövestlus.",
+        "who": "Sofia",
+        "msg": "Ma ei jõua uskuda, et ma tõesti selle töö sain!!! 😭😭",
+        "opts": [
+          "Murtud südamega",
+          "Üliõnnelik",
+          "Närviline",
+          "Vihane"
+        ],
+        "a": 1
+      },
+      {
+        "ctx": "Sa tühistasid viimasel hetkel kallimaga plaanitud õhtusöögi.",
+        "who": "Alex",
+        "msg": "Kõik on ju korras. Tee, mis sulle meeldib.",
+        "opts": [
+          "Tõesti korras",
+          "Põnevil",
+          "Haavatud ja pahandatud",
+          "Igastunud"
+        ],
+        "a": 2
+      },
+      {
+        "ctx": "Su tiimikaaslane tund aega enne suurt kliendiesitlust.",
+        "who": "Ryan",
+        "msg": "Mis siis, kui see neile ei meeldi? Vaatan slaidid uuesti ja uuesti üle…",
+        "opts": [
+          "Enesekindel",
+          "Ärevil",
+          "Vihane",
+          "Ükskõikne"
+        ],
+        "a": 1
+      }
+    ],
+    "situ": [
+      {
+        "icon": "📊",
+        "lines": [
+          "Alex valmistas kaks nädalat ettekannet ette.",
+          "Kümme minutit enne kohtumist tühistatakse ära.",
+          "Tema juht ütleb: „Ära muretse, see pole midagi erilist.”"
+        ],
+        "q": "Mida Alex kõige tõenäolisemalt tunneb?",
+        "opts": [
+          "Kergendunud, et ta ei pea enam esinema",
+          "Pettunud ja frustreeritud",
+          "Süütunne tühistamise pärast",
+          "Oma töö peale uhke"
+        ],
+        "a": 1
+      },
+      {
+        "icon": "✈️",
+        "lines": [
+          "Mia parim sõbranna kolib teise riiki.",
+          "Hüvastijättupeol naerab ja naljatab Mia kogu õhtu.",
+          "Teel koju on ta väga vaikne."
+        ],
+        "q": "Mida Mia kõige tõenäolisemalt tunneb?",
+        "opts": [
+          "Ainult rõõmus: see oli suurepärane pidu",
+          "Rõõmus sõbranna pärast, kurb, et peab ta enda lähedalt ära kaotama.",
+          "Vihane sõbranna peale, et see ära läheb.",
+          "Mitte midagi suurt: nad jäävad ühenduses."
+        ],
+        "a": 1
+      },
+      {
+        "icon": "🏆",
+        "lines": [
+          "Sami ülemus kiidab teda kogu meeskonna ees projekti eest.",
+          "Suurema osa tööst tegi tegelikult Lena, kes istub tema kõrval.",
+          "Lena ei ütle midagi ja vaatab oma sülearvuti poole."
+        ],
+        "q": "Mida Lena kõige tõenäolisemalt tunneb?",
+        "opts": [
+          "Haavatud ja märkamata jäetud",
+          "Uhke Sami üle",
+          "Piranud, et keegi teda ei märganud",
+          "Koosolekust tüdinud"
+        ],
+        "a": 0
+      },
+      {
+        "icon": "🐶",
+        "lines": [
+          "Sõber helistab sulle, ta on väga mures.",
+          "Tema koer on väga haige ja loomaarst ei ole kindel, kas ta paraneb."
+        ],
+        "q": "Mida oleks kõige abilisem kõigepealt öelda?",
+        "opts": [
+          "\"Ära muretse, ma olen kindel, et kõik saab hästi!\"",
+          "\"Mul on nii kahju. See peab olema tõeliselt raske. Kuidas sina hakkad?\"",
+          "\"Vähemalt on ta sind juba nii mitu aastat saatnud.\"",
+          "\"Mu koer oli kord ka haige ja see oli veel hullem.\""
+        ],
+        "a": 1
+      },
+      {
+        "icon": "✉️",
+        "lines": [
+          "Hilja öösel saad kliendilt ebaviisakat ja ebaõiglast e-kirja.",
+          "Tunned, kuidas su nägu kuumaks läheb. Oled raevunud."
+        ],
+        "q": "Mida on kõige targem teha?",
+        "opts": [
+          "Vasta kohe ja ütle neile täpselt, mida arvad.",
+          "Edasta see oma meeskonnale vihase kommentaariga.",
+          "Kirjuta mustand, anna asjale öö aega ja vasta hommikul rahulikult.",
+          "Ignoreeri klienti täielikult kogu nädala."
+        ],
+        "a": 2
+      }
+    ],
+    "words": [
+      {
+        "type": "order",
+        "q": "Pane need tunned järjekorda, kõige leebemast kuni kõige tugevamani.",
+        "items": [
+          "Ärritunud",
+          "Vihane",
+          "Raevunud"
+        ]
+      },
+      {
+        "type": "pick",
+        "ctx": "Vaadates lapsepõlvest pärit vanu fotosid, tunned nende päevade järele sooja ja kergelt kurba igatsust.",
+        "q": "Milline sõna iseloomustab seda tunnet kõige paremini?",
+        "opts": [
+          "Kade",
+          "Nostalgiline",
+          "Häbi tunnev",
+          "Ülb"
+        ],
+        "a": 1
+      },
+      {
+        "type": "order",
+        "q": "Pane need tunned järjekorda, kõige leebemast kuni kõige tugevamani.",
+        "items": [
+          "Rahul",
+          "Õnnelik",
+          "Ekstaatiline"
+        ]
+      },
+      {
+        "type": "pick",
+        "ctx": "Päev enne terviseuuringut muretsed pidevalt, et midagi halba võidakse leida.",
+        "q": "Milline sõna iseloomustab seda tunnet kõige paremini?",
+        "opts": [
+          "Vaimustuses",
+          "Kibestunud",
+          "Ärevil",
+          "Piinlik"
+        ],
+        "a": 2
+      }
+    ]
+  },
+  "minutes": 10
+}

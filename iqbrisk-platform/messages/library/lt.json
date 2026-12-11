@@ -53,6 +53,10 @@
     "sharpMind": {
       "name": "Aštraus proto pagrindai",
       "description": "Šešios praktinės atminties, logikos ir dėmesio lavinimo pamokos su užduotimis kiekvienoje jų."
+    },
+    "independentMind": {
+      "name": "Nepriklausomas protas",
+      "description": "Penkiolika pamokų apie grupės spaudimą, valdžią ir vaidmenis. Pamatysi, kaip elgiesi, o tada gausi savo nepriklausomumo profilį."
     }
   },
   "tests": {
@@ -75,6 +79,22 @@
     "memoryCapacity": {
       "name": "Darbinės atminties talpa",
       "description": "Trylika pažangių užduočių apie aktyvų sekų atgaminimą ir protinį apdorojimą."
+    },
+    "verbalIntelligence": {
+      "name": "Verbalaus intelekto testas",
+      "description": "Dvidešimt užduočių apie žodyną, analogijas, klastingus sakinius ir trumpus tekstus. Tavo stipriausio verbalaus įgūdžio profilis."
+    },
+    "visualMemory": {
+      "name": "Vaizdinės atminties testas",
+      "description": "Šeši iššūkiai su scenomis, mirksinčiais raštais, judančiais objektais ir paslėptais pasikeitimais."
+    },
+    "focusConcentration": {
+      "name": "Dėmesio ir susikaupimo testas",
+      "description": "Penki iššūkiai apie reakciją, kantrybę, išsiblaškymą ir skaičiavimą, kol figūros nenustoja judėti."
+    },
+    "emotionalIntelligence": {
+      "name": "Emocinio intelekto testas",
+      "description": "Penki iššūkiai apie vos akimirksnį matomus veidus, tikras ir mandagias šypsenas, žinučių toną ir kasdienes situacijas."
     }
   },
   "legal": {

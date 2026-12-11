@@ -1,0 +1,425 @@
+{
+  "ui": {
+    "tag": "言語知能 · 14分",
+    "title": "言語<em>知能</em>テスト",
+    "story": "語彙、類推、ひねりのある文章、隠れた意味を持つ短いテキスト。あなたの英語力と、最も得意な言語スキルを診断します。",
+    "questions": "タスク",
+    "minutes": "分",
+    "formats": "スキル",
+    "start": "テストを開始",
+    "rules": [
+      "正解が複数あるタスクもあります。すべて選択してください。",
+      "タスク1は16秒の早押しラウンドです。",
+      "タスクはスキップできますが、戻ることはできません。",
+      "アプリを閉じるとタイマーが一時停止します。"
+    ],
+    "disclaimer": "スコアは獲得したポイントの割合を示します。難易度の高いタスクほど配点が高く、複数の回答があるタスクでは部分点が付与されます。これは英語話者向けのトレーニング指標であり、標準化された評価ではありません。",
+    "domains": {
+      "vocab": "語彙力",
+      "relations": "単語の関連性",
+      "precision": "言語の正確さ",
+      "comprehension": "読解と推論"
+    },
+    "tips": {
+      "vocab": "普段読まないジャンルの本を毎日少しずつ読み、知らない単語を毎回1つずつ調べましょう。",
+      "relations": "類推やリストに出会ったら、選択肢を見る前に「～に住む」「～を測定する」「～の一種」といった正確な関係性を言葉にしてみましょう。",
+      "precision": "文章を2回読みましょう。1回目は意味を理解するため、2回目はtheir/there、affect/effectのような細かい単語や「despite」のような信号語を確認するためです。",
+      "comprehension": "テキストが実際に何を言っているかを問い、自分の思い込みや推測と切り離して考えましょう。"
+    },
+    "personas": {
+      "master": [
+        "言葉の達人",
+        "あなたは言葉を正確に操ります。豊かな語彙力、鋭い読解力、そして言語の仕組みに対する優れた感覚を持っています。"
+      ],
+      "trusting": [
+        "ワード・エクスプローラー",
+        "あなたは日常的な言葉を主に使います。より幅広い読書と単語の選択に注意を払うことで、言語スキルはすぐに向上します。"
+      ],
+      "vocab": [
+        "歩く辞書",
+        "あなたの強みは語彙力です。正確で珍しい単語を知っており、それをうまく使いこなせています。"
+      ],
+      "relations": [
+        "ワード・コネクター",
+        "あなたは単語の関連性を見抜くのが得意です。類推、分類、仲間外れを見つけることが自然にできます。"
+      ],
+      "precision": [
+        "鋭い編集者",
+        "あなたは他人が見落とす点に気づきます。誤った単語、論理の破綻、文にぴったり合う単語を正確に見抜きます。"
+      ],
+      "comprehension": [
+        "深い読解者",
+        "あなたは行間を読むことができます。トーン、推論、テキストが実際に何を言っているかを、過不足なく理解します。"
+      ]
+    },
+    "yourType": "あなたの言語タイプ",
+    "blind": "盲点",
+    "clues": "完全正解",
+    "skip": "スキップ",
+    "next": "次へ",
+    "finish": "終了",
+    "timeout": "時間切れです。ここまでの結果は以下の通りです。",
+    "reset": "順序をリセット",
+    "missHint": "特定の単語をタップ",
+    "fact": "実在する単語",
+    "opinion": "実在しない単語",
+    "sec": " 秒",
+    "rapidReady": "できるだけ速く判断してください。タップした瞬間に時計が動き出します。",
+    "rapidGo": "ラウンドを開始",
+    "rapidGood": "素晴らしい！",
+    "rapidBad": "スピード勝負ですね。答えはレビューで確認しましょう。",
+    "yourScore": "あなたの言語知能スコア",
+    "time": "時間",
+    "strongest": "得意なスキル",
+    "profile": "あなたのプロフィール",
+    "review": "回答を確認",
+    "answer": "回答",
+    "skipped": "スキップ",
+    "partial": "一部正解 ({p}%)",
+    "again": "もう一度テストを受ける"
+  },
+  "q": [
+    {
+      "type": "rapid",
+      "d": "vocab",
+      "w": 1,
+      "secs": 16,
+      "need": 7,
+      "q": "ライトニングラウンド：<b>実在する英単語</b>ですか？目標：16秒以内に8問中7問正解。",
+      "items": [
+        {
+          "t": "luminous",
+          "f": 1
+        },
+        {
+          "t": "glimmerous",
+          "f": 0
+        },
+        {
+          "t": "candid",
+          "f": 1
+        },
+        {
+          "t": "plausitive",
+          "f": 0
+        },
+        {
+          "t": "gregarious",
+          "f": 1
+        },
+        {
+          "t": "fendulous",
+          "f": 0
+        },
+        {
+          "t": "meticulous",
+          "f": 1
+        },
+        {
+          "t": "brontile",
+          "f": 0
+        }
+      ],
+      "why": "実在：luminous（光り輝く）、candid（率直な）、gregarious（社交的な）、meticulous（細心の）。Glimmerous、plausitive、fendulous、brontileは造語です。"
+    },
+    {
+      "type": "pick",
+      "d": "relations",
+      "w": 1,
+      "vis": "<div class=\"triad\">BIRD : NEST = BEE : ?</div>",
+      "q": "類推を完成させてください。",
+      "opts": [
+        "Honey",
+        "Flower",
+        "Hive",
+        "Sting"
+      ],
+      "a": 2,
+      "why": "鳥は巣（nest）に住み、ハチは巣箱（hive）に住みます。"
+    },
+    {
+      "type": "pick",
+      "d": "vocab",
+      "w": 1,
+      "vis": "<div class=\"triad\">CANDID</div>",
+      "q": "最も意味が近い単語はどれですか？",
+      "opts": [
+        "Frank",
+        "Careful",
+        "Sweet",
+        "Hidden"
+      ],
+      "a": 0,
+      "why": "Candidは、隠し立てせず正直に意見を言うこと、つまりfrank（率直な）を意味します。"
+    },
+    {
+      "type": "hot",
+      "d": "precision",
+      "w": 1,
+      "q": "<b>誤って</b>使われている単語をタップしてください。",
+      "vis": "<div class=\"passage big\"><span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"0\">Their</span> <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"1\">going</span> to the museum after <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"2\">lunch</span>, so we'll meet them <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"3\">there</span>.</div>",
+      "hint": "単語をタップ",
+      "zones": [
+        "Their",
+        "going",
+        "lunch",
+        "there"
+      ],
+      "a": 0,
+      "why": "正しくは「They're」（they are）です。「Their」は「彼らの」という意味です。文末の「there」は正しいです。"
+    },
+    {
+      "type": "pick",
+      "d": "comprehension",
+      "w": 1,
+      "vis": "<div class=\"passage\">\"Oh, wonderful,\" said Sam, looking at the flat tyre. \"Exactly what I needed today.\"</div>",
+      "q": "サムの口調を最もよく表しているのは？",
+      "opts": [
+        "感謝している",
+        "皮肉っぽい",
+        "興奮している",
+        "安心している"
+      ],
+      "a": 1,
+      "why": "彼は言いたいことと反対のことを言っています。パンクしたタイヤは明らかに「素晴らしい」ものではありません。"
+    },
+    {
+      "type": "pick",
+      "d": "comprehension",
+      "w": 1,
+      "vis": "<div class=\"passage\">Lena checked the weather app three times before leaving. She packed an umbrella, took it out again, then put it back in her bag.</div>",
+      "q": "レナについて何が推測できますか？",
+      "opts": [
+        "彼女は傘が大好きだ",
+        "激しい雨が降っていた",
+        "彼女は仕事に遅刻した",
+        "彼女は雨が降るかどうか確信が持てなかった"
+      ],
+      "a": 3,
+      "why": "天気予報を何度も確認し、傘を持っていくか迷っている様子は、不確実性を示しています。"
+    },
+    {
+      "type": "pick",
+      "d": "relations",
+      "w": 2,
+      "vis": "<div class=\"triad\">作家 : 小説 = 作曲家 : ?</div>",
+      "q": "類推を完成させてください。",
+      "opts": [
+        "オーケストラ",
+        "交響曲",
+        "ピアノ",
+        "指揮者"
+      ],
+      "a": 1,
+      "why": "作家が小説を創作するように、作曲家は交響曲を創作します。オーケストラはそれを演奏し、指揮者はそれを導きます。"
+    },
+    {
+      "type": "pick",
+      "d": "vocab",
+      "w": 2,
+      "vis": "<div class=\"triad\">EPHEMERAL</div>",
+      "q": "最も意味が近い言葉はどれですか？",
+      "opts": [
+        "天上の",
+        "壊れやすい",
+        "短命な",
+        "目に見えない"
+      ],
+      "a": 2,
+      "why": "Ephemeral（エフェメラル）とは、シャボン玉や流行のように、非常に短い時間しか続かないことを意味します。"
+    },
+    {
+      "type": "hot",
+      "d": "precision",
+      "w": 2,
+      "q": "<b>誤って</b>使われている単語をタップしてください。",
+      "vis": "<div class=\"passage big\">We need to <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"0\">make sure</span> the new <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"1\">policy</span> doesn't <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"2\">effect</span> our <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"3\">customers</span>.</div>",
+      "hint": "単語をタップ",
+      "zones": [
+        "make sure",
+        "policy",
+        "effect",
+        "customers"
+      ],
+      "a": 2,
+      "why": "動詞は「affect」（影響を与える）です。「effect」は通常名詞で、変化の結果を指します。"
+    },
+    {
+      "type": "pick",
+      "d": "comprehension",
+      "w": 2,
+      "vis": "<div class=\"passage\">美術館が日曜日の入館料を無料にして以来、日曜の来館者数は3倍になったが、平日の来館者数は変わっていない。</div>",
+      "q": "最も適切に裏付けられている記述はどれですか？",
+      "opts": [
+        "無料入館が日曜の来館者を増やした",
+        "美術館の収益が増えた",
+        "平日の来館者が日曜に移った",
+        "人々は一般的に週末を好む"
+      ],
+      "a": 0,
+      "why": "平日の来館者数は変わっていないため、単に曜日を移動したわけではありません。収益や週末全般については何も分かりません。"
+    },
+    {
+      "type": "pick",
+      "d": "relations",
+      "w": 2,
+      "vis": "<div class=\"triad\">ANKLE · WRIST · THIGH · KNEE</div>",
+      "q": "仲間外れはどれですか？",
+      "opts": [
+        "Ankle",
+        "Wrist",
+        "Knee",
+        "Thigh"
+      ],
+      "a": 3,
+      "why": "Ankle（足首）、Wrist（手首）、Knee（膝）は関節です。Thigh（太もも）は脚の一部であり、関節ではありません。"
+    },
+    {
+      "type": "pick",
+      "d": "vocab",
+      "w": 2,
+      "vis": "<div class=\"triad\">FRUGAL</div>",
+      "q": "<b>反対</b>の意味を持つ言葉はどれですか？",
+      "opts": [
+        "貧しい",
+        "浪費的な",
+        "厳格",
+        "怠惰"
+      ],
+      "a": 1,
+      "why": "「Frugal（倹約家）」とはお金の使い方に慎重であることを意味します。その対義語は「wasteful（浪費家）」です。「Poor（貧しい）」はお金が少ない状態を指すもので、お金の使い方とは関係ありません。"
+    },
+    {
+      "type": "pick",
+      "d": "precision",
+      "w": 2,
+      "vis": "<div class=\"passage\">批評家の______なレビューにもかかわらず、その映画は観客から大成功を収めた。</div>",
+      "q": "空欄に最も適した単語はどれですか？",
+      "opts": [
+        "glowing",
+        "lengthy",
+        "scathing",
+        "honest"
+      ],
+      "a": 2,
+      "why": "「Despite（〜にもかかわらず）」は成功との対比を示しているため、レビューは否定的な内容、つまり「scathing（痛烈な）」であったはずです。"
+    },
+    {
+      "type": "pick",
+      "d": "comprehension",
+      "w": 2,
+      "vis": "<div class=\"passage\">試験に合格したすべての学生が復習セッションに出席したわけではない。</div>",
+      "q": "必ず真実となる記述はどれですか？",
+      "opts": [
+        "出席した学生は誰も合格しなかった",
+        "合格した学生の中には出席しなかった者がいる",
+        "出席した学生は全員合格した",
+        "ほとんどの学生がセッションを欠席した"
+      ],
+      "a": 1,
+      "why": "「合格したすべての学生が出席したわけではない」とは、合格した学生のうち少なくとも1人は出席しなかったことを意味します。それ以上のことは分かりません。"
+    },
+    {
+      "type": "pick",
+      "d": "relations",
+      "w": 3,
+      "vis": "<div class=\"triad\">THERMOMETER（温度計） : TEMPERATURE（温度） = ODOMETER（走行距離計） : ?</div>",
+      "q": "類推を完成させてください。",
+      "opts": [
+        "Speed",
+        "Distance",
+        "Time",
+        "Pressure"
+      ],
+      "a": 1,
+      "why": "温度計は温度を測定し、走行距離計は移動距離を測定します。スピードメーターは速度を測定します。"
+    },
+    {
+      "type": "multi",
+      "d": "vocab",
+      "w": 3,
+      "vis": "<div class=\"triad\">very small（非常に小さい）</div>",
+      "q": "「very small」を意味する単語を<b>すべて</b>選択してください。",
+      "hint": "当てはまるものをすべて選択",
+      "opts": [
+        "minuscule",
+        "copious",
+        "diminutive",
+        "voluminous",
+        "infinitesimal"
+      ],
+      "a": [
+        0,
+        2,
+        4
+      ],
+      "why": "minuscule、diminutive、infinitesimalはすべて「非常に小さい」を意味します。copiousは「豊富な」、voluminousは「非常に大きい」を意味します。"
+    },
+    {
+      "type": "pick",
+      "d": "precision",
+      "w": 3,
+      "vis": "<div class=\"passage\">その証人は______だった。彼女の話は語るたびに変わるため、陪審員はそれを______だと判断した。</div>",
+      "q": "最も適した単語の組み合わせはどれですか？",
+      "opts": [
+        "consistent … convincing",
+        "nervous … moving",
+        "unreliable … doubtful",
+        "honest … credible"
+      ],
+      "a": 2,
+      "why": "話が変わり続ける証人は「unreliable（信頼できない）」であり、陪審員はそれを「doubtful（疑わしい）」と考えます。この組み合わせだけが文の両方に適合します。"
+    },
+    {
+      "type": "pick",
+      "d": "comprehension",
+      "w": 3,
+      "vis": "<div class=\"passage\">新しいマネージャーが到着したとき、オフィスは船長がいない船から、船長が3人いる船へと変わった。</div>",
+      "q": "筆者は何を暗示していますか？",
+      "opts": [
+        "オフィスはようやく組織化された",
+        "新しい到着者が誰が責任者かという混乱を招いた",
+        "チームはより大きなオフィスに移転した",
+        "マネージャーは2人のアシスタントを雇った"
+      ],
+      "a": 1,
+      "why": "以前は誰もリーダーがいなかったが、その後、あまりに多くの人がリーダーになろうとした。どちらの画像も、明確なリーダーシップの欠如を表している。"
+    },
+    {
+      "type": "pick",
+      "d": "relations",
+      "w": 3,
+      "vis": "<div class=\"triad\">一致しないペアはどれ？</div>",
+      "q": "各ペアは動物とその群れを表す言葉の組み合わせです。",
+      "opts": [
+        "ライオン – プライド（群れ）",
+        "オオカミ – パック（群れ）",
+        "ウシ – フロック（群れ）",
+        "カラス – マーダー（群れ）"
+      ],
+      "a": 2,
+      "why": "ウシの群れは「herd」です。「flock」は羊や鳥に使われます。カラスの群れを「murder」と呼ぶのは、実際（で少し奇妙な）用語です。"
+    },
+    {
+      "type": "order",
+      "d": "precision",
+      "w": 3,
+      "q": "<b>論理的なストーリー</b>になる順番で文をタップしてください。正解するごとにポイントを獲得できます。",
+      "hint": "順番にタップ：1 = 最初の文",
+      "opts": [
+        "数週間後、彼女はフリーマーケットで小さな鍵のかかった箱を見つけた。",
+        "マヤは祖母の屋根裏部屋で古い鍵を見つけた。",
+        "驚いたことに、その鍵で箱が開いた。",
+        "それは家のどのドアにも合わなかった。"
+      ],
+      "a": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "why": "鍵を見つける → どのドアにも合わない → 鍵のかかった箱が現れる → 鍵で箱が開く。各文の「それ（It）」は前の文の内容を指しています。"
+    }
+  ],
+  "minutes": 14
+}

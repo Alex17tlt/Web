@@ -1,0 +1,192 @@
+{
+  "ui": {
+    "tag": "Pamięć wzrokowa · 10 minut",
+    "title": "Jak dobra jest Twoja <em>pamięć wzrokowa</em>?",
+    "desc": "Animowane sceny, migające wzory, poruszające się obiekty i ukryte zmiany. Sześć krótkich wyzwań pokaże, ile naprawdę zapamiętują Twoje oczy i który rodzaj pamięci wzrokowej jest Twoją najmocniejszą stroną.",
+    "parts": "części",
+    "minutes": "minuty",
+    "skills": "umiejętności",
+    "start": "Rozpocznij test",
+    "go": "Start",
+    "partOf": "Część {n} z {t}",
+    "rules": [
+      "Każda część zaczyna się krótkim pokazem tego, co należy zrobić.",
+      "Obserwuj uważnie: większość rzeczy pokazywana jest tylko raz.",
+      "Wzory stają się dłuższe, gdy Ci się udaje.",
+      "Wszystko zostaje wstrzymane, jeśli opuścisz aplikację."
+    ],
+    "disclaimer": "Twoje wyniki są miarą treningową opartą na klasycznych zadaniach pamięciowych, takich jak test Corsiego, odtwarzanie wzorów, wykrywanie zmian i śledzenie obiektów. Nie jest to ocena kliniczna ani standaryzowana.",
+    "sec": {
+      "corsi": {
+        "name": "Pamięć sekwencyjna",
+        "title": "Powtórz sekwencję",
+        "instr": "Bloki będą się podświetlać jeden po drugim. Następnie stuknij je w tej samej kolejności. Każdy sukces dodaje jeden blok."
+      },
+      "scene1": {
+        "name": "Pamięć scen",
+        "title": "Dzień w parku",
+        "instr": "Obejrzyj krótką animowaną scenę przez około 10 sekund. Następnie odpowiedz na pytania dotyczące tego, co widziałeś.",
+        "qKite": "Jakiego koloru był latawiec?",
+        "qBirds": "Ile ptaków przeleciało przez niebo?",
+        "qBike": "W którą stronę jechał rowerzysta?",
+        "qDog": "Co gonił pies?",
+        "things": [
+          {
+            "k": "ball",
+            "name": "Piłkę"
+          },
+          {
+            "k": "frisbee",
+            "name": "Frisbee"
+          },
+          {
+            "k": "stick",
+            "name": "Patyk"
+          },
+          {
+            "k": "bone",
+            "name": "Kość"
+          }
+        ]
+      },
+      "matrix": {
+        "name": "Pamięć wzorów",
+        "title": "Zapamiętaj wzór",
+        "instr": "Niektóre kafelki odwrócą się na chwilę. Zapamiętaj, gdzie były, a następnie stuknij w te same kafelki. Wzór rośnie w miarę postępów."
+      },
+      "change": {
+        "name": "Wykrywanie zmian",
+        "title": "Co się zmieniło?",
+        "instr": "Spójrz na półki. Po krótkim mignięciu jedna rzecz będzie inna: nowy kolor, brakujący obiekt lub nowy przedmiot. Stuknij miejsce, w którym zaszła zmiana.",
+        "miss": {
+          "color": "Przegapiono: obiekt zmienił tutaj kolor.",
+          "gone": "Przegapiono: obiekt zniknął stąd.",
+          "new": "Przegapiono: pojawił się tutaj nowy obiekt."
+        }
+      },
+      "mot": {
+        "name": "Śledzenie ruchu",
+        "title": "Śledź piłki",
+        "instr": "Kilka piłek się podświetli. Potem wszystkie wyglądają tak samo i zaczynają się poruszać. Nie spuszczaj ich z oczu i wskaż je, gdy się zatrzymają."
+      },
+      "scene2": {
+        "name": "Pamięć scen",
+        "title": "Deszczowy wieczór",
+        "instr": "Jeszcze jedna animowana scena, tym razem w mieście nocą. Zapamiętaj jak najwięcej.",
+        "qTram": "Jaki numer był na tramwaju?",
+        "qWin": "Ile okien się zaświeciło?",
+        "qUmb": "Jakiego koloru był parasol?",
+        "qClock": "Którą godzinę wskazywał zegar uliczny?"
+      }
+    },
+    "watch": "Zegarek",
+    "yourTurn": "Twoja kolej",
+    "level": "Długość {n}",
+    "correct": "Poprawnie!",
+    "wrong": "Nie do końca",
+    "cells": "{n} kafelków",
+    "tapCells": "Dotknij {n} kafelków",
+    "gotOf": "{n} z {t} poprawnych",
+    "remember": "Zapamiętaj",
+    "tapChanged": "Dotknij tego, co się zmieniło",
+    "trackThese": "Zapamiętaj te {n}",
+    "follow": "Podążaj za nimi",
+    "findThese": "Znajdź {n} piłek",
+    "sceneHint": "Pytania pojawią się po scenie",
+    "colors": [
+      {
+        "k": "red",
+        "hex": "#E5484D",
+        "name": "Czerwony"
+      },
+      {
+        "k": "blue",
+        "hex": "#3E63DD",
+        "name": "Niebieski"
+      },
+      {
+        "k": "yellow",
+        "hex": "#F2C230",
+        "name": "Żółty"
+      },
+      {
+        "k": "green",
+        "hex": "#17A85A",
+        "name": "Zielony"
+      }
+    ],
+    "left": "← Lewo",
+    "right": "Prawo →",
+    "levels": [
+      [
+        92,
+        "Fotograficzna"
+      ],
+      [
+        80,
+        "Wyjątkowa"
+      ],
+      [
+        62,
+        "Silna"
+      ],
+      [
+        42,
+        "Typowa"
+      ],
+      [
+        0,
+        "Rozwijająca się"
+      ]
+    ],
+    "types": {
+      "master": [
+        "Umysł fotograficzny",
+        "Wzory, sceny, sekwencje i poruszające się obiekty: Twoja pamięć wzrokowa rejestruje niemal wszystko."
+      ],
+      "low": [
+        "Obserwator ogółu",
+        "Dostrzegasz ogólny obraz, a nie szczegóły. Krótkie codzienne gry pamięciowe szybko wyostrzą Twoje przypominanie wzrokowe."
+      ],
+      "sequence": [
+        "Mistrz sekwencji",
+        "Pamiętasz kolejność rzeczy: kroki, trasy i sekwencje zostają w Twojej pamięci."
+      ],
+      "pattern": [
+        "Strażnik wzorów",
+        "Z łatwością przechowujesz w głowie układy i wzory, niczym zdjęcie tego, gdzie wszystko się znajdowało."
+      ],
+      "detail": [
+        "Łowca detali",
+        "Zauważasz i zapamiętujesz szczegóły, które inni pomijają: kolory, liczby i drobne zmiany."
+      ],
+      "tracking": [
+        "Tropiciel ruchu",
+        "Dobrze śledzisz poruszające się obiekty i panujesz nad kilkoma rzeczami naraz."
+      ]
+    },
+    "yourType": "Twój typ pamięci wzrokowej",
+    "profile": "Twój profil",
+    "domains": {
+      "sequence": "Pamięć sekwencji",
+      "pattern": "Pamięć wzorów",
+      "detail": "Detale i zmiany",
+      "tracking": "Śledzenie ruchu"
+    },
+    "numbers": "Twoje liczby",
+    "stCorsi": "Najdłuższa powtórzona sekwencja",
+    "stMatrix": "Największy zapamiętany wzór",
+    "stScenes": "Poprawne odpowiedzi o scenie",
+    "stChange": "Zauważone zmiany",
+    "stMot": "Poprawnie śledzone piłki",
+    "blind": "Twój martwy punkt",
+    "tips": {
+      "sequence": "gdy musisz zapamiętać kolejność, powtarzaj ją w rytmie lub zamień w krótką historyjkę.",
+      "pattern": "grupuj kafelki w kształty, np. linię, róg lub literę, zamiast zapamiętywać je pojedynczo.",
+      "detail": "skanuj scenę celowo: najpierw kolory, potem liczby, a na końcu wszystko, co się rusza. Nazywanie szczegółów pomaga je zapamiętać.",
+      "tracking": "patrz na środek między celami i śledź grupę jako jeden kształt."
+    },
+    "again": "Rozwiąż test ponownie"
+  },
+  "minutes": 10
+}

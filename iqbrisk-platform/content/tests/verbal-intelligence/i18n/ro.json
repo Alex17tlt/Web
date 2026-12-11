@@ -1,0 +1,425 @@
+{
+  "ui": {
+    "tag": "Inteligență verbală · 14 minute",
+    "title": "Test de <em>inteligență</em> verbală",
+    "story": "Vocabular, analogii, propoziții dificile și texte scurte cu sens ascuns. Află cât de bine stăpânești limba engleză și care este cea mai puternică abilitate verbală a ta.",
+    "questions": "sarcini",
+    "minutes": "minute",
+    "formats": "abilități",
+    "start": "Începe testul",
+    "rules": [
+      "Unele sarcini au mai mult de un răspuns corect: selectează-le pe toate.",
+      "Sarcina 1 este o rundă fulger de 16 secunde.",
+      "Poți sări peste o sarcină, dar nu te poți întoarce.",
+      "Cronometrul se întrerupe dacă părăsești aplicația."
+    ],
+    "disclaimer": "Scorul tău arată ponderea punctelor obținute, sarcinile mai dificile având o valoare mai mare și punctaj parțial pentru sarcinile cu mai multe răspunsuri. Este un instrument de antrenament pentru vorbitorii de engleză, nu o evaluare standardizată.",
+    "domains": {
+      "vocab": "Vocabular",
+      "relations": "Relații între cuvinte",
+      "precision": "Precizia limbajului",
+      "comprehension": "Citire și deducție"
+    },
+    "tips": {
+      "vocab": "citește puțin în fiecare zi din afara subiectelor tale obișnuite și caută un cuvânt necunoscut de fiecare dată.",
+      "relations": "când întâlnești o analogie sau o listă, numește mai întâi legătura exactă („trăiește în”, „măsoară”, „este un tip de”) înainte de a te uita la opțiuni.",
+      "precision": "citește propozițiile de două ori: o dată pentru sens, o dată pentru cuvintele mici precum their/there, affect/effect și cuvintele de semnalizare precum „despite”.",
+      "comprehension": "întreabă-te ce spune textul în realitate și separă acest lucru de ceea ce pare probabil sau de ceea ce crezi deja."
+    },
+    "personas": {
+      "master": [
+        "Maestru al cuvintelor",
+        "Manevrezi cuvintele cu precizie: vocabular bogat, lectură ageră și simț pentru modul în care funcționează limba."
+      ],
+      "trusting": [
+        "Explorator de cuvinte",
+        "Te bazezi în principal pe limbajul cotidian. Citind mai mult și acordând atenție alegerii cuvintelor, îți vei dezvolta rapid abilitățile verbale."
+      ],
+      "vocab": [
+        "Dicționar umblător",
+        "Vocabularul este punctul tău forte: cunoști cuvinte precise și mai puțin comune și le folosești bine."
+      ],
+      "relations": [
+        "Conector de cuvinte",
+        "Observi rapid cum se relaționează cuvintele: analogiile, categoriile și identificarea intrusului îți vin natural."
+      ],
+      "precision": [
+        "Editor ager",
+        "Observi ceea ce alții omit: cuvinte greșite, logică defectuoasă și cuvântul care se potrivește exact într-o propoziție."
+      ],
+      "comprehension": [
+        "Cititor profund",
+        "Citești printre rânduri: tonul, deducția și ceea ce spune textul cu adevărat, nici mai mult, nici mai puțin."
+      ]
+    },
+    "yourType": "Tipul tău verbal",
+    "blind": "Punct slab",
+    "clues": "Complet corect",
+    "skip": "Sari peste",
+    "next": "Următorul",
+    "finish": "Finalizează",
+    "timeout": "Timpul a expirat. Iată cât de departe ai ajuns.",
+    "reset": "Resetează ordinea",
+    "missHint": "Atinge un cuvânt specific",
+    "fact": "Cuvânt real",
+    "opinion": "Nu este un cuvânt",
+    "sec": " s",
+    "rapidReady": "Decide cât de repede poți. Cronometrul pornește când atingi ecranul.",
+    "rapidGo": "Începe runda",
+    "rapidGood": "Excelent!",
+    "rapidBad": "Dificil la viteză. Vezi recenzia pentru răspunsuri.",
+    "yourScore": "Scorul tău de inteligență verbală",
+    "time": "Timp",
+    "strongest": "Cea mai bună abilitate",
+    "profile": "Profilul tău",
+    "review": "Revizuiește răspunsurile",
+    "answer": "Răspuns",
+    "skipped": "omis",
+    "partial": "parțial corect ({p}%)",
+    "again": "Reia testul"
+  },
+  "q": [
+    {
+      "type": "rapid",
+      "d": "vocab",
+      "w": 1,
+      "secs": 16,
+      "need": 7,
+      "q": "Runda fulger: este un <b>cuvânt englezesc real</b>? Obiectiv: cel puțin 7 din 8 în 16 secunde.",
+      "items": [
+        {
+          "t": "luminous",
+          "f": 1
+        },
+        {
+          "t": "glimmerous",
+          "f": 0
+        },
+        {
+          "t": "candid",
+          "f": 1
+        },
+        {
+          "t": "plausitive",
+          "f": 0
+        },
+        {
+          "t": "gregarious",
+          "f": 1
+        },
+        {
+          "t": "fendulous",
+          "f": 0
+        },
+        {
+          "t": "meticulous",
+          "f": 1
+        },
+        {
+          "t": "brontile",
+          "f": 0
+        }
+      ],
+      "why": "Reale: luminous (strălucitor), candid (sincer), gregarious (sociabil), meticulous (foarte atent). Glimmerous, plausitive, fendulous și brontile sunt inventate."
+    },
+    {
+      "type": "pick",
+      "d": "relations",
+      "w": 1,
+      "vis": "<div class=\"triad\">BIRD : NEST = BEE : ?</div>",
+      "q": "Completează analogia.",
+      "opts": [
+        "Honey",
+        "Flower",
+        "Hive",
+        "Sting"
+      ],
+      "a": 2,
+      "why": "Un cuib este locul unde trăiește o pasăre; un stup este locul unde trăiește o albină."
+    },
+    {
+      "type": "pick",
+      "d": "vocab",
+      "w": 1,
+      "vis": "<div class=\"triad\">CANDID</div>",
+      "q": "Care cuvânt are sensul cel mai apropiat?",
+      "opts": [
+        "Frank",
+        "Careful",
+        "Sweet",
+        "Hidden"
+      ],
+      "a": 0,
+      "why": "Candid înseamnă deschis și onest, a spune ceea ce gândești cu adevărat: frank."
+    },
+    {
+      "type": "hot",
+      "d": "precision",
+      "w": 1,
+      "q": "Apasă pe cuvântul folosit <b>incorect</b>.",
+      "vis": "<div class=\"passage big\"><span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"0\">Their</span> <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"1\">going</span> to the museum after <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"2\">lunch</span>, so we'll meet them <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"3\">there</span>.</div>",
+      "hint": "Apasă pe un cuvânt",
+      "zones": [
+        "Their",
+        "going",
+        "lunch",
+        "there"
+      ],
+      "a": 0,
+      "why": "Ar trebui să fie \"They're\" (they are) going. \"Their\" înseamnă \"care le aparține\". \"There\" la final este corect."
+    },
+    {
+      "type": "pick",
+      "d": "comprehension",
+      "w": 1,
+      "vis": "<div class=\"passage\">\"Oh, wonderful,\" said Sam, looking at the flat tyre. \"Exactly what I needed today.\"</div>",
+      "q": "Tonul lui Sam este cel mai bine descris ca fiind...",
+      "opts": [
+        "Recunoscător",
+        "Sarcastic",
+        "Entuziasmat",
+        "Ușurat"
+      ],
+      "a": 1,
+      "why": "El spune opusul a ceea ce gândește: o pană de cauciuc nu este, în mod clar, \"minunată\"."
+    },
+    {
+      "type": "pick",
+      "d": "comprehension",
+      "w": 1,
+      "vis": "<div class=\"passage\">Lena checked the weather app three times before leaving. She packed an umbrella, took it out again, then put it back in her bag.</div>",
+      "q": "Ce poți deduce despre Lena?",
+      "opts": [
+        "Ea iubește umbrelele",
+        "Ploua torențial",
+        "A întârziat la muncă",
+        "Nu era sigură dacă va ploua"
+      ],
+      "a": 3,
+      "why": "Verificarea prognozei în mod repetat și răzgândirea cu privire la umbrelă indică incertitudine."
+    },
+    {
+      "type": "pick",
+      "d": "relations",
+      "w": 2,
+      "vis": "<div class=\"triad\">AUTOR : ROMAN = COMPOZITOR : ?</div>",
+      "q": "Completează analogia.",
+      "opts": [
+        "Orchestră",
+        "Simfonie",
+        "Pian",
+        "Dirijor"
+      ],
+      "a": 1,
+      "why": "Un autor creează un roman; un compozitor creează o simfonie. O orchestră o interpretează, un dirijor o conduce."
+    },
+    {
+      "type": "pick",
+      "d": "vocab",
+      "w": 2,
+      "vis": "<div class=\"triad\">EPHEMERAL</div>",
+      "q": "Care cuvânt are sensul cel mai apropiat?",
+      "opts": [
+        "Ceresc",
+        "Fragil",
+        "Trecător",
+        "Invizibil"
+      ],
+      "a": 2,
+      "why": "Ephemeral înseamnă care durează foarte puțin timp, precum un balon de săpun sau o tendință."
+    },
+    {
+      "type": "hot",
+      "d": "precision",
+      "w": 2,
+      "q": "Apasă pe cuvântul folosit <b>incorect</b>.",
+      "vis": "<div class=\"passage big\">We need to <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"0\">make sure</span> the new <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"1\">policy</span> doesn't <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"2\">effect</span> our <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"3\">customers</span>.</div>",
+      "hint": "Apasă pe un cuvânt",
+      "zones": [
+        "make sure",
+        "policy",
+        "effect",
+        "customers"
+      ],
+      "a": 2,
+      "why": "Verbul corect este \"affect\" (a influența). \"Effect\" este de obicei un substantiv: rezultatul unei schimbări."
+    },
+    {
+      "type": "pick",
+      "d": "comprehension",
+      "w": 2,
+      "vis": "<div class=\"passage\">De când muzeul a introdus intrarea gratuită duminica, numărul vizitatorilor de duminică s-a triplat, în timp ce numărul celor din timpul săptămânii a rămas același.</div>",
+      "q": "Care afirmație este cea mai bine susținută?",
+      "opts": [
+        "Intrarea gratuită a atras mai mulți vizitatori duminica",
+        "Muzeul câștigă acum mai mulți bani",
+        "Vizitatorii din timpul săptămânii s-au mutat duminica",
+        "Oamenii preferă weekendurile în general"
+      ],
+      "a": 0,
+      "why": "Numărul vizitatorilor din timpul săptămânii a rămas același, deci oamenii nu și-au schimbat pur și simplu ziua vizitei. Nu știm nimic despre bani sau despre weekenduri în general."
+    },
+    {
+      "type": "pick",
+      "d": "relations",
+      "w": 2,
+      "vis": "<div class=\"triad\">ANKLE · WRIST · THIGH · KNEE</div>",
+      "q": "Care cuvânt nu se potrivește?",
+      "opts": [
+        "Ankle",
+        "Wrist",
+        "Knee",
+        "Thigh"
+      ],
+      "a": 3,
+      "why": "Ankle, wrist și knee sunt articulații. Thigh este o parte a piciorului, nu o articulație."
+    },
+    {
+      "type": "pick",
+      "d": "vocab",
+      "w": 2,
+      "vis": "<div class=\"triad\">FRUGAL</div>",
+      "q": "Care cuvânt are sensul <b>opus</b>?",
+      "opts": [
+        "Sărac",
+        "Risipitor",
+        "Strict",
+        "Leneș"
+      ],
+      "a": 1,
+      "why": "„Frugal” înseamnă chibzuit cu banii. Opusul este risipitor. A fi sărac se referă la a avea puțini bani, nu la modul în care îi cheltuiești."
+    },
+    {
+      "type": "pick",
+      "d": "precision",
+      "w": 2,
+      "vis": "<div class=\"passage\">În ciuda recenziilor ______ ale criticilor, filmul a avut un succes uriaș la public.</div>",
+      "q": "Care cuvânt se potrivește cel mai bine în spațiul liber?",
+      "opts": [
+        "entuziaste",
+        "lungi",
+        "tăioase",
+        "oneste"
+      ],
+      "a": 2,
+      "why": "„În ciuda” indică un contrast cu succesul, deci recenziile trebuie să fi fost negative: tăioase."
+    },
+    {
+      "type": "pick",
+      "d": "comprehension",
+      "w": 2,
+      "vis": "<div class=\"passage\">Nu toți studenții care au promovat examenul au participat la sesiunea de recapitulare.</div>",
+      "q": "Care afirmație trebuie să fie adevărată?",
+      "opts": [
+        "Niciun student care a participat nu a promovat",
+        "Unii studenți care au promovat nu au participat",
+        "Toți studenții care au participat au promovat",
+        "Majoritatea studenților au lipsit de la sesiune"
+      ],
+      "a": 1,
+      "why": "„Nu toți studenții care au promovat au participat” înseamnă că cel puțin un student care a promovat nu a participat. Nu rezultă nimic altceva."
+    },
+    {
+      "type": "pick",
+      "d": "relations",
+      "w": 3,
+      "vis": "<div class=\"triad\">TERMOMETRU : TEMPERATURĂ = ODOMETRU : ?</div>",
+      "q": "Completează analogia.",
+      "opts": [
+        "Viteză",
+        "Distanță",
+        "Timp",
+        "Presiune"
+      ],
+      "a": 1,
+      "why": "Un termometru măsoară temperatura; un odometru măsoară distanța parcursă. Un vitezometru măsoară viteza."
+    },
+    {
+      "type": "multi",
+      "d": "vocab",
+      "w": 3,
+      "vis": "<div class=\"triad\">foarte mic</div>",
+      "q": "Selectează <b>fiecare</b> cuvânt care înseamnă „foarte mic”.",
+      "hint": "Selectează toate variantele corecte",
+      "opts": [
+        "minuscul",
+        "copios",
+        "diminutiv",
+        "voluminos",
+        "infinitesimal"
+      ],
+      "a": [
+        0,
+        2,
+        4
+      ],
+      "why": "Minuscul, diminutiv și infinitesimal înseamnă toate „foarte mic”. Copios înseamnă abundent, iar voluminos înseamnă foarte mare."
+    },
+    {
+      "type": "pick",
+      "d": "precision",
+      "w": 3,
+      "vis": "<div class=\"passage\">Martora a fost ______: relatarea ei se schimba de fiecare dată când o spunea, așa că juriul a considerat-o ______.</div>",
+      "q": "Care pereche de cuvinte se potrivește cel mai bine?",
+      "opts": [
+        "consistentă … convingătoare",
+        "nervoasă … emoționantă",
+        "nesigură … îndoielnică",
+        "onestă … credibilă"
+      ],
+      "a": 2,
+      "why": "O poveste care se schimbă mereu face ca martora să fie nesigură, așa că juriul o consideră îndoielnică. Doar această pereche se potrivește ambelor părți ale propoziției."
+    },
+    {
+      "type": "pick",
+      "d": "comprehension",
+      "w": 3,
+      "vis": "<div class=\"passage\">Când a sosit noul manager, biroul a trecut de la o navă fără căpitan la o navă cu trei căpitani.</div>",
+      "q": "Ce sugerează autorul?",
+      "opts": [
+        "Biroul a devenit în sfârșit organizat",
+        "Noua sosire a dus la confuzie cu privire la cine este la conducere",
+        "Echipa s-a mutat într-un birou mai mare",
+        "Managerul a angajat doi asistenți"
+      ],
+      "a": 1,
+      "why": "Înainte, nimeni nu conducea; după, prea mulți oameni au încercat să conducă. Ambele imagini descriu o lipsă de leadership clar."
+    },
+    {
+      "type": "pick",
+      "d": "relations",
+      "w": 3,
+      "vis": "<div class=\"triad\">Care pereche nu se potrivește?</div>",
+      "q": "Fiecare pereche reprezintă un animal și termenul pentru un grup din specia respectivă.",
+      "opts": [
+        "Lei – haită (pride)",
+        "Lupi – haită (pack)",
+        "Vaci – turmă (flock)",
+        "Ciori – stol (murder)"
+      ],
+      "a": 2,
+      "why": "Un grup de vaci este o turmă. „Flock” este folosit pentru oi și păsări. „Murder” este termenul real (și neobișnuit) pentru ciori."
+    },
+    {
+      "type": "order",
+      "d": "precision",
+      "w": 3,
+      "q": "Apasă pe propoziții în ordinea care formează o <b>poveste logică</b>. Fiecare poziție corectă îți aduce puncte.",
+      "hint": "Apasă în ordine: 1 = prima propoziție",
+      "opts": [
+        "Săptămâni mai târziu, a observat o cutie mică încuiată într-o piață de vechituri.",
+        "Maya a găsit o cheie veche în podul bunicii sale.",
+        "Spre surprinderea ei, cheia a deschis-o.",
+        "Nu se potrivea la nicio ușă din casă."
+      ],
+      "a": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "why": "Cheie găsită → nu se potrivește la nicio ușă → apare o cutie încuiată → cheia o deschide. „O” în fiecare propoziție face referire la obiectul din propoziția anterioară."
+    }
+  ],
+  "minutes": 14
+}

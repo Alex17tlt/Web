@@ -1,0 +1,158 @@
+{
+  "ui": {
+    "tag": "Dėmesys ir koncentracija · 8 minutės",
+    "title": "Kiek stiprus tavo <em>dėmesys</em>?",
+    "desc": "Greitos reakcijos, laikrodis, išbandantis tavo kantrybę, blaškantys iššokantys pranešimai ir judančių figūrų srautas. Penkios animuotos užduotys parodo, kaip gerai išlaikai dėmesį ir kas jį sutrikdo.",
+    "parts": "dalys",
+    "minutes": "minutės",
+    "skills": "įgūdžiai",
+    "start": "Pradėti testą",
+    "go": "Pradėti",
+    "partOf": "{n} dalis iš {t}",
+    "confirm": "Patvirtinti",
+    "rules": [
+      "Rask ramų momentą: kiekviena dalis reikalauja viso tavo dėmesio.",
+      "Kiekviena dalis prasideda trumpa demonstracija, ką daryti.",
+      "Kai kurios dalys yra greitos. Reaguok kuo greičiau ir tiksliau.",
+      "Viskas sustoja, jei išeini iš programėlės, ir tas momentas nesiskaito."
+    ],
+    "disclaimer": "Jūsų rezultatai yra treniruočių matas, pagrįstas klasikinėmis dėmesio užduotimis, tokiomis kaip go/no-go, budrumo laikrodis, flankerio užduotis, vizualinė paieška ir skaičiavimas esant blaškymui. Tai nėra klinikinis ar diagnostinis įvertinimas.",
+    "sec": {
+      "gonogo": {
+        "name": "Impulsų kontrolė",
+        "title": "Spausk, bet ne raudoną",
+        "chip": "Spausk visus burbuliukus, išskyrus raudonus",
+        "hint": "Paliesk bet kur langelyje",
+        "instr": "Burbuliukai iššoks greitai. Spausk kiekvieną burbuliuką, bet susilaikyk, kai pasirodo raudonas. Svarbu ir greitis, ir savikontrolė."
+      },
+      "clock": {
+        "name": "Budrumas",
+        "title": "Stebėk tašką",
+        "chip": "Pagauk dvigubus šuolius",
+        "btn": "Dvigubas šuolis!",
+        "instr": "Taškas juda apskritimu po vieną žingsnį. Kartais jis peršoka du žingsnius iš karto. Spausk mygtuką kiekvieną kartą, kai pamatai dvigubą šuolį. Tai užtruks apie minutę."
+      },
+      "flanker": {
+        "name": "Atsparumas blaškymui",
+        "title": "Sek vidurinę rodyklę",
+        "chip": "Tik vidurinė rodyklė",
+        "instr": "Pasirodo rodyklių eilė. Spausk tik vidurinės rodyklės kryptį. Nepaisyk rodyklių aplink ją ir iššokančių pranešimų, kurie bando atitraukti tavo dėmesį."
+      },
+      "search": {
+        "name": "Paieškos greitis",
+        "title": "Rask kitokį žiedą",
+        "chip": "Rask kitokį",
+        "instr": "Daug žiedų atsiverčia vienodai. Vienas yra pasuktas kitaip. Rask jį ir paliesk kuo greičiau. Kiekvieną kartą ekrane bus vis daugiau."
+      },
+      "stream": {
+        "name": "Ištisinis skaičiavimas",
+        "title": "Suskaičiuok žalius rombus",
+        "chip": "Skaičiuok žalius rombus",
+        "q": "Kiek žalių rombų pamačiai?",
+        "instr": "Figūros kris 20 sekundžių. Skaičiuok tik žalius rombus. Žali apskritimai ir kiti rombai nesiskaito."
+      }
+    },
+    "tapHere": "Palietimų zona",
+    "ms": " ms",
+    "done": "Atlikta!",
+    "left": "Kairė",
+    "right": "Dešinė",
+    "sec_s": " s",
+    "foundIn": "Rasta per {s} s",
+    "timeUp": "Laikas baigėsi",
+    "wrong": "Ne šitas",
+    "notes": [
+      "Nauja žinutė",
+      "Priminimas",
+      "Išpardavimas baigiasi šiandien!",
+      "Mia atsiuntė nuotrauką"
+    ],
+    "noteTxt": [
+      "Ei, ar vėliau turi laiko?",
+      "Susirinkimas po 5 minučių",
+      "Paliesk ir pamatysi pasiūlymą",
+      "👀 Tai privalai pamatyti"
+    ],
+    "levels": [
+      [
+        88,
+        "Aštrus"
+      ],
+      [
+        72,
+        "Stiprus"
+      ],
+      [
+        55,
+        "Pastovus"
+      ],
+      [
+        38,
+        "Klajoja"
+      ],
+      [
+        0,
+        "Išblašytas"
+      ]
+    ],
+    "types": {
+      "master": [
+        "Lazerinis dėmesys",
+        "Greitas, tikslus ir atsparus blašymuisi. Dėmesį išlaikai ilgai ir įjungi jį tiksliai tada, kai reikia."
+      ],
+      "low": [
+        "Laisvai klajojantis protas",
+        "Tavo dėmesys greitai peršoka nuo vieno dalyko prie kito. Tai naudinga kūrybiškumui, bet susikaupusiam darbui reikia kelių paprastų įpročių, kurie jį apsaugotų."
+      ],
+      "control": [
+        "Stabili ranka",
+        "Tavo jėga – savikontrolė: retai sureaguoji prieš pagalvojant, net esant laiko spaudimui."
+      ],
+      "vigilance": [
+        "Sargas",
+        "Ilgai išlaikai budrumą ir pastebi retus signalus, kurių kiti neįžvelgia."
+      ],
+      "distraction": [
+        "Triukšmo blokeris",
+        "Iššokantys langai ir netvarka tavęs beveik neliečia. Sutelki dėmesį į tai, kas svarbu, o visa kita ignoruoji."
+      ],
+      "speed": [
+        "Greitas skenuotojas",
+        "Greitai randi, ko ieškai, ir greitai sureaguoji, net jei ekrane pilna informacijos."
+      ]
+    },
+    "yourType": "Tavo dėmesio tipas",
+    "profile": "Tavo profilis",
+    "domains": {
+      "control": "Impulsų kontrolė",
+      "vigilance": "Pastovus dėmesys",
+      "distraction": "Atsparumas blašymuisi",
+      "speed": "Greitis ir paieška"
+    },
+    "curveH": "Tavo dėmesys laikui bėgant",
+    "curveL": [
+      "Pirmoji dalis",
+      "Antroji dalis"
+    ],
+    "curveDrop": "Tavo dėmesys krito antroje budrumo užduoties dalyje. Trumpos pertraukos kas 25–45 minutes gali padėti jį išlaikyti.",
+    "curveRise": "Kuo toliau tęsėsi užduotis, tuo aštriau susikaupdavai: norint pasiekti pilną dėmesį, tau reikia trumpo apšilimo.",
+    "curveFlat": "Tavo dėmesys nuo pradžios iki pabaigos išliko pastovus.",
+    "numbers": "Tavo skaičiai",
+    "stRT": "Vidutinis reakcijos laikas",
+    "stFalse": "Paspaudimai ant raudonų burbuliukų",
+    "stMissed": "Praleisti burbuliukai",
+    "stClock": "Sugauti dvigubi šuoliai",
+    "stCost": "Sulėtėjimas dėl blašymosi",
+    "stSearch": "Vidutinis paieškos laikas",
+    "stCount": "Tavo skaičius / tikras skaičius",
+    "blind": "Tavo akloji dėmė",
+    "tips": {
+      "control": "kai junti norą reaguoti, padaryk pusės sekundės pauzę. Greitis beverčias, jei veiksmas netinkamas.",
+      "vigilance": "ilgų, monotonų užduočių metu nustatyk laikmatį trumpoms pertraukoms ir kas pusvalandį pakeisk pozą arba veiklą.",
+      "distraction": "susikaupusio darbo metu išjunk pranešimus ir laikyk atidarytą tik vieną langą. Kiekvienas iššokantis langelis kainuoja daugiau nei sekundę.",
+      "speed": "žiūrėk nustatyta tvarka, eilutę po eilutės, o ne atsitiktinai aplink save. Taip paieška tampa greitesnė ir patikimesnė."
+    },
+    "again": "Perduok testą dar kartą"
+  },
+  "minutes": 8
+}

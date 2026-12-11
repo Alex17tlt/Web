@@ -112,6 +112,10 @@
     "sharpMind": {
       "name": "Sharp Mind Foundations",
       "description": "Six leçons pratiques sur la mémoire, la logique et la concentration, avec un exercice dans chaque leçon."
+    },
+    "independentMind": {
+      "name": "Esprit indépendant",
+      "description": "Quinze leçons sur la pression de groupe, l'autorité et les rôles. Découvrez comment vous agissez, puis obtenez votre profil d'indépendance."
     }
   },
   "tests": {
@@ -134,6 +138,22 @@
     "memoryCapacity": {
       "name": "Capacité de la mémoire de travail",
       "description": "Treize défis progressifs sur le rappel de séquences, les permutations et la manipulation mentale sous charge cognitive."
+    },
+    "verbalIntelligence": {
+      "name": "Test d'intelligence verbale",
+      "description": "Vingt exercices sur le vocabulaire, les analogies, les phrases complexes et les textes courts. Un profil de votre compétence verbale dominante."
+    },
+    "visualMemory": {
+      "name": "Test de mémoire visuelle",
+      "description": "Six défis avec des scènes, des motifs clignotants, des objets en mouvement et des changements cachés."
+    },
+    "focusConcentration": {
+      "name": "Test de concentration",
+      "description": "Cinq défis sur la réaction, la patience, la distraction et le comptage pendant que des formes bougent."
+    },
+    "emotionalIntelligence": {
+      "name": "Test d'intelligence émotionnelle",
+      "description": "Cinq défis sur les visages éphémères, les sourires réels ou polis, le ton des messages et les situations du quotidien."
     }
   },
   "legal": {

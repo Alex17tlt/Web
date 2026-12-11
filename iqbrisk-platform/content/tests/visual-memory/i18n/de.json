@@ -1,0 +1,192 @@
+{
+  "ui": {
+    "tag": "Visuelles Gedächtnis · 10 Minuten",
+    "title": "Wie gut ist dein <em>visuelles Gedächtnis</em>?",
+    "desc": "Animierte Szenen, aufblitzende Muster, bewegte Objekte und versteckte Veränderungen. Sechs kurze Herausforderungen zeigen, wie viel deine Augen wirklich behalten und welche Art von visuellem Gedächtnis bei dir am stärksten ausgeprägt ist.",
+    "parts": "Teile",
+    "minutes": "Minuten",
+    "skills": "Fähigkeiten",
+    "start": "Test starten",
+    "go": "Start",
+    "partOf": "Teil {n} von {t}",
+    "rules": [
+      "Jeder Teil beginnt mit einer kurzen Demo, was zu tun ist.",
+      "Schau genau hin: Die meisten Dinge werden nur einmal gezeigt.",
+      "Die Muster werden länger, je erfolgreicher du bist.",
+      "Alles pausiert, wenn du die App verlässt."
+    ],
+    "disclaimer": "Deine Ergebnisse sind ein Trainingsmaß, das auf klassischen Gedächtnisaufgaben wie Corsi-Blöcken, Musterabruf, Veränderungserkennung und Objektverfolgung basiert. Sie sind keine klinische oder standardisierte Beurteilung.",
+    "sec": {
+      "corsi": {
+        "name": "Sequenzgedächtnis",
+        "title": "Wiederhole die Sequenz",
+        "instr": "Die Blöcke leuchten nacheinander auf. Tippe sie dann in der gleichen Reihenfolge an. Jeder Erfolg fügt einen weiteren Block hinzu."
+      },
+      "scene1": {
+        "name": "Szenengedächtnis",
+        "title": "Ein Tag im Park",
+        "instr": "Sieh dir eine kurze animierte Szene für etwa 10 Sekunden an. Beantworte danach Fragen zu dem, was du gesehen hast.",
+        "qKite": "Welche Farbe hatte der Drachen?",
+        "qBirds": "Wie viele Vögel flogen über den Himmel?",
+        "qBike": "In welche Richtung fuhr der Radfahrer?",
+        "qDog": "Was jagte der Hund?",
+        "things": [
+          {
+            "k": "ball",
+            "name": "Einen Ball"
+          },
+          {
+            "k": "frisbee",
+            "name": "Eine Frisbee"
+          },
+          {
+            "k": "stick",
+            "name": "Einen Stock"
+          },
+          {
+            "k": "bone",
+            "name": "Einen Knochen"
+          }
+        ]
+      },
+      "matrix": {
+        "name": "Mustergedächtnis",
+        "title": "Merke dir das Muster",
+        "instr": "Einige Kacheln drehen sich kurz um. Merke dir, wo sie waren, und tippe dann auf dieselben Kacheln. Das Muster wächst, während du weitermachst."
+      },
+      "change": {
+        "name": "Veränderungserkennung",
+        "title": "Was hat sich verändert?",
+        "instr": "Schau dir die Regale an. Nach einem kurzen Aufblinken wird eine Sache anders sein: eine neue Farbe, ein fehlendes Objekt oder ein neues. Tippe auf die Stelle, an der sich etwas geändert hat.",
+        "miss": {
+          "color": "Verpasst: Ein Objekt hat hier die Farbe geändert.",
+          "gone": "Verpasst: Ein Objekt ist hier verschwunden.",
+          "new": "Verpasst: Ein neues Objekt ist hier aufgetaucht."
+        }
+      },
+      "mot": {
+        "name": "Bewegungsverfolgung",
+        "title": "Folge den Bällen",
+        "instr": "Ein paar Bälle leuchten auf. Dann sehen sie alle gleich aus und beginnen sich zu bewegen. Behalte sie im Auge und finde sie, wenn sie anhalten."
+      },
+      "scene2": {
+        "name": "Szenengedächtnis",
+        "title": "Ein regnerischer Abend",
+        "instr": "Noch eine animierte Szene, diesmal nachts in der Stadt. Merke dir so viel du kannst.",
+        "qTram": "Welche Nummer stand auf der Straßenbahn?",
+        "qWin": "Wie viele Fenster leuchteten auf?",
+        "qUmb": "Welche Farbe hatte der Regenschirm?",
+        "qClock": "Wie spät war es auf der Straßenuhr?"
+      }
+    },
+    "watch": "Uhr",
+    "yourTurn": "Du bist dran",
+    "level": "Länge {n}",
+    "correct": "Richtig!",
+    "wrong": "Nicht ganz",
+    "cells": "{n} Kacheln",
+    "tapCells": "Tippe {n} Kacheln an",
+    "gotOf": "{n} von {t} richtig",
+    "remember": "Einprägen",
+    "tapChanged": "Tippe an, was sich geändert hat",
+    "trackThese": "Merke dir diese {n}",
+    "follow": "Folge ihnen",
+    "findThese": "Finde die {n} Bälle",
+    "sceneHint": "Fragen folgen nach der Szene",
+    "colors": [
+      {
+        "k": "red",
+        "hex": "#E5484D",
+        "name": "Rot"
+      },
+      {
+        "k": "blue",
+        "hex": "#3E63DD",
+        "name": "Blau"
+      },
+      {
+        "k": "yellow",
+        "hex": "#F2C230",
+        "name": "Gelb"
+      },
+      {
+        "k": "green",
+        "hex": "#17A85A",
+        "name": "Grün"
+      }
+    ],
+    "left": "← Links",
+    "right": "Rechts →",
+    "levels": [
+      [
+        92,
+        "Kamera-Typ"
+      ],
+      [
+        80,
+        "Außergew."
+      ],
+      [
+        62,
+        "Stark"
+      ],
+      [
+        42,
+        "Typisch"
+      ],
+      [
+        0,
+        "Im Aufbau"
+      ]
+    ],
+    "types": {
+      "master": [
+        "Kamera-Gedächtnis",
+        "Muster, Szenen, Sequenzen und bewegte Objekte: Dein visuelles Gedächtnis behält fast alles."
+      ],
+      "low": [
+        "Überblicker",
+        "Du erfasst das Gesamtbild statt der Details. Kurze tägliche Gedächtnisspiele schärfen dein visuelles Erinnerungsvermögen schnell."
+      ],
+      "sequence": [
+        "Sequenz-Profi",
+        "Du merkst dir die Reihenfolge von Dingen: Schritte, Routen und Sequenzen bleiben bei dir hängen."
+      ],
+      "pattern": [
+        "Muster-Experte",
+        "Du behältst Layouts und Muster mühelos im Kopf, wie ein Foto davon, wo alles war."
+      ],
+      "detail": [
+        "Detail-Jäger",
+        "Du bemerkst und erinnerst dich an Details, die andere übersehen: Farben, Zahlen und kleine Änderungen."
+      ],
+      "tracking": [
+        "Bewegungs-Profi",
+        "Du verfolgst bewegte Dinge gut und behältst mehrere Objekte gleichzeitig im Blick."
+      ]
+    },
+    "yourType": "Dein visueller Gedächtnistyp",
+    "profile": "Dein Profil",
+    "domains": {
+      "sequence": "Sequenzgedächtnis",
+      "pattern": "Mustergedächtnis",
+      "detail": "Details & Änderungen",
+      "tracking": "Bewegungsverfolgung"
+    },
+    "numbers": "Deine Zahlen",
+    "stCorsi": "Längste wiederholte Sequenz",
+    "stMatrix": "Größtes gemerktes Muster",
+    "stScenes": "Szenenfragen korrekt",
+    "stChange": "Erkannte Änderungen",
+    "stMot": "Korrekt verfolgte Bälle",
+    "blind": "Dein blinder Fleck",
+    "tips": {
+      "sequence": "Wenn du dir eine Reihenfolge merken musst, sprich sie in einem Rhythmus aus oder mache eine kurze Geschichte daraus.",
+      "pattern": "Gruppiere Kacheln zu Formen, wie eine Linie, eine Ecke oder einen Buchstaben, anstatt sie einzeln zu merken.",
+      "detail": "Scanne eine Szene gezielt ab: zuerst Farben, dann Zahlen, dann alles, was sich bewegt. Details zu benennen hilft beim Einprägen.",
+      "tracking": "Behalte die Mitte zwischen den Zielen im Blick und verfolge die Gruppe als eine einzige Form."
+    },
+    "again": "Test wiederholen"
+  },
+  "minutes": 10
+}

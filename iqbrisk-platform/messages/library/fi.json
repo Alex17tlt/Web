@@ -53,6 +53,10 @@
     "sharpMind": {
       "name": "Terävän mielen perusteet",
       "description": "Kuusi oppituntia käytännön muisti-, logiikka- ja keskittymisharjoituksia, jokaisessa oppitunnissa on harjoitus."
+    },
+    "independentMind": {
+      "name": "Itsenäinen mieli",
+      "description": "Viisitoista oppituntia ryhmäpaineesta, auktoriteeteista ja rooleista. Katso, miten toimit, ja saat oman itsenäisyysprofiilisi."
     }
   },
   "tests": {
@@ -75,6 +79,22 @@
     "memoryCapacity": {
       "name": "Työmuistin kapasiteetti",
       "description": "Kolmetoista progressiivista tehtävää aktiivisesta sarjamuistista ja mielensisäisestä käsittelystä."
+    },
+    "verbalIntelligence": {
+      "name": "Verbaalisen älykkyyden testi",
+      "description": "Kaksikymmentä tehtävää sanavarasta, analogioista, hankalista virkkeistä ja lyhyistä teksteistä. Profiili vahvimmasta verbaalisesta taidostasi."
+    },
+    "visualMemory": {
+      "name": "Visuaalisen muistin testi",
+      "description": "Kuusi haastetta kohtauksilla, välähtävillä kuvioilla, liikkuvilla esineillä ja piilotetuilla muutoksilla."
+    },
+    "focusConcentration": {
+      "name": "Tarkkaavaisuuden ja keskittymisen testi",
+      "description": "Viisi haastetta reaktiosta, kärsivällisyydestä, häiriöistä ja laskemisesta, kun kuviot liikkuvat koko ajan."
+    },
+    "emotionalIntelligence": {
+      "name": "Tunneälyn testi",
+      "description": "Viisi haastetta ohimenevistä kasvoista, aidoista ja kohteliaisuushymyistä, viestien sävystä ja arkitilanteista."
     }
   },
   "legal": {

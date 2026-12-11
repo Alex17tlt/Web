@@ -1,0 +1,425 @@
+{
+  "ui": {
+    "tag": "Verbal intelligens · 14 minutter",
+    "title": "Test i verbal <em>intelligens</em>",
+    "story": "Ordforråd, analogier, drilske sætninger og korte tekster med skjult betydning. Find ud af, hvor skarp din engelskkundskab er, og hvilken verbal færdighed der er din stærkeste.",
+    "questions": "opgaver",
+    "minutes": "minutter",
+    "formats": "færdigheder",
+    "start": "Start testen",
+    "rules": [
+      "Nogle opgaver har mere end ét korrekt svar: vælg dem alle.",
+      "Opgave 1 er en lynhurtig runde på 16 sekunder.",
+      "Du kan springe en opgave over, men du kan ikke gå tilbage.",
+      "Timeren sættes på pause, hvis du forlader appen."
+    ],
+    "disclaimer": "Din score viser den andel af point, du har optjent, hvor sværere opgaver tæller mere, og der gives delvis point for opgaver med flere svar. Det er et træningsredskab for engelsktalende, ikke en standardiseret vurdering.",
+    "domains": {
+      "vocab": "Ordforråd",
+      "relations": "Ordrelationer",
+      "precision": "Sproglig præcision",
+      "comprehension": "Læsning & slutning"
+    },
+    "tips": {
+      "vocab": "læs lidt hver dag uden for dine vante emner, og slå ét ukendt ord op hver gang.",
+      "relations": "når du møder en analogi eller en liste, så navngiv den præcise sammenhæng først (\"bor i\", \"måler\", \"er en type af\"), før du ser på svarmulighederne.",
+      "precision": "læs sætninger to gange: én gang for betydning, én gang for små ord som their/there, affect/effect og signalord som \"despite\".",
+      "comprehension": "spørg hvad teksten rent faktisk siger, og adskil det fra, hvad der virker sandsynligt, eller hvad du allerede tror."
+    },
+    "personas": {
+      "master": [
+        "Ordmester",
+        "Du håndterer ord med præcision: rigt ordforråd, skarp læsning og en fornemmelse for, hvordan sproget fungerer."
+      ],
+      "trusting": [
+        "Ord-udforsker",
+        "Du støtter dig primært til hverdagssprog. Ved at læse mere bredt og være opmærksom på ordvalg vil dine verbale færdigheder hurtigt vokse."
+      ],
+      "vocab": [
+        "Levende ordbog",
+        "Dit ordforråd er din styrke: du kender præcise og mindre almindelige ord og bruger dem godt."
+      ],
+      "relations": [
+        "Ord-forbinder",
+        "Du ser hurtigt, hvordan ord hænger sammen: analogier, kategorier og 'find den afvigende' falder dig naturligt."
+      ],
+      "precision": [
+        "Skarp redaktør",
+        "Du bemærker det, andre overser: forkerte ord, brudt logik og det ord, der passer præcis i en sætning."
+      ],
+      "comprehension": [
+        "Dybdelæser",
+        "Du læser mellem linjerne: tone, slutninger og hvad en tekst rent faktisk siger, hverken mere eller mindre."
+      ]
+    },
+    "yourType": "Din verbale type",
+    "blind": "Blinde vinkler",
+    "clues": "Helt korrekt",
+    "skip": "Spring over",
+    "next": "Næste",
+    "finish": "Afslut",
+    "timeout": "Tiden er gået. Her er, hvor langt du nåede.",
+    "reset": "Nulstil rækkefølge",
+    "missHint": "Tryk på et specifikt ord",
+    "fact": "Rigtigt ord",
+    "opinion": "Ikke et ord",
+    "sec": " s",
+    "rapidReady": "Beslut dig så hurtigt du kan. Uret starter, når du trykker.",
+    "rapidGo": "Start runden",
+    "rapidGood": "Godt arbejdet!",
+    "rapidBad": "Svær ved høj fart. Se gennemgangen for svarene.",
+    "yourScore": "Din score for verbal intelligens",
+    "time": "Tid",
+    "strongest": "Stærkeste evne",
+    "profile": "Din profil",
+    "review": "Gennemse dine svar",
+    "answer": "Svar",
+    "skipped": "sprunget over",
+    "partial": "delvist rigtigt ({p}%)",
+    "again": "Tag testen igen"
+  },
+  "q": [
+    {
+      "type": "rapid",
+      "d": "vocab",
+      "w": 1,
+      "secs": 16,
+      "need": 7,
+      "q": "Lynrunde: er det et <b>rigtigt engelsk ord</b>? Mål: mindst 7 ud af 8 på 16 sekunder.",
+      "items": [
+        {
+          "t": "luminous",
+          "f": 1
+        },
+        {
+          "t": "glimmerous",
+          "f": 0
+        },
+        {
+          "t": "candid",
+          "f": 1
+        },
+        {
+          "t": "plausitive",
+          "f": 0
+        },
+        {
+          "t": "gregarious",
+          "f": 1
+        },
+        {
+          "t": "fendulous",
+          "f": 0
+        },
+        {
+          "t": "meticulous",
+          "f": 1
+        },
+        {
+          "t": "brontile",
+          "f": 0
+        }
+      ],
+      "why": "Rigtige: luminous (lysende), candid (oprigtig), gregarious (selskabelig), meticulous (meget omhyggelig). Glimmerous, plausitive, fendulous og brontile er opdigtede."
+    },
+    {
+      "type": "pick",
+      "d": "relations",
+      "w": 1,
+      "vis": "<div class=\"triad\">BIRD : NEST = BEE : ?</div>",
+      "q": "Færdiggør analogien.",
+      "opts": [
+        "Honey",
+        "Flower",
+        "Hive",
+        "Sting"
+      ],
+      "a": 2,
+      "why": "En rede er hvor en fugl bor; en bikube er hvor en bi bor."
+    },
+    {
+      "type": "pick",
+      "d": "vocab",
+      "w": 1,
+      "vis": "<div class=\"triad\">CANDID</div>",
+      "q": "Hvilket ord har den tætteste betydning?",
+      "opts": [
+        "Frank",
+        "Careful",
+        "Sweet",
+        "Hidden"
+      ],
+      "a": 0,
+      "why": "Candid betyder åben og ærlig, at sige hvad du virkelig tænker: frank."
+    },
+    {
+      "type": "hot",
+      "d": "precision",
+      "w": 1,
+      "q": "Tryk på det ord, der bruges <b>forkert</b>.",
+      "vis": "<div class=\"passage big\"><span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"0\">Their</span> <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"1\">going</span> to the museum after <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"2\">lunch</span>, so we'll meet them <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"3\">there</span>.</div>",
+      "hint": "Tryk på et ord",
+      "zones": [
+        "Their",
+        "going",
+        "lunch",
+        "there"
+      ],
+      "a": 0,
+      "why": "Det burde være \"They're\" (they are) going. \"Their\" betyder \"deres\". \"There\" til sidst er korrekt."
+    },
+    {
+      "type": "pick",
+      "d": "comprehension",
+      "w": 1,
+      "vis": "<div class=\"passage\">\"Oh, wonderful,\" said Sam, looking at the flat tyre. \"Exactly what I needed today.\"</div>",
+      "q": "Sams tone beskrives bedst som...",
+      "opts": [
+        "Taknemmelig",
+        "Sarkastisk",
+        "Ophidset",
+        "Lettet"
+      ],
+      "a": 1,
+      "why": "Han siger det modsatte af, hvad han mener: et fladt dæk er tydeligvis ikke \"vidunderligt\"."
+    },
+    {
+      "type": "pick",
+      "d": "comprehension",
+      "w": 1,
+      "vis": "<div class=\"passage\">Lena checked the weather app three times before leaving. She packed an umbrella, took it out again, then put it back in her bag.</div>",
+      "q": "Hvad kan du udlede om Lena?",
+      "opts": [
+        "Hun elsker paraplyer",
+        "Det regnede kraftigt",
+        "Hun kom for sent på arbejde",
+        "Hun var usikker på, om det ville regne"
+      ],
+      "a": 3,
+      "why": "At tjekke vejrudsigten igen og igen og skifte mening om paraplyen viser usikkerhed."
+    },
+    {
+      "type": "pick",
+      "d": "relations",
+      "w": 2,
+      "vis": "<div class=\"triad\">FORFATTER : ROMAN = KOMPONIST : ?</div>",
+      "q": "Færdiggør analogien.",
+      "opts": [
+        "Orkester",
+        "Symfoni",
+        "Klaver",
+        "Dirigent"
+      ],
+      "a": 1,
+      "why": "En forfatter skaber en roman; en komponist skaber en symfoni. Et orkester opfører den, en dirigent leder den."
+    },
+    {
+      "type": "pick",
+      "d": "vocab",
+      "w": 2,
+      "vis": "<div class=\"triad\">EPHEMERAL</div>",
+      "q": "Hvilket ord har den tætteste betydning?",
+      "opts": [
+        "Himmelsk",
+        "Skrøbelig",
+        "Kortvarig",
+        "Usynlig"
+      ],
+      "a": 2,
+      "why": "Ephemeral betyder noget, der varer i meget kort tid, som en sæbeboble eller en trend."
+    },
+    {
+      "type": "hot",
+      "d": "precision",
+      "w": 2,
+      "q": "Tryk på det ord, der er brugt <b>forkert</b>.",
+      "vis": "<div class=\"passage big\">We need to <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"0\">make sure</span> the new <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"1\">policy</span> doesn't <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"2\">effect</span> our <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"3\">customers</span>.</div>",
+      "hint": "Tryk på et ord",
+      "zones": [
+        "make sure",
+        "policy",
+        "effect",
+        "customers"
+      ],
+      "a": 2,
+      "why": "Verbet er \"affect\" (at påvirke). \"Effect\" er normalt et navneord: resultatet af en ændring."
+    },
+    {
+      "type": "pick",
+      "d": "comprehension",
+      "w": 2,
+      "vis": "<div class=\"passage\">Siden museet indførte gratis adgang om søndagen, er antallet af søndagsbesøgende tredoblet, mens antallet på hverdage har været det samme.</div>",
+      "q": "Hvilken påstand er bedst underbygget?",
+      "opts": [
+        "Gratis adgang tiltrak flere søndagsbesøgende",
+        "Museet tjener nu flere penge",
+        "Hverdagsbesøgende flyttede til søndage",
+        "Folk foretrækker generelt weekender"
+      ],
+      "a": 0,
+      "why": "Antallet på hverdage forblev det samme, så folk flyttede ikke bare dag. Vi ved intet om penge eller weekender generelt."
+    },
+    {
+      "type": "pick",
+      "d": "relations",
+      "w": 2,
+      "vis": "<div class=\"triad\">ANKLE · WRIST · THIGH · KNEE</div>",
+      "q": "Hvilket ord passer ikke ind?",
+      "opts": [
+        "Ankle",
+        "Wrist",
+        "Knee",
+        "Thigh"
+      ],
+      "a": 3,
+      "why": "Ankle, wrist og knee er led. Thigh er en del af benet, ikke et led."
+    },
+    {
+      "type": "pick",
+      "d": "vocab",
+      "w": 2,
+      "vis": "<div class=\"triad\">FRUGAL</div>",
+      "q": "Hvilket ord er det <b>modsatte</b> i betydning?",
+      "opts": [
+        "Fattig",
+        "Ødsel",
+        "Streng",
+        "Doven"
+      ],
+      "a": 1,
+      "why": "Nærig betyder at være påpasselig med penge. Det modsatte er ødsel. At være fattig handler om at have få penge, ikke om hvordan du bruger dem."
+    },
+    {
+      "type": "pick",
+      "d": "precision",
+      "w": 2,
+      "vis": "<div class=\"passage\">På trods af kritikernes ______ anmeldelser, blev filmen en kæmpe succes hos publikum.</div>",
+      "q": "Hvilket ord passer bedst i hullet?",
+      "opts": [
+        "strålende",
+        "langvarige",
+        "sønderlemmende",
+        "ærlige"
+      ],
+      "a": 2,
+      "why": "\"På trods af\" signalerer en kontrast til succes, så anmeldelserne må have været negative: sønderlemmende."
+    },
+    {
+      "type": "pick",
+      "d": "comprehension",
+      "w": 2,
+      "vis": "<div class=\"passage\">Ikke alle studerende, der bestod eksamen, deltog i repetitionskurset.</div>",
+      "q": "Hvilken påstand må være sand?",
+      "opts": [
+        "Ingen studerende, der deltog, bestod",
+        "Nogle studerende, der bestod, deltog ikke",
+        "Alle studerende, der deltog, bestod",
+        "De fleste studerende sprang kurset over"
+      ],
+      "a": 1,
+      "why": "\"Ikke alle studerende, der bestod, deltog\" betyder, at mindst én studerende, der bestod, ikke deltog. Intet andet kan udledes."
+    },
+    {
+      "type": "pick",
+      "d": "relations",
+      "w": 3,
+      "vis": "<div class=\"triad\">TERMOMETER : TEMPERATUR = ODOMETER : ?</div>",
+      "q": "Færdiggør analogien.",
+      "opts": [
+        "Hastighed",
+        "Distance",
+        "Tid",
+        "Tryk"
+      ],
+      "a": 1,
+      "why": "Et termometer måler temperatur; et odometer måler tilbagelagt distance. Et speedometer måler hastighed."
+    },
+    {
+      "type": "multi",
+      "d": "vocab",
+      "w": 3,
+      "vis": "<div class=\"triad\">meget lille</div>",
+      "q": "Vælg <b>hvert</b> ord, der betyder \"meget lille\".",
+      "hint": "Vælg alle der passer",
+      "opts": [
+        "minuskel",
+        "rigelig",
+        "lillebitte",
+        "omfangsrig",
+        "uendelig lille"
+      ],
+      "a": [
+        0,
+        2,
+        4
+      ],
+      "why": "Minuskel, lillebitte og uendelig lille betyder alle meget små. Rigelig betyder rigeligt og omfangsrig betyder meget stor."
+    },
+    {
+      "type": "pick",
+      "d": "precision",
+      "w": 3,
+      "vis": "<div class=\"passage\">Vidnet var ______: hendes forklaring ændrede sig hver gang hun fortalte den, så juryen fandt den ______.</div>",
+      "q": "Hvilket par ord passer bedst?",
+      "opts": [
+        "konsekvent … overbevisende",
+        "nervøs … rørende",
+        "upålidelig … tvivlsom",
+        "ærlig … troværdig"
+      ],
+      "a": 2,
+      "why": "En historie, der hele tiden ændrer sig, gør et vidne upålideligt, så juryen tvivler på den. Kun dette par passer til begge dele af sætningen."
+    },
+    {
+      "type": "pick",
+      "d": "comprehension",
+      "w": 3,
+      "vis": "<div class=\"passage\">Da den nye leder ankom, gik kontoret fra at være et skib uden kaptajn til at være et skib med tre kaptajner.</div>",
+      "q": "Hvad antyder forfatteren?",
+      "opts": [
+        "Kontoret blev endelig organiseret",
+        "Den nye ankomst førte til forvirring om, hvem der havde ansvaret",
+        "Holdet flyttede til et større kontor",
+        "Lederen ansatte to assistenter"
+      ],
+      "a": 1,
+      "why": "Før var der ingen leder; bagefter prøvede for mange at lede. Begge billeder beskriver mangel på tydeligt lederskab."
+    },
+    {
+      "type": "pick",
+      "d": "relations",
+      "w": 3,
+      "vis": "<div class=\"triad\">Hvilket par passer ikke sammen?</div>",
+      "q": "Hvert par består af et dyr og betegnelsen for en gruppe af dem.",
+      "opts": [
+        "Løver – flok (pride)",
+        "Ulve – kobbel",
+        "Køer – flok",
+        "Kragefugle – mord (murder)"
+      ],
+      "a": 2,
+      "why": "En gruppe køer kaldes en flok. \"Flok\" bruges om får og fugle. Et \"mord\" af krager er det korrekte (og mærkelige) udtryk."
+    },
+    {
+      "type": "order",
+      "d": "precision",
+      "w": 3,
+      "q": "Tryk på sætningerne i den rækkefølge, der skaber en <b>logisk historie</b>. Hver korrekt placering giver point.",
+      "hint": "Tryk i rækkefølge: 1 = første sætning",
+      "opts": [
+        "Uger senere så hun en lille låst æske på et loppemarked.",
+        "Maya fandt en gammel nøgle på sin bedstemors loft.",
+        "Til hendes overraskelse passede nøglen i den.",
+        "Den passede ikke i nogen dør i huset."
+      ],
+      "a": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "why": "Nøgle fundet → den passer ikke i nogen dør → en låst æske dukker op → nøglen åbner den. \"Den\" i hver sætning refererer tilbage til den forrige."
+    }
+  ],
+  "minutes": 14
+}

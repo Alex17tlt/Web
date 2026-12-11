@@ -1,0 +1,330 @@
+{
+  "ui": {
+    "tag": "Emoční inteligence · 10 minut",
+    "title": "Jak dobře <em>čteš emoce</em>?",
+    "desc": "Animované tváře, které na zlomek sekundy ukážou emoci, úsměvy, které nemusí být skutečné, zprávy se skrytým tónem a běžné situace. Zjisti, jak přesně čteš lidi.",
+    "parts": "částí",
+    "minutes": "minut",
+    "skills": "dovedností",
+    "start": "Spustit test",
+    "go": "Start",
+    "partOf": "Část {n} z {t}",
+    "ms": "ms",
+    "rules": [
+      "Sleduj tváře pozorně: některé emoce trvají méně než půl sekundy.",
+      "Spoléhej na první dojem.",
+      "Odpovědi odrážejí, co by většina lidí cítila nebo považovala za užitečné.",
+      "Pokud aplikaci opustíš, vše se pozastaví."
+    ],
+    "disclaimer": "Tvé výsledky jsou tréninkový ukazatel inspirovaný výzkumem rozpoznávání emocí, mikroexpresí a emočního porozumění. Tváře jsou animované ilustrace, ne fotografie. Nejde o klinické ani standardizované hodnocení.",
+    "sec": {
+      "micro": {
+        "name": "Mikroexprese",
+        "title": "Chyť záblesk",
+        "instr": "Klidná tvář ukáže emoci jen na zlomek sekundy a pak se vrátí k neutrálnímu výrazu. Vyber, co jsi viděl(a). Záblesky se zkracují."
+      },
+      "subtle": {
+        "name": "Jemné signály",
+        "title": "Upřímný, nebo zdvořilý?",
+        "instr": "Některé úsměvy jsou upřímné, jiné jsou jen zdvořilé. Některé pocity se projeví jen slabě. Dívej se na oči, ne jen na ústa."
+      },
+      "text": {
+        "name": "Tón zpráv",
+        "title": "Čti mezi řádky",
+        "instr": "Krátké zprávy od přátel a kolegů. Zjisti, jak se odesílatel skutečně cítí, ne jen to, co říkají slova."
+      },
+      "situ": {
+        "name": "Lidé a situace",
+        "title": "Co cítí?",
+        "instr": "Krátké příběhy z každodenního života. Rozhodni, co ten člověk cítí a jak nejlépe zareagovat."
+      },
+      "words": {
+        "name": "Slovník emocí",
+        "title": "Pojmenuj to přesně",
+        "instr": "Vyber nejpřesnější slovo pro pocit a seřaď pocity podle síly."
+      }
+    },
+    "watchFace": "Sleduj tvář",
+    "whatSaw": "Co jsi viděl(a)?",
+    "emos": {
+      "happy": "Šťastný",
+      "sad": "Smutný",
+      "angry": "Naštvaný",
+      "afraid": "Vyděšený",
+      "surprised": "Překvapený",
+      "disgusted": "Znechucený"
+    },
+    "subtle": {
+      "happy": "Spokojený",
+      "sad": "Trochu skleslý",
+      "angry": "Podrážděný",
+      "afraid": "Znepokojený",
+      "disgusted": "Rozladěný"
+    },
+    "smileQ": "Který úsměv je upřímný?",
+    "leftF": "Vlevo",
+    "rightF": "Správně",
+    "subQ": "Co tato osoba nejspíš cítí?",
+    "textQ": "Jak se odesílatel nejspíš cítí?",
+    "orderHint": "Klepej v pořadí: 1 = nejmírnější",
+    "levels": [
+      [
+        88,
+        "Výjimečná"
+      ],
+      [
+        72,
+        "Vysoká"
+      ],
+      [
+        55,
+        "Dobrá"
+      ],
+      [
+        38,
+        "Rozvíjející se"
+      ],
+      [
+        0,
+        "Začínající"
+      ]
+    ],
+    "types": {
+      "master": [
+        "Expert na emoce",
+        "Tváře, zprávy i situace čteš s neobvyklou přesností a víš, co říct, když na tom záleží."
+      ],
+      "low": [
+        "Nejdřív logika",
+        "Soustředíš se spíš na fakta než na pocity. Pár návyků, jak si všímat emocí, ještě vylepší tvé rozhovory a rozhodnutí."
+      ],
+      "faces": [
+        "Čtenář tváří",
+        "Zachytíš i výrazy, které zmizí v mžiku, a rozeznáš upřímný úsměv od zdvořilého."
+      ],
+      "text": [
+        "Detektiv tónu",
+        "Z krátkých zpráv vycítíš skutečný pocit, i když slova říkají něco jiného."
+      ],
+      "situ": [
+        "Čtenář lidí",
+        "Rozumíš tomu, co druzí cítí v reálných situacích, a odpovíš tak, aby to pomohlo."
+      ],
+      "words": [
+        "Slovař emocí",
+        "Přesně pojmenováváš pocity, což ti pomáhá jim rozumět a zvládat je."
+      ]
+    },
+    "yourType": "Tvůj typ emoční inteligence",
+    "profile": "Tvůj profil",
+    "domains": {
+      "faces": "Čtení tváří",
+      "text": "Tón ve zprávách",
+      "situ": "Chápání situací",
+      "words": "Emoční slovní zásoba"
+    },
+    "numbers": "Tvoje čísla",
+    "stMicro": "Zachycené mikroexprese",
+    "stFast": "Nejkratší zachycený záblesk",
+    "stSmile": "Odhalené upřímné úsměvy",
+    "stText": "Správně přečtené tóny zpráv",
+    "stSitu": "Správně přečtené situace",
+    "blind": "Tvoje slepé místo",
+    "tips": {
+      "faces": "při konverzaci sleduj oči a obočí, ne jen ústa: prozradí pocity, které se lidé snaží skrýt.",
+      "text": "než odpovíš na krátkou zprávu, zamysli se, co by odesílatel cítil v její situaci. Krátká a strohá zpráva často znamená rozčílení.",
+      "situ": "když se ti někdo svěří s problémem, začně empatií („to zní náročně“), než nabídneš rady nebo srovnání.",
+      "words": "zkus pojmenovávat své pocity přesněji: „podrážděnost“ a „zklamání“ si žádají odlišné kroky."
+    },
+    "again": "Zkusit test znovu"
+  },
+  "content": {
+    "text": [
+      {
+        "ctx": "Zeptal/a jsi se kamarádky, jestli se jí líbil tvůj dárek k narozeninách.",
+        "who": "Emma",
+        "msg": "Aha. Díky.",
+        "opts": [
+          "Nadšená",
+          "Zklamaná",
+          "Vystrašená",
+          "Překvapení a radost"
+        ],
+        "a": 1
+      },
+      {
+        "ctx": "Tvůj kolega odpovídá poté, co jsi podruhé nedodržel(a) termín.",
+        "who": "Daniel",
+        "msg": "Skvělé. Prostě skvělé. 🙃",
+        "opts": [
+          "Spokojenost",
+          "Zmatek",
+          "Frustrace",
+          "Úleva"
+        ],
+        "a": 2
+      },
+      {
+        "ctx": "Kamarádka měla včera závěrečný pohovor na práci.",
+        "who": "Sofia",
+        "msg": "Nemůžu uvěřit, že jsem tu práci fakt dostala!!! 😭😭",
+        "opts": [
+          "Zdrcení",
+          "Nadšení",
+          "Nervozita",
+          "Hněv"
+        ],
+        "a": 1
+      },
+      {
+        "ctx": "Na poslední chvíli jsi zrušil(a) plány na večeři se svým partnerem.",
+        "who": "Alex",
+        "msg": "V pohodě. Udělej si, co chceš.",
+        "opts": [
+          "Doopravdy v pohodě",
+          "Vzrušení",
+          "Uraženost a rozrušení",
+          "Nuda"
+        ],
+        "a": 2
+      },
+      {
+        "ctx": "Tvůj kolega z týmu, hodinu před důležitou prezentací pro klienta.",
+        "who": "Ryan",
+        "msg": "Co když se jim to nebude líbit? Pořád dokola kontroluju slajdy…",
+        "opts": [
+          "Sebedůvěra",
+          "Úzkost",
+          "Hněv",
+          "Lhostejnost"
+        ],
+        "a": 1
+      }
+    ],
+    "situ": [
+      {
+        "icon": "📊",
+        "lines": [
+          "Alex dva týdny připravoval prezentaci.",
+          "Deset minut před schůzkou je zrušena.",
+          "Jeho manažer říká: „Nech se, to nic není.\""
+        ],
+        "q": "Co Alex nejspíš cítí?",
+        "opts": [
+          "Úleva, že nemusí prezentovat",
+          "Zklamání a frustrace",
+          "Výčitky kvůli zrušení",
+          "Hrdost na svou práci"
+        ],
+        "a": 1
+      },
+      {
+        "icon": "✈️",
+        "lines": [
+          "Nejlepší kamarádka Mii se stěhuje do jiné země.",
+          "Na rozlučkové párty se Mia celý večer směje a žertuje.",
+          "Cestou domů je velmi tichá."
+        ],
+        "q": "Co Mia nejspíš cítí?",
+        "opts": [
+          "Jen radost: byla to skvělá párty",
+          "Radost za kamarádku, ale smutek, že ji nebude mít poblíž",
+          "Hněv na kamarádku, že odchází",
+          "Nic zvláštního: zůstanou v kontaktu"
+        ],
+        "a": 1
+      },
+      {
+        "icon": "🏆",
+        "lines": [
+          "Samův šéf ho před celým týmem pochválí za projekt.",
+          "Většinu práce ve skutečnosti odvedla Lena, která sedí vedle něj.",
+          "Lena nic neřekne a dívá se do svého notebooku."
+        ],
+        "q": "Jak se Lena s největší pravděpodobností cítí?",
+        "opts": [
+          "Uražená a přehlédnutá",
+          "Hrdá na Sama",
+          "Ulevilo se jí, že si jí nikdo nevšiml",
+          "Znuděná poraďou"
+        ],
+        "a": 0
+      },
+      {
+        "icon": "🐶",
+        "lines": [
+          "Zavolá ti kamarádka, celá rozčílená.",
+          "Její pes je vážně nemocný a veterinář si není jistý, jestli se uzdraví."
+        ],
+        "q": "Co je nejužitečnější říct jako první?",
+        "opts": [
+          "„Neměj starost, určitě to bude v pořádku!“",
+          "„Moc mě to mrzí. To zní opravdu těžko. Jak to zvládáš?“",
+          "„Aspoň jsi ho měla hodně let.“",
+          "„Můj pes byl taky jednou nemocný a bylo to ještě horší.“"
+        ],
+        "a": 1
+      },
+      {
+        "icon": "✉️",
+        "lines": [
+          "Pozdě večer ti přijde hrubý a nefér e-mail od klienta.",
+          "Cítíš, jak ti tvář žhaví. Jsi u vzteku."
+        ],
+        "q": "Co je nejchytřejší udělat?",
+        "opts": [
+          "Odpověz hned a řekni jim přesně, co si myslíš",
+          "Přepošli e-mail svému týmu s naštvaným komentářem",
+          "Napiš koncept, nech si to přes noc uležet a ráno odpověz v klidu",
+          "Týden klienta úplně ignoruj"
+        ],
+        "a": 2
+      }
+    ],
+    "words": [
+      {
+        "type": "order",
+        "q": "Seřaď tyto pocity od nejslabšího k nejsilnějšímu.",
+        "items": [
+          "Podrážděný",
+          "Naštvaný",
+          "Zuřivý"
+        ]
+      },
+      {
+        "type": "pick",
+        "ctx": "Když se díváš na staré fotky z dětství, cítíš teplý, trochu smutný stesk po těch časech.",
+        "q": "Které slovo nejlépe vystihuje tenhle pocit?",
+        "opts": [
+          "Závistivý",
+          "Nostalgický",
+          "Zahanbený",
+          "Lhostejný"
+        ],
+        "a": 1
+      },
+      {
+        "type": "order",
+        "q": "Seřaď tyto pocity od nejslabšího k nejsilnějšímu.",
+        "items": [
+          "Spokojený",
+          "Šťastný",
+          "V extázi"
+        ]
+      },
+      {
+        "type": "pick",
+        "ctx": "Den před zdravotní prohlídkou tě stále trápí, že na ní možná zjistí něco zlého.",
+        "q": "Které slovo nejlépe vystihuje tenhle pocit?",
+        "opts": [
+          "Nadšený",
+          "Zahořklý",
+          "Úzkostný",
+          "Rozpacovaný"
+        ],
+        "a": 2
+      }
+    ]
+  },
+  "minutes": 10
+}

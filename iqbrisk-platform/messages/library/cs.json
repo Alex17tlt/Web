@@ -53,6 +53,10 @@
     "sharpMind": {
       "name": "Základy bystré mysli",
       "description": "Šest lekcí praktického tréninku paměti, logiky a soustředění, s cvičením v každé lekci."
+    },
+    "independentMind": {
+      "name": "Nezávislá mysl",
+      "description": "Patnáct lekcí o skupinovém tlaku, autoritě a rolích. Podívej se, jak jednáš, a získej svůj profil nezávislosti."
     }
   },
   "tests": {
@@ -75,6 +79,22 @@
     "memoryCapacity": {
       "name": "Kapacita pracovní paměti",
       "description": "Třináct progresivních úloh zaměřených na aktivní vybavování sekvencí a mentální manipulaci."
+    },
+    "verbalIntelligence": {
+      "name": "Test verbální inteligence",
+      "description": "Dvacet úloh na slovní zásobu, analogie, záludné věty a krátké texty. Profil tvé nejsilnější verbální dovednosti."
+    },
+    "visualMemory": {
+      "name": "Test vizuální paměti",
+      "description": "Šest výzev se scénami, blikajícími vzory, pohybujícími se objekty a skrytými změnami."
+    },
+    "focusConcentration": {
+      "name": "Test soustředění a pozornosti",
+      "description": "Pět výzev na reakci, trpělivost, vyrušení a počítání, zatímco se tvary pořád hýbou."
+    },
+    "emotionalIntelligence": {
+      "name": "Test emoční inteligence",
+      "description": "Pět výzev na mizející tváře, skutečné a zdvořilé úsměvy, tón zpráv a každodenní situace."
     }
   },
   "legal": {

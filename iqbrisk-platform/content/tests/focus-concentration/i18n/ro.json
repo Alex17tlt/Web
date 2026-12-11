@@ -1,0 +1,158 @@
+{
+  "ui": {
+    "tag": "Focus și concentrare · 8 minute",
+    "title": "Cât de puternic este <em>focusul</em> tău?",
+    "desc": "Reacții rapide, un ceas care îți testează răbdarea, ferestre pop-up care te distrag și un flux de forme în mișcare. Cinci provocări animate arată cât de bine îți menții atenția și ce anume o întrerupe.",
+    "parts": "părți",
+    "minutes": "minute",
+    "skills": "abilități",
+    "start": "Începe testul",
+    "go": "Start",
+    "partOf": "Partea {n} din {t}",
+    "confirm": "Confirmă",
+    "rules": [
+      "Găsește un moment de liniște: fiecare parte necesită întreaga ta atenție.",
+      "Fiecare parte începe cu o scurtă demonstrație a ceea ce trebuie să faci.",
+      "Unele părți sunt rapide. Reacționează cât de rapid și precis poți.",
+      "Totul se întrerupe dacă părăsești aplicația, iar acel moment nu este contorizat."
+    ],
+    "disclaimer": "Rezultatele tale sunt o măsură de antrenament bazată pe sarcini clasice de atenție, cum ar fi go/no-go, ceasul de vigilență, sarcina flanker, căutarea vizuală și numărarea sub distragere. Acestea nu reprezintă o evaluare clinică sau diagnostică.",
+    "sec": {
+      "gonogo": {
+        "name": "Controlul impulsurilor",
+        "title": "Apasă, dar nu pe roșu",
+        "chip": "Apasă pe toate bulele în afară de cele roșii",
+        "hint": "Apasă oriunde în casetă",
+        "instr": "Bulele vor apărea rapid. Apasă pentru fiecare bulă, dar abține-te când apare una roșie. Viteza și autocontrolul contează ambele."
+      },
+      "clock": {
+        "name": "Vigilență",
+        "title": "Urmărește punctul",
+        "chip": "Prinde salturile duble",
+        "btn": "Salt dublu!",
+        "instr": "Un punct se mișcă în cerc pas cu pas. Uneori sare doi pași deodată. Apasă butonul de fiecare dată când vezi un salt dublu. Durează aproximativ un minut."
+      },
+      "flanker": {
+        "name": "Rezistența la distragere",
+        "title": "Urmărește săgeata din mijloc",
+        "chip": "Doar săgeata din mijloc",
+        "instr": "Apare un rând de săgeți. Apasă doar direcția săgeții din mijloc. Ignoră săgețile din jurul ei și ignoră orice fereastră pop-up care încearcă să-ți atragă atenția."
+      },
+      "search": {
+        "name": "Viteza de căutare",
+        "title": "Găsește inelul diferit",
+        "chip": "Găsește-l pe cel diferit",
+        "instr": "Multe inele sunt deschise la fel. Unul este întors diferit. Găsește-l și apasă pe el cât de repede poți. Ecranul devine tot mai aglomerat."
+      },
+      "stream": {
+        "name": "Numărare susținută",
+        "title": "Numără diamantele verzi",
+        "chip": "Numără diamantele verzi",
+        "q": "Câte diamante verzi ai văzut?",
+        "instr": "Formele vor cădea timp de 20 de secunde. Numără doar diamantele verzi. Cercurile verzi și alte diamante nu se pun."
+      }
+    },
+    "tapHere": "Zonă de apăsare",
+    "ms": " ms",
+    "done": "Gata!",
+    "left": "Stânga",
+    "right": "Dreapta",
+    "sec_s": " s",
+    "foundIn": "Găsit în {s} s",
+    "timeUp": "Timpul a expirat",
+    "wrong": "Nu e acesta",
+    "notes": [
+      "Mesaj nou",
+      "Memento",
+      "Reducerea se termină azi!",
+      "Mia a trimis o fotografie"
+    ],
+    "noteTxt": [
+      "Hei, ești liber mai târziu?",
+      "Întâlnire în 5 minute",
+      "Apasă pentru a vedea oferta",
+      "👀 Trebuie să vezi asta"
+    ],
+    "levels": [
+      [
+        88,
+        "Laser"
+      ],
+      [
+        72,
+        "Puternic"
+      ],
+      [
+        55,
+        "Stabil"
+      ],
+      [
+        38,
+        "Rătăcitor"
+      ],
+      [
+        0,
+        "Dispersat"
+      ]
+    ],
+    "types": {
+      "master": [
+        "Focus Laser",
+        "Rapid, precis și greu de distras. Îți menții atenția perioade lungi și o activezi exact când este nevoie."
+      ],
+      "low": [
+        "Minte liberă",
+        "Atenția ta trece rapid de la un lucru la altul. Acest lucru ajută creativitatea, dar munca concentrată necesită câteva obiceiuri simple pentru a o proteja."
+      ],
+      "control": [
+        "Mână sigură",
+        "Autocontrolul este punctul tău forte: rareori reacționezi înainte de a gândi, chiar și sub presiunea timpului."
+      ],
+      "vigilance": [
+        "Observator",
+        "Rămâi alert perioade lungi și observi semnale rare pe care alții le ratează."
+      ],
+      "distraction": [
+        "Blocant de zgomot",
+        "Pop-up-urile și dezordinea abia te ating. Te concentrezi pe ce contează și ignori restul."
+      ],
+      "speed": [
+        "Scanner rapid",
+        "Găsești rapid ceea ce cauți și reacționezi prompt, chiar și pe un ecran aglomerat."
+      ]
+    },
+    "yourType": "Tipul tău de focus",
+    "profile": "Profilul tău",
+    "domains": {
+      "control": "Control impuls",
+      "vigilance": "Atenție susținută",
+      "distraction": "Rezistență distracții",
+      "speed": "Viteză și căutare"
+    },
+    "curveH": "Focusul tău în timp",
+    "curveL": [
+      "Prima jumătate",
+      "A doua jumătate"
+    ],
+    "curveDrop": "Atenția ta a scăzut în a doua jumătate a sarcinii de vigilență. Pauzele scurte la fiecare 25-45 de minute te pot ajuta să o menții.",
+    "curveRise": "Ai devenit mai ager pe măsură ce sarcina a avansat: ai nevoie de o scurtă încălzire pentru a atinge focusul maxim.",
+    "curveFlat": "Atenția ta a rămas stabilă de la început până la sfârșit.",
+    "numbers": "Cifrele tale",
+    "stRT": "Timp mediu de reacție",
+    "stFalse": "Apasări pe bule roșii",
+    "stMissed": "Bule ratate",
+    "stClock": "Sărituri duble prinse",
+    "stCost": "Încetinire din cauza distracțiilor",
+    "stSearch": "Timp mediu de căutare",
+    "stCount": "Scorul tău / scorul real",
+    "blind": "Punctul tău mort",
+    "tips": {
+      "control": "când simți nevoia să reacționezi, ia o pauză de o jumătate de secundă. Viteza este inutilă dacă acțiunea este greșită.",
+      "vigilance": "pentru sarcini lungi și monotone, setează un cronometru pentru pauze scurte și schimbă postura sau sarcina la fiecare jumătate de oră.",
+      "distraction": "oprește notificările în timpul lucrului concentrat și păstrează o singură fereastră deschisă. Fiecare notificare te costă mai mult de o secundă.",
+      "speed": "scanează într-un tipar fix, rând cu rând, în loc să privești haotic. Face căutarea mai rapidă și mai sigură."
+    },
+    "again": "Reia testul"
+  },
+  "minutes": 8
+}

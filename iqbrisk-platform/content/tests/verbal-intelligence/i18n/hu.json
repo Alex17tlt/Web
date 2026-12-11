@@ -1,0 +1,425 @@
+{
+  "ui": {
+    "tag": "Verbális intelligencia · 14 perc",
+    "title": "Verbális <em>intelligencia</em> teszt",
+    "story": "Szókincs, analógiák, trükkös mondatok és rövid, rejtett értelmű szövegek. Derítsd ki, mennyire éles az angol nyelvtudásod, és melyik verbális készséged a legerősebb.",
+    "questions": "feladat",
+    "minutes": "perc",
+    "formats": "készség",
+    "start": "Teszt indítása",
+    "rules": [
+      "Egyes feladatoknak több helyes válasza is lehet: jelöld ki mindet.",
+      "Az 1. feladat egy 16 másodperces villámforduló.",
+      "Kihagyhatsz egy feladatot, de utána már nem léphetsz vissza.",
+      "Az időzítő megáll, ha elhagyod az alkalmazást."
+    ],
+    "disclaimer": "A pontszámod a megszerzett pontok arányát mutatja; a nehezebb feladatok többet érnek, és a több helyes választ igénylő feladatoknál részpontszám jár. Ez egy gyakorló eszköz angol anyanyelvűeknek, nem pedig egy szabványosított felmérés.",
+    "domains": {
+      "vocab": "Szókincs",
+      "relations": "Szókapcsolatok",
+      "precision": "Nyelvi pontosság",
+      "comprehension": "Olvasás és következtetés"
+    },
+    "tips": {
+      "vocab": "olvass minden nap egy keveset a megszokott témáidon kívül, és keress ki minden alkalommal egy ismeretlen szót.",
+      "relations": "amikor analógiával vagy listával találkozol, először nevezd meg a pontos kapcsolatot (\"élőhelye\", \"mértékegysége\", \"egy fajtája\"), mielőtt megnéznéd a válaszlehetőségeket.",
+      "precision": "olvasd el a mondatokat kétszer: egyszer a jelentésükért, egyszer pedig az olyan apró szavakért, mint a their/there, affect/effect, és az olyan jelzőszavakért, mint a \"despite\".",
+      "comprehension": "kérdezd meg, mit mond valójában a szöveg, és válaszd külön attól, ami valószínűnek tűnik, vagy amit már eleve gondolsz róla."
+    },
+    "personas": {
+      "master": [
+        "Szóművész",
+        "Precízen bánsz a szavakkal: gazdag szókincs, éles olvasási készség és érzék a nyelv valódi működéséhez."
+      ],
+      "trusting": [
+        "Szókutató",
+        "Főleg a mindennapi nyelvezetre támaszkodsz. Ha többet olvasol és jobban figyelsz a szóhasználatra, gyorsan fejlesztheted a verbális készségeidet."
+      ],
+      "vocab": [
+        "Élő szótár",
+        "A szókincsed az erősséged: ismered a pontos és kevésbé gyakori szavakat, és jól is használod őket."
+      ],
+      "relations": [
+        "Szókapcsoló",
+        "Gyorsan átlátod a szavak közötti összefüggéseket: az analógiák, kategóriák és az kakukktojások keresése természetesen megy neked."
+      ],
+      "precision": [
+        "Éles szemű szerkesztő",
+        "Észreveszed, amit mások nem: a rossz szavakat, a hibás logikát és azt a szót, amelyik pontosan illik a mondatba."
+      ],
+      "comprehension": [
+        "Mélyolvasó",
+        "A sorok között is olvasol: a hangvétel, a következtetések és a szöveg valódi mondanivalója – sem több, sem kevesebb."
+      ]
+    },
+    "yourType": "A verbális típusod",
+    "blind": "Vakfolt",
+    "clues": "Teljesen helyes",
+    "skip": "Kihagyás",
+    "next": "Következő",
+    "finish": "Befejezés",
+    "timeout": "Lejárt az idő. Eddig jutottál.",
+    "reset": "Sorrend visszaállítása",
+    "missHint": "Koppints egy adott szóra",
+    "fact": "Valódi szó",
+    "opinion": "Nem szó",
+    "sec": " mp",
+    "rapidReady": "Dönts olyan gyorsan, ahogy csak tudsz. Az óra a koppintáskor indul.",
+    "rapidGo": "Kör indítása",
+    "rapidGood": "Szép munka!",
+    "rapidBad": "Gyorsan trükkös. Nézd meg az értékelést a válaszokért.",
+    "yourScore": "Verbális intelligencia pontszámod",
+    "time": "Idő",
+    "strongest": "Legerősebb készség",
+    "profile": "Profilod",
+    "review": "Válaszok áttekintése",
+    "answer": "Válasz",
+    "skipped": "kihagyva",
+    "partial": "részben helyes ({p}%)",
+    "again": "Teszt újrakezdése"
+  },
+  "q": [
+    {
+      "type": "rapid",
+      "d": "vocab",
+      "w": 1,
+      "secs": 16,
+      "need": 7,
+      "q": "Villámkör: ez egy <b>valódi angol szó</b>? Cél: legalább 7 a 8-ból 16 másodperc alatt.",
+      "items": [
+        {
+          "t": "luminous",
+          "f": 1
+        },
+        {
+          "t": "glimmerous",
+          "f": 0
+        },
+        {
+          "t": "candid",
+          "f": 1
+        },
+        {
+          "t": "plausitive",
+          "f": 0
+        },
+        {
+          "t": "gregarious",
+          "f": 1
+        },
+        {
+          "t": "fendulous",
+          "f": 0
+        },
+        {
+          "t": "meticulous",
+          "f": 1
+        },
+        {
+          "t": "brontile",
+          "f": 0
+        }
+      ],
+      "why": "Valódi: luminous (fénylő), candid (őszinte), gregarious (társaságkedvelő), meticulous (aprólékos). A Glimmerous, plausitive, fendulous és brontile kitalált szavak."
+    },
+    {
+      "type": "pick",
+      "d": "relations",
+      "w": 1,
+      "vis": "<div class=\"triad\">BIRD : NEST = BEE : ?</div>",
+      "q": "Egészítsd ki az analógiát.",
+      "opts": [
+        "Méz",
+        "Virág",
+        "Kaptár",
+        "Fullánk"
+      ],
+      "a": 2,
+      "why": "A fészek az, ahol a madár él; a kaptár az, ahol a méh él."
+    },
+    {
+      "type": "pick",
+      "d": "vocab",
+      "w": 1,
+      "vis": "<div class=\"triad\">CANDID</div>",
+      "q": "Melyik szó jelentése áll a legközelebb?",
+      "opts": [
+        "Frank",
+        "Careful",
+        "Sweet",
+        "Hidden"
+      ],
+      "a": 0,
+      "why": "A Candid nyíltat és őszintét jelent, azt mondod, amit valójában gondolsz: frank."
+    },
+    {
+      "type": "hot",
+      "d": "precision",
+      "w": 1,
+      "q": "Koppints a <b>helytelenül</b> használt szóra.",
+      "vis": "<div class=\"passage big\"><span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"0\">Their</span> <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"1\">going</span> to the museum after <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"2\">lunch</span>, so we'll meet them <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"3\">there</span>.</div>",
+      "hint": "Koppints egy szóra",
+      "zones": [
+        "Their",
+        "going",
+        "lunch",
+        "there"
+      ],
+      "a": 0,
+      "why": "„They're” (they are) kellene legyen. A „Their” azt jelenti: „az övék”. A „There” a mondat végén helyes."
+    },
+    {
+      "type": "pick",
+      "d": "comprehension",
+      "w": 1,
+      "vis": "<div class=\"passage\">\"Oh, wonderful,\" said Sam, looking at the flat tyre. \"Exactly what I needed today.\"</div>",
+      "q": "Sam hangneme leginkább így írható le...",
+      "opts": [
+        "Hálás",
+        "Szarkasztikus",
+        "Izgatott",
+        "Megkönnyebbült"
+      ],
+      "a": 1,
+      "why": "Az ellenkezőjét mondja annak, amit gondol: egy defektes gumi nyilvánvalóan nem „csodálatos”."
+    },
+    {
+      "type": "pick",
+      "d": "comprehension",
+      "w": 1,
+      "vis": "<div class=\"passage\">Lena checked the weather app three times before leaving. She packed an umbrella, took it out again, then put it back in her bag.</div>",
+      "q": "Mit következtethetsz Lenáról?",
+      "opts": [
+        "Szereti az esernyőket",
+        "Hevesen esett az eső",
+        "Elkésett a munkából",
+        "Bizonytalan volt, hogy esni fog-e"
+      ],
+      "a": 3,
+      "why": "Az előrejelzés folyamatos ellenőrzése és az esernyővel kapcsolatos döntés változtatása bizonytalanságra utal."
+    },
+    {
+      "type": "pick",
+      "d": "relations",
+      "w": 2,
+      "vis": "<div class=\"triad\">ÍRÓ : REGÉNY = ZENEI SZERZŐ : ?</div>",
+      "q": "Egészítsd ki az analógiát.",
+      "opts": [
+        "Zenekar",
+        "Szimfónia",
+        "Zongora",
+        "Karmester"
+      ],
+      "a": 1,
+      "why": "Az író regényt ír; a zeneszerző szimfóniát alkot. A zenekar előadja, a karmester vezényli."
+    },
+    {
+      "type": "pick",
+      "d": "vocab",
+      "w": 2,
+      "vis": "<div class=\"triad\">EPHEMERAL</div>",
+      "q": "Melyik szó jelentése áll a legközelebb hozzá?",
+      "opts": [
+        "Mennyei",
+        "Törékeny",
+        "Rövid életű",
+        "Láthatatlan"
+      ],
+      "a": 2,
+      "why": "Az ephemeral jelentése: nagyon rövid ideig tartó, mint egy szappanbuborék vagy egy múló divat."
+    },
+    {
+      "type": "hot",
+      "d": "precision",
+      "w": 2,
+      "q": "Koppints arra a szóra, amelyet <b>helytelenül</b> használtak.",
+      "vis": "<div class=\"passage big\">We need to <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"0\">make sure</span> the new <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"1\">policy</span> doesn't <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"2\">effect</span> our <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"3\">customers</span>.</div>",
+      "hint": "Koppints egy szóra",
+      "zones": [
+        "make sure",
+        "policy",
+        "effect",
+        "customers"
+      ],
+      "a": 2,
+      "why": "Az ige az \"affect\" (befolyásol). Az \"effect\" általában főnév: egy változás eredménye."
+    },
+    {
+      "type": "pick",
+      "d": "comprehension",
+      "w": 2,
+      "vis": "<div class=\"passage\">Mióta a múzeum bevezette az ingyenes belépést vasárnaponként, a vasárnapi látogatószám megháromszorozódott, míg a hétköznapi számok változatlanok maradtak.</div>",
+      "q": "Melyik állítást támasztja alá legjobban a szöveg?",
+      "opts": [
+        "Az ingyenes belépés több vasárnapi látogatót vonzott",
+        "A múzeum most több pénzt keres",
+        "A hétköznapi látogatók átpártoltak vasárnapra",
+        "Az emberek általában jobban szeretik a hétvégét"
+      ],
+      "a": 0,
+      "why": "A hétköznapi számok változatlanok maradtak, tehát az emberek nem egyszerűen csak más napra tették át a látogatást. A pénzről vagy a hétvégékről általánosságban nem tudunk meg semmit."
+    },
+    {
+      "type": "pick",
+      "d": "relations",
+      "w": 2,
+      "vis": "<div class=\"triad\">ANKLE · WRIST · THIGH · KNEE</div>",
+      "q": "Melyik szó nem illik a sorba?",
+      "opts": [
+        "Ankle",
+        "Wrist",
+        "Knee",
+        "Thigh"
+      ],
+      "a": 3,
+      "why": "Az ankle (boka), wrist (csukló) és knee (térd) ízületek. A thigh (comb) a láb része, nem ízület."
+    },
+    {
+      "type": "pick",
+      "d": "vocab",
+      "w": 2,
+      "vis": "<div class=\"triad\">FRUGAL</div>",
+      "q": "Melyik szónak az <b>ellentéte</b> a jelentése?",
+      "opts": [
+        "Szegény",
+        "Pazarló",
+        "Szigorú",
+        "Lusta"
+      ],
+      "a": 1,
+      "why": "A takarékos azt jelenti, hogy valaki óvatosan bánik a pénzzel. Az ellentéte a pazarló. A szegénység arról szól, hogy kevés pénzed van, nem arról, hogyan költöd."
+    },
+    {
+      "type": "pick",
+      "d": "precision",
+      "w": 2,
+      "vis": "<div class=\"passage\">A kritikusok ______ kritikái ellenére a film hatalmas sikert aratott a közönség körében.</div>",
+      "q": "Melyik szó illik legjobban a hiányzó részbe?",
+      "opts": [
+        "lelkes",
+        "hosszadalmas",
+        "lesújtó",
+        "őszinte"
+      ],
+      "a": 2,
+      "why": "A \"Despite\" (ellenére) ellentétet jelez a sikerrel, tehát a kritikák negatívak kellett legyenek: lesújtóak."
+    },
+    {
+      "type": "pick",
+      "d": "comprehension",
+      "w": 2,
+      "vis": "<div class=\"passage\">Nem minden diák vett részt a felkészítőn, aki átment a vizsgán.</div>",
+      "q": "Melyik állításnak kell igaznak lennie?",
+      "opts": [
+        "Egyetlen diák sem ment át, aki részt vett",
+        "Néhány diák, aki átment, nem vett részt",
+        "Minden diák átment, aki részt vett",
+        "A legtöbb diák kihagyta a foglalkozást"
+      ],
+      "a": 1,
+      "why": "A \"Nem minden diák, aki átment, vett részt\" azt jelenti, hogy legalább egy diák, aki átment, nem vett részt. Semmi több nem következik ebből."
+    },
+    {
+      "type": "pick",
+      "d": "relations",
+      "w": 3,
+      "vis": "<div class=\"triad\">HŐMÉRŐ : HŐMÉRSÉKLET = TÁVMÉRŐ : ?</div>",
+      "q": "Egészítsd ki az analógiát.",
+      "opts": [
+        "Sebesség",
+        "Távolság",
+        "Idő",
+        "Nyomás"
+      ],
+      "a": 1,
+      "why": "A hőmérő a hőmérsékletet méri; a távmérő a megtett távolságot. A sebességmérő a sebességet méri."
+    },
+    {
+      "type": "multi",
+      "d": "vocab",
+      "w": 3,
+      "vis": "<div class=\"triad\">nagyon kicsi</div>",
+      "q": "Válaszd ki <b>az összes</b> szót, ami azt jelenti, hogy \"nagyon kicsi\".",
+      "hint": "Válaszd ki az összes megfelelőt",
+      "opts": [
+        "parányi",
+        "bőséges",
+        "apró",
+        "terjedelmes",
+        "végtelenül kicsi"
+      ],
+      "a": [
+        0,
+        2,
+        4
+      ],
+      "why": "A parányi, apró és végtelenül kicsi mind aprót jelentenek. A bőséges azt jelenti, hogy sok, a terjedelmes pedig nagyon nagy."
+    },
+    {
+      "type": "pick",
+      "d": "precision",
+      "w": 3,
+      "vis": "<div class=\"passage\">A tanú ______ volt: a vallomása minden alkalommal megváltozott, amikor elmondta, így az esküdtszék ______ találta.</div>",
+      "q": "Melyik szó pár illik a legjobban?",
+      "opts": [
+        "következetes … meggyőző",
+        "ideges … megható",
+        "megbízhatatlan … kétes",
+        "őszinte … hiteles"
+      ],
+      "a": 2,
+      "why": "Egy történet, ami folyton változik, megbízhatatlanná teszi a tanút, így az esküdtszék kételkedik benne. Csak ez a pár illik a mondat mindkét részébe."
+    },
+    {
+      "type": "pick",
+      "d": "comprehension",
+      "w": 3,
+      "vis": "<div class=\"passage\">Amikor az új menedzser megérkezett, az iroda kapitány nélküli hajóból három kapitányos hajóvá vált.</div>",
+      "q": "Mit sugall az író?",
+      "opts": [
+        "Az iroda végre szervezetté vált",
+        "Az új érkező zavart okozott abban, ki a főnök",
+        "A csapat egy nagyobb irodába költözött",
+        "A menedzser felvett két asszisztenst"
+      ],
+      "a": 1,
+      "why": "Előtte senki sem vezetett; utána túl sokan próbáltak vezetni. Mindkét kép a világos vezetés hiányát írja le."
+    },
+    {
+      "type": "pick",
+      "d": "relations",
+      "w": 3,
+      "vis": "<div class=\"triad\">Melyik pár nem illik a sorba?</div>",
+      "q": "Minden pár egy állatból és a csoportjukat jelölő szóból áll.",
+      "opts": [
+        "Oroszlánok – falka",
+        "Farkasok – falka",
+        "Tehenek – csorda",
+        "Varjak – varjúgyülekezet"
+      ],
+      "a": 2,
+      "why": "A tehenek csoportja a csorda. A \"falka\" kifejezést juhokra és madarakra használják. A \"varjúgyülekezet\" a valódi (bár furcsa) kifejezés a varjakra."
+    },
+    {
+      "type": "order",
+      "d": "precision",
+      "w": 3,
+      "q": "Koppints a mondatokra olyan sorrendben, hogy <b>logikus történetet</b> alkossanak. Minden helyes pozíció pontot ér.",
+      "hint": "Koppints sorrendben: 1 = első mondat",
+      "opts": [
+        "Hetekkel később észrevett egy kis zárt dobozt egy bolhapiacon.",
+        "Maya talált egy régi kulcsot a nagymamája padlásán.",
+        "Meglepetésére a kulcs kinyitotta.",
+        "Egyik házbeli ajtóhoz sem illett."
+      ],
+      "a": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "why": "Kulcs megtalálása → nem illik egy ajtóhoz sem → megjelenik egy zárt doboz → a kulcs kinyitja. Az \"az\" minden mondatban az előzőre utal."
+    }
+  ],
+  "minutes": 14
+}

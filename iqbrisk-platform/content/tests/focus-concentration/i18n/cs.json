@@ -1,0 +1,158 @@
+{
+  "ui": {
+    "tag": "Soustředění a koncentrace · 8 minut",
+    "title": "Jak silné je tvé <em>soustředění</em>?",
+    "desc": "Rychlé reakce, hodiny, které zkouší tvou trpělivost, rušivá vyskakovací okna a proud pohybujících se tvarů. Pět animovaných výzev ukáže, jak dobře udržíš pozornost – a co ji rozbíjí.",
+    "parts": "částí",
+    "minutes": "minut",
+    "skills": "dovedností",
+    "start": "Spustit test",
+    "go": "Start",
+    "partOf": "Část {n} z {t}",
+    "confirm": "Potvrdit",
+    "rules": [
+      "Najdi si klidnou chvíli: každá část vyžaduje tvou plnou pozornost.",
+      "Každá část začíná krátkou ukázkou toho, co máš dělat.",
+      "Některé části jsou rychlé. Reaguj co nejrychleji a nejpřesněji.",
+      "Když aplikaci opustíš, vše se pozastaví a ta chvíle se nepočítá."
+    ],
+    "disclaimer": "Tvé výsledky jsou tréninkovým měřením založeným na klasických úlohách na pozornost, jako jsou go/no-go, hodiny bdělosti, Flankerova úloha, vizuální hledání a počítání za rušivých podnětů. Nejde o klinické ani diagnostické posouzení.",
+    "sec": {
+      "gonogo": {
+        "name": "Kontrola impulsů",
+        "title": "Klepej, ale ne na červenou",
+        "chip": "Klepej na všechny bubliny kromě červených",
+        "hint": "Klepej kamkoli do rámečku",
+        "instr": "Bubliny se budou rychle objevovat. Klepej na každou bublinu, ale zdrž se, když se objeví červená. Počítá se rychlost i sebeovládání."
+      },
+      "clock": {
+        "name": "Bdělost",
+        "title": "Sleduj tečku",
+        "chip": "Chyť dvojité skoky",
+        "btn": "Dvojitý skok!",
+        "instr": "Tečka obíhá po kruhu vždy o krok dál. Někdy ale skočí o dva kroky najednou. Klepni na tlačítko pokaždé, když uvidíš dvojitý skok. Trvá to zhruba minutu."
+      },
+      "flanker": {
+        "name": "Odolnost vůči rušení",
+        "title": "Řiď se prostřední šipkou",
+        "chip": "Jen prostřední šipka",
+        "instr": "Objeví se řada šipek. Klepni jen na směr prostřední šipky. Šipky kolem ní ignoruj, stejně jako vyskakovací okna, která se snaží přitáhnout tvou pozornost."
+      },
+      "search": {
+        "name": "Rychlost hledání",
+        "title": "Najdi odlišný prstenec",
+        "chip": "Najdi odlišný",
+        "instr": "Spousta prstenců má otvor stejným směrem. Jeden je otočený jinak. Najdi ho a klepni na něj co nejrychleji. S každým kolem je obrazovka stále plnější."
+      },
+      "stream": {
+        "name": "Vytrvalé počítání",
+        "title": "Počítej zelené diamanty",
+        "chip": "Počítej zelené diamanty",
+        "q": "Kolik zelených diamantů jsi viděl(a)?",
+        "instr": "Tvary budou padat 20 sekund. Počítej jen zelené diamanty. Zelené kruhy a ostatní diamanty se nepočítají."
+      }
+    },
+    "tapHere": "Oblast pro klepání",
+    "ms": " ms",
+    "done": "Hotovo!",
+    "left": "Vlevo",
+    "right": "Vpravo",
+    "sec_s": " s",
+    "foundIn": "Nalezeno za {s} s",
+    "timeUp": "Čas vypršel",
+    "wrong": "Ne tohle",
+    "notes": [
+      "Nová zpráva",
+      "Připomínka",
+      "Akce končí dnes!",
+      "Mia poslala fotku"
+    ],
+    "noteTxt": [
+      "Hej, máš později čas?",
+      "Schůzka za 5 minut",
+      "Klepnutím zobrazíš nabídku",
+      "👀 Tohle musíš vidět"
+    ],
+    "levels": [
+      [
+        88,
+        "Ostré"
+      ],
+      [
+        72,
+        "Silné"
+      ],
+      [
+        55,
+        "Stálé"
+      ],
+      [
+        38,
+        "Toulavé"
+      ],
+      [
+        0,
+        "Rozptýlené"
+      ]
+    ],
+    "types": {
+      "master": [
+        "Laserové soustředění",
+        "Tvoje pozornost je rychlá, přesná a těžko rozptýlitelná. Udržíš ji dlouho a zapneš ji přesně v okamžiku, kdy ji potřebuješ."
+      ],
+      "low": [
+        "Toulavá mysl",
+        "Tvoje pozornost rychle přeskakuje z jedné věci na druhou. To podporuje kreativitu, ale soustředěná práce potřebuje pár jednoduchých návyků, které ji ochrání."
+      ],
+      "control": [
+        "Pevná ruka",
+        "Sebekontrola je tvou silou: málokdy zareaguješ dřív, než si to rozmyslíš, i pod časovým tlakem."
+      ],
+      "vigilance": [
+        "Hlídač",
+        "Dlouho zůstáváš ve střehu a všimneš si i vzácných signálů, které ostatní přehlédnou."
+      ],
+      "distraction": [
+        "Štít proti hluku",
+        "Vyskakovací okénka a nepořádek ti skoro nevadí. Zaměříš se na to podstatné a zbytek ignoruješ."
+      ],
+      "speed": [
+        "Rychlý skener",
+        "Rychle najdeš, co hledáš, a bleskově zareaguješ, i když je obrazovka plná informací."
+      ]
+    },
+    "yourType": "Tvůj typ soustředění",
+    "profile": "Tvůj profil",
+    "domains": {
+      "control": "Kontrola impulzů",
+      "vigilance": "Dlouhodobá pozornost",
+      "distraction": "Odolnost vůči rozptýlení",
+      "speed": "Rychlost a hledání"
+    },
+    "curveH": "Tvoje soustředění v čase",
+    "curveL": [
+      "První polovina",
+      "Druhá polovina"
+    ],
+    "curveDrop": "Ve druhé polovině testu bdělosti ti pozornost poklesla. Krátké přestávky každých 25 až 45 minut ti pomůžou pozornost udržet.",
+    "curveRise": "Tvoje pozornost se během úkolu vyostřila: na plné soustředění potřebuješ krátké rozehřátí.",
+    "curveFlat": "Tvoje pozornost zůstala od začátku do konce stabilní.",
+    "numbers": "Tvoje čísla",
+    "stRT": "Průměrná doba reakce",
+    "stFalse": "Klepnutí na červené bubliny",
+    "stMissed": "Minuté bubliny",
+    "stClock": "Zachycené dvojité skoky",
+    "stCost": "Zpomalení rozptýlením",
+    "stSearch": "Průměrná doba hledání",
+    "stCount": "Váš počet / skutečný počet",
+    "blind": "Vaše slepá skvrna",
+    "tips": {
+      "control": "když cítíš nutkání zareagovat, udělej si půlvteřinovou pauzu. Rychlost je k ničemu, když je akce špatná.",
+      "vigilance": "u dlouhých a monotónních úkolů si nastav časovač na krátké přestávky a každou půlhodinu změň polohu nebo úkol.",
+      "distraction": "během soustředěné práce vypni notifikace a nech otevřené jen jedno okno. Každé vyskakovací okno tě stojí víc než vteřinu.",
+      "speed": "prohlížej si scénu podle pevného vzoru, řádek po řádku, místo náhodného pohledu kolem. Díky tomu je hledání rychlejší a spolehlivější."
+    },
+    "again": "Zopakovat test"
+  },
+  "minutes": 8
+}

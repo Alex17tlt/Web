@@ -1,0 +1,330 @@
+{
+  "ui": {
+    "tag": "Emocionálna inteligencia · 10 minút",
+    "title": "Ako dobre <em>čítaš emócie</em>?",
+    "desc": "Animované tváre, ktoré na zlomok sekundy ukážu pocit, úsmevy, ktoré nemusia byť pravé, správy so skrytým tónom a bežné situácie. Zisti, ako presne čítaš ľudí.",
+    "parts": "časti",
+    "minutes": "minúty",
+    "skills": "zručnosti",
+    "start": "Spustiť test",
+    "go": "Štart",
+    "partOf": "Časť {n} z {t}",
+    "ms": "ms",
+    "rules": [
+      "Pozorne sleduj tváre: niektoré emócie trvajú menej ako pol sekundy.",
+      "Spoľahni sa na prvý dojem.",
+      "Odpovede odrážajú, čo by väčšina ľudí cítila alebo považovala za nápomocné.",
+      "Keď opustíš aplikáciu, všetko sa pozastaví."
+    ],
+    "disclaimer": "Tvoje výsledky sú tréningovou metrikou inšpirovanou výskumom rozpoznávania emócií, mikroexpresií a emocionálneho porozumenia. Tváre sú animované ilustrácie, nie fotografie. Nejde o klinické ani štandardizované posúdenie.",
+    "sec": {
+      "micro": {
+        "name": "Mikroexprésie",
+        "title": "Chyť záblesk",
+        "instr": "Pokojná tvár ukáže emóciu len na zlomok sekundy a potom sa vráti k neutrálnemu výrazu. Vyber, čo si videl. Záblesky budú čoraz kratšie."
+      },
+      "subtle": {
+        "name": "Jemné signály",
+        "title": "Skutočný alebo zdvorilý?",
+        "instr": "Niektoré úsmevy sú úprimné, iné sú len zdvorilé. Niektoré pocity sa prejavia len málo. Sleduj oči, nielen ústa."
+      },
+      "text": {
+        "name": "Tón v správach",
+        "title": "Čítaj medzi riadkami",
+        "instr": "Krátke správy od priateľov a kolegov. Zisti, ako sa odosielateľ naozaj cíti, nielen čo hovoria slová."
+      },
+      "situ": {
+        "name": "Ľudia a situácie",
+        "title": "Čo cíti?",
+        "instr": "Krátke príbehy z každodenného života. Rozhodni, čo človek cíti a ako najlepšie reagovať."
+      },
+      "words": {
+        "name": "Slovná zásoba emócií",
+        "title": "Pomenuj presne",
+        "instr": "Vyber najpresnejšie slovo pre pocit a usporiadaj pocity podľa intenzity."
+      }
+    },
+    "watchFace": "Sleduj tvár",
+    "whatSaw": "Čo si videl?",
+    "emos": {
+      "happy": "Šťastný",
+      "sad": "Smutný",
+      "angry": "Nahnevaný",
+      "afraid": "Vystrašený",
+      "surprised": "Prekvapený",
+      "disgusted": "Znechutený"
+    },
+    "subtle": {
+      "happy": "Spokojný",
+      "sad": "Trochu skleslý",
+      "angry": "Podráždený",
+      "afraid": "Nesvoj",
+      "disgusted": "Odradený"
+    },
+    "smileQ": "Ktorý úsmev je úprimný?",
+    "leftF": "Vľavo",
+    "rightF": "Správne",
+    "subQ": "Čo tento človek najpravdepodobnejšie cíti?",
+    "textQ": "Ako sa odosielateľ najpravdepodobnejšie cíti?",
+    "orderHint": "Ťukni v poradí: 1 = najslabší",
+    "levels": [
+      [
+        88,
+        "Výnimočný"
+      ],
+      [
+        72,
+        "Vysoký"
+      ],
+      [
+        55,
+        "Dobrý"
+      ],
+      [
+        38,
+        "Rozvíjajúci sa"
+      ],
+      [
+        0,
+        "Vznikajúci"
+      ]
+    ],
+    "types": {
+      "master": [
+        "Expert na emócie",
+        "Tváre, správy aj situácie čítaš s nevšednou presnosťou a vieš, čo povedať, keď na tom záleží."
+      ],
+      "low": [
+        "Najprv logika",
+        "Sústredíš sa skôr na fakty než na pocity. Pár návykov, ako si všímať emócie, urobí tvoje rozhovory a rozhodnutia ešte lepšími."
+      ],
+      "faces": [
+        "Čítač tvárí",
+        "Všímaš si letmé výrazy tváre a rozoznáš skutočný úsmev od zdvorilostného."
+      ],
+      "text": [
+        "Detektív tónu",
+        "Počuješ pocit, ktorý sa skrýva za krátkymi správami, aj keď slová hovoria niečo iné."
+      ],
+      "situ": [
+        "Čítač ľudí",
+        "Chápeš, čo cítia druhí v reálnych situáciách, a reaguješ spôsobom, ktorý pomáha."
+      ],
+      "words": [
+        "Slovný majster emócií",
+        "Presne pomenúvaš pocity, čo ti pomáha ich chápať a zvládať."
+      ]
+    },
+    "yourType": "Tvoj typ emocionálnej inteligencie",
+    "profile": "Tvoj profil",
+    "domains": {
+      "faces": "Čítanie tvárí",
+      "text": "Tón v správach",
+      "situ": "Porozumenie situáciám",
+      "words": "Slovná zásoba emócií"
+    },
+    "numbers": "Tvoje čísla",
+    "stMicro": "Zachytené mikroexprézie",
+    "stFast": "Najkratší zachytený záblesk",
+    "stSmile": "Rozpoznané pravé úsmevy",
+    "stText": "Správne prečítané tóny správ",
+    "stSitu": "Správne prečítané situácie",
+    "blind": "Tvoje slepé miesto",
+    "tips": {
+      "faces": "pri rozhovoroch sleduj oči a obočie, nielen ústa: odhalia pocity, ktoré sa ľudia snažia skryť.",
+      "text": "predtým, než odpovieš na krátku správu, si predstav, ako by sa odosielateľ cítil vo svojej situácii. Krátko a sucho často znamená rozčúlenie.",
+      "situ": "keď sa ti niekto zverí s problémom, začni empatiou („to znie náročne“) skôr, než ponúkneš rady alebo porovnania.",
+      "words": "skús pomenovať svoje pocity presnejšie: „podráždený“ a „sklamaný“ si vyžadujú odlišné kroky."
+    },
+    "again": "Urobiť test znova"
+  },
+  "content": {
+    "text": [
+      {
+        "ctx": "Pýtaš sa kamarátky, či sa jej páči tvoj narodeninový darček.",
+        "who": "Emma",
+        "msg": "Ó. Vďaka.",
+        "opts": [
+          "Nadšenie",
+          "Sklamanie",
+          "Strach",
+          "Prekvapenie a radosť"
+        ],
+        "a": 1
+      },
+      {
+        "ctx": "Tvoj kolega odpovedá potom, čo si termín nestihol už druhýkrát.",
+        "who": "Daniel",
+        "msg": "Skvelé. Proste skvelé. 🙃",
+        "opts": [
+          "Spokojený",
+          "Zmätený",
+          "Frustrovaný",
+          "Úľavený"
+        ],
+        "a": 2
+      },
+      {
+        "ctx": "Kamarátka mala včera posledné kolo pracovného pohovoru.",
+        "who": "Sofia",
+        "msg": "Nemôžem uveriť, že som tú prácu fakt dostala!!! 😭😭",
+        "opts": [
+          "Zlomená srdcom",
+          "Plná radosti",
+          "Nervózna",
+          "Nahnevaná"
+        ],
+        "a": 1
+      },
+      {
+        "ctx": "V poslednej chvíli si zrušil večeru so svojím partnerom.",
+        "who": "Alex",
+        "msg": "Všetko je v poriadku. Rob si, čo chceš.",
+        "opts": [
+          "Je mu naozaj dobre",
+          "Nadšený",
+          "Urazený a naštvaný",
+          "Znudený"
+        ],
+        "a": 2
+      },
+      {
+        "ctx": "Tvoj kolega z tímu, hodinu pred veľkou prezentáciou pre klienta.",
+        "who": "Ryan",
+        "msg": "A čo keď sa im to nebude páčiť? Stále znova a znova kontrolujem tie slajdy…",
+        "opts": [
+          "Sebavedomý",
+          "Úzkostný",
+          "Nahnevaný",
+          "Ľahostajný"
+        ],
+        "a": 1
+      }
+    ],
+    "situ": [
+      {
+        "icon": "📊",
+        "lines": [
+          "Alex dva týždne pripravoval prezentáciu.",
+          "Desať minút pred poriadou ju zrušia.",
+          "Jeho manažér hovorí: „Nerob si starosti, nie je to nič vážne.\""
+        ],
+        "q": "Čo Alex najpravdepodobnejšie cíti?",
+        "opts": [
+          "Úľavený, že nemusí prezentovať",
+          "Zklamaný a frustrovaný",
+          "Cíti sa previnný kvôli zrušeniu",
+          "Hrdý na svoju prácu"
+        ],
+        "a": 1
+      },
+      {
+        "icon": "✈️",
+        "lines": [
+          "Najlepšia kamarátka Mie sa sťahuje do inej krajiny.",
+          "Na rozlúčkovej oslave sa Mia celý večer smieje a žartuje.",
+          "Cestou domov je veľmi tichá."
+        ],
+        "q": "Čo Mia najpravdepodobnejšie cíti?",
+        "opts": [
+          "Len šťastná: bola to skvelá oslava",
+          "Teší sa za kamarátku, ale smutná, že ju už nebude mať poruke",
+          "Nahnevaná na kamarátku, že odchádza",
+          "Nič zvláštne: zostanú v kontakte"
+        ],
+        "a": 1
+      },
+      {
+        "icon": "🏆",
+        "lines": [
+          "Samov šéf ho pred celým tímom pochváli za projekt.",
+          "Väčšinu práce však v skutočnosti odrobila Lena, ktorá sedí vedľa neho.",
+          "Lena nič nepovie a pozrie sa do svojho notebooku."
+        ],
+        "q": "Čo Lena najpravdepodobnejšie cíti?",
+        "opts": [
+          "Zranená a prehliadnutá",
+          "Hrdá na Sama",
+          "Uľavená, že si ju nikto nevšimol",
+          "Znudená poriadou"
+        ],
+        "a": 0
+      },
+      {
+        "icon": "🐶",
+        "lines": [
+          "Zavolá ti rozrušená kamarátka.",
+          "Jej pes je veľmi chorý a veterinár nie je istý, či sa uzdraví."
+        ],
+        "q": "Čo je najužitočnejšie povedať ako prvé?",
+        "opts": [
+          "„Nemaj strach, určite to bude dobré!",
+          "„To ma veľmi mrzí. To musí byť naozaj ťažké. Ako to zvládaš?",
+          "„Aspoň ho máš už veľa rokov.",
+          "„Môj pes bol tiež raz chorý a bolo to ešte horšie."
+        ],
+        "a": 1
+      },
+      {
+        "icon": "✉️",
+        "lines": [
+          "Neskoro v noci ti príde od klienta hrubý, nespravodlivý e-mail.",
+          "Cítiš, ako ti horí tvár. Si mimo seba od hnevu."
+        ],
+        "q": "Čo je najrozumnejšie urobiť?",
+        "opts": [
+          "Odpovedať hneď a povedať mu presne, čo si myslíš",
+          "Preposlať e-mail tímu s nahnevaným komentárom",
+          "Napísať koncept, nechať si to cez noc uležať a ráno pokojne odpovedať",
+          "Celý týždeň úplne ignorovať klienta"
+        ],
+        "a": 2
+      }
+    ],
+    "words": [
+      {
+        "type": "order",
+        "q": "Usporiadaj tieto pocity od najmiernejšieho po najsilnejší.",
+        "items": [
+          "Podráždenie",
+          "Hnev",
+          "Zúrivosť"
+        ]
+      },
+      {
+        "type": "pick",
+        "ctx": "Keď sa pozeráš na staré fotky z detstva, cítiš teplú, trochu smutnú túžbu po tých časoch.",
+        "q": "Ktoré slovo najlepšie vystihuje tento pocit?",
+        "opts": [
+          "Závisť",
+          "Nostalgia",
+          "Hanba",
+          "Ľahostajnosť"
+        ],
+        "a": 1
+      },
+      {
+        "type": "order",
+        "q": "Usporiadaj tieto pocity od najmiernejšieho po najsilnejší.",
+        "items": [
+          "Spokojnosť",
+          "Radosť",
+          "Eufória"
+        ]
+      },
+      {
+        "type": "pick",
+        "ctx": "Deň pred lekárskym vyšetrením sa stále obávaš, že u teba zistia niečo zlé.",
+        "q": "Ktoré slovo najlepšie vystihuje tento pocit?",
+        "opts": [
+          "Nadšenie",
+          "Zášť",
+          "Obavy",
+          "Zahanbenie"
+        ],
+        "a": 2
+      }
+    ]
+  },
+  "minutes": 10
+}

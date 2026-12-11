@@ -1,0 +1,330 @@
+{
+  "ui": {
+    "tag": "Emotionell intelligens · 10 minuter",
+    "title": "Hur bra är du på att <em>läsa känslor</em>?",
+    "desc": "Animerade ansikten som blixtrar fram en känsla i en bråkdel av en sekund, leenden som kanske inte är äkta, meddelanden med en dold ton och vardagssituationer. Se hur träffsäkert du läser andra.",
+    "parts": "delar",
+    "minutes": "minuter",
+    "skills": "färdigheter",
+    "start": "Starta testet",
+    "go": "Starta",
+    "partOf": "Del {n} av {t}",
+    "ms": "ms",
+    "rules": [
+      "Titta noga på ansiktena: vissa känslor varar mindre än en halv sekund.",
+      "Lita på ditt första intryck.",
+      "Svaren speglar vad de flesta skulle känna eller uppleva som hjälpsamt.",
+      "Allt pausas om du lämnar appen."
+    ],
+    "disclaimer": "Dina resultat är ett träningsmått inspirerat av forskning om igenkänning av känslor, mikroexpressioner och emotionell förståelse. Ansiktena är animerade illustrationer, inte foton. Detta är inte en klinisk eller standardiserad bedömning.",
+    "sec": {
+      "micro": {
+        "name": "Mikroexpressioner",
+        "title": "Fånga blixten",
+        "instr": "Ett lugnt ansikte visar en känsla i bara en bråkdel av en sekund och återgår sedan till neutralt. Välj vad du såg. Blixtarna blir allt kortare."
+      },
+      "subtle": {
+        "name": "Subtila signaler",
+        "title": "Äkta eller artigt?",
+        "instr": "Vissa leenden är äkta, andra är bara artiga. Vissa känslor syns bara svagt. Titta på ögonen, inte bara munnen."
+      },
+      "text": {
+        "name": "Ton i meddelanden",
+        "title": "Läs mellan raderna",
+        "instr": "Korta meddelanden från vänner och kollegor. Lista ut hur avsändaren egentligen känner, inte bara vad orden säger."
+      },
+      "situ": {
+        "name": "Människor & situationer",
+        "title": "Vad känner de?",
+        "instr": "Korta vardagsberättelser. Avgör vad personen känner och hur man bäst svarar."
+      },
+      "words": {
+        "name": "Ordförråd för känslor",
+        "title": "Namnge den exakt",
+        "instr": "Välj det mest träffsäkra ordet för en känsla, och ordna känslor efter styrka."
+      }
+    },
+    "watchFace": "Titta på ansiktet",
+    "whatSaw": "Vad såg du?",
+    "emos": {
+      "happy": "Glad",
+      "sad": "Ledsen",
+      "angry": "Arg",
+      "afraid": "Rädd",
+      "surprised": "Förvånad",
+      "disgusted": "Äcklad"
+    },
+    "subtle": {
+      "happy": "Nöjd",
+      "sad": "Lite nedstämd",
+      "angry": "Irriterad",
+      "afraid": "Obekväm",
+      "disgusted": "Avskräckt"
+    },
+    "smileQ": "Vilket leende är äkta?",
+    "leftF": "Vänster",
+    "rightF": "Rätt",
+    "subQ": "Vad känner den här personen troligen?",
+    "textQ": "Hur känner sig avsändaren troligen?",
+    "orderHint": "Tryck i ordning: 1 = svagast",
+    "levels": [
+      [
+        88,
+        "Enastående"
+      ],
+      [
+        72,
+        "Hög"
+      ],
+      [
+        55,
+        "Bra"
+      ],
+      [
+        38,
+        "Under utveckling"
+      ],
+      [
+        0,
+        "Framväxande"
+      ]
+    ],
+    "types": {
+      "master": [
+        "Känslomästare",
+        "Du läser av ansikten, meddelanden och situationer med ovanlig träffsäkerhet, och du vet vad du ska säga när det verkligen gäller."
+      ],
+      "low": [
+        "Logiken först",
+        "Du fokuserar mer på fakta än på känslor. Några få vanor för att lägga märke till känslor gör dina samtal och beslut ännu bättre."
+      ],
+      "faces": [
+        "Ansiktesläsare",
+        "Du fångar flyktiga ansiktsuttryck och skiljer ett äkta leende från ett artigt."
+      ],
+      "text": [
+        "Tondetektiv",
+        "Du hör känslan bakom korta meddelanden, även när orden säger något annat."
+      ],
+      "situ": [
+        "Människokännare",
+        "Du förstår vad andra känner i verkliga situationer och svarar på ett sätt som hjälper."
+      ],
+      "words": [
+        "Känslans ordkonstnär",
+        "Du sätter precisa ord på känslor, vilket hjälper dig att förstå och hantera dem."
+      ]
+    },
+    "yourType": "Din typ av emotionell intelligens",
+    "profile": "Din profil",
+    "domains": {
+      "faces": "Läsa ansikten",
+      "text": "Ton i meddelanden",
+      "situ": "Förstå situationer",
+      "words": "Ordförråd för känslor"
+    },
+    "numbers": "Dina siffror",
+    "stMicro": "Fångade mikroexpressioner",
+    "stFast": "Kortaste uttrycket du fångade",
+    "stSmile": "Upptäckta äkta leenden",
+    "stText": "Rätt tolkade meddelandetoner",
+    "stSitu": "Rätt tolkade situationer",
+    "blind": "Din blinda fläck",
+    "tips": {
+      "faces": "i samtal, kasta en blick på ögonen och ögonbrynen, inte bara munnen: de avslöjar känslor som människor försöker dölja.",
+      "text": "innan du svarar på ett kort meddelande, fundera på vad avsändaren skulle känna i sin situation. Kort och platt betyder ofta att personen är upprörd.",
+      "situ": "någon delar ett problem, börja med empati (\"det låter tungt\") innan du ger råd eller drar jämförelser.",
+      "words": "prova att sätta ord på dina känslor mer precist: \"irriterad\" och \"besviken\" kräver olika åtgärder."
+    },
+    "again": "Gör testet igen"
+  },
+  "content": {
+    "text": [
+      {
+        "ctx": "Du frågade en väninna om hon gillade din födelsedagspresent.",
+        "who": "Emma",
+        "msg": "Oj. Tack.",
+        "opts": [
+          "Förtjust",
+          "Besviken",
+          "Rädd",
+          "Överraskad och glad"
+        ],
+        "a": 1
+      },
+      {
+        "ctx": "Din kollega svarar efter att du missat deadlinen för andra gången.",
+        "who": "Daniel",
+        "msg": "Bra. Bara bra. 🙃",
+        "opts": [
+          "Nöjd",
+          "Förvirrad",
+          "Frustrerad",
+          "Lättad"
+        ],
+        "a": 2
+      },
+      {
+        "ctx": "En kompis hade sin sista jobbintervju igår.",
+        "who": "Sofia",
+        "msg": "Jag kan inte tro att jag faktiskt fick jobbet!!! 😭😭",
+        "opts": [
+          "Hjärtkrossad",
+          "Överlycklig",
+          "Nervös",
+          "Arg"
+        ],
+        "a": 1
+      },
+      {
+        "ctx": "Du ställde in middagsplanerna med din partner i sista stund.",
+        "who": "Alex",
+        "msg": "Det är lugnt. Gör som du vill.",
+        "opts": [
+          "Verkligen okej",
+          "Exalterad",
+          "Sårad och upprörd",
+          "Uttråkad"
+        ],
+        "a": 2
+      },
+      {
+        "ctx": "Din teamkollega, en timme innan en stor kundpitch.",
+        "who": "Ryan",
+        "msg": "Tänk om de hatar den? Jag kollar bilderna igen och igen…",
+        "opts": [
+          "Självsäker",
+          "Ängslig",
+          "Arg",
+          "Likgiltig"
+        ],
+        "a": 1
+      }
+    ],
+    "situ": [
+      {
+        "icon": "📊",
+        "lines": [
+          "Alex har lagt två veckor på att förbereda en presentation.",
+          "Tio minuter innan mötet ställs det in.",
+          "Hans chef säger: \"Oroa dig inte, det är ingen stor sak.\""
+        ],
+        "q": "Vad känner Alex förmodligen?",
+        "opts": [
+          "Lättad över att slippa presentera",
+          "Besviken och frustrerad",
+          "Skuldkänslor över att det ställdes in",
+          "Stolt över sitt arbete"
+        ],
+        "a": 1
+      },
+      {
+        "icon": "✈️",
+        "lines": [
+          "Mias bästa vän flyttar till ett annat land.",
+          "På avskedsfesten skrattar Mia och skämtar hela kvällen.",
+          "På hemvägen är hon väldigt tyst."
+        ],
+        "q": "Vad känner Mia förmodligen?",
+        "opts": [
+          "Bara glad: det var en riktigt bra fest",
+          "Glad för vännens skull, men ledsen att mista henne i närheten",
+          "Arg på vännen för att hon flyttar",
+          "Inget särskilt: de håller kontakten"
+        ],
+        "a": 1
+      },
+      {
+        "icon": "🏆",
+        "lines": [
+          "Sams chef berömmer honom inför hela teamet för ett projekt.",
+          "Större delen av jobbet gjordes faktiskt av Lena, som sitter bredvid honom.",
+          "Lena säger inget och tittar på sin laptop."
+        ],
+        "q": "Hur känner Lena sig troligen?",
+        "opts": [
+          "Sårad och förbisedd",
+          "Stolt över Sam",
+          "Lättad över att ingen lagt märke till henne",
+          "Utråkad av mötet"
+        ],
+        "a": 0
+      },
+      {
+        "icon": "🐶",
+        "lines": [
+          "En upprörd vän ringer dig.",
+          "Hennes hund är väldigt sjuk och veterinären är inte säker på att han kommer att tillfriskna."
+        ],
+        "q": "Vad är det mest hjälpsamma att säga först?",
+        "opts": [
+          "\"Oroa dig inte, det kommer säkert att gå bra!\"",
+          "\"Jag är så ledsen. Det låter verkligen jobbigt. Hur klarar du dig?\"",
+          "\"Åtminstone har du haft honom i många år.\"",
+          "\"Min hund var också sjuk en gång, och det var till och med värre.\""
+        ],
+        "a": 1
+      },
+      {
+        "icon": "✉️",
+        "lines": [
+          "Sent på kvällen får du ett oförskämt, orättvist mejl från en kund.",
+          "Du känner att det blir hett i ansiktet. Du är rasande."
+        ],
+        "q": "Vad är det smartaste att göra?",
+        "opts": [
+          "Svara direkt och säg exakt vad du tycker",
+          "Vidarebefordra det till ditt team med en arg kommentar",
+          "Skriv ett utkast, sov på saken och svara lugnt på morgonen",
+          "Ignorera kunden helt i en vecka"
+        ],
+        "a": 2
+      }
+    ],
+    "words": [
+      {
+        "type": "order",
+        "q": "Ställ känslorna i ordning, från den mildaste till den starkaste.",
+        "items": [
+          "Irriterad",
+          "Arg",
+          "Rasande"
+        ]
+      },
+      {
+        "type": "pick",
+        "ctx": "När du tittar på gamla bilder från din barndom känner du en varm, lite ledsen längtan efter den tiden.",
+        "q": "Vilket ord passar den här känslan bäst?",
+        "opts": [
+          "Avundsjuk",
+          "Nostalgisk",
+          "Skamsen",
+          "Likgiltig"
+        ],
+        "a": 1
+      },
+      {
+        "type": "order",
+        "q": "Ställ känslorna i ordning, från den mildaste till den starkaste.",
+        "items": [
+          "Nöjd",
+          "Glad",
+          "Extatisk"
+        ]
+      },
+      {
+        "type": "pick",
+        "ctx": "Dagen innan ett medicinskt test oroar du dig hela tiden för att något dåligt kan upptäckas.",
+        "q": "Vilket ord passar den här känslan bäst?",
+        "opts": [
+          "Upprymd",
+          "Förbittrad",
+          "Orolig",
+          "Generad"
+        ],
+        "a": 2
+      }
+    ]
+  },
+  "minutes": 10
+}

@@ -1,0 +1,330 @@
+{
+  "ui": {
+    "tag": "Emotionel intelligens · 10 minutter",
+    "title": "Hvor god er du til at <em>aflæse følelser</em>?",
+    "desc": "Animerede ansigter, der viser en følelse i et kort sekund, smil der måske ikke er ægte, beskeder med en skjult tone og hverdagssituationer. Se hvor præcist du aflæser andre.",
+    "parts": "dele",
+    "minutes": "minutter",
+    "skills": "færdigheder",
+    "start": "Start testen",
+    "go": "Start",
+    "partOf": "Del {n} af {t}",
+    "ms": "ms",
+    "rules": [
+      "Hold godt øje med ansigterne: nogle følelser varer mindre end et halvt sekund.",
+      "Stol på din første indskydelse.",
+      "Svarene afspejler, hvad de fleste ville føle eller finde hjælpsomt.",
+      "Alt sættes på pause, hvis du forlader appen."
+    ],
+    "disclaimer": "Dine resultater er et træningsmål inspireret af forskning i følelsesgenkendelse, mikro-udtryk og følelsesmæssig forståelse. Ansigtet er animerede illustrationer, ikke fotos. Dette er ikke en klinisk eller standardiseret vurdering.",
+    "sec": {
+      "micro": {
+        "name": "Mikro-udtryk",
+        "title": "Fang glimtet",
+        "instr": "Et roligt ansigt viser en følelse i et kort sekund og vender derefter tilbage til neutral. Vælg hvad du så. Glimtene bliver kortere."
+      },
+      "subtle": {
+        "name": "Subtile signaler",
+        "title": "Ægte eller høflig?",
+        "instr": "Nogle smil er ægte, andre er kun høflige. Nogle følelser vises kun en lille smule. Se på øjnene, ikke kun munden."
+      },
+      "text": {
+        "name": "Tone i beskeder",
+        "title": "Læs mellem linjerne",
+        "instr": "Korte beskeder fra venner og kolleger. Find ud af, hvordan afsenderen virkelig har det, ikke bare hvad ordene siger."
+      },
+      "situ": {
+        "name": "Mennesker & situationer",
+        "title": "Hvad føler de?",
+        "instr": "Korte hverdagsfortællinger. Beslut hvad personen føler, og hvordan du bedst reagerer."
+      },
+      "words": {
+        "name": "Følelsesordforråd",
+        "title": "Navngiv det præcist",
+        "instr": "Vælg det mest præcise ord for en følelse, og placer følelserne efter styrke."
+      }
+    },
+    "watchFace": "Se på ansigtet",
+    "whatSaw": "Hvad så du?",
+    "emos": {
+      "happy": "Glad",
+      "sad": "Trist",
+      "angry": "Vred",
+      "afraid": "Bange",
+      "surprised": "Overrasket",
+      "disgusted": "Væmmet"
+    },
+    "subtle": {
+      "happy": "Tilfreds",
+      "sad": "Lidt nede",
+      "angry": "Irriteret",
+      "afraid": "Utilpas",
+      "disgusted": "Afvisende"
+    },
+    "smileQ": "Hvilket smil er ægte?",
+    "leftF": "Venstre",
+    "rightF": "Højre",
+    "subQ": "Hvad føler denne person sandsynligvis?",
+    "textQ": "Hvordan har afsenderen det sandsynligvis?",
+    "orderHint": "Tryk i rækkefølge: 1 = mildest",
+    "levels": [
+      [
+        88,
+        "Enestående"
+      ],
+      [
+        72,
+        "Høj"
+      ],
+      [
+        55,
+        "God"
+      ],
+      [
+        38,
+        "Under udvikling"
+      ],
+      [
+        0,
+        "Begyndende"
+      ]
+    ],
+    "types": {
+      "master": [
+        "Følelsesekspert",
+        "Du læser ansigter, beskeder og situationer med sjælden præcision, og du ved, hvad du skal sige, når det gælder."
+      ],
+      "low": [
+        "Logik først",
+        "Du fokuserer mere på fakta end på følelser. Et par vaner til at lægge mærke til følelser vil gøre dine samtaler og beslutninger endnu bedre."
+      ],
+      "faces": [
+        "Ansigtslæser",
+        "Du opfanger flygtige udtryk og kan kende forskel på et ægte smil og et høfligt et."
+      ],
+      "text": [
+        "Tone-detektiv",
+        "Du hører følelsen bag korte beskeder, selv når ordene siger noget andet."
+      ],
+      "situ": [
+        "Menneskelæser",
+        "Du forstår, hvad andre føler i virkelige situationer, og reagerer på en måde, der hjælper."
+      ],
+      "words": [
+        "Følelses-ordmester",
+        "Du sætter præcise ord på følelser, hvilket hjælper dig med at forstå og håndtere dem."
+      ]
+    },
+    "yourType": "Din type for følelsesmæssig intelligens",
+    "profile": "Din profil",
+    "domains": {
+      "faces": "Læse ansigter",
+      "text": "Tone i beskeder",
+      "situ": "Forstå situationer",
+      "words": "Følelsesordforråd"
+    },
+    "numbers": "Dine tal",
+    "stMicro": "Mikro-udtryk opfanget",
+    "stFast": "Korteste glimt du opfangede",
+    "stSmile": "Ægte smil spottet",
+    "stText": "Beskedtoner læst korrekt",
+    "stSitu": "Situationer læst korrekt",
+    "blind": "Din blinde vinkel",
+    "tips": {
+      "faces": "i samtaler, kig på øjne og bryn, ikke kun munden: de viser følelser, som folk forsøger at skjule.",
+      "text": "før du svarer på en kort besked, spørg dig selv, hvordan afsenderen ville have det i deres situation. Kort og fladt betyder ofte ked af det.",
+      "situ": "når nogen deler et problem, start med empati (\"det lyder svært\") før råd eller sammenligninger.",
+      "words": "prøv at navngive dine følelser mere præcist: \"irriteret\" og \"skuffet\" kræver forskellige handlinger."
+    },
+    "again": "Tag testen igen"
+  },
+  "content": {
+    "text": [
+      {
+        "ctx": "Du spurgte en veninde, om hun kunne lide din fødselsdagsgave.",
+        "who": "Emma",
+        "msg": "Åh. Tak.",
+        "opts": [
+          "Begejstret",
+          "Skuffet",
+          "Bange",
+          "Overrasket og glad"
+        ],
+        "a": 1
+      },
+      {
+        "ctx": "Din kollega svarer, efter at du har misset deadline for anden gang.",
+        "who": "Daniel",
+        "msg": "Fantastisk. Bare fantastisk. 🙃",
+        "opts": [
+          "Tilfreds",
+          "Forvirret",
+          "Frustreret",
+          "Lettet"
+        ],
+        "a": 2
+      },
+      {
+        "ctx": "En veninde var til sin sidste jobsamtale i går.",
+        "who": "Sofia",
+        "msg": "Jeg kan ikke tro, at jeg faktisk fik jobbet!!! 😭😭",
+        "opts": [
+          "Knust",
+          "Overvældende glad",
+          "Nervøs",
+          "Vred"
+        ],
+        "a": 1
+      },
+      {
+        "ctx": "Du aflyste middagsaftalen med din partner i sidste øjeblik.",
+        "who": "Alex",
+        "msg": "Det er fint. Gør hvad du vil.",
+        "opts": [
+          "Oprigtigt okay",
+          "Begejstret",
+          "Såret og ked af det",
+          "Kedelig"
+        ],
+        "a": 2
+      },
+      {
+        "ctx": "Din holdkammerat, en time før en stor kundepræsentation.",
+        "who": "Ryan",
+        "msg": "Hvad hvis de hader den? Jeg bliver ved med at tjekke slides igen og igen…",
+        "opts": [
+          "Selvsikker",
+          "Ængstelig",
+          "Vred",
+          "Ligeglad"
+        ],
+        "a": 1
+      }
+    ],
+    "situ": [
+      {
+        "icon": "📊",
+        "lines": [
+          "Alex brugte to uger på at forberede en præsentation.",
+          "Ti minutter før mødet bliver det aflyst.",
+          "Hans leder siger: \"Bare rolig, det er ikke så vigtigt.\""
+        ],
+        "q": "Hvad føler Alex sandsynligvis?",
+        "opts": [
+          "Lettet over, at han ikke skal præsentere",
+          "Skuffet og frustreret",
+          "Skyldig over aflysningen",
+          "Stolt af sit arbejde"
+        ],
+        "a": 1
+      },
+      {
+        "icon": "✈️",
+        "lines": [
+          "Mias bedste veninde flytter til et andet land.",
+          "Til afskedsfesten griner og joker Mia hele aftenen.",
+          "På vej hjem er hun meget stille."
+        ],
+        "q": "Hvad føler Mia sandsynligvis?",
+        "opts": [
+          "Kun glad: det var en fantastisk fest",
+          "Glad på sin venindes vegne, men ked af at miste hende tæt på",
+          "Vred på sin veninde, fordi hun rejser",
+          "Ikke det store: de holder kontakten"
+        ],
+        "a": 1
+      },
+      {
+        "icon": "🏆",
+        "lines": [
+          "Sams chef roser ham foran hele teamet for et projekt.",
+          "Det meste af arbejdet blev faktisk udført af Lena, som sidder ved siden af ham.",
+          "Lena siger intet og kigger ned i sin bærbare computer."
+        ],
+        "q": "Hvordan har Lena det sandsynligvis?",
+        "opts": [
+          "Såret og overset",
+          "Stolt af Sam",
+          "Lettet over, at ingen lagde mærke til hende",
+          "Keder sig til mødet"
+        ],
+        "a": 0
+      },
+      {
+        "icon": "🐶",
+        "lines": [
+          "En ven ringer til dig, ked af det.",
+          "Hendes hund er meget syg, og dyrlægen er ikke sikker på, om den overlever."
+        ],
+        "q": "Hvad er det mest hjælpsomme at sige først?",
+        "opts": [
+          "\"Bare rolig, jeg er sikker på, at det nok skal gå!\"",
+          "\"Jeg er så ked af at høre det. Det lyder virkelig hårdt. Hvordan har du det?\"",
+          "\"Du har i det mindste haft den i mange år.\"",
+          "\"Min hund var også syg engang, og det var endnu værre.\""
+        ],
+        "a": 1
+      },
+      {
+        "icon": "✉️",
+        "lines": [
+          "Sent om aftenen modtager du en uhøflig og uretfærdig e-mail fra en kunde.",
+          "Du mærker, at dit ansigt bliver varmt. Du er rasende."
+        ],
+        "q": "Hvad er det klogeste at gøre?",
+        "opts": [
+          "Svar med det samme og fortæl dem præcis, hvad du mener",
+          "Videresend den til dit team med en vred kommentar",
+          "Skriv et udkast, sov på det og svar roligt i morgen tidlig",
+          "Ignorer kunden fuldstændigt i en uge"
+        ],
+        "a": 2
+      }
+    ],
+    "words": [
+      {
+        "type": "order",
+        "q": "Sæt disse følelser i rækkefølge, fra den mildeste til den stærkeste.",
+        "items": [
+          "Irriteret",
+          "Vred",
+          "Rasende"
+        ]
+      },
+      {
+        "type": "pick",
+        "ctx": "Når du ser på gamle billeder fra din barndom, føler du en varm, let vemodig længsel efter de dage.",
+        "q": "Hvilket ord passer bedst på denne følelse?",
+        "opts": [
+          "Misundelig",
+          "Nostalgisk",
+          "Skamfuld",
+          "Ligeglad"
+        ],
+        "a": 1
+      },
+      {
+        "type": "order",
+        "q": "Sæt disse følelser i rækkefølge, fra den mildeste til den stærkeste.",
+        "items": [
+          "Tilfreds",
+          "Glad",
+          "Ekstatisk"
+        ]
+      },
+      {
+        "type": "pick",
+        "ctx": "Dagen før en lægeundersøgelse bekymrer du dig hele tiden for, at der kan blive fundet noget dårligt.",
+        "q": "Hvilket ord passer bedst på denne følelse?",
+        "opts": [
+          "Opløftet",
+          "Forurettet",
+          "Ængstelig",
+          "Forlegen"
+        ],
+        "a": 2
+      }
+    ]
+  },
+  "minutes": 10
+}

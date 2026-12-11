@@ -33,10 +33,69 @@
       "done": "正答率 {accuracy}: 正解 {hits}、見逃し {misses}、誤反応 {falseAlarms}。"
     },
     "stroopSwitch": {
-      "name": "ルール切り替えストループ"
+      "name": "ルール切り替えストループ",
+      "description": "矛盾する単語を無視し、色に素早く反応。認知の柔軟性と抑制力を鍛えます。",
+      "instructions": "指示をよく見てください。指示に従って「インクの色」または「書かれた単語」を一致させます。",
+      "levelLabel": "レベル{level}",
+      "cueInk": "インクの色を一致",
+      "cueWord": "単語を一致",
+      "trial": "{total}試行中{current}回目",
+      "done": "正解率{accuracy}: 平均{avgTime}秒で{total}問中{correct}問正解。",
+      "colors": {
+        "red": "赤",
+        "blue": "青",
+        "green": "緑",
+        "yellow": "黄"
+      }
     },
     "symbolMatch": {
-      "name": "記号合わせ"
+      "name": "記号合わせ",
+      "description": "60秒以内にシンボルと数字を素早くマッチング。メンタルコーディングと処理速度をテストします。",
+      "instructions": "上部のコードキーを使用してください。制限時間内に各シンボルに対応する数字をタップします。",
+      "levelLabel": "{count}個のシンボル",
+      "timeLeft": "残り時間",
+      "matches": "マッチ数",
+      "combo": "連続記録",
+      "done": "60秒間で{count}回の正解を達成しました。ミスは{mistakes, plural, =0 {0回} other {#回}}でした。"
+    },
+    "streak": {
+      "count": "{count}日連続",
+      "activeToday": "連続記録更新中！明日もプレイして継続しよう。",
+      "atRisk": "今日プレイして{count}日連続記録を維持しよう！",
+      "start": "今日ゲームをプレイして、毎日の脳トレ習慣を始めよう！"
+    },
+    "dailyWorkout": {
+      "title": "毎日の脳トレ",
+      "progress": "{target}ゲーム中{completed}完了",
+      "done": "今日の脳トレ完了！XPボーナス+50を獲得",
+      "recommend": "次のおすすめ: {game}",
+      "completedTitle": "トレーニング完了"
+    },
+    "tier": {
+      "diamond": "ダイヤモンド",
+      "gold": "ゴールド",
+      "silver": "シルバー",
+      "bronze": "ブロンズ",
+      "topPercent": "上位{percent}%"
+    },
+    "celebration": {
+      "title": "ゲーム終了！",
+      "newBest": "自己ベスト更新！",
+      "xpEarned": "XP +{xp}",
+      "streakBonus": "連続記録更新！",
+      "streakAt": "{count}日間継続中",
+      "dailyWorkoutBonus": "今日の目標達成！",
+      "nextGame": "次の脳トレへ →",
+      "playAgain": "もう一度プレイ",
+      "allGames": "すべてのゲーム"
+    },
+    "memoryMatrix": {
+      "name": "メモリーマトリックス",
+      "description": "光るタイルのパターンを記憶して再現。空間ワーキングメモリを鍛えます。",
+      "instructions": "グリッドをよく見てください。タイルが消えたら、光っていたすべてのセルをタップします。",
+      "levelLabel": "{size} × {size}",
+      "trial": "{total}ラウンド中{current}回目",
+      "done": "正解率{accuracy}: {total}個中{correct}個のタイルを正しく記憶しました。"
     }
   },
   "courses": {
@@ -53,6 +112,10 @@
     "sharpMind": {
       "name": "Sharp Mind Foundations",
       "description": "記憶、論理、集中のための実践的なトレーニングを学ぶ6つのレッスン。各レッスンにエクササイズ付き。"
+    },
+    "independentMind": {
+      "name": "自立した思考",
+      "description": "集団圧力、権威、役割に関する15のレッスン。あなたの行動傾向を分析し、自立度プロファイルを作成します。"
     }
   },
   "tests": {
@@ -75,6 +138,22 @@
     "memoryCapacity": {
       "name": "ワーキングメモリ容量テスト",
       "description": "認知的負荷の下での数列保持、位置入れ替え、頭の中での操作を測る13の段階的課題。"
+    },
+    "verbalIntelligence": {
+      "name": "言語知能テスト",
+      "description": "語彙、類推、難解な文章、短文読解など20の課題。あなたの最も得意な言語スキルを分析します。"
+    },
+    "visualMemory": {
+      "name": "視覚記憶テスト",
+      "description": "風景、点滅パターン、動く物体、隠れた変化など6つのチャレンジ。"
+    },
+    "focusConcentration": {
+      "name": "集中力テスト",
+      "description": "反応速度、忍耐力、注意散漫、動く図形のカウントなど5つのチャレンジ。"
+    },
+    "emotionalIntelligence": {
+      "name": "感情知能テスト",
+      "description": "表情の読み取り、本心と社交辞令の笑顔、メッセージのトーン、日常の状況判断など5つのチャレンジ。"
     }
   },
   "legal": {

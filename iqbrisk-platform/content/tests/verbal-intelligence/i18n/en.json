@@ -1,0 +1,425 @@
+{
+  "ui": {
+    "tag": "Verbal intelligence · 14 minutes",
+    "title": "Verbal <em>intelligence</em> test",
+    "story": "Vocabulary, analogies, tricky sentences and short texts with hidden meaning. Find out how sharp your command of English is and which verbal skill is your strongest.",
+    "questions": "tasks",
+    "minutes": "minutes",
+    "formats": "skills",
+    "start": "Start the test",
+    "rules": [
+      "Some tasks have more than one correct answer: select all of them.",
+      "Task 1 is a 16-second lightning round.",
+      "You can skip a task, but you cannot go back.",
+      "The timer pauses if you leave the app."
+    ],
+    "disclaimer": "Your score shows the share of points you earned, with harder tasks counting more and partial credit for tasks with several answers. It is a training measure for English speakers, not a standardised assessment.",
+    "domains": {
+      "vocab": "Vocabulary",
+      "relations": "Word relations",
+      "precision": "Language precision",
+      "comprehension": "Reading & inference"
+    },
+    "tips": {
+      "vocab": "read a little every day outside your usual topics, and look up one unfamiliar word each time.",
+      "relations": "when you meet an analogy or a list, name the exact link first (\"lives in\", \"measures\", \"is a type of\") before you look at the options.",
+      "precision": "read sentences twice: once for meaning, once for small words like their/there, affect/effect and signal words like \"despite\".",
+      "comprehension": "ask what the text actually says, and separate it from what seems likely or what you already believe."
+    },
+    "personas": {
+      "master": [
+        "Wordsmith",
+        "You handle words with precision: rich vocabulary, sharp reading and a feel for how language really works."
+      ],
+      "trusting": [
+        "Word Explorer",
+        "You rely mostly on everyday language. Reading more widely and paying attention to word choice will grow your verbal skills quickly."
+      ],
+      "vocab": [
+        "Walking Dictionary",
+        "Your vocabulary is your strength: you know precise and less common words and use them well."
+      ],
+      "relations": [
+        "Word Connector",
+        "You quickly see how words relate: analogies, categories and odd ones out come naturally to you."
+      ],
+      "precision": [
+        "Sharp Editor",
+        "You notice what others miss: wrong words, broken logic and the word that fits a sentence exactly."
+      ],
+      "comprehension": [
+        "Deep Reader",
+        "You read between the lines: tone, inference and what a text really says, no more and no less."
+      ]
+    },
+    "yourType": "Your verbal type",
+    "blind": "Blind spot",
+    "clues": "Fully correct",
+    "skip": "Skip",
+    "next": "Next",
+    "finish": "Finish",
+    "timeout": "Time is up. Here is how far you got.",
+    "reset": "Reset order",
+    "missHint": "Tap a specific word",
+    "fact": "Real word",
+    "opinion": "Not a word",
+    "sec": " s",
+    "rapidReady": "Decide as fast as you can. The clock starts when you tap.",
+    "rapidGo": "Start the round",
+    "rapidGood": "Sharp work!",
+    "rapidBad": "Tricky at speed. See the review for the answers.",
+    "yourScore": "Your verbal intelligence score",
+    "time": "Time",
+    "strongest": "Strongest skill",
+    "profile": "Your profile",
+    "review": "Review your answers",
+    "answer": "Answer",
+    "skipped": "skipped",
+    "partial": "partly right ({p}%)",
+    "again": "Take the test again"
+  },
+  "q": [
+    {
+      "type": "rapid",
+      "d": "vocab",
+      "w": 1,
+      "secs": 16,
+      "need": 7,
+      "q": "Lightning round: is it a <b>real English word</b>? Goal: at least 7 of 8 in 16 seconds.",
+      "items": [
+        {
+          "t": "luminous",
+          "f": 1
+        },
+        {
+          "t": "glimmerous",
+          "f": 0
+        },
+        {
+          "t": "candid",
+          "f": 1
+        },
+        {
+          "t": "plausitive",
+          "f": 0
+        },
+        {
+          "t": "gregarious",
+          "f": 1
+        },
+        {
+          "t": "fendulous",
+          "f": 0
+        },
+        {
+          "t": "meticulous",
+          "f": 1
+        },
+        {
+          "t": "brontile",
+          "f": 0
+        }
+      ],
+      "why": "Real: luminous (glowing), candid (frank), gregarious (sociable), meticulous (very careful). Glimmerous, plausitive, fendulous and brontile are invented."
+    },
+    {
+      "type": "pick",
+      "d": "relations",
+      "w": 1,
+      "vis": "<div class=\"triad\">BIRD : NEST = BEE : ?</div>",
+      "q": "Complete the analogy.",
+      "opts": [
+        "Honey",
+        "Flower",
+        "Hive",
+        "Sting"
+      ],
+      "a": 2,
+      "why": "A nest is where a bird lives; a hive is where a bee lives."
+    },
+    {
+      "type": "pick",
+      "d": "vocab",
+      "w": 1,
+      "vis": "<div class=\"triad\">CANDID</div>",
+      "q": "Which word is closest in meaning?",
+      "opts": [
+        "Frank",
+        "Careful",
+        "Sweet",
+        "Hidden"
+      ],
+      "a": 0,
+      "why": "Candid means open and honest, saying what you really think: frank."
+    },
+    {
+      "type": "hot",
+      "d": "precision",
+      "w": 1,
+      "q": "Tap the word that is used <b>incorrectly</b>.",
+      "vis": "<div class=\"passage big\"><span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"0\">Their</span> <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"1\">going</span> to the museum after <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"2\">lunch</span>, so we'll meet them <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"3\">there</span>.</div>",
+      "hint": "Tap a word",
+      "zones": [
+        "Their",
+        "going",
+        "lunch",
+        "there"
+      ],
+      "a": 0,
+      "why": "It should be \"They're\" (they are) going. \"Their\" means \"belonging to them\". \"There\" at the end is correct."
+    },
+    {
+      "type": "pick",
+      "d": "comprehension",
+      "w": 1,
+      "vis": "<div class=\"passage\">\"Oh, wonderful,\" said Sam, looking at the flat tyre. \"Exactly what I needed today.\"</div>",
+      "q": "Sam's tone is best described as...",
+      "opts": [
+        "Grateful",
+        "Sarcastic",
+        "Excited",
+        "Relieved"
+      ],
+      "a": 1,
+      "why": "He says the opposite of what he means: a flat tyre is clearly not \"wonderful\"."
+    },
+    {
+      "type": "pick",
+      "d": "comprehension",
+      "w": 1,
+      "vis": "<div class=\"passage\">Lena checked the weather app three times before leaving. She packed an umbrella, took it out again, then put it back in her bag.</div>",
+      "q": "What can you infer about Lena?",
+      "opts": [
+        "She loves umbrellas",
+        "It was raining heavily",
+        "She was late for work",
+        "She was unsure whether it would rain"
+      ],
+      "a": 3,
+      "why": "Checking the forecast again and again and changing her mind about the umbrella shows uncertainty."
+    },
+    {
+      "type": "pick",
+      "d": "relations",
+      "w": 2,
+      "vis": "<div class=\"triad\">AUTHOR : NOVEL = COMPOSER : ?</div>",
+      "q": "Complete the analogy.",
+      "opts": [
+        "Orchestra",
+        "Symphony",
+        "Piano",
+        "Conductor"
+      ],
+      "a": 1,
+      "why": "An author creates a novel; a composer creates a symphony. An orchestra performs it, a conductor leads it."
+    },
+    {
+      "type": "pick",
+      "d": "vocab",
+      "w": 2,
+      "vis": "<div class=\"triad\">EPHEMERAL</div>",
+      "q": "Which word is closest in meaning?",
+      "opts": [
+        "Heavenly",
+        "Fragile",
+        "Short-lived",
+        "Invisible"
+      ],
+      "a": 2,
+      "why": "Ephemeral means lasting a very short time, like a soap bubble or a trend."
+    },
+    {
+      "type": "hot",
+      "d": "precision",
+      "w": 2,
+      "q": "Tap the word that is used <b>incorrectly</b>.",
+      "vis": "<div class=\"passage big\">We need to <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"0\">make sure</span> the new <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"1\">policy</span> doesn't <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"2\">effect</span> our <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"3\">customers</span>.</div>",
+      "hint": "Tap a word",
+      "zones": [
+        "make sure",
+        "policy",
+        "effect",
+        "customers"
+      ],
+      "a": 2,
+      "why": "The verb is \"affect\" (to influence). \"Effect\" is usually a noun: the result of a change."
+    },
+    {
+      "type": "pick",
+      "d": "comprehension",
+      "w": 2,
+      "vis": "<div class=\"passage\">Since the museum introduced free entry on Sundays, Sunday visitor numbers have tripled, while weekday numbers have stayed the same.</div>",
+      "q": "Which statement is best supported?",
+      "opts": [
+        "Free entry attracted more Sunday visitors",
+        "The museum now earns more money",
+        "Weekday visitors moved to Sundays",
+        "People prefer weekends in general"
+      ],
+      "a": 0,
+      "why": "Weekday numbers stayed the same, so people did not simply move days. We know nothing about money or weekends in general."
+    },
+    {
+      "type": "pick",
+      "d": "relations",
+      "w": 2,
+      "vis": "<div class=\"triad\">ANKLE · WRIST · THIGH · KNEE</div>",
+      "q": "Which word does not belong?",
+      "opts": [
+        "Ankle",
+        "Wrist",
+        "Knee",
+        "Thigh"
+      ],
+      "a": 3,
+      "why": "Ankle, wrist and knee are joints. The thigh is a part of the leg, not a joint."
+    },
+    {
+      "type": "pick",
+      "d": "vocab",
+      "w": 2,
+      "vis": "<div class=\"triad\">FRUGAL</div>",
+      "q": "Which word is the <b>opposite</b> in meaning?",
+      "opts": [
+        "Poor",
+        "Wasteful",
+        "Strict",
+        "Lazy"
+      ],
+      "a": 1,
+      "why": "Frugal means careful with money. The opposite is wasteful. Being poor is about having little money, not how you spend it."
+    },
+    {
+      "type": "pick",
+      "d": "precision",
+      "w": 2,
+      "vis": "<div class=\"passage\">Despite the critics' ______ reviews, the film was a huge success with audiences.</div>",
+      "q": "Which word fits the gap best?",
+      "opts": [
+        "glowing",
+        "lengthy",
+        "scathing",
+        "honest"
+      ],
+      "a": 2,
+      "why": "\"Despite\" signals a contrast with success, so the reviews must have been negative: scathing."
+    },
+    {
+      "type": "pick",
+      "d": "comprehension",
+      "w": 2,
+      "vis": "<div class=\"passage\">Not every student who passed the exam attended the review session.</div>",
+      "q": "Which statement must be true?",
+      "opts": [
+        "No student who attended passed",
+        "Some students who passed did not attend",
+        "All students who attended passed",
+        "Most students skipped the session"
+      ],
+      "a": 1,
+      "why": "\"Not every student who passed attended\" means at least one student who passed did not attend. Nothing more follows."
+    },
+    {
+      "type": "pick",
+      "d": "relations",
+      "w": 3,
+      "vis": "<div class=\"triad\">THERMOMETER : TEMPERATURE = ODOMETER : ?</div>",
+      "q": "Complete the analogy.",
+      "opts": [
+        "Speed",
+        "Distance",
+        "Time",
+        "Pressure"
+      ],
+      "a": 1,
+      "why": "A thermometer measures temperature; an odometer measures distance travelled. A speedometer measures speed."
+    },
+    {
+      "type": "multi",
+      "d": "vocab",
+      "w": 3,
+      "vis": "<div class=\"triad\">very small</div>",
+      "q": "Select <b>every</b> word that means \"very small\".",
+      "hint": "Select all that apply",
+      "opts": [
+        "minuscule",
+        "copious",
+        "diminutive",
+        "voluminous",
+        "infinitesimal"
+      ],
+      "a": [
+        0,
+        2,
+        4
+      ],
+      "why": "Minuscule, diminutive and infinitesimal all mean tiny. Copious means plentiful and voluminous means very large."
+    },
+    {
+      "type": "pick",
+      "d": "precision",
+      "w": 3,
+      "vis": "<div class=\"passage\">The witness was ______: her account changed every time she told it, so the jury found it ______.</div>",
+      "q": "Which pair of words fits best?",
+      "opts": [
+        "consistent … convincing",
+        "nervous … moving",
+        "unreliable … doubtful",
+        "honest … credible"
+      ],
+      "a": 2,
+      "why": "A story that keeps changing makes a witness unreliable, so the jury doubts it. Only this pair fits both parts of the sentence."
+    },
+    {
+      "type": "pick",
+      "d": "comprehension",
+      "w": 3,
+      "vis": "<div class=\"passage\">When the new manager arrived, the office went from a ship without a captain to a ship with three captains.</div>",
+      "q": "What does the writer suggest?",
+      "opts": [
+        "The office finally became organised",
+        "The new arrival led to confusion over who was in charge",
+        "The team moved to a bigger office",
+        "The manager hired two assistants"
+      ],
+      "a": 1,
+      "why": "Before, nobody led; after, too many people tried to lead. Both images describe a lack of clear leadership."
+    },
+    {
+      "type": "pick",
+      "d": "relations",
+      "w": 3,
+      "vis": "<div class=\"triad\">Which pair does not match?</div>",
+      "q": "Each pair is an animal and the word for a group of them.",
+      "opts": [
+        "Lions – pride",
+        "Wolves – pack",
+        "Cows – flock",
+        "Crows – murder"
+      ],
+      "a": 2,
+      "why": "A group of cows is a herd. \"Flock\" is used for sheep and birds. A \"murder\" of crows is the real (and odd) term."
+    },
+    {
+      "type": "order",
+      "d": "precision",
+      "w": 3,
+      "q": "Tap the sentences in the order that makes a <b>logical story</b>. Each correct position earns points.",
+      "hint": "Tap in order: 1 = first sentence",
+      "opts": [
+        "Weeks later, she noticed a small locked box at a flea market.",
+        "Maya found an old key in her grandmother's attic.",
+        "To her surprise, the key opened it.",
+        "It didn't fit any door in the house."
+      ],
+      "a": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "why": "Key found → it fits no door → a locked box appears → the key opens it. \"It\" in each sentence points back to the one before."
+    }
+  ],
+  "minutes": 14
+}

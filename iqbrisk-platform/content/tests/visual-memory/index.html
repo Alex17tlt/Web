@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f9fd">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23315cff'/%3E%3Cpath d='M18 6l-8 11h6l-2 9 8-11h-6z' fill='%23fff'/%3E%3C/svg%3E">
+<title>Visual Memory Test · IQBrisk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f7f9fd;--ink:#101827;--mut:#5e6b7d;--line:rgba(20,30,48,.12);--soft:#eef3fb;--p:#315cff;--p2:#7c3dff;--g:#13b8a6;--bad:#E5484D;--grad:linear-gradient(135deg,#315cff 0%,#7c3dff 100%)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid rgba(49,92,255,.45);outline-offset:2px}
+em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+#app{max-width:520px;margin:0 auto;padding:0 16px 40px;min-height:100vh}
+.hd{position:sticky;top:0;z-index:5;background:rgba(247,249,253,.94);backdrop-filter:blur(8px);margin:0 -16px;padding:12px 16px}
+.hdi{display:flex;align-items:center;gap:12px}
+.logo{display:flex;gap:8px;align-items:center;font-weight:800;font-size:19px;letter-spacing:-.02em}
+.logo b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pbar{flex:1;height:7px;border-radius:9px;background:var(--line);overflow:hidden}.pbar i{display:block;height:100%;background:var(--grad);transition:width .4s}
+.cnt{font-weight:800;font-size:13.5px;color:var(--mut);white-space:nowrap}
+h1{font-size:clamp(30px,7vw,40px);line-height:1.08;letter-spacing:-.025em;margin:8px 0 12px;font-weight:800;text-wrap:balance}
+h2{font-size:23px;letter-spacing:-.02em;margin:0 0 8px;line-height:1.2;text-wrap:balance}
+.mut{color:var(--mut)}
+.btn{display:block;width:100%;min-height:56px;border:0;border-radius:16px;background:var(--grad);color:#fff;font-weight:800;font-size:17px;box-shadow:0 10px 24px rgba(49,92,255,.28)}
+.btn.ghost{background:#fff;color:var(--p);border:1.5px solid var(--line);box-shadow:none}
+.hero{border-radius:24px;padding:22px 20px;background:linear-gradient(160deg,#eef3fb 0%,#e7f6f4 100%);margin:10px 0 16px;position:relative;overflow:hidden}
+.tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--p);background:#fff;border-radius:99px;padding:5px 10px}
+.lead{font-size:16.5px;font-weight:600;color:#5e6b7d;margin:0}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}
+.meta div{background:#fff;border-radius:14px;padding:12px;text-align:center}.meta b{display:block;font-size:22px}.meta span{font-size:12.5px;color:var(--mut);font-weight:700}
+.rules{list-style:none;padding:0;margin:0 0 16px}
+.rules li{position:relative;padding:0 0 9px 30px;font-weight:600}
+.rules li::before{content:"";position:absolute;left:0;top:3px;width:20px;height:20px;border-radius:50%;background:#13b8a6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/12px no-repeat}
+.note{font-size:13px;color:var(--mut);line-height:1.5;margin:14px 2px 0}
+.heroart{display:flex;justify-content:center;gap:8px;margin:14px 0 4px}
+.heroart i{width:30px;height:30px;border-radius:9px;background:#fff;box-shadow:0 2px 6px rgba(23,20,43,.06)}
+.kick{font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--p);margin:14px 0 4px}
+.intro{text-align:center;padding-top:10px}
+.intro .ico{width:150px;height:150px;margin:6px auto 8px}
+.intro p{margin:0 auto 18px;max-width:380px;color:#5e6b7d;font-weight:600}
+.bar2{display:flex;justify-content:space-between;align-items:center;margin:12px 0 10px;min-height:32px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;border-radius:99px;padding:5px 11px;background:var(--soft);color:var(--p)}
+.chip.watch{background:#FFF4E5;color:#B5650F}.chip.turn{background:#e7f6f4;color:#0f766e}
+.lives{display:flex;gap:5px}.lives b{width:10px;height:10px;border-radius:50%;background:var(--p)}.lives b.off{background:var(--line)}
+.stage{position:relative;width:100%;max-width:360px;margin:0 auto;border-radius:22px;background:var(--soft);overflow:hidden;touch-action:manipulation}
+.stage svg{display:block;width:100%;height:auto}
+.msg{text-align:center;font-weight:800;min-height:26px;margin:12px 0 0}
+.msg.ok{color:#0f766e}.msg.no{color:#C22F3A}
+/* corsi */
+.corsi{aspect-ratio:1/1}
+.cb{position:absolute;width:19%;aspect-ratio:1;border-radius:16px;border:0;background:#fff;box-shadow:0 4px 0 #d5def5,0 6px 14px rgba(23,20,43,.06);padding:0;transition:transform .1s}
+.cb:active{transform:translateY(2px)}
+/* matrix */
+.mxg{display:grid;gap:7px;padding:12px;aspect-ratio:1/1}
+.cell{position:relative;border:0;padding:0;background:none;perspective:500px}
+.cell .in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .42s cubic-bezier(.3,.7,.3,1)}
+.cell .f,.cell .b{position:absolute;inset:0;border-radius:12px;backface-visibility:hidden}
+.cell .f{background:#fff;box-shadow:0 2px 6px rgba(23,20,43,.06)}
+.cell .b{background:var(--grad);transform:rotateY(180deg)}
+.cell.on .in{transform:rotateY(180deg)}
+.cell.good .b{background:linear-gradient(135deg,#2dd4bf,#0f766e)}.cell.bad .b{background:linear-gradient(135deg,#F2668B,#E5484D)}
+.cell.miss .f{box-shadow:inset 0 0 0 3px #13b8a6}
+/* change */
+.slot{position:absolute;border:0;background:transparent;padding:0;border-radius:14px}
+.slot.hit{box-shadow:inset 0 0 0 3px #13b8a6;background:rgba(19,184,166,.1)}.slot.wrong{box-shadow:inset 0 0 0 3px #E5484D}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+/* scene */
+.stage svg.ring{position:absolute;right:10px;top:10px;width:40px;height:40px}
+.qcard{margin-top:14px}
+.qtx{font-size:19px;font-weight:800;line-height:1.3;margin:0 0 12px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{min-height:58px;border:1.5px solid var(--line);background:#fff;border-radius:14px;font-weight:800;font-size:17px;padding:10px;display:flex;align-items:center;justify-content:center;gap:8px;transition:border-color .15s,background .15s}
+.opt:hover{border-color:#b7c6f8}.opt.sel{border-color:var(--p);background:#e7eeff}
+.sw{width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(0,0,0,.08)}
+.qdots{display:flex;gap:5px;justify-content:center;margin:0 0 10px}.qdots b{width:22px;height:5px;border-radius:9px;background:var(--line)}.qdots b.on{background:var(--p)}
+/* result */
+.res{text-align:center;border-radius:24px;padding:22px 18px;background:linear-gradient(160deg,#eef3fb 0%,#e7f6f4 100%);margin:12px 0}
+.rr{position:relative;width:150px;height:150px;margin:0 auto}
+.rr div{position:absolute;inset:0;display:grid;place-items:center;align-content:center}.rr b{font-size:46px;line-height:1}.rr span{font-size:13px;color:var(--mut);font-weight:700}
+.lvl{display:inline-block;margin:10px 0 2px;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--grad);border-radius:99px;padding:5px 12px}
+.card{border:1.5px solid var(--line);border-radius:20px;padding:16px;margin:12px 0;background:#fff}
+.card h3{margin:0 0 10px;font-size:17px}
+.dom{margin:12px 0}.dom .t{display:flex;justify-content:space-between;font-weight:800;font-size:14.5px}.dom .t span{color:var(--mut);font-weight:700;font-size:13px}
+.trk{height:10px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:6px}.trk i{display:block;height:100%;border-radius:9px;background:var(--grad)}
+.stat{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-weight:700}.stat:last-child{border-bottom:0}.stat b{font-variant-numeric:tabular-nums}
+.tip{border-radius:20px;padding:16px;background:linear-gradient(160deg,#e7eeff,#e7f6f4);margin:12px 0}
+.tip b{display:block;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--p);margin-bottom:4px}
+.tip p{margin:0;font-weight:600}
+@media (prefers-reduced-motion:reduce){.cell .in{transition:none}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const LOCALES=['en','es','pt','fr','de','pl','tr','hu','ro','da','no','sv','hr','it','bg','el','lv','lt','sk','fi','cs','et','ja'];
+function normLang(v){if(!v)return null;let b=String(v).trim().toLowerCase().split(/[-_]/)[0];if(b==='nb'||b==='nn')b='no';return LOCALES.includes(b)?b:null}
+function cookieLocale(){const m=document.cookie.match(/(?:^|; )NEXT_LOCALE=([^;]*)/);try{return m?normLang(decodeURIComponent(m[1])):null}catch(e){return null}}
+function pickLocale(){const q=new URLSearchParams(location.search);const list=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language];return normLang(q.get('lang'))||cookieLocale()||list.map(normLang).find(Boolean)||'en'}
+function overlay(base,extra){if(extra==null||typeof extra!=='object')return base;if(Array.isArray(extra))return extra;const out=Array.isArray(base)?base.slice():Object.assign({},base);Object.keys(extra).forEach(function(k){const e=extra[k],b=base&&base[k];out[k]=(e&&typeof e==='object'&&!Array.isArray(e)&&b&&typeof b==='object'&&!Array.isArray(b))?overlay(b,e):e});return out}
+function loadContent(){const locale=pickLocale();return fetch('i18n/en.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(en){if(locale==='en'){document.documentElement.lang='en';return en}return fetch('i18n/'+locale+'.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(loc){document.documentElement.lang=locale;return overlay(en,loc)},function(){document.documentElement.lang='en';return en})})}
+function showLoadError(){var app=document.getElementById('app');if(app)app.innerHTML='<div class="box" role="alert"><p>Something went wrong. Please try again.</p><button class="btn" onclick="location.reload()">Try again</button></div>'}
+
+loadContent().then(function(D){
+const U = D.ui;
+const app = document.getElementById('app');
+const LOGO = `<svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#315cff"/><stop offset="1" stop-color="#7c3dff"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#lg)"/><path d="M18 6l-8 11h6l-2 9 8-11h-6z" fill="#fff"/></svg>`;
+const SEC = ['corsi', 'scene1', 'matrix', 'change', 'mot', 'scene2'];
+const rnd = n => Math.random() * n | 0;
+const pick = a => a[rnd(a.length)];
+const shuffle = a => { a = a.slice(); for(let i = a.length - 1; i > 0; i--){ const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const fill = (s, o) => String(s).replace(/\{(\w+)\}/g, (m, k) => o[k] !== undefined ? o[k] : m);
+
+/* ---------- pausable clock: everything waits on this, and all animations pause with it ---------- */
+let paused = false, runId = 0;
+document.addEventListener('visibilitychange', () => {
+  paused = document.hidden;
+  document.getAnimations().forEach(a => { try{ paused ? a.pause() : a.play(); }catch(e){} });
+});
+const sleep = ms => new Promise((res, rej) => { const id = runId; let left = ms, last = performance.now();
+  const tick = t => { if(id !== runId) return rej('cancel'); if(!paused) left -= t - last; last = t; left <= 0 ? res() : requestAnimationFrame(tick); };
+  requestAnimationFrame(tick); });
+const waitClick = (els) => new Promise(res => els.forEach(e => e.addEventListener('click', () => res(e), {once:true})));
+const anim = (el, kf, o) => el.animate(kf, Object.assign({fill:'forwards', easing:'cubic-bezier(.3,.7,.3,1)'}, o));
+
+const S = {};   // scores
+function header(i){ return `<header class="hd"><div class="hdi"><span class="cnt">${fill(U.partOf, {n:i + 1, t:SEC.length})}</span><div class="pbar"><i style="width:${i / SEC.length * 100}%"></i></div></div></header>`; }
+
+/* ---------- intro ---------- */
+function intro(){
+  runId++;
+  app.innerHTML = `<header class="hd"><div class="hdi"><div class="logo">${LOGO}<span>IQ<b>Brisk</b></span></div></div></header>
+  <section class="hero"><span class="tag">${U.tag}</span><h1>${U.title}</h1><p class="lead">${U.desc}</p>
+  <div class="heroart" id="ha">${'<i></i>'.repeat(6)}</div>
+  <div class="meta"><div><b>${SEC.length}</b><span>${U.parts}</span></div><div><b>${D.minutes}</b><span>${U.minutes}</span></div><div><b>4</b><span>${U.skills}</span></div></div>
+  <ul class="rules">${U.rules.map(r => `<li>${r}</li>`).join('')}</ul><button class="btn" id="go">${U.start}</button></section><p class="note">${U.disclaimer}</p>`;
+  const cells = [...app.querySelectorAll('#ha i')];
+  cells.forEach((c, k) => c.animate([{background:'#fff', transform:'scale(1)'}, {background:'#315cff', transform:'scale(1.12)'}, {background:'#fff', transform:'scale(1)'}], {duration:900, delay:k * 260, iterations:Infinity, iterationStart:0, easing:'ease-in-out'}));
+  app.querySelector('#go').onclick = () => run();
+}
+async function run(){
+  runId++;
+  try{
+    for(let i = 0; i < SEC.length; i++){ await sectionIntro(i); await RUN[SEC[i]](i); }
+    result();
+  }catch(e){ if(e !== 'cancel') console.error(e); }
+}
+function sectionIntro(i){
+  const k = SEC[i], T = U.sec[k];
+  app.innerHTML = header(i) + `<section class="intro"><div class="kick">${T.name}</div><div class="ico">${ICON[k]()}</div><h2>${T.title}</h2><p>${T.instr}</p><button class="btn" id="go">${U.go}</button></section>`;
+  ICONANIM[k] && ICONANIM[k](app.querySelector('.ico'));
+  return new Promise(res => app.querySelector('#go').onclick = () => res());
+}
+
+/* ---------- section icons (looping previews) ---------- */
+const ICON = {
+  corsi: () => `<svg viewBox="0 0 150 150">${[[20,24],[84,14],[100,70],[34,80],[70,108]].map(([x, y], k) => `<rect class="ic" x="${x}" y="${y}" width="34" height="34" rx="9" fill="#fff" stroke="#d5def5" stroke-width="2"/>`).join('')}</svg>`,
+  matrix: () => `<svg viewBox="0 0 150 150">${[...Array(16)].map((_, k) => `<rect class="ic" x="${14 + (k % 4) * 31}" y="${14 + (k / 4 | 0) * 31}" width="26" height="26" rx="7" fill="#fff" stroke="#d5def5" stroke-width="2"/>`).join('')}</svg>`,
+  scene1: () => `<svg viewBox="0 0 150 150"><rect width="150" height="150" rx="24" fill="#DDF1FF"/><circle cx="118" cy="34" r="14" fill="#FFD66B"/><path d="M0 110 Q 40 88 80 104 T 150 98 V150 H0Z" fill="#9FDBA8"/><path class="kite" d="M60 40 l12 -14 l12 14 l-12 16 z" fill="#E5484D"/><path class="kite" d="M72 56 q -6 16 4 30" stroke="#5e6b7d" stroke-width="2" fill="none"/></svg>`,
+  scene2: () => `<svg viewBox="0 0 150 150"><rect width="150" height="150" rx="24" fill="#152033"/><rect x="20" y="40" width="44" height="80" fill="#1a2a44"/><rect x="80" y="26" width="50" height="94" fill="#1c3050"/>${[[28,50],[44,50],[28,72],[44,72],[90,40],[110,40],[90,64],[110,64],[90,88],[110,88]].map(([x, y]) => `<rect class="win" x="${x}" y="${y}" width="10" height="12" rx="2" fill="#345070"/>`).join('')}<rect x="0" y="120" width="150" height="30" fill="#0d1520"/></svg>`,
+  change: () => `<svg viewBox="0 0 150 150"><rect width="150" height="150" rx="24" fill="#F4EEE6"/><rect x="18" y="96" width="114" height="10" rx="4" fill="#C79A6B"/><rect x="30" y="66" width="22" height="30" rx="4" fill="#315cff"/><circle class="chg" cx="78" cy="84" r="12" fill="#13b8a6"/><rect x="98" y="56" width="16" height="40" rx="3" fill="#F2A13D"/></svg>`,
+  mot: () => `<svg viewBox="0 0 150 150"><rect width="150" height="150" rx="24" fill="#eef3fb"/>${[[40,40],[100,46],[70,80],[36,108],[110,104]].map(([x, y], k) => `<circle class="ball" cx="${x}" cy="${y}" r="12" fill="${k < 2 ? '#13b8a6' : '#315cff'}"/>`).join('')}</svg>`
+};
+const ICONANIM = {
+  corsi: el => el.querySelectorAll('.ic').forEach((r, k) => r.animate([{fill:'#fff'}, {fill:'#315cff'}, {fill:'#fff'}], {duration:700, delay:k * 450, iterations:Infinity, iterationStart:0, endDelay:0})),
+  matrix: el => { const on = [1, 6, 9, 15, 4]; el.querySelectorAll('.ic').forEach((r, k) => { if(on.includes(k)) r.animate([{fill:'#fff'}, {fill:'#315cff', offset:.2}, {fill:'#315cff', offset:.7}, {fill:'#fff'}], {duration:2400, iterations:Infinity}); }); },
+  scene1: el => el.querySelectorAll('.kite').forEach(k => k.animate([{transform:'translate(0,0) rotate(0)'}, {transform:'translate(14px,-6px) rotate(8deg)'}, {transform:'translate(0,0) rotate(0)'}], {duration:2600, iterations:Infinity, easing:'ease-in-out'})),
+  scene2: el => el.querySelectorAll('.win').forEach((w, k) => w.animate([{fill:'#345070'}, {fill:'#FFD66B', offset:.3}, {fill:'#FFD66B', offset:.8}, {fill:'#345070'}], {duration:3000, delay:k * 300, iterations:Infinity})),
+  change: el => el.querySelector('.chg').animate([{fill:'#13b8a6'}, {fill:'#13b8a6', offset:.45}, {fill:'#E5484D', offset:.55}, {fill:'#E5484D'}], {duration:2400, iterations:Infinity}),
+  mot: el => el.querySelectorAll('.ball').forEach((b, k) => b.animate([{transform:'translate(0,0)'}, {transform:`translate(${[20,-24,18,26,-22][k]}px,${[18,22,-20,-14,-18][k]}px)`}, {transform:'translate(0,0)'}], {duration:2200 + k * 200, iterations:Infinity, easing:'ease-in-out'}))
+};
+
+/* ---------- 1. Corsi blocks: repeat the sequence ---------- */
+const CPOS = [[.06,.06],[.44,.04],[.76,.14],[.24,.31],[.60,.36],[.06,.56],[.38,.60],[.76,.56],[.56,.78]];
+const RUN = {};
+RUN.corsi = async i => {
+  let len = 3, best = 2, lives = 2;
+  app.innerHTML = header(i) + `<div class="bar2"><span class="chip" id="st">${U.watch}</span><span class="chip" id="lv"></span></div><div class="stage corsi" id="cs">${CPOS.map(([x, y], k) => `<button class="cb" data-k="${k}" style="left:${x * 100}%;top:${y * 100}%" aria-label="${k + 1}"></button>`).join('')}</div><p class="msg" id="mg"></p>`;
+  const bs = [...app.querySelectorAll('.cb')], st = app.querySelector('#st'), mg = app.querySelector('#mg'), lv = app.querySelector('#lv');
+  const flash = (b, col, dur) => b.animate([{background:'#fff', transform:'scale(1)', boxShadow:'0 4px 0 #d5def5'}, {background:col, transform:'scale(1.1)', boxShadow:`0 0 0 6px ${col}33, 0 10px 24px ${col}66`, offset:.35}, {background:col, transform:'scale(1.04)', offset:.7}, {background:'#fff', transform:'scale(1)', boxShadow:'0 4px 0 #d5def5'}], {duration:dur, easing:'ease-out'});
+  let enabled = false, input = null;
+  bs.forEach(b => b.onclick = () => { if(enabled && input) input(+b.dataset.k, b); });
+  while(len <= 9){
+    lv.textContent = fill(U.level, {n:len}); mg.textContent = ''; mg.className = 'msg';
+    st.className = 'chip watch'; st.textContent = U.watch;
+    const seq = shuffle([...Array(9).keys()]).slice(0, len);
+    await sleep(700);
+    for(const k of seq){ flash(bs[k], '#315cff', 650); await sleep(820); }
+    st.className = 'chip turn'; st.textContent = U.yourTurn;
+    const ok = await new Promise(res => { let n = 0; enabled = true;
+      input = (k, b) => { if(k === seq[n]){ flash(b, '#13b8a6', 420); n++; if(n === len){ enabled = false; res(true); } } else { enabled = false; b.animate([{transform:'translateX(0)', background:'#FFE3E6'}, {transform:'translateX(-6px)'}, {transform:'translateX(6px)'}, {transform:'translateX(0)', background:'#fff'}], {duration:380}); res(false); } }; });
+    if(ok){ best = len; mg.textContent = U.correct; mg.className = 'msg ok'; bs.forEach((b, k) => b.animate([{transform:'scale(1)'}, {transform:'scale(1.06)'}, {transform:'scale(1)'}], {duration:360, delay:k * 25})); len++; lives = 2; }
+    else { lives--; mg.textContent = U.wrong; mg.className = 'msg no'; if(lives === 0) break; }
+    await sleep(900);
+  }
+  S.corsi = {span:best, v:clamp((best - 2) / 6, 0, 1)};
+};
+
+/* ---------- 2. Matrix patterns: remember the lit cells ---------- */
+RUN.matrix = async i => {
+  let n = 3, best = 2, lives = 2;
+  while(n <= 11){
+    const g = n <= 5 ? 4 : 5, cells = g * g;
+    app.innerHTML = header(i) + `<div class="bar2"><span class="chip watch" id="st">${U.watch}</span><span class="chip">${fill(U.cells, {n})}</span></div><div class="stage"><div class="mxg" style="grid-template-columns:repeat(${g},1fr)">${[...Array(cells)].map((_, k) => `<button class="cell" data-k="${k}" aria-label="${k + 1}"><span class="in"><span class="f"></span><span class="b"></span></span></button>`).join('')}</div></div><p class="msg" id="mg"></p>`;
+    const cs = [...app.querySelectorAll('.cell')], st = app.querySelector('#st'), mg = app.querySelector('#mg');
+    const target = new Set(shuffle([...Array(cells).keys()]).slice(0, n));
+    await sleep(500);
+    [...target].forEach((k, j) => setTimeout(() => cs[k].classList.add('on'), j * 50));
+    await sleep(1400 + n * 60);
+    cs.forEach(c => c.classList.remove('on'));
+    await sleep(450);
+    st.className = 'chip turn'; st.textContent = fill(U.tapCells, {n});
+    const chosen = new Set();
+    await new Promise(res => cs.forEach(c => c.onclick = () => { const k = +c.dataset.k; if(chosen.has(k) || chosen.size >= n) return; chosen.add(k); c.classList.add('on'); if(chosen.size === n) res(); }));
+    let hits = 0; cs.forEach((c, k) => { c.onclick = null; if(chosen.has(k)){ if(target.has(k)){ hits++; c.classList.add('good'); } else c.classList.add('bad'); } else if(target.has(k)) c.classList.add('miss'); });
+    const ok = hits === n;
+    mg.textContent = ok ? U.correct : fill(U.gotOf, {n:hits, t:n}); mg.className = 'msg ' + (ok ? 'ok' : 'no');
+    await sleep(1300);
+    if(ok){ best = n; n++; lives = 2; } else { lives--; if(lives === 0) break; }
+  }
+  S.matrix = {span:best, v:clamp((best - 2) / 8, 0, 1)};
+};
+
+/* ---------- 3. What changed? ---------- */
+const OBJ = {
+  mug: c => `<path d="M-18 -16 h30 v26 a8 8 0 0 1 -8 8 h-14 a8 8 0 0 1 -8 -8z" fill="${c}"/><path d="M12 -10 h6 a7 7 0 0 1 0 14 h-6" fill="none" stroke="${c}" stroke-width="5"/><path d="M-10 -24 q4 -6 0 -12 M0 -24 q4 -6 0 -12" stroke="#c5cedd" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+  plant: c => `<path d="M-14 4 h28 l-4 22 h-20z" fill="#C97B3E"/><path d="M0 4 C -2 -14, -18 -16, -20 -30 C -6 -28, -2 -18, 0 -4 C 2 -18, 6 -30, 20 -32 C 18 -16, 4 -12, 0 4" fill="${c}"/>`,
+  book: c => `<rect x="-20" y="-6" width="40" height="12" rx="2" fill="${c}"/><rect x="-17" y="-18" width="34" height="12" rx="2" fill="#F2A13D"/><rect x="-22" y="6" width="44" height="12" rx="2" fill="#3E63DD"/>`,
+  lamp: c => `<path d="M-16 -8 L-8 -30 H8 L16 -8 Z" fill="${c}"/><rect x="-2" y="-8" width="4" height="26" fill="#5e6b7d"/><rect x="-14" y="16" width="28" height="6" rx="3" fill="#5e6b7d"/>`,
+  clock: c => `<circle r="22" fill="${c}"/><circle r="17" fill="#fff"/><path d="M0 0 V-11 M0 0 L8 5" stroke="#101827" stroke-width="3" stroke-linecap="round"/>`,
+  ball: c => `<circle r="20" fill="${c}"/><path d="M-20 0 Q 0 -10 20 0 M-20 0 Q 0 10 20 0" stroke="#fff" stroke-width="3" fill="none"/>`,
+  phone: c => `<rect x="-12" y="-22" width="24" height="44" rx="5" fill="#101827"/><rect x="-9" y="-17" width="18" height="32" rx="2" fill="${c}"/>`,
+  apple: c => `<path d="M0 -10 C -14 -20, -24 -6, -20 8 C -16 20, -6 24, 0 20 C 6 24, 16 20, 20 8 C 24 -6, 14 -20, 0 -10Z" fill="${c}"/><path d="M0 -10 Q 2 -18 6 -22" stroke="#6B4A2A" stroke-width="3" fill="none"/>`,
+  pencils: c => `<rect x="-14" y="-4" width="28" height="26" rx="4" fill="#9AA3B5"/><rect x="-9" y="-28" width="5" height="26" fill="${c}"/><rect x="-1" y="-24" width="5" height="22" fill="#F2A13D"/><rect x="6" y="-30" width="5" height="28" fill="#13b8a6"/>`
+};
+const PAL = ['#E5484D', '#3E63DD', '#13b8a6', '#F2A13D', '#7c3dff', '#F2668B'];
+RUN.change = async i => {
+  let hits = 0; const R = 5;
+  for(let r = 0; r < R; r++){
+    const slots = [...Array(9).keys()].map(k => ({x:60 + (k % 3) * 120, y:58 + (k / 3 | 0) * 92}));
+    const names = shuffle(Object.keys(OBJ)).slice(0, 7), used = shuffle([...Array(9).keys()]).slice(0, 7);
+    const items = names.map((nm, j) => ({nm, s:used[j], c:pick(PAL)}));
+    const type = pick(['color', 'gone', 'new']);
+    const B = items.map(o => Object.assign({}, o)); let target;
+    if(type === 'color'){ const o = pick(B); o.c = pick(PAL.filter(c => c !== o.c)); target = o.s; }
+    else if(type === 'gone'){ const j = rnd(B.length); target = B[j].s; B.splice(j, 1); }
+    else { const free = [...Array(9).keys()].filter(k => !used.includes(k)); target = pick(free); B.push({nm:pick(Object.keys(OBJ).filter(n => !names.includes(n))), s:target, c:pick(PAL)}); }
+    const draw = arr => `<svg viewBox="0 0 360 290"><rect width="360" height="290" fill="#F7F1E8"/>${[0, 1, 2].map(k => `<rect x="14" y="${92 + k * 92}" width="332" height="7" rx="3" fill="#D8B48A"/>`).join('')}${arr.map(o => `<g transform="translate(${slots[o.s].x} ${slots[o.s].y + 4})">${OBJ[o.nm](o.c)}</g>`).join('')}</svg>`;
+    app.innerHTML = header(i) + `<div class="bar2"><span class="chip watch" id="st">${U.remember}</span><span class="chip">${r + 1}/${R}</span></div><div class="stage" id="sg">${draw(items)}<div class="flash" id="fl"></div>${slots.map((s, k) => `<button class="slot" data-k="${k}" style="left:${(s.x - 56) / 360 * 100}%;top:${(s.y - 44) / 290 * 100}%;width:${112 / 360 * 100}%;height:${88 / 290 * 100}%" aria-label="${k + 1}"></button>`).join('')}</div><p class="msg" id="mg"></p>`;
+    const sg = app.querySelector('#sg'), fl = app.querySelector('#fl'), st = app.querySelector('#st'), mg = app.querySelector('#mg');
+    const svg0 = sg.querySelector('svg');
+    svg0.animate([{opacity:0, transform:'scale(.98)'}, {opacity:1, transform:'scale(1)'}], {duration:400});
+    await sleep(3200);
+    anim(fl, [{opacity:0}, {opacity:1}], {duration:180});
+    await sleep(380);
+    svg0.outerHTML = draw(B); sg.prepend(sg.querySelector('svg'));
+    await anim(fl, [{opacity:1}, {opacity:0}], {duration:220}).finished.catch(() => {}); fl.getAnimations().forEach(a => a.cancel());
+    st.className = 'chip turn'; st.textContent = U.tapChanged;
+    const b = await waitClick([...sg.querySelectorAll('.slot')]);
+    const k = +b.dataset.k, ok = k === target;
+    sg.querySelectorAll('.slot').forEach(x => x.disabled = true);
+    sg.querySelector(`.slot[data-k="${target}"]`).classList.add('hit'); if(!ok) b.classList.add('wrong');
+    if(ok) hits++;
+    mg.textContent = ok ? U.correct : U.sec.change.miss[type]; mg.className = 'msg ' + (ok ? 'ok' : 'no');
+    await sleep(1500);
+  }
+  S.change = {n:hits, t:R, v:hits / R};
+};
+
+/* ---------- 4. Track the moving balls ---------- */
+RUN.mot = async i => {
+  const rounds = [[3, 1], [3, 1.35], [4, 1.35], [4, 1.7]]; let sum = 0;
+  for(let r = 0; r < rounds.length; r++){
+    const [nt, sp] = rounds[r], N = 8, W = 360, H = 300, R = 19;
+    app.innerHTML = header(i) + `<div class="bar2"><span class="chip watch" id="st">${fill(U.trackThese, {n:nt})}</span><span class="chip">${r + 1}/${rounds.length}</span></div><div class="stage"><svg viewBox="0 0 ${W} ${H}" id="mv"><rect width="${W}" height="${H}" fill="#eef3fb"/></svg></div><p class="msg" id="mg"></p>`;
+    const svg = app.querySelector('#mv'), st = app.querySelector('#st'), mg = app.querySelector('#mg'), NS = 'http://www.w3.org/2000/svg';
+    const balls = [];
+    for(let k = 0; k < N; k++){
+      let x, y, tries = 0; do { x = R + 6 + Math.random() * (W - 2 * R - 12); y = R + 6 + Math.random() * (H - 2 * R - 12); tries++; } while(balls.some(b => Math.hypot(b.x - x, b.y - y) < 2 * R + 10) && tries < 200);
+      const a = Math.random() * Math.PI * 2, g = document.createElementNS(NS, 'g'), ring = document.createElementNS(NS, 'circle'), c = document.createElementNS(NS, 'circle');
+      ring.setAttribute('r', R + 7); ring.setAttribute('fill', 'none'); ring.setAttribute('stroke', '#13b8a6'); ring.setAttribute('stroke-width', '3'); ring.setAttribute('opacity', '0');
+      c.setAttribute('r', R); c.setAttribute('fill', '#315cff');
+      g.append(ring, c); g.style.cursor = 'pointer'; svg.appendChild(g);
+      balls.push({x, y, vx:Math.cos(a) * 95 * sp, vy:Math.sin(a) * 95 * sp, g, c, ring, t:k < nt, sel:false});
+    }
+    const place = () => balls.forEach(b => b.g.setAttribute('transform', `translate(${b.x.toFixed(1)} ${b.y.toFixed(1)})`));
+    place();
+    balls.forEach(b => { if(b.t){ b.c.animate([{fill:'#315cff'}, {fill:'#13b8a6'}], {duration:300, fill:'forwards'}); b.ring.animate([{opacity:0, transform:'scale(.7)'}, {opacity:1, transform:'scale(1.15)'}, {opacity:.2, transform:'scale(1)'}], {duration:700, iterations:3}); } });
+    await sleep(2300);
+    balls.forEach(b => { if(b.t) b.c.animate([{fill:'#13b8a6'}, {fill:'#315cff'}], {duration:400, fill:'forwards'}); });
+    st.textContent = U.follow;
+    await sleep(450);
+    // move
+    await new Promise((res, rej) => { const id = runId; let last = performance.now(), left = 6000;
+      const step = t => { if(id !== runId) return rej('cancel'); let dt = (t - last) / 1000; last = t; if(paused){ requestAnimationFrame(step); return; } dt = Math.min(dt, .05); left -= dt * 1000;
+        balls.forEach(b => { b.x += b.vx * dt; b.y += b.vy * dt; if(b.x < R){ b.x = R; b.vx *= -1; } if(b.x > W - R){ b.x = W - R; b.vx *= -1; } if(b.y < R){ b.y = R; b.vy *= -1; } if(b.y > H - R){ b.y = H - R; b.vy *= -1; } });
+        for(let a = 0; a < N; a++) for(let c = a + 1; c < N; c++){ const p = balls[a], q = balls[c], dx = q.x - p.x, dy = q.y - p.y, d = Math.hypot(dx, dy); if(d < 2 * R && d > 0){ const nx = dx / d, ny = dy / d, rel = (p.vx - q.vx) * nx + (p.vy - q.vy) * ny; if(rel > 0){ p.vx -= rel * nx; p.vy -= rel * ny; q.vx += rel * nx; q.vy += rel * ny; } const o = (2 * R - d) / 2; p.x -= nx * o; p.y -= ny * o; q.x += nx * o; q.y += ny * o; } }
+        if(Math.random() < .02){ const b = pick(balls), s = Math.hypot(b.vx, b.vy), a2 = Math.atan2(b.vy, b.vx) + (Math.random() - .5) * 1.2; b.vx = Math.cos(a2) * s; b.vy = Math.sin(a2) * s; }
+        place(); left > 0 ? requestAnimationFrame(step) : res(); };
+      requestAnimationFrame(step); });
+    st.className = 'chip turn'; st.textContent = fill(U.findThese, {n:nt});
+    let chosen = 0;
+    await new Promise(res => balls.forEach(b => b.g.addEventListener('click', () => { if(b.sel || chosen >= nt) return; b.sel = true; chosen++; b.c.setAttribute('fill', '#7c3dff'); b.ring.setAttribute('opacity', '1'); b.ring.setAttribute('stroke', '#7c3dff'); if(chosen === nt) res(); })));
+    let hit = 0; balls.forEach(b => { if(b.sel && b.t){ hit++; b.c.setAttribute('fill', '#13b8a6'); b.ring.setAttribute('stroke', '#13b8a6'); } else if(b.sel){ b.c.setAttribute('fill', '#E5484D'); b.ring.setAttribute('stroke', '#E5484D'); } else if(b.t){ b.ring.setAttribute('opacity', '1'); b.ring.setAttribute('stroke-dasharray', '5 4'); } });
+    sum += hit / nt;
+    mg.textContent = hit === nt ? U.correct : fill(U.gotOf, {n:hit, t:nt}); mg.className = 'msg ' + (hit === nt ? 'ok' : 'no');
+    await sleep(1500);
+  }
+  S.mot = {v:sum / rounds.length};
+};
+
+/* ---------- 5. Animated scenes ---------- */
+const COLORS = U.colors; // [{k, hex, name}]
+async function ask(i, qs, key){
+  let ok = 0;
+  for(let n = 0; n < qs.length; n++){
+    const q = qs[n];
+    app.innerHTML = header(i) + `<div class="qcard"><div class="qdots">${qs.map((_, k) => `<b class="${k <= n ? 'on' : ''}"></b>`).join('')}</div><p class="qtx">${q.q}</p><div class="opts">${q.opts.map((o, k) => `<button class="opt" data-k="${k}">${o.sw ? `<span class="sw" style="background:${o.sw}"></span>` : ''}${o.t}</button>`).join('')}</div></div>`;
+    app.querySelector('.qcard').animate([{opacity:0, transform:'translateY(10px)'}, {opacity:1, transform:'translateY(0)'}], {duration:300});
+    const b = await waitClick([...app.querySelectorAll('.opt')]);
+    b.classList.add('sel'); if(+b.dataset.k === q.a) ok++;
+    await sleep(280);
+  }
+  return ok;
+}
+function opts4(correct, pool, render){ const others = shuffle(pool.filter(x => x !== correct)).slice(0, 3); const all = shuffle([correct, ...others]); return {opts:all.map(render), a:all.indexOf(correct)}; }
+async function watchScene(i, svg, run, ms){
+  app.innerHTML = header(i) + `<div class="bar2"><span class="chip watch">${U.remember}</span></div><div class="stage" id="sc">${svg}<svg class="ring" viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="rgba(255,255,255,.85)"/><circle id="rg" cx="20" cy="20" r="16" fill="none" stroke="#315cff" stroke-width="4" stroke-linecap="round" stroke-dasharray="100.5" transform="rotate(-90 20 20)"/></svg></div><p class="msg mut" style="font-weight:700">${U.sceneHint}</p>`;
+  const sc = app.querySelector('#sc');
+  app.querySelector('#rg').animate([{strokeDashoffset:0}, {strokeDashoffset:100.5}], {duration:ms, fill:'forwards', easing:'linear'});
+  run(sc);
+  await sleep(ms);
+  await sc.animate([{opacity:1, filter:'blur(0)'}, {opacity:0, filter:'blur(6px)'}], {duration:450, fill:'forwards'}).finished.catch(() => {});
+}
+RUN.scene1 = async i => {
+  const T = U.sec.scene1, kite = pick(COLORS.slice(0, 4)), birds = 3 + rnd(3), dir = pick([1, -1]), thing = pick(T.things);
+  const svg = `<svg viewBox="0 0 360 260"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFE6FF"/><stop offset="1" stop-color="#EAF7FF"/></linearGradient></defs>
+  <rect width="360" height="260" fill="url(#sky)"/><circle cx="300" cy="46" r="24" fill="#FFD66B"/><g id="cl"><ellipse cx="80" cy="50" rx="34" ry="12" fill="#fff"/><ellipse cx="104" cy="44" rx="22" ry="12" fill="#fff"/></g>
+  <path d="M0 176 Q 90 140 180 164 T 360 156 V260 H0Z" fill="#8FD49B"/><path d="M0 206 Q 120 186 240 200 T 360 196 V260 H0Z" fill="#6CC27E"/><path d="M0 226 H360" stroke="#E8D7B5" stroke-width="18"/>
+  <g transform="translate(46 120)"><rect x="-4" y="20" width="8" height="58" fill="#8B5E3C"/><circle cy="10" r="30" fill="#4FAE62"/><circle cx="-16" cy="24" r="20" fill="#5CBB6E"/><circle cx="18" cy="22" r="20" fill="#47A55A"/></g>
+  <g transform="translate(270 176)"><rect x="-26" y="0" width="52" height="7" rx="3" fill="#B07A4A"/><rect x="-22" y="7" width="4" height="14" fill="#8B5E3C"/><rect x="18" y="7" width="4" height="14" fill="#8B5E3C"/><rect x="-26" y="-12" width="52" height="6" rx="3" fill="#B07A4A"/></g>
+  <g id="kite"><path d="M0 -20 L16 0 L0 24 L-16 0 Z" fill="${kite.hex}"/><path d="M0 -20 V24 M-16 0 H16" stroke="rgba(255,255,255,.6)" stroke-width="2"/><path d="M0 24 q -10 14 4 26 q 12 12 -2 26" stroke="#5e6b7d" stroke-width="2" fill="none"/></g>
+  ${[...Array(birds)].map((_, k) => `<g class="bird"><path d="M-10 0 Q -5 -7 0 0 Q 5 -7 10 0" stroke="#5e6b7d" stroke-width="2.6" fill="none" stroke-linecap="round"/></g>`).join('')}
+  <g id="bike"><circle cx="-16" cy="0" r="11" fill="none" stroke="#101827" stroke-width="3"/><circle cx="16" cy="0" r="11" fill="none" stroke="#101827" stroke-width="3"/><path d="M-16 0 L-4 -14 L10 -14 L16 0 M-4 -14 L0 0 L-16 0" stroke="#315cff" stroke-width="3" fill="none"/><circle cx="-2" cy="-34" r="6" fill="#F2C29B"/><path d="M-2 -28 L0 -16 M-2 -26 L8 -18" stroke="#3E63DD" stroke-width="5" stroke-linecap="round"/><g transform="scale(${dir} 1)"><path d="M6 -16 l6 -2" stroke="#101827" stroke-width="3"/></g></g>
+  <g id="dog"><ellipse cx="0" cy="0" rx="18" ry="9" fill="#C98B4E"/><circle cx="18" cy="-8" r="8" fill="#C98B4E"/><path d="M20 -15 l4 -6 l2 7z" fill="#8B5E3C"/><circle cx="21" cy="-9" r="1.6" fill="#101827"/><path d="M-18 -3 q -8 -6 -10 -12" stroke="#C98B4E" stroke-width="4" fill="none" stroke-linecap="round"/><g class="leg"><path d="M-10 6 v10 M10 6 v10" stroke="#8B5E3C" stroke-width="4" stroke-linecap="round"/></g></g>
+  <g id="thing">${({ball:'<circle r="6" fill="#E5484D"/><path d="M-6 0 H6" stroke="#fff" stroke-width="1.5"/>', frisbee:'<ellipse rx="10" ry="4" fill="#F2A13D"/>', stick:'<rect x="-12" y="-2" width="24" height="4" rx="2" fill="#8B5E3C" transform="rotate(-20)"/>', bone:'<path d="M-9 -2 h18 v4 h-18z M-12 -4 a3 3 0 1 0 0 6 M12 -4 a3 3 0 1 1 0 6" fill="#F7F1E8" stroke="#c5cedd"/>'})[thing.k]}</g>
+  </svg>`;
+  await watchScene(i, svg, sc => {
+    const q = s => sc.querySelector(s);
+    q('#cl').animate([{transform:'translateX(0)'}, {transform:'translateX(60px)'}], {duration:9000, fill:'forwards'});
+    q('#kite').animate([{transform:'translate(190px,70px) rotate(-8deg)'}, {transform:'translate(214px,58px) rotate(8deg)'}, {transform:'translate(196px,78px) rotate(-4deg)'}, {transform:'translate(220px,62px) rotate(10deg)'}, {transform:'translate(200px,72px) rotate(-6deg)'}], {duration:9000, fill:'forwards', easing:'ease-in-out'});
+    sc.querySelectorAll('.bird').forEach((b, k) => { b.animate([{transform:`translate(-30px,${40 + k * 14}px)`}, {transform:`translate(390px,${28 + k * 16}px)`}], {duration:5200, delay:400 + k * 520, fill:'both', easing:'linear'}); b.firstElementChild.animate([{transform:'scaleY(1)'}, {transform:'scaleY(-.6)'}, {transform:'scaleY(1)'}], {duration:420, iterations:Infinity}); });
+    const bx = dir > 0 ? [-40, 400] : [400, -40];
+    q('#bike').animate([{transform:`translate(${bx[0]}px,214px) scale(${dir},1)`}, {transform:`translate(${bx[1]}px,214px) scale(${dir},1)`}], {duration:5600, delay:2200, fill:'both', easing:'linear'});
+    q('#dog').animate([{transform:'translate(-40px,196px)'}, {transform:'translate(400px,196px)'}], {duration:6000, delay:1000, fill:'both', easing:'linear'});
+    q('#dog .leg').animate([{transform:'skewX(18deg)'}, {transform:'skewX(-18deg)'}], {duration:240, iterations:Infinity, direction:'alternate'});
+    q('#thing').animate([{transform:'translate(10px,190px) rotate(0)'}, {transform:'translate(120px,120px) rotate(200deg)', offset:.4}, {transform:'translate(260px,186px) rotate(400deg)', offset:.75}, {transform:'translate(420px,190px) rotate(500deg)'}], {duration:6000, delay:800, fill:'both', easing:'linear'});
+  }, 9500);
+  const qs = [];
+  let o = opts4(kite, COLORS.slice(0, 4), c => ({t:c.name, sw:c.hex})); qs.push(Object.assign({q:T.qKite}, o));
+  const nums = shuffle([birds - 1, birds, birds + 1, birds + 2]); qs.push({q:T.qBirds, opts:nums.map(n => ({t:String(n)})), a:nums.indexOf(birds)});
+  qs.push({q:T.qBike, opts:[{t:U.left}, {t:U.right}], a:dir > 0 ? 1 : 0});
+  o = opts4(thing, T.things, x => ({t:x.name})); qs.push(Object.assign({q:T.qDog}, o));
+  const ok = await ask(i, qs);
+  S.scene1 = {n:ok, t:qs.length};
+};
+const clockSVG = (h, m) => { const ha = (h % 12 + m / 60) * 30, ma = m * 6; return `<circle r="17" fill="#FFF8E7" stroke="#C9A15A" stroke-width="3"/><path d="M0 0 L${(Math.sin(ha * Math.PI / 180) * 9).toFixed(1)} ${(-Math.cos(ha * Math.PI / 180) * 9).toFixed(1)}" stroke="#101827" stroke-width="3" stroke-linecap="round"/><path d="M0 0 L${(Math.sin(ma * Math.PI / 180) * 13).toFixed(1)} ${(-Math.cos(ma * Math.PI / 180) * 13).toFixed(1)}" stroke="#101827" stroke-width="2" stroke-linecap="round"/>`; };
+RUN.scene2 = async i => {
+  const T = U.sec.scene2, tram = pick([7, 12, 27, 38, 46, 59]), win = 2 + rnd(3), umb = pick(COLORS.slice(0, 4)), time = pick([[3, 15], [7, 45], [9, 30], [10, 10]]), dir = pick([1, -1]);
+  const W = [[30,70],[52,70],[30,96],[52,96],[30,122],[52,122],[214,58],[238,58],[262,58],[214,84],[238,84],[262,84],[214,110],[238,110],[262,110]];
+  const lit = shuffle([...W.keys()]).slice(0, win);
+  const svg = `<svg viewBox="0 0 360 260"><defs><linearGradient id="nt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f1c33"/><stop offset="1" stop-color="#1e3a5f"/></linearGradient></defs>
+  <rect width="360" height="260" fill="url(#nt)"/><circle cx="318" cy="36" r="14" fill="#FFF3C4"/>${[[40,24],[120,40],[180,18],[250,30]].map(([x, y]) => `<circle class="star" cx="${x}" cy="${y}" r="1.6" fill="#fff"/>`).join('')}
+  <rect x="18" y="52" width="66" height="128" fill="#152238"/><rect x="200" y="40" width="96" height="140" fill="#1a2744"/><rect x="104" y="96" width="76" height="84" fill="#1e3354"/>
+  ${W.map(([x, y], k) => `<rect class="w${lit.includes(k) ? ' lit' : ''}" x="${x}" y="${y}" width="16" height="18" rx="2" fill="#2a4060"/>`).join('')}
+  <rect x="0" y="180" width="360" height="80" fill="#0d1520"/><path d="M0 214 H360" stroke="#243044" stroke-width="3" stroke-dasharray="14 10"/>
+  <g transform="translate(330 150)"><rect x="-2" y="0" width="4" height="34" fill="#5e6b7d"/><g transform="translate(0 -6)">${clockSVG(time[0], time[1])}</g></g>
+  <g id="tram"><rect x="-70" y="-30" width="140" height="44" rx="10" fill="#E5484D"/><rect x="-70" y="6" width="140" height="8" fill="#B8323A"/>${[-52, -24, 4, 32].map(x => `<rect x="${x}" y="-22" width="22" height="18" rx="3" fill="#FFE9A8"/>`).join('')}<rect x="-20" y="-46" width="40" height="18" rx="4" fill="#101827"/><text x="0" y="-32" text-anchor="middle" font-family="Inter, Arial" font-weight="800" font-size="14" fill="#FFD66B">${tram}</text><circle cx="-44" cy="16" r="6" fill="#101827"/><circle cx="44" cy="16" r="6" fill="#101827"/></g>
+  <g id="man"><path d="M-22 -4 Q 0 -30 22 -4 Z" fill="${umb.hex}"/><path d="M0 -4 V26" stroke="#101827" stroke-width="2.5"/><circle cx="-4" cy="4" r="6" fill="#F2C29B"/><path d="M-4 10 V30" stroke="#5e6b7d" stroke-width="7" stroke-linecap="round"/><g class="leg"><path d="M-6 30 l-4 14 M-2 30 l4 14" stroke="#5e6b7d" stroke-width="4" stroke-linecap="round"/></g></g>
+  ${[...Array(16)].map((_, k) => `<path class="rain" d="M0 0 l-3 9" stroke="#9FB6FF" stroke-width="1.4" opacity=".6"/>`).join('')}
+  </svg>`;
+  await watchScene(i, svg, sc => {
+    sc.querySelectorAll('.star').forEach((s, k) => s.animate([{opacity:1}, {opacity:.2}, {opacity:1}], {duration:1400 + k * 300, iterations:Infinity}));
+    [...sc.querySelectorAll('.w.lit')].forEach((w, k) => w.animate([{fill:'#2a4060'}, {fill:'#FFD66B'}], {duration:300, delay:1200 + k * 1300, fill:'forwards'}));
+    const tx = dir > 0 ? [-90, 450] : [450, -90];
+    sc.querySelector('#tram').animate([{transform:`translate(${tx[0]}px,196px)`}, {transform:`translate(${tx[1]}px,196px)`}], {duration:5200, delay:1800, fill:'both', easing:'cubic-bezier(.4,0,.6,1)'});
+    sc.querySelector('#man').animate([{transform:'translate(110px,186px)'}, {transform:'translate(250px,186px)'}], {duration:9000, fill:'both', easing:'linear'});
+    sc.querySelector('#man .leg').animate([{transform:'skewX(14deg)'}, {transform:'skewX(-14deg)'}], {duration:380, iterations:Infinity, direction:'alternate'});
+    sc.querySelectorAll('.rain').forEach((r, k) => r.animate([{transform:`translate(${(k * 23) % 360}px,${-20 - (k % 4) * 30}px)`}, {transform:`translate(${(k * 23) % 360 - 30}px,280px)`}], {duration:1100 + (k % 5) * 120, delay:k * 90, iterations:Infinity, easing:'linear'}));
+  }, 9500);
+  const qs = [];
+  const cand = [tram, +String(tram).split('').reverse().join(''), tram + 1, tram - 1, tram + 10, tram - 10, tram + 20].filter(x => x > 0 && x < 100);
+  const tn = shuffle([...new Set(cand)].filter(x => x !== tram).slice(0, 3).concat([tram]));
+  qs.push({q:T.qTram, opts:tn.map(n => ({t:String(n)})), a:tn.indexOf(tram)});
+  const wn = shuffle([win - 1, win, win + 1, win + 2].filter(x => x > 0)); qs.push({q:T.qWin, opts:wn.map(n => ({t:String(n)})), a:wn.indexOf(win)});
+  let o = opts4(umb, COLORS.slice(0, 4), c => ({t:c.name, sw:c.hex})); qs.push(Object.assign({q:T.qUmb}, o));
+  const times = [[3, 15], [7, 45], [9, 30], [10, 10]].map(x => x.join(':'));
+  const tc = time.join(':'); o = opts4(tc, times, x => ({t:x.replace(/:(\d)$/, ':0$1')})); qs.push(Object.assign({q:T.qClock}, o));
+  const ok = await ask(i, qs);
+  S.scene2 = {n:ok, t:qs.length};
+};
+
+/* ---------- result ---------- */
+function result(){
+  const det = ((S.scene1.n + S.scene2.n) / (S.scene1.t + S.scene2.t)) * .6 + S.change.v * .4;
+  const dom = {sequence:S.corsi.v, pattern:S.matrix.v, detail:det, tracking:S.mot.v};
+  const idx = Math.round(Object.values(dom).reduce((a, b) => a + b, 0) / 4 * 100);
+  const best = Object.keys(dom).sort((a, b) => dom[b] - dom[a])[0], weak = Object.keys(dom).sort((a, b) => dom[a] - dom[b])[0];
+  const lvl = U.levels.find(l => idx >= l[0]);
+  const type = idx >= 85 ? U.types.master : idx < 35 ? U.types.low : U.types[best];
+  const r = 64, c = 2 * Math.PI * r;
+  app.innerHTML = `<header class="hd"><div class="hdi"><div class="logo">${LOGO}<span>IQ<b>Brisk</b></span></div></div></header>
+  <section class="res"><div class="rr"><svg width="150" height="150" viewBox="0 0 150 150"><circle cx="75" cy="75" r="${r}" fill="none" stroke="#e6edf8" stroke-width="12"/><circle id="arc" cx="75" cy="75" r="${r}" fill="none" stroke="url(#lg)" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 ${c}" transform="rotate(-90 75 75)"/></svg><div><b id="num">0</b><span>/100</span></div></div>
+  <span class="lvl">${lvl[1]}</span><div class="kick" style="margin-top:10px">${U.yourType}</div><h2 style="margin:0 0 6px">${type[0]}</h2><p style="margin:0;font-weight:600;color:#5e6b7d">${type[1]}</p></section>
+  <div class="card"><h3>${U.profile}</h3>${Object.keys(dom).map(k => `<div class="dom"><div class="t">${U.domains[k]}<span>${Math.round(dom[k] * 100)}%</span></div><div class="trk"><i style="width:${Math.max(3, dom[k] * 100)}%"></i></div></div>`).join('')}</div>
+  <div class="card"><h3>${U.numbers}</h3><div class="stat">${U.stCorsi}<b>${S.corsi.span}</b></div><div class="stat">${U.stMatrix}<b>${S.matrix.span}</b></div><div class="stat">${U.stScenes}<b>${S.scene1.n + S.scene2.n}/${S.scene1.t + S.scene2.t}</b></div><div class="stat">${U.stChange}<b>${S.change.n}/${S.change.t}</b></div><div class="stat">${U.stMot}<b>${Math.round(S.mot.v * 100)}%</b></div></div>
+  <div class="tip"><b>${U.blind}</b><p>${U.tips[weak]}</p></div>
+  <button class="btn ghost" id="again" style="margin-top:6px">${U.again}</button><p class="note">${U.disclaimer}</p>`;
+  app.querySelector('#arc').animate([{strokeDasharray:`0 ${c}`}, {strokeDasharray:`${c * idx / 100} ${c}`}], {duration:1200, fill:'forwards', easing:'cubic-bezier(.3,.7,.3,1)'});
+  const num = app.querySelector('#num'), t0 = performance.now(); const tick = t => { const p = Math.min(1, (t - t0) / 1200); num.textContent = Math.round(idx * (1 - Math.pow(1 - p, 3))); if(p < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick);
+  app.querySelector('#again').onclick = intro;
+  window.__RESULT = {idx, dom, S};
+}
+intro();
+}).catch(showLoadError);
+</script>
+</body>
+</html>

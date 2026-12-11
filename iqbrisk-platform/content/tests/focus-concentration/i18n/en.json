@@ -1,0 +1,158 @@
+{
+  "ui": {
+    "tag": "Focus & concentration · 8 minutes",
+    "title": "How strong is your <em>focus</em>?",
+    "desc": "Fast reactions, a clock that tests your patience, distracting pop-ups and a stream of moving shapes. Five animated challenges show how well you hold attention, and what breaks it.",
+    "parts": "parts",
+    "minutes": "minutes",
+    "skills": "skills",
+    "start": "Start the test",
+    "go": "Start",
+    "partOf": "Part {n} of {t}",
+    "confirm": "Confirm",
+    "rules": [
+      "Find a quiet moment: each part needs your full attention.",
+      "Each part starts with a short demo of what to do.",
+      "Some parts are fast. React as quickly and accurately as you can.",
+      "Everything pauses if you leave the app, and that moment is not counted."
+    ],
+    "disclaimer": "Your results are a training measure based on classic attention tasks such as go/no-go, the vigilance clock, the flanker task, visual search and counting under distraction. They are not a clinical or diagnostic assessment.",
+    "sec": {
+      "gonogo": {
+        "name": "Impulse control",
+        "title": "Tap, but not red",
+        "chip": "Tap all bubbles except red",
+        "hint": "Tap anywhere in the box",
+        "instr": "Bubbles will pop up quickly. Tap for every bubble, but hold back when a red one appears. Speed and self-control both count."
+      },
+      "clock": {
+        "name": "Vigilance",
+        "title": "Watch the dot",
+        "chip": "Catch double jumps",
+        "btn": "Double jump!",
+        "instr": "A dot moves around the circle one step at a time. Sometimes it jumps two steps at once. Tap the button every time you see a double jump. It takes about a minute."
+      },
+      "flanker": {
+        "name": "Distraction resistance",
+        "title": "Follow the middle arrow",
+        "chip": "Middle arrow only",
+        "instr": "A row of arrows appears. Tap the direction of the middle arrow only. Ignore the arrows around it, and ignore any pop-ups that try to grab your attention."
+      },
+      "search": {
+        "name": "Search speed",
+        "title": "Find the odd ring",
+        "chip": "Find the odd one",
+        "instr": "Many rings open the same way. One is turned differently. Find it and tap it as fast as you can. The screen gets busier each time."
+      },
+      "stream": {
+        "name": "Sustained counting",
+        "title": "Count the green diamonds",
+        "chip": "Count green diamonds",
+        "q": "How many green diamonds did you see?",
+        "instr": "Shapes will fall for 20 seconds. Count only the green diamonds. Green circles and other diamonds do not count."
+      }
+    },
+    "tapHere": "Tap area",
+    "ms": " ms",
+    "done": "Done!",
+    "left": "Left",
+    "right": "Right",
+    "sec_s": " s",
+    "foundIn": "Found in {s} s",
+    "timeUp": "Time is up",
+    "wrong": "Not that one",
+    "notes": [
+      "New message",
+      "Reminder",
+      "Sale ends today!",
+      "Mia sent a photo"
+    ],
+    "noteTxt": [
+      "Hey, are you free later?",
+      "Meeting in 5 minutes",
+      "Tap to see the deal",
+      "👀 You have to see this"
+    ],
+    "levels": [
+      [
+        88,
+        "Laser sharp"
+      ],
+      [
+        72,
+        "Strong"
+      ],
+      [
+        55,
+        "Steady"
+      ],
+      [
+        38,
+        "Wandering"
+      ],
+      [
+        0,
+        "Scattered"
+      ]
+    ],
+    "types": {
+      "master": [
+        "Laser Focus",
+        "Fast, accurate and hard to distract. You hold your attention for long periods and switch it on exactly when needed."
+      ],
+      "low": [
+        "Free-Roaming Mind",
+        "Your attention moves quickly from one thing to another. That helps creativity, but focused work needs a few simple habits to protect it."
+      ],
+      "control": [
+        "Steady Hand",
+        "Your self-control is your strength: you rarely react before you think, even under time pressure."
+      ],
+      "vigilance": [
+        "Watchkeeper",
+        "You stay alert for long stretches and notice rare signals that others miss."
+      ],
+      "distraction": [
+        "Noise Blocker",
+        "Pop-ups and clutter barely touch you. You lock onto what matters and ignore the rest."
+      ],
+      "speed": [
+        "Quick Scanner",
+        "You find what you are looking for fast and react quickly, even on a busy screen."
+      ]
+    },
+    "yourType": "Your focus type",
+    "profile": "Your profile",
+    "domains": {
+      "control": "Impulse control",
+      "vigilance": "Sustained attention",
+      "distraction": "Distraction resistance",
+      "speed": "Speed & search"
+    },
+    "curveH": "Your focus over time",
+    "curveL": [
+      "First half",
+      "Second half"
+    ],
+    "curveDrop": "Your attention dropped in the second half of the vigilance task. Short breaks every 25 to 45 minutes can help you keep it up.",
+    "curveRise": "You got sharper as the task went on: you need a short warm-up to reach full focus.",
+    "curveFlat": "Your attention stayed steady from start to finish.",
+    "numbers": "Your numbers",
+    "stRT": "Average reaction time",
+    "stFalse": "Taps on red bubbles",
+    "stMissed": "Missed bubbles",
+    "stClock": "Double jumps caught",
+    "stCost": "Slowdown from distractions",
+    "stSearch": "Average search time",
+    "stCount": "Your count / real count",
+    "blind": "Your blind spot",
+    "tips": {
+      "control": "when you feel the urge to react, take a half-second pause. Speed is useless if it is the wrong action.",
+      "vigilance": "for long, monotonous tasks, set a timer for short breaks and change posture or task every half hour.",
+      "distraction": "turn off notifications during focused work and keep only one window open. Every pop-up costs you more than a second.",
+      "speed": "scan in a fixed pattern, row by row, instead of looking around randomly. It makes search faster and more reliable."
+    },
+    "again": "Take the test again"
+  },
+  "minutes": 8
+}

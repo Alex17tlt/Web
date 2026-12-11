@@ -1,0 +1,158 @@
+{
+  "ui": {
+    "tag": "Fokus & koncentration · 8 minuter",
+    "title": "Hur stark är ditt <em>fokus</em>?",
+    "desc": "Snabba reaktioner, en klocka som testar ditt tålamod, distraherande popup-fönster och en ström av rörliga former. Fem animerade utmaningar visar hur väl du behåller uppmärksamheten – och vad som bryter den.",
+    "parts": "delar",
+    "minutes": "minuter",
+    "skills": "färdigheter",
+    "start": "Starta testet",
+    "go": "Starta",
+    "partOf": "Del {n} av {t}",
+    "confirm": "Bekräfta",
+    "rules": [
+      "Hitta ett lugnt ögonblick: varje del kräver din fulla uppmärksamhet.",
+      "Varje del börjar med en kort demo av vad du ska göra.",
+      "Vissa delar går snabbt. Reagera så snabbt och träffsäkert du kan.",
+      "Allt pausas om du lämnar appen, och det ögonblicket räknas inte."
+    ],
+    "disclaimer": "Dina resultat är ett träningsmått baserat på klassiska uppmärksamhetsuppgifter som go/no-go, vaksamhetsklockan, flanker-uppgiften, visuell sökning och räkning under distraktion. De är inte en klinisk eller diagnostisk bedömning.",
+    "sec": {
+      "gonogo": {
+        "name": "Impulskontroll",
+        "title": "Tryck, men inte på rött",
+        "chip": "Tryck på alla bubblor utom röda",
+        "hint": "Tryck var som helst i rutan",
+        "instr": "Bubblor dyker upp i snabb takt. Tryck för varje bubbla, men håll igen när en röd visas. Både fart och självkontroll räknas."
+      },
+      "clock": {
+        "name": "Vaksamhet",
+        "title": "Följ punkten",
+        "chip": "Fånga dubbelhopp",
+        "btn": "Dubbelhopp!",
+        "instr": "En punkt rör sig runt i cirkeln ett steg i taget. Ibland hoppar den två steg på en gång. Tryck på knappen varje gång du ser ett dubbelhopp. Det tar ungefär en minut."
+      },
+      "flanker": {
+        "name": "Distraktionsmotstånd",
+        "title": "Följ mittenpilen",
+        "chip": "Bara mittenpilen",
+        "instr": "En rad med pilar visas. Tryck bara på mittenpilens riktning. Ignorera pilarna runt omkring, och ignorera popup-fönster som försöker fånga din uppmärksamhet."
+      },
+      "search": {
+        "name": "Sökhastighet",
+        "title": "Hitta den avvikande ringen",
+        "chip": "Hitta den som skiljer sig",
+        "instr": "Många ringar öppnas på samma sätt. En är vriden annorlunda. Hitta den och tryck på den så snabbt du kan. Skärmen blir rörigare för varje omgång."
+      },
+      "stream": {
+        "name": "Uthålligt räknande",
+        "title": "Räkna de gröna diamanterna",
+        "chip": "Räkna gröna diamanter",
+        "q": "Hur många gröna diamanter såg du?",
+        "instr": "Former faller i 20 sekunder. Räkna bara de gröna diamanterna. Gröna cirklar och andra diamanter räknas inte."
+      }
+    },
+    "tapHere": "Tryckyta",
+    "ms": " ms",
+    "done": "Klart!",
+    "left": "Vänster",
+    "right": "Höger",
+    "sec_s": " s",
+    "foundIn": "Hittad på {s} s",
+    "timeUp": "Tiden är ute",
+    "wrong": "Inte den där",
+    "notes": [
+      "Nytt meddelande",
+      "Påminnelse",
+      "Rean slutar idag!",
+      "Mia har skickat en bild"
+    ],
+    "noteTxt": [
+      "Hej, har du tid senare?",
+      "Möte om 5 minuter",
+      "Tryck för att se erbjudandet",
+      "👀 Du måste se det här"
+    ],
+    "levels": [
+      [
+        88,
+        "Laserskarp"
+      ],
+      [
+        72,
+        "Stark"
+      ],
+      [
+        55,
+        "Stabil"
+      ],
+      [
+        38,
+        "Svävande"
+      ],
+      [
+        0,
+        "Splittrad"
+      ]
+    ],
+    "types": {
+      "master": [
+        "Laserfokus",
+        "Snabb, träffsäker och svår att störa. Du behåller fokus länge i taget och aktiverar det precis när det behövs."
+      ],
+      "low": [
+        "Svävande sinne",
+        "Din uppmärksamhet hoppar snabbt från en sak till en annan. Det gynnar kreativiteten, men fokuserat arbete kräver några enkla vanor för att skydda den."
+      ],
+      "control": [
+        "Stadig hand",
+        "Självkontrollen är din styrka: du reagerar sällan innan du tänkt, även under tidspress."
+      ],
+      "vigilance": [
+        "Väktaren",
+        "Du förblir uppmärksam länge i taget och upptäcker sällsynta signaler som andra missar."
+      ],
+      "distraction": [
+        "Brusblockerare",
+        "Popups och oreda berör dig knappt. Du låser blicken på det som spelar roll och ignorerar resten."
+      ],
+      "speed": [
+        "Snabbskannare",
+        "Du hittar snabbt det du letar efter och reagerar snabbt, även när skärmen är stökig."
+      ]
+    },
+    "yourType": "Din fokustyp",
+    "profile": "Din profil",
+    "domains": {
+      "control": "Impulskontroll",
+      "vigilance": "Uthållig uppmärksamhet",
+      "distraction": "Störningsresistens",
+      "speed": "Hastighet & sökning"
+    },
+    "curveH": "Ditt fokus över tid",
+    "curveL": [
+      "Första halvan",
+      "Andra halvan"
+    ],
+    "curveDrop": "Din uppmärksamhet sjönk i den andra halvan av vigilansuppgiften. Korta pauser med 25 till 45 minuters mellanrum kan hjälpa dig att hålla den uppe.",
+    "curveRise": "Du blev skarpare ju längre uppgiften pågick: du behöver en kort uppvärmning för att nå fullt fokus.",
+    "curveFlat": "Din uppmärksamhet var stabil från början till slut.",
+    "numbers": "Dina siffror",
+    "stRT": "Genomsnittlig reaktionstid",
+    "stFalse": "Tryck på röda bubblor",
+    "stMissed": "Missade bubblor",
+    "stClock": "Fångade dubbelhopp",
+    "stCost": "Nedsaktning vid distraktioner",
+    "stSearch": "Genomsnittlig söktid",
+    "stCount": "Din räkning / verklig räkning",
+    "blind": "Din blinda fläck",
+    "tips": {
+      "control": "när du känner impulsen att reagera, ta en paus på en halv sekund. Att vara snabb är värdelöst om det är fel handling.",
+      "vigilance": "vid långa, enformiga uppgifter, sätt en timer för korta pauser och byt kroppsställning eller uppgift varje halvtimme.",
+      "distraction": "stäng av notiser under fokuserat arbete och ha bara ett fönster öppet. Varje popup kostar dig mer än en sekund.",
+      "speed": "sök i ett fast mönster, rad för rad, i stället för att titta slumpmässigt omkring. Det gör sökningen snabbare och mer tillförlitlig."
+    },
+    "again": "Gör testet igen"
+  },
+  "minutes": 8
+}

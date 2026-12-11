@@ -112,6 +112,10 @@
     "sharpMind": {
       "name": "Scharfer Verstand: Grundlagen",
       "description": "Sechs Lektionen mit praktischen Übungen zu Gedächtnis, Logik und Fokus."
+    },
+    "independentMind": {
+      "name": "Unabhängiger Geist",
+      "description": "Fünfzehn Lektionen zu Gruppendruck, Autorität und Rollen. Erfahre, wie du handelst, und erhalte dein Unabhängigkeitsprofil."
     }
   },
   "tests": {
@@ -134,7 +138,27 @@
     "memoryCapacity": {
       "name": "Arbeitsgedächtnis-Test",
       "description": "Dreizehn progressive Aufgaben zu aktiver Merkfähigkeit, Positionswechseln und mentaler Informationsverarbeitung."
+    },
+    "verbalIntelligence": {
+      "name": "Test zur verbalen Intelligenz",
+      "description": "Zwanzig Aufgaben zu Wortschatz, Analogien, kniffligen Sätzen und kurzen Texten. Ein Profil deiner stärksten verbalen Fähigkeit."
+    },
+    "visualMemory": {
+      "name": "Test zum visuellen Gedächtnis",
+      "description": "Sechs Herausforderungen mit Szenen, aufblitzenden Mustern, bewegten Objekten und versteckten Veränderungen."
+    },
+    "focusConcentration": {
+      "name": "Test zu Fokus und Konzentration",
+      "description": "Fünf Herausforderungen zu Reaktion, Geduld, Ablenkung und Zählen, während sich Formen bewegen."
+    },
+    "emotionalIntelligence": {
+      "name": "Test zur emotionalen Intelligenz",
+      "description": "Fünf Herausforderungen zu flüchtigen Gesichtern, echten und höflichen Lächeln, Nachrichtentönen und Alltagssituationen."
     }
   },
-  "legal": { "terms": "Nutzungsbedingungen", "privacy": "Datenschutzerklärung", "refund": "Erstattungsrichtlinie" }
+  "legal": {
+    "terms": "Nutzungsbedingungen",
+    "privacy": "Datenschutzerklärung",
+    "refund": "Erstattungsrichtlinie"
+  }
 }

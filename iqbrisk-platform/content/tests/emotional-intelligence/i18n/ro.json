@@ -1,0 +1,330 @@
+{
+  "ui": {
+    "tag": "Inteligență emoțională · 10 minute",
+    "title": "Cât de bine <em>citești emoțiile</em>?",
+    "desc": "Fețe animate care afișează o emoție pentru o fracțiune de secundă, zâmbete care s-ar putea să nu fie reale, mesaje cu un ton ascuns și situații cotidiene. Vezi cât de precis citești oamenii.",
+    "parts": "părți",
+    "minutes": "minute",
+    "skills": "abilități",
+    "start": "Începe testul",
+    "go": "Start",
+    "partOf": "Partea {n} din {t}",
+    "ms": "ms",
+    "rules": [
+      "Urmărește fețele cu atenție: unele emoții durează mai puțin de jumătate de secundă.",
+      "Mergi pe prima impresie.",
+      "Răspunsurile reflectă ceea ce majoritatea oamenilor ar simți sau ar considera util.",
+      "Totul se întrerupe dacă părăsești aplicația."
+    ],
+    "disclaimer": "Rezultatele tale reprezintă o măsură de antrenament inspirată din cercetările privind recunoașterea emoțiilor, micro-expresiile și înțelegerea emoțională. Fețele sunt ilustrații animate, nu fotografii. Aceasta nu este o evaluare clinică sau standardizată.",
+    "sec": {
+      "micro": {
+        "name": "Micro-expresii",
+        "title": "Prinde sclipirea",
+        "instr": "O față calmă va afișa o emoție pentru o fracțiune de secundă, apoi va reveni la starea neutră. Alege ce ai văzut. Sclipirile devin tot mai scurte."
+      },
+      "subtle": {
+        "name": "Semnale subtile",
+        "title": "Real sau politicos?",
+        "instr": "Unele zâmbete sunt autentice, altele sunt doar politicoase. Unele sentimente se arată doar puțin. Privește ochii, nu doar gura."
+      },
+      "text": {
+        "name": "Tonul în mesaje",
+        "title": "Citește printre rânduri",
+        "instr": "Mesaje scurte de la prieteni și colegi. Dă-ți seama ce simte cu adevărat expeditorul, nu doar ce spun cuvintele."
+      },
+      "situ": {
+        "name": "Oameni și situații",
+        "title": "Ce simt ei?",
+        "instr": "Povestiri scurte din viața de zi cu zi. Decide ce simte persoana și care este cel mai bun mod de a răspunde."
+      },
+      "words": {
+        "name": "Vocabular emoțional",
+        "title": "Numește-le precis",
+        "instr": "Alege cel mai precis cuvânt pentru un sentiment și ordonează sentimentele după intensitate."
+      }
+    },
+    "watchFace": "Urmărește fața",
+    "whatSaw": "Ce ai văzut?",
+    "emos": {
+      "happy": "Fericit",
+      "sad": "Trist",
+      "angry": "Furios",
+      "afraid": "Speriat",
+      "surprised": "Surprins",
+      "disgusted": "Dezgustat"
+    },
+    "subtle": {
+      "happy": "Mulțumit",
+      "sad": "Puțin abătut",
+      "angry": "Iritat",
+      "afraid": "Neliniștit",
+      "disgusted": "Respins"
+    },
+    "smileQ": "Care zâmbet este autentic?",
+    "leftF": "Stânga",
+    "rightF": "Corect",
+    "subQ": "Ce simte cel mai probabil această persoană?",
+    "textQ": "Ce simte cel mai probabil expeditorul?",
+    "orderHint": "Apasă în ordine: 1 = cea mai ușoară",
+    "levels": [
+      [
+        88,
+        "Excepțional"
+      ],
+      [
+        72,
+        "Ridicat"
+      ],
+      [
+        55,
+        "Bun"
+      ],
+      [
+        38,
+        "În dezvoltare"
+      ],
+      [
+        0,
+        "Emergent"
+      ]
+    ],
+    "types": {
+      "master": [
+        "Expert în emoții",
+        "Citești fețe, mesaje și situații cu o precizie rară și știi ce să spui când contează."
+      ],
+      "low": [
+        "Logica pe primul loc",
+        "Te concentrezi mai mult pe fapte decât pe sentimente. Câteva obiceiuri pentru a observa emoțiile îți vor îmbunătăți și mai mult conversațiile și deciziile."
+      ],
+      "faces": [
+        "Cititor de fețe",
+        "Surprinzi expresii trecătoare și faci diferența dintre un zâmbet real și unul politicos."
+      ],
+      "text": [
+        "Detectiv de ton",
+        "Auzi sentimentul din spatele mesajelor scurte, chiar și atunci când cuvintele spun altceva."
+      ],
+      "situ": [
+        "Cititor de oameni",
+        "Înțelegi ce simt ceilalți în situații reale și răspunzi într-un mod util."
+      ],
+      "words": [
+        "Maestru al cuvintelor emoționale",
+        "Denumești sentimentele cu precizie, ceea ce te ajută să le înțelegi și să le gestionezi."
+      ]
+    },
+    "yourType": "Tipul tău de inteligență emoțională",
+    "profile": "Profilul tău",
+    "domains": {
+      "faces": "Citirea fețelor",
+      "text": "Tonul în mesaje",
+      "situ": "Înțelegerea situațiilor",
+      "words": "Vocabular emoțional"
+    },
+    "numbers": "Cifrele tale",
+    "stMicro": "Micro-expresii surprinse",
+    "stFast": "Cea mai scurtă sclipire surprinsă",
+    "stSmile": "Zâmbete autentice identificate",
+    "stText": "Tonuri ale mesajelor citite corect",
+    "stSitu": "Situații citite corect",
+    "blind": "Punctul tău slab",
+    "tips": {
+      "faces": "în conversații, privește ochii și sprâncenele, nu doar gura: ele arată sentimente pe care oamenii încearcă să le ascundă.",
+      "text": "înainte de a răspunde la un mesaj scurt, întreabă-te ce ar simți expeditorul în situația lui. Scurt și plat înseamnă adesea supărare.",
+      "situ": "când cineva îți împărtășește o problemă, începe cu empatie („sună dificil”) înainte de a oferi sfaturi sau comparații.",
+      "words": "încearcă să-ți denumești sentimentele mai precis: „iritat” și „dezamăgit” necesită acțiuni diferite."
+    },
+    "again": "Reia testul"
+  },
+  "content": {
+    "text": [
+      {
+        "ctx": "Ai întrebat o prietenă dacă i-a plăcut cadoul tău de ziua ei.",
+        "who": "Emma",
+        "msg": "Oh. Mersi.",
+        "opts": [
+          "Încântată",
+          "Dezamăgită",
+          "Speriată",
+          "Surprins și fericit"
+        ],
+        "a": 1
+      },
+      {
+        "ctx": "Colegul tău îți răspunde după ce ai ratat termenul limită pentru a doua oară.",
+        "who": "Daniel",
+        "msg": "Grozav. Pur și simplu grozav. 🙃",
+        "opts": [
+          "Mulțumit",
+          "Confuz",
+          "Frustrat",
+          "Ușurat"
+        ],
+        "a": 2
+      },
+      {
+        "ctx": "O prietenă a avut ieri interviul final pentru un job.",
+        "who": "Sofia",
+        "msg": "Nu-mi vine să cred că am luat jobul!!! 😭😭",
+        "opts": [
+          "Devastat",
+          "Extaziat",
+          "Nervos",
+          "Furios"
+        ],
+        "a": 1
+      },
+      {
+        "ctx": "Ți-ai anulat planurile de cină cu partenerul în ultimul moment.",
+        "who": "Alex",
+        "msg": "E în regulă. Fă ce vrei.",
+        "opts": [
+          "Sincer în regulă",
+          "Entuziasmat",
+          "Rănit și supărat",
+          "Plictisit"
+        ],
+        "a": 2
+      },
+      {
+        "ctx": "Colegul tău de echipă, cu o oră înainte de o prezentare importantă pentru un client.",
+        "who": "Ryan",
+        "msg": "Dacă o urăsc? Tot verific slide-urile din nou și din nou…",
+        "opts": [
+          "Încrezător",
+          "Anxios",
+          "Furios",
+          "Indiferent"
+        ],
+        "a": 1
+      }
+    ],
+    "situ": [
+      {
+        "icon": "📊",
+        "lines": [
+          "Alex a petrecut două săptămâni pregătind o prezentare.",
+          "Cu zece minute înainte de ședință, aceasta este anulată.",
+          "Managerul său spune: „Nu-ți face griji, nu e mare lucru.”"
+        ],
+        "q": "Ce simte cel mai probabil Alex?",
+        "opts": [
+          "Ușurat că nu mai trebuie să prezinte",
+          "Dezamăgit și frustrat",
+          "Vinovat pentru anulare",
+          "Mândru de munca lui"
+        ],
+        "a": 1
+      },
+      {
+        "icon": "✈️",
+        "lines": [
+          "Cea mai bună prietenă a Miei se mută în altă țară.",
+          "La petrecerea de rămas-bun, Mia râde și glumește toată seara.",
+          "În drum spre casă, ea este foarte tăcută."
+        ],
+        "q": "Ce simte cel mai probabil Mia?",
+        "opts": [
+          "Doar fericită: a fost o petrecere grozavă",
+          "Fericită pentru prietena ei, dar tristă că o pierde din preajmă",
+          "Furioasă pe prietena ei pentru că pleacă",
+          "Nimic special: vor păstra legătura"
+        ],
+        "a": 1
+      },
+      {
+        "icon": "🏆",
+        "lines": [
+          "Șeful lui Sam îl laudă în fața întregii echipe pentru un proiect.",
+          "Cea mai mare parte a muncii a fost făcută de fapt de Lena, care stă lângă el.",
+          "Lena nu spune nimic și se uită la laptopul ei."
+        ],
+        "q": "Cum se simte cel mai probabil Lena?",
+        "opts": [
+          "Rănită și ignorată",
+          "Mândră de Sam",
+          "Ușurată că nimeni nu a observat-o",
+          "Plictisită de ședință"
+        ],
+        "a": 0
+      },
+      {
+        "icon": "🐶",
+        "lines": [
+          "Un prieten te sună, supărat.",
+          "Câinele lui este foarte bolnav, iar veterinarul nu este sigur că își va reveni."
+        ],
+        "q": "Care este cel mai util prim lucru pe care să-l spui?",
+        "opts": [
+          "„Nu-ți face griji, sunt sigur că totul va fi bine!”",
+          "„Îmi pare atât de rău. Sună foarte greu. Cum te descurci?”",
+          "„Măcar l-ai avut alături mulți ani.”",
+          "„Și câinele meu a fost bolnav odată și a fost chiar mai rău.”"
+        ],
+        "a": 1
+      },
+      {
+        "icon": "✉️",
+        "lines": [
+          "Târziu în noapte, primești un e-mail nepoliticos și nedrept de la un client.",
+          "Simți cum îți ia fața foc. Ești furios."
+        ],
+        "q": "Care este cel mai inteligent lucru de făcut?",
+        "opts": [
+          "Răspunde imediat și spune-le exact ce gândești",
+          "Trimite-l echipei tale cu un comentariu furios",
+          "Scrie o ciornă, dormi peste noapte și răspunde calm dimineața",
+          "Ignoră clientul complet timp de o săptămână"
+        ],
+        "a": 2
+      }
+    ],
+    "words": [
+      {
+        "type": "order",
+        "q": "Ordonează aceste sentimente, de la cel mai ușor la cel mai intens.",
+        "items": [
+          "Iritat",
+          "Supărat",
+          "Furios"
+        ]
+      },
+      {
+        "type": "pick",
+        "ctx": "Privind fotografii vechi din copilărie, simți o dorință caldă, ușor tristă, pentru acele zile.",
+        "q": "Ce cuvânt se potrivește cel mai bine acestui sentiment?",
+        "opts": [
+          "Invidios",
+          "Nostalgic",
+          "Rușinat",
+          "Indiferent"
+        ],
+        "a": 1
+      },
+      {
+        "type": "order",
+        "q": "Ordonează aceste sentimente, de la cel mai ușor la cel mai intens.",
+        "items": [
+          "Mulțumit",
+          "Fericit",
+          "Extaziat"
+        ]
+      },
+      {
+        "type": "pick",
+        "ctx": "Cu o zi înainte de un test medical, continui să te îngrijorezi că s-ar putea descoperi ceva rău.",
+        "q": "Ce cuvânt se potrivește cel mai bine acestui sentiment?",
+        "opts": [
+          "Euforic",
+          "Resentimentar",
+          "Neliniștit",
+          "Jenat"
+        ],
+        "a": 2
+      }
+    ]
+  },
+  "minutes": 10
+}

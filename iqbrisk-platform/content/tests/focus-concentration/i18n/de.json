@@ -1,0 +1,158 @@
+{
+  "ui": {
+    "tag": "Fokus & Konzentration · 8 Minuten",
+    "title": "Wie stark ist dein <em>Fokus</em>?",
+    "desc": "Schnelle Reaktionen, eine Uhr, die deine Geduld auf die Probe stellt, ablenkende Pop-ups und ein Strom sich bewegender Formen. Fünf animierte Herausforderungen zeigen, wie gut du deine Aufmerksamkeit hältst und was sie unterbricht.",
+    "parts": "Teile",
+    "minutes": "Minuten",
+    "skills": "Fähigkeiten",
+    "start": "Test starten",
+    "go": "Start",
+    "partOf": "Teil {n} von {t}",
+    "confirm": "Bestätigen",
+    "rules": [
+      "Such dir einen ruhigen Moment: Jeder Teil erfordert deine volle Aufmerksamkeit.",
+      "Jeder Teil beginnt mit einer kurzen Demo, was zu tun ist.",
+      "Einige Teile sind schnell. Reagiere so schnell und genau wie möglich.",
+      "Alles pausiert, wenn du die App verlässt, und dieser Moment wird nicht gezählt."
+    ],
+    "disclaimer": "Deine Ergebnisse sind ein Trainingsmaß, das auf klassischen Aufmerksamkeitsaufgaben wie Go/No-Go, der Vigilanz-Uhr, dem Flanker-Task, visueller Suche und Zählen unter Ablenkung basiert. Sie sind keine klinische oder diagnostische Bewertung.",
+    "sec": {
+      "gonogo": {
+        "name": "Impulskontrolle",
+        "title": "Tippen, aber nicht bei Rot",
+        "chip": "Tippe auf alle Blasen außer den roten",
+        "hint": "Tippe irgendwo in das Feld",
+        "instr": "Blasen erscheinen schnell. Tippe auf jede Blase, aber halte inne, wenn eine rote erscheint. Geschwindigkeit und Selbstbeherrschung zählen beide."
+      },
+      "clock": {
+        "name": "Vigilanz",
+        "title": "Beobachte den Punkt",
+        "chip": "Fange Doppelsprünge",
+        "btn": "Doppelsprung!",
+        "instr": "Ein Punkt bewegt sich schrittweise um den Kreis. Manchmal springt er zwei Schritte auf einmal. Tippe jedes Mal auf den Button, wenn du einen Doppelsprung siehst. Es dauert etwa eine Minute."
+      },
+      "flanker": {
+        "name": "Ablenkungsresistenz",
+        "title": "Folge dem mittleren Pfeil",
+        "chip": "Nur mittlerer Pfeil",
+        "instr": "Eine Reihe von Pfeilen erscheint. Tippe nur auf die Richtung des mittleren Pfeils. Ignoriere die Pfeile drumherum und ignoriere alle Pop-ups, die versuchen, deine Aufmerksamkeit zu erregen."
+      },
+      "search": {
+        "name": "Suchgeschwindigkeit",
+        "title": "Finde den abweichenden Ring",
+        "chip": "Finde den abweichenden",
+        "instr": "Viele Ringe sind gleich geöffnet. Einer ist anders gedreht. Finde ihn und tippe so schnell du kannst darauf. Der Bildschirm wird jedes Mal voller."
+      },
+      "stream": {
+        "name": "Anhaltendes Zählen",
+        "title": "Zähle die grünen Diamanten",
+        "chip": "Grüne Diamanten zählen",
+        "q": "Wie viele grüne Diamanten hast du gesehen?",
+        "instr": "Formen fallen für 20 Sekunden. Zähle nur die grünen Diamanten. Grüne Kreise und andere Diamanten zählen nicht."
+      }
+    },
+    "tapHere": "Tippbereich",
+    "ms": " ms",
+    "done": "Fertig!",
+    "left": "Links",
+    "right": "Rechts",
+    "sec_s": " s",
+    "foundIn": "Gefunden in {s} s",
+    "timeUp": "Die Zeit ist abgelaufen",
+    "wrong": "Nicht das",
+    "notes": [
+      "Neue Nachricht",
+      "Erinnerung",
+      "Angebot endet heute!",
+      "Mia hat ein Foto gesendet"
+    ],
+    "noteTxt": [
+      "Hey, hast du später Zeit?",
+      "Meeting in 5 Minuten",
+      "Tippen für das Angebot",
+      "👀 Das musst du sehen"
+    ],
+    "levels": [
+      [
+        88,
+        "Messerscharf"
+      ],
+      [
+        72,
+        "Stark"
+      ],
+      [
+        55,
+        "Beständig"
+      ],
+      [
+        38,
+        "Schweifend"
+      ],
+      [
+        0,
+        "Zerstreut"
+      ]
+    ],
+    "types": {
+      "master": [
+        "Laser-Fokus",
+        "Schnell, präzise und kaum abzulenken. Du hältst deine Aufmerksamkeit über lange Zeiträume und aktivierst sie genau dann, wenn du sie brauchst."
+      ],
+      "low": [
+        "Freigeist",
+        "Deine Aufmerksamkeit springt schnell von einer Sache zur nächsten. Das fördert die Kreativität, aber fokussiertes Arbeiten erfordert ein paar einfache Gewohnheiten."
+      ],
+      "control": [
+        "Ruhige Hand",
+        "Deine Selbstbeherrschung ist deine Stärke: Du reagierst selten, bevor du nachdenkst, selbst unter Zeitdruck."
+      ],
+      "vigilance": [
+        "Wachposten",
+        "Du bleibst über lange Zeit aufmerksam und bemerkst seltene Signale, die anderen entgehen."
+      ],
+      "distraction": [
+        "Störungsfilter",
+        "Pop-ups und Ablenkungen berühren dich kaum. Du konzentrierst dich auf das Wesentliche und ignorierst den Rest."
+      ],
+      "speed": [
+        "Schnell-Scanner",
+        "Du findest, wonach du suchst, und reagierst schnell, selbst auf einem überfüllten Bildschirm."
+      ]
+    },
+    "yourType": "Dein Fokus-Typ",
+    "profile": "Dein Profil",
+    "domains": {
+      "control": "Impulskontrolle",
+      "vigilance": "Daueraufmerksamkeit",
+      "distraction": "Ablenkungsresistenz",
+      "speed": "Tempo & Suche"
+    },
+    "curveH": "Dein Fokus im Zeitverlauf",
+    "curveL": [
+      "Erste Hälfte",
+      "Zweite Hälfte"
+    ],
+    "curveDrop": "Deine Aufmerksamkeit ließ in der zweiten Hälfte der Aufgabe nach. Kurze Pausen alle 25 bis 45 Minuten können helfen, sie aufrechtzuerhalten.",
+    "curveRise": "Du wurdest im Verlauf der Aufgabe schärfer: Du brauchst eine kurze Aufwärmphase, um den vollen Fokus zu erreichen.",
+    "curveFlat": "Deine Aufmerksamkeit blieb von Anfang bis Ende konstant.",
+    "numbers": "Deine Zahlen",
+    "stRT": "Durchschn. Reaktionszeit",
+    "stFalse": "Tipps auf rote Blasen",
+    "stMissed": "Verpasste Blasen",
+    "stClock": "Doppelsprünge erwischt",
+    "stCost": "Verlangsamung durch Ablenkung",
+    "stSearch": "Durchschnittliche Suchzeit",
+    "stCount": "Deine Anzahl / tatsächliche Anzahl",
+    "blind": "Dein blinder Fleck",
+    "tips": {
+      "control": "Wenn du den Drang verspürst zu reagieren, mache eine halbe Sekunde Pause. Geschwindigkeit nützt nichts, wenn die Handlung falsch ist.",
+      "vigilance": "Stelle bei langen, monotonen Aufgaben einen Timer für kurze Pausen und wechsle alle halbe Stunde deine Haltung oder Aufgabe.",
+      "distraction": "Schalte Benachrichtigungen während der Arbeit aus und lasse nur ein Fenster geöffnet. Jedes Pop-up kostet dich mehr als eine Sekunde.",
+      "speed": "Scanne in einem festen Muster, Zeile für Zeile, anstatt wahllos umherzuschauen. Das macht die Suche schneller und zuverlässiger."
+    },
+    "again": "Test wiederholen"
+  },
+  "minutes": 8
+}

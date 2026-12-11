@@ -1,0 +1,330 @@
+{
+  "ui": {
+    "tag": "Inteligencja emocjonalna · 10 minut",
+    "title": "Jak dobrze <em>odczytujesz emocje</em>?",
+    "desc": "Animowane twarze, które na ułamek sekundy wyrażają uczucie, uśmiechy, które mogą nie być szczere, wiadomości z ukrytym podtekstem i codzienne sytuacje. Sprawdź, jak trafnie oceniasz ludzi.",
+    "parts": "części",
+    "minutes": "minuty",
+    "skills": "umiejętności",
+    "start": "Rozpocznij test",
+    "go": "Start",
+    "partOf": "Część {n} z {t}",
+    "ms": "ms",
+    "rules": [
+      "Obserwuj uważnie twarze: niektóre emocje trwają krócej niż pół sekundy.",
+      "Kieruj się pierwszym wrażeniem.",
+      "Odpowiedzi odzwierciedlają to, co większość ludzi czuje lub uważa za pomocne.",
+      "Jeśli opuścisz aplikację, wszystko zostanie wstrzymane."
+    ],
+    "disclaimer": "Twoje wyniki to miara treningowa inspirowana badaniami nad rozpoznawaniem emocji, mikroekspresjami i rozumieniem emocjonalnym. Twarze są animowanymi ilustracjami, nie zdjęciami. To nie jest ocena kliniczna ani standaryzowana.",
+    "sec": {
+      "micro": {
+        "name": "Mikroekspresje",
+        "title": "Wychwyć błysk",
+        "instr": "Spokojna twarz pokaże emocję tylko na ułamek sekundy, a potem wróci do neutralnego wyrazu. Wybierz to, co udało Ci się dostrzec. Błyski stają się coraz krótsze."
+      },
+      "subtle": {
+        "name": "Subtelne sygnały",
+        "title": "Szczery czy uprzejmy?",
+        "instr": "Niektóre uśmiechy są szczere, inne tylko uprzejme. Niektóre uczucia są ledwo widoczne. Patrz na oczy, nie tylko na usta."
+      },
+      "text": {
+        "name": "Ton w wiadomościach",
+        "title": "Czytaj między wierszami",
+        "instr": "Krótkie wiadomości od znajomych i współpracowników. Zrozum, co nadawca naprawdę czuje, a nie tylko to, co mówią słowa."
+      },
+      "situ": {
+        "name": "Ludzie i sytuacje",
+        "title": "Co czują?",
+        "instr": "Krótkie historie z życia codziennego. Zdecyduj, co czuje dana osoba i jak najlepiej zareagować."
+      },
+      "words": {
+        "name": "Słownictwo emocjonalne",
+        "title": "Nazwij to precyzyjnie",
+        "instr": "Wybierz najbardziej precyzyjne słowo określające uczucie i uszereguj uczucia według ich natężenia."
+      }
+    },
+    "watchFace": "Obserwuj twarz",
+    "whatSaw": "Co udało Ci się dostrzec?",
+    "emos": {
+      "happy": "Radość",
+      "sad": "Smutek",
+      "angry": "Złość",
+      "afraid": "Strach",
+      "surprised": "Zaskoczenie",
+      "disgusted": "Wstręt"
+    },
+    "subtle": {
+      "happy": "Zadowolenie",
+      "sad": "Lekki smutek",
+      "angry": "Poirytowanie",
+      "afraid": "Niepokój",
+      "disgusted": "Zniechęcenie"
+    },
+    "smileQ": "Który uśmiech jest szczery?",
+    "leftF": "Lewa",
+    "rightF": "Prawda",
+    "subQ": "Co ta osoba najprawdopodobniej czuje?",
+    "textQ": "Co najprawdopodobniej czuje nadawca?",
+    "orderHint": "Ułóż w kolejności: 1 = najłagodniejsze",
+    "levels": [
+      [
+        88,
+        "Wybitny"
+      ],
+      [
+        72,
+        "Wysoki"
+      ],
+      [
+        55,
+        "Dobry"
+      ],
+      [
+        38,
+        "Rozwijający się"
+      ],
+      [
+        0,
+        "Początkujący"
+      ]
+    ],
+    "types": {
+      "master": [
+        "Ekspert emocji",
+        "Odczytujesz twarze, wiadomości i sytuacje z niezwykłą dokładnością i wiesz, co powiedzieć, gdy to ważne."
+      ],
+      "low": [
+        "Logika przede wszystkim",
+        "Skupiasz się bardziej na faktach niż na uczuciach. Kilka nawyków związanych z zauważaniem emocji sprawi, że Twoje rozmowy i decyzje będą jeszcze lepsze."
+      ],
+      "faces": [
+        "Czytelnik twarzy",
+        "Wychwytujesz przelotne ekspresje i odróżniasz szczery uśmiech od uprzejmego."
+      ],
+      "text": [
+        "Detektyw tonu",
+        "Słyszysz uczucia kryjące się za krótkimi wiadomościami, nawet gdy słowa mówią coś innego."
+      ],
+      "situ": [
+        "Czytelnik ludzi",
+        "Rozumiesz, co czują inni w rzeczywistych sytuacjach i reagujesz w sposób, który pomaga."
+      ],
+      "words": [
+        "Mistrz słów emocji",
+        "Precyzyjnie nazywasz uczucia, co pomaga Ci je rozumieć i zarządzać nimi."
+      ]
+    },
+    "yourType": "Twój typ inteligencji emocjonalnej",
+    "profile": "Twój profil",
+    "domains": {
+      "faces": "Czytanie twarzy",
+      "text": "Ton w wiadomościach",
+      "situ": "Rozumienie sytuacji",
+      "words": "Słownictwo emocji"
+    },
+    "numbers": "Twoje liczby",
+    "stMicro": "Wychwycone mikroekspresje",
+    "stFast": "Najkrótszy błysk, który dostrzegłeś",
+    "stSmile": "Wykryte szczere uśmiechy",
+    "stText": "Poprawnie odczytane tony wiadomości",
+    "stSitu": "Poprawnie odczytane sytuacje",
+    "blind": "Twój martwy punkt",
+    "tips": {
+      "faces": "w rozmowach spoglądaj na oczy i brwi, a nie tylko na usta: pokazują one uczucia, które ludzie próbują ukryć.",
+      "text": "zanim odpowiesz na krótką wiadomość, zadaj sobie pytanie, co czułby nadawca w tej sytuacji. Krótko i płasko często oznacza zdenerwowanie.",
+      "situ": "kiedy ktoś dzieli się problemem, zacznij od empatii („to brzmi ciężko”) przed udzieleniem rady lub porównaniami.",
+      "words": "spróbuj nazywać swoje uczucia bardziej precyzyjnie: „irytacja” i „rozczarowanie” wymagają różnych działań."
+    },
+    "again": "Rozwiąż test ponownie"
+  },
+  "content": {
+    "text": [
+      {
+        "ctx": "Zapytałeś przyjaciółkę, czy podobał jej się Twój prezent urodzinowy.",
+        "who": "Emma",
+        "msg": "Och. Dzięki.",
+        "opts": [
+          "Zachwycona",
+          "Rozczarowana",
+          "Przestraszona",
+          "Zaskoczony i szczęśliwy"
+        ],
+        "a": 1
+      },
+      {
+        "ctx": "Twój współpracownik odpisuje po tym, jak po raz drugi przegapiłeś termin.",
+        "who": "Daniel",
+        "msg": "Świetnie. Po prostu świetnie. 🙃",
+        "opts": [
+          "Zadowolony",
+          "Zdezorientowany",
+          "Sfrustrowany",
+          "Z ulgą"
+        ],
+        "a": 2
+      },
+      {
+        "ctx": "Przyjaciółka miała wczoraj ostateczną rozmowę o pracę.",
+        "who": "Sofia",
+        "msg": "Nie mogę uwierzyć, że naprawdę dostałam tę pracę!!! 😭😭",
+        "opts": [
+          "Złamane serce",
+          "Przepełniona radością",
+          "Zdenerwowana",
+          "Zła"
+        ],
+        "a": 1
+      },
+      {
+        "ctx": "W ostatniej chwili odwołałeś kolację z partnerem/partnerką.",
+        "who": "Alex",
+        "msg": "W porządku. Rób, co chcesz.",
+        "opts": [
+          "Szczerze w porządku",
+          "Podekscytowany",
+          "Zraniony i zdenerwowany",
+          "Znudzony"
+        ],
+        "a": 2
+      },
+      {
+        "ctx": "Twój współpracownik, godzinę przed ważną prezentacją dla klienta.",
+        "who": "Ryan",
+        "msg": "A co jeśli im się nie spodoba? Ciągle sprawdzam slajdy w kółko…",
+        "opts": [
+          "Pewny siebie",
+          "Zaniepokojony",
+          "Zły",
+          "Obojętny"
+        ],
+        "a": 1
+      }
+    ],
+    "situ": [
+      {
+        "icon": "📊",
+        "lines": [
+          "Alex spędził dwa tygodnie na przygotowywaniu prezentacji.",
+          "Dziesięć minut przed spotkaniem zostaje ono odwołane.",
+          "Jego menedżer mówi: „Nie martw się, to nic wielkiego”."
+        ],
+        "q": "Co najprawdopodobniej czuje Alex?",
+        "opts": [
+          "Ulgę, że nie musi prezentować",
+          "Rozczarowanie i frustrację",
+          "Poczucie winy z powodu odwołania",
+          "Dumę ze swojej pracy"
+        ],
+        "a": 1
+      },
+      {
+        "icon": "✈️",
+        "lines": [
+          "Najlepsza przyjaciółka Mii przeprowadza się do innego kraju.",
+          "Na przyjęciu pożegnalnym Mia śmieje się i żartuje przez cały wieczór.",
+          "W drodze do domu jest bardzo cicha."
+        ],
+        "q": "Co najprawdopodobniej czuje Mia?",
+        "opts": [
+          "Tylko radość: to była świetna impreza",
+          "Radość z sukcesu przyjaciółki, ale smutek z powodu jej wyjazdu",
+          "Złość na przyjaciółkę za to, że wyjeżdża",
+          "Nic szczególnego: pozostaną w kontakcie"
+        ],
+        "a": 1
+      },
+      {
+        "icon": "🏆",
+        "lines": [
+          "Szef Sama chwali go przed całym zespołem za projekt.",
+          "Większość pracy wykonała tak naprawdę Lena, która siedzi obok niego.",
+          "Lena nic nie mówi i patrzy w swój laptop."
+        ],
+        "q": "Jak najprawdopodobniej czuje się Lena?",
+        "opts": [
+          "Zraniona i pominięta",
+          "Dumny z Sama",
+          "Z ulgą, że nikt jej nie zauważył",
+          "Znudzona spotkaniem"
+        ],
+        "a": 0
+      },
+      {
+        "icon": "🐶",
+        "lines": [
+          "Dzwoni do Ciebie zdenerwowana przyjaciółka.",
+          "Jej pies jest bardzo chory, a weterynarz nie jest pewien, czy wyzdrowieje."
+        ],
+        "q": "Co najlepiej powiedzieć na początku?",
+        "opts": [
+          "\"Nie martw się, na pewno wszystko będzie dobrze!\"",
+          "\"Bardzo mi przykro. To brzmi naprawdę ciężko. Jak się trzymasz?\"",
+          "\"Przynajmniej miałaś go przez wiele lat.\"",
+          "\"Mój pies też był kiedyś chory i było jeszcze gorzej.\""
+        ],
+        "a": 1
+      },
+      {
+        "icon": "✉️",
+        "lines": [
+          "Późno w nocy otrzymujesz od klienta niegrzecznego, niesprawiedliwego maila.",
+          "Czujesz, jak robi Ci się gorąco na twarzy. Jesteś wściekły."
+        ],
+        "q": "Co jest najmądrzejszym rozwiązaniem?",
+        "opts": [
+          "Odpowiedzieć od razu i napisać im dokładnie, co myślisz",
+          "Przesłać maila do zespołu z gniewnym komentarzem",
+          "Napisać szkic, przespać się z tym i odpowiedzieć spokojnie rano",
+          "Zignorować klienta całkowicie na tydzień"
+        ],
+        "a": 2
+      }
+    ],
+    "words": [
+      {
+        "type": "order",
+        "q": "Uporządkuj te uczucia od najsłabszego do najsilniejszego.",
+        "items": [
+          "Poirytowany",
+          "Zły",
+          "Wściekły"
+        ]
+      },
+      {
+        "type": "pick",
+        "ctx": "Patrząc na stare zdjęcia z dzieciństwa, czujesz ciepłą, lekko smutną tęsknotę za tamtymi dniami.",
+        "q": "Które słowo najlepiej pasuje do tego uczucia?",
+        "opts": [
+          "Zazdrosny",
+          "Nostalgiczny",
+          "Zawstydzony",
+          "Obojętny"
+        ],
+        "a": 1
+      },
+      {
+        "type": "order",
+        "q": "Uporządkuj te uczucia od najsłabszego do najsilniejszego.",
+        "items": [
+          "Zadowolony",
+          "Szczęśliwy",
+          "Zachwycony"
+        ]
+      },
+      {
+        "type": "pick",
+        "ctx": "Dzień przed badaniem lekarskim ciągle martwisz się, że może zostać wykryte coś złego.",
+        "q": "Które słowo najlepiej pasuje do tego uczucia?",
+        "opts": [
+          "Rozradowany",
+          "Pełen urazy",
+          "Pełen obaw",
+          "Zażenowany"
+        ],
+        "a": 2
+      }
+    ]
+  },
+  "minutes": 10
+}

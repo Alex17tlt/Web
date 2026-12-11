@@ -1,0 +1,158 @@
+{
+  "ui": {
+    "tag": "Fokus og konsentrasjon · 8 minutter",
+    "title": "Hvor sterk er <em>fokuset</em> ditt?",
+    "desc": "Raske reaksjoner, en klokke som tester tålmodigheten din, distraherende sprettopp og en strøm av bevegelige former. Fem animerte utfordringer viser hvor godt du holder oppmerksomheten – og hva som bryter den.",
+    "parts": "deler",
+    "minutes": "minutter",
+    "skills": "ferdigheter",
+    "start": "Start testen",
+    "go": "Start",
+    "partOf": "Del {n} av {t}",
+    "confirm": "Bekreft",
+    "rules": [
+      "Finn et rolig øyeblikk: hver del krever full oppmerksomhet.",
+      "Hver del starter med en kort demo av hva du skal gjøre.",
+      "Noen deler går raskt. Reager så raskt og presist du kan.",
+      "Alt settes på pause hvis du forlater appen, og det øyeblikket telles ikke."
+    ],
+    "disclaimer": "Resultatene dine er et treningsmål basert på klassiske oppmerksomhetsoppgaver som go/no-go, vekkerklokken, flanker-oppgaven, visuell søking og telling under distraksjoner. De er ikke en klinisk eller diagnostisk vurdering.",
+    "sec": {
+      "gonogo": {
+        "name": "Impulskontroll",
+        "title": "Trykk, men ikke rødt",
+        "chip": "Trykk på alle bobler unntatt røde",
+        "hint": "Trykk hvor som helst i boksen",
+        "instr": "Bobler dukker raskt opp. Trykk for hver boble, men hold igjen når en rød dukker opp. Både fart og selvkontroll teller."
+      },
+      "clock": {
+        "name": "Våkenhet",
+        "title": "Følg punktet",
+        "chip": "Fang dobbelthopp",
+        "btn": "Dobbelthopp!",
+        "instr": "Et punkt beveger seg rundt i sirkelen ett steg om gangen. Noen ganger hopper det to steg på én gang. Trykk på knappen hver gang du ser et dobbelthopp. Det tar rundt ett minutt."
+      },
+      "flanker": {
+        "name": "Motstand mot distraksjoner",
+        "title": "Følg den midterste pilen",
+        "chip": "Bare midterste pil",
+        "instr": "En rad med piler dukker opp. Trykk bare på retningen til den midterste pilen. Ignorer pilene rundt, og ignorer sprettopp som prøver å fange oppmerksomheten din."
+      },
+      "search": {
+        "name": "Søkehastighet",
+        "title": "Finn den avvikende ringen",
+        "chip": "Finn den avvikende",
+        "instr": "Mange ringer åpner seg på samme måte. Én er snudd annerledes. Finn den og trykk på den så raskt du kan. Skjermen blir travlere for hver gang."
+      },
+      "stream": {
+        "name": "Vedvarende telling",
+        "title": "Tell de grønne diamantene",
+        "chip": "Tell grønne diamanter",
+        "q": "Hvor mange grønne diamanter så du?",
+        "instr": "Former faller i 20 sekunder. Tell bare de grønne diamantene. Grønne sirkler og andre diamanter teller ikke."
+      }
+    },
+    "tapHere": "Trykkeområde",
+    "ms": " ms",
+    "done": "Ferdig!",
+    "left": "Venstre",
+    "right": "Høyre",
+    "sec_s": " s",
+    "foundIn": "Funnet på {s} s",
+    "timeUp": "Tiden er ute",
+    "wrong": "Ikke den der",
+    "notes": [
+      "Ny melding",
+      "Påminnelse",
+      "Salget slutter i dag!",
+      "Mia sendte et bilde"
+    ],
+    "noteTxt": [
+      "Hei, har du tid senere?",
+      "Møte om 5 minutter",
+      "Trykk for å se tilbudet",
+      "👀 Du må se dette"
+    ],
+    "levels": [
+      [
+        88,
+        "Knivskarp"
+      ],
+      [
+        72,
+        "Sterk"
+      ],
+      [
+        55,
+        "Stabil"
+      ],
+      [
+        38,
+        "Vandrende"
+      ],
+      [
+        0,
+        "Spredt"
+      ]
+    ],
+    "types": {
+      "master": [
+        "Laserfokus",
+        "Rask, presis og vanskelig å distrahere. Du holder oppmerksomheten over lange perioder og skrur den på nøyaktig når du trenger det."
+      ],
+      "low": [
+        "Fritt vandrende sinn",
+        "Oppmerksomheten din flytter seg raskt fra én ting til en annen. Det hjelper kreativiteten, men konsentrert arbeid krever noen enkle vaner for å beskytte den."
+      ],
+      "control": [
+        "Stødig hånd",
+        "Selvkontrollen er styrken din: du reagerer sjelden før du tenker, selv under tidspress."
+      ],
+      "vigilance": [
+        "Vokter",
+        "Du holder deg våken i lange strekk og legger merke til sjeldne signaler som andre overser."
+      ],
+      "distraction": [
+        "Støyfilter",
+        "Pop-ups og rot berører deg knapt. Du låser deg fast på det som er viktig og ignorerer resten."
+      ],
+      "speed": [
+        "Hurtigskanner",
+        "Du finner raskt det du leter etter og reagerer kjapt, selv på en travel skjerm."
+      ]
+    },
+    "yourType": "Fokustypen din",
+    "profile": "Profilen din",
+    "domains": {
+      "control": "Impulskontroll",
+      "vigilance": "Vedvarende oppmerksomhet",
+      "distraction": "Motstand mot distraksjoner",
+      "speed": "Hastighet og søk"
+    },
+    "curveH": "Fokuset ditt over tid",
+    "curveL": [
+      "Første halvdel",
+      "Andre halvdel"
+    ],
+    "curveDrop": "Oppmerksomheten din sank i andre halvdel av våkenhetsoppgaven. Korte pauser med 25–45 minutters mellomrom kan hjelpe deg å holde den oppe.",
+    "curveRise": "Du ble skarpere etter hvert som oppgaven gikk: du trenger en kort oppvarming for å komme i full fokus.",
+    "curveFlat": "Oppmerksomheten din holdt seg stabil fra start til slutt.",
+    "numbers": "Tallene dine",
+    "stRT": "Gjennomsnittlig reaksjonstid",
+    "stFalse": "Trykk på røde bobler",
+    "stMissed": "Bommede bobler",
+    "stClock": "Fangede dobbelthopp",
+    "stCost": "Tregere pga. distraksjoner",
+    "stSearch": "Gjennomsnittlig søketid",
+    "stCount": "Ditt antall / faktisk antall",
+    "blind": "Din blinde flekk",
+    "tips": {
+      "control": "når du kjenner trangen til å reagere, ta en pause på et halvt sekund. Det hjelper ikke å være rask hvis handlingen er feil.",
+      "vigilance": "ved lange, ensformige oppgaver, sett en timer for korte pauser og bytt stilling eller oppgave hver halvtime.",
+      "distraction": "skru av varsler når du jobber konsentrert, og ha bare ett vindu åpent. Hvert pop-up-vindu koster deg mer enn ett sekund.",
+      "speed": "skann i et fast mønster, rad for rad, i stedet for å se deg rundt tilfeldig. Det gjør søket raskere og mer pålitelig."
+    },
+    "again": "Ta testen igjen"
+  },
+  "minutes": 8
+}

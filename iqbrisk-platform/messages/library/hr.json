@@ -53,6 +53,10 @@
     "sharpMind": {
       "name": "Temelji oštrog uma",
       "description": "Šest lekcija praktičnog treninga pamćenja, logike i fokusa, uz vježbu u svakoj lekciji."
+    },
+    "independentMind": {
+      "name": "Neovisan um",
+      "description": "Petnaest lekcija o grupnom pritisku, autoritetu i ulogama. Pogledaj kako postupaš, a zatim dobiješ svoj profil neovisnosti."
     }
   },
   "tests": {
@@ -75,6 +79,22 @@
     "memoryCapacity": {
       "name": "Kapacitet radne memorije",
       "description": "Trinaest progresivnih zadataka o aktivnom prisjećanju nizova i mentalnoj manipulaciji."
+    },
+    "verbalIntelligence": {
+      "name": "Test verbalne inteligencije",
+      "description": "Dvadeset zadataka o vokabularu, analogijama, trikovitim rečenicama i kratkim tekstovima. Profil tvoje najjače verbalne vještine."
+    },
+    "visualMemory": {
+      "name": "Test vizualnog pamćenja",
+      "description": "Šest izazova sa scenama, treptajućim obrascima, pokretnim objektima i skrivenim promjenama."
+    },
+    "focusConcentration": {
+      "name": "Test fokusa i koncentracije",
+      "description": "Pet izazova o reakciji, strpljenju, ometanju i brojanju dok se oblici neprestano kreću."
+    },
+    "emotionalIntelligence": {
+      "name": "Test emocionalne inteligencije",
+      "description": "Pet izazova o prolaznim licima, pravim i uljudnim osmjesima, tonu poruka i svakodnevnim situacijama."
     }
   },
   "legal": {

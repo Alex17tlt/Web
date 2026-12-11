@@ -1,0 +1,192 @@
+{
+  "ui": {
+    "tag": "Visuel hukommelse · 10 minutter",
+    "title": "Hvor god er din <em>visuelle hukommelse</em>?",
+    "desc": "Animerede scener, blinkende mønstre, objekter i bevægelse og skjulte ændringer. Seks korte udfordringer viser, hvor meget dine øjne rent faktisk husker, og hvilken type visuel hukommelse der er din stærkeste.",
+    "parts": "dele",
+    "minutes": "minutter",
+    "skills": "færdigheder",
+    "start": "Start testen",
+    "go": "Start",
+    "partOf": "Del {n} af {t}",
+    "rules": [
+      "Hver del starter med en kort demo af, hvad du skal gøre.",
+      "Følg godt med: de fleste ting vises kun én gang.",
+      "Mønstrene bliver længere, efterhånden som du får succes.",
+      "Alt sættes på pause, hvis du forlader appen."
+    ],
+    "disclaimer": "Dine resultater er et træningsmål baseret på klassiske hukommelsesopgaver såsom Corsi-blokke, mønstergenkaldelse, ændringsdetektering og objektsporing. De er ikke en klinisk eller standardiseret vurdering.",
+    "sec": {
+      "corsi": {
+        "name": "Sekvenshukommelse",
+        "title": "Gentag sekvensen",
+        "instr": "Blokke lyser op én efter én. Tryk derefter på dem i samme rækkefølge. Hver succes tilføjer én blok mere."
+      },
+      "scene1": {
+        "name": "Scenehukommelse",
+        "title": "En dag i parken",
+        "instr": "Se en kort animeret scene i ca. 10 sekunder. Svar derefter på spørgsmål om, hvad du så.",
+        "qKite": "Hvilken farve havde dragen?",
+        "qBirds": "Hvor mange fugle fløj hen over himlen?",
+        "qBike": "Hvilken vej kørte cyklisten?",
+        "qDog": "Hvad jagtede hunden?",
+        "things": [
+          {
+            "k": "ball",
+            "name": "En bold"
+          },
+          {
+            "k": "frisbee",
+            "name": "En frisbee"
+          },
+          {
+            "k": "stick",
+            "name": "En pind"
+          },
+          {
+            "k": "bone",
+            "name": "Et kødben"
+          }
+        ]
+      },
+      "matrix": {
+        "name": "Mønsterhukommelse",
+        "title": "Husk mønsteret",
+        "instr": "Nogle fliser vender sig et kort øjeblik. Husk hvor de var, og tryk derefter på de samme fliser. Mønsteret vokser, mens du spiller."
+      },
+      "change": {
+        "name": "Ændringsdetektering",
+        "title": "Hvad ændrede sig?",
+        "instr": "Se på hylderne. Efter et hurtigt glimt vil én ting være anderledes: en ny farve, et manglende objekt eller et nyt. Tryk der, hvor det ændrede sig.",
+        "miss": {
+          "color": "Missede: et objekt skiftede farve her.",
+          "gone": "Missede: et objekt forsvandt herfra.",
+          "new": "Missede: et nyt objekt dukkede op her."
+        }
+      },
+      "mot": {
+        "name": "Bevægelsessporing",
+        "title": "Følg boldene",
+        "instr": "Et par bolde lyser op. Derefter ser de alle ens ud og begynder at bevæge sig. Hold øje med dem, og find dem, når de stopper."
+      },
+      "scene2": {
+        "name": "Scenehukommelse",
+        "title": "En regnfuld aften",
+        "instr": "Endnu en animeret scene, denne gang i byen om natten. Husk så meget du kan.",
+        "qTram": "Hvilket nummer stod der på sporvognen?",
+        "qWin": "Hvor mange vinduer lyste op?",
+        "qUmb": "Hvilken farve havde paraplyen?",
+        "qClock": "Hvad viste gadeuret?"
+      }
+    },
+    "watch": "Ur",
+    "yourTurn": "Din tur",
+    "level": "Længde {n}",
+    "correct": "Korrekt!",
+    "wrong": "Ikke helt",
+    "cells": "{n} brikker",
+    "tapCells": "Tryk på {n} brikker",
+    "gotOf": "{n} ud af {t} korrekte",
+    "remember": "Husk",
+    "tapChanged": "Tryk på det, der ændrede sig",
+    "trackThese": "Husk disse {n}",
+    "follow": "Følg dem",
+    "findThese": "Find de {n} bolde",
+    "sceneHint": "Spørgsmål kommer efter scenen",
+    "colors": [
+      {
+        "k": "red",
+        "hex": "#E5484D",
+        "name": "Rød"
+      },
+      {
+        "k": "blue",
+        "hex": "#3E63DD",
+        "name": "Blå"
+      },
+      {
+        "k": "yellow",
+        "hex": "#F2C230",
+        "name": "Gul"
+      },
+      {
+        "k": "green",
+        "hex": "#17A85A",
+        "name": "Grøn"
+      }
+    ],
+    "left": "← Venstre",
+    "right": "Højre →",
+    "levels": [
+      [
+        92,
+        "Kamera-agtig"
+      ],
+      [
+        80,
+        "Enestående"
+      ],
+      [
+        62,
+        "Stærk"
+      ],
+      [
+        42,
+        "Typisk"
+      ],
+      [
+        0,
+        "Under udvikling"
+      ]
+    ],
+    "types": {
+      "master": [
+        "Kamerahjerne",
+        "Mønstre, scener, sekvenser og objekter i bevægelse: din visuelle hukommelse husker næsten alt."
+      ],
+      "low": [
+        "Overblikstype",
+        "Du ser det store billede frem for detaljerne. Korte daglige hukommelsesspil vil hurtigt skærpe din visuelle genkaldelse."
+      ],
+      "sequence": [
+        "Sekvensmester",
+        "Du husker rækkefølgen af ting: trin, ruter og sekvenser bliver hængende hos dig."
+      ],
+      "pattern": [
+        "Mønsterbevarer",
+        "Du husker layouts og mønstre uden besvær, som et foto af hvor alt var placeret."
+      ],
+      "detail": [
+        "Detaljefanger",
+        "Du lægger mærke til og husker detaljer, som andre overser: farver, tal og små ændringer."
+      ],
+      "tracking": [
+        "Bevægelsessporer",
+        "Du er god til at følge ting i bevægelse og holde styr på flere objekter på én gang."
+      ]
+    },
+    "yourType": "Din visuelle hukommelsestype",
+    "profile": "Din profil",
+    "domains": {
+      "sequence": "Sekvenshukommelse",
+      "pattern": "Mønsterhukommelse",
+      "detail": "Detaljer & ændringer",
+      "tracking": "Bevægelsessporing"
+    },
+    "numbers": "Dine tal",
+    "stCorsi": "Længste sekvens gentaget",
+    "stMatrix": "Største mønster husket",
+    "stScenes": "Scenespørgsmål korrekte",
+    "stChange": "Ændringer spottet",
+    "stMot": "Bolde sporet korrekt",
+    "blind": "Din blinde vinkel",
+    "tips": {
+      "sequence": "når du skal huske en rækkefølge, så sig den i en rytme eller gør den til en kort historie.",
+      "pattern": "gruppér brikker i former, som en linje, et hjørne eller et bogstav, i stedet for at huske dem én efter én.",
+      "detail": "scan en scene bevidst: farver først, så tal, derefter alt i bevægelse. At navngive detaljer hjælper med at huske dem.",
+      "tracking": "hold øjnene på midten mellem målene og spor gruppen som én form."
+    },
+    "again": "Tag testen igen"
+  },
+  "minutes": 10
+}

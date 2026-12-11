@@ -1,0 +1,425 @@
+{
+  "ui": {
+    "tag": "Verbálna inteligencia · 14 minút",
+    "title": "Test verbálnej <em>inteligencie</em>",
+    "story": "Slovná zásoba, analógie, záludné vety a krátke texty so skrytým významom. Zisti, ako dobre ovládaš angličtinu a ktorá verbálna zručnosť je tvoja najsilnejšia.",
+    "questions": "úloh",
+    "minutes": "minút",
+    "formats": "zručností",
+    "start": "Spustiť test",
+    "rules": [
+      "Niektoré úlohy majú viac ako jednu správnu odpoveď: vyber všetky.",
+      "Úloha 1 je 16-sekundové bleskové kolo.",
+      "Úlohu môžeš preskočiť, ale vrátiť sa už nemôžeš.",
+      "Časovač sa pozastaví, keď opustíš aplikáciu."
+    ],
+    "disclaimer": "Tvoje skóre ukazuje podiel získaných bodov – ťažšie úlohy majú väčšiu váhu a pri úlohách s viacerými odpoveďami sa udeľuje čiastočný kredit. Je to tréningová miera pre anglicky hovoriacich, nie štandardizované hodnotenie.",
+    "domains": {
+      "vocab": "Slovná zásoba",
+      "relations": "Slovné vzťahy",
+      "precision": "Jazyková presnosť",
+      "comprehension": "Čítanie a usudzovanie"
+    },
+    "tips": {
+      "vocab": "čítaj každý deň trochu aj mimo svojich bežných tém a vždy si vyhľadaj jedno neznáme slovo.",
+      "relations": "keď narazíš na analógiu alebo zoznam, najprv si pomenuj presný vzťah („lives in“, „measures“, „is a type of“) a až potom sa pozri na možnosti.",
+      "precision": "čítaj vety dvakrát: raz pre význam a raz pre malé slová ako their/there, affect/effect a signálne slová ako „despite“.",
+      "comprehension": "opýtaj sa, čo text naozaj hovorí, a oddeľ to od toho, čo sa zdá pravdepodobné alebo čo si už myslíš."
+    },
+    "personas": {
+      "master": [
+        "Majster slov",
+        "So slovami narábaš presne: bohatá slovná zásoba, bystré čítanie a cit pre to, ako jazyk naozaj funguje."
+      ],
+      "trusting": [
+        "Prieskumník slov",
+        "Opieraš sa najmä o každodenný jazyk. Viac čítania a pozornosť voľbe slov tvoje verbálne zručnosti rýchlo posunú."
+      ],
+      "vocab": [
+        "Chodiaci slovník",
+        "Tvojou silou je slovná zásoba: poznáš presné a menej bežné slová a vieš ich dobre použiť."
+      ],
+      "relations": [
+        "Spájač slov",
+        "Rýchlo vidíš, ako slová súvisia: analógie, kategórie a hľadanie intriera ti idú prirodzene."
+      ],
+      "precision": [
+        "Bystrý redaktor",
+        "Všimneš si, čo iní prehliadnu: nesprávne slová, narušenú logiku a slovo, ktoré do vety sedí úplne presne."
+      ],
+      "comprehension": [
+        "Hlboký čitateľ",
+        "Čítaš medzi riadkami: tón, skryté významy a to, čo text naozaj hovorí – nič viac, nič menej."
+      ]
+    },
+    "yourType": "Tvoj verbálny typ",
+    "blind": "Slepé miesto",
+    "clues": "Úplne správne",
+    "skip": "Preskočiť",
+    "next": "Ďalej",
+    "finish": "Dokončiť",
+    "timeout": "Čas vypršal. Takto ďaleko si došiel.",
+    "reset": "Resetovať poradie",
+    "missHint": "Ťukni na konkrétne slovo",
+    "fact": "Skutočné slovo",
+    "opinion": "Nie je slovo",
+    "sec": " s",
+    "rapidReady": "Rozhodni sa čo najrýchlejšie. Čas sa spustí, keď ťukneš.",
+    "rapidGo": "Spusti kolo",
+    "rapidGood": "Skvelá práca!",
+    "rapidBad": "V rýchlosti je to záludné. Odpovede nájdeš v prehľade.",
+    "yourScore": "Tvoje skóre verbálnej inteligencie",
+    "time": "Čas",
+    "strongest": "Najsilnejšia zručnosť",
+    "profile": "Tvoj profil",
+    "review": "Prezri si svoje odpovede",
+    "answer": "Odpoveď",
+    "skipped": "preskočené",
+    "partial": "čiastočne správne ({p}%)",
+    "again": "Zopakuj test"
+  },
+  "q": [
+    {
+      "type": "rapid",
+      "d": "vocab",
+      "w": 1,
+      "secs": 16,
+      "need": 7,
+      "q": "Bleskové kolo: je to <b>skutočné anglické slovo</b>? Cieľ: aspoň 7 z 8 za 16 sekúnd.",
+      "items": [
+        {
+          "t": "luminous",
+          "f": 1
+        },
+        {
+          "t": "glimmerous",
+          "f": 0
+        },
+        {
+          "t": "candid",
+          "f": 1
+        },
+        {
+          "t": "plausitive",
+          "f": 0
+        },
+        {
+          "t": "gregarious",
+          "f": 1
+        },
+        {
+          "t": "fendulous",
+          "f": 0
+        },
+        {
+          "t": "meticulous",
+          "f": 1
+        },
+        {
+          "t": "brontile",
+          "f": 0
+        }
+      ],
+      "why": "Skutočné: luminous (žiariaci), candid (úprimný), gregarious (spoločenský), meticulous (veľmi starostlivý). Glimmerous, plausitive, fendulous a brontile sú vymyslené."
+    },
+    {
+      "type": "pick",
+      "d": "relations",
+      "w": 1,
+      "vis": "<div class=\"triad\">BIRD : NEST = BEE : ?</div>",
+      "q": "Doplň analógiu.",
+      "opts": [
+        "Med",
+        "Kvet",
+        "Úľ",
+        "Žihadlo"
+      ],
+      "a": 2,
+      "why": "Hniezdo je miesto, kde žije vták; úľ je miesto, kde žije včela."
+    },
+    {
+      "type": "pick",
+      "d": "vocab",
+      "w": 1,
+      "vis": "<div class=\"triad\">CANDID</div>",
+      "q": "Ktoré slovo je významom najbližšie?",
+      "opts": [
+        "Úprimný",
+        "Starostlivý",
+        "Sladký",
+        "Skrytý"
+      ],
+      "a": 0,
+      "why": "Candid znamená byť otvorený a úprimný – hovoriť, čo si naozaj myslíš: úprimný."
+    },
+    {
+      "type": "hot",
+      "d": "precision",
+      "w": 1,
+      "q": "Ťukni na slovo, ktoré je použité <b>nesprávne</b>.",
+      "vis": "<div class=\"passage big\"><span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"0\">Their</span> <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"1\">going</span> to the museum after <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"2\">lunch</span>, so we'll meet them <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"3\">there</span>.</div>",
+      "hint": "Ťukni na slovo",
+      "zones": [
+        "Their",
+        "going",
+        "lunch",
+        "there"
+      ],
+      "a": 0,
+      "why": "Správne má znieť \"They're going\" (they are going = oni idú). \"Their\" znamená \"ich\" – niečo, čo im patrí. \"There\" na konci je správne."
+    },
+    {
+      "type": "pick",
+      "d": "comprehension",
+      "w": 1,
+      "vis": "<div class=\"passage\">\"Oh, wonderful,\" said Sam, looking at the flat tyre. \"Exactly what I needed today.\"</div>",
+      "q": "Samov tón sa najlepšie opíše ako...",
+      "opts": [
+        "Vďačný",
+        "Sarkastický",
+        "Nadšený",
+        "Uľavený"
+      ],
+      "a": 1,
+      "why": "Hovorí opak toho, čo myslí: defekt určite nie je nič \"wonderful\" (úžasné)."
+    },
+    {
+      "type": "pick",
+      "d": "comprehension",
+      "w": 1,
+      "vis": "<div class=\"passage\">Lena checked the weather app three times before leaving. She packed an umbrella, took it out again, then put it back in her bag.</div>",
+      "q": "Čo môžeš o Lene usúdiť?",
+      "opts": [
+        "Miluje dáždniky",
+        "Pršalo veľmi silno",
+        "Meškala do práce",
+        "Nebola si istá, či bude pršať"
+      ],
+      "a": 3,
+      "why": "To, že znova a znova kontroluje predpoveď a mení názor ohľadom dáždnika, prezrádza neistotu."
+    },
+    {
+      "type": "pick",
+      "d": "relations",
+      "w": 2,
+      "vis": "<div class=\"triad\">AUTHOR : NOVEL = COMPOSER : ?</div>",
+      "q": "Doplň analógiu.",
+      "opts": [
+        "Orchestr",
+        "Symfónia",
+        "Klavír",
+        "Dirigent"
+      ],
+      "a": 1,
+      "why": "Author tvorí novel, composer tvorí symfóniu. Orchestr ju zahráva, dirigent ju riadi."
+    },
+    {
+      "type": "pick",
+      "d": "vocab",
+      "w": 2,
+      "vis": "<div class=\"triad\">EPHEMERAL</div>",
+      "q": "Ktoré slovo je významom najbližšie?",
+      "opts": [
+        "Nebeský",
+        "Krehký",
+        "Krátko trvajúci",
+        "Neviditeľný"
+      ],
+      "a": 2,
+      "why": "Ephemeral znamená, že niečo trvá veľmi krátko – ako mydlová bublina alebo krátkodobý trend."
+    },
+    {
+      "type": "hot",
+      "d": "precision",
+      "w": 2,
+      "q": "Ťukni na slovo, ktoré je použité <b>nesprávne</b>.",
+      "vis": "<div class=\"passage big\">We need to <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"0\">make sure</span> the new <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"1\">policy</span> doesn't <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"2\">effect</span> our <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"3\">customers</span>.</div>",
+      "hint": "Ťukni na slovo",
+      "zones": [
+        "make sure",
+        "policy",
+        "effect",
+        "customers"
+      ],
+      "a": 2,
+      "why": "Sloveso je „affect“ (ovplyvniť). „Effect“ je zvyčajne podstatné meno – výsledok nejakej zmeny."
+    },
+    {
+      "type": "pick",
+      "d": "comprehension",
+      "w": 2,
+      "vis": "<div class=\"passage\">Od okamihu, keď múzeum zavedlo bezplatný vstup v nedeľu, počet nedeľných návštevníkov vzrástol na trojnásobok, zatiaľ čo počet návštevníkov v pracovné dni zostal rovnaký.</div>",
+      "q": "Ktoré tvrdenie z textu najlepšie vyplýva?",
+      "opts": [
+        "Bezplatný vstup prilákal viac nedeľných návštevníkov",
+        "Múzeum teraz zarába viac peňazí",
+        "Návštevníci z pracovných dní prešli na nedeľu",
+        "Ľudia vo všeobecnosti uprednostňujú víkendy"
+      ],
+      "a": 0,
+      "why": "Počty v pracovné dni zostali rovnaké, takže ľudia si jednoducho nezmenili deň návštevy. O príjmoch ani o víkendoch vo všeobecnosti nič nevieme."
+    },
+    {
+      "type": "pick",
+      "d": "relations",
+      "w": 2,
+      "vis": "<div class=\"triad\">ANKLE · WRIST · THIGH · KNEE</div>",
+      "q": "Ktoré slovo sem nepatrí?",
+      "opts": [
+        "Členok",
+        "Zápästie",
+        "Koleno",
+        "Stehno"
+      ],
+      "a": 3,
+      "why": "Členok, zápästie aj koleno sú kĺby. Stehno je časť nohy, nie kĺb."
+    },
+    {
+      "type": "pick",
+      "d": "vocab",
+      "w": 2,
+      "vis": "<div class=\"triad\">FRUGAL</div>",
+      "q": "Ktoré slovo má <b>opačný</b> význam?",
+      "opts": [
+        "Chudobný",
+        "Marnotratný",
+        "Prísny",
+        "Lenivý"
+      ],
+      "a": 1,
+      "why": "Frugal znamená byť opatrný s peniazmi. Opakom je wasteful (marnotratný). Byť chudobný znamená mať málo peňazí, nie to, ako ich míňaš."
+    },
+    {
+      "type": "pick",
+      "d": "precision",
+      "w": 2,
+      "vis": "<div class=\"passage\">Despite the critics' ______ reviews, the film was a huge success with audiences.</div>",
+      "q": "Ktoré slovo sa do medzery hodí najlepšie?",
+      "opts": [
+        "glowing",
+        "lengthy",
+        "scathing",
+        "honest"
+      ],
+      "a": 2,
+      "why": "„Despite“ naznačuje kontrast s úspechom, takže recenzie museli byť negatívne: scathing."
+    },
+    {
+      "type": "pick",
+      "d": "comprehension",
+      "w": 2,
+      "vis": "<div class=\"passage\">Nie každý študent, ktorý uspel na skúške, sa zúčastnil opakovacej hodiny.</div>",
+      "q": "Ktoré tvrdenie musí byť pravdivé?",
+      "opts": [
+        "Žiadny študent, ktorý sa zúčastnil, neuspel",
+        "Niektorí študenti, ktorí uspeli, sa nezúčastnili",
+        "Všetci študenti, ktorí sa zúčastnili, uspeli",
+        "Väčšina študentov sa hodiny nezúčastnila"
+      ],
+      "a": 1,
+      "why": "„Nie každý študent, ktorý uspel, sa zúčastnil“ znamená, že aspoň jeden študent, ktorý uspel, sa nezúčastnil. Nič viac z toho nevyplýva."
+    },
+    {
+      "type": "pick",
+      "d": "relations",
+      "w": 3,
+      "vis": "<div class=\"triad\">THERMOMETER : TEMPERATURE = ODOMETER : ?</div>",
+      "q": "Doplň analógiu.",
+      "opts": [
+        "Speed",
+        "Distance",
+        "Time",
+        "Pressure"
+      ],
+      "a": 1,
+      "why": "Thermometer meria teplotu; odometer meria prejdenú vzdialenosť. Speedometer meria rýchlosť."
+    },
+    {
+      "type": "multi",
+      "d": "vocab",
+      "w": 3,
+      "vis": "<div class=\"triad\">very small</div>",
+      "q": "Vyber <b>všetky</b> slová, ktoré znamenajú „very small“.",
+      "hint": "Vyber všetky vhodné odpovede",
+      "opts": [
+        "minuscule",
+        "copious",
+        "diminutive",
+        "voluminous",
+        "infinitesimal"
+      ],
+      "a": [
+        0,
+        2,
+        4
+      ],
+      "why": "Minuscule, diminutive aj infinitesimal všetky znamenajú „veľmi malý“. Copious znamená „hojný“ a voluminous „veľmi veľký“."
+    },
+    {
+      "type": "pick",
+      "d": "precision",
+      "w": 3,
+      "vis": "<div class=\"passage\">The witness was ______: her account changed every time she told it, so the jury found it ______.</div>",
+      "q": "Ktorá dvojica slov sa hodí najlepšie?",
+      "opts": [
+        "consistent … convincing",
+        "nervous … moving",
+        "unreliable … doubtful",
+        "honest … credible"
+      ],
+      "a": 2,
+      "why": "Príbeh, ktorý sa neustále mení, robí svedka nespoľahlivým (unreliable), takže porota o ňom pochybuje. Do oboch častí vety sa hodí len táto dvojica."
+    },
+    {
+      "type": "pick",
+      "d": "comprehension",
+      "w": 3,
+      "vis": "<div class=\"passage\">Keď prišiel nový manažér, kancelária sa z lode bez kapitána zmenila na loď s tromi kapitánmi.</div>",
+      "q": "Čo autor naznačuje?",
+      "opts": [
+        "Príchod nového spôsobil zmätok v tom, kto tu velí",
+        "Kancelária sa konečne zorganizovala",
+        "Tím sa presťahoval do väčšej kancelárie",
+        "The manager hired two assistants"
+      ],
+      "a": 1,
+      "why": "Predtým nikto nevelil; potom sa vedenia chcelo zmocniť príliš mnohí. Obe obrázky vypovedajú o chýbajúcom jasnom vedení."
+    },
+    {
+      "type": "pick",
+      "d": "relations",
+      "w": 3,
+      "vis": "<div class=\"triad\">Ktorý pár nesedí?</div>",
+      "q": "Každý pár pozostáva zo zvieraťa a slova pre ich skupinu.",
+      "opts": [
+        "Lions – pride",
+        "Wolves – pack",
+        "Cows – flock",
+        "Crows – murder"
+      ],
+      "a": 2,
+      "why": "Skupina kráv sa volá herd. \"Flock\" sa používa pre ovce a vtáky. \"Murder\" pre vrany je skutočný (a zvláštny) výraz."
+    },
+    {
+      "type": "order",
+      "d": "precision",
+      "w": 3,
+      "q": "Klepnutím usporiadaj vety tak, aby vytvorili <b>logický príbeh</b>. Za každú správnu pozíciu získavaš body.",
+      "hint": "Klepi v poradí: 1 = prvá veta",
+      "opts": [
+        "O týždne neskôr si na bleštrhu všimla malú zamknutú skrinku.",
+        "Maya našla starý kľúč na povale starkej.",
+        "K svojmu prekvapeniu kľúčom skrinku otvorila.",
+        "Nehodil sa na žiadne dvere v dome."
+      ],
+      "a": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "why": "Nájdený kľúč → nehodí sa na žiadne dvere → objaví sa zamknutá skrinka → kľúč ju otvorí. \"It\" v každej vete odkazuje na predchádzajúcu."
+    }
+  ],
+  "minutes": 14
+}

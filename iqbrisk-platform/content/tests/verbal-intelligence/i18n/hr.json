@@ -1,0 +1,425 @@
+{
+  "ui": {
+    "tag": "Verbalna inteligencija · 14 minuta",
+    "title": "Test <em>verbalne</em> inteligencije",
+    "story": "Rječnik, analogije, trikovite rečenice i kratki tekstovi sa skrivenim značenjem. Otkrij koliko dobro vladaš engleskim i koja ti je verbalna vještina najjača.",
+    "questions": "zadataka",
+    "minutes": "minuta",
+    "formats": "vještina",
+    "start": "Počni test",
+    "rules": [
+      "Neki zadaci imaju više od jednog točnog odgovora: označi ih sve.",
+      "Zadatak 1 je munjeviti krug od 16 sekundi.",
+      "Zadatak možeš preskočiti, ali se ne možeš vratiti.",
+      "Tajmer se pauzira ako izađeš iz aplikacije."
+    ],
+    "disclaimer": "Tvoj rezultat pokazuje udio osvojenih bodova: teži zadaci vrijede više, a za zadatke s više odgovora dobivaš djelomične bodove. To je mjera za treniranje namijenjena govornicima engleskog, a ne standardizirana procjena.",
+    "domains": {
+      "vocab": "Rječnik",
+      "relations": "Odnosi riječi",
+      "precision": "Jezična preciznost",
+      "comprehension": "Čitanje i zaključivanje"
+    },
+    "tips": {
+      "vocab": "čitaj svaki dan ponešto izvan svojih uobičajenih tema i uz to potraži jednu nepoznatu riječ.",
+      "relations": "kada naiđeš na analogiju ili popis, prvo imenuj točnu vezu (\"živi u\", \"mjeri\", \"je vrsta\") prije nego što pogledaš opcije.",
+      "precision": "čitaj rečenice dvaput: jednom za značenje, a jednom za sitne riječi poput their/there, affect/effect i signalne riječi poput \"despite\".",
+      "comprehension": "pitaj se što tekst zapravo govori i odvoji to od onoga što djeluje vjerojatno ili u što već vjeruješ."
+    },
+    "personas": {
+      "master": [
+        "Majstor riječi",
+        "Riječima barataš precizno: bogat rječnik, pažljivo čitanje i osjećaj za to kako jezik stvarno funkcionira."
+      ],
+      "trusting": [
+        "Istraživač riječi",
+        "Uglavnom se oslanjaš na svakodnevni jezik. Ako čitaš šire i paziš na odabir riječi, brzo ćeš razviti svoje verbalne vještine."
+      ],
+      "vocab": [
+        "Živi rječnik",
+        "Tvoj je rječnik tvoja snaga: znaš precizne i rjeđe riječi i dobro ih koristiš."
+      ],
+      "relations": [
+        "Povezivač riječi",
+        "Brzo uočavaš veze među riječima: analogije, kategorije i uljezi dolaze ti prirodno."
+      ],
+      "precision": [
+        "Oštro oko",
+        "Primijetiš ono što drugima promakne: pogrešne riječi, narušenu logiku i riječ koja rečenici savršeno pristaje."
+      ],
+      "comprehension": [
+        "Duboki čitatelj",
+        "Čitaš između redaka: ton, zaključivanje i ono što tekst stvarno govori — ništa više i ništa manje."
+      ]
+    },
+    "yourType": "Tvoj verbalni tip",
+    "blind": "Slijepa točka",
+    "clues": "Potpuno točno",
+    "skip": "Preskoči",
+    "next": "Dalje",
+    "finish": "Završi",
+    "timeout": "Vrijeme je isteklo. Evo koliko si stigao/la.",
+    "reset": "Vrati redoslijed",
+    "missHint": "Dodirni određenu riječ",
+    "fact": "Prava riječ",
+    "opinion": "Nije riječ",
+    "sec": " s",
+    "rapidReady": "Odluči se što brže možeš. Odbrojavanje počinje kad dodirneš.",
+    "rapidGo": "Započni rundu",
+    "rapidGood": "Oštro odrađeno!",
+    "rapidBad": "Uz brzinu postaje zahtjevno. Odgovore pogledaj u pregledu.",
+    "yourScore": "Tvoj rezultat verbalne inteligencije",
+    "time": "Vrijeme",
+    "strongest": "Najjača vještina",
+    "profile": "Tvoj profil",
+    "review": "Pregledaj svoje odgovore",
+    "answer": "Odgovor",
+    "skipped": "preskočeno",
+    "partial": "djelomično točno ({p}%)",
+    "again": "Ponovi test"
+  },
+  "q": [
+    {
+      "type": "rapid",
+      "d": "vocab",
+      "w": 1,
+      "secs": 16,
+      "need": 7,
+      "q": "Munjevita runda: je li to <b>stvarna engleska riječ</b>? Cilj: barem 7 od 8 u 16 sekundi.",
+      "items": [
+        {
+          "t": "luminous",
+          "f": 1
+        },
+        {
+          "t": "glimmerous",
+          "f": 0
+        },
+        {
+          "t": "candid",
+          "f": 1
+        },
+        {
+          "t": "plausitive",
+          "f": 0
+        },
+        {
+          "t": "gregarious",
+          "f": 1
+        },
+        {
+          "t": "fendulous",
+          "f": 0
+        },
+        {
+          "t": "meticulous",
+          "f": 1
+        },
+        {
+          "t": "brontile",
+          "f": 0
+        }
+      ],
+      "why": "Stvarne: luminous (svjetleći), candid (iskren), gregarious (društven), meticulous (vrlo pažljiv). Glimmerous, plausitive, fendulous i brontile su izmišljene."
+    },
+    {
+      "type": "pick",
+      "d": "relations",
+      "w": 1,
+      "vis": "<div class=\"triad\">PTICA : GNIJEZDO = PČELA : ?</div>",
+      "q": "Dovrši analogiju.",
+      "opts": [
+        "Med",
+        "Cvijet",
+        "Košnica",
+        "Žalac"
+      ],
+      "a": 2,
+      "why": "Gnijezdo je mjesto gdje živi ptica; košnica je mjesto gdje živi pčela."
+    },
+    {
+      "type": "pick",
+      "d": "vocab",
+      "w": 1,
+      "vis": "<div class=\"triad\">CANDID</div>",
+      "q": "Koja je riječ najbliža značenju?",
+      "opts": [
+        "Iskren",
+        "Pažljiv",
+        "Sladak",
+        "Skriven"
+      ],
+      "a": 0,
+      "why": "Candid znači otvoreno i pošteno reći što stvarno misliš: iskren."
+    },
+    {
+      "type": "hot",
+      "d": "precision",
+      "w": 1,
+      "q": "Dodirni riječ koja je upotrijebljena <b>netočno</b>.",
+      "vis": "<div class=\"passage big\"><span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"0\">Their</span> <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"1\">going</span> to the museum after <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"2\">lunch</span>, so we'll meet them <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"3\">there</span>.</div>",
+      "hint": "Dodirni riječ",
+      "zones": [
+        "Their",
+        "going",
+        "lunch",
+        "there"
+      ],
+      "a": 0,
+      "why": "Trebalo bi biti \"They're\" (they are) going. \"Their\" znači \"pripada njima\". \"There\" na kraju je ispravno."
+    },
+    {
+      "type": "pick",
+      "d": "comprehension",
+      "w": 1,
+      "vis": "<div class=\"passage\">„O, divno,\" reče Sam gledajući u probušenu gumu. „Baš ono što mi je danas trebalo.\"</div>",
+      "q": "Samov ton najbolje opisujemo kao...",
+      "opts": [
+        "Zahvalan",
+        "Sarkastičan",
+        "Uzbuđen",
+        "Olakšan"
+      ],
+      "a": 1,
+      "why": "Govori suprotno od onoga što misli: spuštena guma očito nije \"divna\"."
+    },
+    {
+      "type": "pick",
+      "d": "comprehension",
+      "w": 1,
+      "vis": "<div class=\"passage\">Lena je tri puta provjerila aplikaciju s vremenskom prognozom prije nego što je izašla. Spakirala je kišobran, pa ga opet izvadila, a onda ga vratila u torbu.</div>",
+      "q": "Što možeš zaključiti o Leni?",
+      "opts": [
+        "Obožava kišobrane",
+        "Jako je padala kiša",
+        "Kasnila je na posao",
+        "Nije bila sigurna hoće li padati kiša"
+      ],
+      "a": 3,
+      "why": "Iznovno provjeravanje prognoze i stalno mijenjanje mišljenja o kišobranu pokazuje nesigurnost."
+    },
+    {
+      "type": "pick",
+      "d": "relations",
+      "w": 2,
+      "vis": "<div class=\"triad\">AUTHOR : NOVEL = COMPOSER : ?</div>",
+      "q": "Dovrši analogiju.",
+      "opts": [
+        "Orchestra",
+        "Symphony",
+        "Piano",
+        "Conductor"
+      ],
+      "a": 1,
+      "why": "Author (autor) stvara novel (roman); composer (skladatelj) stvara symphony (simfoniju). Orchestra (orkestar) djelo izvodi, a conductor (dirigent) ga vodi."
+    },
+    {
+      "type": "pick",
+      "d": "vocab",
+      "w": 2,
+      "vis": "<div class=\"triad\">EPHEMERAL</div>",
+      "q": "Koja riječ je najbliža po značenju?",
+      "opts": [
+        "Heavenly",
+        "Fragile",
+        "Short-lived",
+        "Invisible"
+      ],
+      "a": 2,
+      "why": "Ephemeral znači da nešto traje vrlo kratko, poput mjehurića od sapunice ili trenda."
+    },
+    {
+      "type": "hot",
+      "d": "precision",
+      "w": 2,
+      "q": "Dodirni riječ koja je <b>krivo</b> upotrijebljena.",
+      "vis": "<div class=\"passage big\">We need to <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"0\">make sure</span> the new <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"1\">policy</span> doesn't <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"2\">effect</span> our <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"3\">customers</span>.</div>",
+      "hint": "Dodirni riječ",
+      "zones": [
+        "make sure",
+        "policy",
+        "effect",
+        "customers"
+      ],
+      "a": 2,
+      "why": "Točan glagol je \"affect\" (utjecati). \"Effect\" je obično imenica: rezultat neke promjene."
+    },
+    {
+      "type": "pick",
+      "d": "comprehension",
+      "w": 2,
+      "vis": "<div class=\"passage\">Otkako je muzej uveo besplatan ulaz nedjeljom, broj nedjeljnih posjetitelja se utrostručio, dok je broj posjetitelja radnim danima ostao isti.</div>",
+      "q": "Koja je tvrdnja najbolje potkrijepljena?",
+      "opts": [
+        "Besplatan ulaz privukao je više posjetitelja u nedjelju",
+        "Muzej sada zarađuje više novca",
+        "Posjetitelji s radnih dana prebacili su se na nedjelje",
+        "Ljudi općenito više vole vikende"
+      ],
+      "a": 0,
+      "why": "Broj posjetitelja radnim danima ostao je isti, pa se ljudi nisu jednostavno prebacili na druge dane. O zaradi i vikendima općenito ne znamo ništa."
+    },
+    {
+      "type": "pick",
+      "d": "relations",
+      "w": 2,
+      "vis": "<div class=\"triad\">ANKLE · WRIST · THIGH · KNEE</div>",
+      "q": "Koja riječ ne pripada?",
+      "opts": [
+        "Ankle",
+        "Wrist",
+        "Knee",
+        "Thigh"
+      ],
+      "a": 3,
+      "why": "Ankle (gležanj), wrist (zapešće) i knee (koljeno) su zglobovi. Thigh (bedro) je dio noge, a ne zglob."
+    },
+    {
+      "type": "pick",
+      "d": "vocab",
+      "w": 2,
+      "vis": "<div class=\"triad\">FRUGAL</div>",
+      "q": "Koja riječ ima <b>suprotno</b> značenje?",
+      "opts": [
+        "Poor",
+        "Wasteful",
+        "Strog",
+        "Lijen"
+      ],
+      "a": 1,
+      "why": "Frugal znači biti štedljiv s novcem. Suprotnost je wasteful. Siromaštvo se tiče toga koliko imaš novca, a ne kako ga trošiš."
+    },
+    {
+      "type": "pick",
+      "d": "precision",
+      "w": 2,
+      "vis": "<div class=\"passage\">Despite the critics' ______ reviews, the film was a huge success with audiences.</div>",
+      "q": "Koja riječ najbolje odgovara praznini?",
+      "opts": [
+        "glowing",
+        "lengthy",
+        "scathing",
+        "honest"
+      ],
+      "a": 2,
+      "why": "„Despite“ signalizira kontrast s uspjehom, pa recenzije moraju biti negativne: scathing."
+    },
+    {
+      "type": "pick",
+      "d": "comprehension",
+      "w": 2,
+      "vis": "<div class=\"passage\">Nisu svi studenti koji su položili ispit došli na ponavljanje.</div>",
+      "q": "Koji iskaz mora biti točan?",
+      "opts": [
+        "Nijedan student koji je došao nije položio",
+        "Neki studenti koji su položili nisu došli",
+        "Svi studenti koji su došli položili su",
+        "Većina studenata preskočila je ponavljanje"
+      ],
+      "a": 1,
+      "why": "„Nisu svi studenti koji su položili došli“ znači da barem jedan student koji je položio nije došao. Ništa više ne slijedi."
+    },
+    {
+      "type": "pick",
+      "d": "relations",
+      "w": 3,
+      "vis": "<div class=\"triad\">THERMOMETER : TEMPERATURE = ODOMETER : ?</div>",
+      "q": "Dovrši analogiju.",
+      "opts": [
+        "Speed",
+        "Distance",
+        "Time",
+        "Pressure"
+      ],
+      "a": 1,
+      "why": "Thermometer mjeri temperaturu; odometer mjeri prijeđenu udaljenost (distance). Speedometer mjeri brzinu (speed)."
+    },
+    {
+      "type": "multi",
+      "d": "vocab",
+      "w": 3,
+      "vis": "<div class=\"triad\">very small</div>",
+      "q": "Odaberi <b>svaku</b> riječ koja znači „very small“.",
+      "hint": "Odaberi sve točne odgovore",
+      "opts": [
+        "minuscule",
+        "copious",
+        "diminutive",
+        "voluminous",
+        "infinitesimal"
+      ],
+      "a": [
+        0,
+        2,
+        4
+      ],
+      "why": "Minuscule, diminutive i infinitesimal znače sićušno. Copious znači obilno, a voluminous vrlo veliko."
+    },
+    {
+      "type": "pick",
+      "d": "precision",
+      "w": 3,
+      "vis": "<div class=\"passage\">The witness was ______: her account changed every time she told it, so the jury found it ______.</div>",
+      "q": "Koji par riječi najbolje odgovara?",
+      "opts": [
+        "consistent … convincing",
+        "nervous … moving",
+        "unreliable … doubtful",
+        "honest … credible"
+      ],
+      "a": 2,
+      "why": "Priča koja se stalno mijenja čini svjedoka nepouzdanim (unreliable), pa porota u nju sumnja. Samo ovaj par staje u oba dijela rečenice."
+    },
+    {
+      "type": "pick",
+      "d": "comprehension",
+      "w": 3,
+      "vis": "<div class=\"passage\">Kada je stigao novi voditelj, ured je iz broda bez kapetana prešao u brod s tri kapetana.</div>",
+      "q": "Što autor sugerira?",
+      "opts": [
+        "Ured je konačno postao organiziran",
+        "Dolazak novog doveo je do zabune oko toga tko je zapravo glavni",
+        "Tim se preselio u veći ured",
+        "Voditelj je zaposlio dva pomoćnika"
+      ],
+      "a": 1,
+      "why": "Prije nitko nije vodio; poslije je previše ljudi pokušavalo preuzeti vodstvo. Obje slike prikazuju nedostatak jasnog vodstva."
+    },
+    {
+      "type": "pick",
+      "d": "relations",
+      "w": 3,
+      "vis": "<div class=\"triad\">Koji par se ne uklapa?</div>",
+      "q": "Svaki par sastoji se od životinje i riječi za njihovu skupinu.",
+      "opts": [
+        "Lavovi – čopor",
+        "Vukovi – čopor",
+        "Krave – jato",
+        "Vrane – ubojstvo"
+      ],
+      "a": 2,
+      "why": "Skupina krava zove se stado. \"Jato\" se koristi za ovce i ptice. \"Ubojstvo\" vrana stvarni je (i pomalo čudan) izraz."
+    },
+    {
+      "type": "order",
+      "d": "precision",
+      "w": 3,
+      "q": "Dodirni rečenice u redoslijedu koji tvori <b>logičnu priču</b>. Svaka točna pozicija donosi bodove.",
+      "hint": "Dodirni redom: 1 = prva rečenica",
+      "opts": [
+        "Nekoliko tjedana kasnije, na buvljaku je primijetila malu zaključanu kutiju.",
+        "Maya je pronašla stari ključ na tavanu svoje bake.",
+        "Na njeno iznenađenje, ključ ju je otvorio.",
+        "Nije odgovarao nijednim vratima u kući."
+      ],
+      "a": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "why": "Pronađen ključ → ne pristaje nijednim vratima → pojavljuje se zaključana kutija → ključ je otvara. Zamjenica u svakoj rečenici odnosi se na prethodnu."
+    }
+  ],
+  "minutes": 14
+}

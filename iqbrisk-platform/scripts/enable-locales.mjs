@@ -27,7 +27,7 @@ fs.writeFileSync(quizFile, quizHtml, "utf8");
 console.log("Updated public/test/index.html");
 
 // 2. Patch member tests: content/tests/*/index.html
-for (const slug of ["quick-iq", "spatial-thinking"]) {
+for (const slug of ["quick-iq", "spatial-thinking", "verbal-intelligence", "visual-memory", "focus-concentration", "emotional-intelligence"]) {
   const testFile = path.join(root, "content/tests", slug, "index.html");
   let html = fs.readFileSync(testFile, "utf8");
   html = html.replace(/const LOCALES=\[[^\]]+\];/, `const LOCALES=${listLiteral};`);

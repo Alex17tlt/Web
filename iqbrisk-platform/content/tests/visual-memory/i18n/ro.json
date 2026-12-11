@@ -1,0 +1,192 @@
+{
+  "ui": {
+    "tag": "Memorie vizuală · 10 minute",
+    "title": "Cât de bună este <em>memoria ta vizuală</em>?",
+    "desc": "Scene animate, modele intermitente, obiecte în mișcare și schimbări ascunse. Șase provocări scurte îți arată cât de multe rețin ochii tăi și care este cel mai dezvoltat tip de memorie vizuală pe care îl ai.",
+    "parts": "părți",
+    "minutes": "minute",
+    "skills": "abilități",
+    "start": "Începe testul",
+    "go": "Start",
+    "partOf": "Partea {n} din {t}",
+    "rules": [
+      "Fiecare parte începe cu o scurtă demonstrație a ceea ce trebuie să faci.",
+      "Privește cu atenție: majoritatea lucrurilor sunt afișate o singură dată.",
+      "Modelele devin mai lungi pe măsură ce reușești.",
+      "Totul se întrerupe dacă părăsești aplicația."
+    ],
+    "disclaimer": "Rezultatele tale reprezintă o măsură de antrenament bazată pe sarcini clasice de memorie, precum blocurile Corsi, reamintirea modelelor, detectarea schimbărilor și urmărirea obiectelor. Acestea nu reprezintă o evaluare clinică sau standardizată.",
+    "sec": {
+      "corsi": {
+        "name": "Memoria secvențelor",
+        "title": "Repetă secvența",
+        "instr": "Blocurile se vor aprinde unul câte unul. Apoi atinge-le în aceeași ordine. Fiecare succes adaugă încă un bloc."
+      },
+      "scene1": {
+        "name": "Memoria scenelor",
+        "title": "O zi în parc",
+        "instr": "Urmărește o scurtă scenă animată timp de aproximativ 10 secunde. Apoi răspunde la întrebări despre ceea ce ai văzut.",
+        "qKite": "Ce culoare avea zmeul?",
+        "qBirds": "Câte păsări au zburat pe cer?",
+        "qBike": "În ce direcție mergea biciclistul?",
+        "qDog": "Ce urmărea câinele?",
+        "things": [
+          {
+            "k": "ball",
+            "name": "O minge"
+          },
+          {
+            "k": "frisbee",
+            "name": "Un frisbee"
+          },
+          {
+            "k": "stick",
+            "name": "Un băț"
+          },
+          {
+            "k": "bone",
+            "name": "Un os"
+          }
+        ]
+      },
+      "matrix": {
+        "name": "Memoria modelelor",
+        "title": "Reține modelul",
+        "instr": "Unele plăcuțe se vor întoarce pentru o clipă. Reține unde au fost, apoi atinge aceleași plăcuțe. Modelul crește pe măsură ce avansezi."
+      },
+      "change": {
+        "name": "Detectarea schimbărilor",
+        "title": "Ce s-a schimbat?",
+        "instr": "Privește rafturile. După o clipire rapidă, un lucru va fi diferit: o culoare nouă, un obiect lipsă sau unul nou. Atinge locul unde s-a produs schimbarea.",
+        "miss": {
+          "color": "Ratat: un obiect și-a schimbat culoarea aici.",
+          "gone": "Ratat: un obiect a dispărut de aici.",
+          "new": "Ratat: un obiect nou a apărut aici."
+        }
+      },
+      "mot": {
+        "name": "Urmărirea mișcării",
+        "title": "Urmărește mingile",
+        "instr": "Câteva mingi se vor aprinde. Apoi toate vor arăta la fel și vor începe să se miște. Ține-le sub observație și găsește-le când se opresc."
+      },
+      "scene2": {
+        "name": "Memoria scenelor",
+        "title": "O seară ploioasă",
+        "instr": "Încă o scenă animată, de data aceasta în oraș, noaptea. Reține cât de mult poți.",
+        "qTram": "Ce număr era pe tramvai?",
+        "qWin": "Câte ferestre erau aprinse?",
+        "qUmb": "Ce culoare avea umbrela?",
+        "qClock": "Ce oră arăta ceasul din stradă?"
+      }
+    },
+    "watch": "Ceas",
+    "yourTurn": "E rândul tău",
+    "level": "Lungime {n}",
+    "correct": "Corect!",
+    "wrong": "Nu chiar",
+    "cells": "{n} piese",
+    "tapCells": "Apasă {n} piese",
+    "gotOf": "{n} din {t} corecte",
+    "remember": "Reține",
+    "tapChanged": "Apasă ce s-a schimbat",
+    "trackThese": "Reține aceste {n}",
+    "follow": "Urmează-le",
+    "findThese": "Găsește cele {n} mingi",
+    "sceneHint": "Întrebările urmează după scenă",
+    "colors": [
+      {
+        "k": "red",
+        "hex": "#E5484D",
+        "name": "Roșu"
+      },
+      {
+        "k": "blue",
+        "hex": "#3E63DD",
+        "name": "Albastru"
+      },
+      {
+        "k": "yellow",
+        "hex": "#F2C230",
+        "name": "Galben"
+      },
+      {
+        "k": "green",
+        "hex": "#17A85A",
+        "name": "Verde"
+      }
+    ],
+    "left": "← Stânga",
+    "right": "Dreapta →",
+    "levels": [
+      [
+        92,
+        "Fotografică"
+      ],
+      [
+        80,
+        "Excepțional"
+      ],
+      [
+        62,
+        "Puternic"
+      ],
+      [
+        42,
+        "Tipic"
+      ],
+      [
+        0,
+        "În formare"
+      ]
+    ],
+    "types": {
+      "master": [
+        "Memorie vizuală",
+        "Modele, scene, secvențe și obiecte în mișcare: memoria ta vizuală reține aproape totul."
+      ],
+      "low": [
+        "Privire de ansamblu",
+        "Reții imaginea de ansamblu mai degrabă decât detaliile. Jocuri zilnice scurte de memorie îți vor ascuți rapid capacitatea de reamintire vizuală."
+      ],
+      "sequence": [
+        "Maestru al secvențelor",
+        "Reții ordinea lucrurilor: pașii, traseele și secvențele rămân întipărite în mintea ta."
+      ],
+      "pattern": [
+        "Păstrător de modele",
+        "Reții cu ușurință aranjamente și modele, ca o fotografie a locului unde se afla totul."
+      ],
+      "detail": [
+        "Observator de detalii",
+        "Observi și reții detalii pe care alții le ratează: culori, numere și mici schimbări."
+      ],
+      "tracking": [
+        "Urmăritor de mișcare",
+        "Urmărești bine obiectele în mișcare și monitorizezi mai multe obiecte simultan."
+      ]
+    },
+    "yourType": "Tipul tău de memorie vizuală",
+    "profile": "Profilul tău",
+    "domains": {
+      "sequence": "Memorie secvențială",
+      "pattern": "Memorie vizuală",
+      "detail": "Detalii și schimbări",
+      "tracking": "Urmărire mișcare"
+    },
+    "numbers": "Numerele tale",
+    "stCorsi": "Cea mai lungă secvență repetată",
+    "stMatrix": "Cel mai mare tipar reținut",
+    "stScenes": "Întrebări despre scenă corecte",
+    "stChange": "Modificări observate",
+    "stMot": "Bile urmărite corect",
+    "blind": "Punctul tău mort",
+    "tips": {
+      "sequence": "când trebuie să reții o ordine, spune-o într-un ritm sau transform-o într-o scurtă poveste.",
+      "pattern": "grupează piesele în forme, cum ar fi o linie, un colț sau o literă, în loc să le reții pe rând.",
+      "detail": "scanează o scenă cu un scop: culorile mai întâi, apoi numerele, apoi orice se mișcă. Denumirea detaliilor ajută la memorare.",
+      "tracking": "ține-ți privirea în centru, între ținte, și urmărește grupul ca pe o singură formă."
+    },
+    "again": "Reia testul"
+  },
+  "minutes": 10
+}

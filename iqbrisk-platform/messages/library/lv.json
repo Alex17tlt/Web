@@ -53,6 +53,10 @@
     "sharpMind": {
       "name": "Asa prāta pamati",
       "description": "Sešas praktiskas atmiņas, loģikas un koncentrēšanās treniņu nodarbības ar vingrinājumu katrā no tām."
+    },
+    "independentMind": {
+      "name": "Neatkarīgs prāts",
+      "description": "Piecpadsmit nodarbības par grupas spiedienu, autoritāti un lomām. Uzzini, kā rīkojies, un saņem savu neatkarības profilu."
     }
   },
   "tests": {
@@ -75,6 +79,22 @@
     "memoryCapacity": {
       "name": "Darba atmiņas kapacitāte",
       "description": "Trīspadsmit uzdevumi par aktīvu secību atcerēšanos un mentālu manipulāciju."
+    },
+    "verbalIntelligence": {
+      "name": "Verbālās inteliģences tests",
+      "description": "Divdesmit uzdevumi par vārdu krājumu, analogijām, mānīgiem teikumiem un īsiem tekstiem. Profils par tavu spēcīgāko verbālo prasmi."
+    },
+    "visualMemory": {
+      "name": "Vizuālās atmiņas tests",
+      "description": "Seši izaicinājumi ar ainām, mirgojošiem rakstiem, kustīgiem objektiem un slēptām izmaiņām."
+    },
+    "focusConcentration": {
+      "name": "Uzmanības un koncentrēšanās tests",
+      "description": "Pieci izaicinājumi par reakciju, pacietību, novēršanos un skaitīšanu, kamēr figūras turpina kustēties."
+    },
+    "emotionalIntelligence": {
+      "name": "Emocionālās inteliģences tests",
+      "description": "Pieci izaicinājumi par acumirklī redzamām sejām, īstiem un pieklājīgiem smaidiem, ziņu toni un ikdienas situācijām."
     }
   },
   "legal": {

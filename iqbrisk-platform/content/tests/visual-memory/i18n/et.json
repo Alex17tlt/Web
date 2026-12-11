@@ -1,0 +1,192 @@
+{
+  "ui": {
+    "tag": "Visuaalne mälu · 10 minutit",
+    "title": "Kui hea on sinu <em>visuaalne mälu</em>?",
+    "desc": "Animeeritud stseenid, vilkuvad mustrid, liikuvad objektid ja peidetud muutused. Kuus lühikest väljakutset näitavad, kui palju su silmad tegelikult meeles hoiavad ja milline visuaalse mälu liik on sinu tugevaim.",
+    "parts": "osa",
+    "minutes": "minutit",
+    "skills": "oskust",
+    "start": "Alusta testi",
+    "go": "Alusta",
+    "partOf": "Osa {n}/{t}",
+    "rules": [
+      "Iga osa algab lühikese demoga, mis näitab, mida teha.",
+      "Vaata tähelepanelikult: enamikku asju näidatakse ainult üks kord.",
+      "Mustrid muutuvad aina pikemaks, kui edukalt vastad.",
+      "Kõik peatub, kui lahkud rakendusest."
+    ],
+    "disclaimer": "Sinu tulemused on treeningmõõdik, mis põhineb klassikalistel mälaulesannetel nagu Corsi plokid, mustrite meeldejätmine, muutuste tuvastamine ja objektide jälgimine. Need ei ole kliiniline ega standardiseeritud hindamine.",
+    "sec": {
+      "corsi": {
+        "name": "Jadamälu",
+        "title": "Korda jada",
+        "instr": "Plokid süttivad ükshaaval. Seejärel vajuta neid samas järjekorras. Iga õnnestumine lisab ühe ploki juurde."
+      },
+      "scene1": {
+        "name": "Stseenimälu",
+        "title": "Päev pargis",
+        "instr": "Vaata umbes 10 sekundit lühikest animeeritud stseeni. Seejärel vasta küsimustele selle kohta, mida nägid.",
+        "qKite": "Mis värvi lohe oli?",
+        "qBirds": "Mitu lindu lendas üle taeva?",
+        "qBike": "Millises suunas jalgrattur sõitis?",
+        "qDog": "Mida koer taga ajas?",
+        "things": [
+          {
+            "k": "ball",
+            "name": "Pall"
+          },
+          {
+            "k": "frisbee",
+            "name": "Frisbee"
+          },
+          {
+            "k": "stick",
+            "name": "Kepp"
+          },
+          {
+            "k": "bone",
+            "name": "Luu"
+          }
+        ]
+      },
+      "matrix": {
+        "name": "Mustrimälu",
+        "title": "Jäta muster meelde",
+        "instr": "Mõned klotsid pööruvad hetkeks ümber. Jäta meelde, kus need olid, ja vajuta seejärel samu klotse. Muster muutub aina suuremaks."
+      },
+      "change": {
+        "name": "Muutuste tuvastamine",
+        "title": "Mis muutus?",
+        "instr": "Vaata riiuleid. Pärast lühikest välku on üks asi teistsugune: uus värv, kadunud ese või uus ese. Vajuta kohta, kus muutus toimus.",
+        "miss": {
+          "color": "Jäi märkamata: siin vahetas ese värvi.",
+          "gone": "Jäi märkamata: siit kadus ese ära.",
+          "new": "Jäi märkamata: siin ilmus uus ese."
+        }
+      },
+      "mot": {
+        "name": "Liikumise jälgimine",
+        "title": "Jälgi pallide liikumist",
+        "instr": "Mõned pallid süttivad. Siis näevad kõik välja ühesugused ja hakkavad liikuma. Hoia neid silma peal ja leia nad üles, kui nad peatuvad."
+      },
+      "scene2": {
+        "name": "Stseenimälu",
+        "title": "Vihmane õhtu",
+        "instr": "Veel üks animeeritud stseen, seekord öises linnas. Jäta meeles nii palju kui suudad.",
+        "qTram": "Mis number oli trammil?",
+        "qWin": "Mitu akent süttis?",
+        "qUmb": "Mis värvi vihmavari oli?",
+        "qClock": "Kui palju näitas tänavakell?"
+      }
+    },
+    "watch": "Vaata",
+    "yourTurn": "Sinu kord",
+    "level": "Pikkus {n}",
+    "correct": "Õige!",
+    "wrong": "Peaaegu",
+    "cells": "{n} ruutu",
+    "tapCells": "Puuduta {n} ruutu",
+    "gotOf": "{n} {t}-st õigesti",
+    "remember": "Jäta meelde",
+    "tapChanged": "Puuduta, mis muutus",
+    "trackThese": "Jäta need {n} meelde",
+    "follow": "Jälgi neid",
+    "findThese": "Leia {n} palli",
+    "sceneHint": "Küsimused tulevad pärast stseeni",
+    "colors": [
+      {
+        "k": "red",
+        "hex": "#E5484D",
+        "name": "Punane"
+      },
+      {
+        "k": "blue",
+        "hex": "#3E63DD",
+        "name": "Sinine"
+      },
+      {
+        "k": "yellow",
+        "hex": "#F2C230",
+        "name": "Kollane"
+      },
+      {
+        "k": "green",
+        "hex": "#17A85A",
+        "name": "Roheline"
+      }
+    ],
+    "left": "← Vasak",
+    "right": "Parem →",
+    "levels": [
+      [
+        92,
+        "Kaamerataoline"
+      ],
+      [
+        80,
+        "Erakordne"
+      ],
+      [
+        62,
+        "Tugev"
+      ],
+      [
+        42,
+        "Tavaline"
+      ],
+      [
+        0,
+        "Kujunemas"
+      ]
+    ],
+    "types": {
+      "master": [
+        "Kaamerameel",
+        "Mustrid, stseenid, jadad ja liikuvad objektid: sinu visuaalne mälu jätab meelde peaaegu kõik."
+      ],
+      "low": [
+        "Suurpildi nägija",
+        "Sa haarat pigem tervikpilti kui üksikasju. Lühikesed igapäevased mälumängud teritavad sinu visuaalset mälu kiiresti."
+      ],
+      "sequence": [
+        "Jadameister",
+        "Sa mäletad asjade järjekorda: sammud, marsruudid ja jadad jäävad meelde."
+      ],
+      "pattern": [
+        "Mustrihoidja",
+        "Sa hoiad paigutusi ja mustreid vaevata peas, nagu foto sellest, kus kõik asusid."
+      ],
+      "detail": [
+        "Detailipüüdja",
+        "Sa märkad ja mäletad üksikasju, millest teised mööda vaatavad: värve, numbreid ja väikseid muutusi."
+      ],
+      "tracking": [
+        "Liikumisjälgija",
+        "Sa jälgid liikuvaid asju hästi ja hoiad korraga silmas mitut objekti."
+      ]
+    },
+    "yourType": "Sinu visuaalmälu tüüp",
+    "profile": "Sinu profiil",
+    "domains": {
+      "sequence": "Jadamälu",
+      "pattern": "Mustrimälu",
+      "detail": "Detailid ja muutused",
+      "tracking": "Liikumisjälgimine"
+    },
+    "numbers": "Sinu numbrid",
+    "stCorsi": "Pikim korratud jada",
+    "stMatrix": "Suurim meenutatud muster",
+    "stScenes": "Stseeniküsimused õigesti",
+    "stChange": "Leitud muudatused",
+    "stMot": "Õigesti jälgitud pallid",
+    "blind": "Sinu pimekoht",
+    "tips": {
+      "sequence": "kui pead järjekorda meeles pidama, ütle see rütmiliselt ette või tee sellest lühike lugu.",
+      "pattern": "rühmita klotsid kujunditeks – näiteks jooneks, nurgaks või täheks – selle asemel, et neid ükshaaval meeles pidada.",
+      "detail": "skänni stseeni teadlikult: kõigepealt värvid, siis numbrid, siis kõik, mis liigub. Detailide nimetamine aitab neil meeles püsida.",
+      "tracking": "hoia pilk sihtmärkide vahelise keskkoha peal ja jälgi rühma kui ühte kujundit."
+    },
+    "again": "Tee test uuesti"
+  },
+  "minutes": 10
+}

@@ -53,6 +53,10 @@
     "sharpMind": {
       "name": "Terava mõistuse alused",
       "description": "Kuus praktilist mälu, loogika ja keskendumise treeningu õppetundi, igaühes harjutus."
+    },
+    "independentMind": {
+      "name": "Sõltumatu meel",
+      "description": "Viisteist õppetundi rühmasurve, autoriteedi ja rollide kohta. Vaata, kuidas sa käitud, ja saa seejärel oma sõltumatuse profiil."
     }
   },
   "tests": {
@@ -75,6 +79,22 @@
     "memoryCapacity": {
       "name": "Töömälu maht",
       "description": "Kolmteist järjestikuse raskusega ülesannet aktiivse meeldejätmise ja mentaalse töötlemise kohta."
+    },
+    "verbalIntelligence": {
+      "name": "Verbaalse intelligentsuse test",
+      "description": "Kakskümmend ülesannet sõnavara, analoogiate, keeruliste lausete ja lühitekstide kohta. Profiil sinu tugevaimast verbaalsest oskusest."
+    },
+    "visualMemory": {
+      "name": "Visuaalse mälu test",
+      "description": "Kuus väljakutset stseenide, vilkuvate mustrite, liikuvate objektide ja peidetud muudatustega."
+    },
+    "focusConcentration": {
+      "name": "Tähelepanu ja keskendumise test",
+      "description": "Viis väljakutset reaktsiooni, kannatlikkuse, häirumise ja lugemise kohta, samal ajal kui kujundid pidevalt liiguvad."
+    },
+    "emotionalIntelligence": {
+      "name": "Emotsionaalse intelligentsuse test",
+      "description": "Viis väljakutset vilkuvate nägude, pärite ja viisakate naeratuste, sõnumite tooni ja igapäevaste olukordade kohta."
     }
   },
   "legal": {

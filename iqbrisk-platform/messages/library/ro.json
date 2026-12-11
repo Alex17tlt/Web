@@ -53,6 +53,10 @@
     "sharpMind": {
       "name": "Fundamentele minții agere",
       "description": "Șase lecții de antrenament practic pentru memorie, logică și concentrare, cu un exercițiu în fiecare lecție."
+    },
+    "independentMind": {
+      "name": "Minte independentă",
+      "description": "Cincisprezece lecții despre presiunea grupului, autoritate și roluri. Vezi cum acționezi, apoi obține profilul tău de independență."
     }
   },
   "tests": {
@@ -75,6 +79,22 @@
     "memoryCapacity": {
       "name": "Test de capacitate a memoriei de lucru",
       "description": "Treisprezece provocări progresive privind reținerea secvențelor și manipularea mentală."
+    },
+    "verbalIntelligence": {
+      "name": "Test de inteligență verbală",
+      "description": "Douăzeci de sarcini despre vocabular, analogii, propoziții capcană și texte scurte. Un profil al celei mai puternice abilități verbale ale tale."
+    },
+    "visualMemory": {
+      "name": "Test de memorie vizuală",
+      "description": "Șase provocări cu scene, modele intermitente, obiecte în mișcare și schimbări ascunse."
+    },
+    "focusConcentration": {
+      "name": "Test de concentrare și atenție",
+      "description": "Cinci provocări despre reacție, răbdare, distragere și numărare în timp ce formele continuă să se miște."
+    },
+    "emotionalIntelligence": {
+      "name": "Test de inteligență emoțională",
+      "description": "Cinci provocări despre fețe trecătoare, zâmbete reale și politicoase, tonul mesajelor și situații cotidiene."
     }
   },
   "legal": {

@@ -1,0 +1,192 @@
+{
+  "ui": {
+    "tag": "Vizuális memória · 10 perc",
+    "title": "Milyen jó a <em>vizuális memóriád</em>?",
+    "desc": "Animált jelenetek, villanó minták, mozgó tárgyak és rejtett változások. Hat rövid feladat megmutatja, mennyit jegyzel meg valójában, és melyik típusú vizuális memóriád a legerősebb.",
+    "parts": "rész",
+    "minutes": "perc",
+    "skills": "készség",
+    "start": "Teszt indítása",
+    "go": "Indítás",
+    "partOf": "{n}. rész, összesen: {t}",
+    "rules": [
+      "Minden rész egy rövid bemutatóval kezdődik, hogy tudd, mit kell tenned.",
+      "Figyelj jól: a legtöbb dolgot csak egyszer mutatjuk meg.",
+      "A minták hosszabbak lesznek, ahogy haladsz.",
+      "Minden szünetel, ha kilépsz az alkalmazásból."
+    ],
+    "disclaimer": "Az eredményeid olyan klasszikus memóriafeladatokon alapulnak, mint a Corsi-kockák, mintafelidézés, változásészlelés és tárgykövetés. Ezek nem klinikai vagy szabványosított értékelések.",
+    "sec": {
+      "corsi": {
+        "name": "Sorrendi memória",
+        "title": "Ismételd meg a sorrendet",
+        "instr": "A kockák sorban kigyulladnak. Ezután koppints rájuk ugyanabban a sorrendben. Minden sikerrel egy újabb kocka adódik hozzá."
+      },
+      "scene1": {
+        "name": "Jelenetmemória",
+        "title": "Egy nap a parkban",
+        "instr": "Nézz meg egy rövid, kb. 10 másodperces animált jelenetet. Ezután válaszolj a látottakkal kapcsolatos kérdésekre.",
+        "qKite": "Milyen színű volt a sárkány?",
+        "qBirds": "Hány madár repült át az égen?",
+        "qBike": "Melyik irányba tekert a kerékpáros?",
+        "qDog": "Mit kergetett a kutya?",
+        "things": [
+          {
+            "k": "ball",
+            "name": "Egy labdát"
+          },
+          {
+            "k": "frisbee",
+            "name": "Egy frizbit"
+          },
+          {
+            "k": "stick",
+            "name": "Egy botot"
+          },
+          {
+            "k": "bone",
+            "name": "Egy csontot"
+          }
+        ]
+      },
+      "matrix": {
+        "name": "Mintamemória",
+        "title": "Jegyezd meg a mintát",
+        "instr": "Néhány csempe egy pillanatra megfordul. Jegyezd meg, hol voltak, majd koppints ugyanazokra a csempékre. A minta a haladásoddal együtt bővül."
+      },
+      "change": {
+        "name": "Változásészlelés",
+        "title": "Mi változott?",
+        "instr": "Nézd a polcokat. Egy gyors villanás után valami más lesz: új szín, hiányzó tárgy vagy egy új elem. Koppints arra a helyre, ahol a változás történt.",
+        "miss": {
+          "color": "Nem talált: itt egy tárgy színe megváltozott.",
+          "gone": "Nem talált: innen eltűnt egy tárgy.",
+          "new": "Nem talált: ide egy új tárgy került."
+        }
+      },
+      "mot": {
+        "name": "Mozgáskövetés",
+        "title": "Kövesd a labdákat",
+        "instr": "Néhány labda kigyullad. Aztán mind egyformává válik és mozogni kezd. Tartsd rajtuk a szemed, és találd meg őket, amikor megállnak."
+      },
+      "scene2": {
+        "name": "Jelenetmemória",
+        "title": "Egy esős este",
+        "instr": "Még egy animált jelenet, ezúttal az éjszakai városban. Jegyezz meg annyit, amennyit csak tudsz.",
+        "qTram": "Milyen szám volt a villamoson?",
+        "qWin": "Hány ablak világított?",
+        "qUmb": "Milyen színű volt az esernyő?",
+        "qClock": "Hány órát mutatott az utcai óra?"
+      }
+    },
+    "watch": "Óra",
+    "yourTurn": "Te jössz",
+    "level": "Hossz: {n}",
+    "correct": "Helyes!",
+    "wrong": "Nem egészen",
+    "cells": "{n} csempe",
+    "tapCells": "Koppints {n} csempére",
+    "gotOf": "{n}/{t} helyes",
+    "remember": "Jegyezd meg",
+    "tapChanged": "Koppints arra, ami változott",
+    "trackThese": "Jegyezd meg ezt a {n} elemet",
+    "follow": "Kövesd őket",
+    "findThese": "Találd meg a {n} labdát",
+    "sceneHint": "A kérdések a jelenet után jönnek",
+    "colors": [
+      {
+        "k": "red",
+        "hex": "#E5484D",
+        "name": "Piros"
+      },
+      {
+        "k": "blue",
+        "hex": "#3E63DD",
+        "name": "Kék"
+      },
+      {
+        "k": "yellow",
+        "hex": "#F2C230",
+        "name": "Sárga"
+      },
+      {
+        "k": "green",
+        "hex": "#17A85A",
+        "name": "Zöld"
+      }
+    ],
+    "left": "← Balra",
+    "right": "Jobbra →",
+    "levels": [
+      [
+        92,
+        "Fényképszerű"
+      ],
+      [
+        80,
+        "Kivételes"
+      ],
+      [
+        62,
+        "Erős"
+      ],
+      [
+        42,
+        "Átlagos"
+      ],
+      [
+        0,
+        "Fejlődő"
+      ]
+    ],
+    "types": {
+      "master": [
+        "Fénykép-memória",
+        "Minták, jelenetek, sorozatok és mozgó tárgyak: a vizuális memóriád szinte mindent megjegyez."
+      ],
+      "low": [
+        "Átfogó látásmód",
+        "Inkább a nagy egészet látod, mint a részleteket. Rövid napi memóriajátékokkal gyorsan élesítheted a vizuális felidézést."
+      ],
+      "sequence": [
+        "Sorrend-mester",
+        "Emlékszel a dolgok sorrendjére: a lépések, útvonalak és szekvenciák megmaradnak benned."
+      ],
+      "pattern": [
+        "Minta-megőrző",
+        "Könnyedén megjegyzed az elrendezéseket és mintákat, mintha lefényképezted volna, mi hol volt."
+      ],
+      "detail": [
+        "Részlet-vadász",
+        "Észreveszed és megjegyzed azokat a részleteket, amik másoknak elkerülik a figyelmét: színek, számok és apró változások."
+      ],
+      "tracking": [
+        "Mozgáskövető",
+        "Jól követed a mozgó dolgokat, és egyszerre több tárgyat is szemmel tudsz tartani."
+      ]
+    },
+    "yourType": "A vizuális memóriatípusod",
+    "profile": "A profilod",
+    "domains": {
+      "sequence": "Sorrend-memória",
+      "pattern": "Minta-memória",
+      "detail": "Részletek és változások",
+      "tracking": "Mozgáskövetés"
+    },
+    "numbers": "Számaid",
+    "stCorsi": "Leghosszabb megismételt sorozat",
+    "stMatrix": "Legnagyobb megjegyzett minta",
+    "stScenes": "Helyes válaszok a jelenetre",
+    "stChange": "Észrevett változások",
+    "stMot": "Helyesen követett labdák",
+    "blind": "Vakfoltod",
+    "tips": {
+      "sequence": "Amikor sorrendet kell megjegyezned, mondd ki ritmusban, vagy alakítsd rövid történetté.",
+      "pattern": "Csoportosítsd a csempéket alakzatokba, például vonallá, sarokká vagy betűvé, ahelyett, hogy egyenként jegyeznéd meg őket.",
+      "detail": "Pásztázd végig a jelenetet tudatosan: először a színeket, aztán a számokat, végül a mozgó dolgokat. A részletek megnevezése segít a megjegyzésben.",
+      "tracking": "Tartsd a szemed a célpontok közötti középponton, és kövesd a csoportot egyetlen alakzatként."
+    },
+    "again": "Töltsd ki újra a tesztet"
+  },
+  "minutes": 10
+}

@@ -1,0 +1,192 @@
+{
+  "ui": {
+    "tag": "Vizualno pamćenje · 10 minuta",
+    "title": "Koliko je dobro tvoje <em>vizualno pamćenje</em>?",
+    "desc": "Animirani prizori, treptajući obrasci, pokretni objekti i skrivene promjene. Šest kratkih izazova pokazuje koliko tvoje oči stvarno pamte i koja je vrsta vizualnog pamćenja tvoja najjača.",
+    "parts": "dijelovi",
+    "minutes": "minuta",
+    "skills": "vještine",
+    "start": "Započni test",
+    "go": "Start",
+    "partOf": "Dio {n} od {t}",
+    "rules": [
+      "Svaki dio počinje kratkom demonstracijom zadatka.",
+      "Gledaj pažljivo: većina stvari prikazuje se samo jednom.",
+      "Obrasci postaju sve dulji kako uspijevaš.",
+      "Ako izađeš iz aplikacije, sve se pauzira."
+    ],
+    "disclaimer": "Tvoji rezultati mjera su treniranja temeljena na klasičnim zadacima pamćenja poput Corsijevih blokova, prisjećanja obrazaca, otkrivanja promjena i praćenja objekata. Nisu klinička ni standardizirana procjena.",
+    "sec": {
+      "corsi": {
+        "name": "Pamćenje slijeda",
+        "title": "Ponovi slijed",
+        "instr": "Kocke će se upaliti jedna po jedna. Zatim ih dodirni istim redoslijedom. Svaki uspjeh dodaje još jednu kocku."
+      },
+      "scene1": {
+        "name": "Pamćenje prizora",
+        "title": "Dan u parku",
+        "instr": "Pogledaj kratki animirani prizor od oko 10 sekundi. Zatim odgovori na pitanja o onome što si vidio/la.",
+        "qKite": "Koje je boje bio zmaj?",
+        "qBirds": "Koliko je ptica preletjelo nebo?",
+        "qBike": "U kojem je smjeru išao biciklist?",
+        "qDog": "Što je pas ganjao?",
+        "things": [
+          {
+            "k": "ball",
+            "name": "Lopta"
+          },
+          {
+            "k": "frisbee",
+            "name": "Frisbee"
+          },
+          {
+            "k": "stick",
+            "name": "Štap"
+          },
+          {
+            "k": "bone",
+            "name": "Kost"
+          }
+        ]
+      },
+      "matrix": {
+        "name": "Pamćenje obrazaca",
+        "title": "Zapamti obrazac",
+        "instr": "Neke će se pločice na trenutak okrenuti. Zapamti gdje su bile, a zatim dodirni iste pločice. Obrazac raste kako napreduješ."
+      },
+      "change": {
+        "name": "Otkrivanje promjena",
+        "title": "Što se promijenilo?",
+        "instr": "Pogledaj police. Nakon brzog bljeska jedna stvar bit će drugačija: nova boja, objekt koji nedostaje ili novi objekt. Dodirni mjesto gdje se promijenilo.",
+        "miss": {
+          "color": "Promašaj: objekt je ovdje promijenio boju.",
+          "gone": "Promašaj: objekt je ovdje nestao.",
+          "new": "Promašaj: ovdje se pojavio novi objekt."
+        }
+      },
+      "mot": {
+        "name": "Praćenje kretanja",
+        "title": "Prati lopte",
+        "instr": "Nekoliko će se lopti upaliti. Zatim sve izgledaju isto i počnu se kretati. Prati ih pogledom i pronađi ih kad se zaustave."
+      },
+      "scene2": {
+        "name": "Pamćenje prizora",
+        "title": "Kišna večer",
+        "instr": "Još jedan animirani prizor, ovaj put u gradu noću. Zapamti što više možeš.",
+        "qTram": "Koji je broj bio na tramvaju?",
+        "qWin": "Koliko se prozora upalilo?",
+        "qUmb": "Koje boje je bio kišobran?",
+        "qClock": "Koliko je sati pokazivao ulični sat?"
+      }
+    },
+    "watch": "Gledaj",
+    "yourTurn": "Na redu si ti",
+    "level": "Duljina {n}",
+    "correct": "Točno!",
+    "wrong": "Nije baš",
+    "cells": "{n} pločica",
+    "tapCells": "Dodirni {n} pločica",
+    "gotOf": "{n} od {t} točno",
+    "remember": "Zapamti",
+    "tapChanged": "Dodirni što se promijenilo",
+    "trackThese": "Zapamti ovih {n}",
+    "follow": "Prati ih",
+    "findThese": "Pronađi {n} loptica",
+    "sceneHint": "Pitanja dolaze nakon scene",
+    "colors": [
+      {
+        "k": "red",
+        "hex": "#E5484D",
+        "name": "Crvena"
+      },
+      {
+        "k": "blue",
+        "hex": "#3E63DD",
+        "name": "Plava"
+      },
+      {
+        "k": "yellow",
+        "hex": "#F2C230",
+        "name": "Žuta"
+      },
+      {
+        "k": "green",
+        "hex": "#17A85A",
+        "name": "Zelena"
+      }
+    ],
+    "left": "← Lijevo",
+    "right": "Desno →",
+    "levels": [
+      [
+        92,
+        "Kao fotoaparat"
+      ],
+      [
+        80,
+        "Izvanredno"
+      ],
+      [
+        62,
+        "Snažno"
+      ],
+      [
+        42,
+        "Tipično"
+      ],
+      [
+        0,
+        "U razvoju"
+      ]
+    ],
+    "types": {
+      "master": [
+        "Fotografski um",
+        "Obrasci, scene, nizovi i pokretni objekti: tvoje vizualno pamćenje zadržava gotovo sve."
+      ],
+      "low": [
+        "Pogled na cjelinu",
+        "Uočavaš cjelinu umjesto pojedinosti. Kratke dnevne igre pamćenja brzo će izoštriti tvoje vizualno prisjećanje."
+      ],
+      "sequence": [
+        "Majstor nizova",
+        "Pamtiš redoslijed stvari: koraci, rute i nizovi ostaju s tobom."
+      ],
+      "pattern": [
+        "Čuvar obrazaca",
+        "S lakoćom držiš rasporede i obrasce u glavi, poput fotografije gdje je sve bilo."
+      ],
+      "detail": [
+        "Lovac na detalje",
+        "Uočavaš i pamtiš detalje koje drugima promaknu: boje, brojeve i male promjene."
+      ],
+      "tracking": [
+        "Pratitelj kretanja",
+        "Dobro pratiš kretanje i istovremeno držiš u vidiku više objekata."
+      ]
+    },
+    "yourType": "Tvoj tip vizualnog pamćenja",
+    "profile": "Tvoj profil",
+    "domains": {
+      "sequence": "Nizovi",
+      "pattern": "Obrasci",
+      "detail": "Detalji i promjene",
+      "tracking": "Kretanje"
+    },
+    "numbers": "Tvoji brojevi",
+    "stCorsi": "Najduži ponovljeni niz",
+    "stMatrix": "Najveći zapamćeni uzorak",
+    "stScenes": "Točni odgovori o sceni",
+    "stChange": "Uočene promjene",
+    "stMot": "Ispravno praćene loptice",
+    "blind": "Tvoja slijepa točka",
+    "tips": {
+      "sequence": "kada trebaš zapamtiti redoslijed, izgovori ga u ritmu ili ga pretvori u kratku priču.",
+      "pattern": "grupiraj pločice u oblike, poput linije, kuta ili slova, umjesto da ih pamtiš jednu po jednu.",
+      "detail": "namjerno skeniraj scenu: prvo boje, zatim brojeve, pa sve što se miče. Imenovanje detalja pomaže da ti ostanu u sjećanju.",
+      "tracking": "drži pogled na središtu između ciljeva i prati grupu kao jedan oblik."
+    },
+    "again": "Ponovi test"
+  },
+  "minutes": 10
+}

@@ -1,0 +1,425 @@
+{
+  "ui": {
+    "tag": "Verbālā inteliģence · 14 minūtes",
+    "title": "Verbālās <em>inteliģences</em> tests",
+    "story": "Vārdu krājums, analogijas, mānīgi teikumi un īsi teksti ar slēptu nozīmi. Uzzini, cik asa ir tava angļu valoda un kāda verbālā prasme tev ir spēcīgākā.",
+    "questions": "uzdevumi",
+    "minutes": "minūtes",
+    "formats": "prasmes",
+    "start": "Sākt testu",
+    "rules": [
+      "Dažiem uzdevumiem ir vairākas pareizas atbildes: atzīmē visas.",
+      "1. uzdevums ir 16 sekunžu zibens raunds.",
+      "Uzdevumu vari izlaist, bet atpakaļ atgriezties nevari.",
+      "Ja pamet lietotni, taimeris apstājas."
+    ],
+    "disclaimer": "Tavs rezultāts rāda, cik lielu punktu daļu tu ieguvi — grūtākie uzdevumi dod vairāk punktu, un uzdevumiem ar vairākām atbildēm iespējams daļējs vērtējums. Tā ir treniņu mērīšana angļu valodas lietotājiem, nevis standartizēts novērtējums.",
+    "domains": {
+      "vocab": "Vārdi",
+      "relations": "Attiecības",
+      "precision": "Precizitāte",
+      "comprehension": "Lasīšana"
+    },
+    "tips": {
+      "vocab": "katru dienu pa lasi kaut ko ārpus saviem ierastajiem tematiem un katru reizi atrodi vienu nepazīstamu vārdu.",
+      "relations": "kad sastopi analogiju vai sarakstu, vispirms nosauc precīzo saikni (\"dzīvo\", \"mēra\", \"ir veids\") un tikai tad skaties atbilžu variantus.",
+      "precision": "teikumus lasi divreiz: vienreiz par nozīmi, otru reizi par mazajiem vārdiem kā their/there, affect/effect un signālvārdiem kā \"despite\".",
+      "comprehension": "jautā, ko teksts patiesībā saka, un to nošķir no tā, kas šķiet ticams, vai no tā, kam tu jau tici."
+    },
+    "personas": {
+      "master": [
+        "Vārdu meistars",
+        "Tu rīkojies ar vārdiem precīzi: bagāts vārdu krājums, asa lasīšana un izjūta, kā valoda patiesībā darbojas."
+      ],
+      "trusting": [
+        "Vārdu pētnieks",
+        "Tu paļaujies galvenokārt uz ikdienas valodu. Plašāka lasīšana un uzmanība vārdu izvēlei ātri attīstīs tavas verbālās prasmes."
+      ],
+      "vocab": [
+        "Ejošā vārdnīca",
+        "Tavs spēks ir vārdu krājums: tu zini precīzus un retāk lietotus vārdus un prasi tos labi lietot."
+      ],
+      "relations": [
+        "Vārdu savienotājs",
+        "Tu ātri pamanies, kā vārdi saistās: analogijas, kategorijas un atšķirīgie iznāk dabiski."
+      ],
+      "precision": [
+        "Asais redaktors",
+        "Tu pamanīsi to, ko citi palaiž garām: nepareizus vārdus, salauztu loģiku un vārdu, kas teikumam der precīzi."
+      ],
+      "comprehension": [
+        "Dziļais lasītājs",
+        "Tu lasi starp rindām: toni, secinājumus un to, ko teksts patiesībā saka — ne vairāk un ne mazāk."
+      ]
+    },
+    "yourType": "Tavs verbālais tips",
+    "blind": "Aklā zona",
+    "clues": "Pilnīgi pareizi",
+    "skip": "Izlaist",
+    "next": "Tālāk",
+    "finish": "Pabeigt",
+    "timeout": "Laiks beidzies. Lūk, cik tālu tev izdevās aiziet.",
+    "reset": "Atiestatīt secību",
+    "missHint": "Uzsit uz konkrētu vārdu",
+    "fact": "Īsts vārds",
+    "opinion": "Nav vārds",
+    "sec": " s",
+    "rapidReady": "Izlem pēc iespējas ātrāk. Pulkstenis sāk skriet, tiklīdz uzsit.",
+    "rapidGo": "Sākt kārtu",
+    "rapidGood": "Lieliski padarīts!",
+    "rapidBad": "Ātrā tempā bija grūti. Atbildes skaties pārskatā.",
+    "yourScore": "Tavs verbālā intelekta rezultāts",
+    "time": "Laiks",
+    "strongest": "Spēcīgākā prasme",
+    "profile": "Tavs profils",
+    "review": "Pārskati savas atbildes",
+    "answer": "Atbilde",
+    "skipped": "izlaists",
+    "partial": "daļēji pareizi ({p}%)",
+    "again": "Veikt testu vēlreiz"
+  },
+  "q": [
+    {
+      "type": "rapid",
+      "d": "vocab",
+      "w": 1,
+      "secs": 16,
+      "need": 7,
+      "q": "Zibens kārta: vai tas ir <b>īsts angļu vārds</b>? Mērķis: vismaz 7 no 8 16 sekundēs.",
+      "items": [
+        {
+          "t": "luminous",
+          "f": 1
+        },
+        {
+          "t": "glimmerous",
+          "f": 0
+        },
+        {
+          "t": "candid",
+          "f": 1
+        },
+        {
+          "t": "plausitive",
+          "f": 0
+        },
+        {
+          "t": "gregarious",
+          "f": 1
+        },
+        {
+          "t": "fendulous",
+          "f": 0
+        },
+        {
+          "t": "meticulous",
+          "f": 1
+        },
+        {
+          "t": "brontile",
+          "f": 0
+        }
+      ],
+      "why": "Īsti: luminous (spīdošs), candid (atklāts), gregarious (sabiedrisks), meticulous (ļoti rūpīgs). Glimmerous, plausitive, fendulous un brontile ir izdomāti."
+    },
+    {
+      "type": "pick",
+      "d": "relations",
+      "w": 1,
+      "vis": "<div class=\"triad\">BIRD : NEST = BEE : ?</div>",
+      "q": "Pabeidz analogiju.",
+      "opts": [
+        "Medus",
+        "Zieds",
+        "Strops",
+        "Dzelonis"
+      ],
+      "a": 2,
+      "why": "Ligzda ir vieta, kur dzīvo putns; strops ir vieta, kur dzīvo bite."
+    },
+    {
+      "type": "pick",
+      "d": "vocab",
+      "w": 1,
+      "vis": "<div class=\"triad\">CANDID</div>",
+      "q": "Kurš vārds ir vislīdzīgākais nozīmē?",
+      "opts": [
+        "Frank",
+        "Uzmanīgs",
+        "Salds",
+        "Paslēpts"
+      ],
+      "a": 0,
+      "why": "Candid nozīmē atklāts un godīgs, saka to, ko patiesi domā: frank."
+    },
+    {
+      "type": "hot",
+      "d": "precision",
+      "w": 1,
+      "q": "Uzklikšķini uz vārda, kas lietots <b>nepareizi</b>.",
+      "vis": "<div class=\"passage big\"><span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"0\">Their</span> <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"1\">going</span> to the museum after <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"2\">lunch</span>, so we'll meet them <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"3\">there</span>.</div>",
+      "hint": "Uzklikšķini uz vārda",
+      "zones": [
+        "Their",
+        "going",
+        "lunch",
+        "there"
+      ],
+      "a": 0,
+      "why": "Pareizi būtu \"They're\" (viņi ir) going. \"Their\" nozīmē \"viņu\". \"There\" beigās ir pareizi."
+    },
+    {
+      "type": "pick",
+      "d": "comprehension",
+      "w": 1,
+      "vis": "<div class=\"passage\">\"Ak, lieliski,\" teica Sems, skatoties uz pluso riepu. \"Tieši tas, kas man šodien vajadzīgs.\"</div>",
+      "q": "Sema toni vislabāk raksturo kā...",
+      "opts": [
+        "Pateicīgs",
+        "Sarkastisks",
+        "Satraukts",
+        "Atvieglots"
+      ],
+      "a": 1,
+      "why": "Viņš saka pretēju tam, ko domā: plusa riepa acīmredzot nav \"lieliska\"."
+    },
+    {
+      "type": "pick",
+      "d": "comprehension",
+      "w": 1,
+      "vis": "<div class=\"passage\">Lena pirms iziešanas trīs reizes pārbaudīja laikapstākļu lietotni. Ielika lietussargu, izņēma to atpakaļ, tad atkal ielika somā.</div>",
+      "q": "Ko vari secināt par Lenu?",
+      "opts": [
+        "Viņai patīk lietussargi",
+        "Lija ļoti stipri",
+        "Viņa kavējās uz darbu",
+        "Viņa nebija pārliecināta, vai lietos"
+      ],
+      "a": 3,
+      "why": "Atkārtota prognozes pārbaudīšana un viedokļa mainīšana par lietussargu liecina par nenoteiktību."
+    },
+    {
+      "type": "pick",
+      "d": "relations",
+      "w": 2,
+      "vis": "<div class=\"triad\">AUTORS : ROMĀNS = KOMPOZITORS : ?</div>",
+      "q": "Pabeidz analogiju.",
+      "opts": [
+        "Orķestris",
+        "Simfonija",
+        "Klavieres",
+        "Dirigents"
+      ],
+      "a": 1,
+      "why": "Autors rada romānu; komponists rada simfoniju. Orķestris to izpilda, dirigents to vada."
+    },
+    {
+      "type": "pick",
+      "d": "vocab",
+      "w": 2,
+      "vis": "<div class=\"triad\">EPHEMERAL</div>",
+      "q": "Kurš vārds ir vislīdzīgāks pēc nozīmes?",
+      "opts": [
+        "Heavenly",
+        "Fragile",
+        "Short-lived",
+        "Invisible"
+      ],
+      "a": 2,
+      "why": "\"Ephemeral\" nozīmē ilgst ļoti īsu laiku, piemēram, ziepju burbulis vai īslaicīga tendence."
+    },
+    {
+      "type": "hot",
+      "d": "precision",
+      "w": 2,
+      "q": "Uzspied uz vārda, kas lietots <b>nepareizi</b>.",
+      "vis": "<div class=\"passage big\">We need to <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"0\">make sure</span> the new <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"1\">policy</span> doesn't <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"2\">effect</span> our <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"3\">customers</span>.</div>",
+      "hint": "Uzspied uz vārda",
+      "zones": [
+        "make sure",
+        "policy",
+        "effect",
+        "customers"
+      ],
+      "a": 2,
+      "why": "Darbības vārds ir \"affect\" (ietekmēt). \"Effect\" parasti ir lietvārds: pārmaiņu rezultāts."
+    },
+    {
+      "type": "pick",
+      "d": "comprehension",
+      "w": 2,
+      "vis": "<div class=\"passage\">Kopš muzejs ieviesa bezmaksas ieeju svētdienās, svētdienās apmeklētāju skaits ir trīskāršojies, bet darba dienās skaits palicis nemainīgs.</div>",
+      "q": "Kurš apgalvojums ir vislabāk pamatots?",
+      "opts": [
+        "Bezmaksas ieeja piesaistīja vairāk svētdienas apmeklētāju",
+        "Muzejs tagad nopelna vairāk naudas",
+        "Darba dienu apmeklētāji pārcēlās uz svētdienām",
+        "Cilvēki kopumā dod priekšroku nedēļas nogalei"
+      ],
+      "a": 0,
+      "why": "Darba dienu skaits palika nemainīgs, tāpēc cilvēki vienkārši nepārcēlās uz citu dienu. Par naudu un nedēļas nogalēm kopumā mums nav informācijas."
+    },
+    {
+      "type": "pick",
+      "d": "relations",
+      "w": 2,
+      "vis": "<div class=\"triad\">ANKLE · WRIST · THIGH · KNEE</div>",
+      "q": "Kurš vārds nepiederas?",
+      "opts": [
+        "Ankle",
+        "Wrist",
+        "Knee",
+        "Thigh"
+      ],
+      "a": 3,
+      "why": "Ankle, wrist un knee ir locītavas. Thigh ir kājas daļa, nevis locītava."
+    },
+    {
+      "type": "pick",
+      "d": "vocab",
+      "w": 2,
+      "vis": "<div class=\"triad\">FRUGAL</div>",
+      "q": "Kurš vārds ir <b>pretējs</b> pēc nozīmes?",
+      "opts": [
+        "Poor",
+        "Wasteful",
+        "Strict",
+        "Lazy"
+      ],
+      "a": 1,
+      "why": "Frugal nozīmē taupīgu attieksmi pret naudu. Pretējais ir wasteful. Poor nozīmē, ka naudas ir maz, nevis to, kā to tērē."
+    },
+    {
+      "type": "pick",
+      "d": "precision",
+      "w": 2,
+      "vis": "<div class=\"passage\">Despite the critics' ______ reviews, the film was a huge success with audiences.</div>",
+      "q": "Kurš vārds vislabāk der tukšajā vietā?",
+      "opts": [
+        "glowing",
+        "lengthy",
+        "scathing",
+        "honest"
+      ],
+      "a": 2,
+      "why": "\"Despite\" norāda uz kontrastu ar panākumiem, tāpēc atsauksmēm bija jābūt negatīvām: scathing."
+    },
+    {
+      "type": "pick",
+      "d": "comprehension",
+      "w": 2,
+      "vis": "<div class=\"passage\">Ne katrs students, kas nokārtoja eksāmenu, apmeklēja atkārtojuma nodarbību.</div>",
+      "q": "Kurš apgalvojums obligāti ir patiess?",
+      "opts": [
+        "Neviens students, kas apmeklēja, nenokārtoja eksāmenu",
+        "Daži studenti, kuri nokārtoja eksāmenu, neapmeklēja nodarbību",
+        "Visi studenti, kuri apmeklēja, nokārtoja eksāmenu",
+        "Lielākā daļa studentu izlaida nodarbību"
+      ],
+      "a": 1,
+      "why": "\"Ne katrs students, kas nokārtoja, apmeklēja\" nozīmē, ka vismaz viens students, kas nokārtoja eksāmenu, neapmeklēja nodarbību. Vairāk nekas neseko."
+    },
+    {
+      "type": "pick",
+      "d": "relations",
+      "w": 3,
+      "vis": "<div class=\"triad\">THERMOMETER : TEMPERATURE = ODOMETER : ?</div>",
+      "q": "Pabeidz analogiju.",
+      "opts": [
+        "Speed",
+        "Distance",
+        "Time",
+        "Pressure"
+      ],
+      "a": 1,
+      "why": "Thermometer mēra temperatūru; odometer mēra nobraukto attālumu. Speedometer mēra ātrumu."
+    },
+    {
+      "type": "multi",
+      "d": "vocab",
+      "w": 3,
+      "vis": "<div class=\"triad\">ļoti mazs</div>",
+      "q": "Izvēlies <b>visus</b> vārdus, kas nozīmē \"ļoti mazs\".",
+      "hint": "Atzīmē visus atbilstošos variantus",
+      "opts": [
+        "minuscule",
+        "copious",
+        "diminutive",
+        "voluminous",
+        "infinitesimal"
+      ],
+      "a": [
+        0,
+        2,
+        4
+      ],
+      "why": "Minuscule, diminutive un infinitesimal nozīmē \"ļoti mazs\". Copious nozīmē \"bagātīgs\", bet voluminous – \"ļoti liels\"."
+    },
+    {
+      "type": "pick",
+      "d": "precision",
+      "w": 3,
+      "vis": "<div class=\"passage\">The witness was ______: her account changed every time she told it, so the jury found it ______.</div>",
+      "q": "Kurš vārdu pāris vislabāk der?",
+      "opts": [
+        "consistent … convincing",
+        "nervous … moving",
+        "unreliable … doubtful",
+        "honest … credible"
+      ],
+      "a": 2,
+      "why": "Stāsts, kas nepārtraukti mainās, padara liecinieku neuzticamu, tāpēc žūrija tam neuzticas. Tikai šis pāris der abās teikuma daļās."
+    },
+    {
+      "type": "pick",
+      "d": "comprehension",
+      "w": 3,
+      "vis": "<div class=\"passage\">Kad ieradās jaunais vadītājs, birojs no kuģa bez kapteiņa pārvērtās par kuģi ar trim kapteiņiem.</div>",
+      "q": "Uz ko autors liek domāt?",
+      "opts": [
+        "Birojs beidzot kļuva sakārtots",
+        "Jaunpienācējs radīja apjukumu par to, kas komandē",
+        "Komanda pārcēlās uz lielāku biroju",
+        "The manager hired two assistants"
+      ],
+      "a": 1,
+      "why": "Iepriekš neviens nevadīja; pēc tam pārāk daudzi mēģināja vadīt. Abos attēlos redzams skaidras vadības trūkums."
+    },
+    {
+      "type": "pick",
+      "d": "relations",
+      "w": 3,
+      "vis": "<div class=\"triad\">Kurš pāris nesakrīt?</div>",
+      "q": "Katrs pāris ir dzīvnieks un vārds, kas apzīmē to grupu.",
+      "opts": [
+        "Lions – pride",
+        "Wolves – pack",
+        "Cows – flock",
+        "Crows – murder"
+      ],
+      "a": 2,
+      "why": "Govju grupa ir \"herd\". Vārdu \"flock\" lieto, runājot par avīm un putniem. \"Murder\" vārnām ir īstais (un dīvainais) apzīmējums."
+    },
+    {
+      "type": "order",
+      "d": "precision",
+      "w": 3,
+      "q": "Uzspied teikumus secībā, kas veido <b>loģisku stāstu</b>. Par katru pareizo pozīciju tieši punktus.",
+      "hint": "Uzspied secībā: 1 = pirmais teikums",
+      "opts": [
+        "Pēc vairākām nedēļām viņa blatu tirgū pamanīja mazu aizslēgtu kastīti.",
+        "Maja vecmāmiņas allokā atrada vecu atslēgu.",
+        "Viņas pārsteigumam atslēga to atvēra.",
+        "Tā neiederas nevienās mājas durvīs."
+      ],
+      "a": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "why": "Atrasta atslēga → tā neiederas nevienās durvīs → parādās aizslēgta kastīte → atslēga to atver. \"Tā\" katrā teikumā attiecas uz iepriekšējo teikumu."
+    }
+  ],
+  "minutes": 14
+}

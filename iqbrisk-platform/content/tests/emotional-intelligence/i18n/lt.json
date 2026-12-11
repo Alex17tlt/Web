@@ -1,0 +1,330 @@
+{
+  "ui": {
+    "tag": "Emocinis intelektas · 10 minučių",
+    "title": "Kaip gerai <em>skaitai emocijas</em>?",
+    "desc": "Animuoti veidai, kurie akimirksniui parodo jausmą, šypsenos, kurios gali būti netikros, žinutės su paslėptu tonu ir kasdienės situacijos. Sužinok, kaip tiksliai skaiti žmones.",
+    "parts": "dalys",
+    "minutes": "minučių",
+    "skills": "įgūdžiai",
+    "start": "Pradėti testą",
+    "go": "Pradėti",
+    "partOf": "Dalis {n} iš {t}",
+    "ms": "ms",
+    "rules": [
+      "Stebėk veidus atidžiai: kai kurios emocijos trunka mažiau nei pusę sekundės.",
+      "Pasitikėk pirmuoju įspūdžiu.",
+      "Atsakymai atspindi tai, ką dauguma žmonių jaustų arba laikytų naistingu.",
+      "Jei išeisi iš programėlės, viskas sustos."
+    ],
+    "disclaimer": "Tavo rezultatai – treniruočių priemonė, paremta emocijų atpažinimo, mikroišraiškų ir emocinio supratimo tyrimais. Veidai yra animuotos iliustracijos, o ne fotografijos. Tai nėra klinikinis ar standartizuotas vertinimas.",
+    "sec": {
+      "micro": {
+        "name": "Mikroišraiškos",
+        "title": "Spėk pastebėti",
+        "instr": "Ramus veidas emociją parodys vos akimirksniui, o tada vėl grįš į neutralią išraišką. Pasirink, ką matei. Blyksniai vis trumpės."
+      },
+      "subtle": {
+        "name": "Subtilūs signalai",
+        "title": "Tikra ar mandagi?",
+        "instr": "Kai kurios šypsenos tikros, kitos – tik mandagios. Kai kurie jausmai matosi tik menkai. Žiūrėk į akis, o ne tik į burną."
+      },
+      "text": {
+        "name": "Tonas žinutėse",
+        "title": "Skaityk tarp eilučių",
+        "instr": "Trumpos žinutės nuo draugų ir kolegų. Išsiaiškink, ką siuntėjas iš tiesų jaučia, o ne tik ką sako žodžiai."
+      },
+      "situ": {
+        "name": "Žmonės ir situacijos",
+        "title": "Ką jie jaučia?",
+        "instr": "Trumpos kasdienės istorijos. Nuspręsk, ką žmogus jaučia, ir kaip geriausia reaguoti."
+      },
+      "words": {
+        "name": "Emocijų žodynas",
+        "title": "Įvardyk tiksliai",
+        "instr": "Pasirink tiksliausią žodį jausmui apibūdinti ir surikiuok jausmus pagal stiprumą."
+      }
+    },
+    "watchFace": "Stebėk veidą",
+    "whatSaw": "Ką matei?",
+    "emos": {
+      "happy": "Laimingas",
+      "sad": "Liūdnas",
+      "angry": "Piktas",
+      "afraid": "Išgąsdintas",
+      "surprised": "Nustebęs",
+      "disgusted": "Pasibjūręs"
+    },
+    "subtle": {
+      "happy": "Patenkintas",
+      "sad": "Šiek tiek nuliūdęs",
+      "angry": "Susierzinęs",
+      "afraid": "Neramus",
+      "disgusted": "Atbaidytas"
+    },
+    "smileQ": "Kuri šypsena tikra?",
+    "leftF": "Kairėje",
+    "rightF": "Teisingai",
+    "subQ": "Ką šis žmogus greičiausiai jaučia?",
+    "textQ": "Ką greičiausiai jaučia siuntėjas?",
+    "orderHint": "Bakstelėk paeiliui: 1 = silpniausia",
+    "levels": [
+      [
+        88,
+        "Išskirtinis"
+      ],
+      [
+        72,
+        "Aukštas"
+      ],
+      [
+        55,
+        "Geras"
+      ],
+      [
+        38,
+        "Tobulėjantis"
+      ],
+      [
+        0,
+        "Pradedantis"
+      ]
+    ],
+    "types": {
+      "master": [
+        "Emocijų ekspertas",
+        "Veidus, žinutes ir situacijas skaitai nepaprastai tiksliai, o kai tai svarbu, žinai, ką pasakyti."
+      ],
+      "low": [
+        "Logika pirmiausia",
+        "Dėmesį skiri faktams labiau nei jausmams. Keli įpročiai, padedantys pastebėti emocijas, padarys tavo pokalbius ir sprendimus dar geresniais."
+      ],
+      "faces": [
+        "Veidų skaitytojas",
+        "Pastebi akimirksnio veido išraiškas ir atskiri tikrą šypseną nuo mandagios."
+      ],
+      "text": [
+        "Tonų seklis",
+        "Girdi jausmą, slypintį už trumpų žinučių, net kai žodžiai sako kita."
+      ],
+      "situ": [
+        "Žmonių skaitytojas",
+        "Supranti, ką kiti jaučia realiose situacijose, ir atsakai taip, kad tai padėtų."
+      ],
+      "words": [
+        "Emocijų žodžių meistras",
+        "Įvardiji jausmus tiksliai, o tai padeda juos suprasti ir valdyti."
+      ]
+    },
+    "yourType": "Tavo emocinio intelekto tipas",
+    "profile": "Tavo profilis",
+    "domains": {
+      "faces": "Veidų skaitymas",
+      "text": "Žinučių tonas",
+      "situ": "Situacijų supratimas",
+      "words": "Emocijų žodynas"
+    },
+    "numbers": "Tavo skaičiai",
+    "stMicro": "Pastebėtos mikro išraiškos",
+    "stFast": "Trumpiausia pastebėta akimirka",
+    "stSmile": "Pastebėtos tikros šypsenos",
+    "stText": "Teisingai atpažinti žinučių tonai",
+    "stSitu": "Teisingai suprastos situacijos",
+    "blind": "Tavo akloji dėmė",
+    "tips": {
+      "faces": "pokalbių metu pasižiūrėk į akis ir antakius, o ne tik į burną — jie išduoda jausmus, kuriuos žmonės stengiasi slėpti.",
+      "text": "prieš atsakydamas į trumpą žinutę, pagalvok, ką pats siuntėjas jaustų tokioje situacijoje. Trumpa ir sausa žinutė dažnai reiškia nusiminimą.",
+      "situ": "kai kas nors pasakoja apie problemą, pradėk nuo empatijos („tai skamba sunku“), o ne nuo patarimų ar palyginimų.",
+      "words": "stenkis tiksliau įvardinti savo jausmus: „susierzinimas“ ir „nusivylimas“ reikalauja skirtingų veiksmų."
+    },
+    "again": "Atlik testą dar kartą"
+  },
+  "content": {
+    "text": [
+      {
+        "ctx": "Paklausei draugės, ar jai patiko tavo gimtadienio dovana.",
+        "who": "Emma",
+        "msg": "Aha. Ačiū.",
+        "opts": [
+          "Sužavėta",
+          "Nusivylusi",
+          "Išsigandusi",
+          "Nustebimas ir džiaugsmas"
+        ],
+        "a": 1
+      },
+      {
+        "ctx": "Tavo kolega atsako po to, kai antrą kartą praleidai terminą.",
+        "who": "Daniel",
+        "msg": "Puiku. Tiesiog puiku. 🙃",
+        "opts": [
+          "Pasitenkinimas",
+          "Pasimetimas",
+          "Frustracija",
+          "Palengvėjimas"
+        ],
+        "a": 2
+      },
+      {
+        "ctx": "Draugė vakar turėjo paskutinį darbo pokalbį.",
+        "who": "Sofia",
+        "msg": "Negaliu patikėti, kad iš tiesų gavau tą darbą!!! 😭😭",
+        "opts": [
+          "Sielvartas",
+          "Didžiulis džiaugsmas",
+          "Jaudulys",
+          "Pyktis"
+        ],
+        "a": 1
+      },
+      {
+        "ctx": "Paskutinę minutę atšaukei vakarienės planus su savo partneriu.",
+        "who": "Alex",
+        "msg": "Viskas gerai. Daryk, ką nori.",
+        "opts": [
+          "Iš tiesų viskas gerai",
+          "Susijaudinimas",
+          "Įžeistumas ir nusiminimas",
+          "Nuobodulys"
+        ],
+        "a": 2
+      },
+      {
+        "ctx": "Tavo komandos kolega — likus valandai iki svarbaus pristatymo klientui.",
+        "who": "Ryan",
+        "msg": "O jei jiems nepatiks? Vėl ir vėl peržiūrinėju skaidres…",
+        "opts": [
+          "Pasitikėjimas savimi",
+          "Nerimas",
+          "Pyktis",
+          "Abejingumas"
+        ],
+        "a": 1
+      }
+    ],
+    "situ": [
+      {
+        "icon": "📊",
+        "lines": [
+          "Alex dvi savaites ruošė pristatymą.",
+          "Likus dešimčiai minučių iki susitikimo, jis atšaukiamas.",
+          "Jo vadovas sako: „Nesijaudink, tai tik smulkmena.“"
+        ],
+        "q": "Ką Alex greičiausiai jaučia?",
+        "opts": [
+          "Palengvėjęs, kad nereikia nieko pristatyti",
+          "Nusivylęs ir frustruotas",
+          "Jaučiantis kaltę dėl atšaukimo",
+          "Išdidus savo darbu"
+        ],
+        "a": 1
+      },
+      {
+        "icon": "✈️",
+        "lines": [
+          "Geriausia Mia draugė išsikelia gyventi į kitą šalį.",
+          "Atsisveikinimo vakarėlyje Mia visą vakarą juokiasi ir šmaikštauja.",
+          "Grįždama namo, ji labai tyli."
+        ],
+        "q": "Ką Mia greičiausiai jaučia?",
+        "opts": [
+          "Tik laiminga: vakarėlis buvo puikus",
+          "Džiaugiasi dėl draugės, bet liūdi, kad jos nebebus šalia",
+          "Pyksta ant draugės, kad ši išvažiuoja",
+          "Nieko ypatinga: jie ir toliau palaikys ryšį"
+        ],
+        "a": 1
+      },
+      {
+        "icon": "🏆",
+        "lines": [
+          "Samo viršininkas prieš visą komandą giria jį už projektą.",
+          "Didžiąją darbo dalį iš tiesų atliko Lena, kuri sėdi šalia jo.",
+          "Lena nieko nesako ir žiūri į savo nešiojamąjį kompiuterį."
+        ],
+        "q": "Ką Lena greičiausiai jaučia?",
+        "opts": [
+          "Įskaudinta ir nepastebėta",
+          "Didžiuojasi Samu",
+          "Palengvėjusi, kad niekas jos nepastebėjo",
+          "Nuobodžiaujanti susirinkime"
+        ],
+        "a": 0
+      },
+      {
+        "icon": "🐶",
+        "lines": [
+          "Tau skambina draugė, kuri labai išgyvena.",
+          "Jos šuo labai serga, o veterinaras nėra tikras, ar jis pasveiks."
+        ],
+        "q": "Ką naudingiausia pasakyti pirmiausia?",
+        "opts": [
+          "„Nesijaudink, viskas tikrai bus gerai!“",
+          "„Man labai gaila. Tai skamba tikrai sunkiai. Kaip tu laikaisi?“",
+          "„Bent jau turėjai jį daugelį metų.“",
+          "„Mano šuo irgi kartą sirgo, ir tai buvo dar blogiau.“"
+        ],
+        "a": 1
+      },
+      {
+        "icon": "✉️",
+        "lines": [
+          "Vėlai naktį iš kliento gauni grubų ir neteisingą el. laišką.",
+          "Jauti, kaip veidas įkaista. Tu be proto pyksti."
+        ],
+        "q": "Ką pročiausia padaryti?",
+        "opts": [
+          "Atsakyti iš karto ir pasakyti jam, ką iš tiesų manai.",
+          "Persiųsti laišką savo komandai su piktu komentaru.",
+          "Parašyti juodraštį, pernakt pagalvoti ir ryte ramiai atsakyti.",
+          "Visą savaitę visiškai ignoruoti klientą."
+        ],
+        "a": 2
+      }
+    ],
+    "words": [
+      {
+        "type": "order",
+        "q": "Išdėstyk šiuos jausmus nuo silpniausio iki stipriausio.",
+        "items": [
+          "Susierzinimas",
+          "Pyktis",
+          "Įtūžis"
+        ]
+      },
+      {
+        "type": "pick",
+        "ctx": "Žiūrint į senas vaikystės nuotraukas, apima šiltas, šiek tiek liūdnas ilgesys tų dienų.",
+        "q": "Kuris žodis geriausiai tinka šiam jausmui?",
+        "opts": [
+          "Pavydas",
+          "Nostalgija",
+          "Gėda",
+          "Abejingumas"
+        ],
+        "a": 1
+      },
+      {
+        "type": "order",
+        "q": "Išdėstyk šiuos jausmus nuo silpniausio iki stipriausio.",
+        "items": [
+          "Pasitenkinimas",
+          "Džiaugsmas",
+          "Euforija"
+        ]
+      },
+      {
+        "type": "pick",
+        "ctx": "Dieną prieš medicininį tyrimą nuolat jaudiniesi, kad gali būti rasta kas nors bloga.",
+        "q": "Kuris žodis geriausiai tinka šiam jausmui?",
+        "opts": [
+          "Pakili nuotaika",
+          "Nuoskauda",
+          "Nerimas",
+          "Susigėdimas"
+        ],
+        "a": 2
+      }
+    ]
+  },
+  "minutes": 10
+}

@@ -1,0 +1,330 @@
+{
+  "ui": {
+    "tag": "Duygusal zeka · 10 dakika",
+    "title": "<em>Duyguları okuma</em> becerin ne kadar iyi?",
+    "desc": "Anlık bir hissi yansıtan animasyonlu yüzler, gerçek olmayabilecek gülümsemeler, gizli bir ton içeren mesajlar ve günlük durumlar. İnsanları ne kadar doğru okuduğunu gör.",
+    "parts": "bölüm",
+    "minutes": "dakika",
+    "skills": "beceri",
+    "start": "Testi başlat",
+    "go": "Başlat",
+    "partOf": "{n}. Bölüm / {t}",
+    "ms": "ms",
+    "rules": [
+      "Yüzleri dikkatle izle: bazı duygular yarım saniyeden kısa sürer.",
+      "İlk izlenimine güven.",
+      "Cevaplar, çoğu insanın ne hissedeceğini veya neyi faydalı bulacağını yansıtır.",
+      "Uygulamadan çıkarsan her şey duraklatılır."
+    ],
+    "disclaimer": "Sonuçların; duygu tanıma, mikro ifadeler ve duygusal anlayış üzerine yapılan araştırmalardan esinlenen bir eğitim ölçümüdür. Yüzler fotoğraf değil, animasyonlu çizimlerdir. Bu, klinik veya standart bir değerlendirme değildir.",
+    "sec": {
+      "micro": {
+        "name": "Mikro ifadeler",
+        "title": "Anlık parlamayı yakala",
+        "instr": "Sakin bir yüz, sadece bir anlığına bir duygu gösterip tekrar nötr hale dönecek. Ne gördüğünü seç. Parlamalar giderek kısalacak."
+      },
+      "subtle": {
+        "name": "İnce sinyaller",
+        "title": "Gerçek mi, nazik mi?",
+        "instr": "Bazı gülümsemeler gerçektir, bazıları ise sadece nazikçe yapılmıştır. Bazı hisler sadece biraz belli olur. Sadece ağza değil, gözlere de bak."
+      },
+      "text": {
+        "name": "Mesajlardaki ton",
+        "title": "Satır aralarını oku",
+        "instr": "Arkadaşlardan ve iş arkadaşlarından gelen kısa mesajlar. Gönderenin sadece kelimelerin ötesinde, gerçekte ne hissettiğini çöz."
+      },
+      "situ": {
+        "name": "İnsanlar ve durumlar",
+        "title": "Ne hissediyorlar?",
+        "instr": "Kısa günlük hikayeler. Kişinin ne hissettiğine ve nasıl karşılık vermenin en iyisi olduğuna karar ver."
+      },
+      "words": {
+        "name": "Duygu dağarcığı",
+        "title": "Tam adını koy",
+        "instr": "Bir his için en kesin kelimeyi seç ve hisleri yoğunluk sırasına göre diz."
+      }
+    },
+    "watchFace": "Yüzü izle",
+    "whatSaw": "Ne gördün?",
+    "emos": {
+      "happy": "Mutlu",
+      "sad": "Üzgün",
+      "angry": "Kızgın",
+      "afraid": "Korkmuş",
+      "surprised": "Şaşkın",
+      "disgusted": "İğrenmiş"
+    },
+    "subtle": {
+      "happy": "Memnun",
+      "sad": "Biraz keyifsiz",
+      "angry": "Rahatsız olmuş",
+      "afraid": "Huzursuz",
+      "disgusted": "Soğumuş"
+    },
+    "smileQ": "Hangi gülümseme gerçek?",
+    "leftF": "Sol",
+    "rightF": "Doğru",
+    "subQ": "Bu kişi büyük ihtimalle ne hissediyor?",
+    "textQ": "Gönderen kişi büyük ihtimalle ne hissediyor?",
+    "orderHint": "Sırayla dokun: 1 = en hafif",
+    "levels": [
+      [
+        88,
+        "Olağanüstü"
+      ],
+      [
+        72,
+        "Yüksek"
+      ],
+      [
+        55,
+        "İyi"
+      ],
+      [
+        38,
+        "Gelişmekte"
+      ],
+      [
+        0,
+        "Başlangıç"
+      ]
+    ],
+    "types": {
+      "master": [
+        "Duygu Uzmanı",
+        "Yüzleri, mesajları ve durumları nadir görülen bir isabetle okuyorsun ve yeri geldiğinde ne söylemen gerektiğini çok iyi biliyorsun."
+      ],
+      "low": [
+        "Önce Mantık",
+        "Duygulardan ziyade gerçeklere odaklanıyorsun. Duyguları fark etmeye yönelik birkaç alışkanlık, konuşmalarını ve kararlarını daha da iyileştirecektir."
+      ],
+      "faces": [
+        "Yüz Okuyucu",
+        "Anlık ifadeleri yakalıyor ve gerçek bir gülümsemeyi nazik bir gülümsemeden ayırt edebiliyorsun."
+      ],
+      "text": [
+        "Ton Dedektifi",
+        "Kelimeler başka bir şey söylese bile, kısa mesajların ardındaki duyguyu duyabiliyorsun."
+      ],
+      "situ": [
+        "İnsan Sarrafı",
+        "Başkalarının gerçek durumlarda ne hissettiğini anlıyor ve yardımcı olacak şekilde tepki veriyorsun."
+      ],
+      "words": [
+        "Duygu Kelime Ustası",
+        "Duyguları tam olarak adlandırabiliyorsun, bu da onları anlamana ve yönetmene yardımcı oluyor."
+      ]
+    },
+    "yourType": "Duygusal zeka tipin",
+    "profile": "Profilin",
+    "domains": {
+      "faces": "Yüz okuma",
+      "text": "Mesaj tonu",
+      "situ": "Durumları anlama",
+      "words": "Duygu dağarcığı"
+    },
+    "numbers": "Rakamların",
+    "stMicro": "Yakalanan mikro ifadeler",
+    "stFast": "Yakaladığın en kısa an",
+    "stSmile": "Fark edilen gerçek gülümsemeler",
+    "stText": "Doğru okunan mesaj tonları",
+    "stSitu": "Doğru okunan durumlar",
+    "blind": "Kör noktan",
+    "tips": {
+      "faces": "konuşmalarda sadece ağza değil, gözlere ve kaşlara bak: insanların gizlemeye çalıştığı duyguları onlar ele verir.",
+      "text": "kısa bir mesaja cevap vermeden önce, gönderenin kendi durumunda ne hissedeceğini düşün. Kısa ve düz ifadeler genellikle üzgün oldukları anlamına gelir.",
+      "situ": "biri bir sorununu paylaştığında, tavsiye vermeden veya kıyaslama yapmadan önce empati kurarak başla (\"bu kulağa zor geliyor\").",
+      "words": "duygularını daha net adlandırmaya çalış: \"sinirli\" ve \"hayal kırıklığına uğramış\" farklı tepkiler gerektirir."
+    },
+    "again": "Testi tekrar çöz"
+  },
+  "content": {
+    "text": [
+      {
+        "ctx": "Bir arkadaşına doğum günü hediyeni beğenip beğenmediğini sordun.",
+        "who": "Emma",
+        "msg": "Oh. Teşekkürler.",
+        "opts": [
+          "Mutlu",
+          "Hayal kırıklığına uğramış",
+          "Korkmuş",
+          "Şaşkın ve mutlu"
+        ],
+        "a": 1
+      },
+      {
+        "ctx": "İkinci kez teslim tarihini kaçırdıktan sonra iş arkadaşının verdiği yanıt.",
+        "who": "Daniel",
+        "msg": "Harika. Tek kelimeyle harika. 🙃",
+        "opts": [
+          "Memnun",
+          "Kafası karışmış",
+          "Hüsrana uğramış",
+          "Rahatlamış"
+        ],
+        "a": 2
+      },
+      {
+        "ctx": "Bir arkadaşın dün son iş görüşmesi vardı.",
+        "who": "Sofia",
+        "msg": "İşi aldığıma hala inanamıyorum!!! 😭😭",
+        "opts": [
+          "Kalbi kırık",
+          "Çok sevinçli",
+          "Gergin",
+          "Öfkeli"
+        ],
+        "a": 1
+      },
+      {
+        "ctx": "Partnerinle akşam yemeği planını son dakikada iptal ettin.",
+        "who": "Alex",
+        "msg": "Sorun değil. Ne istersen yap.",
+        "opts": [
+          "Gerçekten iyi",
+          "Heyecanlı",
+          "İncinmiş ve üzgün",
+          "Sıkılmış"
+        ],
+        "a": 2
+      },
+      {
+        "ctx": "Büyük bir müşteri sunumundan bir saat önce ekip arkadaşın.",
+        "who": "Ryan",
+        "msg": "Ya beğenmezlerse? Slaytları tekrar tekrar kontrol edip duruyorum…",
+        "opts": [
+          "Kendinden emin",
+          "Kaygılı",
+          "Öfkeli",
+          "Kayıtsız"
+        ],
+        "a": 1
+      }
+    ],
+    "situ": [
+      {
+        "icon": "📊",
+        "lines": [
+          "Alex bir sunum hazırlamak için iki hafta harcadı.",
+          "Toplantıya on dakika kala toplantı iptal edildi.",
+          "Yöneticisi şöyle diyor: \"Endişelenme, önemli bir şey değil.\""
+        ],
+        "q": "Alex büyük olasılıkla ne hissediyor?",
+        "opts": [
+          "Sunum yapmayacağı için rahatlamış",
+          "Hayal kırıklığına uğramış ve hüsran içinde",
+          "İptal nedeniyle suçlu",
+          "Yaptığı işle gurur duyuyor"
+        ],
+        "a": 1
+      },
+      {
+        "icon": "✈️",
+        "lines": [
+          "Mia'nın en yakın arkadaşı başka bir ülkeye taşınıyor.",
+          "Veda partisinde Mia bütün akşam gülüp şakalaşıyor.",
+          "Eve dönerken çok sessiz."
+        ],
+        "q": "Mia büyük olasılıkla ne hissediyor?",
+        "opts": [
+          "Sadece mutlu: harika bir partiydi",
+          "Arkadaşı adına mutlu ama onu yakınında kaybetmekten dolayı üzgün",
+          "Gittiği için arkadaşına kızgın",
+          "Pek bir şey hissetmiyor: iletişimde kalacaklar"
+        ],
+        "a": 1
+      },
+      {
+        "icon": "🏆",
+        "lines": [
+          "Sam'in patronu, bir proje için onu tüm ekibin önünde över.",
+          "İşin büyük kısmını aslında yanında oturan Lena yapmıştır.",
+          "Lena hiçbir şey söylemez ve dizüstü bilgisayarına bakar."
+        ],
+        "q": "Lena büyük ihtimalle ne hissediyordur?",
+        "opts": [
+          "İncinmiş ve göz ardı edilmiş",
+          "Sam ile gurur duymuş",
+          "Kimse onu fark etmediği için rahatlamış",
+          "Toplantıdan sıkılmış"
+        ],
+        "a": 0
+      },
+      {
+        "icon": "🐶",
+        "lines": [
+          "Bir arkadaşın seni arayıp üzgün olduğunu söylüyor.",
+          "Köpeği çok hasta ve veteriner iyileşip iyileşmeyeceğinden emin değil."
+        ],
+        "q": "Söylenebilecek en yardımcı ilk şey nedir?",
+        "opts": [
+          "\"Endişelenme, eminim her şey yoluna girecek!\"",
+          "\"Çok üzgünüm. Kulağa gerçekten zor geliyor. Nasıl dayanıyorsun?\"",
+          "\"En azından onu uzun yıllardır besliyorsun.\"",
+          "\"Benim köpeğim de bir keresinde hastalanmıştı, hatta daha kötüydü.\""
+        ],
+        "a": 1
+      },
+      {
+        "icon": "✉️",
+        "lines": [
+          "Gece geç saatte bir müşteriden kaba ve haksız bir e-posta alıyorsun.",
+          "Yüzünün ısındığını hissediyorsun. Çok öfkelisin."
+        ],
+        "q": "Yapılacak en akıllıca şey nedir?",
+        "opts": [
+          "Hemen cevap verip ne düşündüğünü olduğu gibi söylemek",
+          "Öfkeli bir yorumla ekibine iletmek",
+          "Bir taslak yazıp, üzerine uyuyup sabah sakince cevap vermek",
+          "Müşteriyi bir hafta boyunca tamamen görmezden gelmek"
+        ],
+        "a": 2
+      }
+    ],
+    "words": [
+      {
+        "type": "order",
+        "q": "Bu duyguları en hafiften en güçlüye doğru sırala.",
+        "items": [
+          "İrrite olmuş",
+          "Kızgın",
+          "Öfkeli"
+        ]
+      },
+      {
+        "type": "pick",
+        "ctx": "Çocukluk fotoğraflarına bakarken, o günlere dair sıcak ve hafif hüzünlü bir özlem hissediyorsun.",
+        "q": "Bu duyguya en uygun kelime hangisidir?",
+        "opts": [
+          "Kıskanç",
+          "Nostaljik",
+          "Utanmış",
+          "Kayıtsız"
+        ],
+        "a": 1
+      },
+      {
+        "type": "order",
+        "q": "Bu duyguları en hafiften en güçlüye doğru sırala.",
+        "items": [
+          "Memnun",
+          "Mutlu",
+          "Çok coşkulu"
+        ]
+      },
+      {
+        "type": "pick",
+        "ctx": "Tıbbi bir testten önceki gün, kötü bir şey çıkabileceğinden sürekli endişeleniyorsun.",
+        "q": "Bu duyguya en uygun kelime hangisidir?",
+        "opts": [
+          "Keyifli",
+          "Kırgın",
+          "Endişeli",
+          "Mahcup"
+        ],
+        "a": 2
+      }
+    ]
+  },
+  "minutes": 10
+}

@@ -1,0 +1,192 @@
+{
+  "ui": {
+    "tag": "Memoria visual · 10 minutos",
+    "title": "¿Qué tal es tu <em>memoria visual</em>?",
+    "desc": "Escenas animadas, patrones parpadeantes, objetos en movimiento y cambios ocultos. Seis desafíos cortos te mostrarán cuánto recuerdas realmente y qué tipo de memoria visual es tu punto fuerte.",
+    "parts": "partes",
+    "minutes": "minutos",
+    "skills": "habilidades",
+    "start": "Comenzar la prueba",
+    "go": "Comenzar",
+    "partOf": "Parte {n} de {t}",
+    "rules": [
+      "Cada parte comienza con una breve demostración de lo que debes hacer.",
+      "Observa con atención: la mayoría de las cosas solo se muestran una vez.",
+      "Los patrones se vuelven más largos a medida que aciertas.",
+      "Todo se pausa si sales de la aplicación."
+    ],
+    "disclaimer": "Tus resultados son una medida de entrenamiento basada en tareas de memoria clásicas como los cubos de Corsi, recuerdo de patrones, detección de cambios y seguimiento de objetos. No son una evaluación clínica o estandarizada.",
+    "sec": {
+      "corsi": {
+        "name": "Memoria de secuencia",
+        "title": "Repite la secuencia",
+        "instr": "Los bloques se iluminarán uno a uno. Luego tócalos en el mismo orden. Cada acierto añade un bloque más."
+      },
+      "scene1": {
+        "name": "Memoria de escenas",
+        "title": "Un día en el parque",
+        "instr": "Observa una breve escena animada durante unos 10 segundos. Luego responde preguntas sobre lo que viste.",
+        "qKite": "¿De qué color era la cometa?",
+        "qBirds": "¿Cuántos pájaros volaron por el cielo?",
+        "qBike": "¿En qué dirección iba el ciclista?",
+        "qDog": "¿Qué perseguía el perro?",
+        "things": [
+          {
+            "k": "ball",
+            "name": "Una pelota"
+          },
+          {
+            "k": "frisbee",
+            "name": "Un frisbee"
+          },
+          {
+            "k": "stick",
+            "name": "Un palo"
+          },
+          {
+            "k": "bone",
+            "name": "Un hueso"
+          }
+        ]
+      },
+      "matrix": {
+        "name": "Memoria de patrones",
+        "title": "Recuerda el patrón",
+        "instr": "Algunas baldosas se darán la vuelta por un momento. Recuerda dónde estaban y luego toca las mismas baldosas. El patrón crece a medida que avanzas."
+      },
+      "change": {
+        "name": "Detección de cambios",
+        "title": "¿Qué cambió?",
+        "instr": "Mira los estantes. Tras un rápido parpadeo, algo será diferente: un color nuevo, un objeto que falta o uno nuevo. Toca donde cambió.",
+        "miss": {
+          "color": "Fallaste: un objeto cambió de color aquí.",
+          "gone": "Fallaste: un objeto desapareció de aquí.",
+          "new": "Fallaste: un objeto nuevo apareció aquí."
+        }
+      },
+      "mot": {
+        "name": "Seguimiento de movimiento",
+        "title": "Sigue las pelotas",
+        "instr": "Unas cuantas pelotas se iluminarán. Luego, todas parecerán iguales y empezarán a moverse. No les quites la vista de encima y encuéntralas cuando se detengan."
+      },
+      "scene2": {
+        "name": "Memoria de escenas",
+        "title": "Una tarde lluviosa",
+        "instr": "Una escena animada más, esta vez en la ciudad por la noche. Recuerda todo lo que puedas.",
+        "qTram": "¿Qué número tenía el tranvía?",
+        "qWin": "¿Cuántas ventanas se iluminaron?",
+        "qUmb": "¿De qué color era el paraguas?",
+        "qClock": "¿Qué hora marcaba el reloj de la calle?"
+      }
+    },
+    "watch": "Reloj",
+    "yourTurn": "Tu turno",
+    "level": "Longitud {n}",
+    "correct": "¡Correcto!",
+    "wrong": "Casi",
+    "cells": "{n} casillas",
+    "tapCells": "Toca {n} casillas",
+    "gotOf": "{n} de {t} correctas",
+    "remember": "Memoriza",
+    "tapChanged": "Toca lo que cambió",
+    "trackThese": "Memoriza estos {n}",
+    "follow": "Síguelos",
+    "findThese": "Encuentra las {n} bolas",
+    "sceneHint": "Las preguntas aparecerán tras la escena",
+    "colors": [
+      {
+        "k": "red",
+        "hex": "#E5484D",
+        "name": "Rojo"
+      },
+      {
+        "k": "blue",
+        "hex": "#3E63DD",
+        "name": "Azul"
+      },
+      {
+        "k": "yellow",
+        "hex": "#F2C230",
+        "name": "Amarillo"
+      },
+      {
+        "k": "green",
+        "hex": "#17A85A",
+        "name": "Verde"
+      }
+    ],
+    "left": "← Izquierda",
+    "right": "Derecha →",
+    "levels": [
+      [
+        92,
+        "Fotográfica"
+      ],
+      [
+        80,
+        "Excepcional"
+      ],
+      [
+        62,
+        "Fuerte"
+      ],
+      [
+        42,
+        "Típico"
+      ],
+      [
+        0,
+        "En desarrollo"
+      ]
+    ],
+    "types": {
+      "master": [
+        "Mente fotográfica",
+        "Patrones, escenas, secuencias y objetos en movimiento: tu memoria visual retiene casi todo."
+      ],
+      "low": [
+        "Visión global",
+        "Captas la imagen general en lugar de los detalles. Juegos diarios cortos agudizarán tu memoria visual rápidamente."
+      ],
+      "sequence": [
+        "Experto en secuencias",
+        "Recuerdas el orden de las cosas: pasos, rutas y secuencias se quedan contigo."
+      ],
+      "pattern": [
+        "Guardián de patrones",
+        "Retienes disposiciones y patrones con facilidad, como una foto de dónde estaba todo."
+      ],
+      "detail": [
+        "Cazador de detalles",
+        "Notas y recuerdas detalles que otros pasan por alto: colores, números y pequeños cambios."
+      ],
+      "tracking": [
+        "Seguidor de movimiento",
+        "Sigues bien los objetos en movimiento y controlas varios a la vez."
+      ]
+    },
+    "yourType": "Tu tipo de memoria visual",
+    "profile": "Tu perfil",
+    "domains": {
+      "sequence": "Memoria de secuencias",
+      "pattern": "Memoria de patrones",
+      "detail": "Detalles y cambios",
+      "tracking": "Seguimiento de movimiento"
+    },
+    "numbers": "Tus números",
+    "stCorsi": "Secuencia más larga repetida",
+    "stMatrix": "Patrón más grande recordado",
+    "stScenes": "Preguntas sobre la escena correctas",
+    "stChange": "Cambios detectados",
+    "stMot": "Bolas seguidas correctamente",
+    "blind": "Tu punto ciego",
+    "tips": {
+      "sequence": "cuando necesites recordar un orden, dilo con ritmo o conviértelo en una historia corta.",
+      "pattern": "agrupa las fichas en formas, como una línea, una esquina o una letra, en lugar de recordarlas una por una.",
+      "detail": "escanea la escena a propósito: primero los colores, luego los números y después cualquier cosa que se mueva. Nombrar los detalles ayuda a retenerlos.",
+      "tracking": "mantén la vista en el centro entre los objetivos y sigue al grupo como si fuera una sola forma."
+    },
+    "again": "Repetir la prueba"
+  },
+  "minutes": 10
+}

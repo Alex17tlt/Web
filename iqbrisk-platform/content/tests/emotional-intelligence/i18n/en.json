@@ -1,0 +1,330 @@
+{
+  "ui": {
+    "tag": "Emotional intelligence · 10 minutes",
+    "title": "How well do you <em>read emotions</em>?",
+    "desc": "Animated faces that flash a feeling for a split second, smiles that may not be real, messages with a hidden tone and everyday situations. See how accurately you read people.",
+    "parts": "parts",
+    "minutes": "minutes",
+    "skills": "skills",
+    "start": "Start the test",
+    "go": "Start",
+    "partOf": "Part {n} of {t}",
+    "ms": "ms",
+    "rules": [
+      "Watch the faces closely: some emotions last less than half a second.",
+      "Go with your first impression.",
+      "Answers reflect what most people would feel or find helpful.",
+      "Everything pauses if you leave the app."
+    ],
+    "disclaimer": "Your results are a training measure inspired by research on emotion recognition, micro-expressions and emotional understanding. The faces are animated illustrations, not photos. This is not a clinical or standardised assessment.",
+    "sec": {
+      "micro": {
+        "name": "Micro-expressions",
+        "title": "Catch the flash",
+        "instr": "A calm face will show an emotion for just a split second, then go back to neutral. Choose what you saw. The flashes get shorter."
+      },
+      "subtle": {
+        "name": "Subtle signals",
+        "title": "Real or polite?",
+        "instr": "Some smiles are genuine, some are only polite. Some feelings show only a little. Look at the eyes, not just the mouth."
+      },
+      "text": {
+        "name": "Tone in messages",
+        "title": "Read between the lines",
+        "instr": "Short messages from friends and colleagues. Work out how the sender really feels, not just what the words say."
+      },
+      "situ": {
+        "name": "People & situations",
+        "title": "What are they feeling?",
+        "instr": "Short everyday stories. Decide what the person feels, and how best to respond."
+      },
+      "words": {
+        "name": "Emotion vocabulary",
+        "title": "Name it precisely",
+        "instr": "Choose the most precise word for a feeling, and put feelings in order of strength."
+      }
+    },
+    "watchFace": "Watch the face",
+    "whatSaw": "What did you see?",
+    "emos": {
+      "happy": "Happy",
+      "sad": "Sad",
+      "angry": "Angry",
+      "afraid": "Afraid",
+      "surprised": "Surprised",
+      "disgusted": "Disgusted"
+    },
+    "subtle": {
+      "happy": "Pleased",
+      "sad": "A little down",
+      "angry": "Irritated",
+      "afraid": "Uneasy",
+      "disgusted": "Put off"
+    },
+    "smileQ": "Which smile is genuine?",
+    "leftF": "Left",
+    "rightF": "Right",
+    "subQ": "What is this person most likely feeling?",
+    "textQ": "How does the sender most likely feel?",
+    "orderHint": "Tap in order: 1 = mildest",
+    "levels": [
+      [
+        88,
+        "Exceptional"
+      ],
+      [
+        72,
+        "High"
+      ],
+      [
+        55,
+        "Good"
+      ],
+      [
+        38,
+        "Developing"
+      ],
+      [
+        0,
+        "Emerging"
+      ]
+    ],
+    "types": {
+      "master": [
+        "Emotion Expert",
+        "You read faces, messages and situations with rare accuracy, and you know what to say when it matters."
+      ],
+      "low": [
+        "Logic First",
+        "You focus on facts more than feelings. A few habits for noticing emotions will make your conversations and decisions even better."
+      ],
+      "faces": [
+        "Face Reader",
+        "You catch fleeting expressions and tell a real smile from a polite one."
+      ],
+      "text": [
+        "Tone Detective",
+        "You hear the feeling behind short messages, even when the words say something else."
+      ],
+      "situ": [
+        "People Reader",
+        "You understand what others feel in real situations and respond in a way that helps."
+      ],
+      "words": [
+        "Emotion Wordsmith",
+        "You name feelings precisely, which helps you understand and manage them."
+      ]
+    },
+    "yourType": "Your emotional intelligence type",
+    "profile": "Your profile",
+    "domains": {
+      "faces": "Reading faces",
+      "text": "Tone in messages",
+      "situ": "Understanding situations",
+      "words": "Emotion vocabulary"
+    },
+    "numbers": "Your numbers",
+    "stMicro": "Micro-expressions caught",
+    "stFast": "Shortest flash you caught",
+    "stSmile": "Genuine smiles spotted",
+    "stText": "Message tones read correctly",
+    "stSitu": "Situations read correctly",
+    "blind": "Your blind spot",
+    "tips": {
+      "faces": "in conversations, glance at the eyes and brows, not just the mouth: they show feelings that people try to hide.",
+      "text": "before replying to a short message, ask what the sender would feel in their situation. Short and flat often means upset.",
+      "situ": "when someone shares a problem, start with empathy (\"that sounds hard\") before advice or comparisons.",
+      "words": "try naming your feelings more precisely: \"irritated\" and \"disappointed\" call for different actions."
+    },
+    "again": "Take the test again"
+  },
+  "content": {
+    "text": [
+      {
+        "ctx": "You asked a friend whether she liked your birthday gift.",
+        "who": "Emma",
+        "msg": "Oh. Thanks.",
+        "opts": [
+          "Delighted",
+          "Disappointed",
+          "Scared",
+          "Surprised and happy"
+        ],
+        "a": 1
+      },
+      {
+        "ctx": "Your colleague replies after you missed the deadline for the second time.",
+        "who": "Daniel",
+        "msg": "Great. Just great. 🙃",
+        "opts": [
+          "Pleased",
+          "Confused",
+          "Frustrated",
+          "Relieved"
+        ],
+        "a": 2
+      },
+      {
+        "ctx": "A friend had her final job interview yesterday.",
+        "who": "Sofia",
+        "msg": "I can't believe I actually got the job!!! 😭😭",
+        "opts": [
+          "Heartbroken",
+          "Overjoyed",
+          "Nervous",
+          "Angry"
+        ],
+        "a": 1
+      },
+      {
+        "ctx": "You cancelled dinner plans with your partner at the last minute.",
+        "who": "Alex",
+        "msg": "It's fine. Do whatever you want.",
+        "opts": [
+          "Genuinely fine",
+          "Excited",
+          "Hurt and upset",
+          "Bored"
+        ],
+        "a": 2
+      },
+      {
+        "ctx": "Your teammate, an hour before a big client pitch.",
+        "who": "Ryan",
+        "msg": "What if they hate it? I keep checking the slides again and again…",
+        "opts": [
+          "Confident",
+          "Anxious",
+          "Angry",
+          "Indifferent"
+        ],
+        "a": 1
+      }
+    ],
+    "situ": [
+      {
+        "icon": "📊",
+        "lines": [
+          "Alex spent two weeks preparing a presentation.",
+          "Ten minutes before the meeting, it is cancelled.",
+          "His manager says: \"Don't worry, it's no big deal.\""
+        ],
+        "q": "What is Alex most likely feeling?",
+        "opts": [
+          "Relieved that he doesn't have to present",
+          "Disappointed and frustrated",
+          "Guilty about the cancellation",
+          "Proud of his work"
+        ],
+        "a": 1
+      },
+      {
+        "icon": "✈️",
+        "lines": [
+          "Mia's best friend is moving to another country.",
+          "At the farewell party, Mia laughs and jokes all evening.",
+          "On the way home, she is very quiet."
+        ],
+        "q": "What is Mia most likely feeling?",
+        "opts": [
+          "Only happy: it was a great party",
+          "Happy for her friend, but sad to lose her nearby",
+          "Angry with her friend for leaving",
+          "Nothing much: they will stay in touch"
+        ],
+        "a": 1
+      },
+      {
+        "icon": "🏆",
+        "lines": [
+          "Sam's boss praises him in front of the whole team for a project.",
+          "Most of the work was actually done by Lena, who sits next to him.",
+          "Lena says nothing and looks at her laptop."
+        ],
+        "q": "How is Lena most likely feeling?",
+        "opts": [
+          "Hurt and overlooked",
+          "Proud of Sam",
+          "Relieved that nobody noticed her",
+          "Bored by the meeting"
+        ],
+        "a": 0
+      },
+      {
+        "icon": "🐶",
+        "lines": [
+          "A friend calls you, upset.",
+          "Her dog is very sick and the vet is not sure he will recover."
+        ],
+        "q": "What is the most helpful first thing to say?",
+        "opts": [
+          "\"Don't worry, I'm sure it will be fine!\"",
+          "\"I'm so sorry. That sounds really hard. How are you holding up?\"",
+          "\"At least you've had him for many years.\"",
+          "\"My dog was sick once too, and it was even worse.\""
+        ],
+        "a": 1
+      },
+      {
+        "icon": "✉️",
+        "lines": [
+          "Late at night you get a rude, unfair email from a client.",
+          "You feel your face getting hot. You are furious."
+        ],
+        "q": "What is the smartest thing to do?",
+        "opts": [
+          "Reply right away and tell them exactly what you think",
+          "Forward it to your team with an angry comment",
+          "Write a draft, sleep on it and reply calmly in the morning",
+          "Ignore the client completely for a week"
+        ],
+        "a": 2
+      }
+    ],
+    "words": [
+      {
+        "type": "order",
+        "q": "Put these feelings in order, from the mildest to the strongest.",
+        "items": [
+          "Irritated",
+          "Angry",
+          "Furious"
+        ]
+      },
+      {
+        "type": "pick",
+        "ctx": "Looking at old photos from your childhood, you feel a warm, slightly sad longing for those days.",
+        "q": "Which word fits this feeling best?",
+        "opts": [
+          "Envious",
+          "Nostalgic",
+          "Ashamed",
+          "Indifferent"
+        ],
+        "a": 1
+      },
+      {
+        "type": "order",
+        "q": "Put these feelings in order, from the mildest to the strongest.",
+        "items": [
+          "Content",
+          "Happy",
+          "Ecstatic"
+        ]
+      },
+      {
+        "type": "pick",
+        "ctx": "The day before a medical test, you keep worrying that something bad might be found.",
+        "q": "Which word fits this feeling best?",
+        "opts": [
+          "Elated",
+          "Resentful",
+          "Apprehensive",
+          "Embarrassed"
+        ],
+        "a": 2
+      }
+    ]
+  },
+  "minutes": 10
+}

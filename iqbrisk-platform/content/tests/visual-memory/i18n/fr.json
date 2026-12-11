@@ -1,0 +1,192 @@
+{
+  "ui": {
+    "tag": "Mémoire visuelle · 10 minutes",
+    "title": "Quelle est la qualité de ta <em>mémoire visuelle</em> ?",
+    "desc": "Scènes animées, motifs clignotants, objets en mouvement et changements cachés. Six courts défis montrent ce que tes yeux retiennent réellement et quel type de mémoire visuelle est ton point fort.",
+    "parts": "parties",
+    "minutes": "minutes",
+    "skills": "compétences",
+    "start": "Démarrer le test",
+    "go": "Démarrer",
+    "partOf": "Partie {n} sur {t}",
+    "rules": [
+      "Chaque partie commence par une courte démonstration de ce qu'il faut faire.",
+      "Regarde attentivement : la plupart des éléments ne sont montrés qu'une seule fois.",
+      "Les motifs s'allongent à mesure que tu réussis.",
+      "Tout se met en pause si tu quittes l'application."
+    ],
+    "disclaimer": "Tes résultats sont une mesure d'entraînement basée sur des tâches de mémoire classiques telles que les blocs de Corsi, le rappel de motifs, la détection de changements et le suivi d'objets. Il ne s'agit pas d'une évaluation clinique ou standardisée.",
+    "sec": {
+      "corsi": {
+        "name": "Mémoire séquentielle",
+        "title": "Répète la séquence",
+        "instr": "Les blocs s'allumeront un par un. Appuie ensuite dessus dans le même ordre. Chaque réussite ajoute un bloc supplémentaire."
+      },
+      "scene1": {
+        "name": "Mémoire de scène",
+        "title": "Une journée au parc",
+        "instr": "Regarde une courte scène animée pendant environ 10 secondes. Réponds ensuite aux questions sur ce que tu as vu.",
+        "qKite": "Quelle était la couleur du cerf-volant ?",
+        "qBirds": "Combien d'oiseaux ont traversé le ciel ?",
+        "qBike": "Dans quelle direction allait le cycliste ?",
+        "qDog": "Que poursuivait le chien ?",
+        "things": [
+          {
+            "k": "ball",
+            "name": "Un ballon"
+          },
+          {
+            "k": "frisbee",
+            "name": "Un frisbee"
+          },
+          {
+            "k": "stick",
+            "name": "Un bâton"
+          },
+          {
+            "k": "bone",
+            "name": "Un os"
+          }
+        ]
+      },
+      "matrix": {
+        "name": "Mémoire de motifs",
+        "title": "Mémorise le motif",
+        "instr": "Certaines tuiles se retourneront un instant. Mémorise leur emplacement, puis appuie sur les mêmes tuiles. Le motif s'agrandit au fur et à mesure."
+      },
+      "change": {
+        "name": "Détection de changement",
+        "title": "Qu'est-ce qui a changé ?",
+        "instr": "Regarde les étagères. Après un bref flash, un élément sera différent : une nouvelle couleur, un objet manquant ou un nouvel objet. Appuie là où le changement a eu lieu.",
+        "miss": {
+          "color": "Manqué : un objet a changé de couleur ici.",
+          "gone": "Manqué : un objet a disparu d'ici.",
+          "new": "Manqué : un nouvel objet est apparu ici."
+        }
+      },
+      "mot": {
+        "name": "Suivi de mouvement",
+        "title": "Suis les balles",
+        "instr": "Quelques balles s'allumeront. Elles deviendront ensuite identiques et commenceront à bouger. Garde les yeux sur elles et retrouve-les lorsqu'elles s'arrêtent."
+      },
+      "scene2": {
+        "name": "Mémoire de scène",
+        "title": "Une soirée pluvieuse",
+        "instr": "Une scène animée supplémentaire, cette fois dans la ville la nuit. Mémorise autant de détails que possible.",
+        "qTram": "Quel était le numéro sur le tramway ?",
+        "qWin": "Combien de fenêtres étaient allumées ?",
+        "qUmb": "Quelle était la couleur du parapluie ?",
+        "qClock": "Quelle heure indiquait l'horloge de la rue ?"
+      }
+    },
+    "watch": "Montre",
+    "yourTurn": "À toi de jouer",
+    "level": "Longueur {n}",
+    "correct": "Correct !",
+    "wrong": "Pas tout à fait",
+    "cells": "{n} tuiles",
+    "tapCells": "Appuie sur {n} tuiles",
+    "gotOf": "{n} sur {t} corrects",
+    "remember": "Mémorise",
+    "tapChanged": "Appuie sur ce qui a changé",
+    "trackThese": "Mémorise ces {n}",
+    "follow": "Suis-les",
+    "findThese": "Trouve les {n} balles",
+    "sceneHint": "Les questions suivent la scène",
+    "colors": [
+      {
+        "k": "red",
+        "hex": "#E5484D",
+        "name": "Rouge"
+      },
+      {
+        "k": "blue",
+        "hex": "#3E63DD",
+        "name": "Bleu"
+      },
+      {
+        "k": "yellow",
+        "hex": "#F2C230",
+        "name": "Jaune"
+      },
+      {
+        "k": "green",
+        "hex": "#17A85A",
+        "name": "Vert"
+      }
+    ],
+    "left": "← Gauche",
+    "right": "Droite →",
+    "levels": [
+      [
+        92,
+        "Photographique"
+      ],
+      [
+        80,
+        "Exceptionnel"
+      ],
+      [
+        62,
+        "Fort"
+      ],
+      [
+        42,
+        "Typique"
+      ],
+      [
+        0,
+        "En progrès"
+      ]
+    ],
+    "types": {
+      "master": [
+        "Esprit photo",
+        "Motifs, scènes, séquences et objets en mouvement : votre mémoire visuelle retient presque tout."
+      ],
+      "low": [
+        "Vision globale",
+        "Vous saisissez l'ensemble plutôt que les détails. Des jeux de mémoire quotidiens affineront rapidement votre rappel visuel."
+      ],
+      "sequence": [
+        "Maître des séquences",
+        "Vous retenez l'ordre des choses : les étapes, les itinéraires et les séquences vous restent en tête."
+      ],
+      "pattern": [
+        "Gardien des motifs",
+        "Vous mémorisez facilement les dispositions et les motifs, comme une photo de l'emplacement de chaque élément."
+      ],
+      "detail": [
+        "Observateur de détails",
+        "Vous remarquez et retenez des détails que les autres manquent : couleurs, chiffres et petits changements."
+      ],
+      "tracking": [
+        "Suivi de mouvement",
+        "Vous suivez bien les objets en mouvement et gardez une trace de plusieurs éléments à la fois."
+      ]
+    },
+    "yourType": "Votre type de mémoire visuelle",
+    "profile": "Votre profil",
+    "domains": {
+      "sequence": "Mémoire séquentielle",
+      "pattern": "Mémoire des motifs",
+      "detail": "Détails et changements",
+      "tracking": "Suivi de mouvement"
+    },
+    "numbers": "Tes chiffres",
+    "stCorsi": "Plus longue séquence répétée",
+    "stMatrix": "Plus grand motif mémorisé",
+    "stScenes": "Questions sur la scène correctes",
+    "stChange": "Changements repérés",
+    "stMot": "Balles suivies correctement",
+    "blind": "Ton angle mort",
+    "tips": {
+      "sequence": "Quand tu dois retenir un ordre, récite-le en rythme ou transforme-le en une courte histoire.",
+      "pattern": "Regroupe les tuiles par formes, comme une ligne, un angle ou une lettre, plutôt que de les retenir une par une.",
+      "detail": "Analyse une scène méthodiquement : les couleurs d'abord, puis les chiffres, et enfin tout ce qui bouge. Nommer les détails aide à les mémoriser.",
+      "tracking": "Garde les yeux fixés au centre entre les cibles et suis le groupe comme une seule forme."
+    },
+    "again": "Refaire le test"
+  },
+  "minutes": 10
+}

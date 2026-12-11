@@ -53,6 +53,10 @@
     "sharpMind": {
       "name": "Éles elme alapok",
       "description": "Hat lecke gyakorlati memória-, logika- és fókuszfejlesztéssel, minden leckében egy gyakorlattal."
+    },
+    "independentMind": {
+      "name": "Független elme",
+      "description": "Tizenöt lecke a csoportnyomásról, tekintélyről és szerepekről. Nézd meg, hogyan cselekszel, majd kapd meg a függetlenségi profilodat."
     }
   },
   "tests": {
@@ -75,6 +79,22 @@
     "memoryCapacity": {
       "name": "Munkamemória-kapacitás teszt",
       "description": "Tizenhárom fokozatos feladvány az aktív sorozat-visszahívásról és mentális feldolgozásról."
+    },
+    "verbalIntelligence": {
+      "name": "Verbális intelligenciateszt",
+      "description": "Húsz feladat szókincsről, analógiákról, trükkös mondatokról és rövid szövegekről. Profil a legerősebb verbális készségedről."
+    },
+    "visualMemory": {
+      "name": "Vizuális memóriateszt",
+      "description": "Hat kihívás jelenetekkel, villanó mintákkal, mozgó tárgyakkal és rejtett változásokkal."
+    },
+    "focusConcentration": {
+      "name": "Fókusz és koncentráció teszt",
+      "description": "Öt kihívás reakcióról, türelemről, figyelemelterelésről és számolásról, miközben az alakzatok folyamatosan mozognak."
+    },
+    "emotionalIntelligence": {
+      "name": "Érzelmi intelligenciateszt",
+      "description": "Öt kihívás múló arckifejezésekről, valódi és udvarias mosolyokról, üzenetek hangneméről és mindennapi helyzetekről."
     }
   },
   "legal": {

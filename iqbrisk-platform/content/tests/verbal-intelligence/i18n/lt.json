@@ -1,0 +1,425 @@
+{
+  "ui": {
+    "tag": "Verbalinis intelektas · 14 minučių",
+    "title": "Verbalinio <em>intelekto</em> testas",
+    "story": "Žodynas, analogijos, apgaulingi sakiniai ir trumpi tekstai su paslėpta prasme. Sužinok, kaip aštriai vartoji anglų kalbą ir kuris verbalinis įgūdis tavo stipriausias.",
+    "questions": "užduotys",
+    "minutes": "minutės",
+    "formats": "įgūdžiai",
+    "start": "Pradėti testą",
+    "rules": [
+      "Kai kuriose užduotyse daugiau nei vienas teisingas atsakymas: pažymėk visus.",
+      "1 užduotis – 16 sekundžių žaibo raundas.",
+      "Užduotį gali praleisti, bet negrįžti atgal.",
+      "Laikmatis sustoja, jei palieki programėlę."
+    ],
+    "disclaimer": "Tavo rezultatas rodo surinktų taškų dalį: sunkesnės užduotys vertos daugiau, o už užduotis su keliais atsakymais skiriamas dalinis įvertinimas. Tai treniruoklio priemonė anglakalbiams, ne standartizuotas vertinimas.",
+    "domains": {
+      "vocab": "Žodynas",
+      "relations": "Žodžių ryšiai",
+      "precision": "Kalbos tikslumas",
+      "comprehension": "Skaitymas ir išvados"
+    },
+    "tips": {
+      "vocab": "kiekvieną dieną paskaityk truputį ne iš įprastų temų ir kaskart pasiieškok vieno nepažįstamo žodžio.",
+      "relations": "susidūręs su analogija ar sąrašu, pirmiausia įvardyk tikslią sąsają (\"lives in\", \"measures\", \"is a type of\") ir tik tada žiūrėk į variantus.",
+      "precision": "skaityk sakinius du kartus: kartą dėl prasmės, kartą dėl smulkių žodžių, tokių kaip their/there, affect/effect, ir signalinių žodžių, tokių kaip \"despite\".",
+      "comprehension": "klausk, ką tekstas iš tikrųjų sako, ir atskirk tai nuo to, kas atrodo tikėtina arba ką jau tiki."
+    },
+    "personas": {
+      "master": [
+        "Žodžių meistras",
+        "Su žodžiais elgiesi tiksliai: turtingas žodynas, aštrus skaitymas ir jausmas, kaip kalba iš tikrųjų veikia."
+      ],
+      "trusting": [
+        "Žodžių tyrinėtojas",
+        "Dažniausiai pasitiki kasdiene kalba. Platesnis skaitymas ir dėmesys žodžių pasirinkimui greitai ugdys tavo verbalinius įgūdžius."
+      ],
+      "vocab": [
+        "Gyvas žodynas",
+        "Tavo stiprioji pusė – žodynas: žinai tikslius ir retesnius žodžius ir moki juos vartoti."
+      ],
+      "relations": [
+        "Žodžių jungėjas",
+        "Greitai matai, kaip žodžiai susiję: analogijos, kategorijos ir „kas čia netinka“ tau sekasi natūraliai."
+      ],
+      "precision": [
+        "Aštrus redaktorius",
+        "Pastebi tai, ką kiti praleidžia: netinkamus žodžius, sugriuvusią logiką ir žodį, kuris prie sakinio tinka idealiai."
+      ],
+      "comprehension": [
+        "Gilus skaitytojas",
+        "Skaitai tarp eilučių: toną, išvadas ir tai, ką tekstas iš tikrųjų sako – ne daugiau ir ne mažiau."
+      ]
+    },
+    "yourType": "Tavo verbalinis tipas",
+    "blind": "Akloji dėmė",
+    "clues": "Visiškai teisinga",
+    "skip": "Praleisti",
+    "next": "Toliau",
+    "finish": "Baigti",
+    "timeout": "Laikas baigėsi. Štai kiek suspėjai.",
+    "reset": "Atstatyti tvarką",
+    "missHint": "Paspausk konkretų žodį",
+    "fact": "Tikras žodis",
+    "opinion": "Ne žodis",
+    "sec": " s",
+    "rapidReady": "Sprendžk kuo greičiau. Laikrodis startuoja, kai paspaudi.",
+    "rapidGo": "Pradėti raundą",
+    "rapidGood": " greitai ir tiksliai!",
+    "rapidBad": "Skubant lengva suklysti. Atsakymus rasi peržiūroje.",
+    "yourScore": "Tavo verbalinio intelekto rezultatas",
+    "time": "Laikas",
+    "strongest": "Stipriausias įgūdis",
+    "profile": "Tavo profilis",
+    "review": "Peržiūrėk savo atsakymus",
+    "answer": "Atsakymas",
+    "skipped": "praleista",
+    "partial": "iš dalies teisinga ({p}%)",
+    "again": "Laikyk testą dar kartą"
+  },
+  "q": [
+    {
+      "type": "rapid",
+      "d": "vocab",
+      "w": 1,
+      "secs": 16,
+      "need": 7,
+      "q": "Žaibiškas raundas: ar tai <b>tikras anglų kalbos žodis</b>? Tikslas: bent 7 iš 8 per 16 sekundžių.",
+      "items": [
+        {
+          "t": "luminous",
+          "f": 1
+        },
+        {
+          "t": "glimmerous",
+          "f": 0
+        },
+        {
+          "t": "candid",
+          "f": 1
+        },
+        {
+          "t": "plausitive",
+          "f": 0
+        },
+        {
+          "t": "gregarious",
+          "f": 1
+        },
+        {
+          "t": "fendulous",
+          "f": 0
+        },
+        {
+          "t": "meticulous",
+          "f": 1
+        },
+        {
+          "t": "brontile",
+          "f": 0
+        }
+      ],
+      "why": "Tikri: luminous (švytintis), candid (atsviras), gregarious (draugiškas), meticulous (labai kruopštus). Glimmerous, plausitive, fendulous ir brontile yra išgalvoti."
+    },
+    {
+      "type": "pick",
+      "d": "relations",
+      "w": 1,
+      "vis": "<div class=\"triad\">BIRD : NEST = BEE : ?</div>",
+      "q": "Užbaik analogiją.",
+      "opts": [
+        "Honey",
+        "Flower",
+        "Hive",
+        "Sting"
+      ],
+      "a": 2,
+      "why": "Nest (lizdas) – vieta, kurioje gyvena paukštis; hive (avilys) – vieta, kurioje gyvena bitė."
+    },
+    {
+      "type": "pick",
+      "d": "vocab",
+      "w": 1,
+      "vis": "<div class=\"triad\">CANDID</div>",
+      "q": "Kuris žodis pagal reikšmę artimiausias?",
+      "opts": [
+        "Frank",
+        "Careful",
+        "Sweet",
+        "Hidden"
+      ],
+      "a": 0,
+      "why": "Candid reiškia atvirą ir sąžiningą – kai saki, ką iš tiesų galvoji: frank."
+    },
+    {
+      "type": "hot",
+      "d": "precision",
+      "w": 1,
+      "q": "Paliesk žodį, kuris vartojamas <b>netinkamai</b>.",
+      "vis": "<div class=\"passage big\"><span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"0\">Their</span> <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"1\">going</span> to the museum after <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"2\">lunch</span>, so we'll meet them <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"3\">there</span>.</div>",
+      "hint": "Paliesk žodį",
+      "zones": [
+        "Their",
+        "going",
+        "lunch",
+        "there"
+      ],
+      "a": 0,
+      "why": "Turėtų būti „They're“ (jie yra) going. „Their“ reiškia „priklausantį jiems“. „There“ pabaigoje vartojamas teisingai."
+    },
+    {
+      "type": "pick",
+      "d": "comprehension",
+      "w": 1,
+      "vis": "<div class=\"passage\">\"Oh, wonderful,\" said Sam, looking at the flat tyre. \"Exactly what I needed today.\"</div>",
+      "q": "Sam'o tonas geriausiai apibūdinamas kaip…",
+      "opts": [
+        "Dėkingas",
+        "Sarkastiškas",
+        "Susijaudinęs",
+        "Palengvėjęs"
+      ],
+      "a": 1,
+      "why": "Jis sako priešingybę to, ką iš tiesų nori pasakyti: pradurtas ratas akivaizdžiai nėra „wonderful“."
+    },
+    {
+      "type": "pick",
+      "d": "comprehension",
+      "w": 1,
+      "vis": "<div class=\"passage\">Lena checked the weather app three times before leaving. She packed an umbrella, took it out again, then put it back in her bag.</div>",
+      "q": "Kokią išvadą apie Leną gali padaryti?",
+      "opts": [
+        "Ji labai mėgsta skėčius",
+        "Smarkiai lijo",
+        "Ji vėlavo į darbą",
+        "Ji nebuvo tikra, ar lis"
+      ],
+      "a": 3,
+      "why": "Tai, kad ji vėl ir vėl tikrino prognozę ir keitė nuomonę dėl skėčio, rodo neapibrėžtumą."
+    },
+    {
+      "type": "pick",
+      "d": "relations",
+      "w": 2,
+      "vis": "<div class=\"triad\">RAŠYTOJAS : ROMANAS = KOMPOZITORIUS : ?</div>",
+      "q": "Užbaik analogiją.",
+      "opts": [
+        "Orkestras",
+        "Simfonija",
+        "Pianinas",
+        "Dirigentas"
+      ],
+      "a": 1,
+      "why": "Rašytojas sukuria romaną; kompozitorius sukuria simfoniją. Orkestras ją atlieka, o dirigentas jai vadovauja."
+    },
+    {
+      "type": "pick",
+      "d": "vocab",
+      "w": 2,
+      "vis": "<div class=\"triad\">EPHEMERAL</div>",
+      "q": "Kuris žodis artimiausias prasme?",
+      "opts": [
+        "Dangiškas",
+        "Trapus",
+        "Trumpalaikis",
+        "Nematomas"
+      ],
+      "a": 2,
+      "why": "Ephemeral reiškia, kad kas nors trunka labai trumpai, kaip muilo burbulas arba mada."
+    },
+    {
+      "type": "hot",
+      "d": "precision",
+      "w": 2,
+      "q": "Bakstelėk žodį, kuris vartojamas <b>netinkamai</b>.",
+      "vis": "<div class=\"passage big\">We need to <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"0\">make sure</span> the new <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"1\">policy</span> doesn't <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"2\">effect</span> our <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"3\">customers</span>.</div>",
+      "hint": "Bakstelėk žodį",
+      "zones": [
+        "make sure",
+        "policy",
+        "effect",
+        "customers"
+      ],
+      "a": 2,
+      "why": "Veiksmžodis yra \"affect\" (paveikti). \"Effect\" paprastai yra daiktavardis: pokyčio rezultatas."
+    },
+    {
+      "type": "pick",
+      "d": "comprehension",
+      "w": 2,
+      "vis": "<div class=\"passage\">Kai muziejus sekmadieniais įvedė nemokamą įėjimą, sekmadienio lankytojų skaičius utrigubėjo, o darbo dienų skaičius liko toks pat.</div>",
+      "q": "Kuris teiginys geriausiai pagrįstas?",
+      "opts": [
+        "Nemokamas įėjimas pritraukė daugiau sekmadienio lankytojų",
+        "Muziejus dabar uždirba daugiau pinigų",
+        "Darbo dienų lankytojai persikėlė į sekmadienius",
+        "Žmonėms apskritai labiau patinka savaitgaliai"
+      ],
+      "a": 0,
+      "why": "Darbo dienų skaičius liko toks pat, todėl žmonės tiesiog nepersikėlė į kitas dienas. Apie pinigus ir savaitgalius apskritai nežinome nieko."
+    },
+    {
+      "type": "pick",
+      "d": "relations",
+      "w": 2,
+      "vis": "<div class=\"triad\">KULKŠNIS · RIEŠAS · ŠLAUNIS · KELIAS</div>",
+      "q": "Kuris žodis čia netinka?",
+      "opts": [
+        "Kulkšnis",
+        "Riešas",
+        "Kelias",
+        "Šlaunis"
+      ],
+      "a": 3,
+      "why": "Kulkšnis, riešas ir kelias yra sąnariai. Šlaunis yra kojos dalis, o ne sąnarys."
+    },
+    {
+      "type": "pick",
+      "d": "vocab",
+      "w": 2,
+      "vis": "<div class=\"triad\">FRUGAL</div>",
+      "q": "Kurio žodžio reikšmė <b>priešinga</b>?",
+      "opts": [
+        "Vargingas",
+        "Švaistus",
+        "Griežtas",
+        "Tingus"
+      ],
+      "a": 1,
+      "why": "Frugal reiškia atsargumą su pinigais. Priešingybė – wasteful (išlaidus). Būti vargšu reiškia turėti mažai pinigų, o ne tai, kaip juos išleidi."
+    },
+    {
+      "type": "pick",
+      "d": "precision",
+      "w": 2,
+      "vis": "<div class=\"passage\">Nepaisant kritikų ______ atsiliepimų, filmas sulaukė didžiulės sėkmės tarp žiūrovų.</div>",
+      "q": "Kuris žodis geriausiai tinka briaškai?",
+      "opts": [
+        "glowing",
+        "lengthy",
+        "scathing",
+        "honest"
+      ],
+      "a": 2,
+      "why": "„Nepaisant“ (angl. „despite“) rodo kontrastą su sėkme, tad atsiliepimai turėjo būti neigiami: scathing."
+    },
+    {
+      "type": "pick",
+      "d": "comprehension",
+      "w": 2,
+      "vis": "<div class=\"passage\">Ne kiekvienas egzaminą išlaikęs studentas lankė pakartojimo užsiėmimą.</div>",
+      "q": "Kuris teiginys būtinai teisingas?",
+      "opts": [
+        "Nė vienas lankęs studentas neišlaikė",
+        "Kai kurie išlaikę studentai nelankė užsiėmimo",
+        "Visi lankę studentai išlaikė",
+        "Dauguma studentų praleido užsiėmimą"
+      ],
+      "a": 1,
+      "why": "„Ne kiekvienas išlaikęs studentas lankė“ reiškia, kad bent vienas išlaikęs studentas nelankė. Daugiau nieko išplaukia."
+    },
+    {
+      "type": "pick",
+      "d": "relations",
+      "w": 3,
+      "vis": "<div class=\"triad\">THERMOMETER : TEMPERATURE = ODOMETER : ?</div>",
+      "q": "Užbaik analogiją.",
+      "opts": [
+        "Speed",
+        "Distance",
+        "Time",
+        "Pressure"
+      ],
+      "a": 1,
+      "why": "Termometras (thermometer) matuoja temperatūrą (temperature); odometras (odometer) matuoja nuvažiuotą atstumą (distance). Spidometras matuoja greitį (speed)."
+    },
+    {
+      "type": "multi",
+      "d": "vocab",
+      "w": 3,
+      "vis": "<div class=\"triad\">very small</div>",
+      "q": "Pažymėk <b>visus</b> žodžius, reiškiančius „very small“ (labai mažas).",
+      "hint": "Pažymėk visus tinkamus",
+      "opts": [
+        "minuscule",
+        "copious",
+        "diminutive",
+        "voluminous",
+        "infinitesimal"
+      ],
+      "a": [
+        0,
+        2,
+        4
+      ],
+      "why": "Minuscule, diminutive ir infinitesimal reiškia „mažytis“. Copious reiškia „gausus“, o voluminous – „labai didelis“."
+    },
+    {
+      "type": "pick",
+      "d": "precision",
+      "w": 3,
+      "vis": "<div class=\"passage\">Liudininkė buvo ______: jos pasakojimas keitėsi kaskart, kai jį pasakodavo, tad žiuri jį laikė ______.</div>",
+      "q": "Kuri žodžių pora geriausiai tinka?",
+      "opts": [
+        "consistent … convincing",
+        "nervous … moving",
+        "unreliable … doubtful",
+        "honest … credible"
+      ],
+      "a": 2,
+      "why": "Nuolat besikeičianti istorija daro liudininkę nepatikimu, todėl žiuri ja abejoja. Tik ši pora tinka abiejose sakinio dalyse."
+    },
+    {
+      "type": "pick",
+      "d": "comprehension",
+      "w": 3,
+      "vis": "<div class=\"passage\">Kai atėjo naujas vadovas, ofisas iš laivo be kapitono virto laivu su trimis kapitonais.</div>",
+      "q": "Ką autorius nori pasakyti?",
+      "opts": [
+        "Ofisas pagaliau tapo organizuotas",
+        "Naujasis atvykėlis sukėlė sumaištį dėl to, kas iš tiesų vadovauja",
+        "Komanda persikėlė į didesnį ofisą",
+        "Vadovas pasamdė du asistentus"
+      ],
+      "a": 1,
+      "why": "Anksčiau niekas nevadovavo; po to per daug žmonių ėmė stengtis vadovauti. Abu vaizdai rodo aiškaus vadovavimo trūkumą."
+    },
+    {
+      "type": "pick",
+      "d": "relations",
+      "w": 3,
+      "vis": "<div class=\"triad\">Kuri pora nesutampa?</div>",
+      "q": "Kiekviena pora – gyvūnas ir žodis, kuriuo vadinama jų grupė.",
+      "opts": [
+        "Liūtai – kaimenė",
+        "Vilkai – gauja",
+        "Karvės – pulkas",
+        "Varnos – murder"
+      ],
+      "a": 2,
+      "why": "Karvių grupė – banda. „Flock“ vartojama avims ir paukščiams. Varnų „murder“ – tikras (ir keistas) terminas."
+    },
+    {
+      "type": "order",
+      "d": "precision",
+      "w": 3,
+      "q": "Bakstelėk sakinius ta tvarka, kad susidarytų <b>logiška istorija</b>. Už kiekvieną teisingą vietą gauni taškų.",
+      "hint": "Bakstelėk tvarka: 1 = pirmas sakinys",
+      "opts": [
+        "Po kelių savaičių blužų turguje ji pastebėjo mažą užrakintą dėžutę.",
+        "Maja senelės palėpėje rado seną raktą.",
+        "Jos nuostabai, raktas ją atidarė.",
+        "Jis netiko nė vieniems namo durims."
+      ],
+      "a": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "why": "Rastas raktas → netinka jokioms durims → pasirodo užrakinta dėžutė → raktas ją atidaro. Kiekvieno sakinio „jis/ji“ grįžta prie ankstesnio sakinio."
+    }
+  ],
+  "minutes": 14
+}

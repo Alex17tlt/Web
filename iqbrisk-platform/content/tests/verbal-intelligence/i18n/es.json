@@ -1,0 +1,425 @@
+{
+  "ui": {
+    "tag": "Inteligencia verbal · 14 minutos",
+    "title": "Test de <em>inteligencia</em> verbal",
+    "story": "Vocabulario, analogías, frases complejas y textos cortos con significados ocultos. Descubre qué tan agudo es tu dominio del inglés y cuál es tu habilidad verbal más fuerte.",
+    "questions": "tareas",
+    "minutes": "minutos",
+    "formats": "habilidades",
+    "start": "Comenzar el test",
+    "rules": [
+      "Algunas tareas tienen más de una respuesta correcta: selecciónalas todas.",
+      "La tarea 1 es una ronda relámpago de 16 segundos.",
+      "Puedes saltarte una tarea, pero no puedes volver atrás.",
+      "El temporizador se pausa si sales de la aplicación."
+    ],
+    "disclaimer": "Tu puntuación muestra el porcentaje de puntos obtenidos; las tareas más difíciles cuentan más y se otorga crédito parcial en tareas con varias respuestas. Es una herramienta de entrenamiento para angloparlantes, no una evaluación estandarizada.",
+    "domains": {
+      "vocab": "Vocabulario",
+      "relations": "Relaciones de palabras",
+      "precision": "Precisión lingüística",
+      "comprehension": "Lectura e inferencia"
+    },
+    "tips": {
+      "vocab": "lee un poco cada día sobre temas fuera de lo habitual y busca una palabra desconocida cada vez.",
+      "relations": "cuando encuentres una analogía o una lista, nombra primero el vínculo exacto (\"vive en\", \"mide\", \"es un tipo de\") antes de mirar las opciones.",
+      "precision": "lee las frases dos veces: una para el significado y otra para palabras pequeñas como their/there, affect/effect y palabras clave como \"despite\".",
+      "comprehension": "pregúntate qué dice realmente el texto y sepáralo de lo que parece probable o de lo que ya crees."
+    },
+    "personas": {
+      "master": [
+        "Maestro de las palabras",
+        "Manejas las palabras con precisión: vocabulario rico, lectura aguda y sentido de cómo funciona realmente el lenguaje."
+      ],
+      "trusting": [
+        "Explorador de palabras",
+        "Dependes principalmente del lenguaje cotidiano. Leer más y prestar atención a la elección de palabras mejorará tus habilidades verbales rápidamente."
+      ],
+      "vocab": [
+        "Diccionario andante",
+        "Tu vocabulario es tu fortaleza: conoces palabras precisas y menos comunes y las usas bien."
+      ],
+      "relations": [
+        "Conector de palabras",
+        "Ves rápidamente cómo se relacionan las palabras: las analogías, categorías y encontrar la que no encaja te resultan naturales."
+      ],
+      "precision": [
+        "Editor agudo",
+        "Notas lo que otros pasan por alto: palabras incorrectas, lógica rota y la palabra que encaja exactamente en una frase."
+      ],
+      "comprehension": [
+        "Lector profundo",
+        "Lees entre líneas: tono, inferencia y lo que un texto dice realmente, ni más ni menos."
+      ]
+    },
+    "yourType": "Tu tipo verbal",
+    "blind": "Punto ciego",
+    "clues": "Totalmente correcto",
+    "skip": "Saltar",
+    "next": "Siguiente",
+    "finish": "Finalizar",
+    "timeout": "Se acabó el tiempo. Aquí tienes hasta dónde llegaste.",
+    "reset": "Restablecer orden",
+    "missHint": "Toca una palabra específica",
+    "fact": "Palabra real",
+    "opinion": "No es una palabra",
+    "sec": " s",
+    "rapidReady": "Decide tan rápido como puedas. El reloj comienza cuando tocas.",
+    "rapidGo": "Empezar la ronda",
+    "rapidGood": "¡Buen trabajo!",
+    "rapidBad": "Complicado a gran velocidad. Consulta la revisión para ver las respuestas.",
+    "yourScore": "Tu puntuación de inteligencia verbal",
+    "time": "Tiempo",
+    "strongest": "Habilidad más fuerte",
+    "profile": "Tu perfil",
+    "review": "Revisa tus respuestas",
+    "answer": "Respuesta",
+    "skipped": "omitida",
+    "partial": "parcialmente correcta ({p}%)",
+    "again": "Repetir el test"
+  },
+  "q": [
+    {
+      "type": "rapid",
+      "d": "vocab",
+      "w": 1,
+      "secs": 16,
+      "need": 7,
+      "q": "Ronda relámpago: ¿es una <b>palabra real en inglés</b>? Objetivo: al menos 7 de 8 en 16 segundos.",
+      "items": [
+        {
+          "t": "luminous",
+          "f": 1
+        },
+        {
+          "t": "glimmerous",
+          "f": 0
+        },
+        {
+          "t": "candid",
+          "f": 1
+        },
+        {
+          "t": "plausitive",
+          "f": 0
+        },
+        {
+          "t": "gregarious",
+          "f": 1
+        },
+        {
+          "t": "fendulous",
+          "f": 0
+        },
+        {
+          "t": "meticulous",
+          "f": 1
+        },
+        {
+          "t": "brontile",
+          "f": 0
+        }
+      ],
+      "why": "Reales: luminous (brillante), candid (franco), gregarious (sociable), meticulous (muy cuidadoso). Glimmerous, plausitive, fendulous y brontile son inventadas."
+    },
+    {
+      "type": "pick",
+      "d": "relations",
+      "w": 1,
+      "vis": "<div class=\"triad\">BIRD : NEST = BEE : ?</div>",
+      "q": "Completa la analogía.",
+      "opts": [
+        "Honey",
+        "Flower",
+        "Hive",
+        "Sting"
+      ],
+      "a": 2,
+      "why": "Un nido es donde vive un pájaro; una colmena (hive) es donde vive una abeja."
+    },
+    {
+      "type": "pick",
+      "d": "vocab",
+      "w": 1,
+      "vis": "<div class=\"triad\">CANDID</div>",
+      "q": "¿Qué palabra tiene un significado más cercano?",
+      "opts": [
+        "Frank",
+        "Careful",
+        "Sweet",
+        "Hidden"
+      ],
+      "a": 0,
+      "why": "Candid significa abierto y honesto, decir lo que realmente piensas: frank."
+    },
+    {
+      "type": "hot",
+      "d": "precision",
+      "w": 1,
+      "q": "Toca la palabra que se usa <b>incorrectamente</b>.",
+      "vis": "<div class=\"passage big\"><span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"0\">Their</span> <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"1\">going</span> to the museum after <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"2\">lunch</span>, so we'll meet them <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"3\">there</span>.</div>",
+      "hint": "Toca una palabra",
+      "zones": [
+        "Their",
+        "going",
+        "lunch",
+        "there"
+      ],
+      "a": 0,
+      "why": "Debería ser \"They're\" (they are) going. \"Their\" significa \"perteneciente a ellos\". \"There\" al final es correcto."
+    },
+    {
+      "type": "pick",
+      "d": "comprehension",
+      "w": 1,
+      "vis": "<div class=\"passage\">\"Oh, wonderful,\" said Sam, looking at the flat tyre. \"Exactly what I needed today.\"</div>",
+      "q": "El tono de Sam se describe mejor como...",
+      "opts": [
+        "Agradecido",
+        "Sarcástico",
+        "Emocionado",
+        "Aliviado"
+      ],
+      "a": 1,
+      "why": "Dice lo contrario de lo que piensa: un neumático pinchado claramente no es \"maravilloso\"."
+    },
+    {
+      "type": "pick",
+      "d": "comprehension",
+      "w": 1,
+      "vis": "<div class=\"passage\">Lena checked the weather app three times before leaving. She packed an umbrella, took it out again, then put it back in her bag.</div>",
+      "q": "¿Qué puedes deducir sobre Lena?",
+      "opts": [
+        "Le encantan los paraguas",
+        "Estaba lloviendo mucho",
+        "Llegaba tarde al trabajo",
+        "No estaba segura de si llovería"
+      ],
+      "a": 3,
+      "why": "Consultar el pronóstico una y otra vez y cambiar de opinión sobre el paraguas demuestra incertidumbre."
+    },
+    {
+      "type": "pick",
+      "d": "relations",
+      "w": 2,
+      "vis": "<div class=\"triad\">AUTOR : NOVELA = COMPOSITOR : ?</div>",
+      "q": "Completa la analogía.",
+      "opts": [
+        "Orquesta",
+        "Sinfonía",
+        "Piano",
+        "Director"
+      ],
+      "a": 1,
+      "why": "Un autor crea una novela; un compositor crea una sinfonía. Una orquesta la interpreta, un director la dirige."
+    },
+    {
+      "type": "pick",
+      "d": "vocab",
+      "w": 2,
+      "vis": "<div class=\"triad\">EFÍMERO</div>",
+      "q": "¿Qué palabra tiene un significado más cercano?",
+      "opts": [
+        "Celestial",
+        "Frágil",
+        "De corta duración",
+        "Invisible"
+      ],
+      "a": 2,
+      "why": "Efímero significa que dura muy poco tiempo, como una pompa de jabón o una moda."
+    },
+    {
+      "type": "hot",
+      "d": "precision",
+      "w": 2,
+      "q": "Toca la palabra que se usa <b>incorrectamente</b>.",
+      "vis": "<div class=\"passage big\">Debemos <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"0\">asegurarnos</span> de que la nueva <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"1\">política</span> no <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"2\">effect</span> a nuestros <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"3\">clientes</span>.</div>",
+      "hint": "Toca una palabra",
+      "zones": [
+        "asegurarnos",
+        "política",
+        "effect",
+        "clientes"
+      ],
+      "a": 2,
+      "why": "El verbo correcto es \"affect\" (influir). \"Effect\" suele ser un sustantivo: el resultado de un cambio."
+    },
+    {
+      "type": "pick",
+      "d": "comprehension",
+      "w": 2,
+      "vis": "<div class=\"passage\">Desde que el museo introdujo la entrada gratuita los domingos, el número de visitantes en domingo se ha triplicado, mientras que el número de visitantes entre semana se ha mantenido igual.</div>",
+      "q": "¿Qué afirmación está mejor respaldada?",
+      "opts": [
+        "La entrada gratuita atrajo a más visitantes los domingos",
+        "El museo ahora gana más dinero",
+        "Los visitantes de entre semana se cambiaron a los domingos",
+        "La gente prefiere los fines de semana en general"
+      ],
+      "a": 0,
+      "why": "El número de visitantes entre semana se mantuvo igual, por lo que la gente no simplemente cambió de día. No sabemos nada sobre el dinero ni sobre los fines de semana en general."
+    },
+    {
+      "type": "pick",
+      "d": "relations",
+      "w": 2,
+      "vis": "<div class=\"triad\">TOBILLO · MUÑECA · MUSLO · RODILLA</div>",
+      "q": "¿Qué palabra no encaja?",
+      "opts": [
+        "Tobillo",
+        "Muñeca",
+        "Rodilla",
+        "Muslo"
+      ],
+      "a": 3,
+      "why": "El tobillo, la muñeca y la rodilla son articulaciones. El muslo es una parte de la pierna, no una articulación."
+    },
+    {
+      "type": "pick",
+      "d": "vocab",
+      "w": 2,
+      "vis": "<div class=\"triad\">FRUGAL</div>",
+      "q": "¿Qué palabra es el <b>opuesto</b> en significado?",
+      "opts": [
+        "Pobre",
+        "Derrochador",
+        "Estricto",
+        "Perezoso"
+      ],
+      "a": 1,
+      "why": "Frugal significa ser cuidadoso con el dinero. Lo opuesto es derrochador. Ser pobre se refiere a tener poco dinero, no a cómo lo gastas."
+    },
+    {
+      "type": "pick",
+      "d": "precision",
+      "w": 2,
+      "vis": "<div class=\"passage\">A pesar de las ______ críticas, la película fue un gran éxito entre el público.</div>",
+      "q": "¿Qué palabra encaja mejor en el espacio?",
+      "opts": [
+        "entusiastas",
+        "extensas",
+        "mordaces",
+        "honestas"
+      ],
+      "a": 2,
+      "why": "\"A pesar de\" indica un contraste con el éxito, por lo que las críticas debieron ser negativas: mordaces."
+    },
+    {
+      "type": "pick",
+      "d": "comprehension",
+      "w": 2,
+      "vis": "<div class=\"passage\">No todos los estudiantes que aprobaron el examen asistieron a la sesión de repaso.</div>",
+      "q": "¿Qué afirmación debe ser cierta?",
+      "opts": [
+        "Ningún estudiante que asistió aprobó",
+        "Algunos estudiantes que aprobaron no asistieron",
+        "Todos los estudiantes que asistieron aprobaron",
+        "La mayoría de los estudiantes faltaron a la sesión"
+      ],
+      "a": 1,
+      "why": "\"No todos los estudiantes que aprobaron asistieron\" significa que al menos un estudiante que aprobó no asistió. No se deduce nada más."
+    },
+    {
+      "type": "pick",
+      "d": "relations",
+      "w": 3,
+      "vis": "<div class=\"triad\">TERMÓMETRO : TEMPERATURA = ODÓMETRO : ?</div>",
+      "q": "Completa la analogía.",
+      "opts": [
+        "Velocidad",
+        "Distancia",
+        "Tiempo",
+        "Presión"
+      ],
+      "a": 1,
+      "why": "Un termómetro mide la temperatura; un odómetro mide la distancia recorrida. Un velocímetro mide la velocidad."
+    },
+    {
+      "type": "multi",
+      "d": "vocab",
+      "w": 3,
+      "vis": "<div class=\"triad\">muy pequeño</div>",
+      "q": "Selecciona <b>cada</b> palabra que signifique \"muy pequeño\".",
+      "hint": "Selecciona todas las que correspondan",
+      "opts": [
+        "minúsculo",
+        "copioso",
+        "diminuto",
+        "voluminoso",
+        "infinitesimal"
+      ],
+      "a": [
+        0,
+        2,
+        4
+      ],
+      "why": "Minúsculo, diminuto e infinitesimal significan diminuto. Copioso significa abundante y voluminoso significa muy grande."
+    },
+    {
+      "type": "pick",
+      "d": "precision",
+      "w": 3,
+      "vis": "<div class=\"passage\">La testigo era ______: su relato cambiaba cada vez que lo contaba, por lo que el jurado lo encontró ______.</div>",
+      "q": "¿Qué par de palabras encaja mejor?",
+      "opts": [
+        "consistente … convincente",
+        "nerviosa … conmovedor",
+        "poco fiable … dudoso",
+        "honesta … creíble"
+      ],
+      "a": 2,
+      "why": "Una historia que cambia constantemente hace que una testigo sea poco fiable, por lo que el jurado duda de ella. Solo este par encaja en ambas partes de la oración."
+    },
+    {
+      "type": "pick",
+      "d": "comprehension",
+      "w": 3,
+      "vis": "<div class=\"passage\">Cuando llegó el nuevo gerente, la oficina pasó de ser un barco sin capitán a un barco con tres capitanes.</div>",
+      "q": "¿Qué sugiere el autor?",
+      "opts": [
+        "La oficina finalmente se organizó",
+        "La nueva llegada provocó confusión sobre quién estaba al mando",
+        "El equipo se mudó a una oficina más grande",
+        "El gerente contrató a dos asistentes"
+      ],
+      "a": 1,
+      "why": "Antes, nadie lideraba; después, demasiada gente intentaba liderar. Ambas imágenes describen una falta de liderazgo claro."
+    },
+    {
+      "type": "pick",
+      "d": "relations",
+      "w": 3,
+      "vis": "<div class=\"triad\">¿Qué par no encaja?</div>",
+      "q": "Cada par consiste en un animal y el término para un grupo de ellos.",
+      "opts": [
+        "Leones – manada",
+        "Lobos – jauría",
+        "Vacas – rebaño",
+        "Cuervos – asesinato"
+      ],
+      "a": 2,
+      "why": "Un grupo de vacas es un rebaño. \"Flock\" (bandada) se usa para ovejas y aves. Un \"murder\" (asesinato) de cuervos es el término real (y curioso)."
+    },
+    {
+      "type": "order",
+      "d": "precision",
+      "w": 3,
+      "q": "Toca las frases en el orden que forme una <b>historia lógica</b>. Cada posición correcta suma puntos.",
+      "hint": "Toca en orden: 1 = primera frase",
+      "opts": [
+        "Semanas después, vio una pequeña caja cerrada en un mercadillo.",
+        "Maya encontró una llave vieja en el desván de su abuela.",
+        "Para su sorpresa, la llave la abrió.",
+        "No encajaba en ninguna puerta de la casa."
+      ],
+      "a": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "why": "Llave encontrada → no encaja en ninguna puerta → aparece una caja cerrada → la llave la abre. El \"la\" en cada frase hace referencia a la anterior."
+    }
+  ],
+  "minutes": 14
+}

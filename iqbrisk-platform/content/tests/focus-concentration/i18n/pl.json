@@ -1,0 +1,158 @@
+{
+  "ui": {
+    "tag": "Skupienie i koncentracja · 8 minut",
+    "title": "Jak silne jest Twoje <em>skupienie</em>?",
+    "desc": "Szybkie reakcje, zegar testujący Twoją cierpliwość, rozpraszające wyskakujące okienka i strumień poruszających się kształtów. Pięć animowanych wyzwań pokaże, jak dobrze utrzymujesz uwagę i co ją rozprasza.",
+    "parts": "części",
+    "minutes": "minuty",
+    "skills": "umiejętności",
+    "start": "Rozpocznij test",
+    "go": "Start",
+    "partOf": "Część {n} z {t}",
+    "confirm": "Potwierdź",
+    "rules": [
+      "Znajdź spokojną chwilę: każda część wymaga pełnej uwagi.",
+      "Każda część zaczyna się krótkim pokazem tego, co należy zrobić.",
+      "Niektóre części są szybkie. Reaguj tak szybko i dokładnie, jak potrafisz.",
+      "Wszystko zostaje wstrzymane, jeśli opuścisz aplikację, a ten czas nie jest liczony."
+    ],
+    "disclaimer": "Twoje wyniki są miarą treningową opartą na klasycznych zadaniach na uwagę, takich jak go/no-go, zegar czujności, test flankera, wyszukiwanie wizualne i liczenie w warunkach rozproszenia. Nie jest to ocena kliniczna ani diagnostyczna.",
+    "sec": {
+      "gonogo": {
+        "name": "Kontrola impulsów",
+        "title": "Klikaj, ale nie w czerwone",
+        "chip": "Klikaj we wszystkie bąbelki oprócz czerwonych",
+        "hint": "Kliknij w dowolnym miejscu w polu",
+        "instr": "Bąbelki będą pojawiać się szybko. Klikaj w każdy bąbelek, ale powstrzymaj się, gdy pojawi się czerwony. Liczy się zarówno szybkość, jak i samokontrola."
+      },
+      "clock": {
+        "name": "Czujność",
+        "title": "Obserwuj kropkę",
+        "chip": "Wychwytuj podwójne skoki",
+        "btn": "Podwójny skok!",
+        "instr": "Kropka porusza się po okręgu o jeden krok na raz. Czasami przeskakuje dwa kroki naraz. Klikaj przycisk za każdym razem, gdy zobaczysz podwójny skok. Zajmuje to około minuty."
+      },
+      "flanker": {
+        "name": "Odporność na rozpraszanie",
+        "title": "Śledź środkową strzałkę",
+        "chip": "Tylko środkowa strzałka",
+        "instr": "Pojawia się rząd strzałek. Kliknij kierunek tylko środkowej strzałki. Ignoruj strzałki wokół niej oraz wszelkie wyskakujące okienka, które próbują przyciągnąć Twoją uwagę."
+      },
+      "search": {
+        "name": "Szybkość wyszukiwania",
+        "title": "Znajdź inny pierścień",
+        "chip": "Znajdź ten inny",
+        "instr": "Wiele pierścieni jest otwartych w ten sam sposób. Jeden jest obrócony inaczej. Znajdź go i kliknij tak szybko, jak potrafisz. Ekran staje się coraz bardziej zatłoczony."
+      },
+      "stream": {
+        "name": "Utrzymanie liczenia",
+        "title": "Policz zielone diamenty",
+        "chip": "Policz zielone diamenty",
+        "q": "Ile zielonych diamentów udało Ci się zobaczyć?",
+        "instr": "Kształty będą spadać przez 20 sekund. Licz tylko zielone diamenty. Zielone koła i inne diamenty nie liczą się."
+      }
+    },
+    "tapHere": "Obszar kliknięcia",
+    "ms": " ms",
+    "done": "Gotowe!",
+    "left": "Lewo",
+    "right": "Prawo",
+    "sec_s": " s",
+    "foundIn": "Znaleziono w {s} s",
+    "timeUp": "Czas minął",
+    "wrong": "Nie to",
+    "notes": [
+      "Nowa wiadomość",
+      "Przypomnienie",
+      "Promocja kończy się dzisiaj!",
+      "Mia wysłała zdjęcie"
+    ],
+    "noteTxt": [
+      "Hej, masz później chwilę?",
+      "Spotkanie za 5 minut",
+      "Kliknij, aby zobaczyć ofertę",
+      "👀 Musisz to zobaczyć"
+    ],
+    "levels": [
+      [
+        88,
+        "Laserowa precyzja"
+      ],
+      [
+        72,
+        "Silna"
+      ],
+      [
+        55,
+        "Stabilna"
+      ],
+      [
+        38,
+        "Błądząca"
+      ],
+      [
+        0,
+        "Rozproszona"
+      ]
+    ],
+    "types": {
+      "master": [
+        "Laserowe skupienie",
+        "Szybki, dokładny i trudno Cię rozproszyć. Potrafisz utrzymać uwagę przez długi czas i włączyć ją dokładnie wtedy, gdy jest potrzebna."
+      ],
+      "low": [
+        "Swobodny umysł",
+        "Twoja uwaga szybko przeskakuje z jednego tematu na drugi. Sprzyja to kreatywności, ale praca w skupieniu wymaga kilku prostych nawyków, aby ją chronić."
+      ],
+      "control": [
+        "Stabilna ręka",
+        "Twoją siłą jest samokontrola: rzadko reagujesz, zanim pomyślisz, nawet pod presją czasu."
+      ],
+      "vigilance": [
+        "Obserwator",
+        "Potrafisz zachować czujność przez długi czas i dostrzegasz rzadkie sygnały, które innym umykają."
+      ],
+      "distraction": [
+        "Blokada szumu",
+        "Wyskakujące okienka i bałagan prawie na Ciebie nie wpływają. Skupiasz się na tym, co ważne, ignorując resztę."
+      ],
+      "speed": [
+        "Szybki skaner",
+        "Szybko znajdujesz to, czego szukasz i błyskawicznie reagujesz, nawet na zatłoczonym ekranie."
+      ]
+    },
+    "yourType": "Twój typ skupienia",
+    "profile": "Twój profil",
+    "domains": {
+      "control": "Kontrola impulsów",
+      "vigilance": "Utrzymanie uwagi",
+      "distraction": "Odporność na rozpraszanie",
+      "speed": "Szybkość i wyszukiwanie"
+    },
+    "curveH": "Twoje skupienie w czasie",
+    "curveL": [
+      "Pierwsza połowa",
+      "Druga połowa"
+    ],
+    "curveDrop": "Twoja uwaga spadła w drugiej połowie zadania na czujność. Krótkie przerwy co 25–45 minut pomogą Ci utrzymać formę.",
+    "curveRise": "W trakcie zadania stawałeś się coraz bardziej precyzyjny: potrzebujesz krótkiej rozgrzewki, aby osiągnąć pełne skupienie.",
+    "curveFlat": "Twoja uwaga pozostała stabilna od początku do końca.",
+    "numbers": "Twoje wyniki",
+    "stRT": "Średni czas reakcji",
+    "stFalse": "Kliknięcia w czerwone bąbelki",
+    "stMissed": "Pominięte bąbelki",
+    "stClock": "Wychwycone podwójne skoki",
+    "stCost": "Spowolnienie przez rozpraszacze",
+    "stSearch": "Średni czas wyszukiwania",
+    "stCount": "Twój wynik / rzeczywisty wynik",
+    "blind": "Twój martwy punkt",
+    "tips": {
+      "control": "Gdy poczujesz chęć reakcji, zrób półsekundową pauzę. Szybkość jest bezużyteczna, jeśli działanie jest błędne.",
+      "vigilance": "Przy długich, monotonnych zadaniach ustaw minutnik na krótkie przerwy i zmieniaj pozycję lub zadanie co pół godziny.",
+      "distraction": "Wyłącz powiadomienia podczas pracy w skupieniu i miej otwarte tylko jedno okno. Każde wyskakujące okienko kosztuje Cię ponad sekundę.",
+      "speed": "Skanuj w ustalony sposób, wiersz po wierszu, zamiast rozglądać się chaotycznie. Dzięki temu wyszukiwanie jest szybsze i bardziej niezawodne."
+    },
+    "again": "Rozwiąż test ponownie"
+  },
+  "minutes": 8
+}

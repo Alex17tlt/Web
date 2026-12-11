@@ -1,0 +1,158 @@
+{
+  "ui": {
+    "tag": "Fookus ja keskendumine · 8 minutit",
+    "title": "Kui tugev on sinu <em>fookus</em>?",
+    "desc": "Kiired reaktsioonid, kell, mis proovib sinu kannatust, tähelepanu hajutavad hüpikaknad ja liikuvate kujundite jada. Viis animatsioonilist väljakutset näitavad, kui hästi sa tähelepanu hoiad ja mis selle ära häirib.",
+    "parts": "osa",
+    "minutes": "minutit",
+    "skills": "oskust",
+    "start": "Alusta testi",
+    "go": "Alusta",
+    "partOf": "Osa {n}/{t}",
+    "confirm": "Kinnita",
+    "rules": [
+      "Leia rahulik hetk: iga osa nõuab sinu täit tähelepanu.",
+      "Iga osa algab lühikese demoga, mis näitab, mida teha.",
+      "Mõned osad on kiired. Reageeri nii kiiresti ja täpselt kui suudad.",
+      "Kui lahkud rakendusest, peatub kõik ja seda hetke ei arvestata."
+    ],
+    "disclaimer": "Sinu tulemused on treeningmõõdik, mis põhineb klassikalistel tähelepanuülesannetel, nagu go/no-go, valvsuskell, flanker-ülesanne, visuaalne otsimine ja loendamine häirete taustal. Need ei ole kliiniline ega diagnostiline hindamine.",
+    "sec": {
+      "gonogo": {
+        "name": "Impulsi kontroll",
+        "title": "Puuduta, aga mitte punast",
+        "chip": "Puuduta kõiki mullisid peale punaste",
+        "hint": "Puuduta suvalist kohta kastis",
+        "instr": "Mullid ilmuvad kiiresti üles. Puuduta iga mulli puhul, aga hoia tagasi, kui ilmub punane. Arvestatakse nii kiirust kui ka enesekontrolli."
+      },
+      "clock": {
+        "name": "Valvsus",
+        "title": "Jälgi punkti",
+        "chip": "Püüa topelthüpped",
+        "btn": "Topelthüpe!",
+        "instr": "Punkt liigub ringjoonel ühe sammu kaupa. Mõnikord hüppab see korraga kaks sammu. Vajuta nuppu iga kord, kui näed topelthüpet. See kestab umbes minuti."
+      },
+      "flanker": {
+        "name": "Vastupidavus häiretele",
+        "title": "Järgi keskmist noolt",
+        "chip": "Ainult keskmine nool",
+        "instr": "Nooled ilmuvad ritta. Puuduta ainult keskmise noole suunda. Ignoreeri ümbert olevaid nooli ja kõiki hüpikaknuid, mis püüavad tähelepanu kõrvale tõmmata."
+      },
+      "search": {
+        "name": "Otsimiskiirus",
+        "title": "Leia erinev ring",
+        "chip": "Leia erinev",
+        "instr": "Paljudel ringidel on avaus ühtemoodi. Üks on teisiti keeratud. Leia see ja puuduta nii kiiresti kui suudad. Iga järgmisel korral on ekraanil üha rohkem ringe."
+      },
+      "stream": {
+        "name": "Pidev loendamine",
+        "title": "Loe kokku rohelised rombid",
+        "chip": "Loe rohelisi rombe",
+        "q": "Mitu rohelist rombi sa nägid?",
+        "instr": "Kujundeid langeb 20 sekundi jooksul. Loe ainult rohelisi rombe. Rohelised ringid ja muud rombid ei lähe arvesse."
+      }
+    },
+    "tapHere": "Puudutusala",
+    "ms": " ms",
+    "done": "Valmis!",
+    "left": "Vasakule",
+    "right": "Paremale",
+    "sec_s": " s",
+    "foundIn": "Leitud {s} s jooksul",
+    "timeUp": "Aeg sai otsa",
+    "wrong": "Mitte see üks",
+    "notes": [
+      "Uus sõnum",
+      "Meeldetuletus",
+      "Soodustus lõpeb täna!",
+      "Mia saatis foto"
+    ],
+    "noteTxt": [
+      "Hei, kas sul on hiljem aega?",
+      "Kohtumine 5 minuti pärast",
+      "Puuduta, et pakkumist näha",
+      "👀 Seda pead sa nägema"
+    ],
+    "levels": [
+      [
+        88,
+        "Laserterav"
+      ],
+      [
+        72,
+        "Tugev"
+      ],
+      [
+        55,
+        "Stabiilne"
+      ],
+      [
+        38,
+        "Rändlev"
+      ],
+      [
+        0,
+        "Hajus"
+      ]
+    ],
+    "types": {
+      "master": [
+        "Laserefookus",
+        "Kiire, täpne ja raskesti häiritav. Hoiad tähelepanu pikka aega ja lülitad selle sisse täpselt siis, kui vaja."
+      ],
+      "low": [
+        "Vabalt uitlev mõistus",
+        "Sinu tähelepanu hüppab kiiresti ühelt asjalt teisele. See aitab loovust, kuid keskendunud töö vajab selle kaitsmiseks mõnda lihtsat harjumust."
+      ],
+      "control": [
+        "Kindel käsi",
+        "Enesekontroll on sinu tugevus: reageerid harva enne mõtlemist, isegi ajapressi all."
+      ],
+      "vigilance": [
+        "Valvas silm",
+        "Pead pikka aega valvel ja märkad haruldasi signaale, millest teised mööda vaatavad."
+      ],
+      "distraction": [
+        "Müra blokeerija",
+        "Hüpikaknad ja segav kola ei mõjuta sind peaaegu üldse. Keskendud sellele, mis on oluline, ja ignoreerid ülejäänut."
+      ],
+      "speed": [
+        "Kiire skanner",
+        "Leiad otsitava kiiresti üles ja reageerid kiiresti, isegi kui ekraan on täis infot."
+      ]
+    },
+    "yourType": "Sinu fookustüüp",
+    "profile": "Sinu profiil",
+    "domains": {
+      "control": "Impulssikontroll",
+      "vigilance": "Püsiv tähelepanu",
+      "distraction": "Häirimiskindlus",
+      "speed": "Kiirus ja otsing"
+    },
+    "curveH": "Sinu fookus aja jooksul",
+    "curveL": [
+      "Esimene pool",
+      "Teine pool"
+    ],
+    "curveDrop": "Sinu tähelepanu langes valveloleku testi teises pooles. Lühikesed pausid iga 25–45 minuti järel aitavad seda üleval hoida.",
+    "curveRise": "Ülesande edenedes said üha teravamaks: täieliku fookuse saavutamiseks vajad lühikest soojendust.",
+    "curveFlat": "Sinu tähelepanu püsis algusest lõpuni stabiilsena.",
+    "numbers": "Sinu näitajad",
+    "stRT": "Keskmine reaktsiooniaeg",
+    "stFalse": "Puudutusi punastel mullidel",
+    "stMissed": "Vahele jäetud mullid",
+    "stClock": "Kinni püütud topelthüpped",
+    "stCost": "Aeglustumine häirete tõttu",
+    "stSearch": "Keskmine otsinguaeg",
+    "stCount": "Sinu arv / tegelik arv",
+    "blind": "Sinu pimekoht",
+    "tips": {
+      "control": "kui tunned soovi kohe reageerida, tee poolsekundiline paus. Kiirus on kasutu, kui tegu on vale teoga.",
+      "vigilance": "pikkade ja üksluiste ülesannete puhul pane lühikeste pauside jaoks taimer ning vaheta poole tunni järel asendit või tegevust.",
+      "distraction": "lülita keskendunud töö ajal märguanded välja ja hoia avatud vaid üks aken. Iga hüpikaken maksab rohkem kui sekundi.",
+      "speed": "skänni kindlas mustris, rida-realt, mitte juhuslikult ringi vaadates. Nii on otsing kiirem ja usaldusväärsem."
+    },
+    "again": "Tee test uuesti"
+  },
+  "minutes": 8
+}

@@ -53,6 +53,10 @@
     "sharpMind": {
       "name": "Fundamenty bystrego umysłu",
       "description": "Sześć lekcji praktycznego treningu pamięci, logiki i skupienia, z ćwiczeniem w każdej lekcji."
+    },
+    "independentMind": {
+      "name": "Niezależny umysł",
+      "description": "Piętnaście lekcji o presji grupy, autorytecie i rolach. Sprawdź, jak działasz, i poznaj swój profil niezależności."
     }
   },
   "tests": {
@@ -75,6 +79,22 @@
     "memoryCapacity": {
       "name": "Pojemność pamięci roboczej",
       "description": "Trzynaście progresywnych zadań na aktywne zapamiętywanie sekwencji, zamiany pozycji i manipulację w pamięci."
+    },
+    "verbalIntelligence": {
+      "name": "Test inteligencji werbalnej",
+      "description": "Dwadzieścia zadań z zakresu słownictwa, analogii, podchwytliwych zdań i krótkich tekstów. Profil Twoich najsilniejszych umiejętności językowych."
+    },
+    "visualMemory": {
+      "name": "Test pamięci wzrokowej",
+      "description": "Sześć wyzwań ze scenami, migającymi wzorami, poruszającymi się obiektami i ukrytymi zmianami."
+    },
+    "focusConcentration": {
+      "name": "Test skupienia i koncentracji",
+      "description": "Pięć wyzwań dotyczących reakcji, cierpliwości, rozpraszaczy i liczenia w trakcie ruchu kształtów."
+    },
+    "emotionalIntelligence": {
+      "name": "Test inteligencji emocjonalnej",
+      "description": "Pięć wyzwań dotyczących przelotnych wyrazów twarzy, szczerych i wymuszonych uśmiechów, tonu wiadomości oraz codziennych sytuacji."
     }
   },
   "legal": {

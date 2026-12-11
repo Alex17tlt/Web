@@ -1,0 +1,158 @@
+{
+  "ui": {
+    "tag": "Foco e concentração · 8 minutos",
+    "title": "Quão forte é o teu <em>foco</em>?",
+    "desc": "Reações rápidas, um relógio que testa a tua paciência, janelas pop-up distrativas e um fluxo de formas em movimento. Cinco desafios animados mostram quão bem manténs a atenção e o que a quebra.",
+    "parts": "partes",
+    "minutes": "minutos",
+    "skills": "competências",
+    "start": "Iniciar o teste",
+    "go": "Iniciar",
+    "partOf": "Parte {n} de {t}",
+    "confirm": "Confirmar",
+    "rules": [
+      "Encontra um momento de sossego: cada parte requer a tua atenção total.",
+      "Cada parte começa com uma breve demonstração do que fazer.",
+      "Algumas partes são rápidas. Reage o mais rápida e precisamente que conseguires.",
+      "Tudo para se saíres da aplicação, e esse momento não é contabilizado."
+    ],
+    "disclaimer": "Os teus resultados são uma medida de treino baseada em tarefas de atenção clássicas, como go/no-go, o relógio de vigilância, a tarefa de flanker, pesquisa visual e contagem sob distração. Não são uma avaliação clínica ou de diagnóstico.",
+    "sec": {
+      "gonogo": {
+        "name": "Controlo de impulsos",
+        "title": "Toca, mas não no vermelho",
+        "chip": "Toca em todas as bolhas exceto nas vermelhas",
+        "hint": "Toca em qualquer lugar na caixa",
+        "instr": "As bolhas aparecerão rapidamente. Toca em cada bolha, mas trava quando aparecer uma vermelha. Tanto a velocidade como o autocontrolo contam."
+      },
+      "clock": {
+        "name": "Vigilância",
+        "title": "Observa o ponto",
+        "chip": "Deteta saltos duplos",
+        "btn": "Salto duplo!",
+        "instr": "Um ponto move-se à volta do círculo um passo de cada vez. Por vezes, salta dois passos de uma vez. Toca no botão sempre que vires um salto duplo. Demora cerca de um minuto."
+      },
+      "flanker": {
+        "name": "Resistência à distração",
+        "title": "Segue a seta do meio",
+        "chip": "Apenas a seta do meio",
+        "instr": "Aparece uma fila de setas. Toca na direção apenas da seta do meio. Ignora as setas à volta e ignora quaisquer pop-ups que tentem captar a tua atenção."
+      },
+      "search": {
+        "name": "Velocidade de pesquisa",
+        "title": "Encontra o anel diferente",
+        "chip": "Encontra o diferente",
+        "instr": "Muitos anéis abrem da mesma forma. Um está virado de forma diferente. Encontra-o e toca nele o mais rápido que conseguires. O ecrã fica mais preenchido a cada vez."
+      },
+      "stream": {
+        "name": "Contagem sustentada",
+        "title": "Conta os diamantes verdes",
+        "chip": "Conta os diamantes verdes",
+        "q": "Quantos diamantes verdes viste?",
+        "instr": "As formas cairão durante 20 segundos. Conta apenas os diamantes verdes. Círculos verdes e outros diamantes não contam."
+      }
+    },
+    "tapHere": "Área de toque",
+    "ms": " ms",
+    "done": "Concluído!",
+    "left": "Esquerda",
+    "right": "Direita",
+    "sec_s": " s",
+    "foundIn": "Encontrado em {s} s",
+    "timeUp": "Tempo esgotado",
+    "wrong": "Não é esse",
+    "notes": [
+      "Nova mensagem",
+      "Lembrete",
+      "A promoção termina hoje!",
+      "A Mia enviou uma fotografia"
+    ],
+    "noteTxt": [
+      "Olá, estás livre mais logo?",
+      "Reunião em 5 minutos",
+      "Toca para ver a oferta",
+      "👀 Tens de ver isto"
+    ],
+    "levels": [
+      [
+        88,
+        "Precisão laser"
+      ],
+      [
+        72,
+        "Forte"
+      ],
+      [
+        55,
+        "Estável"
+      ],
+      [
+        38,
+        "Errante"
+      ],
+      [
+        0,
+        "Disperso"
+      ]
+    ],
+    "types": {
+      "master": [
+        "Foco Laser",
+        "Rápido, preciso e difícil de distrair. Manténs a atenção durante longos períodos e ligas-a exatamente quando necessário."
+      ],
+      "low": [
+        "Mente Livre",
+        "A tua atenção move-se rapidamente de uma coisa para outra. Isso ajuda a criatividade, mas o trabalho focado precisa de alguns hábitos simples para a proteger."
+      ],
+      "control": [
+        "Mão Firme",
+        "O teu autocontrolo é o teu ponto forte: raramente reages antes de pensar, mesmo sob pressão de tempo."
+      ],
+      "vigilance": [
+        "Vigilante",
+        "Manténs-te alerta durante longos períodos e notas sinais raros que outros deixam passar."
+      ],
+      "distraction": [
+        "Bloqueador de Ruído",
+        "Pop-ups e confusão quase não te afetam. Fixas-te no que importa e ignoras o resto."
+      ],
+      "speed": [
+        "Scanner Rápido",
+        "Encontras o que procuras rapidamente e reages com agilidade, mesmo num ecrã cheio."
+      ]
+    },
+    "yourType": "O teu tipo de foco",
+    "profile": "O teu perfil",
+    "domains": {
+      "control": "Controlo de impulsos",
+      "vigilance": "Atenção sustentada",
+      "distraction": "Resistência à distração",
+      "speed": "Velocidade e busca"
+    },
+    "curveH": "O teu foco ao longo do tempo",
+    "curveL": [
+      "Primeira metade",
+      "Segunda metade"
+    ],
+    "curveDrop": "A tua atenção diminuiu na segunda metade da tarefa de vigilância. Pequenas pausas a cada 25 a 45 minutos podem ajudar-te a mantê-la.",
+    "curveRise": "Ficaste mais atento à medida que a tarefa avançava: precisas de um pequeno aquecimento para atingir o foco total.",
+    "curveFlat": "A tua atenção manteve-se estável do início ao fim.",
+    "numbers": "Os teus números",
+    "stRT": "Tempo de reação médio",
+    "stFalse": "Toques em bolhas vermelhas",
+    "stMissed": "Bolhas perdidas",
+    "stClock": "Saltos duplos captados",
+    "stCost": "Abrandamento por distrações",
+    "stSearch": "Tempo médio de pesquisa",
+    "stCount": "A tua contagem / contagem real",
+    "blind": "O teu ponto cego",
+    "tips": {
+      "control": "quando sentires vontade de reagir, faz uma pausa de meio segundo. A velocidade é inútil se a ação for a errada.",
+      "vigilance": "para tarefas longas e monótonas, define um temporizador para pausas curtas e muda de postura ou de tarefa a cada meia hora.",
+      "distraction": "desativa as notificações durante o trabalho focado e mantém apenas uma janela aberta. Cada notificação custa-te mais de um segundo.",
+      "speed": "analisa num padrão fixo, linha a linha, em vez de olhares ao acaso. Torna a pesquisa mais rápida e fiável."
+    },
+    "again": "Fazer o teste novamente"
+  },
+  "minutes": 8
+}

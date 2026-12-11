@@ -1,0 +1,330 @@
+{
+  "ui": {
+    "tag": "Érzelmi intelligencia · 10 perc",
+    "title": "Mennyire jól <em>olvasol az érzelmekben</em>?",
+    "desc": "Animált arcok, amelyek egy pillanatra felvillantanak egy érzést, mosolyok, amelyek talán nem is valódiak, rejtett tónusú üzenetek és mindennapi helyzetek. Nézd meg, milyen pontosan olvasol az emberekben.",
+    "parts": "rész",
+    "minutes": "perc",
+    "skills": "készség",
+    "start": "Teszt indítása",
+    "go": "Indítás",
+    "partOf": "{n}. rész, összesen: {t}",
+    "ms": "ms",
+    "rules": [
+      "Figyeld jól az arcokat: egyes érzelmek fél másodpercnél is rövidebb ideig tartanak.",
+      "Hagyatkozz az első benyomásodra.",
+      "A válaszok azt tükrözik, amit a legtöbb ember érezne vagy hasznosnak találna.",
+      "Minden szünetel, ha elhagyod az alkalmazást."
+    ],
+    "disclaimer": "Az eredményeid az érzelemfelismeréssel, mikro-kifejezésekkel és érzelmi megértéssel kapcsolatos kutatások által inspirált edzésmérések. Az arcok animált illusztrációk, nem fényképek. Ez nem klinikai vagy szabványosított értékelés.",
+    "sec": {
+      "micro": {
+        "name": "Mikro-kifejezések",
+        "title": "Kapd el a villanást",
+        "instr": "Egy nyugodt arc egy pillanatra kimutat egy érzelmet, majd visszatér a semleges állapotba. Válaszd ki, mit láttál. A villanások egyre rövidebbek lesznek."
+      },
+      "subtle": {
+        "name": "Finom jelzések",
+        "title": "Valódi vagy udvarias?",
+        "instr": "Egyes mosolyok őszinték, mások csak udvariasak. Néhány érzés csak alig látszik. A szemeket figyeld, ne csak a szájat."
+      },
+      "text": {
+        "name": "Tónus az üzenetekben",
+        "title": "Olvass a sorok között",
+        "instr": "Rövid üzenetek barátoktól és kollégáktól. Találd ki, mit érez valójában a küldő, ne csak azt, amit a szavak mondanak."
+      },
+      "situ": {
+        "name": "Emberek és helyzetek",
+        "title": "Mit éreznek?",
+        "instr": "Rövid mindennapi történetek. Döntsd el, mit érez az illető, és hogyan a legjobb reagálni."
+      },
+      "words": {
+        "name": "Érzelem-szókincs",
+        "title": "Nevezd meg pontosan",
+        "instr": "Válaszd ki a legpontosabb szót egy érzésre, és rendezd sorba az érzéseket erősségük szerint."
+      }
+    },
+    "watchFace": "Figyeld az arcot",
+    "whatSaw": "Mit láttál?",
+    "emos": {
+      "happy": "Boldog",
+      "sad": "Szomorú",
+      "angry": "Dühös",
+      "afraid": "Félt",
+      "surprised": "Meglepődött",
+      "disgusted": "Undorodott"
+    },
+    "subtle": {
+      "happy": "Elégedett",
+      "sad": "Kicsit lehangolt",
+      "angry": "Ideges",
+      "afraid": "Nyugtalan",
+      "disgusted": "Elutasító"
+    },
+    "smileQ": "Melyik mosoly őszinte?",
+    "leftF": "Bal",
+    "rightF": "Helyes",
+    "subQ": "Mit érezhet ez a személy a legvalószínűbben?",
+    "textQ": "Mit érezhet a küldő a legvalószínűbben?",
+    "orderHint": "Koppints sorrendben: 1 = legenyhébb",
+    "levels": [
+      [
+        88,
+        "Kivételes"
+      ],
+      [
+        72,
+        "Magas"
+      ],
+      [
+        55,
+        "Jó"
+      ],
+      [
+        38,
+        "Fejlődő"
+      ],
+      [
+        0,
+        "Kezdő"
+      ]
+    ],
+    "types": {
+      "master": [
+        "Érzelemszakértő",
+        "Ritka pontossággal olvasol arcokról, üzenetekből és helyzetekből, és tudod, mit kell mondani, amikor számít."
+      ],
+      "low": [
+        "Logika mindenekelőtt",
+        "Többet figyelsz a tényekre, mint az érzésekre. Néhány szokás az érzelmek észrevételére még jobbá teszi a beszélgetéseidet és döntéseidet."
+      ],
+      "faces": [
+        "Arcfelismerő",
+        "Észreveszed a futó arckifejezéseket, és meg tudod különböztetni az őszinte mosolyt az udvariastól."
+      ],
+      "text": [
+        "Hangnemdetektív",
+        "Meghallod az érzést a rövid üzenetek mögött, még akkor is, ha a szavak mást mondanak."
+      ],
+      "situ": [
+        "Emberismerő",
+        "Megérted, mit éreznek mások valós helyzetekben, és segítő módon reagálsz."
+      ],
+      "words": [
+        "Érzelem-szómester",
+        "Pontosan megnevezed az érzéseket, ami segít megérteni és kezelni őket."
+      ]
+    },
+    "yourType": "Az érzelmi intelligencia típusod",
+    "profile": "A profilod",
+    "domains": {
+      "faces": "Arcok olvasása",
+      "text": "Üzenetek hangneme",
+      "situ": "Helyzetek megértése",
+      "words": "Érzelem-szókincs"
+    },
+    "numbers": "Számaid",
+    "stMicro": "Észlelt mikro-kifejezések",
+    "stFast": "A legrövidebb észlelt villanás",
+    "stSmile": "Felismert őszinte mosolyok",
+    "stText": "Helyesen olvasott üzenethangnemek",
+    "stSitu": "Helyesen olvasott helyzetek",
+    "blind": "A vakfoltod",
+    "tips": {
+      "faces": "beszélgetés közben pillants a szemekre és a szemöldökre, ne csak a szájra: ezek mutatják azokat az érzéseket, amiket az emberek rejtegetni próbálnak.",
+      "text": "mielőtt válaszolnál egy rövid üzenetre, kérdezd meg magadtól, mit érezhetne a küldő az adott helyzetben. A rövid és semleges válasz gyakran zaklatottságot jelent.",
+      "situ": "amikor valaki megoszt egy problémát, kezdj empátiával („ez nehéz lehet”), mielőtt tanácsot adnál vagy összehasonlítanál.",
+      "words": "próbáld meg pontosabban megnevezni az érzéseidet: az „ideges” és a „csalódott” különböző cselekvéseket igényel."
+    },
+    "again": "Tedd meg újra a tesztet"
+  },
+  "content": {
+    "text": [
+      {
+        "ctx": "Megkérdezted egy barátodat, tetszett-e neki a születésnapi ajándékod.",
+        "who": "Emma",
+        "msg": "Ó. Köszi.",
+        "opts": [
+          "Elragadtatott",
+          "Csalódott",
+          "Ijedt",
+          "Meglepett és boldog"
+        ],
+        "a": 1
+      },
+      {
+        "ctx": "A kollégád válaszol, miután másodszor is lekésted a határidőt.",
+        "who": "Daniel",
+        "msg": "Nagyszerű. Egyszerűen nagyszerű. 🙃",
+        "opts": [
+          "Elégedett",
+          "Zavart",
+          "Frusztrált",
+          "Megkönnyebbült"
+        ],
+        "a": 2
+      },
+      {
+        "ctx": "Egy barátnődnek tegnap volt az utolsó állásinterjúja.",
+        "who": "Sofia",
+        "msg": "El sem hiszem, hogy tényleg megkaptam az állást!!! 😭😭",
+        "opts": [
+          "Megtört",
+          "Fellelkesült",
+          "Ideges",
+          "Dühös"
+        ],
+        "a": 1
+      },
+      {
+        "ctx": "Az utolsó pillanatban lemondtad a vacsorát a pároddal.",
+        "who": "Alex",
+        "msg": "Rendben van. Csinálj, amit akarsz.",
+        "opts": [
+          "Őszintén rendben van",
+          "Izgatott",
+          "Megbántott és zaklatott",
+          "Unott"
+        ],
+        "a": 2
+      },
+      {
+        "ctx": "A csapattársad, egy órával a nagy ügyfélprezentáció előtt.",
+        "who": "Ryan",
+        "msg": "Mi van, ha utálják? Újra és újra ellenőrzöm a diákat…",
+        "opts": [
+          "Magabiztos",
+          "Szorongó",
+          "Dühös",
+          "Közömbös"
+        ],
+        "a": 1
+      }
+    ],
+    "situ": [
+      {
+        "icon": "📊",
+        "lines": [
+          "Alex két hetet töltött egy prezentáció előkészítésével.",
+          "Tíz perccel a megbeszélés előtt lemondják azt.",
+          "A főnöke azt mondja: „Ne aggódj, nem nagy ügy.”"
+        ],
+        "q": "Mit érezhet Alex a legvalószínűbben?",
+        "opts": [
+          "Megkönnyebbült, hogy nem kell prezentálnia",
+          "Csalódott és frusztrált",
+          "Bűntudata van a lemondás miatt",
+          "Büszke a munkájára"
+        ],
+        "a": 1
+      },
+      {
+        "icon": "✈️",
+        "lines": [
+          "Mia legjobb barátja egy másik országba költözik.",
+          "A búcsúbulin Mia egész este nevet és viccelődik.",
+          "Hazafele menet nagyon csendes."
+        ],
+        "q": "Mit érezhet Mia a legvalószínűbben?",
+        "opts": [
+          "Csak boldog: nagyszerű buli volt",
+          "Örül a barátnőjének, de szomorú, hogy már nem lesz a közelben",
+          "Dühös a barátnőjére, amiért elmegy",
+          "Semmi különös: tartani fogják a kapcsolatot"
+        ],
+        "a": 1
+      },
+      {
+        "icon": "🏆",
+        "lines": [
+          "Sam főnöke az egész csapat előtt dicséri meg őt egy projekt miatt.",
+          "A munka nagy részét valójában Lena végezte, aki mellette ül.",
+          "Lena nem szól semmit, és a laptopját nézi."
+        ],
+        "q": "Hogyan érezheti magát Lena a legvalószínűbben?",
+        "opts": [
+          "Megbántva és mellőzve",
+          "Büszke Samre",
+          "Megkönnyebbülve, hogy senki sem vette észre",
+          "Unatkozik a megbeszélésen"
+        ],
+        "a": 0
+      },
+      {
+        "icon": "🐶",
+        "lines": [
+          "Egy barátod hív, zaklatottan.",
+          "A kutyája nagyon beteg, és az állatorvos nem biztos benne, hogy felépül."
+        ],
+        "q": "Mi a leghasznosabb dolog, amit először mondhatsz?",
+        "opts": [
+          "„Ne aggódj, biztosan minden rendben lesz!”",
+          "„Nagyon sajnálom. Ez igazán nehéz lehet. Hogy bírod?”",
+          "„Legalább már sok éve megvan.”",
+          "„Az én kutyám is beteg volt egyszer, és még rosszabbul volt.”"
+        ],
+        "a": 1
+      },
+      {
+        "icon": "✉️",
+        "lines": [
+          "Késő este egy durva, igazságtalan e-mailt kapsz egy ügyféltől.",
+          "Érzed, hogy kigyullad az arcod. Dühös vagy."
+        ],
+        "q": "Mi a legokosabb dolog, amit tehetsz?",
+        "opts": [
+          "Válaszolj azonnal, és írd meg nekik pontosan, mit gondolsz",
+          "Továbbítsd a csapatodnak egy dühös megjegyzéssel",
+          "Írj egy piszkozatot, aludj rá egyet, és válaszolj nyugodtan reggel",
+          "Egy hétig teljesen ignoráld az ügyfelet"
+        ],
+        "a": 2
+      }
+    ],
+    "words": [
+      {
+        "type": "order",
+        "q": "Rendezd sorba ezeket az érzéseket a legenyhébbtől a legerősebbig.",
+        "items": [
+          "Bosszús",
+          "Dühös",
+          "Tomboló"
+        ]
+      },
+      {
+        "type": "pick",
+        "ctx": "Régi gyerekkori fotókat nézegetve meleg, kissé szomorú vágyakozást érzel azok iránt az idők iránt.",
+        "q": "Melyik szó illik legjobban erre az érzésre?",
+        "opts": [
+          "Irigy",
+          "Nosztalgikus",
+          "Szégyenkező",
+          "Közömbös"
+        ],
+        "a": 1
+      },
+      {
+        "type": "order",
+        "q": "Rendezd sorba ezeket az érzéseket a legenyhébbtől a legerősebbig.",
+        "items": [
+          "Elégedett",
+          "Boldog",
+          "Eufórikus"
+        ]
+      },
+      {
+        "type": "pick",
+        "ctx": "Egy orvosi vizsgálat előtti napon folyamatosan azon aggódsz, hogy valami rosszat találnak.",
+        "q": "Melyik szó illik legjobban erre az érzésre?",
+        "opts": [
+          "Fellelkesült",
+          "Neheztelő",
+          "Aggodalmas",
+          "Zavarban lévő"
+        ],
+        "a": 2
+      }
+    ]
+  },
+  "minutes": 10
+}

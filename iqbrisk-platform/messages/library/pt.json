@@ -33,10 +33,69 @@
       "done": "Precisão {accuracy}: {hits} acertos, {misses} falhas, {falseAlarms} falsos alarmes."
     },
     "stroopSwitch": {
-      "name": "Stroop com mudança de regra"
+      "name": "Stroop com mudança de regra",
+      "description": "Responde rapidamente às cores enquanto filtras palavras conflituosas. Treina a flexibilidade cognitiva e inibição.",
+      "instructions": "Observa a indicação com atenção. Corresponde à COR DA TINTA ou à PALAVRA ESCRITA conforme indicado.",
+      "levelLabel": "Nível {level}",
+      "cueInk": "COR DA TINTA",
+      "cueWord": "PALAVRA ESCRITA",
+      "trial": "Tentativa {current} de {total}",
+      "done": "Precisão {accuracy}: {correct} de {total} corretas com {avgTime}s de média.",
+      "colors": {
+        "red": "Vermelho",
+        "blue": "Azul",
+        "green": "Verde",
+        "yellow": "Amarelo"
+      }
     },
     "symbolMatch": {
-      "name": "Associação de símbolos"
+      "name": "Associação de símbolos",
+      "description": "Associa símbolos a números o mais rápido que conseguires em 60 segundos. Testa a codificação mental e velocidade de processamento.",
+      "instructions": "Usa a chave de código no topo. Toca no número correspondente a cada símbolo antes que o tempo esgote.",
+      "levelLabel": "{count} Símbolos",
+      "timeLeft": "Tempo Restante",
+      "matches": "Correspondências",
+      "combo": "Sequência",
+      "done": "Completaste {count} correspondências corretas em 60 segundos com {mistakes, plural, =0 {zero erros} one {# erro} other {# erros}}."
+    },
+    "streak": {
+      "count": "{count} dias de sequência",
+      "activeToday": "Sequência ativa! Joga amanhã para a manter.",
+      "atRisk": "Joga hoje para manter a tua sequência de {count} dias!",
+      "start": "Joga hoje para iniciar a tua sequência cerebral diária!"
+    },
+    "dailyWorkout": {
+      "title": "Treino Cerebral Diário",
+      "progress": "{completed} de {target} jogos",
+      "done": "Treino diário concluído! +50 XP de bónus",
+      "recommend": "Recomendado a seguir: {game}",
+      "completedTitle": "Treino Concluído"
+    },
+    "tier": {
+      "diamond": "Diamante",
+      "gold": "Ouro",
+      "silver": "Prata",
+      "bronze": "Bronze",
+      "topPercent": "Top {percent}%"
+    },
+    "celebration": {
+      "title": "Jogo Terminado!",
+      "newBest": "Novo Recorde Pessoal!",
+      "xpEarned": "+{xp} XP",
+      "streakBonus": "Sequência Prolongada!",
+      "streakAt": "{count} dias ativos",
+      "dailyWorkoutBonus": "Objetivo diário concluído!",
+      "nextGame": "Próximo Jogo →",
+      "playAgain": "Jogar Novamente",
+      "allGames": "Todos os Jogos"
+    },
+    "memoryMatrix": {
+      "name": "Matriz de Memória",
+      "description": "Memoriza e reproduz padrões de peças. Treina a memória de trabalho espacial.",
+      "instructions": "Observa a grelha com atenção. Quando as peças desaparecerem, toca em todas as células que estavam iluminadas.",
+      "levelLabel": "{size} × {size}",
+      "trial": "Ronda {current} de {total}",
+      "done": "Precisão {accuracy}: {correct} de {total} peças recordadas corretamente."
     }
   },
   "courses": {
@@ -53,6 +112,10 @@
     "sharpMind": {
       "name": "Fundamentos de uma Mente Aguçada",
       "description": "Seis lições práticas de memória, lógica e treino de foco, com um exercício em cada lição."
+    },
+    "independentMind": {
+      "name": "Mente Independente",
+      "description": "Quinze lições sobre pressão de grupo, autoridade e papéis. Vê como ages e obtém o teu perfil de independência."
     }
   },
   "tests": {
@@ -75,6 +138,22 @@
     "memoryCapacity": {
       "name": "Capacidade de memória de trabalho",
       "description": "Treze desafios progressivos de retenção de sequências, trocas de posição e manipulação mental."
+    },
+    "verbalIntelligence": {
+      "name": "Teste de inteligência verbal",
+      "description": "Vinte tarefas sobre vocabulário, analogias, frases complexas e textos curtos. Um perfil da tua competência verbal mais forte."
+    },
+    "visualMemory": {
+      "name": "Teste de memória visual",
+      "description": "Seis desafios com cenas, padrões intermitentes, objetos em movimento e alterações ocultas."
+    },
+    "focusConcentration": {
+      "name": "Teste de foco e concentração",
+      "description": "Cinco desafios sobre reação, paciência, distração e contagem enquanto as formas se movem."
+    },
+    "emotionalIntelligence": {
+      "name": "Teste de inteligência emocional",
+      "description": "Cinco desafios sobre expressões fugazes, sorrisos reais e educados, tom de mensagens e situações quotidianas."
     }
   },
   "legal": {

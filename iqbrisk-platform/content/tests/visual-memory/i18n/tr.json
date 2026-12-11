@@ -1,0 +1,192 @@
+{
+  "ui": {
+    "tag": "Görsel hafıza · 10 dakika",
+    "title": "<em>Görsel hafızan</em> ne kadar iyi?",
+    "desc": "Animasyonlu sahneler, yanıp sönen desenler, hareketli nesneler ve gizli değişiklikler. Altı kısa görev, gözlerinin gerçekte ne kadarını hatırladığını ve hangi tür görsel hafızanın en güçlü olduğunu gösterir.",
+    "parts": "bölüm",
+    "minutes": "dakika",
+    "skills": "beceri",
+    "start": "Testi başlat",
+    "go": "Başlat",
+    "partOf": "Bölüm {n} / {t}",
+    "rules": [
+      "Her bölüm, ne yapman gerektiğini gösteren kısa bir demoyla başlar.",
+      "Dikkatli izle: çoğu şey sadece bir kez gösterilir.",
+      "Başarılı oldukça desenler uzar.",
+      "Uygulamadan çıkarsan her şey duraklatılır."
+    ],
+    "disclaimer": "Sonuçların; Corsi blokları, desen hatırlama, değişim algılama ve nesne takibi gibi klasik hafıza görevlerine dayalı bir eğitim ölçümüdür. Klinik veya standart bir değerlendirme değildir.",
+    "sec": {
+      "corsi": {
+        "name": "Dizi hafızası",
+        "title": "Diziyi tekrarla",
+        "instr": "Bloklar birer birer yanacak. Ardından onlara aynı sırayla dokun. Her başarı bir blok daha ekler."
+      },
+      "scene1": {
+        "name": "Sahne hafızası",
+        "title": "Parkta bir gün",
+        "instr": "Yaklaşık 10 saniyelik kısa bir animasyon sahnesi izle. Ardından gördüklerinle ilgili soruları yanıtla.",
+        "qKite": "Uçurtma ne renkti?",
+        "qBirds": "Gökyüzünde kaç kuş uçtu?",
+        "qBike": "Bisikletli hangi yöne gidiyordu?",
+        "qDog": "Köpek neyi kovalıyordu?",
+        "things": [
+          {
+            "k": "ball",
+            "name": "Bir top"
+          },
+          {
+            "k": "frisbee",
+            "name": "Bir frizbi"
+          },
+          {
+            "k": "stick",
+            "name": "Bir sopa"
+          },
+          {
+            "k": "bone",
+            "name": "Bir kemik"
+          }
+        ]
+      },
+      "matrix": {
+        "name": "Desen hafızası",
+        "title": "Deseni hatırla",
+        "instr": "Bazı karolar bir anlığına dönecek. Nerede olduklarını hatırla, sonra aynı karolara dokun. İlerledikçe desen büyür."
+      },
+      "change": {
+        "name": "Değişim algılama",
+        "title": "Ne değişti?",
+        "instr": "Raflara bak. Hızlı bir parlamadan sonra bir şey farklı olacak: yeni bir renk, eksik bir nesne veya yeni bir nesne. Değişen yere dokun.",
+        "miss": {
+          "color": "Kaçırdın: burada bir nesnenin rengi değişti.",
+          "gone": "Kaçırdın: buradan bir nesne kayboldu.",
+          "new": "Kaçırdın: buraya yeni bir nesne geldi."
+        }
+      },
+      "mot": {
+        "name": "Hareket takibi",
+        "title": "Topları takip et",
+        "instr": "Birkaç top yanacak. Sonra hepsi aynı görünecek ve hareket etmeye başlayacak. Gözlerini onlardan ayırma ve durduklarında onları bul."
+      },
+      "scene2": {
+        "name": "Sahne hafızası",
+        "title": "Yağmurlu bir akşam",
+        "instr": "Bir animasyon sahnesi daha, bu sefer gece şehirde. Hatırlayabildiğin kadar çok şeyi hatırla.",
+        "qTram": "Tramvaydaki numara kaçtı?",
+        "qWin": "Kaç pencere yandı?",
+        "qUmb": "Şemsiyenin rengi neydi?",
+        "qClock": "Sokak saati kaçı gösteriyordu?"
+      }
+    },
+    "watch": "İzle",
+    "yourTurn": "Sıra sende",
+    "level": "Uzunluk {n}",
+    "correct": "Doğru!",
+    "wrong": "Tam değil",
+    "cells": "{n} karo",
+    "tapCells": "{n} karoya dokun",
+    "gotOf": "{t} sorudan {n} tanesi doğru",
+    "remember": "Hatırla",
+    "tapChanged": "Değişeni bul",
+    "trackThese": "Bu {n} taneyi hatırla",
+    "follow": "Onları takip et",
+    "findThese": "{n} topu bul",
+    "sceneHint": "Sorular sahneden sonra gelecek",
+    "colors": [
+      {
+        "k": "red",
+        "hex": "#E5484D",
+        "name": "Kırmızı"
+      },
+      {
+        "k": "blue",
+        "hex": "#3E63DD",
+        "name": "Mavi"
+      },
+      {
+        "k": "yellow",
+        "hex": "#F2C230",
+        "name": "Sarı"
+      },
+      {
+        "k": "green",
+        "hex": "#17A85A",
+        "name": "Yeşil"
+      }
+    ],
+    "left": "← Sol",
+    "right": "Sağ →",
+    "levels": [
+      [
+        92,
+        "Fotoğrafik"
+      ],
+      [
+        80,
+        "Olağanüstü"
+      ],
+      [
+        62,
+        "Güçlü"
+      ],
+      [
+        42,
+        "Tipik"
+      ],
+      [
+        0,
+        "Gelişiyor"
+      ]
+    ],
+    "types": {
+      "master": [
+        "Fotoğrafik Hafıza",
+        "Desenler, sahneler, diziler ve hareketli nesneler: görsel hafızan neredeyse her şeyi aklında tutuyor."
+      ],
+      "low": [
+        "Büyük Resimci",
+        "Detaylardan ziyade bütünü görüyorsun. Kısa günlük hafıza oyunları görsel hatırlama yetini hızla keskinleştirecek."
+      ],
+      "sequence": [
+        "Dizi Ustası",
+        "Sıralamaları hatırlıyorsun: adımlar, rotalar ve diziler aklında kalıyor."
+      ],
+      "pattern": [
+        "Desen Koruyucu",
+        "Düzenleri ve desenleri, her şeyin nerede olduğuna dair bir fotoğraf çekmişsin gibi kolayca aklında tutuyorsun."
+      ],
+      "detail": [
+        "Detay Avcısı",
+        "Başkalarının gözden kaçırdığı detayları fark edip hatırlıyorsun: renkler, sayılar ve küçük değişimler."
+      ],
+      "tracking": [
+        "Hareket Takipçisi",
+        "Hareketli nesneleri iyi takip ediyor ve aynı anda birkaç nesneyi izleyebiliyorsun."
+      ]
+    },
+    "yourType": "Görsel hafıza tipin",
+    "profile": "Profilin",
+    "domains": {
+      "sequence": "Dizi hafızası",
+      "pattern": "Desen hafızası",
+      "detail": "Detaylar ve değişimler",
+      "tracking": "Hareket takibi"
+    },
+    "numbers": "Sayıların",
+    "stCorsi": "Tekrar edilen en uzun dizi",
+    "stMatrix": "Hatırlanan en büyük desen",
+    "stScenes": "Doğru yanıtlanan sahne soruları",
+    "stChange": "Fark edilen değişiklikler",
+    "stMot": "Doğru takip edilen toplar",
+    "blind": "Kör noktan",
+    "tips": {
+      "sequence": "Bir sırayı hatırlaman gerektiğinde, onu bir ritimle söyle veya kısa bir hikayeye dönüştür.",
+      "pattern": "Kutucukları tek tek hatırlamak yerine çizgi, köşe veya harf gibi şekiller halinde grupla.",
+      "detail": "Sahneyi bilinçli olarak tara: önce renkler, sonra sayılar, ardından hareket eden her şey. Detayları isimlendirmek akılda kalmalarını sağlar.",
+      "tracking": "Gözlerini hedeflerin arasındaki merkeze odakla ve grubu tek bir şekil olarak takip et."
+    },
+    "again": "Testi tekrar çöz"
+  },
+  "minutes": 10
+}

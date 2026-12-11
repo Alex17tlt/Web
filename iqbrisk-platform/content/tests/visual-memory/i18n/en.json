@@ -1,0 +1,192 @@
+{
+  "ui": {
+    "tag": "Visual memory · 10 minutes",
+    "title": "How good is your <em>visual memory</em>?",
+    "desc": "Animated scenes, flashing patterns, moving objects and hidden changes. Six short challenges show how much your eyes really remember, and which kind of visual memory is your strongest.",
+    "parts": "parts",
+    "minutes": "minutes",
+    "skills": "skills",
+    "start": "Start the test",
+    "go": "Start",
+    "partOf": "Part {n} of {t}",
+    "rules": [
+      "Each part starts with a short demo of what to do.",
+      "Watch closely: most things are shown only once.",
+      "Patterns get longer as you succeed.",
+      "Everything pauses if you leave the app."
+    ],
+    "disclaimer": "Your results are a training measure based on classic memory tasks such as Corsi blocks, pattern recall, change detection and object tracking. They are not a clinical or standardised assessment.",
+    "sec": {
+      "corsi": {
+        "name": "Sequence memory",
+        "title": "Repeat the sequence",
+        "instr": "Blocks will light up one by one. Then tap them in the same order. Each success adds one more block."
+      },
+      "scene1": {
+        "name": "Scene memory",
+        "title": "A day in the park",
+        "instr": "Watch a short animated scene for about 10 seconds. Then answer questions about what you saw.",
+        "qKite": "What colour was the kite?",
+        "qBirds": "How many birds flew across the sky?",
+        "qBike": "Which way was the cyclist riding?",
+        "qDog": "What was the dog chasing?",
+        "things": [
+          {
+            "k": "ball",
+            "name": "A ball"
+          },
+          {
+            "k": "frisbee",
+            "name": "A frisbee"
+          },
+          {
+            "k": "stick",
+            "name": "A stick"
+          },
+          {
+            "k": "bone",
+            "name": "A bone"
+          }
+        ]
+      },
+      "matrix": {
+        "name": "Pattern memory",
+        "title": "Remember the pattern",
+        "instr": "Some tiles will flip for a moment. Remember where they were, then tap the same tiles. The pattern grows as you go."
+      },
+      "change": {
+        "name": "Change detection",
+        "title": "What changed?",
+        "instr": "Look at the shelves. After a quick flash, one thing will be different: a new colour, a missing object or a new one. Tap where it changed.",
+        "miss": {
+          "color": "Missed: an object changed colour here.",
+          "gone": "Missed: an object disappeared from here.",
+          "new": "Missed: a new object appeared here."
+        }
+      },
+      "mot": {
+        "name": "Motion tracking",
+        "title": "Follow the balls",
+        "instr": "A few balls will light up. Then they all look the same and start moving. Keep your eyes on them and find them when they stop."
+      },
+      "scene2": {
+        "name": "Scene memory",
+        "title": "A rainy evening",
+        "instr": "One more animated scene, this time in the city at night. Remember as much as you can.",
+        "qTram": "What number was on the tram?",
+        "qWin": "How many windows lit up?",
+        "qUmb": "What colour was the umbrella?",
+        "qClock": "What time did the street clock show?"
+      }
+    },
+    "watch": "Watch",
+    "yourTurn": "Your turn",
+    "level": "Length {n}",
+    "correct": "Correct!",
+    "wrong": "Not quite",
+    "cells": "{n} tiles",
+    "tapCells": "Tap {n} tiles",
+    "gotOf": "{n} of {t} correct",
+    "remember": "Remember",
+    "tapChanged": "Tap what changed",
+    "trackThese": "Remember these {n}",
+    "follow": "Follow them",
+    "findThese": "Find the {n} balls",
+    "sceneHint": "Questions come after the scene",
+    "colors": [
+      {
+        "k": "red",
+        "hex": "#E5484D",
+        "name": "Red"
+      },
+      {
+        "k": "blue",
+        "hex": "#3E63DD",
+        "name": "Blue"
+      },
+      {
+        "k": "yellow",
+        "hex": "#F2C230",
+        "name": "Yellow"
+      },
+      {
+        "k": "green",
+        "hex": "#17A85A",
+        "name": "Green"
+      }
+    ],
+    "left": "← Left",
+    "right": "Right →",
+    "levels": [
+      [
+        92,
+        "Camera-like"
+      ],
+      [
+        80,
+        "Exceptional"
+      ],
+      [
+        62,
+        "Strong"
+      ],
+      [
+        42,
+        "Typical"
+      ],
+      [
+        0,
+        "Building up"
+      ]
+    ],
+    "types": {
+      "master": [
+        "Camera Mind",
+        "Patterns, scenes, sequences and moving objects: your visual memory holds on to almost everything."
+      ],
+      "low": [
+        "Big-Picture Viewer",
+        "You take in the overall picture rather than the details. Short daily memory games will sharpen your visual recall quickly."
+      ],
+      "sequence": [
+        "Sequence Master",
+        "You remember the order of things: steps, routes and sequences stay with you."
+      ],
+      "pattern": [
+        "Pattern Keeper",
+        "You hold layouts and patterns in your head with ease, like a photo of where everything was."
+      ],
+      "detail": [
+        "Detail Catcher",
+        "You notice and remember details others miss: colours, numbers and small changes."
+      ],
+      "tracking": [
+        "Motion Tracker",
+        "You follow moving things well and keep track of several objects at once."
+      ]
+    },
+    "yourType": "Your visual memory type",
+    "profile": "Your profile",
+    "domains": {
+      "sequence": "Sequence memory",
+      "pattern": "Pattern memory",
+      "detail": "Details & changes",
+      "tracking": "Motion tracking"
+    },
+    "numbers": "Your numbers",
+    "stCorsi": "Longest sequence repeated",
+    "stMatrix": "Largest pattern remembered",
+    "stScenes": "Scene questions correct",
+    "stChange": "Changes spotted",
+    "stMot": "Balls tracked correctly",
+    "blind": "Your blind spot",
+    "tips": {
+      "sequence": "when you need to remember an order, say it in a rhythm or turn it into a short story.",
+      "pattern": "group tiles into shapes, like a line, a corner or a letter, instead of remembering them one by one.",
+      "detail": "scan a scene on purpose: colours first, then numbers, then anything moving. Naming details helps them stick.",
+      "tracking": "keep your eyes on the centre between the targets and track the group as one shape."
+    },
+    "again": "Take the test again"
+  },
+  "minutes": 10
+}

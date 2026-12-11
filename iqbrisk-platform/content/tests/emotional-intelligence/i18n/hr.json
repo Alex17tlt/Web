@@ -1,0 +1,330 @@
+{
+  "ui": {
+    "tag": "Emotional intelligence · 10 minutes",
+    "title": "How well do you <em>read emotions</em>?",
+    "desc": "Animated faces that flash a feeling for a split second, smiles that may not be real, messages with a hidden tone and everyday situations. See how accurately you read people.",
+    "parts": "parts",
+    "minutes": "minutes",
+    "skills": "skills",
+    "start": "Start the test",
+    "go": "Start",
+    "partOf": "Part {n} of {t}",
+    "ms": "ms",
+    "rules": [
+      "Watch the faces closely: some emotions last less than half a second.",
+      "Go with your first impression.",
+      "Answers reflect what most people would feel or find helpful.",
+      "Everything pauses if you leave the app."
+    ],
+    "disclaimer": "Your results are a training measure inspired by research on emotion recognition, micro-expressions and emotional understanding. The faces are animated illustrations, not photos. This is not a clinical or standardised assessment.",
+    "sec": {
+      "micro": {
+        "name": "Micro-expressions",
+        "title": "Catch the flash",
+        "instr": "A calm face will show an emotion for just a split second, then go back to neutral. Choose what you saw. The flashes get shorter."
+      },
+      "subtle": {
+        "name": "Subtle signals",
+        "title": "Real or polite?",
+        "instr": "Some smiles are genuine, some are only polite. Some feelings show only a little. Look at the eyes, not just the mouth."
+      },
+      "text": {
+        "name": "Tone in messages",
+        "title": "Read between the lines",
+        "instr": "Short messages from friends and colleagues. Work out how the sender really feels, not just what the words say."
+      },
+      "situ": {
+        "name": "People & situations",
+        "title": "What are they feeling?",
+        "instr": "Short everyday stories. Decide what the person feels, and how best to respond."
+      },
+      "words": {
+        "name": "Emotion vocabulary",
+        "title": "Name it precisely",
+        "instr": "Choose the most precise word for a feeling, and put feelings in order of strength."
+      }
+    },
+    "watchFace": "Watch the face",
+    "whatSaw": "What did you see?",
+    "emos": {
+      "happy": "Happy",
+      "sad": "Sad",
+      "angry": "Angry",
+      "afraid": "Afraid",
+      "surprised": "Surprised",
+      "disgusted": "Disgusted"
+    },
+    "subtle": {
+      "happy": "Pleased",
+      "sad": "A little down",
+      "angry": "Irritated",
+      "afraid": "Uneasy",
+      "disgusted": "Put off"
+    },
+    "smileQ": "Which smile is genuine?",
+    "leftF": "Left",
+    "rightF": "Točno",
+    "subQ": "Što ova osoba najvjerojatnije osjeća?",
+    "textQ": "Kako se pošiljatelj najvjerojatnije osjeća?",
+    "orderHint": "Dodirni redoslijedom: 1 = najblaže",
+    "levels": [
+      [
+        88,
+        "Izuzetno"
+      ],
+      [
+        72,
+        "Visoko"
+      ],
+      [
+        55,
+        "Dobro"
+      ],
+      [
+        38,
+        "U razvoju"
+      ],
+      [
+        0,
+        "U povojima"
+      ]
+    ],
+    "types": {
+      "master": [
+        "Ekspert za emocije",
+        "Lica, poruke i situacije čitaš s rijetkom točnošću, a znaš što reći kada je to važno."
+      ],
+      "low": [
+        "Prvo logika",
+        "Više te zanimaju činjenice nego osjećaji. Nekoliko navika za uočavanje emocija učinit će tvoje razgovore i odluke još boljima."
+      ],
+      "faces": [
+        "Čitač lica",
+        "Uočavaš prolazne izraze lica i razlikuješ iskren osmijeh od uljudnog."
+      ],
+      "text": [
+        "Detektiv tona",
+        "Čuješ osjećaj iza kratkih poruka, čak i kada riječi govore nešto drugo."
+      ],
+      "situ": [
+        "Čitač ljudi",
+        "Razumiješ što drugi osjećaju u stvarnim situacijama i reagiraš na način koji pomaže."
+      ],
+      "words": [
+        "Majstor riječi za emocije",
+        "Precizno imenuješ osjećaje, što ti pomaže da ih razumiješ i njima upravljaš."
+      ]
+    },
+    "yourType": "Tvoj tip emocionalne inteligencije",
+    "profile": "Tvoj profil",
+    "domains": {
+      "faces": "Čitanje lica",
+      "text": "Ton u porukama",
+      "situ": "Razumijevanje situacija",
+      "words": "Rječnik emocija"
+    },
+    "numbers": "Tvoji brojevi",
+    "stMicro": "Uočene mikroekspresije",
+    "stFast": "Najkraći bljesak koji si uhvatio",
+    "stSmile": "Uočeni iskreni osmjesi",
+    "stText": "Točno pročitani tonovi poruka",
+    "stSitu": "Točno pročitane situacije",
+    "blind": "Tvoja slijepa točka",
+    "tips": {
+      "faces": "u razgovorima baci pogled na oči i obrve, a ne samo na usta: one pokazuju osjećaje koje ljudi pokušavaju sakriti.",
+      "text": "prije nego što odgovoriš na kratku poruku, pitaj se što bi pošiljatelj osjećao u svojoj situaciji. Kratko i ravno često znači uzrujanost.",
+      "situ": "kada ti netko podijeli problem, počni s empatijom (\"to zvuči teško\") prije savjeta ili usporedbi.",
+      "words": "pokušaj svoje osjećaje imenovati preciznije: \"irritiranost\" i \"razočaranost\" zahtijevaju različite reakcije."
+    },
+    "again": "Ponovi test"
+  },
+  "content": {
+    "text": [
+      {
+        "ctx": "Pitao si prijateljicu sviđa li joj se tvoj rođendanski poklon.",
+        "who": "Emma",
+        "msg": "Oh. Hvala.",
+        "opts": [
+          "Oduševljena",
+          "Razočarana",
+          "Preplašena",
+          "Iznenađen i sretan"
+        ],
+        "a": 1
+      },
+      {
+        "ctx": "Tvoj kolega odgovara nakon što si po drugi put propustio rok.",
+        "who": "Daniel",
+        "msg": "Odlično. Baš odlično. 🙃",
+        "opts": [
+          "Zadovoljan",
+          "Zbunjen",
+          "Frustriran",
+          "Olakšan"
+        ],
+        "a": 2
+      },
+      {
+        "ctx": "Prijateljica je jučer imala završni razgovor za posao.",
+        "who": "Sofija",
+        "msg": "Ne mogu vjerovati da sam stvarno dobila posao!!! 😭😭",
+        "opts": [
+          "Slomljeno srce",
+          "Presretna",
+          "Nervozna",
+          "Ljuta"
+        ],
+        "a": 1
+      },
+      {
+        "ctx": "Otkazao si planove za večeru s partnerom u posljednji trenutak.",
+        "who": "Alex",
+        "msg": "U redu je. Radi što hoćeš.",
+        "opts": [
+          "Stvarno mu je sve u redu",
+          "Uzbuđen",
+          "Povrijeđen i nažaljen",
+          "Dosadilo mu je"
+        ],
+        "a": 2
+      },
+      {
+        "ctx": "Tvoj kolega iz tima, sat vremena prije velike prezentacije za klijenta.",
+        "who": "Ryan",
+        "msg": "Što ako im se neće svidjeti? Opet i opet provjeravam slajdove…",
+        "opts": [
+          "Samopouzdan",
+          "Anksiozan",
+          "Ljut",
+          "Ravnodušan"
+        ],
+        "a": 1
+      }
+    ],
+    "situ": [
+      {
+        "icon": "📊",
+        "lines": [
+          "Alex je dva tjedna pripremao prezentaciju.",
+          "Deset minuta prije sastanka, sastanak se otkaže.",
+          "Njegov šef kaže: \"Ne brini, nije to ništa strašno.\""
+        ],
+        "q": "Što Alex najvjerojatnije osjeća?",
+        "opts": [
+          "Olakšan što ne mora prezentirati",
+          "Razočaran i frustriran",
+          "Osjeća krivnju zbog otkazivanja",
+          "Ponosan na svoj rad"
+        ],
+        "a": 1
+      },
+      {
+        "icon": "✈️",
+        "lines": [
+          "Najbolja prijateljica od Mia seli se u drugu zemlju.",
+          "Na oproštajnoj zabavi Mia se smije i šali cijelu večer.",
+          "Na povratku kući vrlo je tiha."
+        ],
+        "q": "Što Mia najvjerojatnije osjeća?",
+        "opts": [
+          "Samo sretna: bila je odlična zabava",
+          "Sretna zbog prijateljice, ali tužna što je gubi iz blizine",
+          "Ljuta na prijateljicu što odlazi",
+          "Ništa posebno: ostat će u kontaktu"
+        ],
+        "a": 1
+      },
+      {
+        "icon": "🏆",
+        "lines": [
+          "Samov šef ga hvali pred cijelim timom zbog projekta.",
+          "Većinu posla je zapravo odradila Lena, koja sjedi pored njega.",
+          "Lena ništa ne govori i gleda u svoj laptop."
+        ],
+        "q": "Kako se Lena najvjerojatnije osjeća?",
+        "opts": [
+          "Povrijeđena i zanemarena",
+          "Ponosna na Sama",
+          "Olakšana što je nitko nije primijetio",
+          "Dosadilo joj je na sastanku"
+        ],
+        "a": 0
+      },
+      {
+        "icon": "🐶",
+        "lines": [
+          "Prijateljica te naziva, uznemirena.",
+          "Njezin pas je jako bolestan i veterinar nije siguran hoće li se oporaviti."
+        ],
+        "q": "Što je najkorisnije prvo reći?",
+        "opts": [
+          "\"Ne brini, sigurno će biti u redu!\"",
+          "\"Jako mi je žao. Zvuči stvarno teško. Kako se držiš?\"",
+          "\"Barem si ga imala mnogo godina.\"",
+          "\"I moj je pas jednom bio bolestan, a bilo je još gore.\""
+        ],
+        "a": 1
+      },
+      {
+        "icon": "✉️",
+        "lines": [
+          "Kasno noću dobiješ nepristojan i nepravedan e-mail od klijenta.",
+          "Osjećaš kako ti lice postaje vruće. Obuzeo te bijes."
+        ],
+        "q": "Što je najpametnije učiniti?",
+        "opts": [
+          "Odgovori odmah i reci im točno što misliš",
+          "Proslijedi ga svom timu s ljutitim komentarom",
+          "Napiši nacrt, prespavi ga i mirno odgovori ujutro",
+          "Potpuno ignoriraj klijenta tjedan dana"
+        ],
+        "a": 2
+      }
+    ],
+    "words": [
+      {
+        "type": "order",
+        "q": "Posloži ove osjećaje od najblažeg do najjačeg.",
+        "items": [
+          "Iritiranost",
+          "Ljutnja",
+          "Bijes"
+        ]
+      },
+      {
+        "type": "pick",
+        "ctx": "Gledajući stare fotografije iz djetinjstva, osjećaš toplu, pomalo tužnu čežnju za onim danima.",
+        "q": "Koja riječ najbolje opisuje ovaj osjećaj?",
+        "opts": [
+          "Zavist",
+          "Nostalgija",
+          "Sram",
+          "Ravnodušnost"
+        ],
+        "a": 1
+      },
+      {
+        "type": "order",
+        "q": "Posloži ove osjećaje od najblažeg do najjačeg.",
+        "items": [
+          "Zadovoljstvo",
+          "Sreća",
+          "Euforija"
+        ]
+      },
+      {
+        "type": "pick",
+        "ctx": "Dan prije medicinskog pregleda stalno se brineš da možda nešto loše ne bude otkriveno.",
+        "q": "Koja riječ najbolje opisuje ovaj osjećaj?",
+        "opts": [
+          "Oduševljenje",
+          "Ogorčenost",
+          "Strepnja",
+          "Posramljenost"
+        ],
+        "a": 2
+      }
+    ]
+  },
+  "minutes": 10
+}

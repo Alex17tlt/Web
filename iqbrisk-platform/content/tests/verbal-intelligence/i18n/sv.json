@@ -1,0 +1,425 @@
+{
+  "ui": {
+    "tag": "Verbal intelligens · 14 minuter",
+    "title": "Test i verbal <em>intelligens</em>",
+    "story": "Ordförråd, analogier, kluriga meningar och korta texter med dold betydelse. Ta reda på hur skarp din engelska är och vilken verbal färdighet som är din starkaste.",
+    "questions": "uppgifter",
+    "minutes": "minuter",
+    "formats": "färdigheter",
+    "start": "Starta testet",
+    "rules": [
+      "Vissa uppgifter har mer än ett rätt svar: markera alla.",
+      "Uppgift 1 är en blixtomgång på 16 sekunder.",
+      "Du kan hoppa över en uppgift, men du kan inte gå tillbaka.",
+      "Timern pausas om du lämnar appen."
+    ],
+    "disclaimer": "Din poäng visar andelen av poängen du tog hem, där svårare uppgifter väger tyngre och uppgifter med flera svar ger delpoäng. Det är ett träningsmått för engelsktalande, inte en standardiserad bedömning.",
+    "domains": {
+      "vocab": "Ordförråd",
+      "relations": "Ordrelationer",
+      "precision": "Språklig precision",
+      "comprehension": "Läsning & slutsatser"
+    },
+    "tips": {
+      "vocab": "läs lite varje dag utanför dina vanliga ämnen och slå upp ett obekant ord varje gång.",
+      "relations": "när du stöter på en analogi eller en lista, benäm den exakta kopplingen först (\"bor i\", \"mäter\", \"är en sorts\") innan du tittar på alternativen.",
+      "precision": "läs meningarna två gånger: en gång för betydelsen, en gång för små ord som their/there, affect/effect och signalord som \"despite\".",
+      "comprehension": "fråga dig vad texten faktiskt säger och skilj det från det som verkar troligt eller vad du redan tror."
+    },
+    "personas": {
+      "master": [
+        "Ordkonstnär",
+        "Du hanterar ord med precision: rikt ordförråd, skarp läsning och känsla för hur språket verkligen fungerar."
+      ],
+      "trusting": [
+        "Ordutforskare",
+        "Du förlitar dig mest på vardagsspråket. Att läsa mer brett och tänka på ordvalen får dina verbala färdigheter att växa snabbt."
+      ],
+      "vocab": [
+        "Vandrande ordbok",
+        "Ditt ordförråd är din styrka: du känner till precisa och mindre vanliga ord och använder dem väl."
+      ],
+      "relations": [
+        "Ordkopplare",
+        "Du ser snabbt hur ord hör ihop: analogier, kategorier och att hitta den som sticker ut kommer naturligt för dig."
+      ],
+      "precision": [
+        "Vass redaktör",
+        "Du lägger märke till det andra missar: fel ord, bruten logik och ordet som passar en mening exakt."
+      ],
+      "comprehension": [
+        "Djupläsare",
+        "Du läser mellan raderna: ton, slutsatser och vad en text verkligen säger, varken mer eller mindre."
+      ]
+    },
+    "yourType": "Din verbala typ",
+    "blind": "Blind fläck",
+    "clues": "Helt rätt",
+    "skip": "Hoppa över",
+    "next": "Nästa",
+    "finish": "Klar",
+    "timeout": "Tiden är ute. Så långt hann du.",
+    "reset": "Återställ ordning",
+    "missHint": "Tryck på ett specifikt ord",
+    "fact": "Riktigt ord",
+    "opinion": "Inget ord",
+    "sec": " s",
+    "rapidReady": "Bestäm dig så snabbt du kan. Klockan startar när du trycker.",
+    "rapidGo": "Starta rundan",
+    "rapidGood": "Skarpt jobbat!",
+    "rapidBad": "Knepigt i fart. Se genomgången för svaren.",
+    "yourScore": "Din poäng i verbal intelligens",
+    "time": "Tid",
+    "strongest": "Starkaste färdigheten",
+    "profile": "Din profil",
+    "review": "Gå igenom dina svar",
+    "answer": "Svar",
+    "skipped": "hoppade över",
+    "partial": "delvis rätt ({p}%)",
+    "again": "Gör testet igen"
+  },
+  "q": [
+    {
+      "type": "rapid",
+      "d": "vocab",
+      "w": 1,
+      "secs": 16,
+      "need": 7,
+      "q": "Blixt-runda: är det ett <b>riktigt engelskt ord</b>? Mål: minst 7 av 8 på 16 sekunder.",
+      "items": [
+        {
+          "t": "luminous",
+          "f": 1
+        },
+        {
+          "t": "glimmerous",
+          "f": 0
+        },
+        {
+          "t": "candid",
+          "f": 1
+        },
+        {
+          "t": "plausitive",
+          "f": 0
+        },
+        {
+          "t": "gregarious",
+          "f": 1
+        },
+        {
+          "t": "fendulous",
+          "f": 0
+        },
+        {
+          "t": "meticulous",
+          "f": 1
+        },
+        {
+          "t": "brontile",
+          "f": 0
+        }
+      ],
+      "why": "Riktiga: luminous (ljusande), candid (frank), gregarious (sällskaplig), meticulous (mycket noggrann). Glimmerous, plausitive, fendulous och brontile är påhittade."
+    },
+    {
+      "type": "pick",
+      "d": "relations",
+      "w": 1,
+      "vis": "<div class=\"triad\">BIRD : NEST = BEE : ?</div>",
+      "q": "Fullfölj analogin.",
+      "opts": [
+        "Honey",
+        "Flower",
+        "Hive",
+        "Sting"
+      ],
+      "a": 2,
+      "why": "Ett nest är där en fågel bor; ett hive är där ett bi bor."
+    },
+    {
+      "type": "pick",
+      "d": "vocab",
+      "w": 1,
+      "vis": "<div class=\"triad\">CANDID</div>",
+      "q": "Vilket ord ligger närmast i betydelse?",
+      "opts": [
+        "Frank",
+        "Careful",
+        "Sweet",
+        "Hidden"
+      ],
+      "a": 0,
+      "why": "Candid betyder öppen och ärlig – att säga vad du verkligen tycker: frank."
+    },
+    {
+      "type": "hot",
+      "d": "precision",
+      "w": 1,
+      "q": "Tryck på ordet som används <b>fel</b>.",
+      "vis": "<div class=\"passage big\"><span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"0\">Their</span> <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"1\">going</span> to the museum after <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"2\">lunch</span>, so we'll meet them <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"3\">there</span>.</div>",
+      "hint": "Tryck på ett ord",
+      "zones": [
+        "Their",
+        "going",
+        "lunch",
+        "there"
+      ],
+      "a": 0,
+      "why": "Det ska vara \"They're\" (they are) som går. \"Their\" betyder \"tillhör dem\". \"There\" på slutet är rätt."
+    },
+    {
+      "type": "pick",
+      "d": "comprehension",
+      "w": 1,
+      "vis": "<div class=\"passage\">\"Oh, wonderful,\" said Sam, looking at the flat tyre. \"Exactly what I needed today.\"</div>",
+      "q": "Sams tonfall beskrivs bäst som...",
+      "opts": [
+        "Tacksam",
+        "Sarkastisk",
+        "Uppspelt",
+        "Lättad"
+      ],
+      "a": 1,
+      "why": "Han säger det motsatta av vad han menar: ett platt däck är uppenbart inte \"wonderful\"."
+    },
+    {
+      "type": "pick",
+      "d": "comprehension",
+      "w": 1,
+      "vis": "<div class=\"passage\">Lena checked the weather app three times before leaving. She packed an umbrella, took it out again, then put it back in her bag.</div>",
+      "q": "Vad kan du dra för slutsatser om Lena?",
+      "opts": [
+        "Hon älskar paraplyer",
+        "Det regnade kraftigt",
+        "Hon var sen till jobbet",
+        "Hon var osäker på om det skulle regna"
+      ],
+      "a": 3,
+      "why": "Att hon kollar prognosen gång på gång och byter uppfattning om paraplyet visar osäkerhet."
+    },
+    {
+      "type": "pick",
+      "d": "relations",
+      "w": 2,
+      "vis": "<div class=\"triad\">FÖRFATTARE : ROMAN = KOMPOSITÖR : ?</div>",
+      "q": "Fyll i analogin.",
+      "opts": [
+        "Orkester",
+        "Symfoni",
+        "Piano",
+        "Dirigent"
+      ],
+      "a": 1,
+      "why": "En författare skapar en roman; en kompositör skapar en symfoni. En orkester framför den, en dirigent leder den."
+    },
+    {
+      "type": "pick",
+      "d": "vocab",
+      "w": 2,
+      "vis": "<div class=\"triad\">EPHEMERAL</div>",
+      "q": "Vilket ord ligger närmast i betydelse?",
+      "opts": [
+        "Himmelsk",
+        "Skör",
+        "Kortlivad",
+        "Osynlig"
+      ],
+      "a": 2,
+      "why": "Ephemeral betyder att något varar mycket kort tid, som en såpbubbla eller en trend."
+    },
+    {
+      "type": "hot",
+      "d": "precision",
+      "w": 2,
+      "q": "Tryck på ordet som används <b>fel</b>.",
+      "vis": "<div class=\"passage big\">We need to <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"0\">make sure</span> the new <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"1\">policy</span> doesn't <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"2\">effect</span> our <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"3\">customers</span>.</div>",
+      "hint": "Tryck på ett ord",
+      "zones": [
+        "make sure",
+        "policy",
+        "effect",
+        "customers"
+      ],
+      "a": 2,
+      "why": "Verbet är \"affect\" (att påverka). \"Effect\" är oftast ett substantiv: resultatet av en förändring."
+    },
+    {
+      "type": "pick",
+      "d": "comprehension",
+      "w": 2,
+      "vis": "<div class=\"passage\">Sedan museet införde gratis inträde på söndagar har antalet söndagsbesökare tredubblats, medan antalet vardagsbesökare har varit oförändrat.</div>",
+      "q": "Vilket påstående stöds bäst?",
+      "opts": [
+        "Gratis inträde lockade fler söndagsbesökare",
+        "Museet tjänar nu mer pengar",
+        "Vardagsbesökare flyttade till söndagarna",
+        "Folk föredrar helger i allmänhet"
+      ],
+      "a": 0,
+      "why": "Antalet vardagsbesök var oförändrat, så folk flyttade inte bara mellan dagar. Vi vet inget om pengar eller helger i allmänhet."
+    },
+    {
+      "type": "pick",
+      "d": "relations",
+      "w": 2,
+      "vis": "<div class=\"triad\">ANKEL · VRIST · LÅR · KNE</div>",
+      "q": "Vilket ord hör inte hemma?",
+      "opts": [
+        "Ankel",
+        "Vrist",
+        "Knä",
+        "Lår"
+      ],
+      "a": 3,
+      "why": "Ankel, vrist och knä är leder. Låret är en del av benet, inte en led."
+    },
+    {
+      "type": "pick",
+      "d": "vocab",
+      "w": 2,
+      "vis": "<div class=\"triad\">FRUGAL</div>",
+      "q": "Vilket ord betyder <b>motsatsen</b>?",
+      "opts": [
+        "Fattig",
+        "Slösaktig",
+        "Strikt",
+        "Lat"
+      ],
+      "a": 1,
+      "why": "Frugal betyder sparsam med pengar. Motsatsen är wasteful. Att vara poor handlar om att ha lite pengar, inte om hur du spenderar dem."
+    },
+    {
+      "type": "pick",
+      "d": "precision",
+      "w": 2,
+      "vis": "<div class=\"passage\">Despite the critics' ______ reviews, the film was a huge success with audiences.</div>",
+      "q": "Vilket ord passar bäst i luckan?",
+      "opts": [
+        "glowing",
+        "lengthy",
+        "scathing",
+        "honest"
+      ],
+      "a": 2,
+      "why": "\"Despite\" signalerar en kontrast mot succén, så recensionerna måste ha varit negativa: scathing."
+    },
+    {
+      "type": "pick",
+      "d": "comprehension",
+      "w": 2,
+      "vis": "<div class=\"passage\">Not every student who passed the exam attended the review session.</div>",
+      "q": "Vilket påstående måste vara sant?",
+      "opts": [
+        "Ingen student som deltog klarade provet",
+        "Några studenter som klarade provet deltog inte",
+        "Alla studenter som deltog klarade provet",
+        "De flesta studenter hoppade över repetitionspasset"
+      ],
+      "a": 1,
+      "why": "\"Not every student who passed attended\" betyder att minst en student som klarade provet inte deltog. Det går inte att säga mer än så."
+    },
+    {
+      "type": "pick",
+      "d": "relations",
+      "w": 3,
+      "vis": "<div class=\"triad\">THERMOMETER : TEMPERATURE = ODOMETER : ?</div>",
+      "q": "Fullfölj analogin.",
+      "opts": [
+        "Speed",
+        "Distance",
+        "Time",
+        "Pressure"
+      ],
+      "a": 1,
+      "why": "En thermometer mäter temperature; en odometer mäter distance. En speedometer mäter speed."
+    },
+    {
+      "type": "multi",
+      "d": "vocab",
+      "w": 3,
+      "vis": "<div class=\"triad\">very small</div>",
+      "q": "Markera <b>alla</b> ord som betyder \"very small\".",
+      "hint": "Markera alla som gäller",
+      "opts": [
+        "minuscule",
+        "copious",
+        "diminutive",
+        "voluminous",
+        "infinitesimal"
+      ],
+      "a": [
+        0,
+        2,
+        4
+      ],
+      "why": "Minuscule, diminutive och infinitesimal betyder alla \"mycket liten\". Copious betyder \"ymnig\" och voluminous \"mycket stor\"."
+    },
+    {
+      "type": "pick",
+      "d": "precision",
+      "w": 3,
+      "vis": "<div class=\"passage\">The witness was ______: her account changed every time she told it, so the jury found it ______.</div>",
+      "q": "Vilket ordpar passar bäst?",
+      "opts": [
+        "consistent … convincing",
+        "nervous … moving",
+        "unreliable … doubtful",
+        "honest … credible"
+      ],
+      "a": 2,
+      "why": "En berättelse som ständigt förändras gör ett vittne unreliable, så att juryn tvivlar på den. Endast detta ordpar passar i båda delarna av meningen."
+    },
+    {
+      "type": "pick",
+      "d": "comprehension",
+      "w": 3,
+      "vis": "<div class=\"passage\">When the new manager arrived, the office went from a ship without a captain to a ship with three captains.</div>",
+      "q": "Vad antyder författaren?",
+      "opts": [
+        "Kontoret blev äntligen organiserat",
+        "Nykomlingen ledde till förvirring kring vem som bestämde",
+        "Teamet flyttade till ett större kontor",
+        "The manager hired two assistants"
+      ],
+      "a": 1,
+      "why": "Förr ledde ingen; efteråt försökte för många leda. Båda bilderna beskriver en brist på tydligt ledarskap."
+    },
+    {
+      "type": "pick",
+      "d": "relations",
+      "w": 3,
+      "vis": "<div class=\"triad\">Vilket par passar inte?</div>",
+      "q": "Varje par är ett djur och ordet för en grupp av dem.",
+      "opts": [
+        "Lions – pride",
+        "Wolves – pack",
+        "Cows – flock",
+        "Crows – murder"
+      ],
+      "a": 2,
+      "why": "En grupp kor är en \"herd\". \"Flock\" används om får och fåglar. En \"murder\" av kråkor är den riktiga (och märkliga) termen."
+    },
+    {
+      "type": "order",
+      "d": "precision",
+      "w": 3,
+      "q": "Tryck på meningarna i den ordning som ger en <b>logisk berättelse</b>. Varje rätt position ger poäng.",
+      "hint": "Tryck i ordning: 1 = första meningen",
+      "opts": [
+        "Veckor senare upptäckte hon en liten låst låda på en loppmarknad.",
+        "Maya hittade en gammal nyckel på sin mormors vind.",
+        "Till sin förvåning öppnade nyckeln den.",
+        "Den passade inte till någon dörr i huset."
+      ],
+      "a": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "why": "Nyckeln hittas → den passar ingen dörr → en låst låda dyker upp → nyckeln öppnar den. \"Den\" i varje mening syftar tillbaka på den föregående."
+    }
+  ],
+  "minutes": 14
+}

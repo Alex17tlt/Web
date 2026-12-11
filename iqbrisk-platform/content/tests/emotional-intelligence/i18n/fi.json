@@ -1,0 +1,330 @@
+{
+  "ui": {
+    "tag": "Tunneäly · 10 minuuttia",
+    "title": "Kuinka hyvin sinä <em>luet tunteita</em>?",
+    "desc": "Animoitut kasvot väläyttävät tunteen vain murto-osan sekuntia, hymyt eivät välttämättä ole aitoja, viesteissä on piilotettu sävy ja tilanteet ovat arkipäiväisiä. Katso, kuinka tarkasti osaat lukea ihmisiä.",
+    "parts": "osaa",
+    "minutes": "minuuttia",
+    "skills": "taitoa",
+    "start": "Aloita testi",
+    "go": "Aloita",
+    "partOf": "Osa {n}/{t}",
+    "ms": "ms",
+    "rules": [
+      "Tarkkaile kasvoja huolellisesti: jotkin tunteet kestävät alle puoli sekuntia.",
+      "Luota ensivaikutelmaasi.",
+      "Vastaukset kuvaavat, mitä useimmat ihmiset tuntisivat tai pitäisivät hyödyllisenä.",
+      "Kaikki pysähtyy, jos poistut sovelluksesta."
+    ],
+    "disclaimer": "Tuloksesi ovat harjoitusmittari, joka on saanut innoitusta tunteiden tunnistamista, mikroilmeitä ja tunteiden ymmärtämistä käsittelevästä tutkimuksesta. Kasvot ovat animoituja kuvituksia, eivät valokuvia. Kyseessä ei ole kliininen tai standardoitu arviointi.",
+    "sec": {
+      "micro": {
+        "name": "Mikroilmeet",
+        "title": "Havaitse välähdys",
+        "instr": "Rauhalliset kasvot näyttävät tunteen vain murto-osan sekunnin ajan ja palaavat sitten neutraaliin ilmeeseen. Valitse, mitä näit. Välähdykset lyhenevät."
+      },
+      "subtle": {
+        "name": "Hienovaraiset vihjeet",
+        "title": "Aito vai kohtelias?",
+        "instr": "Jotkin hymyt ovat aitoja, jotkin vain kohteliaita. Jotkin tunteet näkyvät vain vähän. Katso silmiin, älä vain suuhun."
+      },
+      "text": {
+        "name": "Viestien sävy",
+        "title": "Lue rivien välistä",
+        "instr": "Lyhyitä viestejä ystäviltä ja kollegoilta. Selvitä, mitä lähettäjä oikeasti tuntee – älä vain sitä, mitä sanat sanovat."
+      },
+      "situ": {
+        "name": "Ihmiset & tilanteet",
+        "title": "Mitä he tuntevat?",
+        "instr": "Lyhyitä arjen tarinoita. Päättele, mitä henkilö tuntee, ja miten kannattaa parhaiten vastata."
+      },
+      "words": {
+        "name": "Tunnesanasto",
+        "title": "Nimeä tarkasti",
+        "instr": "Valitse tunteelle täsmällisin sana ja järjestä tunteet voimakkuuden mukaan."
+      }
+    },
+    "watchFace": "Tarkkaile kasvoja",
+    "whatSaw": "Mitä näit?",
+    "emos": {
+      "happy": "Iloinen",
+      "sad": "Surullinen",
+      "angry": "Vihainen",
+      "afraid": "Pelokas",
+      "surprised": "Yllättynyt",
+      "disgusted": "Inhottunut"
+    },
+    "subtle": {
+      "happy": "Tyytyväinen",
+      "sad": "Hieman alakuloissa",
+      "angry": "Ärsyyntynyt",
+      "afraid": "Levoton",
+      "disgusted": "Tyrmistynyt"
+    },
+    "smileQ": "Kumpi hymy on aito?",
+    "leftF": "Vasen",
+    "rightF": "Oikein",
+    "subQ": "Mitä tämä henkilö todennäköisimmin tuntee?",
+    "textQ": "Miltä lähettäjästä todennäköisesti tuntuu?",
+    "orderHint": "Napauta järjestyksessä: 1 = lievin",
+    "levels": [
+      [
+        88,
+        "Poikkeuksellinen"
+      ],
+      [
+        72,
+        "Korkea"
+      ],
+      [
+        55,
+        "Hyvä"
+      ],
+      [
+        38,
+        "Kehittyvä"
+      ],
+      [
+        0,
+        "Alkava"
+      ]
+    ],
+    "types": {
+      "master": [
+        "Tunneasiantuntija",
+        "Luet kasvoja, viestejä ja tilanteita harvinaisen tarkasti, ja tiedät, mitä sanoa, kun sillä on väliä."
+      ],
+      "low": [
+        "Järki ensin",
+        "Keskityt faktoihin enemmän kuin tunteisiin. Muutama tapa tunteiden havaitsemiseen tekee keskusteluistasi ja päätöksistäsi vielä parempia."
+      ],
+      "faces": [
+        "Kasvolukija",
+        "Havaitset ohimenevät ilmeet ja erottat aidon hymyn kohteliaasta hymystä."
+      ],
+      "text": [
+        "Sävyetsivä",
+        "Kuulet lyhyiden viestien takana olevan tunteen, vaikka sanat sanoisivat muuta."
+      ],
+      "situ": [
+        "Ihmislukija",
+        "Ymmärrät, mitä muut tuntevat oikeissa tilanteissa, ja vastaat tavalla, joka auttaa."
+      ],
+      "words": [
+        "Tunnesanailija",
+        "Nimeät tunteet tarkasti, mikä auttaa sinua ymmärtämään ja hallitsemaan niitä."
+      ]
+    },
+    "yourType": "Tunneälytyyppisi",
+    "profile": "Profiilisi",
+    "domains": {
+      "faces": "Kasvojen lukeminen",
+      "text": "Viestien sävy",
+      "situ": "Tilanteiden ymmärtäminen",
+      "words": "Tunnesanasto"
+    },
+    "numbers": "Numerosi",
+    "stMicro": "Havaitut mikroilmeet",
+    "stFast": "Lyhin havaitsemasi välähdys",
+    "stSmile": "Havaitut aidot hymyt",
+    "stText": "Oikein luetut viestisävyt",
+    "stSitu": "Oikein luetut tilanteet",
+    "blind": "Sokea kohtasi",
+    "tips": {
+      "faces": "keskusteluissa katso silmiin ja kulmakarvoihin, ei vain suuhun: ne paljastavat tunteita, joita ihmiset yrittävät piilottaa.",
+      "text": "ennen kuin vastaat lyhyeen viestiin, mieti, miltä lähettäjästä tuntuisi hänen tilanteessaan. Lyhyt ja lattea viesti kertoo usein pahasta mielestä.",
+      "situ": "kun joku kertoo ongelmastaan, aloita myötätunnolla (\"kuulostaa vaikealta\") ennen neuvoja tai vertailuja.",
+      "words": "kokeile nimetä tunteesi tarkemmin: \"ärtyneisyys\" ja \"pettymys\" vaativat erilaisia toimia."
+    },
+    "again": "Tee testi uudelleen"
+  },
+  "content": {
+    "text": [
+      {
+        "ctx": "Kysyit ystävältäsi, pitikö hän syntymäpäivalahjastasi.",
+        "who": "Emma",
+        "msg": "Ai. Kiitos.",
+        "opts": [
+          "Riemuissaan",
+          "Pettynyt",
+          "Pelästynyt",
+          "Yllättynyt ja iloinen"
+        ],
+        "a": 1
+      },
+      {
+        "ctx": "Kollegasi vastaa, kun olet missannut deadlinen jo toista kertaa.",
+        "who": "Daniel",
+        "msg": "Hienoa. Ihan hienoa. 🙃",
+        "opts": [
+          "Tyytyväinen",
+          "Hämmentynyt",
+          "Turhautunut",
+          "Helpottunut"
+        ],
+        "a": 2
+      },
+      {
+        "ctx": "Ystäväsi kävi eilen viimeisessä työhaastattelussaan.",
+        "who": "Sofia",
+        "msg": "En voi uskoa, että oikeasti sain työpaikan!!! 😭😭",
+        "opts": [
+          "Murtunut",
+          "Haltioissaan",
+          "Hermostunut",
+          "Vihainen"
+        ],
+        "a": 1
+      },
+      {
+        "ctx": "Peruit illallissuunnitelmat kumppanisi kanssa viime hetkellä.",
+        "who": "Alex",
+        "msg": "Ei se mitään. Tee vaan mitä haluat.",
+        "opts": [
+          "Ihan oikeasti ok",
+          "Innostunut",
+          "Loukkaantunut ja harmissaan",
+          "Ikävystynyt"
+        ],
+        "a": 2
+      },
+      {
+        "ctx": "Tiimikaverisi tunnin ennen isoa asiakasesitystä.",
+        "who": "Ryan",
+        "msg": "Entä jos he vihaavat sitä? Käyn dioja läpi yhä uudelleen ja uudelleen…",
+        "opts": [
+          "Itsevarma",
+          "Huolestunut",
+          "Vihainen",
+          "Välinpitämätön"
+        ],
+        "a": 1
+      }
+    ],
+    "situ": [
+      {
+        "icon": "📊",
+        "lines": [
+          "Alex käytti kaksi viikkoa esityksen valmisteluun.",
+          "Kymmenen minuuttia ennen kokousta se perutaan.",
+          "Hänen esihenkilönsä sanoo: \"Ei hätää, ei se ole iso juttu.\""
+        ],
+        "q": "Mitä Alex todennäköisimmin tuntee?",
+        "opts": [
+          "Helpottunut, koska hänen ei tarvitse pitää esitystä",
+          "Pettynyt ja turhautunut",
+          "Huono omatunto perumisesta",
+          "Ylpeä työstään"
+        ],
+        "a": 1
+      },
+      {
+        "icon": "✈️",
+        "lines": [
+          "Mian paras ystävä muuttaa toiseen maahan.",
+          "Jäähyväisjuhissa Mia nauraa ja jokertelee koko illan.",
+          "Kotimatkalla hän on hyvin hiljainen."
+        ],
+        "q": "Mitä Mia todennäköisimmin tuntee?",
+        "opts": [
+          "Vain iloinen: juhlat olivat hienot",
+          "Iloinen ystävän puolesta, mutta surullinen, koska ystävä ei ole enää lähellä",
+          "Vihainen ystävälleen, koska tämä muuttaa pois",
+          "Ei mitään erityistä: he pitävät edelleen yhteyttä"
+        ],
+        "a": 1
+      },
+      {
+        "icon": "🏆",
+        "lines": [
+          "Samin pomo kehuu häntä koko tiimin edessä projektista.",
+          "Suurimman osan työstä teki itse asiassa Lena, joka istuu hänen vieressään.",
+          "Lena ei sano mitään, vaan katsoo kannettavaansa."
+        ],
+        "q": "Miltä Lenasta todennäköisimmin tuntuu?",
+        "opts": [
+          "Loukkaantunut ja sivuutettu",
+          "Ylpeä Samin puolesta",
+          "Helpottunut, koska kukaan ei huomannut häntä",
+          "Tylsistynyt kokouksesta"
+        ],
+        "a": 0
+      },
+      {
+        "icon": "🐶",
+        "lines": [
+          "Ystäväsi soittaa sinulle aivan pahoillaan.",
+          "Hänen koiransa on hyvin sairas, eikä eläinlääkäri ole varma, toipuuko se."
+        ],
+        "q": "Mikä olisi auttavin ensimmäinen asia sanoa?",
+        "opts": [
+          "\"Älä huoli, kyllä kaikki vielä hyvin menee!\"",
+          "\"Olen niin pahoillani. Kuulostaa tosi raskaalta. Miten sinä jaksat?\"",
+          "\"Onneksi olet saanut pitää sitä monia vuosia.\"",
+          "\"Koiranikin oli joskus kipeä, ja se oli vielä pahempaa.\""
+        ],
+        "a": 1
+      },
+      {
+        "icon": "✉️",
+        "lines": [
+          "Myöhään illalla saat asiakkaalta töykeän ja epäoikeudenmukaisen sähköpostin.",
+          "Tunnet, kuinka kasvosi kuumottavat. Olet raivoissasi."
+        ],
+        "q": "Mitä olisi fiksuinta tehdä?",
+        "opts": [
+          "Vastaa heti ja kerro suoraan, mitä oikeasti ajattelet",
+          "Välitä viesti tiimillesi vihaisella kommentilla",
+          "Kirjoita luonnos, nuku yön yli ja vastaa rauhallisesti aamulla",
+          "Sivuuta asiakas kokonaan viikon ajan"
+        ],
+        "a": 2
+      }
+    ],
+    "words": [
+      {
+        "type": "order",
+        "q": "Järjestä nämä tunteet lievimmästä voimakkaimpaan.",
+        "items": [
+          "Ärsyyntynyt",
+          "Vihainen",
+          "Raivostunut"
+        ]
+      },
+      {
+        "type": "pick",
+        "ctx": "Kun katsot vanhoja lapsuuden valokuvia, sinua valtaa lämmin ja hieman haikea kaipuu niihin aikoihin.",
+        "q": "Mikä sana kuvaa tätä tunnetta parhaiten?",
+        "opts": [
+          "Kadehtiva",
+          "Haikeusmielinen",
+          "Häpeissään",
+          "Välinpitämätön"
+        ],
+        "a": 1
+      },
+      {
+        "type": "order",
+        "q": "Järjestä nämä tunteet lievimmästä voimakkaimpaan.",
+        "items": [
+          "Tyytyväinen",
+          "Iloinen",
+          "Hurmioissaan"
+        ]
+      },
+      {
+        "type": "pick",
+        "ctx": "Lääkärintarkastuksen aattona murehit jatkuvasti, että sieltä voisi löytyä jotain pahaa.",
+        "q": "Mikä sana kuvaa tätä tunnetta parhaiten?",
+        "opts": [
+          "Riemuissaan",
+          "Kaunaa kaihova",
+          "Huolestunut",
+          "Nolostunut"
+        ],
+        "a": 2
+      }
+    ]
+  },
+  "minutes": 10
+}

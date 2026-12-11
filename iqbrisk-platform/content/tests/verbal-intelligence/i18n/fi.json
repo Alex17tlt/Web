@@ -1,0 +1,425 @@
+{
+  "ui": {
+    "tag": "Verbaalinen älykkyys · 14 minuuttia",
+    "title": "Verbaalisen <em>älykkyyden</em> testi",
+    "story": "Sanavarasto, analogiat, ovelat lauseet ja lyhyet tekstit, joissa on piilotettu merkitys. Selvitä, kuinka terävästi hallitset englantia ja mikä verbaalinen taitosi on vahvin.",
+    "questions": "tehtävää",
+    "minutes": "minuuttia",
+    "formats": "taitoa",
+    "start": "Aloita testi",
+    "rules": [
+      "Joissakin tehtävissä on useita oikeita vastauksia: valitse ne kaikki.",
+      "Tehtävä 1 on 16 sekunnin pikakierros.",
+      "Voit ohittaa tehtävän, mutta et voi palata takaisin.",
+      "Ajastin pysähtyy, jos poistut sovelluksesta."
+    ],
+    "disclaimer": "Pisteesi kertovat, kuinka suuren osan pisteistä ansaitsit: vaikeammat tehtävät painavat enemmän, ja tehtävissä, joissa on useita vastauksia, saat osittaiset pisteet. Kyseessä on harjoitusmittari englannin osaajille, ei standardoitu arviointi.",
+    "domains": {
+      "vocab": "Sanavarasto",
+      "relations": "Sanasuhteet",
+      "precision": "Kielen tarkkuus",
+      "comprehension": "Lukeminen ja päättely"
+    },
+    "tips": {
+      "vocab": "luet vähän joka päivä tuttujen aiheiden ulkopuolelta ja etsit joka kerta yhden tuntemattoman sanan merkityksen.",
+      "relations": "kun törmäät analogiaan tai listaan, nimeä ensin tarkka yhteys (\"lives in\", \"measures\", \"is a type of\") ennen kuin katsot vaihtoehtoja.",
+      "precision": "luet lauseet kahdesti: kerran merkityksen ja kerran pienten sanojen, kuten their/there ja affect/effect, sekä vihjesanojen, kuten \"despite\", vuoksi.",
+      "comprehension": "kysyt, mitä teksti oikeasti sanoo, ja erotat sen siitä, mikä vaikuttaa todennäköiseltä tai mihin jo uskot."
+    },
+    "personas": {
+      "master": [
+        "Sanaseppo",
+        "Käsittelet sanoja tarkasti: rikas sanavarasto, terävä lukutaito ja tunne siitä, miten kieli oikeasti toimii."
+      ],
+      "trusting": [
+        "Sanatutkija",
+        "Luotat lähinnä arkikieleen. Laajempi lukeminen ja huolellinen sanavalinta kehittävät verbaalisia taitojasi nopeasti."
+      ],
+      "vocab": [
+        "Kävelevä sanakirja",
+        "Sanavarastosi on vahvuutesi: tunnet täsmällisiä ja harvinaisempia sanoja ja osaat käyttää niitä hyvin."
+      ],
+      "relations": [
+        "Sanojen yhdistäjä",
+        "Näet nopeasti, miten sanat liittyvät toisiinsa: analogiat, luokittelu ja poikkeuksen löytäminen sujuvat sinulta luontevasti."
+      ],
+      "precision": [
+        "Terävä toimittaja",
+        "Huomaat, mitä muut eivät huomaa: väärät sanat, rikkinäisen logiikan ja juuri oikean sanan lauseeseen."
+      ],
+      "comprehension": [
+        "Syvällinen lukija",
+        "Luet rivien välistä: sävyn, päättelyn ja sen, mitä teksti oikeasti sanoo – ei enempää eikä vähempää."
+      ]
+    },
+    "yourType": "Verbaalinen tyyppisi",
+    "blind": "Sokea kohta",
+    "clues": "Täysin oikein",
+    "skip": "Ohita",
+    "next": "Seuraava",
+    "finish": "Valmis",
+    "timeout": "Aika loppui. Näin pitkälle pääsit.",
+    "reset": "Nollaa järjestys",
+    "missHint": "Napauta tiettyä sanaa",
+    "fact": "Oikea sana",
+    "opinion": "Ei sana",
+    "sec": " s",
+    "rapidReady": "Päätä niin nopeasti kuin pystyt. Kello käynnistyy, kun napautat.",
+    "rapidGo": "Aloita kierros",
+    "rapidGood": "Tarkkaa työtä!",
+    "rapidBad": "Vaikea vauhdissa. Katso oikeat vastaukset katsauksesta.",
+    "yourScore": "Sanallisen älykkyytesi pistemäärä",
+    "time": "Aika",
+    "strongest": "Vahvin taito",
+    "profile": "Profiilisi",
+    "review": "Käy vastauksesi läpi",
+    "answer": "Vastaus",
+    "skipped": "ohitettu",
+    "partial": "osin oikein ({p}%)",
+    "again": "Tee testi uudelleen"
+  },
+  "q": [
+    {
+      "type": "rapid",
+      "d": "vocab",
+      "w": 1,
+      "secs": 16,
+      "need": 7,
+      "q": "Salamakierros: onko kyseessä <b>aito englannin sana</b>? Tavoite: vähintään 7/8 oikein 16 sekunnissa.",
+      "items": [
+        {
+          "t": "luminous",
+          "f": 1
+        },
+        {
+          "t": "glimmerous",
+          "f": 0
+        },
+        {
+          "t": "candid",
+          "f": 1
+        },
+        {
+          "t": "plausitive",
+          "f": 0
+        },
+        {
+          "t": "gregarious",
+          "f": 1
+        },
+        {
+          "t": "fendulous",
+          "f": 0
+        },
+        {
+          "t": "meticulous",
+          "f": 1
+        },
+        {
+          "t": "brontile",
+          "f": 0
+        }
+      ],
+      "why": "Aitoja: luminous (hehkuva), candid (suorapuheinen), gregarious (seurallinen), meticulous (erittäin huolellinen). Glimmerous, plausitive, fendulous ja brontile ovat keksittyjä."
+    },
+    {
+      "type": "pick",
+      "d": "relations",
+      "w": 1,
+      "vis": "<div class=\"triad\">BIRD : NEST = BEE : ?</div>",
+      "q": "Täydennä analogia.",
+      "opts": [
+        "Honey",
+        "Flower",
+        "Hive",
+        "Sting"
+      ],
+      "a": 2,
+      "why": "Nest on linnun koti; hive on mehiläisen koti."
+    },
+    {
+      "type": "pick",
+      "d": "vocab",
+      "w": 1,
+      "vis": "<div class=\"triad\">CANDID</div>",
+      "q": "Mikä sana on merkitykseltään lähimpänä?",
+      "opts": [
+        "Frank",
+        "Careful",
+        "Sweet",
+        "Hidden"
+      ],
+      "a": 0,
+      "why": "Candid tarkoittaa avointa ja rehellistä — sitä, että sanoo suoraan mitä oikeasti ajattelee: frank."
+    },
+    {
+      "type": "hot",
+      "d": "precision",
+      "w": 1,
+      "q": "Napauta sanaa, joka on käytetty <b>väärin</b>.",
+      "vis": "<div class=\"passage big\"><span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"0\">Their</span> <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"1\">going</span> to the museum after <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"2\">lunch</span>, so we'll meet them <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"3\">there</span>.</div>",
+      "hint": "Napauta sanaa",
+      "zones": [
+        "Their",
+        "going",
+        "lunch",
+        "there"
+      ],
+      "a": 0,
+      "why": "Oikea muoto on \"They're going\" (he ovat menossa). \"Their\" tarkoittaa omistamista (\"heidän\"). Lauseen lopun \"there\" on oikein."
+    },
+    {
+      "type": "pick",
+      "d": "comprehension",
+      "w": 1,
+      "vis": "<div class=\"passage\">\"Voi, miten ihanaa,\" sanoi Sam katsoessaan tyhjää rengasta. \"Juuri tätä minä tarvitsin tänään.\"</div>",
+      "q": "Samin sävy on parhaiten kuvattu...",
+      "opts": [
+        "Kiitollinen",
+        "Sarkastinen",
+        "Innoissaan",
+        "Helpottunut"
+      ],
+      "a": 1,
+      "why": "Hän sanoo päinvastoin kuin tarkoittaa: tyhjä rengas ei todellakaan ole \"ihana\"."
+    },
+    {
+      "type": "pick",
+      "d": "comprehension",
+      "w": 1,
+      "vis": "<div class=\"passage\">Lena tarkisti sääsovelluksen kolme kertaa ennen lähtemistä. Hän pakkasi sateenvarjon, otti sen pois ja laittoi sen sitten takaisin laukkuun.</div>",
+      "q": "Mitä Lenaasta voi päätellä?",
+      "opts": [
+        "Hän rakastaa sateenvarjoja",
+        "Satoi rankasti",
+        "Hän myöhästyi töistä",
+        "Hän ei ollut varma, sataako"
+      ],
+      "a": 3,
+      "why": "Ennusteen tarkistaminen yhä uudelleen ja mielen vaihtaminen sateenvarjon suhteen osoittaa epävarmuutta."
+    },
+    {
+      "type": "pick",
+      "d": "relations",
+      "w": 2,
+      "vis": "<div class=\"triad\">KIRJAILIJA : ROMAANI = SÄVELTÄJÄ : ?</div>",
+      "q": "Täydennä analogia.",
+      "opts": [
+        "Orkesteri",
+        "Sinfonia",
+        "Piano",
+        "Kapellimestari"
+      ],
+      "a": 1,
+      "why": "Kirjailija luo romaanin; säveltäjä luo sinfonian. Orkesteri esittää sen, kapellimestari johtaa sitä."
+    },
+    {
+      "type": "pick",
+      "d": "vocab",
+      "w": 2,
+      "vis": "<div class=\"triad\">EPHEMERAL</div>",
+      "q": "Mikä sana on merkitykseltään lähimpänä?",
+      "opts": [
+        "Taivaallinen",
+        "Hauras",
+        "Lyhytikäinen",
+        "Näkymätön"
+      ],
+      "a": 2,
+      "why": "Ephemeral tarkoittaa hyvin lyhytikäistä, kuten saippuakupla tai muotivillitys."
+    },
+    {
+      "type": "hot",
+      "d": "precision",
+      "w": 2,
+      "q": "Napauta sanaa, jota käytetään <b>väärin</b>.",
+      "vis": "<div class=\"passage big\">Meidän täytyy <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"0\">make sure</span>, ettei uusi <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"1\">policy</span> <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"2\">effect</span> asiakkaitamme <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"3\">customers</span>.</div>",
+      "hint": "Napauta sanaa",
+      "zones": [
+        "make sure",
+        "policy",
+        "effect",
+        "customers"
+      ],
+      "a": 2,
+      "why": "Verbi on \"affect\" (vaikuttaa). \"Effect\" on yleensä substantiivi: muutoksen tulos."
+    },
+    {
+      "type": "pick",
+      "d": "comprehension",
+      "w": 2,
+      "vis": "<div class=\"passage\">Kun museo otti käyttöön ilmaisen sisäänpääsyn sunnuntaisin, sunnuntaikävijämäärä kolminkertaistui, mutta arkipäivien määrät pysyivät samana.</div>",
+      "q": "Mitä väitettä väite tukee parhaiten?",
+      "opts": [
+        "Ilmainen sisäänpääsy lisäsi sunnuntaikävijöitä",
+        "Museo ansaitsee nyt enemmän rahaa",
+        "Arkipäivien kävijät siirtyivät sunnuntaisiin",
+        "Ihmiset pitävät yleensä viikonlopuista"
+      ],
+      "a": 0,
+      "why": "Arkipäivien määrät pysyivät samana, joten ihmiset eivät vain vaihtaneet päivää. Rahasta tai viikonlopuista yleisesti emme tiedä mitään."
+    },
+    {
+      "type": "pick",
+      "d": "relations",
+      "w": 2,
+      "vis": "<div class=\"triad\">ANKLE · WRIST · THIGH · KNEE</div>",
+      "q": "Mikä sana ei kuulu joukkoon?",
+      "opts": [
+        "Nilkka",
+        "Ranne",
+        "Polvi",
+        "Reisi"
+      ],
+      "a": 3,
+      "why": "Nilkka, ranne ja polvi ovat niveliä. Reisi on jalan osa, ei nivel."
+    },
+    {
+      "type": "pick",
+      "d": "vocab",
+      "w": 2,
+      "vis": "<div class=\"triad\">FRUGAL</div>",
+      "q": "Mikä sana on merkitykseltään <b>vastakohta</b>?",
+      "opts": [
+        "Köyhä",
+        "Tuhlaava",
+        "Tiukka",
+        "Laiska"
+      ],
+      "a": 1,
+      "why": "Säästäväinen tarkoittaa huolellisuutta rahan käytössä. Vastakohta on tuhlaavainen. Köyhyys tarkoittaa vähäistä rahaa, ei sitä, miten rahaa käyttää."
+    },
+    {
+      "type": "pick",
+      "d": "precision",
+      "w": 2,
+      "vis": "<div class=\"passage\">Kriitikoiden ______ arvosteluista huolimatta elokuvasta tuli valtava yleisömenestys.</div>",
+      "q": "Mikä sana sopii aukkoon parhaiten?",
+      "opts": [
+        "kehuma",
+        "pitkä",
+        "murskaava",
+        "rehellinen"
+      ],
+      "a": 2,
+      "why": "\"Despite\" viittaa vastakohtaan menestyksen kanssa, joten arvostelujen täytyi olla negatiivisia: murskaavia."
+    },
+    {
+      "type": "pick",
+      "d": "comprehension",
+      "w": 2,
+      "vis": "<div class=\"passage\">Kaikki tentin läpäisseet opiskelijat eivät osallistuneet kertaustilaisuuteen.</div>",
+      "q": "Mikä väittämä pätee välttämättä?",
+      "opts": [
+        "Yksikään osallistuja ei läpäissyt tenttiä",
+        "Osa läpäisseistä ei osallistunut",
+        "Kaikki osallistuneet läpäisivät tentin",
+        "Useimmat opiskelijat jättivät tilaisuuden väliin"
+      ],
+      "a": 1,
+      "why": "\"Not every student who passed attended\" tarkoittaa, että vähintään yksi tentin läpäissyt opiskelija ei osallistunut. Enempää ei voida päätellä."
+    },
+    {
+      "type": "pick",
+      "d": "relations",
+      "w": 3,
+      "vis": "<div class=\"triad\">THERMOMETER : TEMPERATURE = ODOMETER : ?</div>",
+      "q": "Täydennä analogia.",
+      "opts": [
+        "Nopeus",
+        "Matka",
+        "Aika",
+        "Paine"
+      ],
+      "a": 1,
+      "why": "Lämpömittari mittaa lämpötilaa; matkamittari mittaa kuljettua matkaa. Nopeusmittari mittaa nopeutta."
+    },
+    {
+      "type": "multi",
+      "d": "vocab",
+      "w": 3,
+      "vis": "<div class=\"triad\">erittäin pieni</div>",
+      "q": "Valitse <b>kaikki</b> sanat, jotka tarkoittavat \"erittäin pientä\".",
+      "hint": "Valitse kaikki sopivat",
+      "opts": [
+        "minuscule",
+        "copious",
+        "diminutive",
+        "voluminous",
+        "infinitesimal"
+      ],
+      "a": [
+        0,
+        2,
+        4
+      ],
+      "why": "Minuscule, diminutive ja infinitesimal tarkoittavat kaikkiaan \"erittäin pientä\". Copious tarkoittaa runsasta ja voluminous erittäin suurta."
+    },
+    {
+      "type": "pick",
+      "d": "precision",
+      "w": 3,
+      "vis": "<div class=\"passage\">Todistaja oli ______: hänen kertomuksensa muuttui joka kerta, kun hän kertoi sen, joten valamiehistö piti sitä ______.</div>",
+      "q": "Mikä sanapari sopii parhaiten?",
+      "opts": [
+        "johdonmukainen … vakuuttava",
+        "hermostunut … liikuttava",
+        "epäluotettava … epäilyttävä",
+        "rehellinen … uskottava"
+      ],
+      "a": 2,
+      "why": "Jatkuvasti muuttuva tarina tekee todistajasta epäluotettavan, joten valamiehistö epäilee sitä. Vain tämä pari sopii molempiin lauseen osiin."
+    },
+    {
+      "type": "pick",
+      "d": "comprehension",
+      "w": 3,
+      "vis": "<div class=\"passage\">Kun uusi esimies saapui, toimisto muuttui kapteenittomasta laivasta laivaksi, jossa oli kolme kapteenia.</div>",
+      "q": "Mitä kirjoittaja vihjaa?",
+      "opts": [
+        "Toimistosta tuli vihdoinkin järjestäytynyt",
+        "Uusi tulokas aiheutti sekaannusta siitä, kuka on johdossa",
+        "Tiimi muutti suurempaan toimistoon",
+        "Johtaja palkkasi kaksi assistenttia"
+      ],
+      "a": 1,
+      "why": "Ennen ei kukaan johtanut, sen jälkeen taas liian moni yritti johtaa. Molemmissa kuvissa on kyse selkeän johtajuuden puutteesta."
+    },
+    {
+      "type": "pick",
+      "d": "relations",
+      "w": 3,
+      "vis": "<div class=\"triad\">Mikä pari ei täsmää?</div>",
+      "q": "Jokainen pari on eläin ja sana, joka tarkoittaa niiden ryhmää.",
+      "opts": [
+        "Leijonat – pride",
+        "Sudet – pack",
+        "Lehmät – flock",
+        "Varikset – murder"
+      ],
+      "a": 2,
+      "why": "Lehmien ryhmä on \"herd\". Sanalla \"flock\" tarkoitetaan lampaita ja lintuja. Variksista käytetään oikeasti (ja hassusti) nimitystä \"murder\"."
+    },
+    {
+      "type": "order",
+      "d": "precision",
+      "w": 3,
+      "q": "Napauta lauseet järjestykseen, joka muodostaa <b>loogisen tarinan</b>. Jokainen oikea paikka tuo pisteitä.",
+      "hint": "Napauta järjestyksessä: 1 = ensimmäinen lause",
+      "opts": [
+        "Viikkoja myöhemmin hän huomasi pienen lukitun laatikon kirpputorilla.",
+        "Maya löysi vanhan avaimen isoäitinsä vintiltä.",
+        "Hänen yllätyksekseen avain avasi sen.",
+        "Se ei sopinut mihinkään talon oveen."
+      ],
+      "a": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "why": "Avain löytyy → se ei sovi mihinkään oveen → lukittu laatikko ilmestyy → avain avaa sen. Jokaisen lauseen \"se\" viittaa edelliseen lauseeseen."
+    }
+  ],
+  "minutes": 14
+}

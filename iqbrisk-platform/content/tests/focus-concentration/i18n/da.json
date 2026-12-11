@@ -1,0 +1,158 @@
+{
+  "ui": {
+    "tag": "Fokus & koncentration · 8 minutter",
+    "title": "Hvor stærkt er dit <em>fokus</em>?",
+    "desc": "Hurtige reaktioner, et ur der tester din tålmodighed, distraherende pop-ups og en strøm af bevægelige former. Fem animerede udfordringer viser, hvor godt du bevarer opmærksomheden, og hvad der bryder den.",
+    "parts": "dele",
+    "minutes": "minutter",
+    "skills": "færdigheder",
+    "start": "Start testen",
+    "go": "Start",
+    "partOf": "Del {n} af {t}",
+    "confirm": "Bekræft",
+    "rules": [
+      "Find et roligt øjeblik: hver del kræver din fulde opmærksomhed.",
+      "Hver del starter med en kort demo af, hvad du skal gøre.",
+      "Nogle dele går stærkt. Reager så hurtigt og præcist, som du kan.",
+      "Alt pauses, hvis du forlader appen, og det øjeblik tælles ikke med."
+    ],
+    "disclaimer": "Dine resultater er et træningsmål baseret på klassiske opmærksomhedsopgaver såsom go/no-go, årvågenhedsur, flanker-opgaven, visuel søgning og tælling under distraktion. De er ikke en klinisk eller diagnostisk vurdering.",
+    "sec": {
+      "gonogo": {
+        "name": "Impulskontrol",
+        "title": "Tryk, men ikke på rød",
+        "chip": "Tryk på alle bobler undtagen røde",
+        "hint": "Tryk hvor som helst i boksen",
+        "instr": "Bobler dukker hurtigt op. Tryk på hver boble, men hold igen, når en rød vises. Både hastighed og selvkontrol tæller."
+      },
+      "clock": {
+        "name": "Årvågenhed",
+        "title": "Hold øje med prikken",
+        "chip": "Fang dobbelthop",
+        "btn": "Dobbelthop!",
+        "instr": "En prik bevæger sig rundt i cirklen ét skridt ad gangen. Nogle gange hopper den to skridt på én gang. Tryk på knappen, hver gang du ser et dobbelthop. Det tager cirka et minut."
+      },
+      "flanker": {
+        "name": "Distraktionsmodstand",
+        "title": "Følg den midterste pil",
+        "chip": "Kun midterste pil",
+        "instr": "En række pile vises. Tryk kun i den midterste pils retning. Ignorer pilene omkring den, og ignorer alle pop-ups, der forsøger at fange din opmærksomhed."
+      },
+      "search": {
+        "name": "Søgehastighed",
+        "title": "Find den afvigende ring",
+        "chip": "Find den afvigende",
+        "instr": "Mange ringe åbner på samme måde. Én vender anderledes. Find den og tryk på den så hurtigt du kan. Skærmen bliver mere travl for hver gang."
+      },
+      "stream": {
+        "name": "Vedvarende tælling",
+        "title": "Tæl de grønne diamanter",
+        "chip": "Tæl grønne diamanter",
+        "q": "Hvor mange grønne diamanter så du?",
+        "instr": "Former falder i 20 sekunder. Tæl kun de grønne diamanter. Grønne cirkler og andre diamanter tæller ikke."
+      }
+    },
+    "tapHere": "Trykområde",
+    "ms": " ms",
+    "done": "Færdig!",
+    "left": "Venstre",
+    "right": "Højre",
+    "sec_s": " s",
+    "foundIn": "Fundet på {s} s",
+    "timeUp": "Tiden er gået",
+    "wrong": "Ikke den",
+    "notes": [
+      "Ny besked",
+      "Påmindelse",
+      "Tilbuddet slutter i dag!",
+      "Mia sendte et billede"
+    ],
+    "noteTxt": [
+      "Hej, er du ledig senere?",
+      "Møde om 5 minutter",
+      "Tryk for at se tilbuddet",
+      "👀 Det her skal du se"
+    ],
+    "levels": [
+      [
+        88,
+        "Knivskarp"
+      ],
+      [
+        72,
+        "Stærk"
+      ],
+      [
+        55,
+        "Stabil"
+      ],
+      [
+        38,
+        "Vandrende"
+      ],
+      [
+        0,
+        "Spredt"
+      ]
+    ],
+    "types": {
+      "master": [
+        "Laserfokus",
+        "Hurtig, præcis og svær at distrahere. Du fastholder din opmærksomhed i lange perioder og tænder for den, præcis når det er nødvendigt."
+      ],
+      "low": [
+        "Fritflyvende sind",
+        "Din opmærksomhed bevæger sig hurtigt fra én ting til en anden. Det hjælper på kreativiteten, men fokuseret arbejde kræver et par enkle vaner for at beskytte det."
+      ],
+      "control": [
+        "Stabil hånd",
+        "Din selvkontrol er din styrke: du reagerer sjældent, før du tænker, selv under tidspres."
+      ],
+      "vigilance": [
+        "Vagthund",
+        "Du forbliver opmærksom i lange stræk og bemærker sjældne signaler, som andre overser."
+      ],
+      "distraction": [
+        "Støjblokering",
+        "Pop-ups og rod påvirker dig knap nok. Du låser dig fast på det vigtige og ignorerer resten."
+      ],
+      "speed": [
+        "Hurtig scanner",
+        "Du finder hurtigt det, du leder efter, og reagerer hurtigt, selv på en travl skærm."
+      ]
+    },
+    "yourType": "Din fokustype",
+    "profile": "Din profil",
+    "domains": {
+      "control": "Impulskontrol",
+      "vigilance": "Vedvarende fokus",
+      "distraction": "Distraktionsmodstand",
+      "speed": "Hastighed & søg"
+    },
+    "curveH": "Dit fokus over tid",
+    "curveL": [
+      "Første halvdel",
+      "Anden halvdel"
+    ],
+    "curveDrop": "Din opmærksomhed faldt i anden halvdel af opgaven. Korte pauser hvert 25. til 45. minut kan hjælpe dig med at holde dampen oppe.",
+    "curveRise": "Du blev skarpere, som opgaven skred frem: du har brug for en kort opvarmning for at nå fuldt fokus.",
+    "curveFlat": "Din opmærksomhed forblev stabil fra start til slut.",
+    "numbers": "Dine tal",
+    "stRT": "Gennemsnitlig reaktionstid",
+    "stFalse": "Tryk på røde bobler",
+    "stMissed": "Missede bobler",
+    "stClock": "Dobbelthop fanget",
+    "stCost": "Opbremsning pga. distraktioner",
+    "stSearch": "Gennemsnitlig søgetid",
+    "stCount": "Dit antal / reelt antal",
+    "blind": "Din blinde vinkel",
+    "tips": {
+      "control": "Når du føler trang til at reagere, så tag en halv sekunders pause. Hastighed er ubrugelig, hvis handlingen er forkert.",
+      "vigilance": "Ved lange, monotone opgaver bør du sætte en timer til korte pauser og skifte stilling eller opgave hver halve time.",
+      "distraction": "Slå notifikationer fra under fokuseret arbejde, og hav kun ét vindue åbent. Hver pop-up koster dig mere end et sekund.",
+      "speed": "Scan i et fast mønster, række for række, i stedet for at kigge tilfældigt rundt. Det gør søgningen hurtigere og mere pålidelig."
+    },
+    "again": "Tag testen igen"
+  },
+  "minutes": 8
+}

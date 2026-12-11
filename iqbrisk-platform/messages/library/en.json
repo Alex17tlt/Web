@@ -112,6 +112,10 @@
     "sharpMind": {
       "name": "Sharp Mind Foundations",
       "description": "Six lessons of practical memory, logic, and focus training, with an exercise in every lesson."
+    },
+    "independentMind": {
+      "name": "Independent Mind",
+      "description": "Fifteen lessons on group pressure, authority and roles. See how you act, then get your independence profile."
     }
   },
   "tests": {
@@ -134,6 +138,22 @@
     "memoryCapacity": {
       "name": "Working memory capacity",
       "description": "Thirteen progressive challenges on active sequence recall, position swaps, and mental manipulation under cognitive load."
+    },
+    "verbalIntelligence": {
+      "name": "Verbal intelligence test",
+      "description": "Twenty tasks on vocabulary, analogies, tricky sentences and short texts. A profile of your strongest verbal skill."
+    },
+    "visualMemory": {
+      "name": "Visual memory test",
+      "description": "Six challenges with scenes, flashing patterns, moving objects and hidden changes."
+    },
+    "focusConcentration": {
+      "name": "Focus and concentration test",
+      "description": "Five challenges on reaction, patience, distraction and counting while shapes keep moving."
+    },
+    "emotionalIntelligence": {
+      "name": "Emotional intelligence test",
+      "description": "Five challenges on fleeting faces, real and polite smiles, message tone and everyday situations."
     }
   },
   "legal": { "terms": "Terms of Use", "privacy": "Privacy Policy", "refund": "Refund Policy" }

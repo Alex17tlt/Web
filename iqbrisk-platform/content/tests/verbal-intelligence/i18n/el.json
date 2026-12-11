@@ -1,0 +1,425 @@
+{
+  "ui": {
+    "tag": "Λεκτική νοημοσύνη · 14 λεπτά",
+    "title": "Τεστ <em>λεκτικής</em> νοημοσύνης",
+    "story": "Λεξιλόγιο, αναλογίες, προτάσεις-παγίδες και σύντομα κείμενα με κρυμμένο νόημα. Μάθε πόσο καλή είναι η επίδοσή σου στα Αγγλικά και ποια λεκτική σου δεξιότητα είναι η ισχυρότερή σου.",
+    "questions": "εργασίες",
+    "minutes": "λεπτά",
+    "formats": "δεξιότητες",
+    "start": "Ξεκίνα το τεστ",
+    "rules": [
+      "Μερικές εργασίες έχουν περισσότερες από μία σωστές απαντήσεις: διάλεξε όλες.",
+      "Η εργασία 1 είναι γύρος αστραπής διάρκειας 16 δευτερολέπτων.",
+      "Μπορείς να παραλείψεις μια εργασία, αλλά δεν μπορείς να γυρίσεις πίσω.",
+      "Το χρονόμετρο μπαίνει σε παύση αν φύγεις από την εφαρμογή."
+    ],
+    "disclaimer": "Το σκορ σου δείχνει το ποσοστό των πόντων που κέρδισες: οι πιο δύσκολες εργασίες μετρούν περισσότερο και υπάρχει μερική πίστωση στις εργασίες με πολλές απαντήσεις. Είναι μέτρο εξάσκησης για αγγλόφωνους, όχι τυποποιημένη αξιολόγηση.",
+    "domains": {
+      "vocab": "Λεξιλόγιο",
+      "relations": "Συνδέσεις",
+      "precision": "Ακρίβεια",
+      "comprehension": "Κατανόηση"
+    },
+    "tips": {
+      "vocab": "διάβαζε λίγο κάθε μέρα θέματα εκτός των συνηθισμένων σου και αναζήτησε μία άγνωστη λέξη κάθε φορά.",
+      "relations": "όταν συναντήσεις μια αναλογία ή μια λίστα, ονόμασε πρώτα τον ακριβή δεσμό («lives in», «measures», «is a type of») πριν δεις τις επιλογές.",
+      "precision": "διάβαζε τις προτάσεις δύο φορές: μία για το νόημα και μία για τις μικρές λέξεις όπως their/there, affect/effect, και τις λέξεις-ενδείξεις όπως «despite».",
+      "comprehension": "ρώτα τι λέει πραγματικά το κείμενο και ξεχώρισέ το από αυτό που φαίνεται πιθανό ή που ήδη πιστεύεις."
+    },
+    "personas": {
+      "master": [
+        "Γλωσσοτέχνης",
+        "Χειρίζεσαι τις λέξεις με ακρίβεια: πλούσιο λεξιλόγιο, κοφτερή ανάγνωση και αίσθηση του πώς δουλεύει πραγματικά η γλώσσα."
+      ],
+      "trusting": [
+        "Εξερευνητής λέξεων",
+        "Βασίζεσαι κυρίως στην καθημερινή γλώσσα. Αν διαβάζεις πιο ευρύ υλικό και προσέχεις την επιλογή των λέξεων, οι λεκτικές σου δεξιότητες θα αναπτυχθούν γρήγορα."
+      ],
+      "vocab": [
+        "Ζωντανό λεξικό",
+        "Η δύναμή σου είναι το λεξιλόγιο: ξέρεις ακριβείς και λιγότερο συνηθισμένες λέξεις και τις χρησιμοποιείς με δεξιοτεχνία."
+      ],
+      "relations": [
+        "Συνδετικός κρίκος",
+        "Βλέπεις γρήγορα πώς συνδέονται οι λέξεις: αναλογίες, κατηγορίες και «ποιο δεν ταιριάζει» σου έρχονται φυσικά."
+      ],
+      "precision": [
+        "Κοφτός διορθωτής",
+        "Παρατηρείς ό,τι δεν βλέπουν οι άλλοι: λάθος λέξεις, σπασμένη λογική και τη λέξη που ταιριάζει ακριβώς σε μια πρόταση."
+      ],
+      "comprehension": [
+        "Βαθύς αναγνώστης",
+        "Διαβάζεις ανάμεσα στις γραμμές: τόνο, συμπεράσματα και τι πραγματικά λέει το κείμενο — ούτε παραπάνω, ούτε λιγότερα."
+      ]
+    },
+    "yourType": "Ο λεκτικός σου τύπος",
+    "blind": "Τυφλό σημείο",
+    "clues": "Πλήρως σωστό",
+    "skip": "Παράλειψη",
+    "next": "Επόμενο",
+    "finish": "Ολοκλήρωση",
+    "timeout": "Τελείωσε ο χρόνος. Να πού έφτασες.",
+    "reset": "Επαναφορά σειράς",
+    "missHint": "Πάτησε μια συγκεκριμένη λέξη",
+    "fact": "Πραγματική λέξη",
+    "opinion": "Δεν είναι λέξη",
+    "sec": " δ",
+    "rapidReady": "Αποφάσισε όσο πιο γρήγορα μπορείς. Το ρολόι ξεκινά μόλις πατήσεις.",
+    "rapidGo": "Ξεκίνα τον γύρο",
+    "rapidGood": "Κοφτερή δουλειά!",
+    "rapidBad": "Δύσκολο στην ταχύτητα. Δες την ανασκόπηση για τις απαντήσεις.",
+    "yourScore": "Το σκορ σου στη λεκτική νοημοσύνη",
+    "time": "Χρόνος",
+    "strongest": "Δυνατότερη δεξιότητα",
+    "profile": "Το προφίλ σου",
+    "review": "Ανασκόπησε τις απαντήσεις σου",
+    "answer": "Απάντηση",
+    "skipped": "παραλείφθηκε",
+    "partial": "μερικώς σωστό ({p}%)",
+    "again": "Κάνε το τεστ ξανά"
+  },
+  "q": [
+    {
+      "type": "rapid",
+      "d": "vocab",
+      "w": 1,
+      "secs": 16,
+      "need": 7,
+      "q": "Γύρος αστραπής: είναι <b>πραγματική αγγλική λέξη</b>; Στόχος: τουλάχιστον 7 στις 8 σε 16 δευτερόλεπτα.",
+      "items": [
+        {
+          "t": "luminous",
+          "f": 1
+        },
+        {
+          "t": "glimmerous",
+          "f": 0
+        },
+        {
+          "t": "candid",
+          "f": 1
+        },
+        {
+          "t": "plausitive",
+          "f": 0
+        },
+        {
+          "t": "gregarious",
+          "f": 1
+        },
+        {
+          "t": "fendulous",
+          "f": 0
+        },
+        {
+          "t": "meticulous",
+          "f": 1
+        },
+        {
+          "t": "brontile",
+          "f": 0
+        }
+      ],
+      "why": "Πραγματικές: luminous (που λάμπει), candid (ειλικρινής), gregarious (κοινωνική), meticulous (εξαιρετικά προσεκτική). Οι Glimmerous, plausitive, fendulous και brontile είναι εφευρεμένες."
+    },
+    {
+      "type": "pick",
+      "d": "relations",
+      "w": 1,
+      "vis": "<div class=\"triad\">BIRD : NEST = BEE : ?</div>",
+      "q": "Συμπλήρωσε την αναλογία.",
+      "opts": [
+        "Honey",
+        "Flower",
+        "Hive",
+        "Sting"
+      ],
+      "a": 2,
+      "why": "Το «nest» (φωλιά) είναι η κατοικία του πουλιού, ενώ το «hive» (κυψέλη) είναι η κατοικία της μέλισσας."
+    },
+    {
+      "type": "pick",
+      "d": "vocab",
+      "w": 1,
+      "vis": "<div class=\"triad\">CANDID</div>",
+      "q": "Ποια λέξη είναι πιο κοντινή σε σημασία;",
+      "opts": [
+        "Frank",
+        "Careful",
+        "Sweet",
+        "Hidden"
+      ],
+      "a": 0,
+      "why": "Το «candid» σημαίνει ανοιχτό και ειλικρινές — να λες αυτό που πραγματικά σκέφτεσαι: frank."
+    },
+    {
+      "type": "hot",
+      "d": "precision",
+      "w": 1,
+      "q": "Πάτησε τη λέξη που χρησιμοποιείται <b>λανθασμένα</b>.",
+      "vis": "<div class=\"passage big\"><span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"0\">Their</span> <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"1\">going</span> to the museum after <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"2\">lunch</span>, so we'll meet them <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"3\">there</span>.</div>",
+      "hint": "Πάτησε μια λέξη",
+      "zones": [
+        "Their",
+        "going",
+        "lunch",
+        "there"
+      ],
+      "a": 0,
+      "why": "Σωστό είναι το «They're» (they are) going. Το «Their» σημαίνει «που ανήκει σε αυτούς». Το «There» στο τέλος είναι σωστό."
+    },
+    {
+      "type": "pick",
+      "d": "comprehension",
+      "w": 1,
+      "vis": "<div class=\"passage\">\"Oh, wonderful,\" said Sam, looking at the flat tyre. \"Exactly what I needed today.\"</div>",
+      "q": "Ο τόνος του Sam περιγράφεται καλύτερα ως...",
+      "opts": [
+        "Ευγνώμων",
+        "Σαρκαστικός",
+        "Ενθουσιασμένος",
+        "Ανακουφισμένος"
+      ],
+      "a": 1,
+      "why": "Λέει το αντίθετο από αυτό που εννοεί: ένα σκασμένο λάστιχο προφανώς δεν είναι «wonderful»."
+    },
+    {
+      "type": "pick",
+      "d": "comprehension",
+      "w": 1,
+      "vis": "<div class=\"passage\">Lena checked the weather app three times before leaving. She packed an umbrella, took it out again, then put it back in her bag.</div>",
+      "q": "Τι μπορείς να συμπεράνεις για τη Lena;",
+      "opts": [
+        "She loves umbrellas",
+        "It was raining heavily",
+        "She was late for work",
+        "She was unsure whether it would rain"
+      ],
+      "a": 3,
+      "why": "Checking the forecast again and again and changing her mind about the umbrella shows uncertainty."
+    },
+    {
+      "type": "pick",
+      "d": "relations",
+      "w": 2,
+      "vis": "<div class=\"triad\">AUTHOR : NOVEL = COMPOSER : ?</div>",
+      "q": "Complete the analogy.",
+      "opts": [
+        "Orchestra",
+        "Symphony",
+        "Piano",
+        "Conductor"
+      ],
+      "a": 1,
+      "why": "An author creates a novel; a composer creates a symphony. An orchestra performs it, a conductor leads it."
+    },
+    {
+      "type": "pick",
+      "d": "vocab",
+      "w": 2,
+      "vis": "<div class=\"triad\">EPHEMERAL</div>",
+      "q": "Which word is closest in meaning?",
+      "opts": [
+        "Heavenly",
+        "Fragile",
+        "Short-lived",
+        "Invisible"
+      ],
+      "a": 2,
+      "why": "Ephemeral means lasting a very short time, like a soap bubble or a trend."
+    },
+    {
+      "type": "hot",
+      "d": "precision",
+      "w": 2,
+      "q": "Tap the word that is used <b>incorrectly</b>.",
+      "vis": "<div class=\"passage big\">We need to <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"0\">make sure</span> the new <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"1\">policy</span> doesn't <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"2\">effect</span> our <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"3\">customers</span>.</div>",
+      "hint": "Tap a word",
+      "zones": [
+        "make sure",
+        "policy",
+        "effect",
+        "customers"
+      ],
+      "a": 2,
+      "why": "The verb is \"affect\" (to influence). \"Effect\" is usually a noun: the result of a change."
+    },
+    {
+      "type": "pick",
+      "d": "comprehension",
+      "w": 2,
+      "vis": "<div class=\"passage\">Since the museum introduced free entry on Sundays, Sunday visitor numbers have tripled, while weekday numbers have stayed the same.</div>",
+      "q": "Which statement is best supported?",
+      "opts": [
+        "Free entry attracted more Sunday visitors",
+        "The museum now earns more money",
+        "Weekday visitors moved to Sundays",
+        "People prefer weekends in general"
+      ],
+      "a": 0,
+      "why": "Weekday numbers stayed the same, so people did not simply move days. We know nothing about money or weekends in general."
+    },
+    {
+      "type": "pick",
+      "d": "relations",
+      "w": 2,
+      "vis": "<div class=\"triad\">ANKLE · WRIST · THIGH · KNEE</div>",
+      "q": "Which word does not belong?",
+      "opts": [
+        "Ankle",
+        "Wrist",
+        "Knee",
+        "Thigh"
+      ],
+      "a": 3,
+      "why": "Ankle, wrist and knee are joints. The thigh is a part of the leg, not a joint."
+    },
+    {
+      "type": "pick",
+      "d": "vocab",
+      "w": 2,
+      "vis": "<div class=\"triad\">FRUGAL</div>",
+      "q": "Which word is the <b>opposite</b> in meaning?",
+      "opts": [
+        "Poor",
+        "Wasteful",
+        "Αυστηρός",
+        "Τεμπέλης"
+      ],
+      "a": 1,
+      "why": "Το Frugal σημαίνει ότι είσαι προσεκτικός με τα χρήματα. Το αντίθετό του είναι το wasteful. Το να είσαι φτωχός έχει να κάνει με το να έχεις λίγα χρήματα, όχι με το πώς τα ξοδεύεις."
+    },
+    {
+      "type": "pick",
+      "d": "precision",
+      "w": 2,
+      "vis": "<div class=\"passage\">Despite the critics' ______ reviews, the film was a huge success with audiences.</div>",
+      "q": "Ποια λέξη ταιριάζει καλύτερα στο κενό;",
+      "opts": [
+        "glowing",
+        "lengthy",
+        "scathing",
+        "honest"
+      ],
+      "a": 2,
+      "why": "Το «Despite» δείχνει αντίθεση με την επιτυχία, οπότε οι κριτικές πρέπει να ήταν αρνητικές: scathing."
+    },
+    {
+      "type": "pick",
+      "d": "comprehension",
+      "w": 2,
+      "vis": "<div class=\"passage\">Not every student who passed the exam attended the review session.</div>",
+      "q": "Ποια δήλωση είναι απαραίτητα αληθής;",
+      "opts": [
+        "Κανένας μαθητής που ήταν παρών δεν πέρασε",
+        "Μερικοί μαθητές που πέρασαν δεν ήταν παρόντες",
+        "Όλοι οι μαθητές που ήταν παρόντες πέρασαν",
+        "Οι περισσότεροι μαθητές δεν πήγαν στο μάθημα"
+      ],
+      "a": 1,
+      "why": "Το «Not every student who passed attended» σημαίνει ότι τουλάχιστον ένας μαθητής που πέρασε δεν ήταν παρών. Τίποτα περισσότερο δεν προκύπτει."
+    },
+    {
+      "type": "pick",
+      "d": "relations",
+      "w": 3,
+      "vis": "<div class=\"triad\">THERMOMETER : TEMPERATURE = ODOMETER : ?</div>",
+      "q": "Συμπλήρωσε την αναλογία.",
+      "opts": [
+        "Speed",
+        "Distance",
+        "Time",
+        "Pressure"
+      ],
+      "a": 1,
+      "why": "Το thermometer μετρά τη θερμοκρασία· το odometer μετρά την απόσταση που έχει διανεθεί. Το speedometer μετρά την ταχύτητα."
+    },
+    {
+      "type": "multi",
+      "d": "vocab",
+      "w": 3,
+      "vis": "<div class=\"triad\">very small</div>",
+      "q": "Επίλεξε <b>όλες</b> τις λέξεις που σημαίνουν «very small».",
+      "hint": "Επίλεξε όλες τις απαντήσεις που ισχύουν",
+      "opts": [
+        "minuscule",
+        "copious",
+        "diminutive",
+        "voluminous",
+        "infinitesimal"
+      ],
+      "a": [
+        0,
+        2,
+        4
+      ],
+      "why": "Τα minuscule, diminutive και infinitesimal σημαίνουν όλα «μικροσκοπικό». Το copious σημαίνει «άφθονο» και το voluminous «πολύ μεγάλο»."
+    },
+    {
+      "type": "pick",
+      "d": "precision",
+      "w": 3,
+      "vis": "<div class=\"passage\">The witness was ______: her account changed every time she told it, so the jury found it ______.</div>",
+      "q": "Ποιο ζευγάρι λέξεων ταιριάζει καλύτερα;",
+      "opts": [
+        "consistent … convincing",
+        "nervous … moving",
+        "unreliable … doubtful",
+        "honest … credible"
+      ],
+      "a": 2,
+      "why": "Μια ιστορία που αλλάζει συνεχώς κάνει τον μάρτυρα unreliable, οπότε οι ένορκοι τη βλέπουν με δυσπιστία. Μόνο αυτό το ζευγάρι ταιριάζει και στα δύο κενά της πρότασης."
+    },
+    {
+      "type": "pick",
+      "d": "comprehension",
+      "w": 3,
+      "vis": "<div class=\"passage\">When the new manager arrived, the office went from a ship without a captain to a ship with three captains.</div>",
+      "q": "Τι υπονοεί ο συγγραφέας;",
+      "opts": [
+        "Το γραφείο έγινε επιτέλους οργανωμένο",
+        "Η άφιξη του νέου δημιούργησε σύγχυση για το ποιος είναι ο επικεφαλής",
+        "Η ομάδα μετακόμισε σε μεγαλύτερο γραφείο",
+        "Ο διευθυντής προσέλαβε δύο βοηθούς"
+      ],
+      "a": 1,
+      "why": "Πριν, κανείς δεν ηγούνταν· μετά, πάρα πολλοί προσπαθούσαν να ηγηθούν. Και οι δύο εικόνες περιγράφουν έλλειψη σαφούς ηγεσίας."
+    },
+    {
+      "type": "pick",
+      "d": "relations",
+      "w": 3,
+      "vis": "<div class=\"triad\">Ποιο ζεύγος δεν ταιριάζει;</div>",
+      "q": "Σε κάθε ζεύγος υπάρχει ένα ζώο και η λέξη που ονομάζει την ομάδα του.",
+      "opts": [
+        "Λιοντάρια – pride",
+        "Λύκοι – pack",
+        "Αγελάδες – flock",
+        "Κοράκια – murder"
+      ],
+      "a": 2,
+      "why": "Η ομάδα αγελάδων λέγεται «herd». Το «flock» χρησιμοποιείται για πρόβατα και πτηνά. Ένα «murder» κορακιών είναι ο πραγματικός (και παράξενος) όρος."
+    },
+    {
+      "type": "order",
+      "d": "precision",
+      "w": 3,
+      "q": "Πάτα τις προτάσεις με τη σειρά που βγάζει μια <b>λογική ιστορία</b>. Κάθε σωστή θέση σου δίνει πόντους.",
+      "hint": "Πάτα με τη σειρά: 1 = πρώτη πρόταση",
+      "opts": [
+        "Εβδομάδες αργότερα, πρόσεξε ένα μικρό κλειδωμένο κουτί σε μια λαϊκή αγορά.",
+        "Η Μάγια βρήκε ένα παλιό κλειδί στη σοφίτα της γιαγιάς της.",
+        "Προς έκπληξή της, το κλειδί το άνοιξε.",
+        "Δεν κούμπωνε σε καμία πόρτα του σπιτιού."
+      ],
+      "a": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "why": "Βρέθηκε το κλειδί → δεν κουμπώνει σε καμία πόρτα → εμφανίζεται ένα κλειδωμένο κουτί → το κλειδί το ανοίγει. Το «It» σε κάθε πρόταση παραπέμπει στην προηγούμενη."
+    }
+  ],
+  "minutes": 14
+}

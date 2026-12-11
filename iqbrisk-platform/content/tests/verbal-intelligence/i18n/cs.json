@@ -1,0 +1,425 @@
+{
+  "ui": {
+    "tag": "Verbální inteligence · 14 minut",
+    "title": "Test verbální <em>inteligence</em>",
+    "story": "Slovní zásoba, analogie, záludné věty a krátké texty se skrytým významem. Zjisti, jak dobře ovládáš angličtinu a která verbální dovednost je tvá nejsilnější.",
+    "questions": "úkolů",
+    "minutes": "minut",
+    "formats": "dovedností",
+    "start": "Spustit test",
+    "rules": [
+      "Některé úkoly mají víc než jednu správnou odpověď: vyber je všechny.",
+      "Úkol 1 je bleskové kolo na 16 sekund.",
+      "Úkol můžeš přeskočit, ale nemůžeš se vrátit zpět.",
+      "Časovač se pozastaví, když opustíš aplikaci."
+    ],
+    "disclaimer": "Tvůj výsledek ukazuje podíl získaných bodů – těžší úkoly se počítají víc a u úkolů s více odpověďmi se přiznává částečný kredit. Jde o tréninkové měření pro anglicky mluvící, ne o standardizované hodnocení.",
+    "domains": {
+      "vocab": "Slovní zásoba",
+      "relations": "Slovní vztahy",
+      "precision": "Jazyková přesnost",
+      "comprehension": "Čtení a úsudek"
+    },
+    "tips": {
+      "vocab": "čti si každý den trochu i mimo své obvyklé téma a pokaždé si vyhledej jedno neznámé slovo.",
+      "relations": "když narazíš na analogii nebo seznam, nejdřív pojmenuj přesnou souvislost („lives in“, „measures“, „is a type of“) a teprve potom se podívej na možnosti.",
+      "precision": "čti věty dvakrát: jednou kvůli významu, podruhé kvůli malým slovům jako their/there, affect/effect a signálním slovům jako „despite“.",
+      "comprehension": "ptej se, co text doopravdy říká, a odliš to od toho, co se jen zdá pravděpodobné, nebo čemu už věříš."
+    },
+    "personas": {
+      "master": [
+        "Mistr slov",
+        "Se slovy pracuješ přesně: bohatá slovní zásoba, bystré čtení a cit pro to, jak jazyk doopravdy funguje."
+      ],
+      "trusting": [
+        "Průzkumník slov",
+        "Spoléháš hlavně na běžný každodenní jazyk. Širší čtení a pozornost volbě slov ti verbální dovednosti rychle posílí."
+      ],
+      "vocab": [
+        "Chodící slovník",
+        "Tvou silou je slovní zásoba: znáš přesná a méně běžná slova a dobře je používáš."
+      ],
+      "relations": [
+        "Spojovač slov",
+        "Rychle vidíš, jak spolu slova souvisí: analogie, kategorie a hledání přebytečného ti jdou přirozeně."
+      ],
+      "precision": [
+        "Bystrý redaktor",
+        "Všimneš si, co jiným uniká: špatně zvolená slova, rozbitou logiku a slovo, které do věty přesně sedí."
+      ],
+      "comprehension": [
+        "Hloubavý čtenář",
+        "Čteš mezi řádky: tón, úsudek a to, co text doopravdy říká – nic víc a nic míň."
+      ]
+    },
+    "yourType": "Tvůj verbální typ",
+    "blind": "Slepé místo",
+    "clues": "Plně správně",
+    "skip": "Přeskočit",
+    "next": "Další",
+    "finish": "Dokončit",
+    "timeout": "Čas vypršel. Tohle je tvůj dosavadní postup.",
+    "reset": "Resetovat pořadí",
+    "missHint": "Klepnutím vyber konkrétní slovo",
+    "fact": "Skutečné slovo",
+    "opinion": "Není slovo",
+    "sec": " s",
+    "rapidReady": "Rozhodni se co nejrychleji. Čas se spustí, když klepneš.",
+    "rapidGo": "Spustit kolo",
+    "rapidGood": "Špičková práce!",
+    "rapidBad": "Ve spěchu to je složitější. Správné odpovědi najdeš v přehledu.",
+    "yourScore": "Tvé skóre verbální inteligence",
+    "time": "Čas",
+    "strongest": "Nejsilnější dovednost",
+    "profile": "Tvůj profil",
+    "review": "Přehled tvých odpovědí",
+    "answer": "Odpověď",
+    "skipped": "přeskočeno",
+    "partial": "částečně správně ({p} %)",
+    "again": "Zkusit test znovu"
+  },
+  "q": [
+    {
+      "type": "rapid",
+      "d": "vocab",
+      "w": 1,
+      "secs": 16,
+      "need": 7,
+      "q": "Bleskové kolo: je to <b>skutečné anglické slovo</b>? Cíl: alespoň 7 z 8 za 16 sekund.",
+      "items": [
+        {
+          "t": "luminous",
+          "f": 1
+        },
+        {
+          "t": "glimmerous",
+          "f": 0
+        },
+        {
+          "t": "candid",
+          "f": 1
+        },
+        {
+          "t": "plausitive",
+          "f": 0
+        },
+        {
+          "t": "gregarious",
+          "f": 1
+        },
+        {
+          "t": "fendulous",
+          "f": 0
+        },
+        {
+          "t": "meticulous",
+          "f": 1
+        },
+        {
+          "t": "brontile",
+          "f": 0
+        }
+      ],
+      "why": "Skutečné: luminous (zářící), candid (upřímný), gregarious (společenský), meticulous (velmi pečlivý). Glimmerous, plausitive, fendulous a brontile jsou vymyšlená."
+    },
+    {
+      "type": "pick",
+      "d": "relations",
+      "w": 1,
+      "vis": "<div class=\"triad\">BIRD : NEST = BEE : ?</div>",
+      "q": "Doplň analogii.",
+      "opts": [
+        "Med",
+        "Květina",
+        "Úl",
+        "Žihadlo"
+      ],
+      "a": 2,
+      "why": "Hnízdo (nest) je místo, kde žije pták; úl (hive) je místo, kde žije včela."
+    },
+    {
+      "type": "pick",
+      "d": "vocab",
+      "w": 1,
+      "vis": "<div class=\"triad\">CANDID</div>",
+      "q": "Které slovo je významem nejblíž?",
+      "opts": [
+        "Upřímný",
+        "Opatrný",
+        "Sladký",
+        "Skrytý"
+      ],
+      "a": 0,
+      "why": "Candid znamená otevřený a upřímný – říkáš, co si opravdu myslíš: upřímný."
+    },
+    {
+      "type": "hot",
+      "d": "precision",
+      "w": 1,
+      "q": "Klepi na slovo, které je použito <b>špatně</b>.",
+      "vis": "<div class=\"passage big\"><span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"0\">Their</span> <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"1\">going</span> to the museum after <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"2\">lunch</span>, so we'll meet them <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"3\">there</span>.</div>",
+      "hint": "Klepi na slovo",
+      "zones": [
+        "Their",
+        "going",
+        "lunch",
+        "there"
+      ],
+      "a": 0,
+      "why": "Má být \"They're\" (they are = oni jdou). \"Their\" znamená \"patřící jim\". \"There\" na konci je správně."
+    },
+    {
+      "type": "pick",
+      "d": "comprehension",
+      "w": 1,
+      "vis": "<div class=\"passage\">\"Oh, wonderful,\" said Sam, looking at the flat tyre. \"Exactly what I needed today.\"</div>",
+      "q": "Co nejlépe vystihuje Samův tón?",
+      "opts": [
+        "Vděčnost",
+        "Sarkasmus",
+        "Nadšení",
+        "Úleva"
+      ],
+      "a": 1,
+      "why": "Říká opak toho, co myslí: defektní pneumatika zjevně není \"wonderful\" (skvělá)."
+    },
+    {
+      "type": "pick",
+      "d": "comprehension",
+      "w": 1,
+      "vis": "<div class=\"passage\">Lena checked the weather app three times before leaving. She packed an umbrella, took it out again, then put it back in her bag.</div>",
+      "q": "Co si o Lence můžeš odvodit?",
+      "opts": [
+        "Ona miluje deštníky",
+        "Silně pršelo",
+        "Do práce přišla pozdě",
+        "Nebyla si jistá, jestli bude pršet"
+      ],
+      "a": 3,
+      "why": "To, že znovu a znovu kontroluje předpověď a mění mínění ohledně deštníku, ukazuje na nejistotu."
+    },
+    {
+      "type": "pick",
+      "d": "relations",
+      "w": 2,
+      "vis": "<div class=\"triad\">AUTOR : ROMÁN = SKLADATEL : ?</div>",
+      "q": "Doplň analogii.",
+      "opts": [
+        "Orchestr",
+        "Symfonie",
+        "Klavír",
+        "Dirigent"
+      ],
+      "a": 1,
+      "why": "Autor vytváří román; skladatel vytváří symfonii. Orchestr ji hraje, dirigent ji řídí."
+    },
+    {
+      "type": "pick",
+      "d": "vocab",
+      "w": 2,
+      "vis": "<div class=\"triad\">EPHEMERAL</div>",
+      "q": "Které slovo je významem nejbližší?",
+      "opts": [
+        "Nebeský",
+        "Křehký",
+        "Krátkotrvající",
+        "Neviditelný"
+      ],
+      "a": 2,
+      "why": "Ephemeral znamená, že něco trvá jen velmi krátce – jako mýdlová bublina nebo módní trend."
+    },
+    {
+      "type": "hot",
+      "d": "precision",
+      "w": 2,
+      "q": "Klepi na slovo, které je použito <b>nesprávně</b>.",
+      "vis": "<div class=\"passage big\">We need to <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"0\">make sure</span> the new <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"1\">policy</span> doesn't <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"2\">effect</span> our <span class=\"hot\" role=\"button\" tabindex=\"0\" data-z=\"3\">customers</span>.</div>",
+      "hint": "Klepi na slovo",
+      "zones": [
+        "make sure",
+        "policy",
+        "effect",
+        "customers"
+      ],
+      "a": 2,
+      "why": "Sloveso je \"affect\" (ovlivňovat). \"Effect\" je zpravidla podstatné jméno: výsledek změny."
+    },
+    {
+      "type": "pick",
+      "d": "comprehension",
+      "w": 2,
+      "vis": "<div class=\"passage\">Od zavedení bezplatného vstupu v neděli se počet nedělních návštěvníků muzea ztrojnásobil, zatímco počty návštěvníků ve všední dny zůstaly stejné.</div>",
+      "q": "Které tvrzení nejlépe vyplývá z textu?",
+      "opts": [
+        "Bezplatný vstup přilákal víc návštěvníků v neděli",
+        "Muzeum teď vydělává víc peněz",
+        "Návštěvníci ze všedních dnů přešli na neděle",
+        "Lidé obecně preferují víkendy"
+      ],
+      "a": 0,
+      "why": "Počty ve všední dny zůstaly stejné, takže si lidé návštěvu prostě nepřesunuli na jiný den. O výdělku ani o víkendech obecně nemáme žádné informace."
+    },
+    {
+      "type": "pick",
+      "d": "relations",
+      "w": 2,
+      "vis": "<div class=\"triad\">KOTNÍK · ZÁPĚSTÍ · STEHNO · KOLENO</div>",
+      "q": "Které slovo nepatří mezi ostatní?",
+      "opts": [
+        "Kotník",
+        "Zápěstí",
+        "Koleno",
+        "Stehno"
+      ],
+      "a": 3,
+      "why": "Kotník, zápěstí a koleno jsou klouby. Stehno je část nohy, nikoli kloub."
+    },
+    {
+      "type": "pick",
+      "d": "vocab",
+      "w": 2,
+      "vis": "<div class=\"triad\">FRUGAL</div>",
+      "q": "Které slovo má <b>opačný</b> význam?",
+      "opts": [
+        "Chudý",
+        "Hýřivý",
+        "Přísný",
+        "Líný"
+      ],
+      "a": 1,
+      "why": "Frugal znamená, že s penězi hospodaříš opatrně. Opakem je wasteful. Chudoba se týká málo peněz, ne toho, jak s nimi nakládáš."
+    },
+    {
+      "type": "pick",
+      "d": "precision",
+      "w": 2,
+      "vis": "<div class=\"passage\">Navzdory kritikům ______ recenzím byl film u publika obrovským úspěchem.</div>",
+      "q": "Které slovo do mezery nejlépe sedí?",
+      "opts": [
+        "glowing",
+        "lengthy",
+        "scathing",
+        "honest"
+      ],
+      "a": 2,
+      "why": "\"Despite\" signalizuje kontrast s úspěchem, takže recenze musely být negativní: scathing."
+    },
+    {
+      "type": "pick",
+      "d": "comprehension",
+      "w": 2,
+      "vis": "<div class=\"passage\">Ne každý student, který zkoušku složil, se zúčastnil opakovací lekce.</div>",
+      "q": "Které tvrzení musí platit?",
+      "opts": [
+        "Žádný student, který se zúčastnil, nezložil zkoušku",
+        "Někteří studenti, kteří zkoušku složili, se nezúčastnili",
+        "Všichni studenti, kteří se zúčastnili, zkoušku složili",
+        "Většina studentů lekci vynechala"
+      ],
+      "a": 1,
+      "why": "\"Ne každý student, který zkoušku složil, se zúčastnil\" znamená, že alespoň jeden student, který zkoušku složil, se nezúčastnil. Nic víc z toho neplyne."
+    },
+    {
+      "type": "pick",
+      "d": "relations",
+      "w": 3,
+      "vis": "<div class=\"triad\">THERMOMETER : TEMPERATURE = ODOMETER : ?</div>",
+      "q": "Doplň analogii.",
+      "opts": [
+        "Speed",
+        "Distance",
+        "Time",
+        "Pressure"
+      ],
+      "a": 1,
+      "why": "Thermometer měří teplotu; odometer měří ujetou vzdálenost. Speedometer měří rychlost."
+    },
+    {
+      "type": "multi",
+      "d": "vocab",
+      "w": 3,
+      "vis": "<div class=\"triad\">very small</div>",
+      "q": "Vyber <b>všechna</b> slova, která znamenají \"very small\".",
+      "hint": "Vyber všechny správné možnosti",
+      "opts": [
+        "minuscule",
+        "copious",
+        "diminutive",
+        "voluminous",
+        "infinitesimal"
+      ],
+      "a": [
+        0,
+        2,
+        4
+      ],
+      "why": "Minuscule, diminutive i infinitesimal znamenají drobný. Copious znamená hojný a voluminous znamená velmi objemný."
+    },
+    {
+      "type": "pick",
+      "d": "precision",
+      "w": 3,
+      "vis": "<div class=\"passage\">Svědkyně byla ______: její výpověď se pokaždé změnila, takže ji porota shledala ______.</div>",
+      "q": "Která dvojice slov nejlépe sedí?",
+      "opts": [
+        "consistent … convincing",
+        "nervous … moving",
+        "unreliable … doubtful",
+        "honest … credible"
+      ],
+      "a": 2,
+      "why": "Výpověď, která se pořád mění, dělá ze svědka nespolehlivého, takže ji porota zpochybňuje. Jen tato dvojice sedí na obě místa ve větě."
+    },
+    {
+      "type": "pick",
+      "d": "comprehension",
+      "w": 3,
+      "vis": "<div class=\"passage\">Když přišel nový manažer, kancelář se změnila z lodi bez kapitána na loď se třemi kapitány.</div>",
+      "q": "Co autor naznačuje?",
+      "opts": [
+        "Kancelář se konečně zorganizovala",
+        "Nový příchod vedl k zmatku, kdo vlastně velí",
+        "Tým se přestěhoval do větší kanceláře",
+        "Manažer přijal dva asistenty"
+      ],
+      "a": 1,
+      "why": "Dřív nikdo nevedl, potom se do vedení tlačilo moc lidí najednou. Oba obrázky popisují absenci jasného vedení."
+    },
+    {
+      "type": "pick",
+      "d": "relations",
+      "w": 3,
+      "vis": "<div class=\"triad\">Která dvojice nepatří dohromady?</div>",
+      "q": "Každá dvojice je zvíře a slovo pro skupinu těchto zvířat.",
+      "opts": [
+        "Lvi – pride",
+        "Vlci – pack",
+        "Krávy – flock",
+        "Vrany – murder"
+      ],
+      "a": 2,
+      "why": "Skupina krav je „herd“. Slovo „flock“ se používá pro ovce a ptáky. „Murder“ u vran je skutečný (a podivný) výraz."
+    },
+    {
+      "type": "order",
+      "d": "precision",
+      "w": 3,
+      "q": "Klepi na věty v takovém pořadí, aby spolu tvořily <b>logický příběh</b>. Za každou správnou pozici dostaneš body.",
+      "hint": "Klepi v pořadí: 1 = první věta",
+      "opts": [
+        "O několik týdnů později si na bleším trhu všimla malé zamčené krabičky.",
+        "Maya našla na půdě své babičky starý klíč.",
+        "Ke svému překvapení zjistila, že klíč pasuje.",
+        "Nepasoval na žádné dveře v domě."
+      ],
+      "a": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "why": "Nalezen klíč → nepasuje na žádné dveře → objeví se zamčená krabička → klíč ji otevře. Zájmeno „it“ v každé větě odkazuje na předchozí větu."
+    }
+  ],
+  "minutes": 14
+}

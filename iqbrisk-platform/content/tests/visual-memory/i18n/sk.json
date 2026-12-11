@@ -1,0 +1,192 @@
+{
+  "ui": {
+    "tag": "Vizuálna pamäť · 10 minút",
+    "title": "Aká dobrá je tvoja <em>vizuálna pamäť</em>?",
+    "desc": "Animované scény, blikajúce vzory, pohybujúce sa objekty a skryté zmeny. Šesť krátkych výziev ukáže, koľko si tvoje oči naozaj zapamätajú a ktorý typ vizuálnej pamäti je tvoj najsilnejší.",
+    "parts": "časti",
+    "minutes": "minúty",
+    "skills": "zručnosti",
+    "start": "Spustiť test",
+    "go": "Štart",
+    "partOf": "Časť {n} z {t}",
+    "rules": [
+      "Každá časť začína krátkou ukážkou toho, čo máš robiť.",
+      "Sleduj pozorne: väčšina vecí sa ukáže len raz.",
+      "S každým úspechom sú vzory dlhšie.",
+      "Keď opustíš aplikáciu, všetko sa pozastaví."
+    ],
+    "disclaimer": "Tvoje výsledky sú tréningová miera založená na klasických pamäťových úlohách, ako sú Corsiho bloky, vybavovanie si vzorov, odhaľovanie zmien a sledovanie objektov. Nejde o klinické ani štandardizované hodnotenie.",
+    "sec": {
+      "corsi": {
+        "name": "Sekvenčná pamäť",
+        "title": "Zopakuj sekvenciu",
+        "instr": "Kocky sa rozsvietia jedna po druhej. Potom ich klepni v rovnakom poradí. Každý úspech pridá jednu kocku navyše."
+      },
+      "scene1": {
+        "name": "Pamäť na scény",
+        "title": "Deň v parku",
+        "instr": "Pozri si krátku animovanú scénu trvajúcu zhruba 10 sekúnd. Potom odpovedz na otázky o tom, čo si videl.",
+        "qKite": "Akú farbu mal drak?",
+        "qBirds": "Koľko vtákov preletelo oblohou?",
+        "qBike": "Ktorým smerom išiel cyklista?",
+        "qDog": "Za čím bežal pes?",
+        "things": [
+          {
+            "k": "ball",
+            "name": "Lopta"
+          },
+          {
+            "k": "frisbee",
+            "name": "Frisbee"
+          },
+          {
+            "k": "stick",
+            "name": "Palica"
+          },
+          {
+            "k": "bone",
+            "name": "Kost"
+          }
+        ]
+      },
+      "matrix": {
+        "name": "Pamäť na vzory",
+        "title": "Zapamätaj si vzor",
+        "instr": "Niektoré dlaždice sa na chvíľu otočia. Zapamätaj si, kde boli, a potom klepni na tie isté dlaždice. Vzor rastie s každým krokom."
+      },
+      "change": {
+        "name": "Odhaľovanie zmien",
+        "title": "Čo sa zmenilo?",
+        "instr": "Pozri sa na poličky. Po rýchlom záblesku bude niečo iné: nová farba, chýbajúci predmet alebo niečo nové. Klepni tam, kde nastala zmena.",
+        "miss": {
+          "color": "Zmeškané: predmet tu zmenil farbu.",
+          "gone": "Zmeškané: predmet odtiaľto zmizol.",
+          "new": "Zmeškané: objavil sa tu nový predmet."
+        }
+      },
+      "mot": {
+        "name": "Sledovanie pohybu",
+        "title": "Sleduj lopty",
+        "instr": "Niekoľko lôpt sa rozsvieti. Potom budú všetky vyzerať rovnako a rozbehnú sa. Nespúšťaj ich z očí a nájdi ich, keď sa zastavia."
+      },
+      "scene2": {
+        "name": "Pamäť na scény",
+        "title": "Daždivý večer",
+        "instr": "Ešte jedna animovaná scéna, tentokrát v nočnom meste. Zapamätaj si, koľko zvládneš.",
+        "qTram": "Aké číslo mala električka?",
+        "qWin": "Koľko okien sa rozsvietilo?",
+        "qUmb": "Akú farbu mal dáždnik?",
+        "qClock": "Koľko ukazovali hodiny na ulici?"
+      }
+    },
+    "watch": "Sleduj",
+    "yourTurn": "Si na rade",
+    "level": "Dĺžka {n}",
+    "correct": "Správne!",
+    "wrong": "Skoro",
+    "cells": "{n} dlaždíc",
+    "tapCells": "Ťukni na {n} dlaždíc",
+    "gotOf": "{n} z {t} správne",
+    "remember": "Zapamätaj si",
+    "tapChanged": "Ťukni na to, čo sa zmenilo",
+    "trackThese": "Zapamätaj si týchto {n}",
+    "follow": "Sleduj ich",
+    "findThese": "Nájdi {n} loptičiek",
+    "sceneHint": "Otázky prídu až po scéne",
+    "colors": [
+      {
+        "k": "red",
+        "hex": "#E5484D",
+        "name": "Červená"
+      },
+      {
+        "k": "blue",
+        "hex": "#3E63DD",
+        "name": "Modrá"
+      },
+      {
+        "k": "yellow",
+        "hex": "#F2C230",
+        "name": "Žltá"
+      },
+      {
+        "k": "green",
+        "hex": "#17A85A",
+        "name": "Zelená"
+      }
+    ],
+    "left": "← Vľavo",
+    "right": "Vpravo →",
+    "levels": [
+      [
+        92,
+        "Ako fotoaparát"
+      ],
+      [
+        80,
+        "Výnimočná"
+      ],
+      [
+        62,
+        "Silná"
+      ],
+      [
+        42,
+        "Typická"
+      ],
+      [
+        0,
+        "Rozvíja sa"
+      ]
+    ],
+    "types": {
+      "master": [
+        "Fotografická myseľ",
+        "Vzory, scény, sekvencie a pohybujúce sa objekty: tvoja vizuálna pamäť si zapamätá takmer všetko."
+      ],
+      "low": [
+        "Pozorovateľ celku",
+        "Všímáš si skôr celok než detaily. Krátke každodenné pamäťové hry rýchlo naostria tvoju vizuálnu pamäť."
+      ],
+      "sequence": [
+        "Majster sekvencií",
+        "Pamätáš si poradie vecí: kroky, trasy a sekvencie ti zostanú v hlave."
+      ],
+      "pattern": [
+        "Strážca vzorov",
+        "Ľahko si v hlave udržíš rozloženie a vzory, ako keby fotku toho, kde čo bolo."
+      ],
+      "detail": [
+        "Lovec detailov",
+        "Všímáš si a pamätáš si detaily, ktoré iným uniknú: farby, čísla a malé zmeny."
+      ],
+      "tracking": [
+        "Sledovač pohybu",
+        "Dobre sleduješ pohybujúce sa veci a udržíš si prehľad o viacerých objektoch naraz."
+      ]
+    },
+    "yourType": "Tvoj typ vizuálnej pamäti",
+    "profile": "Tvoj profil",
+    "domains": {
+      "sequence": "Sekvenčná pamäť",
+      "pattern": "Pamäť na vzory",
+      "detail": "Detaily a zmeny",
+      "tracking": "Sledovanie pohybu"
+    },
+    "numbers": "Tvoje čísla",
+    "stCorsi": "Najdlhšia zopakovaná sekvencia",
+    "stMatrix": "Najväčší zapamätaný vzor",
+    "stScenes": "Správne odpovede o scéne",
+    "stChange": "Odhalené zmeny",
+    "stMot": "Správne sledované loptičky",
+    "blind": "Tvoja slepá škvrna",
+    "tips": {
+      "sequence": "keď si potrebuješ zapamätať poradie, povedz si ho v rytme alebo z neho sprav krátky príbeh.",
+      "pattern": "združ dlaždice do tvarov, napríklad do čiary, rohu alebo písmena, namiesto toho, aby si si ich pamätal po jednej.",
+      "detail": "prehľadávaj scénu cielene: najprv farby, potom čísla, potom všetko, čo sa hýbe. Keď detaily pomenuješ, lepšie si ich zapamätáš.",
+      "tracking": "upri pohľad na stred medzi cieľmi a sleduj skupinu ako jeden tvar."
+    },
+    "again": "Sprav test znova"
+  },
+  "minutes": 10
+}

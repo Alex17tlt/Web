@@ -1,0 +1,158 @@
+{
+  "ui": {
+    "tag": "Odaklanma ve konsantrasyon · 8 dakika",
+    "title": "<em>Odaklanma</em> becerin ne kadar güçlü?",
+    "desc": "Hızlı tepkiler, sabrını zorlayan bir saat, dikkat dağıtıcı açılır pencereler ve hareketli şekiller akışı. Beş animasyonlu görev, dikkati ne kadar iyi koruduğunu ve neyin dikkatini dağıttığını gösterir.",
+    "parts": "bölüm",
+    "minutes": "dakika",
+    "skills": "beceri",
+    "start": "Teste başla",
+    "go": "Başla",
+    "partOf": "{t} bölümden {n}. bölüm",
+    "confirm": "Onayla",
+    "rules": [
+      "Sessiz bir an bul: her bölüm tam dikkatini gerektirir.",
+      "Her bölüm, ne yapman gerektiğini gösteren kısa bir demo ile başlar.",
+      "Bazı bölümler hızlıdır. Olabildiğince hızlı ve doğru tepki ver.",
+      "Uygulamadan çıkarsan her şey duraklatılır ve o süre hesaba katılmaz."
+    ],
+    "disclaimer": "Sonuçların; go/no-go, dikkat saati, flanker görevi, görsel arama ve dikkat dağıtıcı altında sayma gibi klasik dikkat görevlerine dayalı bir eğitim ölçümüdür. Klinik veya tanısal bir değerlendirme değildir.",
+    "sec": {
+      "gonogo": {
+        "name": "Dürtü kontrolü",
+        "title": "Dokun, ama kırmızıya değil",
+        "chip": "Kırmızı hariç tüm balonlara dokun",
+        "hint": "Kutunun içinde herhangi bir yere dokun",
+        "instr": "Balonlar hızla belirecek. Her balona dokun, ancak kırmızı olan belirdiğinde dur. Hem hız hem de öz kontrol önemlidir."
+      },
+      "clock": {
+        "name": "Dikkatlilik",
+        "title": "Noktayı izle",
+        "chip": "Çift zıplamaları yakala",
+        "btn": "Çift zıplama!",
+        "instr": "Bir nokta daire etrafında her seferinde bir adım hareket eder. Bazen bir kerede iki adım zıplar. Çift zıplama gördüğünde düğmeye bas. Yaklaşık bir dakika sürer."
+      },
+      "flanker": {
+        "name": "Dikkat dağıtıcıya direnç",
+        "title": "Orta oku takip et",
+        "chip": "Sadece orta ok",
+        "instr": "Bir ok sırası belirir. Sadece orta okun yönüne dokun. Çevresindeki okları ve dikkatini dağıtmaya çalışan açılır pencereleri görmezden gel."
+      },
+      "search": {
+        "name": "Arama hızı",
+        "title": "Farklı halkayı bul",
+        "chip": "Farklı olanı bul",
+        "instr": "Birçok halka aynı yöne açılır. Biri farklı dönmüştür. Onu bul ve olabildiğince hızlı dokun. Ekran her seferinde daha da kalabalıklaşır."
+      },
+      "stream": {
+        "name": "Sürekli sayma",
+        "title": "Yeşil elmasları say",
+        "chip": "Yeşil elmasları say",
+        "q": "Kaç tane yeşil elmas gördün?",
+        "instr": "Şekiller 20 saniye boyunca düşecek. Sadece yeşil elmasları say. Yeşil daireler ve diğer elmaslar sayılmaz."
+      }
+    },
+    "tapHere": "Dokunma alanı",
+    "ms": " ms",
+    "done": "Bitti!",
+    "left": "Sol",
+    "right": "Sağ",
+    "sec_s": " sn",
+    "foundIn": "{s} sn içinde bulundu",
+    "timeUp": "Süre doldu",
+    "wrong": "O değil",
+    "notes": [
+      "Yeni mesaj",
+      "Hatırlatıcı",
+      "İndirim bugün bitiyor!",
+      "Mia bir fotoğraf gönderdi"
+    ],
+    "noteTxt": [
+      "Selam, daha sonra müsait misin?",
+      "5 dakika içinde toplantı var",
+      "Fırsatı görmek için dokun",
+      "👀 Bunu mutlaka görmelisin"
+    ],
+    "levels": [
+      [
+        88,
+        "Lazer keskinliğinde"
+      ],
+      [
+        72,
+        "Güçlü"
+      ],
+      [
+        55,
+        "Dengeli"
+      ],
+      [
+        38,
+        "Dalgın"
+      ],
+      [
+        0,
+        "Dağınık"
+      ]
+    ],
+    "types": {
+      "master": [
+        "Lazer Odak",
+        "Hızlı, isabetli ve dikkatin kolay dağılmıyor. Dikkatinizi uzun süre koruyabiliyor ve tam gerektiğinde devreye sokabiliyorsun."
+      ],
+      "low": [
+        "Özgür Zihin",
+        "Dikkatin bir şeyden diğerine hızla kayıyor. Bu yaratıcılığa yardımcı olur ancak odaklanmış çalışma için onu koruyacak birkaç basit alışkanlığa ihtiyacın var."
+      ],
+      "control": [
+        "Dengeli Kontrol",
+        "Öz kontrolün en büyük gücün: zaman baskısı altında bile düşünmeden nadiren tepki veriyorsun."
+      ],
+      "vigilance": [
+        "Gözcü",
+        "Uzun süre tetikte kalabiliyor ve başkalarının gözden kaçırdığı nadir sinyalleri fark ediyorsun."
+      ],
+      "distraction": [
+        "Gürültü Engelleyici",
+        "Açılır pencereler ve karmaşa seni neredeyse hiç etkilemiyor. Önemli olana kilitlenip gerisini görmezden geliyorsun."
+      ],
+      "speed": [
+        "Hızlı Tarayıcı",
+        "Aradığını hızla buluyor ve karmaşık bir ekranda bile çabuk tepki veriyorsun."
+      ]
+    },
+    "yourType": "Odak türün",
+    "profile": "Profilin",
+    "domains": {
+      "control": "Dürtü kontrolü",
+      "vigilance": "Sürekli dikkat",
+      "distraction": "Dikkat dağınıklığı",
+      "speed": "Hız ve tarama"
+    },
+    "curveH": "Zaman içindeki odağın",
+    "curveL": [
+      "İlk yarı",
+      "İkinci yarı"
+    ],
+    "curveDrop": "Dikkat seviyen dikkat görevinin ikinci yarısında düştü. Her 25 ila 45 dakikada bir kısa molalar vermek, performansını korumana yardımcı olabilir.",
+    "curveRise": "Görev ilerledikçe keskinleşin: tam odaklanmaya ulaşmak için kısa bir ısınmaya ihtiyacın var.",
+    "curveFlat": "Dikkatin baştan sona sabit kaldı.",
+    "numbers": "Rakamların",
+    "stRT": "Ortalama tepki süresi",
+    "stFalse": "Kırmızı balonlara dokunma",
+    "stMissed": "Kaçırılan balonlar",
+    "stClock": "Yakalanan çift zıplamalar",
+    "stCost": "Dikkat dağıtıcılarla yavaşlama",
+    "stSearch": "Ortalama arama süresi",
+    "stCount": "Senin sayın / gerçek sayı",
+    "blind": "Kör noktan",
+    "tips": {
+      "control": "Tepki verme dürtüsü hissettiğinde yarım saniye bekle. Yanlış bir hamle yapıyorsan hızın bir önemi yoktur.",
+      "vigilance": "Uzun ve monoton görevler için kısa molalar ver, yarım saatte bir duruşunu veya görevini değiştir.",
+      "distraction": "Odaklanmış çalışma sırasında bildirimleri kapat ve sadece tek bir pencere açık tut. Her bildirim sana bir saniyeden fazlaya mal olur.",
+      "speed": "Rastgele bakmak yerine satır satır sabit bir düzenle tara. Bu, aramayı daha hızlı ve güvenilir kılar."
+    },
+    "again": "Testi tekrar çöz"
+  },
+  "minutes": 8
+}

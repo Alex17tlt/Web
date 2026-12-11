@@ -1,0 +1,192 @@
+{
+  "ui": {
+    "tag": "Vizualioji atmintis · 10 minučių",
+    "title": "Kokia gera tavo <em>vizualioji atmintis</em>?",
+    "desc": "Animuotos scenos, mirksintys raštai, judantys objektai ir paslėpti pokyčiai. Šešios trumpos užduotys parodys, kiek tavo akys iš tiesų prisimena ir kuri vizualiosios atminties rūšis tau stipriausia.",
+    "parts": "dalys",
+    "minutes": "minučių",
+    "skills": "įgūdžiai",
+    "start": "Pradėti testą",
+    "go": "Pradėti",
+    "partOf": "Dalis {n} iš {t}",
+    "rules": [
+      "Kiekviena dalis prasideda trumpu demo, kuriame parodyta, ką daryti.",
+      "Žiūrėk atidžiai: dauguma dalykų parodomi tik kartą.",
+      "Kai sekasi, raštai tampa ilgesni.",
+      "Palikus programėlę, viskas pristabdoma."
+    ],
+    "disclaimer": "Tavo rezultatai – tai treniruočių rodiklis, pagrįstas klasikinėmis atminties užduotimis, tokiomis kaip Korsio kubeliai, raštų atkūrimas, pokyčių aptikimas ir objektų sekimas. Tai ne klinikinis ar standartizuotas vertinimas.",
+    "sec": {
+      "corsi": {
+        "name": "Sekos atmintis",
+        "title": "Pakartok seką",
+        "instr": "Kubeliai žibs po vieną. Tada paliesk juos ta pačia tvarka. Už kiekvieną sėkmę pridedamas dar vienas kubelis."
+      },
+      "scene1": {
+        "name": "Scenos atmintis",
+        "title": "Diena parke",
+        "instr": "Išžiūrėk trumpą animuotą sceną apie 10 sekundžių. Tada atsakyk į klausimus apie tai, ką matei.",
+        "qKite": "Kokios spalvos buvo aitvaras?",
+        "qBirds": "Kiek paukščių praskrido per dangų?",
+        "qBike": "Kuria kryptimi važiavo dviratininkas?",
+        "qDog": "Ką vytė šuo?",
+        "things": [
+          {
+            "k": "ball",
+            "name": "Kamuolį"
+          },
+          {
+            "k": "frisbee",
+            "name": "Frisbį"
+          },
+          {
+            "k": "stick",
+            "name": "Lazdą"
+          },
+          {
+            "k": "bone",
+            "name": "Kaulą"
+          }
+        ]
+      },
+      "matrix": {
+        "name": "Raštų atmintis",
+        "title": "Įsimink raštą",
+        "instr": "Keli kvadratėliai trumpam apsivers. Įsimink, kur jie buvo, o tada paliesk tuos pačius kvadratėlius. Su kiekvienu etapu raštas didėja."
+      },
+      "change": {
+        "name": "Pokyčių aptikimas",
+        "title": "Kas pasikeitė?",
+        "instr": "Pažvelk į lentynas. Po trumpo blyksnio vienas daiktas bus kitoks: nauja spalva, dingęs daiktas ar naujas daiktas. Paliesk vietą, kur pasikeitė.",
+        "miss": {
+          "color": "Nepastebėjai: čia daiktas pakeitė spalvą.",
+          "gone": "Nepastebėjai: čia daiktas dingo.",
+          "new": "Nepastebėjai: čia atsirado naujas daiktas."
+        }
+      },
+      "mot": {
+        "name": "Judesio sekimas",
+        "title": "Sek kamuolius",
+        "instr": "Keli kamuoliai žibs. Tada visi atrodys vienodai ir pradės judėti. Selek juos akimis ir surask, kai jie sustos."
+      },
+      "scene2": {
+        "name": "Scenos atmintis",
+        "title": "Lietingas vakaras",
+        "instr": "Dar viena animuota scena, šįkart naktį mieste. Įsimink kuo daugiau.",
+        "qTram": "Koks numeris buvo ant tramvajaus?",
+        "qWin": "Kiek langų užsidegė?",
+        "qUmb": "Kokios spalvos buvo skėtis?",
+        "qClock": "Kiek valandų rodė gatvės laikrodis?"
+      }
+    },
+    "watch": "Žiūrėti",
+    "yourTurn": "Tavo eilė",
+    "level": "Ilgis {n}",
+    "correct": "Teisingai!",
+    "wrong": "Ne visai",
+    "cells": "{n} plytelės",
+    "tapCells": "Paliesk {n} plyteles",
+    "gotOf": "{n} iš {t} teisingai",
+    "remember": "Įsimink",
+    "tapChanged": "Paliesk, kas pasikeitė",
+    "trackThese": "Įsimink šiuos {n}",
+    "follow": "Sek juos",
+    "findThese": "Rask {n} kamuoliukus",
+    "sceneHint": "Klausimai bus po scenos",
+    "colors": [
+      {
+        "k": "red",
+        "hex": "#E5484D",
+        "name": "Raudona"
+      },
+      {
+        "k": "blue",
+        "hex": "#3E63DD",
+        "name": "Mėlyna"
+      },
+      {
+        "k": "yellow",
+        "hex": "#F2C230",
+        "name": "Geltona"
+      },
+      {
+        "k": "green",
+        "hex": "#17A85A",
+        "name": "Žalia"
+      }
+    ],
+    "left": "← Kairė",
+    "right": "Dešinė →",
+    "levels": [
+      [
+        92,
+        "Kaip kamera"
+      ],
+      [
+        80,
+        "Išskirtinė"
+      ],
+      [
+        62,
+        "Stipri"
+      ],
+      [
+        42,
+        "Įprasta"
+      ],
+      [
+        0,
+        "Vystosi"
+      ]
+    ],
+    "types": {
+      "master": [
+        "Fotografinė atmintis",
+        "Raštai, scenos, sekos ir judantys objektai: tavo vaizdinė atmintis išlaiko beveik viską."
+      ],
+      "low": [
+        "Visumos stebėtojas",
+        "Tu matai visumą, o ne detales. Trumpi kasdieniai atminties žaidimai greitai pagailins tavo vaizdinę atmintį."
+      ],
+      "sequence": [
+        "Sekų meistras",
+        "Tu prisimeni daiktų tvarką: žingsniai, maršrutai ir sekos lieka su tavimi."
+      ],
+      "pattern": [
+        "Raštų saugotojas",
+        "Tu lengvai laikai galvoje išdėstymą ir raštus – tarsi nuotrauką, kurioje matyti, kur kas buvo."
+      ],
+      "detail": [
+        "Detalių gaudytojas",
+        "Tu pastebi ir prisimeni detales, kurių kiti nepastebi: spalvas, skaičius ir smulkius pokyčius."
+      ],
+      "tracking": [
+        "Judesių sekėjas",
+        "Tu gerai seki judančius daiktus ir vienu metu stebi kelis objektus."
+      ]
+    },
+    "yourType": "Tavo vaizdinės atminties tipas",
+    "profile": "Tavo profilis",
+    "domains": {
+      "sequence": "Sekų atmintis",
+      "pattern": "Raštų atmintis",
+      "detail": "Detalės ir pokyčiai",
+      "tracking": "Judesių sekimas"
+    },
+    "numbers": "Tavo skaičiai",
+    "stCorsi": "Ilgiausia pakartota seka",
+    "stMatrix": "Didžiausias įsimintas raštas",
+    "stScenes": "Teisingi atsakymai apie sceną",
+    "stChange": "Pastebėti pokyčiai",
+    "stMot": "Teisingai atsekti kamuoliai",
+    "blind": "Tavo aklasis taškas",
+    "tips": {
+      "sequence": "kai reikia įsiminti seką, pasakyk ją ritmu arba paversk trumpa istorija.",
+      "pattern": "grupuok plyteles į formas, pavyzdžiui, liniją, kampą arba raidę, o ne įsimink jas pavieniui.",
+      "detail": "valingai apžiūrėk sceną: pirmiausia spalvas, paskui skaičius, paskui tai, kas juda. Detalių įvardijimas padeda joms įsitaisyti atmintyje.",
+      "tracking": "laikyk žvilgsnį centre tarp taikinių ir sekė grupę kaip vieną figūrą."
+    },
+    "again": "Išbandyk testą dar kartą"
+  },
+  "minutes": 10
+}

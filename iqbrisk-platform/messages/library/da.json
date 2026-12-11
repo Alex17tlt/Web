@@ -53,6 +53,10 @@
     "sharpMind": {
       "name": "Fundament for et skarpt sind",
       "description": "Seks lektioner med praktisk hukommelses-, logik- og fokustræning, med en øvelse i hver lektion."
+    },
+    "independentMind": {
+      "name": "Selvstændigt sind",
+      "description": "Femten lektioner om gruppepres, autoritet og roller. Se hvordan du agerer, og få din profil for uafhængighed."
     }
   },
   "tests": {
@@ -75,6 +79,22 @@
     "memoryCapacity": {
       "name": "Arbejdshukommelses-kapacitet",
       "description": "Tretten progressive opgaver om aktiv sekvensgenkaldelse og mental manipulation."
+    },
+    "verbalIntelligence": {
+      "name": "Test af verbal intelligens",
+      "description": "Tyve opgaver med ordforråd, analogier, drilske sætninger og korte tekster. En profil af din stærkeste verbale evne."
+    },
+    "visualMemory": {
+      "name": "Test af visuel hukommelse",
+      "description": "Seks udfordringer med scener, blinkende mønstre, objekter i bevægelse og skjulte ændringer."
+    },
+    "focusConcentration": {
+      "name": "Test af fokus og koncentration",
+      "description": "Fem udfordringer med reaktion, tålmodighed, distraktion og optælling, mens figurerne bevæger sig."
+    },
+    "emotionalIntelligence": {
+      "name": "Test af følelsesmæssig intelligens",
+      "description": "Fem udfordringer med flygtige ansigter, ægte og høflige smil, tonefald og hverdagssituationer."
     }
   },
   "legal": {

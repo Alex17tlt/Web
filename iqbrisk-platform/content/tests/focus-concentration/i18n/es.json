@@ -1,0 +1,158 @@
+{
+  "ui": {
+    "tag": "Enfoque y concentración · 8 minutos",
+    "title": "¿Qué tan fuerte es tu <em>enfoque</em>?",
+    "desc": "Reacciones rápidas, un reloj que pone a prueba tu paciencia, ventanas emergentes que distraen y un flujo de formas en movimiento. Cinco desafíos animados muestran qué tan bien mantienes la atención y qué es lo que la interrumpe.",
+    "parts": "partes",
+    "minutes": "minutos",
+    "skills": "habilidades",
+    "start": "Comenzar la prueba",
+    "go": "Comenzar",
+    "partOf": "Parte {n} de {t}",
+    "confirm": "Confirmar",
+    "rules": [
+      "Busca un momento de tranquilidad: cada parte requiere toda tu atención.",
+      "Cada parte comienza con una breve demostración de lo que debes hacer.",
+      "Algunas partes son rápidas. Reacciona con la mayor rapidez y precisión posible.",
+      "Todo se pausa si sales de la aplicación, y ese tiempo no se contabiliza."
+    ],
+    "disclaimer": "Tus resultados son una medida de entrenamiento basada en tareas de atención clásicas como go/no-go, el reloj de vigilancia, la tarea de flancos, la búsqueda visual y el conteo bajo distracción. No son una evaluación clínica o diagnóstica.",
+    "sec": {
+      "gonogo": {
+        "name": "Control de impulsos",
+        "title": "Toca, pero no el rojo",
+        "chip": "Toca todas las burbujas excepto las rojas",
+        "hint": "Toca cualquier parte del recuadro",
+        "instr": "Las burbujas aparecerán rápidamente. Toca cada burbuja, pero detente cuando aparezca una roja. Tanto la velocidad como el autocontrol cuentan."
+      },
+      "clock": {
+        "name": "Vigilancia",
+        "title": "Observa el punto",
+        "chip": "Atrapa los saltos dobles",
+        "btn": "¡Salto doble!",
+        "instr": "Un punto se mueve alrededor del círculo paso a paso. A veces salta dos pasos a la vez. Toca el botón cada vez que veas un salto doble. Toma alrededor de un minuto."
+      },
+      "flanker": {
+        "name": "Resistencia a la distracción",
+        "title": "Sigue la flecha central",
+        "chip": "Solo la flecha central",
+        "instr": "Aparece una fila de flechas. Toca solo la dirección de la flecha central. Ignora las flechas que la rodean e ignora cualquier ventana emergente que intente captar tu atención."
+      },
+      "search": {
+        "name": "Velocidad de búsqueda",
+        "title": "Encuentra el anillo diferente",
+        "chip": "Encuentra el diferente",
+        "instr": "Muchos anillos se abren de la misma manera. Uno está girado de forma distinta. Encuéntralo y tócalo tan rápido como puedas. La pantalla se llena más cada vez."
+      },
+      "stream": {
+        "name": "Conteo sostenido",
+        "title": "Cuenta los diamantes verdes",
+        "chip": "Cuenta los diamantes verdes",
+        "q": "¿Cuántos diamantes verdes viste?",
+        "instr": "Las formas caerán durante 20 segundos. Cuenta solo los diamantes verdes. Los círculos verdes y otros diamantes no cuentan."
+      }
+    },
+    "tapHere": "Área de toque",
+    "ms": " ms",
+    "done": "¡Listo!",
+    "left": "Izquierda",
+    "right": "Derecha",
+    "sec_s": " s",
+    "foundIn": "Encontrado en {s} s",
+    "timeUp": "Se acabó el tiempo",
+    "wrong": "Esa no es",
+    "notes": [
+      "Nuevo mensaje",
+      "Recordatorio",
+      "¡La oferta termina hoy!",
+      "Mia envió una foto"
+    ],
+    "noteTxt": [
+      "Hola, ¿estás libre más tarde?",
+      "Reunión en 5 minutos",
+      "Toca para ver la oferta",
+      "👀 Tienes que ver esto"
+    ],
+    "levels": [
+      [
+        88,
+        "Precisión láser"
+      ],
+      [
+        72,
+        "Fuerte"
+      ],
+      [
+        55,
+        "Constante"
+      ],
+      [
+        38,
+        "Errante"
+      ],
+      [
+        0,
+        "Disperso"
+      ]
+    ],
+    "types": {
+      "master": [
+        "Enfoque láser",
+        "Rápido, preciso y difícil de distraer. Mantienes la atención durante largos periodos y la activas justo cuando la necesitas."
+      ],
+      "low": [
+        "Mente libre",
+        "Tu atención salta rápidamente de una cosa a otra. Eso ayuda a la creatividad, pero el trabajo concentrado requiere algunos hábitos sencillos para protegerlo."
+      ],
+      "control": [
+        "Pulso firme",
+        "Tu autocontrol es tu fortaleza: rara vez reaccionas antes de pensar, incluso bajo presión de tiempo."
+      ],
+      "vigilance": [
+        "Vigilante",
+        "Te mantienes alerta durante largos periodos y notas señales poco comunes que otros pasan por alto."
+      ],
+      "distraction": [
+        "Bloqueador de ruido",
+        "Las ventanas emergentes y el desorden apenas te afectan. Te centras en lo que importa e ignoras el resto."
+      ],
+      "speed": [
+        "Escáner rápido",
+        "Encuentras lo que buscas rápidamente y reaccionas al instante, incluso en una pantalla llena de elementos."
+      ]
+    },
+    "yourType": "Tu tipo de enfoque",
+    "profile": "Tu perfil",
+    "domains": {
+      "control": "Autocontrol",
+      "vigilance": "Atención sostenida",
+      "distraction": "Resistencia a distracciones",
+      "speed": "Velocidad y búsqueda"
+    },
+    "curveH": "Tu enfoque a lo largo del tiempo",
+    "curveL": [
+      "Primera mitad",
+      "Segunda mitad"
+    ],
+    "curveDrop": "Tu atención disminuyó en la segunda mitad de la tarea de vigilancia. Hacer pausas breves cada 25 a 45 minutos puede ayudarte a mantenerla.",
+    "curveRise": "Te volviste más preciso a medida que avanzaba la tarea: necesitas un breve calentamiento para alcanzar tu enfoque máximo.",
+    "curveFlat": "Tu atención se mantuvo constante de principio a fin.",
+    "numbers": "Tus números",
+    "stRT": "Tiempo de reacción medio",
+    "stFalse": "Toques en burbujas rojas",
+    "stMissed": "Burbujas perdidas",
+    "stClock": "Saltos dobles capturados",
+    "stCost": "Ralentización por distracciones",
+    "stSearch": "Tiempo medio de búsqueda",
+    "stCount": "Tu recuento / recuento real",
+    "blind": "Tu punto ciego",
+    "tips": {
+      "control": "Cuando sientas el impulso de reaccionar, haz una pausa de medio segundo. La velocidad no sirve de nada si la acción es incorrecta.",
+      "vigilance": "Para tareas largas y monótonas, pon un temporizador para hacer descansos cortos y cambia de postura o de tarea cada media hora.",
+      "distraction": "Desactiva las notificaciones durante el trabajo concentrado y mantén abierta una sola ventana. Cada aviso te cuesta más de un segundo.",
+      "speed": "Escanea siguiendo un patrón fijo, fila por fila, en lugar de mirar alrededor al azar. Hace que la búsqueda sea más rápida y fiable."
+    },
+    "again": "Repetir el test"
+  },
+  "minutes": 8
+}

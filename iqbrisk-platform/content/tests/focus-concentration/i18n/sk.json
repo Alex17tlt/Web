@@ -1,0 +1,158 @@
+{
+  "ui": {
+    "tag": "Sústredenie a koncentrácia · 8 minút",
+    "title": "Aké silné je tvoje <em>sústredenie</em>?",
+    "desc": "Rýchle reakcie, hodiny, ktoré skúšajú tvoju trpezlivosť, vyrušujúce vyskakovacie okná a prúd pohybujúcich sa tvarov. Päť animovaných výziev ti ukáže, ako dobre udržíš pozornosť – a čo ju rozbíja.",
+    "parts": "častí",
+    "minutes": "minút",
+    "skills": "schopností",
+    "start": "Spustiť test",
+    "go": "Štart",
+    "partOf": "Časť {n} z {t}",
+    "confirm": "Potvrdiť",
+    "rules": [
+      "Nájdi si tichú chvíľu: každá časť vyžaduje tvoju plnú pozornosť.",
+      "Každá časť začína krátkou ukážkou, čo máš robiť.",
+      "Niektoré časti sú rýchle. Reaguj čo najrýchlejšie a najpresnejšie.",
+      "Ak opustíš aplikáciu, všetko sa pozastaví a táto chvíľa sa nezapočítava."
+    ],
+    "disclaimer": "Tvoje výsledky sú tréningovým ukazovateľom založeným na klasických úlohách na pozornosť, ako sú go/no-go, hodinky bdelosti, flankerova úloha, vizuálne vyhľadávanie a počítanie pri vyrušovaní. Nejde o klinické ani diagnostické hodnotenie.",
+    "sec": {
+      "gonogo": {
+        "name": "Kontrola impulzov",
+        "title": "Ťukaj, ale nie na červenú",
+        "chip": "Ťukaj na všetky bubliny okrem červených",
+        "hint": "Ťukni kdekoľvek v rámčeku",
+        "instr": "Bubliny sa budú rýchlo objavovať. Ťukaj na každú bublinu, ale vydrž, keď sa objaví červená. Rýchlosť aj sebakontrola sa počítajú."
+      },
+      "clock": {
+        "name": "Bdelosť",
+        "title": "Sleduj bodku",
+        "chip": "Chyť dvojité skoky",
+        "btn": "Dvojitý skok!",
+        "instr": "Bodka sa posúva po kruhu krok za krokom. Niekedy preskočí dva kroky naraz. Ťukni na tlačidlo vždy, keď uvidíš dvojitý skok. Trvá to približne minútu."
+      },
+      "flanker": {
+        "name": "Odolnosť voči vyrušovaniu",
+        "title": "Sleduj prostrednú šípku",
+        "chip": "Len prostredná šípka",
+        "instr": "Zobrazí sa rad šípok. Ťukni len na smer prostrednej šípky. Ignoruj šípky okolo nej a ignoruj aj vyskakovacie okná, ktoré sa snažia pritiahnuť tvoju pozornosť."
+      },
+      "search": {
+        "name": "Rýchlosť hľadania",
+        "title": "Nájdi odlišný krúžok",
+        "chip": "Nájdi odlišný",
+        "instr": "Veľa krúžkov sa otvára rovnakým smerom. Jeden je otočený inak. Nájdi ho a čo najrýchlejšie naň ťukni. S každým pokusom je obrazovka plnšia."
+      },
+      "stream": {
+        "name": "Trvalé počítanie",
+        "title": "Spočítaj zelené diamanty",
+        "chip": "Počítaj zelené diamanty",
+        "q": "Koľko zelených diamantov si videl?",
+        "instr": "Tvary budú padať 20 sekúnd. Počítaj iba zelené diamanty. Zelené krúžky a ostatné diamanty sa nepočítajú."
+      }
+    },
+    "tapHere": "Oblasť ťuknutia",
+    "ms": " ms",
+    "done": "Hotovo!",
+    "left": "Vľavo",
+    "right": "Vpravo",
+    "sec_s": " s",
+    "foundIn": "Nájdené za {s} s",
+    "timeUp": "Čas vypršal",
+    "wrong": "Nie toto",
+    "notes": [
+      "Nová správa",
+      "Pripomienka",
+      "Zľava končí dnes!",
+      "Mia poslala fotku"
+    ],
+    "noteTxt": [
+      "Hej, máš neskôr čas?",
+      "Stretnutie o 5 minút",
+      "Ťukni a pozri si ponuku",
+      "👀 Toto musíš vidieť"
+    ],
+    "levels": [
+      [
+        88,
+        "Bystrá"
+      ],
+      [
+        72,
+        "Silná"
+      ],
+      [
+        55,
+        "Stála"
+      ],
+      [
+        38,
+        "Túlavá"
+      ],
+      [
+        0,
+        "Rozptýlená"
+      ]
+    ],
+    "types": {
+      "master": [
+        "Laserové sústredenie",
+        "Rýchle, presné a ťažko vyrušiteľné sústredenie. Udržíš pozornosť dlho a zapneš ju presne vtedy, keď ju potrebuješ."
+      ],
+      "low": [
+        "Túlavá myseľ",
+        "Tvoja pozornosť rýchlo skáče z jednej veci na druhú. To pomáha kreativite, no sústredená práca potrebuje pár jednoduchých návykov, ktoré ju ochránia."
+      ],
+      "control": [
+        "Pevná ruka",
+        "Tvojou silou je sebakontrola: zriedka zareaguješ skôr, než si vec premyslíš, aj pod časovým tlakom."
+      ],
+      "vigilance": [
+        "Strážca",
+        "Dlho si udržíš ostražitosť a všimneš si aj zriedkavé signály, ktoré ostatným uniknú."
+      ],
+      "distraction": [
+        "Blokátor šumu",
+        "Pop-upy a neporiadok ťa takmer neovplyvnia. Sústredíš sa na to podstatné a zvyšok ignoruješ."
+      ],
+      "speed": [
+        "Rýchly skener",
+        "Rýchlo nájdeš, čo hľadáš, a bleskovo zareaguješ, aj keď je obrazovka plná."
+      ]
+    },
+    "yourType": "Tvoj typ sústredenia",
+    "profile": "Tvoj profil",
+    "domains": {
+      "control": "Kontrola impulzov",
+      "vigilance": "Dlhodobá pozornosť",
+      "distraction": "Odolnosť voči vyrušeniu",
+      "speed": "Rýchlosť a hľadanie"
+    },
+    "curveH": "Tvoje sústredenie v čase",
+    "curveL": [
+      "Prvá polovica",
+      "Druhá polovica"
+    ],
+    "curveDrop": "V druhej polovici úlohy na ostražitosť ti pozornosť klesla. Krátke prestávky každých 25 až 45 minút ti pomôžu udržať si ju.",
+    "curveRise": "Tvoja pozornosť sa počas úlohy zlepšovala: na plné sústredenie potrebuješ krátke zahriatie.",
+    "curveFlat": "Tvoja pozornosť zostala od začiatku do konca stála.",
+    "numbers": "Tvoje čísla",
+    "stRT": "Priemerný čas reakcie",
+    "stFalse": "Klepnutia na červené bubliny",
+    "stMissed": "Zmeškané bubliny",
+    "stClock": "Chytené dvojité skoky",
+    "stCost": "Spomalenie od vyrušení",
+    "stSearch": "Average search time",
+    "stCount": "Your count / real count",
+    "blind": "Your blind spot",
+    "tips": {
+      "control": "when you feel the urge to react, take a half-second pause. Speed is useless if it is the wrong action.",
+      "vigilance": "for long, monotonous tasks, set a timer for short breaks and change posture or task every half hour.",
+      "distraction": "turn off notifications during focused work and keep only one window open. Every pop-up costs you more than a second.",
+      "speed": "scan in a fixed pattern, row by row, instead of looking around randomly. It makes search faster and more reliable."
+    },
+    "again": "Take the test again"
+  },
+  "minutes": 8
+}

@@ -1,0 +1,192 @@
+{
+  "ui": {
+    "tag": "Visuaalinen muisti · 10 minuuttia",
+    "title": "Kuinka hyvä <em>visuaalinen muistisi</em> on?",
+    "desc": "Animoidut kohtaukset, välkkyvät kuviot, liikkuvat esineet ja piilotetut muutokset. Kuusi lyhyttä haastetta kertoo, kuinka paljon silmäsi oikeasti muistavat ja mikä visuaalisen muistin laji on sinulle vahvin.",
+    "parts": "osaa",
+    "minutes": "minuuttia",
+    "skills": "taitoa",
+    "start": "Aloita testi",
+    "go": "Aloita",
+    "partOf": "Osa {n}/{t}",
+    "rules": [
+      "Jokainen osa alkaa lyhyellä demolla, joka näyttää, mitä pitää tehdä.",
+      "Katso tarkasti: useimmat asiat näytetään vain kerran.",
+      "Kuviot pitenevät, kun onnistut.",
+      "Kaikki jää tauolle, jos poistut sovelluksesta."
+    ],
+    "disclaimer": "Tuloksesi ovat harjoittelun mittari, joka perustuu klassisiin muistitehtäviin, kuten Corsin palikoihin, kuvioiden muistamiseen, muutosten havaitsemiseen ja kohteiden seuraamiseen. Ne eivät ole kliininen tai standardoitu arviointi.",
+    "sec": {
+      "corsi": {
+        "name": "Järjestysmuisti",
+        "title": "Toista sarja",
+        "instr": "Palat syttyvät yksi kerrallaan. Napauta niitä sitten samassa järjestyksessä. Jokainen onnistuminen lisää yhden palan."
+      },
+      "scene1": {
+        "name": "Kohtausmuisti",
+        "title": "Päivä puistossa",
+        "instr": "Katsele lyhyttä animoitua kohtausta noin 10 sekunnin ajan. Vastaa sitten kysymyksiin siitä, mitä näit.",
+        "qKite": "Minkä värinen leija oli?",
+        "qBirds": "Kuinka monta lintua lensi taivaan yli?",
+        "qBike": "Kumpaan suuntaan pyöräilijä ajoi?",
+        "qDog": "Mitä koira jahtasi?",
+        "things": [
+          {
+            "k": "ball",
+            "name": "Pallo"
+          },
+          {
+            "k": "frisbee",
+            "name": "Frisbee"
+          },
+          {
+            "k": "stick",
+            "name": "Keppi"
+          },
+          {
+            "k": "bone",
+            "name": "Luu"
+          }
+        ]
+      },
+      "matrix": {
+        "name": "Kuviomuisti",
+        "title": "Muista kuvio",
+        "instr": "Osa ruuduista kääntyy hetkeksi näkyviin. Muista, missä ne olivat, ja napauta sitten samat ruudut. Kuvio kasvaa edetessäsi."
+      },
+      "change": {
+        "name": "Muutosten havaitseminen",
+        "title": "Mikä muuttui?",
+        "instr": "Katsele hyllyjä. Nopean välähdyksen jälkeen yksi asia on erilainen: uusi väri, puuttuva esine tai uusi esine. Napauta kohtaa, jossa muutos tapahtui.",
+        "miss": {
+          "color": "Et huomannut: esine vaihtoi väriä tässä.",
+          "gone": "Et huomannut: esine katosi tästä.",
+          "new": "Et huomannut: uusi esine ilmestyi tähän."
+        }
+      },
+      "mot": {
+        "name": "Liikkeen seuranta",
+        "title": "Seuraa palloja",
+        "instr": "Muutama pallo syttyy. Sitten ne kaikki näyttävät samalta ja alkavat liikkua. Pidä silmäsi niissä ja etsi ne, kun ne pysähtyvät."
+      },
+      "scene2": {
+        "name": "Kohtausmuisti",
+        "title": "Sateinen ilta",
+        "instr": "Vielä yksi animoitu kohtaus, tällä kertaa kaupungissa yöllä. Muista niin paljon kuin pystyt.",
+        "qTram": "Mikä numero oli raitiovaunussa?",
+        "qWin": "Kuinka monta ikkunaa syttyi?",
+        "qUmb": "Minkä värinen sateenvarjo oli?",
+        "qClock": "Mitä katukello näytti?"
+      }
+    },
+    "watch": "Katso",
+    "yourTurn": "Sinun vuorosi",
+    "level": "Pituus {n}",
+    "correct": "Oikein!",
+    "wrong": "Ei aivan",
+    "cells": "{n} ruutua",
+    "tapCells": "Napauta {n} ruutua",
+    "gotOf": "{n} / {t} oikein",
+    "remember": "Muista",
+    "tapChanged": "Napauta, mikä muuttui",
+    "trackThese": "Muista nämä {n}",
+    "follow": "Seuraa niitä",
+    "findThese": "Etsi {n} palloa",
+    "sceneHint": "Kysymykset tulevat kohtauksen jälkeen",
+    "colors": [
+      {
+        "k": "red",
+        "hex": "#E5484D",
+        "name": "Punainen"
+      },
+      {
+        "k": "blue",
+        "hex": "#3E63DD",
+        "name": "Sininen"
+      },
+      {
+        "k": "yellow",
+        "hex": "#F2C230",
+        "name": "Keltainen"
+      },
+      {
+        "k": "green",
+        "hex": "#17A85A",
+        "name": "Vihreä"
+      }
+    ],
+    "left": "← Vasen",
+    "right": "Oikea →",
+    "levels": [
+      [
+        92,
+        "Kameramainen"
+      ],
+      [
+        80,
+        "Poikkeuksellinen"
+      ],
+      [
+        62,
+        "Vahva"
+      ],
+      [
+        42,
+        "Tyypillinen"
+      ],
+      [
+        0,
+        "Kehittyy"
+      ]
+    ],
+    "types": {
+      "master": [
+        "Kameramuisti",
+        "Kuviot, kohtaukset, sarjat ja liikuvat kohteet: visuaalinen muistisi säilyttää lähes kaiken."
+      ],
+      "low": [
+        "Kokonaiskuvan näkijä",
+        "Havaitset kokonaisuuden pikemminkin kuin yksityiskohdat. Lyhyet päivittäiset muistipelit terävöittävät visuaalista muistiasi nopeasti."
+      ],
+      "sequence": [
+        "Järjestysmestari",
+        "Muistat asioiden järjestyksen: askeleet, reitit ja sarjat jäävät mieleesi."
+      ],
+      "pattern": [
+        "Kuvioiden vartija",
+        "Säilytät asettelut ja kuviot mielessäsi vaivattomasti, aivan kuin valokuvana siitä, missä kaikki oli."
+      ],
+      "detail": [
+        "Yksityiskohtien sieppaaja",
+        "Havaitset ja muistat yksityiskohdat, jotka muilta jäävät huomaamatta: värit, numerot ja pienet muutokset."
+      ],
+      "tracking": [
+        "Liikkeen seuraaja",
+        "Seuraat liikkuvia asioita hyvin ja pidät kirjaa useista kohteista yhtä aikaa."
+      ]
+    },
+    "yourType": "Visuaalinen muistityyppisi",
+    "profile": "Profiilisi",
+    "domains": {
+      "sequence": "Järjestysmuisti",
+      "pattern": "Kuviomuisti",
+      "detail": "Yksityiskohdat & muutokset",
+      "tracking": "Liikkeen seuranta"
+    },
+    "numbers": "Numerosi",
+    "stCorsi": "Pisin toistettu sarja",
+    "stMatrix": "Suurin muistettu kuvio",
+    "stScenes": "Kuvakysymykset oikein",
+    "stChange": "Havaitut muutokset",
+    "stMot": "Oikein seuratut pallot",
+    "blind": "Oma sokea piste",
+    "tips": {
+      "sequence": "kun sinun täytyy muistaa jokin järjestys, sano se rytmissä tai muuta se lyhyeksi tarinaksi.",
+      "pattern": "ryhmittele palat muodoiksi, kuten viivaksi, kulmaksi tai kirjaimeksi, sen sijaan että muistaisit ne yksitellen.",
+      "detail": "skannaa kuva tarkoituksella: ensin värit, sitten numerot, sitten kaikki liikkuva. Yksityiskohtien nimeäminen auttaa niitä jäämään mieleen.",
+      "tracking": "pidä katse kohteiden välissä olevassa keskipisteessä ja seuraa ryhmää yhtenä muotona."
+    },
+    "again": "Tee testi uudelleen"
+  },
+  "minutes": 10
+}

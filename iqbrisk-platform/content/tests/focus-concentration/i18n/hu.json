@@ -1,0 +1,158 @@
+{
+  "ui": {
+    "tag": "Fókusz és koncentráció · 8 perc",
+    "title": "Mennyire erős a <em>fókuszod</em>?",
+    "desc": "Gyors reakciók, türelempróbáló óra, zavaró felugró ablakok és mozgó alakzatok áradata. Öt animált feladat mutatja meg, mennyire tudod fenntartani a figyelmedet, és mi az, ami eltereli.",
+    "parts": "rész",
+    "minutes": "perc",
+    "skills": "készség",
+    "start": "Teszt indítása",
+    "go": "Indítás",
+    "partOf": "{n}. rész, összesen: {t}",
+    "confirm": "Megerősítés",
+    "rules": [
+      "Keress egy csendes pillanatot: minden rész teljes figyelmet igényel.",
+      "Minden rész egy rövid bemutatóval kezdődik, ami elmagyarázza a teendőket.",
+      "Néhány rész gyors. Reagálj olyan gyorsan és pontosan, ahogy csak tudsz.",
+      "Minden szünetel, ha elhagyod az alkalmazást, és az az idő nem számít bele."
+    ],
+    "disclaimer": "Az eredményeid olyan edzésalapú mérőszámok, amelyek klasszikus figyelmi feladatokon alapulnak, mint például a go/no-go, a vigilancia-óra, a flanker-feladat, a vizuális keresés és a zavaró tényezők melletti számlálás. Ezek nem klinikai vagy diagnosztikai értékelések.",
+    "sec": {
+      "gonogo": {
+        "name": "Impulzuskontroll",
+        "title": "Koppints, de ne a pirosra",
+        "chip": "Koppints az összes buborékra, kivéve a pirosat",
+        "hint": "Koppints bárhová a dobozban",
+        "instr": "A buborékok gyorsan felbukkannak. Koppints minden buborékra, de tartózkodj, ha piros jelenik meg. A sebesség és az önuralom is számít."
+      },
+      "clock": {
+        "name": "Vigilancia",
+        "title": "Figyeld a pontot",
+        "chip": "Kapd el a dupla ugrásokat",
+        "btn": "Dupla ugrás!",
+        "instr": "Egy pont mozog a kör mentén, lépésről lépésre. Néha két lépést ugrik egyszerre. Koppints a gombra minden alkalommal, amikor dupla ugrást látsz. Körülbelül egy percig tart."
+      },
+      "flanker": {
+        "name": "Zavaró tényezők tűrése",
+        "title": "Kövesd a középső nyilat",
+        "chip": "Csak a középső nyíl",
+        "instr": "Egy sor nyíl jelenik meg. Csak a középső nyíl irányába koppints. Hagyd figyelmen kívül a körülötte lévő nyilakat, és ne törődj a felugró ablakokkal, amelyek el akarják terelni a figyelmedet."
+      },
+      "search": {
+        "name": "Keresési sebesség",
+        "title": "Találd meg az eltérő gyűrűt",
+        "chip": "Találd meg az eltérőt",
+        "instr": "Sok gyűrű ugyanúgy nyílik. Egy más irányba fordul. Találd meg és koppints rá olyan gyorsan, ahogy csak tudsz. A képernyő minden alkalommal zsúfoltabb lesz."
+      },
+      "stream": {
+        "name": "Folyamatos számlálás",
+        "title": "Számold meg a zöld gyémántokat",
+        "chip": "Számold a zöld gyémántokat",
+        "q": "Hány zöld gyémántot láttál?",
+        "instr": "Az alakzatok 20 másodpercig hullanak. Csak a zöld gyémántokat számold. A zöld körök és más gyémántok nem számítanak."
+      }
+    },
+    "tapHere": "Koppintási terület",
+    "ms": " ms",
+    "done": "Kész!",
+    "left": "Balra",
+    "right": "Jobbra",
+    "sec_s": " mp",
+    "foundIn": "Megtalálva {s} mp alatt",
+    "timeUp": "Lejárt az idő",
+    "wrong": "Nem az",
+    "notes": [
+      "Új üzenet",
+      "Emlékeztető",
+      "Az akció ma véget ér!",
+      "Mia küldött egy fotót"
+    ],
+    "noteTxt": [
+      "Hé, ráérsz később?",
+      "Találkozó 5 perc múlva",
+      "Koppints az ajánlatért",
+      "👀 Ezt látnod kell"
+    ],
+    "levels": [
+      [
+        88,
+        "Borotvaéles"
+      ],
+      [
+        72,
+        "Erős"
+      ],
+      [
+        55,
+        "Stabil"
+      ],
+      [
+        38,
+        "Kalandozó"
+      ],
+      [
+        0,
+        "Szétszórt"
+      ]
+    ],
+    "types": {
+      "master": [
+        "Lézerfókusz",
+        "Gyors, pontos és nehéz elterelni a figyelmed. Hosszú ideig tudsz koncentrálni, és pontosan akkor kapcsolsz, amikor kell."
+      ],
+      "low": [
+        "Szabadon szárnyaló elme",
+        "A figyelmed gyorsan vándorol egyik dologról a másikra. Ez segíti a kreativitást, de a fókuszált munkához néhány egyszerű szokás segíthet."
+      ],
+      "control": [
+        "Stabil kéz",
+        "Az önuralmad az erőd: ritkán cselekszel gondolkodás nélkül, még időnyomás alatt sem."
+      ],
+      "vigilance": [
+        "Éber őrszem",
+        "Hosszú ideig maradsz éber, és észreveszed azokat a ritka jeleket is, amiket mások elszalasztanak."
+      ],
+      "distraction": [
+        "Zajszűrő",
+        "A felugró ablakok és a zavaró tényezők alig érintenek. Arra koncentrálsz, ami fontos, a többit figyelmen kívül hagyod."
+      ],
+      "speed": [
+        "Gyors kereső",
+        "Gyorsan megtalálod, amit keresel, és azonnal reagálsz, még egy zsúfolt képernyőn is."
+      ]
+    },
+    "yourType": "A fókuszod típusa",
+    "profile": "A profilod",
+    "domains": {
+      "control": "Impulzuskontroll",
+      "vigilance": "Tartós figyelem",
+      "distraction": "Zavaró tényezők",
+      "speed": "Sebesség és keresés"
+    },
+    "curveH": "Fókuszod az idő során",
+    "curveL": [
+      "Első félidő",
+      "Második félidő"
+    ],
+    "curveDrop": "A figyelmed csökkent a feladat második felében. A 25-45 percenkénti rövid szünetek segíthetnek fenntartani.",
+    "curveRise": "Ahogy haladtál a feladattal, egyre élesebb lettél: szükséged van egy rövid bemelegítésre a teljes fókuszhoz.",
+    "curveFlat": "A figyelmed az elejétől a végéig stabil maradt.",
+    "numbers": "A számaid",
+    "stRT": "Átlagos reakcióidő",
+    "stFalse": "Koppintások a piros buborékokra",
+    "stMissed": "Kihagyott buborékok",
+    "stClock": "Elkapott dupla ugrások",
+    "stCost": "Lassulás a zavaró tényezők miatt",
+    "stSearch": "Átlagos keresési idő",
+    "stCount": "Saját találat / valós találat",
+    "blind": "A vakfoltod",
+    "tips": {
+      "control": "Amikor késztetést érzel a cselekvésre, tarts fél másodperc szünetet. A gyorsaság mit sem ér, ha rossz a döntés.",
+      "vigilance": "Hosszú, monoton feladatoknál állíts be időzítőt rövid szünetekre, és félóránként válts testhelyzetet vagy feladatot.",
+      "distraction": "Kapcsold ki az értesítéseket koncentrált munka közben, és csak egy ablakot tarts nyitva. Minden felugró ablak több mint egy másodpercedbe kerül.",
+      "speed": "Pásztázz kötött mintázat szerint, sorról sorra, ahelyett, hogy összevissza nézelődnél. Így a keresés gyorsabb és megbízhatóbb."
+    },
+    "again": "Töltsd ki újra a tesztet"
+  },
+  "minutes": 8
+}
