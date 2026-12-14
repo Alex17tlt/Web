@@ -1,11 +1,29 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { analyticsSecretOk, grantFunnelAccess } from "@/lib/funnel-access";
+import { analyticsSecretOk, grantFunnelAccess, hasFunnelAccess } from "@/lib/funnel-access";
+import { dynamicsReport, getAvailableCountries, type DynamicsReport } from "@/lib/funnel";
+import { getQuizFlows } from "@/lib/quiz-flows";
 
 export async function unlockFunnel(formData: FormData) {
   const given = String(formData.get("secret") ?? "");
   if (!analyticsSecretOk(given)) redirect("/funnel?error=1");
   await grantFunnelAccess();
   redirect("/funnel");
+}
+
+/** Per-day metrics for the dynamics views. Same password gate as the page itself. */
+export async function loadDynamics(params: {
+  from: string;
+  to: string;
+  flow: string;
+  country: string;
+}): Promise<DynamicsReport> {
+  if (!(await hasFunnelAccess())) throw new Error("Not allowed");
+
+  const flowId = params.flow !== "all" && getQuizFlows()[params.flow] ? params.flow : null;
+  const country = params.country.toUpperCase();
+  const validCountry = getAvailableCountries().some((c) => c.code.toUpperCase() === country) ? country : null;
+
+  return dynamicsReport({ from: params.from, to: params.to, flowId, country: validCountry });
 }

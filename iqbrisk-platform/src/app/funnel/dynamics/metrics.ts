@@ -1,0 +1,73 @@
+import type { DynamicsDay } from "@/lib/funnel";
+
+export type MetricKind = "count" | "percent" | "money";
+
+export type MetricId =
+  | "visitors"
+  | "completionRate"
+  | "trialConversionRate"
+  | "upsellTakeRate"
+  | "arppu"
+  | "revenue"
+  | "payingUsers"
+  | "trialRevenue"
+  | "reportRevenue"
+  | "renewalRevenue";
+
+type Metric = { kind: MetricKind; pick: (day: DynamicsDay) => number | null };
+
+export const METRICS: Record<MetricId, Metric> = {
+  visitors: { kind: "count", pick: (d) => d.visitors },
+  completionRate: { kind: "percent", pick: (d) => d.completionRate },
+  trialConversionRate: { kind: "percent", pick: (d) => d.trialConversionRate },
+  upsellTakeRate: { kind: "percent", pick: (d) => d.upsellTakeRate },
+  arppu: { kind: "money", pick: (d) => d.arppuUsdCents },
+  revenue: { kind: "money", pick: (d) => d.revenueUsdCents },
+  payingUsers: { kind: "count", pick: (d) => d.payingUsers },
+  trialRevenue: { kind: "money", pick: (d) => d.trialUsdCents },
+  reportRevenue: { kind: "money", pick: (d) => d.reportUsdCents },
+  renewalRevenue: { kind: "money", pick: (d) => d.renewalUsdCents },
+};
+
+const usd = new Intl.NumberFormat("en", { style: "currency", currency: "USD" });
+
+export function formatMetric(kind: MetricKind, value: number | null): string {
+  if (value === null) return "—";
+  if (kind === "money") return usd.format(value / 100);
+  if (kind === "percent") {
+    if (value > 0 && value < 0.005) return "<0.01%";
+    return `${(Math.round(value * 100) / 100).toFixed(2)}%`;
+  }
+  return Math.round(value).toLocaleString("en");
+}
+
+export function seriesOf(days: DynamicsDay[], id: MetricId): (number | null)[] {
+  const { pick } = METRICS[id];
+  return days.map(pick);
+}
+
+export type Delta = { label: string; dir: -1 | 0 | 1 };
+
+/** Change from one day to another. Rates move in percentage points, everything else in percent. */
+export function deltaOf(kind: MetricKind, current: number | null, previous: number | null): Delta | null {
+  if (current === null || previous === null) return null;
+  if (kind === "percent") {
+    const diff = current - previous;
+    if (Math.abs(diff) < 0.005) return { label: "0.00 pp", dir: 0 };
+    return { label: `${diff > 0 ? "+" : "−"}${Math.abs(diff).toFixed(2)} pp`, dir: diff > 0 ? 1 : -1 };
+  }
+  if (previous === 0) return current === 0 ? { label: "0%", dir: 0 } : null;
+  const pct = ((current - previous) / previous) * 100;
+  if (Math.abs(pct) < 0.05) return { label: "0%", dir: 0 };
+  return { label: `${pct > 0 ? "+" : "−"}${Math.abs(pct).toFixed(1)}%`, dir: pct > 0 ? 1 : -1 };
+}
+
+/** "Dec 14" for a YYYY-MM-DD key. Keys are already UTC+3 calendar days, so format them as-is. */
+export function shortDay(key: string, weekday = false): string {
+  return new Date(`${key}T00:00:00Z`).toLocaleDateString("en", {
+    month: "short",
+    day: "numeric",
+    timeZone: "UTC",
+    ...(weekday ? { weekday: "short" } : {}),
+  });
+}

@@ -841,6 +841,95 @@ export function revenueReport(since: Date | null, until: Date | null = null, flo
   };
 }
 
+export type DynamicsDay = {
+  day: string;
+  visitors: number;
+  completedQuiz: number;
+  boughtTrial: number;
+  boughtUpsell: number;
+  completionRate: number | null;
+  trialConversionRate: number | null;
+  upsellTakeRate: number | null;
+  revenueUsdCents: number;
+  payingUsers: number;
+  arppuUsdCents: number | null;
+  trialUsdCents: number;
+  reportUsdCents: number;
+  renewalUsdCents: number;
+};
+
+export type DynamicsReport = {
+  days: DynamicsDay[];
+  /** Why the window differs from the selected dates, or null when it matches. */
+  note: string | null;
+};
+
+const DYNAMICS_MIN_DAYS = 7;
+const DYNAMICS_MAX_DAYS = 31;
+const DAY_MS = 86_400_000;
+
+/**
+ * Metrics for each calendar day (UTC+3), computed by the same reports as the headline numbers.
+ * One selected day, or "all time", is widened to a window that still shows a trend.
+ */
+export function dynamicsReport(params: {
+  from?: string | null;
+  to?: string | null;
+  flowId?: string | null;
+  country?: string | null;
+}): DynamicsReport {
+  const today = utcToday();
+  let start = utcDay(params.from);
+  let end = utcDay(params.to);
+  let note: string | null = null;
+
+  if (!start || !end) {
+    end = today;
+    start = new Date(today.getTime() - (DYNAMICS_MAX_DAYS - 1) * DAY_MS);
+    note = `Showing the last ${DYNAMICS_MAX_DAYS} days.`;
+  } else {
+    if (start.getTime() > end.getTime()) [start, end] = [end, start];
+    const span = Math.round((end.getTime() - start.getTime()) / DAY_MS) + 1;
+    if (span > DYNAMICS_MAX_DAYS) {
+      start = new Date(end.getTime() - (DYNAMICS_MAX_DAYS - 1) * DAY_MS);
+      note = `Showing the last ${DYNAMICS_MAX_DAYS} days of the selected range.`;
+    } else if (span < DYNAMICS_MIN_DAYS) {
+      start = new Date(end.getTime() - (DYNAMICS_MIN_DAYS - 1) * DAY_MS);
+      note = `Showing ${DYNAMICS_MIN_DAYS} days up to ${dayKey(end)} so there is a trend to read.`;
+    }
+  }
+
+  const flowId = params.flowId && params.flowId !== "all" ? params.flowId : null;
+  const country = params.country && params.country !== "all" ? params.country : null;
+  const days: DynamicsDay[] = [];
+
+  for (let t = start.getTime(); t <= end.getTime(); t += DAY_MS) {
+    const since = new Date(t);
+    const until = nextUtcDay(since);
+    const comparison = funnelComparisonReport(since, until, country);
+    const macro = macroFunnelReport(since, until, flowId, comparison, country);
+    const revenue = revenueReport(since, until, flowId, country);
+    days.push({
+      day: dayKey(since),
+      visitors: macro.visitors,
+      completedQuiz: macro.completedQuiz,
+      boughtTrial: macro.boughtTrial,
+      boughtUpsell: macro.boughtUpsell,
+      completionRate: macro.completionRate,
+      trialConversionRate: macro.trialConversionRate,
+      upsellTakeRate: macro.upsellTakeRate,
+      revenueUsdCents: revenue.revenueUsdCents,
+      payingUsers: revenue.payingUsers,
+      arppuUsdCents: revenue.arppuUsdCents,
+      trialUsdCents: revenue.trialUsdCents,
+      reportUsdCents: revenue.reportUsdCents,
+      renewalUsdCents: revenue.renewalUsdCents,
+    });
+  }
+
+  return { days, note };
+}
+
 /** Distinct visitors who selected or paid with each payment method. Downstream usage implies selection. */
 function methodClickCounts(since: Date | null, until: Date | null, flowId?: string | null, country?: string | null): Record<string, number> {
   const counts: Record<string, number> = { apple: 0, google: 0, card: 0 };

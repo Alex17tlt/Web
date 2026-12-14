@@ -31,6 +31,9 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 import { DateRangeFilter } from "./DateRangeFilter";
 import { CountryPicker } from "./CountryPicker";
 import { MetaAdsSection } from "./MetaAdsSection";
+import { DynamicsCards, type DynamicsCard } from "./dynamics/DynamicsCards";
+
+type DynamicsCtx = { from: string; to: string; flow: string; country: string };
 
 /** Share of the comparison step. Always shows two decimals (47.32%, 0.4%, 0.09%). */
 function continuedLabel(value: number | null | undefined) {
@@ -714,7 +717,7 @@ function usd(cents: number) {
   return formatMoney(cents, "USD", "en");
 }
 
-function RevenueSection({ report }: { report: RevenueReport }) {
+function RevenueSection({ report, ctx }: { report: RevenueReport; ctx: DynamicsCtx }) {
   const rates = `Converted at ${report.usdPerEur} USD per EUR and ${report.usdPerJpy} USD per JPY.`;
   const skipped = report.skippedCurrencies.length
     ? ` Charges in ${report.skippedCurrencies.join(", ")} were left out.`
@@ -731,29 +734,26 @@ function RevenueSection({ report }: { report: RevenueReport }) {
     );
   }
 
-  const stats = [
-    { label: "Total revenue", value: usd(report.revenueUsdCents) },
-    { label: "Paying users", value: report.payingUsers.toLocaleString() },
-    { label: "Trial revenue", value: usd(report.trialUsdCents) },
-    { label: "Upsell revenue", value: usd(report.reportUsdCents) },
-    { label: "Renewal revenue", value: usd(report.renewalUsdCents) },
-  ];
+  const cards: DynamicsCard[] = ([
+    {
+      id: "arppu",
+      label: "ARPPU",
+      value: usd(report.arppuUsdCents),
+      sub: "Average revenue per paying user, in US dollars.",
+      valueClass: "text-4xl text-brand",
+      subClass: "mt-2 text-sm text-muted",
+      featured: true,
+    },
+    { id: "revenue", label: "Total revenue", value: usd(report.revenueUsdCents) },
+    { id: "payingUsers", label: "Paying users", value: report.payingUsers.toLocaleString() },
+    { id: "trialRevenue", label: "Trial revenue", value: usd(report.trialUsdCents) },
+    { id: "reportRevenue", label: "Upsell revenue", value: usd(report.reportUsdCents) },
+    { id: "renewalRevenue", label: "Renewal revenue", value: usd(report.renewalUsdCents) },
+  ] satisfies (Omit<DynamicsCard, "valueClass"> & { valueClass?: string })[]).map((c) => ({ valueClass: "text-2xl text-ink", ...c }));
 
   return (
     <div className="space-y-4">
-      <div className="card p-6">
-        <div className="text-xs font-bold uppercase tracking-wider text-muted">ARPPU</div>
-        <div className="mt-2 text-4xl font-black tracking-tight text-brand">{usd(report.arppuUsdCents)}</div>
-        <p className="mt-2 text-sm text-muted">Average revenue per paying user, in US dollars.</p>
-      </div>
-      <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
-        {stats.map((stat) => (
-          <div key={stat.label} className="card p-5">
-            <div className="text-xs font-bold uppercase tracking-wider text-muted">{stat.label}</div>
-            <div className="mt-2 text-2xl font-black tracking-tight text-ink">{stat.value}</div>
-          </div>
-        ))}
-      </div>
+      <DynamicsCards cards={cards} ctx={ctx} gridClass="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5" />
       <p className="text-xs text-muted">{note}</p>
     </div>
   );
@@ -1240,6 +1240,7 @@ export default async function FunnelPage({
   const section = sp.section === "revenue" ? "revenue" : "funnel";
   const selectedFlowId = activeFlow === "all" ? null : activeFlow;
   const geoDiagnostics = countryDiagnosticsReport(since, until, selectedFlowId);
+  const dynamicsCtx: DynamicsCtx = { from: fromKey, to: toKey, flow: activeFlow, country: activeCountry };
 
   const header = (
     <AnalyticsHeader
@@ -1266,7 +1267,7 @@ export default async function FunnelPage({
     return (
       <main className="mx-auto max-w-6xl px-3 sm:px-6 md:px-8 py-6 sm:py-8 space-y-6 sm:space-y-8 overflow-x-hidden">
         {header}
-        <RevenueSection report={revenue} />
+        <RevenueSection report={revenue} ctx={dynamicsCtx} />
         <MetaAdsSection activeFlow={activeFlow} selectedCountry={selectedCountry} dateBounds={dateBounds} />
         <GeoDiagnosticsSection
           diagnostics={geoDiagnostics}
@@ -1295,8 +1296,9 @@ export default async function FunnelPage({
   const questionRows = quizEndIndex === -1 ? rows : rows.slice(0, quizEndIndex);
   const postQuizRows = quizEndIndex === -1 ? [] : rows.slice(quizEndIndex);
 
-  const kpis = [
+  const kpis: DynamicsCard[] = [
     {
+      id: "visitors",
       label: "Total Visitors",
       value: macro.visitors.toLocaleString(),
       sub:
@@ -1305,25 +1307,28 @@ export default async function FunnelPage({
           : activeFlow === "all"
           ? "Across all quiz variants"
           : flows[activeFlow]?.name ?? "Selected variant",
-      color: "text-ink",
+      valueClass: "text-3xl text-ink",
     },
     {
+      id: "completionRate",
       label: "Quiz Completion",
       value: continuedLabel(macro.completionRate),
       sub: `${macro.completedQuiz.toLocaleString()} finished questions`,
-      color: "text-ink",
+      valueClass: "text-3xl text-ink",
     },
     {
+      id: "trialConversionRate",
       label: "Trial Conversion",
       value: continuedLabel(macro.trialConversionRate),
       sub: `${macro.boughtTrial.toLocaleString()} buyers (${continuedLabel(macro.paymentClickRate)} clicked pay)`,
-      color: "text-brand",
+      valueClass: "text-3xl text-brand",
     },
     {
+      id: "upsellTakeRate",
       label: "Booster Take Rate",
       value: continuedLabel(macro.upsellTakeRate),
       sub: `${macro.boughtUpsell.toLocaleString()} of trial members purchased`,
-      color: "text-accent",
+      valueClass: "text-3xl text-accent",
     },
   ];
 
@@ -1332,15 +1337,7 @@ export default async function FunnelPage({
       {header}
 
       {/* Executive KPI Summary Cards */}
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        {kpis.map((kpi) => (
-          <div key={kpi.label} className="card p-5">
-            <div className="text-xs font-bold uppercase tracking-wider text-muted">{kpi.label}</div>
-            <div className={`mt-2 text-3xl font-black tracking-tight ${kpi.color}`}>{kpi.value}</div>
-            <div className="mt-1 text-xs text-muted truncate">{kpi.sub}</div>
-          </div>
-        ))}
-      </div>
+      <DynamicsCards cards={kpis} ctx={dynamicsCtx} gridClass="grid grid-cols-2 gap-4 lg:grid-cols-4" />
 
       {/* Visual Macro Milestone Funnel */}
       <div className="card p-5">
