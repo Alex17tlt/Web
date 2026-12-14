@@ -1,6 +1,7 @@
-import type { DynamicsDay } from "@/lib/funnel";
+import type { DynamicsDay, DynamicsReport } from "@/lib/funnel";
 
-export type MetricKind = "count" | "percent" | "money";
+/** money = USD cents, currency = whole units in a given currency, ratio = a multiple such as ROAS. */
+export type MetricKind = "count" | "percent" | "money" | "currency" | "ratio";
 
 export type MetricId =
   | "visitors"
@@ -31,8 +32,10 @@ export const METRICS: Record<MetricId, Metric> = {
 
 const usd = new Intl.NumberFormat("en", { style: "currency", currency: "USD" });
 
-export function formatMetric(kind: MetricKind, value: number | null): string {
+export function formatMetric(kind: MetricKind, value: number | null, currency = "USD"): string {
   if (value === null) return "—";
+  if (kind === "currency") return new Intl.NumberFormat("en", { style: "currency", currency }).format(value);
+  if (kind === "ratio") return `${value.toFixed(2)}×`;
   if (kind === "money") return usd.format(value / 100);
   if (kind === "percent") {
     if (value > 0 && value < 0.005) return "<0.01%";
@@ -41,9 +44,19 @@ export function formatMetric(kind: MetricKind, value: number | null): string {
   return Math.round(value).toLocaleString("en");
 }
 
-export function seriesOf(days: DynamicsDay[], id: MetricId): (number | null)[] {
-  const { pick } = METRICS[id];
-  return days.map(pick);
+/** Per-day numbers in the shape the cards read, whatever their source. */
+export type DynamicsView = {
+  days: string[];
+  series: Record<string, (number | null)[]>;
+  note: string | null;
+  /** Calendar the days belong to, e.g. "UTC+3" or an ad account's timezone name. */
+  timeZone: string;
+};
+
+export function viewFromReport(report: DynamicsReport): DynamicsView {
+  const series: Record<string, (number | null)[]> = {};
+  for (const [id, { pick }] of Object.entries(METRICS)) series[id] = report.days.map((d: DynamicsDay) => pick(d));
+  return { days: report.days.map((d) => d.day), series, note: report.note, timeZone: "UTC+3" };
 }
 
 export type Delta = { label: string; dir: -1 | 0 | 1 };

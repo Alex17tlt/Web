@@ -65,9 +65,11 @@ function areaPath(points: Point[], bottom: number) {
   return parts.join(" ");
 }
 
-export function DeltaChip({ delta, className = "" }: { delta: Delta | null; className?: string }) {
+/** good: which direction is an improvement. "none" keeps the chip neutral (e.g. ad spend). */
+export function DeltaChip({ delta, className = "", good = "up" }: { delta: Delta | null; className?: string; good?: "up" | "down" | "none" }) {
   if (!delta) return <span className={`text-muted-2 ${className}`}>—</span>;
-  const tone = delta.dir > 0 ? "text-emerald-600" : delta.dir < 0 ? "text-rose-600" : "text-muted";
+  const better = good === "none" ? 0 : good === "up" ? delta.dir : -delta.dir;
+  const tone = better > 0 ? "text-emerald-600" : better < 0 ? "text-rose-600" : "text-muted";
   const arrow = delta.dir > 0 ? "▲" : delta.dir < 0 ? "▼" : "•";
   return (
     <span className={`whitespace-nowrap font-bold tabular-nums ${tone} ${className}`}>
@@ -106,7 +108,7 @@ export function Sparkline({ values, kind, className = "" }: { values: (number | 
 }
 
 /** Larger line chart. Hover or tap shows the day, the value and the change from the day before. */
-export function TrendChart({ days, values, kind }: { days: string[]; values: (number | null)[]; kind: MetricKind }) {
+export function TrendChart({ days, values, kind, currency, good }: { days: string[]; values: (number | null)[]; kind: MetricKind; currency?: string; good?: "up" | "down" | "none" }) {
   const [active, setActive] = useState<number | null>(null);
   const { lo, hi } = scaleFor(kind, values);
   const points = toPoints(values, lo, hi, 6, 94);
@@ -124,8 +126,8 @@ export function TrendChart({ days, values, kind }: { days: string[]; values: (nu
   return (
     <div className="flex gap-2">
       <div className="flex w-14 shrink-0 flex-col justify-between py-1 text-right text-[10px] tabular-nums text-muted-2">
-        <span>{formatMetric(kind, hi)}</span>
-        <span>{formatMetric(kind, lo)}</span>
+        <span>{formatMetric(kind, hi, currency)}</span>
+        <span>{formatMetric(kind, lo, currency)}</span>
       </div>
       <div className="min-w-0 flex-1">
         <div
@@ -178,8 +180,8 @@ export function TrendChart({ days, values, kind }: { days: string[]; values: (nu
                 }}
               >
                 <div className="font-semibold text-muted">{shortDay(days[active], true)}</div>
-                <div className="font-black tabular-nums text-ink">{formatMetric(kind, values[active])}</div>
-                {activeDelta && <DeltaChip delta={activeDelta} className="text-[11px]" />}
+                <div className="font-black tabular-nums text-ink">{formatMetric(kind, values[active], currency)}</div>
+                {activeDelta && <DeltaChip delta={activeDelta} good={good} className="text-[11px]" />}
               </div>
             </>
           )}
@@ -195,7 +197,7 @@ export function TrendChart({ days, values, kind }: { days: string[]; values: (nu
 }
 
 /** One row per day, newest first, with the change from the day before. */
-export function DayTable({ days, values, kind }: { days: string[]; values: (number | null)[]; kind: MetricKind }) {
+export function DayTable({ days, values, kind, currency, good }: { days: string[]; values: (number | null)[]; kind: MetricKind; currency?: string; good?: "up" | "down" | "none" }) {
   const rows = days.map((day, i) => ({ day, value: values[i], delta: i > 0 ? deltaOf(kind, values[i], values[i - 1]) : null })).reverse();
   return (
     <div className="max-h-48 overflow-y-auto rounded-xl border border-line">
@@ -211,9 +213,9 @@ export function DayTable({ days, values, kind }: { days: string[]; values: (numb
           {rows.map((r) => (
             <tr key={r.day} className="border-t border-line">
               <td className="px-3 py-1.5 font-medium text-muted">{shortDay(r.day, true)}</td>
-              <td className="px-3 py-1.5 text-right font-bold tabular-nums text-ink">{formatMetric(kind, r.value)}</td>
+              <td className="px-3 py-1.5 text-right font-bold tabular-nums text-ink">{formatMetric(kind, r.value, currency)}</td>
               <td className="px-3 py-1.5 text-right">
-                <DeltaChip delta={r.delta} />
+                <DeltaChip delta={r.delta} good={good} />
               </td>
             </tr>
           ))}

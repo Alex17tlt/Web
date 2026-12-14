@@ -78,17 +78,22 @@ export function readMetaCommerce(sqlite: Pick<Database.Database, "prepare">, opt
   }) as PaymentRow[];
   const total = emptyTotals();
   const weekly = new Map(weeks.map((week) => [week.from, emptyTotals()]));
+  const daily = new Map<string, PaymentTotals>();
   for (const row of rows) {
     const parts = formatter.formatToParts(row.payment_at);
     const part = (type: Intl.DateTimeFormatPartTypes) => parts.find((p) => p.type === type)?.value;
     const day = `${part("year")}-${part("month")}-${part("day")}`;
+    const usdCents = row.kind === "report" ? toUsdCents(row.amount_minor, row.currency) : null;
+    if (day >= range.from && day <= range.to) {
+      if (!daily.has(day)) daily.set(day, emptyTotals());
+      addPayment(daily.get(day)!, row.kind, usdCents);
+    }
     const week = weeks.find(({ from, to }) => day >= from && day <= to);
     if (!week) continue;
-    const usdCents = row.kind === "report" ? toUsdCents(row.amount_minor, row.currency) : null;
     addPayment(weekly.get(week.from)!, row.kind, usdCents);
     addPayment(total, row.kind, usdCents);
   }
-  return { total, weekly };
+  return { total, weekly, daily };
 }
 
 export function blendedAdRatios(spend: number | null, payments: PaymentTotals | null, spendUsdCents: number | null) {

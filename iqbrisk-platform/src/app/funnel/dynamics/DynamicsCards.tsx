@@ -4,10 +4,16 @@ import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 import type { DynamicsReport } from "@/lib/funnel";
 import { loadDynamics } from "../actions";
 import { DayTable, DeltaChip, Sparkline, TrendChart } from "./charts";
-import { deltaOf, METRICS, seriesOf, shortDay, type MetricId } from "./metrics";
+import { deltaOf, METRICS, shortDay, viewFromReport, type DynamicsView, type MetricId, type MetricKind } from "./metrics";
 
 export type DynamicsCard = {
-  id: MetricId;
+  /** A site metric id (see METRICS), or any id that has a series in `view` together with `kind`. */
+  id: string;
+  /** Needed for ids that are not site metrics. */
+  kind?: MetricKind;
+  currency?: string;
+  /** Which direction is an improvement; "none" keeps the change chip neutral. Default "up". */
+  good?: "up" | "down" | "none";
   label: string;
   value: string;
   sub?: string;
@@ -18,9 +24,14 @@ export type DynamicsCard = {
 };
 
 type Ctx = { from: string; to: string; flow: string; country: string };
+
+function kindOf(card: Pick<DynamicsCard, "id" | "kind">): MetricKind {
+  return card.kind ?? METRICS[card.id as MetricId].kind;
+}
+
 /** Loads per-day numbers the first time a trend is wanted, once per (dates, flow, country). */
-function useDynamics(ctx: Ctx, enabled: boolean) {
-  const { from, to, flow, country } = ctx;
+function useDynamics(ctx: Ctx | undefined, enabled: boolean) {
+  const { from, to, flow, country } = ctx ?? { from: "", to: "", flow: "all", country: "all" };
   const key = `${from}|${to}|${flow}|${country}`;
   const [results, setResults] = useState<Record<string, DynamicsReport>>({});
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -37,7 +48,7 @@ function useDynamics(ctx: Ctx, enabled: boolean) {
       .finally(() => inflight.current.delete(key));
   }, [enabled, loaded, key, from, to, flow, country, attempt]);
 
-  const data = results[key] ?? null;
+  const data = results[key] ? viewFromReport(results[key]) : null;
   const error = errors[key] ?? null;
   return {
     data,
@@ -94,21 +105,23 @@ function Status({ loading, error, retry }: { loading: boolean; error: string | n
   return null;
 }
 
-function TrendDetail({ id, label, data }: { id: MetricId; label: string; data: DynamicsReport }) {
-  const kind = METRICS[id].kind;
-  const values = seriesOf(data.days, id);
-  const days = data.days.map((d) => d.day);
+function TrendDetail({ card, data }: { card: DynamicsCard; data: DynamicsView }) {
+  const { id, label, currency, good } = card;
+  const kind = kindOf(card);
+  const values = data.series[id] ?? data.days.map(() => null);
+  const days = data.days;
   return (
     <div className="space-y-3">
       <div className="grid gap-4 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-        <TrendChart key={id} days={days} values={values} kind={kind} />
-        <DayTable days={days} values={values} kind={kind} />
+        <TrendChart key={id} days={days} values={values} kind={kind} currency={currency} good={good} />
+        <DayTable days={days} values={values} kind={kind} currency={currency} good={good} />
       </div>
       <p className="text-[11px] text-muted">
-        Daily {label.toLowerCase()}, {shortDay(days[0])} – {shortDay(days[days.length - 1])} (UTC+3).{" "}
+        Daily {label.toLowerCase()}, {shortDay(days[0])} – {shortDay(days[days.length - 1])} ({data.timeZone}).{" "}
         {kind === "percent" && "Each day's rate uses that day's own visitors. "}
         {id === "arppu" && "Each day counts only that day's paying users. "}
         {id === "payingUsers" && "A person who pays on two days is counted on both. "}
+        {(id === "metaCpa" || id === "metaRoas") && "Each day divides that day's spend or revenue by that day's own totals; days with no trials or no spend show a gap. "}
         {data.note}
       </p>
     </div>
@@ -136,62 +149,86 @@ function DetailShell({ title, onClose, children }: { title: string; onClose?: ()
   );
 }
 
-/** KPI cards with a daily sparkline; the trend icon opens a drawer with the full chart and day table. */
-export function DynamicsCards({ cards, ctx, gridClass }: { cards: DynamicsCard[]; ctx: Ctx; gridClass: string }) {
-  const [open, setOpen] = useState<MetricId | null>(null);
-  const { data, error, loading, retry } = useDynamics(ctx, true);
+/**
+ * KPI cards with a daily sparkline; the trend icon opens a drawer with the full chart and day table.
+ * Pass `ctx` to load site metrics on demand, or `view` when the daily numbers are already on hand.
+ * `inset` styles the cards as tiles for use inside another card.
+ */
+export function DynamicsCards({
+  cards,
+  ctx,
+  view,
+  gridClass,
+  inset = false,
+}: {
+  cards: DynamicsCard[];
+  ctx?: Ctx;
+  view?: DynamicsView;
+  gridClass: string;
+  inset?: boolean;
+}) {
+  const [open, setOpen] = useState<string | null>(null);
+  const loaded = useDynamics(ctx, Boolean(ctx) && !view);
+  const data = view ?? loaded.data;
+  const { error, loading, retry } = loaded;
+  const hasDynamics = Boolean(view || ctx);
 
   return (
     <div className="space-y-2">
       <div className={`${gridClass} grid-flow-dense`}>
         {cards.map((card) => {
           const isOpen = open === card.id;
-          const kind = METRICS[card.id].kind;
-          const values = data ? seriesOf(data.days, card.id) : null;
+          const kind = kindOf(card);
+          const values = data ? (data.series[card.id] ?? null) : null;
           const real = values?.filter((v): v is number => v !== null) ?? [];
           const delta = values && real.length > 1 ? deltaOf(kind, real[real.length - 1], real[0]) : null;
+          const shell = inset ? "rounded-xl border border-line bg-surface px-3 py-3 sm:px-4" : card.featured ? "card col-span-full p-6" : "card p-5";
           return (
             <Fragment key={card.id}>
-              <div className={`card group relative ${card.featured ? "col-span-full p-6" : "p-5"} ${isOpen ? "ring-2 ring-brand/40" : ""}`}>
+              <div className={`${shell} group relative ${isOpen ? "ring-2 ring-brand/40" : ""}`}>
                 <CardBody
                   card={card}
                   trailing={
-                    <button
-                      type="button"
-                      onClick={() => setOpen(isOpen ? null : card.id)}
-                      aria-expanded={isOpen}
-                      aria-label={`Show ${card.label} by day`}
-                      title="Show by day"
-                      className={`-m-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg transition hover:bg-brand/10 hover:text-brand focus-visible:opacity-100 pointer-coarse:opacity-100 ${
-                        isOpen ? "bg-brand/10 text-brand opacity-100" : "text-muted opacity-0 group-hover:opacity-100"
-                      }`}
-                    >
-                      <TrendIcon />
-                    </button>
+                    hasDynamics && (
+                      <button
+                        type="button"
+                        onClick={() => setOpen(isOpen ? null : card.id)}
+                        aria-expanded={isOpen}
+                        aria-label={`Show ${card.label} by day`}
+                        title="Show by day"
+                        className={`-m-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg transition hover:bg-brand/10 hover:text-brand focus-visible:opacity-100 pointer-coarse:opacity-100 ${
+                          isOpen ? "bg-brand/10 text-brand opacity-100" : "text-muted opacity-0 group-hover:opacity-100"
+                        }`}
+                      >
+                        <TrendIcon />
+                      </button>
+                    )
                   }
                 />
-                <button
-                  type="button"
-                  onClick={() => setOpen(isOpen ? null : card.id)}
-                  tabIndex={-1}
-                  aria-hidden
-                  className="mt-3 flex w-full items-end justify-between gap-3 text-left"
-                >
-                  {values ? (
-                    <Sparkline values={values} kind={kind} className="h-9 min-w-0 flex-1 text-brand" />
-                  ) : (
-                    <div className={`h-9 flex-1 rounded-lg bg-surface-2 ${error ? "" : "animate-pulse"}`} />
-                  )}
-                  <div className="text-right text-[11px] leading-tight">
-                    <DeltaChip delta={delta} />
-                    <div className="text-muted-2">first → last day</div>
-                  </div>
-                </button>
+                {hasDynamics && (
+                  <button
+                    type="button"
+                    onClick={() => setOpen(isOpen ? null : card.id)}
+                    tabIndex={-1}
+                    aria-hidden
+                    className="mt-3 flex w-full items-end justify-between gap-3 text-left"
+                  >
+                    {values ? (
+                      <Sparkline values={values} kind={kind} className="h-9 min-w-0 flex-1 text-brand" />
+                    ) : (
+                      <div className={`h-9 flex-1 rounded-lg bg-surface-2 ${error ? "" : "animate-pulse"}`} />
+                    )}
+                    <div className="text-right text-[11px] leading-tight">
+                      <DeltaChip delta={delta} good={card.good} />
+                      <div className="text-muted-2">first → last day</div>
+                    </div>
+                  </button>
+                )}
               </div>
               {isOpen && (
                 <div className="col-span-full">
                   <DetailShell title={`${card.label} by day`} onClose={() => setOpen(null)}>
-                    {data ? <TrendDetail id={card.id} label={card.label} data={data} /> : <Status loading={loading} error={error} retry={retry} />}
+                    {data ? <TrendDetail card={card} data={data} /> : <Status loading={loading} error={error} retry={retry} />}
                   </DetailShell>
                 </div>
               )}

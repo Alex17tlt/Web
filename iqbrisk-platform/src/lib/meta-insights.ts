@@ -32,6 +32,8 @@ export type MetaReport =
       timeZone: string;
       spend: number;
       weeks: MetaSpendWeek[];
+      /** Spend for every calendar day of the range, in the ad account's calendar. */
+      days: { day: string; spend: number }[];
     }
   | { status: "not-configured" | "invalid-scope" | "invalid-range" | "unavailable" };
 
@@ -122,6 +124,22 @@ export function metaWeekRanges(range: MetaDateRange): MetaWeekRange[] {
     start = stop + DAY_MS;
   }
   return weeks;
+}
+
+/** Every day key of an inclusive range, oldest first. */
+export function metaDayKeys(range: MetaDateRange): string[] {
+  if (!isMetaDateRangeValid(range)) return [];
+  const keys: string[] = [];
+  for (let day = dayNumber(range.from), end = dayNumber(range.to); day <= end; day += DAY_MS) keys.push(dayKey(day));
+  return keys;
+}
+
+/** Stretch a short range backwards so a trend has enough days to read. */
+export function widenMetaRange(range: MetaDateRange, minDays = 7): MetaDateRange {
+  const from = dayNumber(range.from);
+  const to = dayNumber(range.to);
+  if (!Number.isFinite(from) || !Number.isFinite(to) || (to - from) / DAY_MS + 1 >= minDays) return range;
+  return { from: dayKey(to - (minDays - 1) * DAY_MS), to: range.to };
 }
 
 async function fetchReport(scope: ReadyScope, range: MetaDateRange, fetcher: typeof fetch) {
@@ -215,6 +233,7 @@ async function fetchReport(scope: ReadyScope, range: MetaDateRange, fetcher: typ
     timeZone: primaryTimeZone,
     spend: Math.round(weeks.reduce((sum, week) => sum + week.spend, 0) * 100) / 100,
     weeks,
+    days: metaDayKeys(range).map((day) => ({ day, spend: Math.round((days.get(day) ?? 0) * 100) / 100 })),
   };
 }
 

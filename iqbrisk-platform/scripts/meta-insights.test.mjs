@@ -204,3 +204,10 @@ test("rejects accounts with mismatched currency or timezone across multiple acco
   });
   assert.deepEqual(await loadTzMismatch(multiScope, range), { status: "unavailable" });
 });
+
+test("daily helpers list every day and widen only short ranges", async () => {
+  const { metaDayKeys, widenMetaRange } = await import("../src/lib/meta-insights.ts");
+  assert.deepEqual(metaDayKeys(range), ["2026-11-29", "2026-11-30", "2026-12-01"]);
+  assert.deepEqual(widenMetaRange({ from: "2026-12-01", to: "2026-12-01" }), { from: "2026-11-25", to: "2026-12-01" });
+  assert.deepEqual(widenMetaRange({ from: "2026-11-01", to: "2026-11-30" }), { from: "2026-11-01", to: "2026-11-30" });
+});
