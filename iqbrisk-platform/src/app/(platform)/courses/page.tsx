@@ -21,6 +21,16 @@ const ICONS: Record<(typeof COURSES)[number]["slug"], React.ReactNode> = {
       <path d="M12 3v2M12 19v2M3 12h2M19 12h2" />
     </>
   ),
+  "hidden-psychology-of-justice": (
+    <>
+      <path d="M12 3v2" />
+      <path d="M6 7h12" />
+      <path d="M12 7v14" />
+      <path d="M8 21h8" />
+      <path d="M6 7l-3 6a3 3 0 0 0 6 0z" />
+      <path d="M18 7l-3 6a3 3 0 0 0 6 0z" />
+    </>
+  ),
 };
 
 export default async function CoursesPage() {

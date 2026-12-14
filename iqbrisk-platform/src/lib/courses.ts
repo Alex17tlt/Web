@@ -3,6 +3,7 @@ export const COURSES = [
   { slug: "beyond-iq", msg: "beyondIq", lessons: 7 },
   { slug: "sharp-mind", msg: "sharpMind", lessons: 6 },
   { slug: "independent-mind", msg: "independentMind", lessons: 15 },
+  { slug: "hidden-psychology-of-justice", msg: "hiddenJustice", lessons: 10 },
 ] as const;
 
 export type CourseSlug = (typeof COURSES)[number]["slug"];

@@ -1,4 +1,4 @@
-// Translate the four new tests, Independent Mind, and their catalog cards.
+// Translate Decision Style, Planning & Strategy, The Hidden Psychology of Justice, and their catalog cards.
 // Finished files are skipped, so you can stop this and run it again.
 //
 // From iqbrisk-platform:

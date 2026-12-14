@@ -1,0 +1,163 @@
+{
+  "ui": {
+    "tag": "Planning & strategy · 10 minutes",
+    "title": "How far ahead <em>do you think</em>?",
+    "desc": "Towers to rebuild, coloured balls to rearrange, delivery routes to plan and water to measure. Every puzzle has a best solution. Find out how close you get, and whether you plan first or learn by doing.",
+    "parts": "parts",
+    "minutes": "minutes",
+    "puzzles": "puzzles",
+    "start": "Start the test",
+    "go": "Start",
+    "partOf": "Part {n} of {t}",
+    "skip": "Skip this puzzle",
+    "rules": [
+      "Drag pieces with your finger, or tap to pick up and tap to place.",
+      "Take your time before the first move: planning time is part of your result.",
+      "Each puzzle shows the smallest possible number of moves.",
+      "Everything pauses if you leave the app."
+    ],
+    "disclaimer": "Your results are a training measure inspired by classic planning tasks used in cognitive research, such as the Tower of Hanoi and the Tower of London. This is not a clinical or standardised assessment.",
+    "sec": {
+      "tower": {
+        "name": "Towers",
+        "title": "Move the tower",
+        "instr": "Move the whole tower to the right peg. Move one disc at a time, and never put a bigger disc on a smaller one."
+      },
+      "london": {
+        "name": "Coloured balls",
+        "title": "Match the picture",
+        "instr": "Rearrange the balls to match the small picture. The pegs hold 3, 2 and 1 balls. Try to use the fewest moves."
+      },
+      "route": {
+        "name": "Delivery routes",
+        "title": "Plan the shortest route",
+        "instr": "Your van starts at the depot, visits every stop and comes back. Tap the stops in the order you want. Shorter is better."
+      },
+      "jugs": {
+        "name": "Water jugs",
+        "title": "Measure exactly",
+        "instr": "You have two jugs and unlimited water. Fill, empty and pour between them until one jug holds exactly the amount asked."
+      }
+    },
+    "moves": "Moves",
+    "best": "Best possible",
+    "towerQ": "Move all {n} discs to the right peg",
+    "towerHint": "Drag or tap a top disc, then a peg",
+    "towerIllegal": "A bigger disc cannot go on a smaller one",
+    "londonQ": "Make it look like the picture",
+    "londonSub": "Possible in {n} moves",
+    "goal": "Goal",
+    "londonHint": "Drag or tap a top ball, then a peg",
+    "londonFull": "That peg is full",
+    "routeQ": "Visit all {n} stops and return",
+    "distance": "Distance",
+    "km": "mi",
+    "stops": "Stops",
+    "undo": "Undo",
+    "send": "Send the van",
+    "routeBest": "The shortest possible route!",
+    "routeOver": "{p}% longer than the best route",
+    "jugsQ": "Get exactly {g} {u} in one jug",
+    "litre": "L",
+    "fill": "Fill",
+    "empty": "Empty",
+    "perfect": "Perfect: the fewest possible moves!",
+    "solvedIn": "Solved in {n} moves",
+    "levels": [
+      [
+        88,
+        "Exceptional"
+      ],
+      [
+        72,
+        "High"
+      ],
+      [
+        55,
+        "Good"
+      ],
+      [
+        38,
+        "Developing"
+      ],
+      [
+        0,
+        "Emerging"
+      ]
+    ],
+    "types": {
+      "master": [
+        "The Grandmaster",
+        "You see several moves ahead and almost always find the shortest path. Planning is one of your clear strengths."
+      ],
+      "strategist": [
+        "The Strategist",
+        "You take time to think before you act, and it pays off: your solutions are close to the best possible."
+      ],
+      "quick": [
+        "The Quick Planner",
+        "You plan fast and still find efficient solutions. You build the plan while you move."
+      ],
+      "careful": [
+        "The Careful Builder",
+        "You think before you act, but some plans need extra moves along the way. Breaking big goals into sub-goals will help you most."
+      ],
+      "explorer": [
+        "The Explorer",
+        "You dive in and learn by doing. You reach the goal, but often with extra moves. A short pause before the first move can make a big difference."
+      ],
+      "low": [
+        "The Improviser",
+        "You prefer to act and adjust as you go. Planning one or two steps further ahead will make your solutions much shorter."
+      ]
+    },
+    "yourType": "Your planning type",
+    "profile": "Your profile",
+    "domains": {
+      "tower": "Step-by-step planning",
+      "london": "Planning to a goal",
+      "route": "Route optimisation",
+      "jugs": "Problem solving"
+    },
+    "styleH": "Your planning style",
+    "styleFast": "Acts fast",
+    "styleSlow": "Plans first",
+    "styleQuick": "You usually make your first move quickly and plan on the way. That is efficient for simple tasks, but bigger problems reward a longer first look.",
+    "styleDelib": "You usually think before your first move. That habit pays off most on complex, multi-step problems.",
+    "numbers": "Your numbers",
+    "stPlan": "Average time before the first move",
+    "sec_s": "sec",
+    "stExtra": "Extra moves in total",
+    "stRoute": "Routes compared with the best",
+    "optimal": "Optimal",
+    "stIllegal": "Moves against the rules",
+    "blind": "How to plan even better",
+    "tips": {
+      "tower": "break a big goal into sub-goals: to move a tower of four, first move the tower of three on top of it out of the way.",
+      "london": "start from the goal: ask which ball must be placed last, and keep its spot clear.",
+      "route": "look at the whole map before the first tap: visit nearby stops together and avoid crossing your own path.",
+      "jugs": "work backwards: ask which state comes one step before the goal, then how to reach that state."
+    },
+    "again": "Take the test again",
+    "backAria": "Back to tests",
+    "navLabel": "Tests",
+    "backTests": "Back to tests"
+  },
+  "minutes": 10,
+  "jugs": [
+    {
+      "cap": [
+        3,
+        5
+      ],
+      "goal": 4
+    },
+    {
+      "cap": [
+        4,
+        7
+      ],
+      "goal": 5
+    }
+  ]
+}

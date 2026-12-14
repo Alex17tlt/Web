@@ -211,6 +211,22 @@ function shouldSkipIndependent(p, val) {
   return false;
 }
 
+function shouldSkipStyleTest(p, val) {
+  if (shouldSkipGeneric(p, val)) return true;
+  if (/^#[0-9A-Fa-f]{3,8}$/.test(String(val).trim())) return true;
+  if (/gradient\(/.test(val)) return true;
+  return false;
+}
+
+function shouldSkipJustice(p, val) {
+  if (shouldSkipIndependent(p, val)) return true;
+  if (/\.(jart|kind|pair|risk|k)$/.test(p)) return true;
+  return false;
+}
+
+const STYLE_NOTE = "Note: These are member tests about decisions and planning. Translate every sentence, including option descriptions. Keep placeholders such as {n}, {t}, {g}, {u} and {p}. Keep dollar amounts and the $ symbol.";
+const JUSTICE_NOTE = "Note: Keep answer positions and step types. Do not translate illustration ids (jart), exercise kinds, pair labels, risk codes (low, med, high), or item keys. Keep personal names. Keep placeholder tokens such as {n} and {m}, and keep dollar amounts.";
+
 function collectStrings(obj, skipFn, prefix = "", list = []) {
   if (typeof obj === "string") {
     if (!skipFn(prefix, obj)) list.push({ path: prefix, text: obj });
@@ -358,14 +374,16 @@ async function translateJsonFile(relEn, relOut, langCode, meta, mode = "generic"
     return;
   }
   const src = JSON.parse(fs.readFileSync(path.join(root, relEn), "utf8"));
-  const skipFn = mode === "quiz" ? shouldSkipQuiz : mode === "member-test" ? shouldSkipMemberTest : shouldSkipGeneric;
+  const skipFn = mode === "quiz" ? shouldSkipQuiz : mode === "member-test" ? shouldSkipMemberTest : mode === "style-test" ? shouldSkipStyleTest : shouldSkipGeneric;
   const entries = collectStrings(src, skipFn);
   const note =
     mode === "quiz"
       ? `Note: In questions.q10.options, a..e are space objects and f ("Submarine") is the odd one out. In questions.q23, overtaking 3rd place puts you in 3rd place (option c). In questions.q33.options, keep all 6 options as distinct single concrete nouns, with option d translating "Station".`
       : mode === "member-test"
         ? `Note: These are scored member tests. Translate each option on its own and leave the correct option in the same position. In the verbal test, leave the English words being judged in English, including words inside HTML such as CANDID.`
-        : "";
+        : mode === "style-test"
+          ? STYLE_NOTE
+          : "";
   const chunks = Math.max(1, Math.ceil(entries.length / 45));
   console.log(`    ${entries.length} strings, ${chunks} chunk${chunks === 1 ? "" : "s"} of up to 45, 3 at a time`);
   const map = await translateEntries(entries, langCode, meta, note);
@@ -449,6 +467,9 @@ async function translateMissingJson(relEn, relOut, langCode, meta) {
     "tests.visualMemory.",
     "tests.focusConcentration.",
     "tests.emotionalIntelligence.",
+    "courses.hiddenJustice.",
+    "tests.decisionStyle.",
+    "tests.planningStrategy.",
   ];
   const missing = collectStrings(src, shouldSkipGeneric).filter(
     (entry) => !present.has(entry.path) && catalogPrefixes.some((prefix) => entry.path.startsWith(prefix)),
@@ -479,18 +500,16 @@ const MESSAGE_DIRS = [
   "messages/report",
 ];
 
-const NEW_TESTS = ["verbal-intelligence", "visual-memory", "focus-concentration", "emotional-intelligence"];
+const NEW_TESTS = ["decision-style", "planning-strategy"];
+const JUSTICE_EN = "content/courses/hidden-psychology-of-justice/justice-en.js";
+const justiceOut = (lang) => `content/courses/hidden-psychology-of-justice/justice-${lang}.js`;
 const CARD_PATHS = [
-  "courses.independentMind.name",
-  "courses.independentMind.description",
-  "tests.verbalIntelligence.name",
-  "tests.verbalIntelligence.description",
-  "tests.visualMemory.name",
-  "tests.visualMemory.description",
-  "tests.focusConcentration.name",
-  "tests.focusConcentration.description",
-  "tests.emotionalIntelligence.name",
-  "tests.emotionalIntelligence.description",
+  "courses.hiddenJustice.name",
+  "courses.hiddenJustice.description",
+  "tests.decisionStyle.name",
+  "tests.decisionStyle.description",
+  "tests.planningStrategy.name",
+  "tests.planningStrategy.description",
 ];
 
 function cardsMissing(lang) {
@@ -514,7 +533,7 @@ async function translateNewContent() {
       slug,
       !force && fs.existsSync(path.join(root, `content/tests/${slug}/i18n/${lang}.json`)),
     ]));
-    const course = !force && fs.existsSync(path.join(root, `content/courses/independent-mind/independent-${lang}.js`));
+    const course = !force && fs.existsSync(path.join(root, justiceOut(lang)));
     const cards = !force && cardsMissing(lang) === 0;
     return { lang, tests, course, cards };
   });
@@ -525,11 +544,11 @@ async function translateNewContent() {
   if (force) console.log(`--force is on: test and course files that already exist will be translated again.`);
   console.log(`\nAlready finished files are skipped. Ctrl+C is safe; run the same command again to continue.\n`);
   const col = (value) => String(value).padEnd(8);
-  console.log(`${col("locale")} ${col("verbal")} ${col("visual")} ${col("focus")} ${col("emotion")} ${col("course")} ${col("cards")}`);
+  console.log(`${col("locale")} ${col("decision")} ${col("planning")} ${col("justice")} ${col("cards")}`);
   for (const row of rows) {
     const mark = (done) => col(done ? "ok" : "todo");
     console.log(
-      `${col(row.lang)} ${mark(row.tests["verbal-intelligence"])} ${mark(row.tests["visual-memory"])} ${mark(row.tests["focus-concentration"])} ${mark(row.tests["emotional-intelligence"])} ${mark(row.course)} ${mark(row.cards)}`,
+      `${col(row.lang)} ${mark(row.tests["decision-style"])} ${mark(row.tests["planning-strategy"])} ${mark(row.course)} ${mark(row.cards)}`,
     );
   }
 
@@ -538,7 +557,7 @@ async function translateNewContent() {
     for (const slug of NEW_TESTS) {
       if (!row.tests[slug]) jobs.push({ lang: row.lang, label: slug, kind: "test", slug });
     }
-    if (!row.course) jobs.push({ lang: row.lang, label: "independent-mind", kind: "course" });
+    if (!row.course) jobs.push({ lang: row.lang, label: "hidden-psychology-of-justice", kind: "course" });
     if (!row.cards) jobs.push({ lang: row.lang, label: "library cards", kind: "cards" });
   }
 
@@ -560,17 +579,9 @@ async function translateNewContent() {
     const meta = TARGET_LOCALES[job.lang];
     console.log(`\n[${i + 1}/${jobs.length}] ${job.lang}  ${meta.name}  ${job.label}  |  ${jobs.length - i - 1} after this  |  elapsed ${fmtDuration(Date.now() - started)}`);
     if (job.kind === "test") {
-      await translateJsonFile(`content/tests/${job.slug}/i18n/en.json`, `content/tests/${job.slug}/i18n/${job.lang}.json`, job.lang, meta, "member-test");
+      await translateJsonFile(`content/tests/${job.slug}/i18n/en.json`, `content/tests/${job.slug}/i18n/${job.lang}.json`, job.lang, meta, "style-test");
     } else if (job.kind === "course") {
-      await translateCourseFile(
-        "content/courses/independent-mind/independent-en.js",
-        `content/courses/independent-mind/independent-${job.lang}.js`,
-        job.lang,
-        meta,
-        false,
-        shouldSkipIndependent,
-        "Note: Keep answer positions and step types. Translate the situations, questions and explanations. Keep placeholder tokens such as {n}, {o} and {name}.",
-      );
+      await translateCourseFile(JUSTICE_EN, justiceOut(job.lang), job.lang, meta, false, shouldSkipJustice, JUSTICE_NOTE);
     } else {
       await translateMissingJson("messages/library/en.json", `messages/library/${job.lang}.json`, job.lang, meta);
     }
@@ -611,6 +622,10 @@ async function translateNewContent() {
       shouldSkipIndependent,
       "Note: Keep answer positions and step types. Translate the situations, questions and explanations. Keep placeholder tokens such as {n}, {o} and {name}.",
     );
+    for (const slug of ["decision-style", "planning-strategy"]) {
+      await translateJsonFile(`content/tests/${slug}/i18n/en.json`, `content/tests/${slug}/i18n/${lang}.json`, lang, meta, "style-test");
+    }
+    await translateCourseFile(JUSTICE_EN, justiceOut(lang), lang, meta, false, shouldSkipJustice, JUSTICE_NOTE);
     await translateMissingJson("messages/library/en.json", `messages/library/${lang}.json`, lang, meta);
   }
 

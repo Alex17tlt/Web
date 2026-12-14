@@ -8,6 +8,11 @@ const files = [
   "content/courses/independent-mind/independent-en.js",
   "content/courses/independent-mind/engine.js",
   "content/courses/independent-mind/independent.js",
+  "content/tests/decision-style/index.html",
+  "content/tests/planning-strategy/index.html",
+  "content/courses/hidden-psychology-of-justice/justice-en.js",
+  "content/courses/hidden-psychology-of-justice/justice.js",
+  "content/courses/hidden-psychology-of-justice/engine.js",
 ];
 
 for (const f of files) {

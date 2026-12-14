@@ -56,6 +56,23 @@ const ICONS: Record<(typeof TESTS)[number]["slug"], React.ReactNode> = {
       <path d="M9 9h.01M15 9h.01" />
     </>
   ),
+  "decision-style": (
+    <>
+      <circle cx="6" cy="6" r="2" />
+      <circle cx="18" cy="6" r="2" />
+      <circle cx="12" cy="18" r="2" />
+      <path d="M12 16V8" />
+      <path d="M12 8L6 6" />
+      <path d="M12 8l6-2" />
+    </>
+  ),
+  "planning-strategy": (
+    <>
+      <circle cx="6" cy="18" r="2" />
+      <circle cx="18" cy="6" r="2" />
+      <path d="M8 16c4-1 4-7 8-8" />
+    </>
+  ),
 };
 
 /** Links to the tests we already have. */

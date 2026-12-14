@@ -1,0 +1,678 @@
+{
+  "ui": {
+    "tag": "Decision style · 8 minutes",
+    "title": "What kind of <em>decision maker</em> are you?",
+    "desc": "Everyday dilemmas, a balloon you can pump for money, bets, hidden information and choices where everyone else has an opinion. There are no right answers: just your style.",
+    "parts": "parts",
+    "minutes": "minutes",
+    "typesN": "types",
+    "start": "Start the test",
+    "go": "Start",
+    "partOf": "Part {n} of {t}",
+    "or": "or",
+    "rules": [
+      "There are no right or wrong answers.",
+      "Choose what you would really do, not what sounds best.",
+      "How quickly you decide is part of your profile.",
+      "Everything pauses if you leave the app."
+    ],
+    "disclaimer": "Your profile is based on research into decision styles, risk taking and social influence, including tasks like the Balloon Analogue Risk Task. The money in this test is not real. This is not a clinical or standardised assessment.",
+    "sec": {
+      "life": {
+        "name": "Everyday choices",
+        "title": "What would you do?",
+        "instr": "Six real-life situations, two options each. Go with your first honest answer."
+      },
+      "risk": {
+        "name": "Risk games",
+        "title": "Pump it or bank it",
+        "instr": "Each pump adds $1 to the balloon, but it can pop at any moment and you lose that money. Collect whenever you like. Then a few quick bets."
+      },
+      "info": {
+        "name": "Hidden information",
+        "title": "How much do you need to know?",
+        "instr": "The facts are hidden behind tiles. Open as many as you want, then decide. Open all of them or none: it is up to you."
+      },
+      "crowd": {
+        "name": "Other people",
+        "title": "Your choice or theirs?",
+        "instr": "Four choices where friends, ratings or the group have an opinion. Pick what you would really choose."
+      },
+      "life2": {
+        "name": "More choices",
+        "title": "A few more situations",
+        "instr": "Six more situations from everyday life. Trust your first answer."
+      }
+    },
+    "balQ": "Balloon {n} of {t}",
+    "thisBal": "In this balloon",
+    "bank": "Your bank",
+    "pump": "Pump +$1",
+    "collect": "Collect",
+    "betK": "Quick bet",
+    "sure": "Guaranteed",
+    "sureD": "No risk",
+    "flip": "Chance",
+    "flipD": "Could be better, could be worse",
+    "infoHint": "Tap tiles to reveal facts, then choose.",
+    "opened": "Facts opened: {n} of {t}",
+    "needK": "What you need",
+    "balanced": "Balanced",
+    "axes": {
+      "A": [
+        "Intuition",
+        "Analysis"
+      ],
+      "R": [
+        "Caution",
+        "Risk"
+      ],
+      "S": [
+        "Own judgement",
+        "Others"
+      ],
+      "P": [
+        "Deliberate",
+        "Fast"
+      ]
+    },
+    "types": {
+      "aro": [
+        "The Strategist",
+        "Calculated risks, your own call.",
+        "You collect the facts, weigh the odds and then act boldly, even when others would wait. You trust your analysis more than the crowd.",
+        [
+          "You spot opportunities that others miss",
+          "You stay calm when a decision is risky"
+        ],
+        [
+          "You may underrate what others know",
+          "Confidence in your numbers can hide blind spots"
+        ],
+        "Before a big bet, ask one person you trust to argue against it."
+      ],
+      "ars": [
+        "The Dealmaker",
+        "Bold moves, backed by data and allies.",
+        "You like ambitious choices, but you check the numbers and bring people with you. You are at your best when the stakes are high and the team is involved.",
+        [
+          "You turn ideas into shared plans",
+          "You balance courage with evidence"
+        ],
+        [
+          "You may chase approval for risky ideas",
+          "Group excitement can make a gamble look safer"
+        ],
+        "When everyone agrees with your bold plan, check the numbers one more time."
+      ],
+      "aco": [
+        "The Architect",
+        "Careful plans, built on facts.",
+        "You study the details, avoid unnecessary risk and rely on your own judgement. Your decisions are rarely spectacular and rarely wrong.",
+        [
+          "You make solid, well-reasoned choices",
+          "You are hard to rush or manipulate"
+        ],
+        [
+          "You can miss chances while you analyse",
+          "Too much caution can cost as much as risk"
+        ],
+        "Set a deadline for each decision: good enough today often beats perfect next month."
+      ],
+      "acs": [
+        "The Guardian",
+        "Safe choices that protect everyone.",
+        "You look at the facts, prefer the secure option and care about how your choices affect others. People trust you with important decisions.",
+        [
+          "You are reliable and thoughtful",
+          "You consider everyone involved"
+        ],
+        [
+          "You may avoid change for too long",
+          "Other people's worries can become yours"
+        ],
+        "Once in a while, choose the option you would pick if nobody could see your choice."
+      ],
+      "iro": [
+        "The Gambler",
+        "Trusts the gut and plays to win.",
+        "You decide fast, follow your instincts and enjoy taking chances. When your gut is right, you get there long before anyone else.",
+        [
+          "You act quickly when others hesitate",
+          "You are not afraid of uncertainty"
+        ],
+        [
+          "Gut feelings can be wrong without warning",
+          "Big risks without checks can be costly"
+        ],
+        "For decisions you cannot undo, wait one night and check one key fact first."
+      ],
+      "irs": [
+        "The Adventurer",
+        "Follows the spark and brings people along.",
+        "You love new experiences, trust your feelings and share your choices with others. Your energy makes people want to join you.",
+        [
+          "You make life interesting for everyone around you",
+          "You adapt quickly to new situations"
+        ],
+        [
+          "Group enthusiasm can push you too far",
+          "You may skip the details that matter"
+        ],
+        "When the whole group is excited, be the one who asks: what could go wrong?"
+      ],
+      "ico": [
+        "The Navigator",
+        "Quiet intuition, steady course.",
+        "You trust your inner sense of what is right and prefer safe, familiar paths. You rarely follow the crowd, and rarely take unnecessary risks.",
+        [
+          "You know what you want",
+          "You stay calm and independent"
+        ],
+        [
+          "You may stay in your comfort zone too long",
+          "Intuition can mistake the familiar for the best"
+        ],
+        "Try one small new thing each month: it trains your intuition with fresh experience."
+      ],
+      "ics": [
+        "The Diplomat",
+        "Reads the room, keeps everyone on board.",
+        "You sense what people feel, prefer harmony and choose options that feel safe for the group. People feel heard when you decide.",
+        [
+          "You build trust and agreement",
+          "You notice what others need"
+        ],
+        [
+          "You may put your own needs last",
+          "The group's choice is not always the best one"
+        ],
+        "Before you ask others, write down your own answer first, then compare."
+      ]
+    },
+    "yourType": "Your decision type",
+    "profile": "Your profile",
+    "strengthsH": "Your strengths",
+    "watchH": "Watch out for",
+    "numbers": "Your numbers",
+    "stBank": "Money from balloons",
+    "stPop": "Balloons popped",
+    "stGamble": "Bets where you chose chance",
+    "stInfo": "Facts you opened",
+    "stTime": "Average time per choice",
+    "sec_s": "sec",
+    "tipH": "One habit for better decisions",
+    "again": "Take the test again",
+    "backAria": "Back to tests",
+    "navLabel": "Tests",
+    "backTests": "Back to tests"
+  },
+  "content": {
+    "life": [
+      {
+        "tag": "Holiday",
+        "q": "You are choosing where to go on holiday.",
+        "opts": [
+          {
+            "t": "Book the place that felt right",
+            "d": "You saw it once and liked it",
+            "w": {
+              "A": -1
+            }
+          },
+          {
+            "t": "Compare five options first",
+            "d": "Prices, reviews, weather, flights",
+            "w": {
+              "A": 1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Career",
+        "q": "Two job offers are on your table.",
+        "opts": [
+          {
+            "t": "A stable company",
+            "d": "Good salary and a clear path",
+            "w": {
+              "R": -1
+            }
+          },
+          {
+            "t": "A young startup",
+            "d": "Lower salary, but shares that could be worth a lot",
+            "w": {
+              "R": 1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Big purchase",
+        "q": "You want to buy a car.",
+        "opts": [
+          {
+            "t": "Ask friends and family first",
+            "d": "Their opinion matters to you",
+            "w": {
+              "S": 1
+            }
+          },
+          {
+            "t": "Research and decide alone",
+            "d": "It is your money and your car",
+            "w": {
+              "S": -1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Gut or numbers",
+        "q": "The numbers point to option A. Your gut says B.",
+        "opts": [
+          {
+            "t": "Go with the numbers",
+            "d": "Feelings can mislead",
+            "w": {
+              "A": 1
+            }
+          },
+          {
+            "t": "Go with your gut",
+            "d": "Something feels off about A",
+            "w": {
+              "A": -1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "New restaurant",
+        "q": "At a restaurant you have never been to, you order…",
+        "opts": [
+          {
+            "t": "Something you have never tried",
+            "d": "Why else go somewhere new?",
+            "w": {
+              "R": 1
+            }
+          },
+          {
+            "t": "A dish you know you like",
+            "d": "No bad surprises",
+            "w": {
+              "R": -1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Team plan",
+        "q": "Your team prefers a different plan from yours.",
+        "opts": [
+          {
+            "t": "Go with the team",
+            "d": "Agreement matters more",
+            "w": {
+              "S": 1
+            }
+          },
+          {
+            "t": "Defend your plan",
+            "d": "You believe it is better",
+            "w": {
+              "S": -1
+            }
+          }
+        ]
+      }
+    ],
+    "life2": [
+      {
+        "tag": "A year abroad",
+        "q": "You are offered a year abroad. You must answer by tomorrow.",
+        "opts": [
+          {
+            "t": "Say yes",
+            "d": "You will figure it out",
+            "w": {
+              "R": 1
+            }
+          },
+          {
+            "t": "Say no",
+            "d": "Too much is unknown",
+            "w": {
+              "R": -1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "New city",
+        "q": "You are lost in a city you do not know.",
+        "opts": [
+          {
+            "t": "Ask a local",
+            "d": "People know best",
+            "w": {
+              "S": 1
+            }
+          },
+          {
+            "t": "Work it out with the map",
+            "d": "You like finding the way yourself",
+            "w": {
+              "S": -1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Big decision",
+        "q": "Before an important decision, you usually…",
+        "opts": [
+          {
+            "t": "Write down pros and cons",
+            "d": "Seeing it on paper helps",
+            "w": {
+              "A": 1
+            }
+          },
+          {
+            "t": "Sleep on it",
+            "d": "The answer comes by itself",
+            "w": {
+              "A": -1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Savings",
+        "q": "You have savings you will not need for ten years.",
+        "opts": [
+          {
+            "t": "Keep them as safe as possible",
+            "d": "Slow but steady",
+            "w": {
+              "R": -1
+            }
+          },
+          {
+            "t": "Choose something that can grow more",
+            "d": "With ups and downs along the way",
+            "w": {
+              "R": 1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "New idea",
+        "q": "You have an unusual idea at work.",
+        "opts": [
+          {
+            "t": "Test it quietly first",
+            "d": "Show it once it works",
+            "w": {
+              "S": -1
+            }
+          },
+          {
+            "t": "Share it and ask for feedback",
+            "d": "Others will make it better",
+            "w": {
+              "S": 1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Moving",
+        "q": "You must choose a new apartment today.",
+        "opts": [
+          {
+            "t": "Pick the one that felt like home",
+            "d": "First impressions count",
+            "w": {
+              "A": -1
+            }
+          },
+          {
+            "t": "Make a quick table of the facts",
+            "d": "Rent, commute, size",
+            "w": {
+              "A": 1
+            }
+          }
+        ]
+      }
+    ],
+    "bets": [
+      {
+        "q": "You won a prize. Which do you take?",
+        "sure": "$50 now",
+        "gamble": "50% chance of $120",
+        "p": 0.5,
+        "winT": "You won $120!",
+        "loseT": "No luck this time: $0"
+      },
+      {
+        "q": "A second prize. Which do you take?",
+        "sure": "$80 now",
+        "gamble": "50% chance of $150",
+        "p": 0.5,
+        "winT": "You won $150!",
+        "loseT": "No luck this time: $0"
+      },
+      {
+        "q": "You have to pay a fine. Which do you choose?",
+        "sure": "Pay $40",
+        "gamble": "50% chance to pay $100, or nothing",
+        "p": 0.5,
+        "winT": "Lucky: you pay nothing!",
+        "loseT": "Unlucky: you pay $100"
+      },
+      {
+        "q": "One more prize. Which do you take?",
+        "sure": "$30 now",
+        "gamble": "10% chance of $400",
+        "p": 0.1,
+        "winT": "Jackpot: $400!",
+        "loseT": "No luck this time: $0"
+      }
+    ],
+    "info": [
+      {
+        "q": "Choose an apartment to rent",
+        "opts": [
+          "Flat A",
+          "Flat B",
+          "Flat C"
+        ],
+        "rows": [
+          [
+            "Rent",
+            "$1,450",
+            "$1,380",
+            "$1,520"
+          ],
+          [
+            "Size",
+            "560 sq ft",
+            "610 sq ft",
+            "520 sq ft"
+          ],
+          [
+            "Commute",
+            "25 min",
+            "40 min",
+            "15 min"
+          ],
+          [
+            "Light",
+            "Bright",
+            "Average",
+            "Very bright"
+          ],
+          [
+            "Noise",
+            "Quiet",
+            "Very quiet",
+            "Busy street"
+          ],
+          [
+            "Floor",
+            "3rd, lift",
+            "1st",
+            "6th, no lift"
+          ],
+          [
+            "Pets",
+            "Allowed",
+            "No",
+            "Allowed"
+          ],
+          [
+            "Deposit",
+            "1 month",
+            "2 months",
+            "1 month"
+          ]
+        ]
+      },
+      {
+        "q": "Hire one of three candidates",
+        "opts": [
+          "Alex",
+          "Jordan",
+          "Sam"
+        ],
+        "rows": [
+          [
+            "Experience",
+            "6 years",
+            "3 years",
+            "9 years"
+          ],
+          [
+            "Skills test",
+            "82%",
+            "91%",
+            "74%"
+          ],
+          [
+            "Interview",
+            "Calm, structured",
+            "Energetic",
+            "Very confident"
+          ],
+          [
+            "References",
+            "Strong",
+            "Good",
+            "Mixed"
+          ],
+          [
+            "Salary ask",
+            "$68k",
+            "$60k",
+            "$75k"
+          ],
+          [
+            "Can start",
+            "In 1 month",
+            "Now",
+            "In 2 months"
+          ]
+        ]
+      }
+    ],
+    "crowd": [
+      {
+        "need": "You need a quiet place to work for two hours.",
+        "opts": [
+          {
+            "t": "Café Luna",
+            "d": "Lively, music, always full",
+            "badge": "Most popular",
+            "likes": 5,
+            "likesT": "Your friends love it",
+            "social": true
+          },
+          {
+            "t": "Reading Room",
+            "d": "Quiet, big tables, sockets",
+            "social": false
+          }
+        ]
+      },
+      {
+        "need": "You need a light laptop, because you travel every week.",
+        "opts": [
+          {
+            "t": "ProBook 16",
+            "d": "Powerful, weighs 5.3 lb",
+            "badge": "Bestseller",
+            "likes": 4,
+            "likesT": "Everyone at work has one",
+            "social": true
+          },
+          {
+            "t": "AirLite 13",
+            "d": "Weighs 2.4 lb, long battery life",
+            "social": false
+          }
+        ]
+      },
+      {
+        "need": "You love science fiction. It is movie night with friends.",
+        "opts": [
+          {
+            "t": "Go with the comedy",
+            "d": "Four of five friends voted for it",
+            "likes": 4,
+            "likesT": "Group vote",
+            "social": true
+          },
+          {
+            "t": "Suggest your sci-fi pick",
+            "d": "It just came out and has great reviews",
+            "social": false
+          }
+        ]
+      },
+      {
+        "need": "You need new running shoes. The store test says you need extra support.",
+        "opts": [
+          {
+            "t": "TrailFly X",
+            "d": "Light, but no extra support",
+            "badge": "Your best friend's favourite",
+            "likes": 3,
+            "likesT": "Three friends recommend it",
+            "social": true
+          },
+          {
+            "t": "StableRun 2",
+            "d": "Extra support, matches your test",
+            "social": false
+          }
+        ]
+      }
+    ]
+  },
+  "minutes": 8,
+  "pops": [
+    3,
+    5,
+    7,
+    9,
+    11,
+    13
+  ]
+}

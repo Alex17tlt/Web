@@ -138,7 +138,7 @@ async function checkDashboard() {
     /^(dashboard|result|domains|nav|legal|certificate\.pdf)\./.test(key) ||
     /^common\.(disclaimer|logout|support|themeSwitchLight|themeSwitchDark)$/.test(key) ||
     key === "billing.alreadyMember" || key === "tests.meta" ||
-    /^tests\.(quickIq|spatial|matrixReasoning|memoryCapacity|verbalIntelligence|visualMemory|focusConcentration|emotionalIntelligence)\.(name|description)$/.test(key) ||
+    /^tests\.(quickIq|spatial|matrixReasoning|memoryCapacity|verbalIntelligence|visualMemory|focusConcentration|emotionalIntelligence|decisionStyle|planningStrategy)\.(name|description)$/.test(key) ||
     /^games\.(nback|schulte|symbolMatch|stroopSwitch)\.name$/.test(key),
   );
   const sample = {
@@ -208,12 +208,13 @@ for (const lang of ALL_LOCALES) {
   }
   checkJsonPair("content/tests/quick-iq/i18n/en.json", `content/tests/quick-iq/i18n/${lang}.json`);
   checkJsonPair("content/tests/spatial-thinking/i18n/en.json", `content/tests/spatial-thinking/i18n/${lang}.json`);
-  for (const slug of ["verbal-intelligence", "visual-memory", "focus-concentration", "emotional-intelligence"]) {
+  for (const slug of ["verbal-intelligence", "visual-memory", "focus-concentration", "emotional-intelligence", "decision-style", "planning-strategy"]) {
     checkJsonPair(`content/tests/${slug}/i18n/en.json`, `content/tests/${slug}/i18n/${lang}.json`);
   }
   checkCoursePair("content/courses/sharp-mind/content-en.js", `content/courses/sharp-mind/content-${lang}.js`, lang);
   checkCoursePair("content/courses/beyond-iq/portrait-en.js", `content/courses/beyond-iq/portrait-${lang}.js`, lang);
   checkCoursePair("content/courses/independent-mind/independent-en.js", `content/courses/independent-mind/independent-${lang}.js`, lang);
+  checkCoursePair("content/courses/hidden-psychology-of-justice/justice-en.js", `content/courses/hidden-psychology-of-justice/justice-${lang}.js`, lang);
 }
 
 console.log(errors === 0 ? `OK: All ${ALL_LOCALES.length} locales passed validation!` : `FAILED with ${errors} error(s).`);
