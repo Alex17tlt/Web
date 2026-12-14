@@ -715,6 +715,7 @@ export type RevenueReport = {
   upsellCount: number;
   trialPrices: { amountCents: number; currency: string; count: number }[];
   upsellPrices: { amountCents: number; currency: string; count: number }[];
+  renewalPrices: { amountCents: number; currency: string; count: number }[];
   skippedCurrencies: string[];
   usdPerEur: number;
   usdPerJpy: number;
@@ -922,6 +923,7 @@ export type DynamicsDay = {
   renewalUsdCents: number;
   trialCount: number;
   upsellCount: number;
+  renewalCount: number;
 };
 
 export type DynamicsReport = {
@@ -992,6 +994,7 @@ export function dynamicsReport(params: {
       renewalUsdCents: revenue.renewalUsdCents,
       trialCount: revenue.trialCount,
       upsellCount: revenue.upsellCount,
+      renewalCount: revenue.renewalsCount,
     });
   }
 

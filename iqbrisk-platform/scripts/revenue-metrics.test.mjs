@@ -31,12 +31,22 @@ test("counts trials and upsells by charged price and keeps unknown currencies ou
       { email: "e@x.com", kind: "report", amountCents: 999, currency: "USD", refunded: false },
       { email: "f@x.com", kind: "report", amountCents: 999, currency: "USD", refunded: true },
     ],
-    [{ email: " A@x.com ", amountCents: 4199, currency: "USD" }],
+    [
+      { email: " A@x.com ", amountCents: 4199, currency: "USD" },
+      { email: "b@x.com", amountCents: 3999, currency: "EUR" },
+      { email: "g@x.com", amountCents: 4199, currency: "GBP" },
+    ],
     toUsd,
   );
 
   assert.equal(summary.trialCount, 4);
   assert.equal(summary.upsellCount, 1);
+  assert.equal(summary.renewalsCount, 3);
+  assert.deepEqual(summary.renewalPrices, [
+    { amountCents: 3999, currency: "EUR", count: 1 },
+    { amountCents: 4199, currency: "GBP", count: 1 },
+    { amountCents: 4199, currency: "USD", count: 1 },
+  ]);
   assert.deepEqual(summary.trialPrices, [
     { amountCents: 99, currency: "USD", count: 2 },
     { amountCents: 107, currency: "EUR", count: 1 },
@@ -44,7 +54,7 @@ test("counts trials and upsells by charged price and keeps unknown currencies ou
   ]);
   assert.equal(summary.trialUsdCents, 99 + 99 + Math.round(107 * 1.08));
   assert.equal(summary.reportUsdCents, 999);
-  assert.equal(summary.renewalUsdCents, 4199);
+  assert.equal(summary.renewalUsdCents, 4199 + Math.round(3999 * 1.08));
   assert.equal(summary.payingUsers, 3);
   assert.deepEqual(summary.skippedCurrencies, ["GBP"]);
   assert.equal(formatChargedPrices(summary.trialPrices, (cents, currency) => `${currency} ${cents}`), "2 × USD 99, 1 × EUR 107, 1 × GBP 99");

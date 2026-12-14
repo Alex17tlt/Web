@@ -60,6 +60,7 @@ export type RevenueSummary = {
   upsellCount: number;
   trialPrices: ChargedPrice[];
   upsellPrices: ChargedPrice[];
+  renewalPrices: ChargedPrice[];
   skippedCurrencies: string[];
 };
 
@@ -84,6 +85,7 @@ export function summarizeRevenue(
   let upsellCount = 0;
   const trialPrices: ChargedPrice[] = [];
   const upsellPrices: ChargedPrice[] = [];
+  const renewalPrices: ChargedPrice[] = [];
 
   for (const charge of charges) {
     if (charge.refunded) continue;
@@ -106,6 +108,8 @@ export function summarizeRevenue(
   }
 
   for (const renewal of renewals) {
+    renewalsCount += 1;
+    recordChargedPrice(renewalPrices, renewal.amountCents, renewal.currency);
     const usd = toUsdCents(renewal.amountCents, renewal.currency);
     if (usd == null) {
       skipped.add(renewal.currency.toUpperCase());
@@ -113,7 +117,6 @@ export function summarizeRevenue(
     }
     revenueUsdCents += usd;
     renewalUsdCents += usd;
-    renewalsCount += 1;
     if (renewal.email) payers.add(renewal.email.trim().toLowerCase());
   }
 
@@ -130,6 +133,7 @@ export function summarizeRevenue(
     upsellCount,
     trialPrices: sortedPrices(trialPrices),
     upsellPrices: sortedPrices(upsellPrices),
+    renewalPrices: sortedPrices(renewalPrices),
     skippedCurrencies: [...skipped].sort(),
   };
 }

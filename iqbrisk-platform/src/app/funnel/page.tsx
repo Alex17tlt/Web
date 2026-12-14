@@ -769,7 +769,6 @@ function RevenueSection({ report, ctx, children }: { report: RevenueReport; ctx:
     },
     { id: "revenue", label: "Total revenue", value: usd(report.revenueUsdCents) },
     { id: "payingUsers", label: "Paying users", value: report.payingUsers.toLocaleString() },
-    { id: "renewalRevenue", label: "Renewal revenue", value: usd(report.renewalUsdCents) },
   ] satisfies (Omit<DynamicsCard, "valueClass"> & { valueClass?: string })[]).map((c) => ({ valueClass: "text-2xl text-ink", ...c }));
 
   const productCards: DynamicsCard[] = [
@@ -777,18 +776,20 @@ function RevenueSection({ report, ctx, children }: { report: RevenueReport; ctx:
     { id: "trialRevenue", label: "Trial revenue", value: usd(report.trialUsdCents), valueClass: "text-2xl text-ink" },
     { id: "upsellCount", kind: "count", label: "Upsells bought", value: report.upsellCount.toLocaleString(), sub: chargedPriceLabel(report.upsellPrices), valueClass: "text-2xl text-ink" },
     { id: "reportRevenue", label: "Upsell revenue", value: usd(report.reportUsdCents), valueClass: "text-2xl text-ink" },
+    { id: "renewalCount", kind: "count", label: "Renewals paid", value: report.renewalsCount.toLocaleString(), sub: chargedPriceLabel(report.renewalPrices), valueClass: "text-2xl text-ink" },
+    { id: "renewalRevenue", label: "Renewal revenue", value: usd(report.renewalUsdCents), valueClass: "text-2xl text-ink" },
   ];
 
   return (
     <div className="space-y-4">
-      <DynamicsCards cards={cards} ctx={ctx} gridClass="grid grid-cols-2 gap-4 lg:grid-cols-3" />
+      <DynamicsCards cards={cards} ctx={ctx} gridClass="grid grid-cols-2 gap-4" />
       {children}
       <section aria-labelledby="trials-upsells-heading" className="card space-y-4 p-4 sm:p-5">
         <div>
-          <h2 id="trials-upsells-heading" className="text-lg font-extrabold text-ink">Trials & upsells</h2>
-          <p className="mt-1 text-xs text-muted">Quantity bought and the price actually charged. Revenue is the USD total for this range.</p>
+          <h2 id="trials-upsells-heading" className="text-lg font-extrabold text-ink">Trials, upsells & renewals</h2>
+          <p className="mt-1 text-xs text-muted">Quantity and the price actually charged. Revenue is the USD total for this range.</p>
         </div>
-        <DynamicsCards cards={productCards} ctx={ctx} inset gridClass="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3" />
+        <DynamicsCards cards={productCards} ctx={ctx} inset gridClass="grid grid-cols-2 gap-2 lg:grid-cols-3 sm:gap-3" />
       </section>
       <p className="text-xs text-muted">{note}</p>
     </div>
