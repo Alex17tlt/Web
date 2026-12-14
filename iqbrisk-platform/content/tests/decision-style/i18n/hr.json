@@ -1,0 +1,678 @@
+{
+  "ui": {
+    "tag": "Stil odlučivanja · 8 minuta",
+    "title": "Kakav si <em>odlučivač</em>?",
+    "desc": "Svakodnevne dileme, balon koji pumpaš za novac, oklade, skrivene informacije i odluke u kojima svi imaju svoje mišljenje. Nema točnih odgovora: samo tvoj stil.",
+    "parts": "dijelova",
+    "minutes": "minuta",
+    "typesN": "tipova",
+    "start": "Započni test",
+    "go": "Počni",
+    "partOf": "Dio {n} od {t}",
+    "or": "ili",
+    "rules": [
+      "Nema točnih ni pogrešnih odgovora.",
+      "Odaberi što bi stvarno napravio, a ne što zvuči najbolje.",
+      "Brzina odlučivanja dio je tvog profila.",
+      "Sve se pauzira ako izađeš iz aplikacije."
+    ],
+    "disclaimer": "Tvoj profil temelji se na istraživanjima stilova odlučivanja, preuzimanja rizika i društvenog utjecaja, uključujući zadatke poput Balloon Analogue Risk Task. Novac u ovom testu nije stvaran. Ovo nije klinička ni standardizirana procjena.",
+    "sec": {
+      "life": {
+        "name": "Svakodnevne odluke",
+        "title": "Što bi napravio?",
+        "instr": "Šest situacija iz stvarnog života, po dvije opcije. Osloni se na prvi iskren odgovor."
+      },
+      "risk": {
+        "name": "Igre rizika",
+        "title": "Pumpaj ili spremi",
+        "instr": "Svako pumpanje dodaje $1 u balon, ali on može puknuti u svakom trenutku i izgubit ćeš taj novac. Spremi kad god hoćeš. Zatim par brzih oklada."
+      },
+      "info": {
+        "name": "Skrivene informacije",
+        "title": "Koliko trebaš znati?",
+        "instr": "Činjenice su skrivene iza pločica. Otvori ih koliko hoćeš, pa odluči. Otvori sve ili ništa: tvoja je odluka."
+      },
+      "crowd": {
+        "name": "Drugi ljudi",
+        "title": "Tvoj izbor ili njihov?",
+        "instr": "Četiri odluke u kojima prijatelji, ocjene ili grupa imaju mišljenje. Odaberi ono što bi stvarno izabrao."
+      },
+      "life2": {
+        "name": "Još odluka",
+        "title": "Još par situacija",
+        "instr": "Šest situacija iz svakodnevnog života. Vjeruj svom prvom odgovoru."
+      }
+    },
+    "balQ": "Balon {n} od {t}",
+    "thisBal": "U ovom balonu",
+    "bank": "Tvoja kasa",
+    "pump": "Pumpaj +$1",
+    "collect": "Spremi",
+    "betK": "Brza oklada",
+    "sure": "Garantirano",
+    "sureD": "Bez rizika",
+    "flip": "Šansa",
+    "flipD": "Može biti bolje, može i gore",
+    "infoHint": "Dodirni pločice da otkriješ činjenice, pa odluči.",
+    "opened": "Otvorene činjenice: {n} od {t}",
+    "needK": "Što ti treba",
+    "balanced": "Uravnoteženo",
+    "axes": {
+      "A": [
+        "Intuicija",
+        "Analiza"
+      ],
+      "R": [
+        "Oprez",
+        "Rizik"
+      ],
+      "S": [
+        "Svoj sud",
+        "Drugi"
+      ],
+      "P": [
+        "Promišljen",
+        "Brzo"
+      ]
+    },
+    "types": {
+      "aro": [
+        "Strateg",
+        "Izračunati rizici, odluka je tvoja.",
+        "Skupljaš činjenice, procjenjuješ šanse i onda djeluješ smjelo, čak i kada bi drugi čekali. Više vjeruješ svojoj analizi nego većini.",
+        [
+          "Uočavaš prilike koje drugi previde",
+          "Zadržavaš mir kad je odluka rizična"
+        ],
+        [
+          "Možeš podcijeniti što drugi znaju",
+          "Samopouzdanje u vlastite brojke može sakriti slijepe točke"
+        ],
+        "Prije velikog uloga, zamoli nekoga kome vjeruješ da ti iznese argumente protiv toga."
+      ],
+      "ars": [
+        "Pregovarač",
+        "Smjeli potezi, potkrijepljeni podacima i saveznicima.",
+        "Voliš ambiciozne izbore, ali provjeravaš brojke i vodiš ljude sa sobom. U najboljem si izdanju kad su ulozi visoki, a tim uključen.",
+        [
+          "Pretvaraš ideje u zajedničke planove",
+          "Balansiraš hrabrost s dokazima"
+        ],
+        [
+          "Možeš tražiti odobravanje drugih za rizične ideje",
+          "Grupno oduševljenje može učiniti da kockanje izgleda sigurnije"
+        ],
+        "Kad se svi slažu s tvojim smjelim planom, još jednom provjeri brojke."
+      ],
+      "aco": [
+        "Arhitekt",
+        "Pažljivi planovi, utemeljeni na činjenicama.",
+        "Proučavaš detalje, izbjegavaš nepotrebni rizik i oslanjaš se na vlastiti sud. Tvoje odluke rijetko su spektakularne i rijetko pogrešne.",
+        [
+          "Donosiš čvrste, dobro utemeljene odluke",
+          "Teško te je požuriti ili manipulirati"
+        ],
+        [
+          "Možeš propustiti prilike dok analiziraš",
+          "Prevelik oprez može koštati jednako kao i rizik"
+        ],
+        "Postavi rok za svaku odluku: dovoljno dobro danas često je bolje od savršenog sljedećeg mjeseca."
+      ],
+      "acs": [
+        "Čuvar",
+        "Sigurni izbori koji štite sve.",
+        "Polaziš od činjenica, preferiraš sigurnu opciju i vodiš računa o tome kako tvoji izbori utječu na druge. Ljudi ti povjeravaju važne odluke.",
+        [
+          "Na tebe se može računati, a postupaš promišljeno",
+          "Uzimaš u obzir sve uključene"
+        ],
+        [
+          "Možeš predugo izbjegavati promjene",
+          "Tuđe brige mogu postati tvoje"
+        ],
+        "Ponekad odaberi opciju koju bi izabrao/la da nitko ne vidi tvoj izbor."
+      ],
+      "iro": [
+        "Kockar",
+        "Vjeruje crijevima i igra da pobijedi.",
+        "Brzo odlučuješ, slijediš instinkte i uživaš u riskiranju. Kad ti crijeva pogode, do cilja stižeš mnogo prije svih ostalih.",
+        [
+          "Djeluješ brzo kad drugi oklijevaju",
+          "Ne bojiš se neizvjesnosti"
+        ],
+        [
+          "Osjećaj u crijevima može pogriješiti bez upozorenja",
+          "Veliki rizici bez provjera mogu te skupo koštati"
+        ],
+        "Za odluke koje ne možeš poništiti, pričekaj jednu noć i prvo provjeri jednu ključnu činjenicu."
+      ],
+      "irs": [
+        "Avanturist",
+        "Slijedi iskru i vodi ljude sa sobom.",
+        "Voliš nove doživljaje, vjeruješ svojim osjećajima i dijeliš svoje izbore s drugima. Tvoja energija tjera ljude da ti se pridruže.",
+        [
+          "Činiš život zanimljivim svima oko sebe",
+          "Brzo se prilagođavaš novim situacijama"
+        ],
+        [
+          "Grupni entuzijazam može te odvesti predaleko",
+          "Možeš preskočiti bitne detalje"
+        ],
+        "Kada je cijela grupa oduševljena, budi osoba koja pita: što bi moglo poći po zlu?"
+      ],
+      "ico": [
+        "Navigator",
+        "Tiha intuicija, stalan kurs.",
+        "Vjeruješ svom unutarnjem osjećaju što je ispravno i biraš sigurne, poznate puteve. Rijetko slijediš masu i rijetko se upuštaš u nepotrebne rizike.",
+        [
+          "Znaš što želiš",
+          "Zadržavaš mir i neovisnost"
+        ],
+        [
+          "Možeš predugo ostati u svojoj zoni udobnosti",
+          "Intuicija može poznato uzeti za najbolje"
+        ],
+        "Svaki mjesec isprobaj jednu malu novu stvar: time treniraš svoju intuiciju svježim iskustvom."
+      ],
+      "ics": [
+        "Diplomat",
+        "Osjeća atmosferu i drži sve zajedno.",
+        "Uočavaš osjećaje drugih, preferiraš sklad i biraš opcije koje djeluju sigurno za grupu. Kada odlučuješ, ljudi imaju osjećaj da su saslušani.",
+        [
+          "Gradiš povjerenje i dogovor",
+          "Primjećuješ što drugi trebaju"
+        ],
+        [
+          "Možeš svoje potrebe staviti na zadnje mjesto",
+          "Izbor grupe nije uvijek najbolji"
+        ],
+        "Prije nego što pitaš druge, prvo zapiši svoj odgovor, a zatim ga usporedi."
+      ]
+    },
+    "yourType": "Tvoj tip odlučivanja",
+    "profile": "Tvoj profil",
+    "strengthsH": "Tvoje snage",
+    "watchH": "Pazi na",
+    "numbers": "Tvoji brojevi",
+    "stBank": "Novac iz balona",
+    "stPop": "Popučeni baloni",
+    "stGamble": "Oklade gdje je odabran slučaj",
+    "stInfo": "Otvorene činjenice",
+    "stTime": "Prosječno vrijeme po izboru",
+    "sec_s": "sek",
+    "tipH": "Jedna navika za bolje odluke",
+    "again": "Ponovi test",
+    "backAria": "Natrag na testove",
+    "navLabel": "Testovi",
+    "backTests": "Natrag na testove"
+  },
+  "content": {
+    "life": [
+      {
+        "tag": "Odmor",
+        "q": "Biraš kamo ćeš ići na odmor.",
+        "opts": [
+          {
+            "t": "Rezerviraj mjesto koje ti se činilo pravim.",
+            "d": "Jednom ga vidiš i sviđa ti se",
+            "w": {
+              "A": -1
+            }
+          },
+          {
+            "t": "Prvo usporedi pet opcija",
+            "d": "Cijene, recenzije, vrijeme, letovi",
+            "w": {
+              "A": 1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Karijera",
+        "q": "Na stolu su ti dvije ponude za posao.",
+        "opts": [
+          {
+            "t": "Stabilna tvrtka",
+            "d": "Dobra plaća i jasan put",
+            "w": {
+              "R": -1
+            }
+          },
+          {
+            "t": "Mladi startup",
+            "d": "Niža plaća, ali dionice koje bi mogle vrijediti puno",
+            "w": {
+              "R": 1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Velika kupnja",
+        "q": "Želiš kupiti auto.",
+        "opts": [
+          {
+            "t": "Prvo pitaj prijatelje i obitelj",
+            "d": "Njihovo mišljenje ti je važno",
+            "w": {
+              "S": 1
+            }
+          },
+          {
+            "t": "Istraži i odluči samostalno",
+            "d": "To je tvoj novac i tvoj auto",
+            "w": {
+              "S": -1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Intuicija ili brojevi",
+        "q": "Brojevi pokazuju na opciju A. Tvoja intuicija kaže B.",
+        "opts": [
+          {
+            "t": "Poslušaj brojeve",
+            "d": "Osjećaji mogu zavarati",
+            "w": {
+              "A": 1
+            }
+          },
+          {
+            "t": "Vodi se intuicijom",
+            "d": "Nešto ti ne štima s opcijom A",
+            "w": {
+              "A": -1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Novi restoran",
+        "q": "U restoranu u kojem nikad nisi bio, naručiš…",
+        "opts": [
+          {
+            "t": "Nešto što nikad nisi probao",
+            "d": "Zašto inače ići na novo mjesto?",
+            "w": {
+              "R": 1
+            }
+          },
+          {
+            "t": "Jelo koje znaš da ti se sviđa",
+            "d": "Bez loših iznenađenja",
+            "w": {
+              "R": -1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Timski plan",
+        "q": "Tvoj tim preferira drugačiji plan od tvog.",
+        "opts": [
+          {
+            "t": "Poslušaj tim",
+            "d": "Slog je važniji",
+            "w": {
+              "S": 1
+            }
+          },
+          {
+            "t": "Obrani svoj plan",
+            "d": "Vjeruješ da je bolji",
+            "w": {
+              "S": -1
+            }
+          }
+        ]
+      }
+    ],
+    "life2": [
+      {
+        "tag": "Godina u inozemstvu",
+        "q": "Nudi ti se godina dana u inozemstvu. Moraš odgovoriti do sutra.",
+        "opts": [
+          {
+            "t": "Reci da",
+            "d": "Nekako ćeš se snaći",
+            "w": {
+              "R": 1
+            }
+          },
+          {
+            "t": "Reci ne",
+            "d": "Previše je nepoznanica",
+            "w": {
+              "R": -1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Novi grad",
+        "q": "Izgubio si se u gradu koji ne poznaješ.",
+        "opts": [
+          {
+            "t": "Pitaj lokalca",
+            "d": "Ljudi znaju najbolje",
+            "w": {
+              "S": 1
+            }
+          },
+          {
+            "t": "Snađi se s kartom",
+            "d": "Voliš samostalno pronalaziti put",
+            "w": {
+              "S": -1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Velika odluka",
+        "q": "Prije važne odluke obično…",
+        "opts": [
+          {
+            "t": "Zapišem argumente za i protiv",
+            "d": "Na papiru mi je jasnije",
+            "w": {
+              "A": 1
+            }
+          },
+          {
+            "t": "Prespavam odluku",
+            "d": "Odgovor dođe sam od sebe",
+            "w": {
+              "A": -1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Štednja",
+        "q": "Imaš štednju koja ti deset godina neće trebati.",
+        "opts": [
+          {
+            "t": "Čuvam je što sigurnije moguće",
+            "d": "Polako, ali sigurno",
+            "w": {
+              "R": -1
+            }
+          },
+          {
+            "t": "Biram nešto što može više rasti",
+            "d": "S usponima i padovima na putu",
+            "w": {
+              "R": 1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Nova ideja",
+        "q": "Imaš neobičnu ideju na poslu.",
+        "opts": [
+          {
+            "t": "Prvo je diskretno testiram",
+            "d": "Pokažem je kad vidim da radi",
+            "w": {
+              "S": -1
+            }
+          },
+          {
+            "t": "Podijelim je i pitam za mišljenje",
+            "d": "Drugi će je učiniti još boljom",
+            "w": {
+              "S": 1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Selidba",
+        "q": "Danas moraš odabrati novi stan.",
+        "opts": [
+          {
+            "t": "Biram onaj koji mi je najviše ličio na dom",
+            "d": "Prvi dojmovi se računaju",
+            "w": {
+              "A": -1
+            }
+          },
+          {
+            "t": "Brzo napravim tablicu s činjenicama",
+            "d": "Najam, put do posla, veličina",
+            "w": {
+              "A": 1
+            }
+          }
+        ]
+      }
+    ],
+    "bets": [
+      {
+        "q": "Osvojio/la si nagradu. Koju biraš?",
+        "sure": "$50 odmah",
+        "gamble": "50% šanse za $120",
+        "p": 0.5,
+        "winT": "Osvojio/la si $120!",
+        "loseT": "Ovaj put nema sreće: $0"
+      },
+      {
+        "q": "Druga nagrada. Koju biraš?",
+        "sure": "$80 odmah",
+        "gamble": "50% šanse za $150",
+        "p": 0.5,
+        "winT": "Osvojio/la si $150!",
+        "loseT": "Ovaj put nema sreće: $0"
+      },
+      {
+        "q": "Moraš platiti kaznu. Koju biraš?",
+        "sure": "Platim $40",
+        "gamble": "50% šanse da platim $100, ili ništa",
+        "p": 0.5,
+        "winT": "Sreća: ne plaćaš ništa!",
+        "loseT": "Bez sreće: plaćaš $100"
+      },
+      {
+        "q": "Još jedna nagrada. Koju biraš?",
+        "sure": "$30 odmah",
+        "gamble": "10% šanse za $400",
+        "p": 0.1,
+        "winT": "Jackpot: $400!",
+        "loseT": "Ovaj put nema sreće: $0"
+      }
+    ],
+    "info": [
+      {
+        "q": "Odaberi stan za najam",
+        "opts": [
+          "Stan A",
+          "Stan B",
+          "Stan C"
+        ],
+        "rows": [
+          [
+            "Kirija",
+            "$1,450",
+            "$1,380",
+            "$1,520"
+          ],
+          [
+            "Veličina",
+            "52 m²",
+            "57 m²",
+            "48 m²"
+          ],
+          [
+            "Put do posla",
+            "25 min",
+            "40 min",
+            "15 min"
+          ],
+          [
+            "Svjetlost",
+            "Svijetlo",
+            "Prosječno",
+            "Vrlo svijetlo"
+          ],
+          [
+            "Buka",
+            "Mirno",
+            "Vrlo mirno",
+            "Prometna ulica"
+          ],
+          [
+            "Kat",
+            "3. kat, lift",
+            "1. kat",
+            "6. kat, bez lifta"
+          ],
+          [
+            "Ljubimci",
+            "Dopušteno",
+            "Ne",
+            "Dopušteno"
+          ],
+          [
+            "Kaucija",
+            "1 mjesec",
+            "2 mjeseca",
+            "1 mjesec"
+          ]
+        ]
+      },
+      {
+        "q": "Zaposli jednog od tri kandidata",
+        "opts": [
+          "Alex",
+          "Jordan",
+          "Sam"
+        ],
+        "rows": [
+          [
+            "Iskustvo",
+            "6 godina",
+            "3 godine",
+            "9 godina"
+          ],
+          [
+            "Test vještina",
+            "82%",
+            "91%",
+            "74%"
+          ],
+          [
+            "Intervju",
+            "Smiren, strukturiran",
+            "Energičan",
+            "Vrlo samopouzdan"
+          ],
+          [
+            "Reference",
+            "Snažne",
+            "Dobre",
+            "Mješovite"
+          ],
+          [
+            "Tražena plaća",
+            "$68k",
+            "$60k",
+            "$75k"
+          ],
+          [
+            "Može početi",
+            "Za 1 mjesec",
+            "Odmah",
+            "Za 2 mjeseca"
+          ]
+        ]
+      }
+    ],
+    "crowd": [
+      {
+        "need": "Trebaš mirno mjesto gdje možeš raditi dva sata.",
+        "opts": [
+          {
+            "t": "Café Luna",
+            "d": "Živahno, glazba, uvijek gužva",
+            "badge": "Najpopularniji",
+            "likes": 5,
+            "likesT": "Tvoji prijatelji ga obožavaju",
+            "social": true
+          },
+          {
+            "t": "Čitaonica",
+            "d": "Mirno, veliki stolovi, utičnice",
+            "social": false
+          }
+        ]
+      },
+      {
+        "need": "Trebaš lagan laptop jer svaki tjedan putuješ.",
+        "opts": [
+          {
+            "t": "ProBook 16",
+            "d": "Snažan, težak 5.3 lb",
+            "badge": "Najprodavaniji",
+            "likes": 4,
+            "likesT": "Svi na poslu ga imaju",
+            "social": true
+          },
+          {
+            "t": "AirLite 13",
+            "d": "Težak 2.4 lb, dugo traje baterija",
+            "social": false
+          }
+        ]
+      },
+      {
+        "need": "Obožavaš znanstvenu fantastiku. Večeras je filmska večer s prijateljima.",
+        "opts": [
+          {
+            "t": "Odaberi komediju",
+            "d": "Za nju je glasalo četvero od pet prijatelja",
+            "likes": 4,
+            "likesT": "Grupno glasanje",
+            "social": true
+          },
+          {
+            "t": "Predloži svoj sci-fi film",
+            "d": "Upravo je izašao i ima odlične recenzije",
+            "social": false
+          }
+        ]
+      },
+      {
+        "need": "Trebaš nove tenisice za trčanje. Test u trgovini kaže da ti treba dodatna potpora.",
+        "opts": [
+          {
+            "t": "TrailFly X",
+            "d": "Lagane, ali bez dodatne potpore",
+            "badge": "Omiljeni izbor tvog najboljeg prijatelja",
+            "likes": 3,
+            "likesT": "Tri prijatelja ga preporučuju",
+            "social": true
+          },
+          {
+            "t": "StableRun 2",
+            "d": "Dodatna potpora, odgovara tvom testu",
+            "social": false
+          }
+        ]
+      }
+    ]
+  },
+  "minutes": 8,
+  "pops": [
+    3,
+    5,
+    7,
+    9,
+    11,
+    13
+  ]
+}

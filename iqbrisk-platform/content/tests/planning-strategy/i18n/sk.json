@@ -1,0 +1,163 @@
+{
+  "ui": {
+    "tag": "Plánovanie a stratégia · 10 minút",
+    "title": "Ako ďaleko <em>dopredu myslíš</em>?",
+    "desc": "Veže na prestavenie, farebné gule na preskupenie, doručovacie trasy na naplánovanie a voda na odmeranie. Každá hádanka má najlepšie riešenie. Zisti, ako blízko sa mu dostaneš, a či plánuješ dopredu, alebo sa učíš praxou.",
+    "parts": "časti",
+    "minutes": "minút",
+    "puzzles": "hádaniek",
+    "start": "Spustiť test",
+    "go": "Štart",
+    "partOf": "Časť {n} z {t}",
+    "skip": "Preskočiť túto hádanku",
+    "rules": [
+      "Ťahaj kúsky prstom, alebo klepni, aby si ich zdvihol, a klepni, aby si ich položil.",
+      "Pred prvým ťahom si daj čas: čas na plánovanie je súčasťou výsledku.",
+      "Pri každej hádanke je zobrazený najmenší možný počet ťahov.",
+      "Ak opustíš aplikáciu, všetko sa pozastaví."
+    ],
+    "disclaimer": "Tvoje výsledky sú tréningová miera inšpirovaná klasickými plánovacími úlohami používanými v kognitívnom výskume, ako je Hanojská veža a Londýnska veža. Nejde o klinické ani štandardizované posúdenie.",
+    "sec": {
+      "tower": {
+        "name": "Veže",
+        "title": "Presuň vežu",
+        "instr": "Presuň celú vežu na pravú tyč. Ťahaj vždy len jeden disk a väčší disk nikdy nedávaj na menší."
+      },
+      "london": {
+        "name": "Farebné gule",
+        "title": "Vytvor obrázok",
+        "instr": "Preskup gule tak, aby zodpovedali malému obrázku. Tyče pojmu 3, 2 a 1 guľu. Snaž sa použiť čo najmenej ťahov."
+      },
+      "route": {
+        "name": "Doručovacie trasy",
+        "title": "Naplánuj najkratšiu trasu",
+        "instr": "Tvoja dodávka štartuje v depu, zastaví sa na každej zastávke a vráti sa späť. Klepni na zastávky v poradí, v akom chceš. Kratšie je lepšie."
+      },
+      "jugs": {
+        "name": "Vodné džbány",
+        "title": "Odmeraj presne",
+        "instr": "Máš dva džbány a neobmedzené množstvo vody. Napĺňaj, vyprázdnuj a prelievaj medzi nimi, kým jeden z džbánov nebude obsahovať presne požadované množstvo."
+      }
+    },
+    "moves": "Ťahy",
+    "best": "Najlepšie možné",
+    "towerQ": "Presuň všetky {n} disky na pravú tyč",
+    "towerHint": "Ťahaj alebo klepni na horný disk, potom na tyč",
+    "towerIllegal": "Väčší disk nemôžeš položiť na menší",
+    "londonQ": "Usporadaj to ako na obrázku",
+    "londonSub": "Možné v {n} ťahoch",
+    "goal": "Cieľ",
+    "londonHint": "Ťahaj alebo klepni na hornú guľu, potom na tyč",
+    "londonFull": "Táto tyč je plná",
+    "routeQ": "Zastav sa na všetkých {n} zastávkach a vráť sa",
+    "distance": "Vzdialenosť",
+    "km": "mi",
+    "stops": "Zastávky",
+    "undo": "Späť",
+    "send": "Poslať dodávku",
+    "routeBest": "Najkratšia možná trasa!",
+    "routeOver": "{p}% dlhšia ako najlepšia trasa",
+    "jugsQ": "Získaj presne {g} {u} v jednej nádobe",
+    "litre": "l",
+    "fill": "Naplň",
+    "empty": "Vyprázdni",
+    "perfect": "Perfektné: najmenej možných ťahov!",
+    "solvedIn": "Vyriešené v {n} ťahoch",
+    "levels": [
+      [
+        88,
+        "Výnimočná"
+      ],
+      [
+        72,
+        "Vysoká"
+      ],
+      [
+        55,
+        "Dobrá"
+      ],
+      [
+        38,
+        "Rozvíjajúca sa"
+      ],
+      [
+        0,
+        "Začínajúca"
+      ]
+    ],
+    "types": {
+      "master": [
+        "Velmajster",
+        "Vidíš niekoľko ťahov dopredu a takmer vždy nájdeš najkratšiu cestu. Plánovanie je jedna z tvojich jasných silných stránok."
+      ],
+      "strategist": [
+        "Stratég",
+        "Pred konaním si dávaš čas na premýšľanie a oplatí sa to: tvoje riešenia sú blízko toho najlepšieho možného."
+      ],
+      "quick": [
+        "Rýchly plánovač",
+        "Plánuješ rýchlo a aj tak nájdeš efektívne riešenia. Plán si buduješ priamo počas ťahov."
+      ],
+      "careful": [
+        "Opatrný staviteľ",
+        "Premýšľaš, kým konáš, ale niektoré plány potrebujú po ceste ťahy navyše. Rozdeľovanie veľkých cieľov na čiastkové ciele ti pomôže najviac."
+      ],
+      "explorer": [
+        "Prieskumník",
+        "Vrhneš sa do toho a učíš sa praxou. Cieľ dosiahneš, ale často s ťahmi navyše. Krátka pauza pred prvým ťahom môže znamenať veľký rozdiel."
+      ],
+      "low": [
+        "Improvizátor",
+        "Radšej konáš a prispôsobuješ sa priebežne. Naplánovanie si o jeden či dva kroky dopredu výrazne skráti tvoje riešenia."
+      ]
+    },
+    "yourType": "Tvoj typ plánovania",
+    "profile": "Tvoj profil",
+    "domains": {
+      "tower": "Plánovanie krok za krokom",
+      "london": "Plánovanie smerom k cieľu",
+      "route": "Optimalizácia trasy",
+      "jugs": "Riešenie problémov"
+    },
+    "styleH": "Tvoj štýl plánovania",
+    "styleFast": "Koná rýchlo",
+    "styleSlow": "Najprv plánuje",
+    "styleQuick": "Zvyčajne urobíš prvý ťah rýchlo a plánuješ po ceste. Pri jednoduchých úlohách je to efektívne, ale pri väčších problémoch sa oplatí najprv si ich dlhšie prezrieť.",
+    "styleDelib": "Zvyčajne sa najprv zamyslíš, kým urobíš prvý ťah. Tento zvyk sa najviac vyplatí pri zložitých problémoch s viacerými krokmi.",
+    "numbers": "Tvoje čísla",
+    "stPlan": "Priemerný čas pred prvým ťahom",
+    "sec_s": "s",
+    "stExtra": "Ťahy navyše celkovo",
+    "stRoute": "Trasy v porovnaní s najlepšou",
+    "optimal": "Optimálne",
+    "stIllegal": "Ťahy proti pravidlám",
+    "blind": "Ako plánovať ešte lepšie",
+    "tips": {
+      "tower": "rozdeľ veľký cieľ na čiastkové ciele: ak chceš presunúť vežu štyroch, najprv odstráň z cesty vežu troch, ktorá leží na nej.",
+      "london": "začni od cieľa: zamysli sa, ktorá guľa musí byť položená posledná, a nech jej miesto voľné.",
+      "route": "prezri si celú mapu pred prvým ťuknutím: zastávky blízko seba navštevuj spolu a vyhni sa pretínaniu vlastnej trasy.",
+      "jugs": "postupuj od konca: opýtaj sa, ktorý stav je jeden krok pred cieľom, a potom, ako sa k nemu dostať."
+    },
+    "again": "Zopakuj test",
+    "backAria": "Späť na testy",
+    "navLabel": "Testy",
+    "backTests": "Späť na testy"
+  },
+  "minutes": 10,
+  "jugs": [
+    {
+      "cap": [
+        3,
+        5
+      ],
+      "goal": 4
+    },
+    {
+      "cap": [
+        4,
+        7
+      ],
+      "goal": 5
+    }
+  ]
+}

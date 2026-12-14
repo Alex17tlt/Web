@@ -57,6 +57,10 @@
     "independentMind": {
       "name": "Itsenäinen mieli",
       "description": "Viisitoista oppituntia ryhmäpaineesta, auktoriteeteista ja rooleista. Katso, miten toimit, ja saat oman itsenäisyysprofiilisi."
+    },
+    "hiddenJustice": {
+      "name": "The Hidden Psychology of Justice",
+      "description": "Ten lessons on what quietly steers judges and juries: hunger, numbers, moods, faces and stories. Then see your own map."
     }
   },
   "tests": {
@@ -95,6 +99,14 @@
     "emotionalIntelligence": {
       "name": "Tunneälyn testi",
       "description": "Viisi haastetta ohimenevistä kasvoista, aidoista ja kohteliaisuushymyistä, viestien sävystä ja arkitilanteista."
+    },
+    "decisionStyle": {
+      "name": "Decision style test",
+      "description": "Everyday dilemmas, balloons, bets and choices where other people have an opinion. A profile of how you decide."
+    },
+    "planningStrategy": {
+      "name": "Planning and strategy test",
+      "description": "Towers, coloured balls, delivery routes and water jugs. See whether you plan first or learn by doing."
     }
   },
   "legal": {

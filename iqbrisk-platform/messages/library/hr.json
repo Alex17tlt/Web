@@ -57,6 +57,10 @@
     "independentMind": {
       "name": "Neovisan um",
       "description": "Petnaest lekcija o grupnom pritisku, autoritetu i ulogama. Pogledaj kako postupaš, a zatim dobiješ svoj profil neovisnosti."
+    },
+    "hiddenJustice": {
+      "name": "Skrivena psihologija pravde",
+      "description": "Deset lekcija o tome što tiho usmjerava suce i porote: glad, brojevi, raspoloženja, lica i priče. A zatim pogledaj svoju vlastitu kartu."
     }
   },
   "tests": {
@@ -95,6 +99,14 @@
     "emotionalIntelligence": {
       "name": "Test emocionalne inteligencije",
       "description": "Pet izazova o prolaznim licima, pravim i uljudnim osmjesima, tonu poruka i svakodnevnim situacijama."
+    },
+    "decisionStyle": {
+      "name": "Test stila odlučivanja",
+      "description": "Svakodnevne dileme, baloni, oklade i izbori u kojima drugi imaju svoje mišljenje. Profil toga kako odlučuješ."
+    },
+    "planningStrategy": {
+      "name": "Test planiranja i strategije",
+      "description": "Tornjevi, obojene kuglice, dostavne rute i vrčevi s vodom. Vidi planiraš li prvo ili učiš radeći."
     }
   },
   "legal": {

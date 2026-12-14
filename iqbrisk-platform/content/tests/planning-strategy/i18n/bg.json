@@ -1,0 +1,163 @@
+{
+  "ui": {
+    "tag": "Планиране и стратегия · 10 минути",
+    "title": "Колко напред <em>мислиш</em>?",
+    "desc": "Кули за сглобяване, цветни топки за подреждане, маршрути за доставка и вода за измерване. Всеки пъзел има най-добро решение. Разбери колко близо ще стигнеш и дали планираш първо, или се учиш в движение.",
+    "parts": "части",
+    "minutes": "минути",
+    "puzzles": "пъзела",
+    "start": "Започни теста",
+    "go": "Старт",
+    "partOf": "Част {n} от {t}",
+    "skip": "Пропусни този пъзел",
+    "rules": [
+      "Влачи елементите с пръст, или докосни, за да вземеш, и после докосни, за да поставиш.",
+      "Не бързай преди първия ход: времето за планиране е част от резултата ти.",
+      "Всеки пъзел показва най-малкия възможен брой ходове.",
+      "Всичко спира на пауза, ако напуснеш приложението."
+    ],
+    "disclaimer": "Резултатите ти са тренировъчен показател, вдъхновен от класическите задачи за планиране, използвани в когнитивните изследвания, като Кулата на Ханой и Кулата на Лондон. Това не е клинична или стандартизирана оценка.",
+    "sec": {
+      "tower": {
+        "name": "Кули",
+        "title": "Премести кулата",
+        "instr": "Премести цялата кула на десния колче. Мести по един диск наведнъж и никога не слагай по-голям диск върху по-малък."
+      },
+      "london": {
+        "name": "Цветни топки",
+        "title": "Напасни картинката",
+        "instr": "Пренареди топките, за да съвпадат с малката картинка. Колчетата побират 3, 2 и 1 топки. Опитай се да използваш възможно най-малко ходове."
+      },
+      "route": {
+        "name": "Маршрути за доставка",
+        "title": "Планирай най-краткия маршрут",
+        "instr": "Фургонът ти тръгва от депото, минава през всяка спирка и се връща. Докосни спирките в реда, който искаш. По-кратко е по-добре."
+      },
+      "jugs": {
+        "name": "Кани с вода",
+        "title": "Измери точно",
+        "instr": "Имаш две кани и неограничено количество вода. Пълни, изпразвай и преливай между тях, докато една от каните съдържа точно исканото количество."
+      }
+    },
+    "moves": "Ходове",
+    "best": "Оптимум",
+    "towerQ": "Премести всичките {n} диска на десния колче",
+    "towerHint": "Влачи или докосни горен диск, после колче",
+    "towerIllegal": "По-голям диск не може да се постави върху по-малък",
+    "londonQ": "Направи подредбата като на картинката",
+    "londonSub": "Възможно за {n} хода",
+    "goal": "Цел",
+    "londonHint": "Влачи или докосни горна топка, после колче",
+    "londonFull": "Това колче е пълно",
+    "routeQ": "Мини през всичките {n} спирки и се върни",
+    "distance": "Разстояние",
+    "km": "мили",
+    "stops": "Спирки",
+    "undo": "Върни",
+    "send": "Изпрати фургона",
+    "routeBest": "Най-краткият възможен маршрут!",
+    "routeOver": "{p}% по-дълъг от най-добрия маршрут",
+    "jugsQ": "Get exactly {g} {u} in one jug",
+    "litre": "L",
+    "fill": "Fill",
+    "empty": "Empty",
+    "perfect": "Perfect: the fewest possible moves!",
+    "solvedIn": "Solved in {n} moves",
+    "levels": [
+      [
+        88,
+        "Exceptional"
+      ],
+      [
+        72,
+        "High"
+      ],
+      [
+        55,
+        "Good"
+      ],
+      [
+        38,
+        "Developing"
+      ],
+      [
+        0,
+        "Emerging"
+      ]
+    ],
+    "types": {
+      "master": [
+        "The Grandmaster",
+        "You see several moves ahead and almost always find the shortest path. Planning is one of your clear strengths."
+      ],
+      "strategist": [
+        "The Strategist",
+        "You take time to think before you act, and it pays off: your solutions are close to the best possible."
+      ],
+      "quick": [
+        "The Quick Planner",
+        "You plan fast and still find efficient solutions. You build the plan while you move."
+      ],
+      "careful": [
+        "The Careful Builder",
+        "You think before you act, but some plans need extra moves along the way. Breaking big goals into sub-goals will help you most."
+      ],
+      "explorer": [
+        "The Explorer",
+        "You dive in and learn by doing. You reach the goal, but often with extra moves. A short pause before the first move can make a big difference."
+      ],
+      "low": [
+        "The Improviser",
+        "You prefer to act and adjust as you go. Planning one or two steps further ahead will make your solutions much shorter."
+      ]
+    },
+    "yourType": "Your planning type",
+    "profile": "Your profile",
+    "domains": {
+      "tower": "Step-by-step planning",
+      "london": "Planning to a goal",
+      "route": "Route optimisation",
+      "jugs": "Problem solving"
+    },
+    "styleH": "Your planning style",
+    "styleFast": "Acts fast",
+    "styleSlow": "Plans first",
+    "styleQuick": "You usually make your first move quickly and plan on the way. That is efficient for simple tasks, but bigger problems reward a longer first look.",
+    "styleDelib": "You usually think before your first move. That habit pays off most on complex, multi-step problems.",
+    "numbers": "Your numbers",
+    "stPlan": "Average time before the first move",
+    "sec_s": "sec",
+    "stExtra": "Extra moves in total",
+    "stRoute": "Routes compared with the best",
+    "optimal": "Optimal",
+    "stIllegal": "Moves against the rules",
+    "blind": "How to plan even better",
+    "tips": {
+      "tower": "break a big goal into sub-goals: to move a tower of four, first move the tower of three on top of it out of the way.",
+      "london": "start from the goal: ask which ball must be placed last, and keep its spot clear.",
+      "route": "look at the whole map before the first tap: visit nearby stops together and avoid crossing your own path.",
+      "jugs": "работи назад: попитай кое състояние е една стъпка преди целта, а после как да го достигнеш."
+    },
+    "again": "Повтори теста",
+    "backAria": "Назад към тестовете",
+    "navLabel": "Тестове",
+    "backTests": "Назад към тестовете"
+  },
+  "minutes": 10,
+  "jugs": [
+    {
+      "cap": [
+        3,
+        5
+      ],
+      "goal": 4
+    },
+    {
+      "cap": [
+        4,
+        7
+      ],
+      "goal": 5
+    }
+  ]
+}

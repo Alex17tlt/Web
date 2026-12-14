@@ -1,0 +1,163 @@
+{
+  "ui": {
+    "tag": "Suunnittelu ja strategia · 10 minuuttia",
+    "title": "Kuinka pitkälle <em>ajattelet</em>?",
+    "desc": "Torneja rakennettavaksi, värillisiä palloja järjesteltäväksi, toimitusreittejä suunniteltavaksi ja vettä mitattavaksi. Jokaisella pulmalla on paras ratkaisu. Selvitä, kuinka lähelle sitä pääset – ja suunnitteletko ensin vai opitko tekemällä.",
+    "parts": "osaa",
+    "minutes": "minuuttia",
+    "puzzles": "pulmaa",
+    "start": "Aloita testi",
+    "go": "Aloita",
+    "partOf": "Osa {n}/{t}",
+    "skip": "Ohita tämä pulma",
+    "rules": [
+      "Raahaa paloja sormella tai napauta poimiaksesi ja asettaaksesi.",
+      "Ota rauhallisesti ennen ensimmäistä siirtoa: suunnitteluaika on osa tulostasi.",
+      "Jokaisessa pulmassa näkyy pienin mahdollinen siirtojen määrä.",
+      "Kaikki pysähtyy, jos poistut sovelluksesta."
+    ],
+    "disclaimer": "Tuloksesi ovat harjoittelussa käytettävä mittari, joka on saanut inspiraationsa kognitiivisessa tutkimuksessa käytetyistä klassisista suunnittelutehtävistä, kuten Hanojn tornit ja Lontoon torni. Kyseessä ei ole kliininen tai standardoitu arviointi.",
+    "sec": {
+      "tower": {
+        "name": "Tornit",
+        "title": "Siirrä torni",
+        "instr": "Siirrä koko torni oikealle tolpalle. Siirrä yksi kiekko kerrallaan, äläkä koskaan aseta suurempaa kiekkoa pienemmän päälle."
+      },
+      "london": {
+        "name": "Värilliset pallot",
+        "title": "Sovita kuvaan",
+        "instr": "Järjestä pallot pienen kuvan mukaisiksi. Tolpat mahtavat 3, 2 ja 1 palloa. Yritä käyttää mahdollisimman vähän siirtoja."
+      },
+      "route": {
+        "name": "Toimitusreitit",
+        "title": "Suunnittele lyhin reitti",
+        "instr": "Pakettiautosi lähtee varikolta, käy jokaisella pysäkillä ja palaa takaisin. Napauta pysäkit haluamassasi järjestyksessä. Lyhyempi on parempi."
+      },
+      "jugs": {
+        "name": "Vesikannut",
+        "title": "Mittaa tarkasti",
+        "instr": "Sinulla on kaksi kannua ja rajattomasti vettä. Täytä, tyhjennä ja kaada niiden välillä, kunnes yhdessä kannussa on täsmälleen pyydetty määrä."
+      }
+    },
+    "moves": "Siirrot",
+    "best": "Paras mahdollinen",
+    "towerQ": "Siirrä kaikki {n} kiekkoa oikealle tolpalle",
+    "towerHint": "Raahaa tai napauta ylintä kiekkoa ja sitten tolppaa",
+    "towerIllegal": "Isompaa kiekkoa ei voi asettaa pienemmän päälle",
+    "londonQ": "Tee siitä kuvan mukainen",
+    "londonSub": "Mahdollinen {n} siirrolla",
+    "goal": "Tavoite",
+    "londonHint": "Raahaa tai napauta ylintä palloa ja sitten tolppaa",
+    "londonFull": "Tolppa on täynnä",
+    "routeQ": "Käy kaikilla {n} pysäkillä ja palaa takaisin",
+    "distance": "Etäisyys",
+    "km": "mi",
+    "stops": "Pysäkit",
+    "undo": "Kumoa",
+    "send": "Lähetä pakettiauto",
+    "routeBest": "Lyhin mahdollinen reitti!",
+    "routeOver": "{p} % pidempi kuin paras reitti",
+    "jugsQ": "Saa täsmälleen {g} {u} yhteen kannuun",
+    "litre": "L",
+    "fill": "Täytä",
+    "empty": "Tyhjennä",
+    "perfect": "Täydellistä: mahdollisimman vähän siirtoja!",
+    "solvedIn": "Ratkaistu {n} siirrolla",
+    "levels": [
+      [
+        88,
+        "Poikkeuksellinen"
+      ],
+      [
+        72,
+        "Korkea"
+      ],
+      [
+        55,
+        "Hyvä"
+      ],
+      [
+        38,
+        "Kehittyvä"
+      ],
+      [
+        0,
+        "Alkava"
+      ]
+    ],
+    "types": {
+      "master": [
+        "Suurmestari",
+        "Näet useita siirtoja eteenpäin ja löydät lähes aina lyhimmän reitin. Suunnittelu on yksi selkeistä vahvuuksistasi."
+      ],
+      "strategist": [
+        "Strategi",
+        "Käytät aikaa miettimiseen ennen kuin toimit, ja se kannattaa: ratkaisusi ovat lähellä parasta mahdollista."
+      ],
+      "quick": [
+        "Pikasuunnittelija",
+        "Suunnittelet nopeasti ja löydät silti tehokkaita ratkaisuja. Rakennat suunnitelmaa samalla kun liikut."
+      ],
+      "careful": [
+        "Huolellinen rakentaja",
+        "Mietit ennen kuin toimit, mutta jotkin suunnitelmat vaativat ylimääräisiä siirtoja matkan varrella. Isojen tavoitteiden pilkkominen osatavoitteisiin auttaa sinua eniten."
+      ],
+      "explorer": [
+        "Tutkimusmatkailija",
+        "Sukellat suoraan mukaan ja opit tekemällä. Pääset tavoitteeseen, mutta usein ylimääräisillä siirroilla. Lyhyt tauko ennen ensimmäistä siirtoa voi tehdä suuren eron."
+      ],
+      "low": [
+        "Improvisoija",
+        "Toimit mieluummin ja hienosäädät matkan varrella. Yhden tai kahden askeleen suunnittelu eteenpäin lyhentää ratkaisujasi huomattavasti."
+      ]
+    },
+    "yourType": "Suunnittelutyyppisi",
+    "profile": "Profiilisi",
+    "domains": {
+      "tower": "Vaiheittainen suunnittelu",
+      "london": "Suunnittelu tavoitteeseen",
+      "route": "Reitin optimointi",
+      "jugs": "Ongelmanratkaisu"
+    },
+    "styleH": "Suunnittelutyyli",
+    "styleFast": "Toimii nopeasti",
+    "styleSlow": "Suunnittelee ensin",
+    "styleQuick": "Teet yleensä ensimmäisen siirtosi nopeasti ja suunnittelet matkan varrella. Se on tehokasta yksinkertaisissa tehtävissä, mutta isommissa ongelmissa kannattaa tutustua tilanteeseen ensin hieman pidempään.",
+    "styleDelib": "Mietit yleensä ennen ensimmäistä siirtoasi. Tämä tapa kannattaa eniten monimutkaisissa, monivaiheisissa ongelmissa.",
+    "numbers": "Numerosi",
+    "stPlan": "Keskimääräinen aika ennen ensimmäistä siirtoa",
+    "sec_s": "s",
+    "stExtra": "Ylimääräisiä siirtoja yhteensä",
+    "stRoute": "Reitit parhaaseen verrattuna",
+    "optimal": "Optimaalinen",
+    "stIllegal": "Sääntöjen vastaiset siirrot",
+    "blind": "Näin suunnittelet vielä paremmin",
+    "tips": {
+      "tower": "pilko iso tavoite osatavoitteisiin: siirtääksesi neljän tornin, siirrä ensin sen päällä oleva kolmen torni pois tieltä.",
+      "london": "lähdä liikkeelle tavoitteesta: mieti, mikä pallo pitää asettaa viimeisenä, ja pidä sen paikka vapaa.",
+      "route": "tarkastele koko karttaa ennen ensimmäistä napautusta: käy lähekkäiset pysäkit yhdessä ja vältä oman reittisi ylittämistä.",
+      "jugs": "toimi taaksepäin: mieti, mikä tila on yksi askel ennen tavoitetta, ja miten siihen päästään."
+    },
+    "again": "Tee testi uudelleen",
+    "backAria": "Takaisin testeihin",
+    "navLabel": "Testit",
+    "backTests": "Takaisin testeihin"
+  },
+  "minutes": 10,
+  "jugs": [
+    {
+      "cap": [
+        3,
+        5
+      ],
+      "goal": 4
+    },
+    {
+      "cap": [
+        4,
+        7
+      ],
+      "goal": 5
+    }
+  ]
+}

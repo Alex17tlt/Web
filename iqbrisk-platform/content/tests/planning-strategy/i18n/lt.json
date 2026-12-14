@@ -1,0 +1,163 @@
+{
+  "ui": {
+    "tag": "Planavimas ir strategija · 10 minučių",
+    "title": "Kiek į priekį <em>galvoji</em>?",
+    "desc": "Bokštai, kuriuos reikia atstatyti, spalvoti kamuoliukai, kuriuos reikia pertvarkyti, pristatymo maršrutai, kuriuos reikia suplanuoti, ir vanduo, kurį reikia išmatuoti. Kiekvienas galvosūkis turi geriausią sprendimą. Sužinok, kaip arti jo prieini, ir ar pirmiausia planuoji, ar mokaisi veikdamas.",
+    "parts": "dalys",
+    "minutes": "minutės",
+    "puzzles": "galvosūkiai",
+    "start": "Pradėti testą",
+    "go": "Pradėti",
+    "partOf": "Dalis {n} iš {t}",
+    "skip": "Praleisti šį galvosūkį",
+    "rules": [
+      "Tempk elementus pirštu arba bakstelėk, kad paimtum, ir bakstelėk, kad padėtum.",
+      "Neskubėk prieš pirmąjį ėjimą: planavimo laikas yra tavo rezultato dalis.",
+      "Kiekvienas galvosūkis rodo mažiausią įmanomą ėjimų skaičių.",
+      "Jei išeisi iš programėlės, viskas sustos."
+    ],
+    "disclaimer": "Tavo rezultatai yra treniruočių rodiklis, įkvėptas klasikinių planavimo užduočių, naudojamų kognityviniuose tyrimuose, pavyzdžiui, Hanojaus bokšto ir Londono bokšto. Tai nėra klinikinis ar standartizuotas vertinimas.",
+    "sec": {
+      "tower": {
+        "name": "Bokštai",
+        "title": "Perkelk bokštą",
+        "instr": "Perkelk visą bokštą ant dešiniojo kaiščio. Kelk po vieną diską ir niekada nedėk didesnio disko ant mažesnio."
+      },
+      "london": {
+        "name": "Spalvoti kamuoliukai",
+        "title": "Sutapatink su paveikslėliu",
+        "instr": "Pertvarkyk kamuoliukus taip, kad jie atitiktų mažąjį paveikslėlį. Kaiščiai talpina 3, 2 ir 1 kamuoliuką. Pabandyk įveikti per kuo mažiau ėjimų."
+      },
+      "route": {
+        "name": "Pristatymo maršrutai",
+        "title": "Suplanuok trumpiausią maršrutą",
+        "instr": "Tavo furgonas startuoja iš depo, aplanko visas stoteles ir grįžta atgal. Bakstelėk stoteles norima tvarka. Kuo trumpiau, tuo geriau."
+      },
+      "jugs": {
+        "name": "Vandens ąsočiai",
+        "title": "Išmatuok tiksliai",
+        "instr": "Turi du ąsočius ir neribotą vandens kiekį. Pildyk, išpilk ir perpilk vandenį tarp jų, kol viename ąsotyje bus lygiai toks kiekis, kokio prašoma."
+      }
+    },
+    "moves": "Ėjimai",
+    "best": "Geriausias įmanomas",
+    "towerQ": "Perkelk visus {n} diskus ant dešiniojo kaiščio",
+    "towerHint": "Tempk arba bakstelėk viršutinį diską, tada kaištį",
+    "towerIllegal": "Didesnio disko negalima dėti ant mažesnio",
+    "londonQ": "Padaryk, kad atrodytų kaip paveikslėlyje",
+    "londonSub": "Įmanoma per {n} ėjimų",
+    "goal": "Tikslas",
+    "londonHint": "Tempk arba bakstelėk viršutinį kamuoliuką, tada kaištį",
+    "londonFull": "Šis kaištis pilnas",
+    "routeQ": "Aplankyk visas {n} stoteles ir grįžk",
+    "distance": "Atstumas",
+    "km": "myl.",
+    "stops": "Stotelės",
+    "undo": "Atšaukti",
+    "send": "Išsiųsti furgoną",
+    "routeBest": "Trumpiausias įmanomas maršrutas!",
+    "routeOver": "{p}% ilgesnis už geriausią maršrutą",
+    "jugsQ": "Surink tiksliai {g} {u} viename inde",
+    "litre": "L",
+    "fill": "Pripilti",
+    "empty": "Išpilti",
+    "perfect": "Puiku: mažiausias įmanomas ėjimų skaičius!",
+    "solvedIn": "Išspręsta per {n} ėjimų",
+    "levels": [
+      [
+        88,
+        "Išskirtinis"
+      ],
+      [
+        72,
+        "Aukštas"
+      ],
+      [
+        55,
+        "Geras"
+      ],
+      [
+        38,
+        "Tobulėjantis"
+      ],
+      [
+        0,
+        "Formuojantis"
+      ]
+    ],
+    "types": {
+      "master": [
+        "Didmeistris",
+        "Matai kelis ėjimus į priekį ir beveik visada randi trumpiausią kelią. Planavimas – viena tavo aiškiausių stipriųjų pusių."
+      ],
+      "strategist": [
+        "Strategas",
+        "Prieš veikdamas skiri laiko apmąstymams, ir tai atsiperka: tavo sprendimai arti pačių geriausių įmanomų."
+      ],
+      "quick": [
+        "Greitasis planuotojas",
+        "Planuoji greitai ir vis tiek randi efektyvių sprendimų. Planą kuri eidamas."
+      ],
+      "careful": [
+        "Kruopštus kūrėjas",
+        "Galvoji prieš veikdamas, tačiau kai kuriems planams reikia papildomų ėjimų kelyje. Labiausiai tau padės didelius tikslus skaidyti į mažesnius."
+      ],
+      "explorer": [
+        "Tyrinėtojas",
+        "Veržiesi į darbą ir mokaisi veikdamas. Tikslą pasieki, bet dažnai su papildomais ėjimais. Trumpa pauzė prieš pirmąjį ėjimą gali labai pakeisti rezultatą."
+      ],
+      "low": [
+        "Improvizatorius",
+        "Mėgsti veikti ir koreguoti kelyje. Planavimas vienu ar dviem žingsniais toliau padarys tavo sprendimus daug trumpesnius."
+      ]
+    },
+    "yourType": "Tavo planavimo tipas",
+    "profile": "Tavo profilis",
+    "domains": {
+      "tower": "Planavimas žingsnis po žingsnio",
+      "london": "Planavimas link tikslo",
+      "route": "Maršruto optimizavimas",
+      "jugs": "Problemų sprendimas"
+    },
+    "styleH": "Tavo planavimo stilius",
+    "styleFast": "Veikia greitai",
+    "styleSlow": "Pirmiausia planuoja",
+    "styleQuick": "Paprastai pirmąjį ėjimą darai greitai ir planuoji kelyje. Tai efektyvu paprastoms užduotims, bet didesnės problemos atlygina už ilgesnį pirmąjį apsižvalgymą.",
+    "styleDelib": "Paprastai prieš pirmąjį ėjimą pasvilsti. Tas įprotis labiausiai atsiperka sudėtingose, kelių žingsnių problemose.",
+    "numbers": "Tavo skaičiai",
+    "stPlan": "Vidutinis laikas iki pirmojo ėjimo",
+    "sec_s": "sek.",
+    "stExtra": "Papildomi ėjimai iš viso",
+    "stRoute": "Maršrutai, palyginti su geriausiu",
+    "optimal": "Optimalu",
+    "stIllegal": "Ėjimai prieš taisykles",
+    "blind": "Kaip planuoti dar geriau",
+    "tips": {
+      "tower": "skaidyk didelį tikslą į mažesnius: norėdamas perkelti keturių bokštą, pirmiausia trijų bokštą, esantį ant jo, nukelk nuo kelio.",
+      "london": "pradėk nuo tikslo: paklausk savęs, kuris kamuolys turi būti padėtas paskutinis, ir palik jo vietą laisvą.",
+      "route": "prieš pirmąjį paspaudimą apžiūrėk visą žemėlapį: netoliese esančias stoteles lankyki kartu ir venk kirsti savo paties kelią.",
+      "jugs": "veik atvirkščiai: paklausk, kuri būsena yra vienu žingsniu prieš tikslą, o paskui – kaip tą būseną pasiekti."
+    },
+    "again": "Atlik testą dar kartą",
+    "backAria": "Atgal į testus",
+    "navLabel": "Testai",
+    "backTests": "Atgal į testus"
+  },
+  "minutes": 10,
+  "jugs": [
+    {
+      "cap": [
+        3,
+        5
+      ],
+      "goal": 4
+    },
+    {
+      "cap": [
+        4,
+        7
+      ],
+      "goal": 5
+    }
+  ]
+}

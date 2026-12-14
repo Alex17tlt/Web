@@ -116,6 +116,10 @@
     "independentMind": {
       "name": "Mente indipendente",
       "description": "Quindici lezioni su pressione di gruppo, autorità e ruoli. Scopri come agisci e ottieni il tuo profilo di indipendenza."
+    },
+    "hiddenJustice": {
+      "name": "La psicologia nascosta della giustizia",
+      "description": "Dieci lezioni su ciò che orienta in silenzio giudici e giurie: fame, numeri, umori, volti e storie. Poi scopri la tua mappa."
     }
   },
   "tests": {
@@ -154,6 +158,14 @@
     "emotionalIntelligence": {
       "name": "Test di intelligenza emotiva",
       "description": "Cinque sfide su espressioni fugaci, sorrisi reali e di cortesia, tono dei messaggi e situazioni quotidiane."
+    },
+    "decisionStyle": {
+      "name": "Test sullo stile decisionale",
+      "description": "Dilemmi quotidiani, palloncini, scommesse e scelte su cui gli altri hanno un'opinione. Un profilo di come decidi."
+    },
+    "planningStrategy": {
+      "name": "Test di pianificazione e strategia",
+      "description": "Torri, palline colorate, percorsi di consegna e brocche d'acqua. Scopri se pianifichi prima o impari facendo."
     }
   },
   "legal": {

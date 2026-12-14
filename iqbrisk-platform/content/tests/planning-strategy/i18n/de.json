@@ -1,0 +1,163 @@
+{
+  "ui": {
+    "tag": "Planung & Strategie · 10 Minuten",
+    "title": "Wie weit <em>denkst du</em> voraus?",
+    "desc": "Türme zum Wiederaufbauen, farbige Bälle zum Umsortieren, Lieferrouten zum Planen und Wasser zum Abmessen. Jedes Rätsel hat eine beste Lösung. Finde heraus, wie nah du drankommst – und ob du erst planst oder beim Ausprobieren lernst.",
+    "parts": "Teile",
+    "minutes": "Minuten",
+    "puzzles": "Rätsel",
+    "start": "Test starten",
+    "go": "Start",
+    "partOf": "Teil {n} von {t}",
+    "skip": "Rätsel überspringen",
+    "rules": [
+      "Ziehe die Teile mit dem Finger oder tippe zum Aufheben und nochmal zum Ablegen.",
+      "Nimm dir Zeit vor dem ersten Zug: Die Planungszeit fließt in dein Ergebnis ein.",
+      "Jedes Rätsel zeigt die kleinstmögliche Anzahl an Zügen.",
+      "Alles pausiert, wenn du die App verlässt."
+    ],
+    "disclaimer": "Deine Ergebnisse sind ein Trainingswert, inspiriert von klassischen Planungsaufgaben aus der kognitiven Forschung wie den Türmen von Hanoi und dem Turm von London. Dies ist keine klinische oder standardisierte Bewertung.",
+    "sec": {
+      "tower": {
+        "name": "Türme",
+        "title": "Bewege den Turm",
+        "instr": "Bringe den ganzen Turm auf den rechten Stab. Bewege immer nur eine Scheibe und lege nie eine größere auf eine kleinere."
+      },
+      "london": {
+        "name": "Farbige Bälle",
+        "title": "Gleiche das Bild ab",
+        "instr": "Ordne die Bälle so um, dass sie zum kleinen Bild passen. Die Stäbe fassen 3, 2 und 1 Bälle. Versuche, mit möglichst wenigen Zügen auszukommen."
+      },
+      "route": {
+        "name": "Lieferrouten",
+        "title": "Plane die kürzeste Route",
+        "instr": "Dein Wagen startet am Depot, fährt jede Station an und kehrt zurück. Tippe die Stationen in der gewünschten Reihenfolge an. Kürzer ist besser."
+      },
+      "jugs": {
+        "name": "Wasserkrüge",
+        "title": "Miss genau ab",
+        "instr": "Du hast zwei Krüge und unbegrenzt Wasser. Fülle, leere und gieße hin und her, bis einer der Krüge genau die geforderte Menge enthält."
+      }
+    },
+    "moves": "Züge",
+    "best": "Bestmöglich",
+    "towerQ": "Bewege alle {n} Scheiben auf den rechten Stab",
+    "towerHint": "Ziehe eine oberste Scheibe oder tippe erst sie und dann einen Stab an",
+    "towerIllegal": "Eine größere Scheibe darf nicht auf eine kleinere",
+    "londonQ": "Mach es wie im Bild",
+    "londonSub": "In {n} Zügen möglich",
+    "goal": "Ziel",
+    "londonHint": "Ziehe einen obersten Ball oder tippe erst ihn und dann einen Stab an",
+    "londonFull": "Dieser Stab ist voll",
+    "routeQ": "Fahre alle {n} Stationen an und kehre zurück",
+    "distance": "Strecke",
+    "km": "mi",
+    "stops": "Stationen",
+    "undo": "Rückgängig",
+    "send": "Wagen losschicken",
+    "routeBest": "Die kürzestmögliche Route!",
+    "routeOver": "{p}% länger als die beste Route",
+    "jugsQ": "Fülle genau {g} {u} in einen Krug",
+    "litre": "L",
+    "fill": "Füllen",
+    "empty": "Leeren",
+    "perfect": "Perfekt: die wenigstmöglichen Züge!",
+    "solvedIn": "Gelöst in {n} Zügen",
+    "levels": [
+      [
+        88,
+        "Herausragend"
+      ],
+      [
+        72,
+        "Hoch"
+      ],
+      [
+        55,
+        "Gut"
+      ],
+      [
+        38,
+        "Im Aufbau"
+      ],
+      [
+        0,
+        "Beginnend"
+      ]
+    ],
+    "types": {
+      "master": [
+        "Der Großmeister",
+        "Du siehst mehrere Züge voraus und findest fast immer den kürzesten Weg. Planen gehört zu deinen klaren Stärken."
+      ],
+      "strategist": [
+        "Der Stratege",
+        "Du nimmst dir Zeit zum Nachdenken, bevor du handelst – und das zahlt sich aus: Deine Lösungen liegen nahe am Optimum."
+      ],
+      "quick": [
+        "Der schnelle Planer",
+        "Du planst schnell und findest trotzdem effiziente Lösungen. Du entwickelst den Plan, während du schon ziehst."
+      ],
+      "careful": [
+        "Der sorgfältige Baumeister",
+        "Du denkst nach, bevor du handelst, aber manche Pläne brauchen unterwegs zusätzliche Züge. Große Ziele in Teilziele aufzuteilen hilft dir am meisten."
+      ],
+      "explorer": [
+        "Der Entdecker",
+        "Du legst los und lernst durch Ausprobieren. Du erreichst das Ziel, aber oft mit zusätzlichen Zügen. Eine kurze Pause vor dem ersten Zug kann einen großen Unterschied machen."
+      ],
+      "low": [
+        "Der Improvisator",
+        "Du handelst lieber und passt unterwegs an. Wenn du ein bis zwei Schritte weiter vorausplanst, werden deine Lösungen viel kürzer."
+      ]
+    },
+    "yourType": "Dein Planungstyp",
+    "profile": "Dein Profil",
+    "domains": {
+      "tower": "Schritt-für-Schritt-Planung",
+      "london": "Zielorientierte Planung",
+      "route": "Routenoptimierung",
+      "jugs": "Problemlösung"
+    },
+    "styleH": "Dein Planungsstil",
+    "styleFast": "Handelt schnell",
+    "styleSlow": "Plant zuerst",
+    "styleQuick": "Du machst deinen ersten Zug meist schnell und planst unterwegs. Das ist bei einfachen Aufgaben effizient, doch bei größeren Problemen zahlt sich ein längerer erster Blick aus.",
+    "styleDelib": "Du denkst meistens erst nach, bevor du deinen ersten Zug machst. Diese Gewohnheit zahlt sich vor allem bei komplexen, mehrstufigen Problemen aus.",
+    "numbers": "Deine Zahlen",
+    "stPlan": "Durchschnittliche Zeit vor dem ersten Zug",
+    "sec_s": "Sek.",
+    "stExtra": "Zusätzliche Züge insgesamt",
+    "stRoute": "Routen im Vergleich zur besten Lösung",
+    "optimal": "Optimal",
+    "stIllegal": "Regelwidrige Züge",
+    "blind": "So planst du noch besser",
+    "tips": {
+      "tower": "zerlege ein großes Ziel in Teilziele: Um einen Turm aus vier Scheiben zu bewegen, räume zuerst den Turm aus drei Scheiben, der oben aufliegt, aus dem Weg.",
+      "london": "beginne beim Ziel: Überlege, welche Kugel zuletzt platziert werden muss, und halte ihren Platz frei.",
+      "route": "sieh dir vor dem ersten Tipp die ganze Karte an: Besuche nahe beieinander liegende Stopps zusammen und vermeide es, deinen eigenen Weg zu kreuzen.",
+      "jugs": "Rückwärts arbeiten: Frage dich, welcher Zustand einen Schritt vor dem Ziel liegt – und wie du diesen Zustand erreichst."
+    },
+    "again": "Test wiederholen",
+    "backAria": "Zurück zu den Tests",
+    "navLabel": "Tests",
+    "backTests": "Zurück zu den Tests"
+  },
+  "minutes": 10,
+  "jugs": [
+    {
+      "cap": [
+        3,
+        5
+      ],
+      "goal": 4
+    },
+    {
+      "cap": [
+        4,
+        7
+      ],
+      "goal": 5
+    }
+  ]
+}

@@ -57,6 +57,10 @@
     "independentMind": {
       "name": "Minte independentă",
       "description": "Cincisprezece lecții despre presiunea grupului, autoritate și roluri. Vezi cum acționezi, apoi obține profilul tău de independență."
+    },
+    "hiddenJustice": {
+      "name": "Psihologia ascunsă a justiției",
+      "description": "Zece lecții despre ce influențează discret judecătorii și juriile: foamea, cifrele, dispoziția, fețele și poveștile. Apoi vezi propria ta hartă."
     }
   },
   "tests": {
@@ -95,6 +99,14 @@
     "emotionalIntelligence": {
       "name": "Test de inteligență emoțională",
       "description": "Cinci provocări despre fețe trecătoare, zâmbete reale și politicoase, tonul mesajelor și situații cotidiene."
+    },
+    "decisionStyle": {
+      "name": "Test de stil decizional",
+      "description": "Dileme de zi cu zi, baloane, pariuri și alegeri în care și ceilalți au o părere. Un profil al modului în care decizi."
+    },
+    "planningStrategy": {
+      "name": "Test de planificare și strategie",
+      "description": "Turnuri, bile colorate, rute de livrare și vase cu apă. Vezi dacă planifici întâi sau înveți făcând."
     }
   },
   "legal": {

@@ -57,6 +57,10 @@
     "independentMind": {
       "name": "Nepriklausomas protas",
       "description": "Penkiolika pamokų apie grupės spaudimą, valdžią ir vaidmenis. Pamatysi, kaip elgiesi, o tada gausi savo nepriklausomumo profilį."
+    },
+    "hiddenJustice": {
+      "name": "Paslėpta teisingumo psichologija",
+      "description": "Dešimt pamokų apie tai, kas nepastebimai veikia teisėjus ir prisiekusiuosius: alkis, skaičiai, nuotaikos, veidai ir istorijos. Tada pamatysi savo žemėlapį."
     }
   },
   "tests": {
@@ -95,6 +99,14 @@
     "emotionalIntelligence": {
       "name": "Emocinio intelekto testas",
       "description": "Penki iššūkiai apie vos akimirksnį matomus veidus, tikras ir mandagias šypsenas, žinučių toną ir kasdienes situacijas."
+    },
+    "decisionStyle": {
+      "name": "Sprendimų stiliaus testas",
+      "description": "Kasdienės dilemos, balionai, statymai ir pasirinkimai, kuriuose kiti turi savo nuomonę. Tavo sprendimų profilis."
+    },
+    "planningStrategy": {
+      "name": "Planavimo ir strategijos testas",
+      "description": "Bokštai, spalvoti kamuoliukai, pristatymo maršrutai ir vandens ąsočiai. Pamatysi, ar pirmiausia planuoji, ar mokaisi darant."
     }
   },
   "legal": {

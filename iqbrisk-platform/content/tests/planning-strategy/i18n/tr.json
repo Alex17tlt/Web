@@ -1,0 +1,163 @@
+{
+  "ui": {
+    "tag": "Planlama ve strateji · 10 dakika",
+    "title": "Ne kadar ileriye <em>düşünüyorsun</em>?",
+    "desc": "Yeniden inşa edilecek kuleler, dizilecek renkli toplar, planlanacak teslimat rotaları ve ölçülecek sular. Her bulmacanın en iyi çözümü var. Ne kadar yaklaştığını ve önce plan mı yapıyorsun yoksa yaparak mı öğrendiğini keşfet.",
+    "parts": "bölüm",
+    "minutes": "dakika",
+    "puzzles": "bulmaca",
+    "start": "Teste başla",
+    "go": "Başla",
+    "partOf": "Bölüm {n}/{t}",
+    "skip": "Bu bulmacayı atla",
+    "rules": [
+      "Parçaları parmağınla sürükle ya da almak için dokun, yerleştirmek için tekrar dokun.",
+      "İlk hamleden önce acele etme: planlama süresi de sonucunun bir parçası.",
+      "Her bulmaca mümkün olan en az hamle sayısını gösterir.",
+      "Uygulamadan ayrılırsan her şey duraklar."
+    ],
+    "disclaimer": "Sonuçların, bilişsel araştırmalarda kullanılan Hanoi Kulesi ve Londra Kulesi gibi klasik planlama görevlerinden esinlenen bir eğitim ölçümüdür. Bu klinik veya standartlaştırılmış bir değerlendirme değildir.",
+    "sec": {
+      "tower": {
+        "name": "Kuleler",
+        "title": "Kuleyi taşı",
+        "instr": "Tüm kuleyi sağdaki çubuğa taşı. Bir seferde bir diski taşı ve asla büyük diski küçük diskin üstüne koyma."
+      },
+      "london": {
+        "name": "Renkli toplar",
+        "title": "Resimle eşleştir",
+        "instr": "Topları küçük resimle eşleşecek şekilde yeniden diz. Çubuklar 3, 2 ve 1 top tutuyor. En az hamleyi kullanmaya çalış."
+      },
+      "route": {
+        "name": "Teslimat rotaları",
+        "title": "En kısa rotayı planla",
+        "instr": "Aracın depodan başlar, her durağa uğrar ve geri döner. Duraklara istediğin sırayla dokun. Kısa olan daha iyi."
+      },
+      "jugs": {
+        "name": "Su sürahileri",
+        "title": "Tam ölçüyü al",
+        "instr": "İki sürahin ve sınırsız suyun var. İstenen miktarı tam olarak bir sürahi tutana kadar doldur, boşalt ve birbirine aktar."
+      }
+    },
+    "moves": "Hamle",
+    "best": "En iyi olası",
+    "towerQ": "Tüm {n} diski sağdaki çubuğa taşı",
+    "towerHint": "Üstteki diski sürükle ya da dokun, sonra çubuğa dokun",
+    "towerIllegal": "Büyük disk küçük diskin üstüne konamaz",
+    "londonQ": "Resimdeki gibi yap",
+    "londonSub": "{n} hamlede mümkün",
+    "goal": "Hedef",
+    "londonHint": "Üstteki topu sürükle ya da dokun, sonra çubuğa dokun",
+    "londonFull": "O çubuk dolu",
+    "routeQ": "Tüm {n} durağa uğra ve geri dön",
+    "distance": "Mesafe",
+    "km": "mil",
+    "stops": "Durak",
+    "undo": "Geri al",
+    "send": "Aracı yola çıkar",
+    "routeBest": "En kısa olası rota!",
+    "routeOver": "En iyi rotadan %{p} daha uzun",
+    "jugsQ": "Bir sürahide tam olarak {g} {u} elde et",
+    "litre": "L",
+    "fill": "Doldur",
+    "empty": "Boşalt",
+    "perfect": "Mükemmel: mümkün olan en az hamle!",
+    "solvedIn": "{n} hamlede çözüldü",
+    "levels": [
+      [
+        88,
+        "Olağanüstü"
+      ],
+      [
+        72,
+        "Yüksek"
+      ],
+      [
+        55,
+        "İyi"
+      ],
+      [
+        38,
+        "Gelişen"
+      ],
+      [
+        0,
+        "Yükselen"
+      ]
+    ],
+    "types": {
+      "master": [
+        "Büyükusta",
+        "Birkaç hamle ileriyi görürsün ve neredeyse her zaman en kısa yolu bulursun. Planlama, senin en belirgin güçlerinden biri."
+      ],
+      "strategist": [
+        "Stratejist",
+        "Harekete geçmeden önce düşünmeye zaman ayırırsın ve bu karşılığını verir: çözümlerin mümkün olan en iyisine yakın olur."
+      ],
+      "quick": [
+        "Hızlı Planlayıcı",
+        "Hızlı plan yapar ve yine de verimli çözümler bulursun. Planı hareket ederken kurarsın."
+      ],
+      "careful": [
+        "Dikkatli Kurucu",
+        "Harekete geçmeden önce düşünürsün, ama bazı planlar yol boyunca ekstra hamle gerektirir. Büyük hedefleri alt hedeflere bölmek sana en çok yardımcı olacak."
+      ],
+      "explorer": [
+        "Kâşif",
+        "Hemen dalıp yaparak öğrenirsin. Hedefe ulaşırsın ama çoğu zaman ekstra hamlelerle. İlk hamleden önce kısa bir mola büyük fark yaratabilir."
+      ],
+      "low": [
+        "Doğaçlamacı",
+        "Harekete geçmeyi ve yol boyunca ayarlamayı tercih edersin. Bir-iki adım daha ileriyi planlamak çözümlerini çok daha kısa hale getirir."
+      ]
+    },
+    "yourType": "Planlama tipin",
+    "profile": "Profilin",
+    "domains": {
+      "tower": "Adım adım planlama",
+      "london": "Hedefe yönelik planlama",
+      "route": "Rota optimizasyonu",
+      "jugs": "Problem çözme"
+    },
+    "styleH": "Planlama tarzın",
+    "styleFast": "Hızlı davranır",
+    "styleSlow": "Önce planlar",
+    "styleQuick": "Genellikle ilk hamleni hızlı yapar ve yol boyunca planlarsın. Bu, basit görevler için verimlidir, ama daha büyük problemler ilk bakış için biraz daha fazla zaman ayırmayı ödüllendirir.",
+    "styleDelib": "Genellikle ilk hamleden önce düşünürsün. Bu alışkanlık en çok karmaşık, çok adımlı problemlerde karşılığını verir.",
+    "numbers": "Rakamların",
+    "stPlan": "İlk hamleden önceki ortalama süre",
+    "sec_s": "sn",
+    "stExtra": "Toplam ekstra hamle",
+    "stRoute": "En iyiye göre rotalar",
+    "optimal": "Optimal",
+    "stIllegal": "Kural dışı hamleler",
+    "blind": "Nasıl daha da iyi planlarsın",
+    "tips": {
+      "tower": "büyük bir hedefi alt hedeflere böl: dörtlü bir kuleyi taşımak için önce üstündeki üçlü kuleyi yoldan çek.",
+      "london": "hedeften başla: hangi topun en son yerleştirilmesi gerektiğini sor ve onun yerini boş tut.",
+      "route": "ilk dokunuştan önce tüm haritaya bak: yakın durakları birlikte gez ve kendi yolunu kesmekten kaçın.",
+      "jugs": "geriye doğru çalış: hedeften bir adım önceki durumun ne olduğunu sor, sonra o duruma nasıl ulaşacağını düşün."
+    },
+    "again": "Testi tekrar çöz",
+    "backAria": "Testlere dön",
+    "navLabel": "Testler",
+    "backTests": "Testlere dön"
+  },
+  "minutes": 10,
+  "jugs": [
+    {
+      "cap": [
+        3,
+        5
+      ],
+      "goal": 4
+    },
+    {
+      "cap": [
+        4,
+        7
+      ],
+      "goal": 5
+    }
+  ]
+}

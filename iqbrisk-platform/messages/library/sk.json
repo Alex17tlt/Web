@@ -57,6 +57,10 @@
     "independentMind": {
       "name": "Nezávislá myseľ",
       "description": "Pätnásť lekcií o skupinovom tlaku, autorite a rolách. Uvidíš, ako konáš, a potom získaš svoj profil nezávislosti."
+    },
+    "hiddenJustice": {
+      "name": "Skrytá psychológia spravodlivosti",
+      "description": "Desať lekcií o tom, čo potichu riadi sudcov a poroty: hlad, čísla, nálady, tváre a príbehy. Potom uvidíš aj svoju vlastnú mapu."
     }
   },
   "tests": {
@@ -95,6 +99,14 @@
     "emotionalIntelligence": {
       "name": "Test emocionálnej inteligencie",
       "description": "Päť výziev na mihavé tváre, úprimné a zdvorilé úsmevy, tón správ a každodenné situácie."
+    },
+    "decisionStyle": {
+      "name": "Test štýlu rozhodovania",
+      "description": "Každodenné dilemy, balóniky, stávky a voľby, pri ktorých majú názor aj ostatní. Profil toho, ako rozhoduješ."
+    },
+    "planningStrategy": {
+      "name": "Test plánovania a stratégie",
+      "description": "Veže, farebné gule, doručovacie trasy a kanvice s vodou. Zisti, či najprv plánuješ, alebo sa učíš za chodu."
     }
   },
   "legal": {

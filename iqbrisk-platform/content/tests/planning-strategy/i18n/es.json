@@ -1,0 +1,163 @@
+{
+  "ui": {
+    "tag": "Planificación y estrategia · 10 minutos",
+    "title": "¿Hasta dónde <em>piensas</em>?",
+    "desc": "Torres que reconstruir, bolas de colores que reordenar, rutas de reparto que planificar y agua que medir. Cada puzle tiene una solución óptima. Descubre lo cerca que llegas y si planificas primero o aprendes haciendo.",
+    "parts": "partes",
+    "minutes": "minutos",
+    "puzzles": "puzles",
+    "start": "Empezar el test",
+    "go": "Empezar",
+    "partOf": "Parte {n} de {t}",
+    "skip": "Saltar este puzle",
+    "rules": [
+      "Arrastra las piezas con el dedo, o toca para coger y toca para colocar.",
+      "Tómate tu tiempo antes del primer movimiento: el tiempo de planificación forma parte de tu resultado.",
+      "Cada puzle muestra el número mínimo posible de movimientos.",
+      "Todo se pausa si sales de la app."
+    ],
+    "disclaimer": "Tus resultados son una medida de entrenamiento inspirada en tareas clásicas de planificación utilizadas en la investigación cognitiva, como la Torre de Hanói y la Torre de Londres. No es una evaluación clínica ni estandarizada.",
+    "sec": {
+      "tower": {
+        "name": "Torres",
+        "title": "Mueve la torre",
+        "instr": "Mueve toda la torre a la varilla de la derecha. Mueve un disco cada vez y nunca pongas un disco más grande sobre uno más pequeño."
+      },
+      "london": {
+        "name": "Bolas de colores",
+        "title": "Reproduce la imagen",
+        "instr": "Reordena las bolas para que coincidan con la imagen pequeña. Las varillas tienen capacidad para 3, 2 y 1 bolas. Intenta usar el menor número de movimientos."
+      },
+      "route": {
+        "name": "Rutas de reparto",
+        "title": "Planifica la ruta más corta",
+        "instr": "Tu furgoneta sale del almacén, visita todas las paradas y vuelve. Toca las paradas en el orden que quieras. Cuanto más corta, mejor."
+      },
+      "jugs": {
+        "name": "Jarras de agua",
+        "title": "Mide con exactitud",
+        "instr": "Tienes dos jarras y agua ilimitada. Llena, vacía y vierte entre ellas hasta que una jarra contenga exactamente la cantidad pedida."
+      }
+    },
+    "moves": "Movimientos",
+    "best": "Óptimo",
+    "towerQ": "Mueve los {n} discos a la varilla de la derecha",
+    "towerHint": "Arrastra o toca un disco de arriba y luego una varilla",
+    "towerIllegal": "Un disco más grande no puede ir sobre uno más pequeño",
+    "londonQ": "Haz que quede como en la imagen",
+    "londonSub": "Posible en {n} movimientos",
+    "goal": "Objetivo",
+    "londonHint": "Arrastra o toca una bola de arriba y luego una varilla",
+    "londonFull": "Esa varilla está llena",
+    "routeQ": "Visita las {n} paradas y vuelve",
+    "distance": "Distancia",
+    "km": "mi",
+    "stops": "Paradas",
+    "undo": "Deshacer",
+    "send": "Enviar la furgoneta",
+    "routeBest": "¡La ruta más corta posible!",
+    "routeOver": "{p}% más larga que la mejor ruta",
+    "jugsQ": "Consigue exactamente {g} {u} en una jarra",
+    "litre": "L",
+    "fill": "Llenar",
+    "empty": "Vaciar",
+    "perfect": "¡Perfecto: el mínimo de movimientos posible!",
+    "solvedIn": "Resuelto en {n} movimientos",
+    "levels": [
+      [
+        88,
+        "Excepcional"
+      ],
+      [
+        72,
+        "Alto"
+      ],
+      [
+        55,
+        "Bueno"
+      ],
+      [
+        38,
+        "En desarrollo"
+      ],
+      [
+        0,
+        "Emergente"
+      ]
+    ],
+    "types": {
+      "master": [
+        "El Gran Maestro",
+        "Ves varios movimientos por delante y casi siempre encuentras el camino más corto. Planificar es una de tus claras fortalezas."
+      ],
+      "strategist": [
+        "El Estratega",
+        "Te tomas tu tiempo para pensar antes de actuar, y compensa: tus soluciones están cerca de la mejor posible."
+      ],
+      "quick": [
+        "El Planificador Rápido",
+        "Planificas rápido y aun así encuentras soluciones eficientes. Construyes el plan mientras te mueves."
+      ],
+      "careful": [
+        "El Constructor Cuidadoso",
+        "Piensas antes de actuar, pero algunos planes necesitan movimientos extra por el camino. Dividir los objetivos grandes en subobjetivos es lo que más te ayudará."
+      ],
+      "explorer": [
+        "El Explorador",
+        "Te lanzas y aprendes haciendo. Llegas a la meta, pero a menudo con movimientos extra. Una pequeña pausa antes del primer movimiento puede marcar una gran diferencia."
+      ],
+      "low": [
+        "El Improvisador",
+        "Prefieres actuar y ajustar sobre la marcha. Planificar uno o dos pasos más adelante acortará mucho tus soluciones."
+      ]
+    },
+    "yourType": "Tu tipo de planificación",
+    "profile": "Tu perfil",
+    "domains": {
+      "tower": "Planificación paso a paso",
+      "london": "Planificación con objetivo",
+      "route": "Optimización de rutas",
+      "jugs": "Resolución de problemas"
+    },
+    "styleH": "Tu estilo de planificación",
+    "styleFast": "Actúa ya",
+    "styleSlow": "Planifica",
+    "styleQuick": "Sueles hacer tu primer movimiento rápido y planificar sobre la marcha. Es eficaz en tareas sencillas, pero los problemas grandes premian una primera mirada más larga.",
+    "styleDelib": "Sueles pensar antes de tu primer movimiento. Ese hábito da sus mejores frutos en problemas complejos de varios pasos.",
+    "numbers": "Tus números",
+    "stPlan": "Tiempo medio antes del primer movimiento",
+    "sec_s": "seg",
+    "stExtra": "Movimientos extra en total",
+    "stRoute": "Rutas frente a la mejor",
+    "optimal": "Óptimo",
+    "stIllegal": "Movimientos contra las reglas",
+    "blind": "Cómo planificar aún mejor",
+    "tips": {
+      "tower": "divide un objetivo grande en subobjetivos: para mover una torre de cuatro, aparta primero la torre de tres que tiene encima.",
+      "london": "empieza por el objetivo: pregúntate qué bola debe colocarse la última y deja su hueco libre.",
+      "route": "mira el mapa completo antes del primer toque: agrupa las paradas cercanas y evita cruzar tu propio camino.",
+      "jugs": "razona hacia atrás: pregúntate qué estado está un paso antes del objetivo y luego cómo llegar a ese estado."
+    },
+    "again": "Repetir el test",
+    "backAria": "Volver a los tests",
+    "navLabel": "Tests",
+    "backTests": "Volver a los tests"
+  },
+  "minutes": 10,
+  "jugs": [
+    {
+      "cap": [
+        3,
+        5
+      ],
+      "goal": 4
+    },
+    {
+      "cap": [
+        4,
+        7
+      ],
+      "goal": 5
+    }
+  ]
+}

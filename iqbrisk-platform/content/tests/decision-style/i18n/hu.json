@@ -1,0 +1,678 @@
+{
+  "ui": {
+    "tag": "Döntési stílus · 8 perc",
+    "title": "Milyen típusú <em>döntéshozó</em> vagy?",
+    "desc": "Mindennapi dilemmák, egy lufi, amit pénzért fújhatod fel, fogadások, rejtett információk és olyan döntések, amelyekben mindenki másnak is van véleménye. Nincsenek helyes válaszok: csak a te stílusod.",
+    "parts": "rész",
+    "minutes": "perc",
+    "typesN": "típus",
+    "start": "Teszt indítása",
+    "go": "Indítás",
+    "partOf": "{n}. rész / {t}",
+    "or": "vagy",
+    "rules": [
+      "Nincsenek jó vagy rossz válaszok.",
+      "Válaszd azt, amit valójában tennél, ne azt, ami jobban hangzik.",
+      "Az is a profilod része, hogy milyen gyorsan döntesz.",
+      "Minden szünetel, ha kilépsz az alkalmazásból."
+    ],
+    "disclaimer": "A profilod a döntési stílusokra, a kockázatvállalásra és a társas befolyásra vonatkozó kutatásokon alapul, beleértve olyan feladatokat is, mint a Balloon Analogue Risk Task. A tesztben szereplő pénz nem valódi. Ez nem klinikai vagy standardizált értékelés.",
+    "sec": {
+      "life": {
+        "name": "Mindennapi döntések",
+        "title": "Mit tennél?",
+        "instr": "Hat valós élethelyzet, mindegyikben két lehetőség. Bízz az első őszinte válaszodban."
+      },
+      "risk": {
+        "name": "Kockázati játékok",
+        "title": "Fújd fel, vagy zsebeld be",
+        "instr": "Minden fújás $1-t ad a lufihoz, de bármikor kipukkanhat, és elveszíted a pénzt. Begyűjtheted, amikor csak akarod. Utána néhány gyors fogadás."
+      },
+      "info": {
+        "name": "Rejtett információ",
+        "title": "Mennyit kell tudnod?",
+        "instr": "A tények csempék mögött rejtőznek. Annyit nyithatsz meg, amennyit csak akarsz, aztán dönts. Megnyithatod mindet, vagy egyiket sem: rajtad áll."
+      },
+      "crowd": {
+        "name": "Mások",
+        "title": "A te választásod vagy az övék?",
+        "instr": "Négy döntés, amelyekben a barátaid, az értékelések vagy a csoport is beleszól. Válaszd azt, amit tényleg választanál."
+      },
+      "life2": {
+        "name": "További döntések",
+        "title": "Még néhány helyzet",
+        "instr": "Hat további helyzet a mindennapokból. Bízz az első válaszodban."
+      }
+    },
+    "balQ": "{n}. lufi / {t}",
+    "thisBal": "Ebben a lufiban",
+    "bank": "A kasszád",
+    "pump": "Fújás +$1",
+    "collect": "Begyűjtés",
+    "betK": "Gyors fogadás",
+    "sure": "Garantált",
+    "sureD": "Kockázatmentes",
+    "flip": "Esély",
+    "flipD": "Lehetne jobb, lehetne rosszabb is",
+    "infoHint": "Koppints a csempékre a tények felfedéséhez, majd válassz.",
+    "opened": "Megnyitott tények: {n}/{t}",
+    "needK": "Ami kell",
+    "balanced": "Kiegyensúlyozott",
+    "axes": {
+      "A": [
+        "Intuíció",
+        "Elemzés"
+      ],
+      "R": [
+        "Óvatosság",
+        "Kockázat"
+      ],
+      "S": [
+        "Ítélőerő",
+        "Mások"
+      ],
+      "P": [
+        "Átgondolt",
+        "Gyors"
+      ]
+    },
+    "types": {
+      "aro": [
+        "A Stratégus",
+        "Átgondolt kockázat, saját döntés.",
+        "Összegyűjtöd a tényeket, felméred az esélyeket, aztán bátran cselekszel, még akkor is, amikor mások várnának. Többet bízel az elemzésedben, mint a tömegben.",
+        [
+          "Olyan lehetőségeket látsz meg, amelyeket mások kihagynak",
+          "Nyugodt maradsz, ha egy döntés kockázatos"
+        ],
+        [
+          "Lehet, hogy alábecsülöd, mit tudnak mások",
+          "Az adatokba vetett bizalmad elfedheti a vakfoltokat"
+        ],
+        "Egy nagy tét előtt kérj meg egy bizalmasodat, hogy érveljen ellene."
+      ],
+      "ars": [
+        "Az Üzletkötő",
+        "Merész lépések, adatokra és szövetségesekre építve.",
+        "Szereted a nagyravágyó döntéseket, de ellenőrzöd a számokat, és magaddal viszed az embereket. Akkor vagy a legjobb, ha nagy a tét, és a csapat is részt vesz.",
+        [
+          "Az ötleteket közös tervekké alakítod",
+          "Bátorságodat tényekkel egyensúlyozod ki"
+        ],
+        [
+          "Előfordulhat, hogy jóváhagyást keresel kockázatos ötletekhez",
+          "A csoport lelkesedése biztonságosabbnak tüntethet egy kockázatot"
+        ],
+        "Ha mindenki egyetért a merész terveddel, nézd át még egyszer a számokat."
+      ],
+      "aco": [
+        "Az Építész",
+        "Gondos tervek, tényekre építve.",
+        "Tanulmányozod a részleteket, kerülöd a felesleges kockázatot, és a saját ítélőerődre támaszkodsz. A döntéseid ritkán látványosak, és ritkán tévesek.",
+        [
+          "Szilárd, jól átgondolt döntéseket hozol",
+          "Nehéz siettetni vagy manipulálni"
+        ],
+        [
+          "Elemzés közben lemaradhat a lehetőségekről",
+          "A túl nagy óvatosság ugyanannyiba kerülhet, mint a kockázat"
+        ],
+        "Tűzz ki határidőt minden döntéshez: a ma elég jó gyakran jobb, mint a jövő havi tökéletes."
+      ],
+      "acs": [
+        "Az Őrző",
+        "Biztonságos döntések, amelyek mindenkit védenek.",
+        "Megnézed a tényeket, a biztonságos opciót választod, és fontos számodra, hogyan hatnak a döntéseid másokra. Az emberek szívesen bíznak rád fontos döntéseket.",
+        [
+          "Megbízható és átgondolt vagy",
+          "Minden érintettet figyelembe veszel"
+        ],
+        [
+          "Előfordulhat, hogy túl sokáig kerülöd a változást",
+          "Mások aggodalmai a sajátjaiddá válhatnak"
+        ],
+        "Időnként válaszd azt az opciót, amelyet akkor választanál, ha senki nem látná a döntésedet."
+      ],
+      "iro": [
+        "A Szerencsevadász",
+        "A megérzésére hallgat, és a győzelemért játszik.",
+        "Gyorsan döntesz, a megérzésedre hallgatsz, és élvezed a kockázatvállalást. Ha jó a megérzésed, sokkal előbb érsz célba, mint bárki más.",
+        [
+          "Gyorsan cselekszel, amikor mások haboznak",
+          "Nem félsz a bizonytalanságtól"
+        ],
+        [
+          "A megérzés figyelmeztetés nélkül is tévedhet",
+          "Az ellenőrzés nélküli nagy kockázatok drágák lehetnek"
+        ],
+        "A visszavonhatatlan döntések előtt várj egy éjszakát, és előbb ellenőrizz egy kulcsfontosságú tényt."
+      ],
+      "irs": [
+        "A kalandor",
+        "Követi a szikrát, és magával viszi az embereket.",
+        "Szereted az új élményeket, az érzéseidre hallgatsz, és megosztod a döntéseidet másokkal. Az energiád miatt az emberek szívesen csatlakoznak hozzád.",
+        [
+          "Te teszed érdekessé az életet a körülötted lévőknek",
+          "Gyorsan alkalmazkodsz az új helyzetekhez"
+        ],
+        [
+          "A csoport lelkesedése túl messzire viszhet",
+          "Előfordulhat, hogy kihagyod a fontos részleteket"
+        ],
+        "Amikor az egész csoport lelkes, légy te az, aki megkérdezi: mi mehet félre?"
+      ],
+      "ico": [
+        "A navigátor",
+        "Csendes intuíció, egyenletes irány.",
+        "Bízel a belső megérzésedben abban, mi a helyes, és a biztonságos, ismert utakat részesíted előnyben. Ritkán követed a tömeget, és ritkán vállalsz felesleges kockázatot.",
+        [
+          "Tudod, mit akarsz",
+          "Nyugodt és független maradsz"
+        ],
+        [
+          "Előfordulhat, hogy túl sokáig maradsz a komfortzónádban",
+          "Az intuíció összetévesztheti az ismertet a legjobbal"
+        ],
+        "Minden hónapban próbálj ki egy kisebb újdonságot: ez friss élményekkel edzi az intuíciódat."
+      ],
+      "ics": [
+        "A diplomata",
+        "Kiismeri a hangulatot, és mindenkit együtt tart.",
+        "Kiolvasod az emberek érzéseit, a harmóniát kedveled, és olyan lehetőségeket választasz, amelyek biztonságosnak tűnnek a csoport számára. Amikor te döntesz, az emberek úgy érzik, meghallgatják őket.",
+        [
+          "Bizalmat és egyetértést építesz",
+          "Észreveszed, mire van szüksége a többieknek"
+        ],
+        [
+          "Előfordulhat, hogy a saját igényeidet teszed utoljára",
+          "A csoport választása nem mindig a legjobb"
+        ],
+        "Mielőtt másokat megkérdezel, írd le előbb a saját válaszod, aztán hasonlítsd össze."
+      ]
+    },
+    "yourType": "A döntéstípusod",
+    "profile": "A profilod",
+    "strengthsH": "Az erősségeid",
+    "watchH": "Amire figyelj",
+    "numbers": "A számaid",
+    "stBank": "Pénz a lufikból",
+    "stPop": "Kipukkant lufik",
+    "stGamble": "Fogadások, ahol a véletlent választottad",
+    "stInfo": "Megnyitott tények",
+    "stTime": "Átlagos idő döntésenként",
+    "sec_s": "mp",
+    "tipH": "Egy szokás a jobb döntésekért",
+    "again": "Tedd újra a tesztet",
+    "backAria": "Vissza a tesztekhez",
+    "navLabel": "Tesztek",
+    "backTests": "Vissza a tesztekhez"
+  },
+  "content": {
+    "life": [
+      {
+        "tag": "Nyaralás",
+        "q": "Azt választod ki, hova menj nyaralni.",
+        "opts": [
+          {
+            "t": "Foglald le azt a helyet, amelyik jól érződött",
+            "d": "Egyszer láttad, és tetszett",
+            "w": {
+              "A": -1
+            }
+          },
+          {
+            "t": "Először öt lehetőséget hasonlítasz össze",
+            "d": "Árak, értékelések, időjárás, járatok",
+            "w": {
+              "A": 1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Karrier",
+        "q": "Két állásajánlat van az asztalodon.",
+        "opts": [
+          {
+            "t": "Egy stabil cég",
+            "d": "Jó fizetés és világos karrierút",
+            "w": {
+              "R": -1
+            }
+          },
+          {
+            "t": "Egy fiatal startup",
+            "d": "Alacsonyabb fizetés, de olyan részvények, amelyek sokat érhetnek",
+            "w": {
+              "R": 1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Nagy vásárlás",
+        "q": "Autót szeretnél venni.",
+        "opts": [
+          {
+            "t": "Először megkérdezed a barátaidat és a családodat",
+            "d": "A véleményük fontos neked",
+            "w": {
+              "S": 1
+            }
+          },
+          {
+            "t": "Egyedül tájékozódsz és döntesz",
+            "d": "A te pénzed és a te autód",
+            "w": {
+              "S": -1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Megérzés vagy számok",
+        "q": "A számok az A opciót mutatják. A megérzésed a B-t súgja.",
+        "opts": [
+          {
+            "t": "A számokra hallgatsz",
+            "d": "Az érzések félrevezethetnek",
+            "w": {
+              "A": 1
+            }
+          },
+          {
+            "t": "A megérzésedre hallgatsz",
+            "d": "Valami nem stimmel az A opcióval",
+            "w": {
+              "A": -1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Új étterem",
+        "q": "Egy olyan étteremben, ahol még sosem jártál, ezt rendeled…",
+        "opts": [
+          {
+            "t": "Valamit, amit még sosem próbáltál ki",
+            "d": "Máskülönben minek menni új helyre?",
+            "w": {
+              "R": 1
+            }
+          },
+          {
+            "t": "Egy étel, amiről tudod, hogy ízlik",
+            "d": "Nincs rossz meglepetés",
+            "w": {
+              "R": -1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Csapatterv",
+        "q": "A csapatod más tervet szeretne, mint a tiéd.",
+        "opts": [
+          {
+            "t": "A csapatra hallgatsz",
+            "d": "A megegyezés fontosabb",
+            "w": {
+              "S": 1
+            }
+          },
+          {
+            "t": "Kitartasz a terved mellett",
+            "d": "Úgy gondolod, hogy jobb",
+            "w": {
+              "S": -1
+            }
+          }
+        ]
+      }
+    ],
+    "life2": [
+      {
+        "tag": "Egy év külföldön",
+        "q": "Felajánlanak egy évet külföldön. Holnapig kell válaszolnod.",
+        "opts": [
+          {
+            "t": "Igent mondasz",
+            "d": "Majd megoldod",
+            "w": {
+              "R": 1
+            }
+          },
+          {
+            "t": "Nemet mondasz",
+            "d": "Túl sok az ismeretlen",
+            "w": {
+              "R": -1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Új város",
+        "q": "Elvesztél egy olyan városban, amit nem ismersz.",
+        "opts": [
+          {
+            "t": "Megkérdezel egy helyi embert",
+            "d": "Az emberek tudják a legjobban",
+            "w": {
+              "S": 1
+            }
+          },
+          {
+            "t": "Eltájékozódsz a térképpel",
+            "d": "Szereted, ha magad találod meg az utat",
+            "w": {
+              "S": -1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Nagy döntés",
+        "q": "Egy fontos döntés előtt általában…",
+        "opts": [
+          {
+            "t": "Felírod az érveket és az ellenérveket",
+            "d": "Papíron jobban átlátod",
+            "w": {
+              "A": 1
+            }
+          },
+          {
+            "t": "Ráalsz egy éjszakát",
+            "d": "A válasz magától megérkezik",
+            "w": {
+              "A": -1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Megtakarítás",
+        "q": "Van olyan megtakarításod, amire tíz évig nem lesz szükséged.",
+        "opts": [
+          {
+            "t": "A lehető legbiztonságosabban tartod",
+            "d": "Lassan, de biztosan",
+            "w": {
+              "R": -1
+            }
+          },
+          {
+            "t": "Olyat választasz, ami többet nőhet",
+            "d": "Útközben hullámvölgyekkel",
+            "w": {
+              "R": 1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Új ötlet",
+        "q": "Van egy szokatlan ötleted a munkahelyeden.",
+        "opts": [
+          {
+            "t": "Először diszkréten kipróbálod",
+            "d": "Megmutatod, ha már működik",
+            "w": {
+              "S": -1
+            }
+          },
+          {
+            "t": "Megosztod, és visszajelzést kérsz",
+            "d": "Mások még jobbá teszik",
+            "w": {
+              "S": 1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Költözés",
+        "q": "Ma új lakást kell választanod.",
+        "opts": [
+          {
+            "t": "Azt választod, amelyik otthonnak érződött",
+            "d": "Az első benyomás számít",
+            "w": {
+              "A": -1
+            }
+          },
+          {
+            "t": "Gyorsan táblázatba rendezed a tényeket",
+            "d": "Bérleti díj, ingázás, méret",
+            "w": {
+              "A": 1
+            }
+          }
+        ]
+      }
+    ],
+    "bets": [
+      {
+        "q": "Nyertél egy nyereményt. Melyiket választod?",
+        "sure": "$50 most",
+        "gamble": "50% esély $120-ra",
+        "p": 0.5,
+        "winT": "Nyertél: $120!",
+        "loseT": "Most nem volt szerencséd: $0"
+      },
+      {
+        "q": "Egy második nyeremény. Melyiket választod?",
+        "sure": "$80 most",
+        "gamble": "50% esély $150-re",
+        "p": 0.5,
+        "winT": "Nyertél: $150!",
+        "loseT": "Most nem volt szerencséd: $0"
+      },
+      {
+        "q": "Bírságot kell fizetned. Melyiket választod?",
+        "sure": "Fizetsz $40-t",
+        "gamble": "50% esély, hogy $100-at fizetsz, vagy semmit",
+        "p": 0.5,
+        "winT": "Szerencséd van: nem fizetsz semmit!",
+        "loseT": "Balszerencse: $100-at fizetsz"
+      },
+      {
+        "q": "Még egy nyeremény. Melyiket választod?",
+        "sure": "$30 most",
+        "gamble": "10% esély $400-ra",
+        "p": 0.1,
+        "winT": "Jackpot: $400!",
+        "loseT": "Most nem volt szerencséd: $0"
+      }
+    ],
+    "info": [
+      {
+        "q": "Válassz ki egy bérelhető lakást",
+        "opts": [
+          "A lakás",
+          "B lakás",
+          "C lakás"
+        ],
+        "rows": [
+          [
+            "Bérleti díj",
+            "$1,450",
+            "$1,380",
+            "$1,520"
+          ],
+          [
+            "Alapterület",
+            "560 négyzetláb",
+            "610 négyzetláb",
+            "520 négyzetláb"
+          ],
+          [
+            "Bejárás",
+            "25 perc",
+            "40 perc",
+            "15 perc"
+          ],
+          [
+            "Fényviszonyok",
+            "Világos",
+            "Közepes",
+            "Nagyon világos"
+          ],
+          [
+            "Zajszint",
+            "Csendes",
+            "Nagyon csendes",
+            "Forgalmas utca"
+          ],
+          [
+            "Emelet",
+            "3. emelet, lift",
+            "1. emelet",
+            "6. emelet, nincs lift"
+          ],
+          [
+            "Háziállat",
+            "Engedélyezett",
+            "Nem",
+            "Engedélyezett"
+          ],
+          [
+            "Kaució",
+            "1 hónap",
+            "2 hónap",
+            "1 hónap"
+          ]
+        ]
+      },
+      {
+        "q": "Vegyél fel egyet a három jelölt közül",
+        "opts": [
+          "Alex",
+          "Jordan",
+          "Sam"
+        ],
+        "rows": [
+          [
+            "Tapasztalat",
+            "6 év",
+            "3 év",
+            "9 év"
+          ],
+          [
+            "Készségteszt",
+            "82%",
+            "91%",
+            "74%"
+          ],
+          [
+            "Interjú",
+            "Nyugodt, strukturált",
+            "Energikus",
+            "Nagyon magabiztos"
+          ],
+          [
+            "Referenciák",
+            "Erős",
+            "Jó",
+            "Vegyes"
+          ],
+          [
+            "Fizetési igény",
+            "$68k",
+            "$60k",
+            "$75k"
+          ],
+          [
+            "Kezdés",
+            "1 hónap múlva",
+            "Azonnal",
+            "2 hónap múlva"
+          ]
+        ]
+      }
+    ],
+    "crowd": [
+      {
+        "need": "Két óra munkához csendes helyre van szükséged.",
+        "opts": [
+          {
+            "t": "Café Luna",
+            "d": "Élénk, szól a zene, mindig tele",
+            "badge": "Legnépszerűbb",
+            "likes": 5,
+            "likesT": "A barátaid imádják",
+            "social": true
+          },
+          {
+            "t": "Olvasóterem",
+            "d": "Csendes, nagy asztalok, konnektorok",
+            "social": false
+          }
+        ]
+      },
+      {
+        "need": "Könnyű laptopra van szükséged, mert minden héten utazol.",
+        "opts": [
+          {
+            "t": "ProBook 16",
+            "d": "Erős, 2,4 kg",
+            "badge": "Bestseller",
+            "likes": 4,
+            "likesT": "Mindenkinek ez van a munkahelyeden",
+            "social": true
+          },
+          {
+            "t": "AirLite 13",
+            "d": "1,1 kg, hosszú üzemidő",
+            "social": false
+          }
+        ]
+      },
+      {
+        "need": "Szereted a sci-fit. Ma este filmnézés a barátaiddal.",
+        "opts": [
+          {
+            "t": "Válaszd a komédiát",
+            "d": "Öt barátodból négy erre szavazott",
+            "likes": 4,
+            "likesT": "Csoportszavazás",
+            "social": true
+          },
+          {
+            "t": "Javasold a sci-fidet",
+            "d": "Most jelent meg, és remek az értékelése",
+            "social": false
+          }
+        ]
+      },
+      {
+        "need": "Új futócipőre van szükséged. A bolti teszt szerint extra támasz kell.",
+        "opts": [
+          {
+            "t": "TrailFly X",
+            "d": "Könnyű, de nincs extra támasz",
+            "badge": "A legjobb barátod kedvence",
+            "likes": 3,
+            "likesT": "Három barátod ajánlja",
+            "social": true
+          },
+          {
+            "t": "StableRun 2",
+            "d": "Extra támasz, megfelel a tesztednek",
+            "social": false
+          }
+        ]
+      }
+    ]
+  },
+  "minutes": 8,
+  "pops": [
+    3,
+    5,
+    7,
+    9,
+    11,
+    13
+  ]
+}

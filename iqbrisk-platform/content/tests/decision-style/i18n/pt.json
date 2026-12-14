@@ -1,0 +1,678 @@
+{
+  "ui": {
+    "tag": "Estilo de decisão · 8 minutos",
+    "title": "Que tipo de <em>decisor</em> és?",
+    "desc": "Dilemas do dia a dia, um balão que podes encher para ganhar dinheiro, apostas, informação escondida e escolhas em que toda a gente tem opinião. Não há respostas certas: só o teu estilo.",
+    "parts": "partes",
+    "minutes": "minutos",
+    "typesN": "tipos",
+    "start": "Iniciar o teste",
+    "go": "Começar",
+    "partOf": "Parte {n} de {t}",
+    "or": "ou",
+    "rules": [
+      "Não há respostas certas ou erradas.",
+      "Escolhe o que farias mesmo, não o que parece melhor.",
+      "A rapidez com que decides faz parte do teu perfil.",
+      "Tudo fica em pausa se saíres da app."
+    ],
+    "disclaimer": "O teu perfil baseia-se em investigação sobre estilos de decisão, assunção de riscos e influência social, incluindo tarefas como a Balloon Analogue Risk Task. O dinheiro deste teste não é real. Não se trata de uma avaliação clínica ou padronizada.",
+    "sec": {
+      "life": {
+        "name": "Escolhas do dia a dia",
+        "title": "O que farias?",
+        "instr": "Seis situações da vida real, cada uma com duas opções. Segue a tua primeira resposta honesta."
+      },
+      "risk": {
+        "name": "Jogos de risco",
+        "title": "Encher ou embolsar",
+        "instr": "Cada bombagem acrescenta $1 ao balão, mas ele pode rebentar a qualquer momento e perdes esse dinheiro. Embolsa quando quiseres. Depois, algumas apostas rápidas."
+      },
+      "info": {
+        "name": "Informação escondida",
+        "title": "Quanto precisas de saber?",
+        "instr": "Os factos estão escondidos atrás de mosaicos. Abre quantos quiseres e depois decide. Abrir todos ou nenhum: depende de ti."
+      },
+      "crowd": {
+        "name": "Outras pessoas",
+        "title": "A tua escolha ou a deles?",
+        "instr": "Quatro escolhas em que os amigos, as avaliações ou o grupo têm opinião. Escolhe o que realmente escolherias."
+      },
+      "life2": {
+        "name": "Mais escolhas",
+        "title": "Mais algumas situações",
+        "instr": "Mais seis situações do dia a dia. Confia na tua primeira resposta."
+      }
+    },
+    "balQ": "Balão {n} de {t}",
+    "thisBal": "Neste balão",
+    "bank": "O teu saldo",
+    "pump": "Encher +$1",
+    "collect": "Embolsar",
+    "betK": "Aposta rápida",
+    "sure": "Garantido",
+    "sureD": "Sem risco",
+    "flip": "Com sorte",
+    "flipD": "Pode ser melhor, pode ser pior",
+    "infoHint": "Toca nos mosaicos para revelar os factos e depois escolhe.",
+    "opened": "Factos abertos: {n} de {t}",
+    "needK": "O que precisas",
+    "balanced": "Equilibrado",
+    "axes": {
+      "A": [
+        "Intuição",
+        "Análise"
+      ],
+      "R": [
+        "Cautela",
+        "Risco"
+      ],
+      "S": [
+        "Critério",
+        "Outros"
+      ],
+      "P": [
+        "Deliberado",
+        "Rápido"
+      ]
+    },
+    "types": {
+      "aro": [
+        "O Estratega",
+        "Riscos calculados, a decisão é tua.",
+        "Recolhes os factos, pesas as probabilidades e depois ages com ousadia, mesmo quando os outros esperariam. Confias mais na tua análise do que na multidão.",
+        [
+          "Detetas oportunidades que os outros não veem",
+          "Manténs a calma quando uma decisão é arriscada"
+        ],
+        [
+          "Podes subestimar o que os outros sabem",
+          "A confiança nos teus números pode esconder pontos cegos"
+        ],
+        "Antes de uma grande aposta, pede a uma pessoa em quem confias que apresente argumentos contra."
+      ],
+      "ars": [
+        "O Negociador",
+        "Jogadas ousadas, apoiadas em dados e aliados.",
+        "Gostas de escolhas ambiciosas, mas verificas os números e levas pessoas contigo. Dás o teu melhor quando muito está em jogo e a equipa está envolvida.",
+        [
+          "Transformas ideias em planos partilhados",
+          "Equilibras coragem com evidência"
+        ],
+        [
+          "Podes andar à procura de aprovação para ideias arriscadas",
+          "O entusiasmo do grupo pode fazer uma aposta parecer mais segura"
+        ],
+        "Quando toda a gente concorda com o teu plano ousado, verifica os números mais uma vez."
+      ],
+      "aco": [
+        "O Arquiteto",
+        "Planos cuidadosos, assentes em factos.",
+        "Estudas os detalhes, evitas riscos desnecessários e confias no teu próprio critério. As tuas decisões raramente são espetaculares e raramente erradas.",
+        [
+          "Fazes escolhas sólidas e bem fundamentadas",
+          "É difícil apressar-te ou manipular-te"
+        ],
+        [
+          "Podes perder oportunidades enquanto analisas",
+          "O excesso de cautela pode custar tanto como o risco"
+        ],
+        "Define um prazo para cada decisão: o suficientemente bom de hoje muitas vezes ganha ao perfeito do mês que vem."
+      ],
+      "acs": [
+        "O Guardião",
+        "Escolhas seguras que protegem todos.",
+        "Olhas para os factos, preferes a opção segura e preocupas-te com a forma como as tuas escolhas afetam os outros. As pessoas confiam em ti para decisões importantes.",
+        [
+          "És fiável e ponderado",
+          "Tens em conta todos os envolvidos"
+        ],
+        [
+          "Podes evitar a mudança durante demasiado tempo",
+          "As preocupações dos outros podem tornar-se tuas"
+        ],
+        "De vez em quando, escolhe a opção que escolherias se ninguém pudesse ver a tua decisão."
+      ],
+      "iro": [
+        "O Apostador",
+        "Confia no instinto e joga para ganhar.",
+        "Decides depressa, segues os teus instintos e gostas de arriscar. Quando o instinto acerta, chegas lá muito antes de toda a gente.",
+        [
+          "Agis depressa quando os outros hesitam",
+          "Não tens medo da incerteza"
+        ],
+        [
+          "O instinto pode estar errado sem aviso prévio",
+          "Grandes riscos sem verificação podem sair caros"
+        ],
+        "Para decisões que não podes desfazer, espera uma noite e verifica primeiro um facto essencial."
+      ],
+      "irs": [
+        "O Aventureiro",
+        "Segue o impulso e leva as pessoas consigo.",
+        "Adoras experiências novas, confias nos teus sentimentos e partilhas as tuas escolhas com os outros. A tua energia faz com que as pessoas queiram juntar-se a ti.",
+        [
+          "Tornas a vida interessante para todos à tua volta",
+          "Adaptas-te rapidamente a situações novas"
+        ],
+        [
+          "O entusiasmo do grupo pode levar-te longe demais",
+          "Podes saltar os detalhes que importam"
+        ],
+        "Quando o grupo todo está entusiasmado, sê tu quem pergunta: o que poderia correr mal?"
+      ],
+      "ico": [
+        "O Navegador",
+        "Intuição tranquila, rumo constante.",
+        "Confias no teu sentido interior do que é certo e preferes caminhos seguros e familiares. Raramente segues a multidão e raramente corres riscos desnecessários.",
+        [
+          "Sabes o que queres",
+          "Manténs a calma e a independência"
+        ],
+        [
+          "Podes ficar demasiado tempo na tua zona de conforto",
+          "A intuição pode confundir o familiar com o melhor"
+        ],
+        "Experimenta uma coisa pequena e nova todos os meses: isso treina a tua intuição com experiências novas."
+      ],
+      "ics": [
+        "O Diplomata",
+        "Lê o ambiente e mantém toda a gente a bordo.",
+        "Percebes o que as pessoas sentem, preferes a harmonia e escolhes opções que parecem seguras para o grupo. As pessoas sentem-se ouvidas quando decides.",
+        [
+          "Criar confiança e consenso",
+          "Reparas no que os outros precisam"
+        ],
+        [
+          "Podes colocar as tuas próprias necessidades em último lugar",
+          "A escolha do grupo nem sempre é a melhor"
+        ],
+        "Antes de perguntares aos outros, escreve primeiro a tua própria resposta e depois compara."
+      ]
+    },
+    "yourType": "O teu tipo de decisão",
+    "profile": "O teu perfil",
+    "strengthsH": "Os teus pontos fortes",
+    "watchH": "Atenção a",
+    "numbers": "Os teus números",
+    "stBank": "Dinheiro dos balões",
+    "stPop": "Balões rebentados",
+    "stGamble": "Apostas em que escolheste o acaso",
+    "stInfo": "Factos que abriste",
+    "stTime": "Tempo médio por escolha",
+    "sec_s": "seg",
+    "tipH": "Um hábito para melhores decisões",
+    "again": "Repetir o teste",
+    "backAria": "Voltar aos testes",
+    "navLabel": "Testes",
+    "backTests": "Voltar aos testes"
+  },
+  "content": {
+    "life": [
+      {
+        "tag": "Férias",
+        "q": "Estás a escolher para onde ir de férias.",
+        "opts": [
+          {
+            "t": "Reserva o sítio que te pareceu certo",
+            "d": "Viste uma vez e gostaste",
+            "w": {
+              "A": -1
+            }
+          },
+          {
+            "t": "Primeiro comparas cinco opções",
+            "d": "Preços, avaliações, tempo, voos",
+            "w": {
+              "A": 1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Carreira",
+        "q": "Tens duas propostas de emprego em cima da mesa.",
+        "opts": [
+          {
+            "t": "Uma empresa estável",
+            "d": "Bom salário e um caminho claro",
+            "w": {
+              "R": -1
+            }
+          },
+          {
+            "t": "Uma startup jovem",
+            "d": "Salário mais baixo, mas com ações que podem valer muito",
+            "w": {
+              "R": 1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Grande compra",
+        "q": "Queres comprar um carro.",
+        "opts": [
+          {
+            "t": "Perguntas primeiro aos amigos e à família",
+            "d": "A opinião deles é importante para ti",
+            "w": {
+              "S": 1
+            }
+          },
+          {
+            "t": "Pesquisas e decides por tua conta",
+            "d": "É o teu dinheiro e o teu carro",
+            "w": {
+              "S": -1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Instinto ou números",
+        "q": "Os números apontam para a opção A. O teu instinto diz B.",
+        "opts": [
+          {
+            "t": "Segues os números",
+            "d": "As emoções podem enganar",
+            "w": {
+              "A": 1
+            }
+          },
+          {
+            "t": "Segues o instinto",
+            "d": "Algo na opção A não te inspira confiança",
+            "w": {
+              "A": -1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Restaurante novo",
+        "q": "Num restaurante onde nunca estiveste, pedes…",
+        "opts": [
+          {
+            "t": "Algo que nunca provaste",
+            "d": "Para que mais ir a um sítio novo?",
+            "w": {
+              "R": 1
+            }
+          },
+          {
+            "t": "Um prato de que sabes que gostas",
+            "d": "Sem surpresas desagradáveis",
+            "w": {
+              "R": -1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Plano da equipa",
+        "q": "A tua equipa prefere um plano diferente do teu.",
+        "opts": [
+          {
+            "t": "Segues a equipa",
+            "d": "O acordo importa mais",
+            "w": {
+              "S": 1
+            }
+          },
+          {
+            "t": "Defendes o teu plano",
+            "d": "Achas que é melhor",
+            "w": {
+              "S": -1
+            }
+          }
+        ]
+      }
+    ],
+    "life2": [
+      {
+        "tag": "Um ano no estrangeiro",
+        "q": "Oferecem-te um ano no estrangeiro. Tens de responder até amanhã.",
+        "opts": [
+          {
+            "t": "Dizes que sim",
+            "d": "Depois resolves",
+            "w": {
+              "R": 1
+            }
+          },
+          {
+            "t": "Dizes que não",
+            "d": "Há demasiadas incógnitas",
+            "w": {
+              "R": -1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Cidade nova",
+        "q": "Perdeste-te numa cidade que não conheces.",
+        "opts": [
+          {
+            "t": "Perguntas a um local",
+            "d": "Os locais é que sabem",
+            "w": {
+              "S": 1
+            }
+          },
+          {
+            "t": "Arranjas-te com o mapa",
+            "d": "Gostas de encontrar o caminho por tua conta",
+            "w": {
+              "S": -1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Big decision",
+        "q": "Before an important decision, you usually…",
+        "opts": [
+          {
+            "t": "Write down pros and cons",
+            "d": "Seeing it on paper helps",
+            "w": {
+              "A": 1
+            }
+          },
+          {
+            "t": "Sleep on it",
+            "d": "The answer comes by itself",
+            "w": {
+              "A": -1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Savings",
+        "q": "You have savings you will not need for ten years.",
+        "opts": [
+          {
+            "t": "Keep them as safe as possible",
+            "d": "Slow but steady",
+            "w": {
+              "R": -1
+            }
+          },
+          {
+            "t": "Choose something that can grow more",
+            "d": "With ups and downs along the way",
+            "w": {
+              "R": 1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "New idea",
+        "q": "You have an unusual idea at work.",
+        "opts": [
+          {
+            "t": "Test it quietly first",
+            "d": "Show it once it works",
+            "w": {
+              "S": -1
+            }
+          },
+          {
+            "t": "Share it and ask for feedback",
+            "d": "Others will make it better",
+            "w": {
+              "S": 1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Moving",
+        "q": "You must choose a new apartment today.",
+        "opts": [
+          {
+            "t": "Pick the one that felt like home",
+            "d": "First impressions count",
+            "w": {
+              "A": -1
+            }
+          },
+          {
+            "t": "Make a quick table of the facts",
+            "d": "Rent, commute, size",
+            "w": {
+              "A": 1
+            }
+          }
+        ]
+      }
+    ],
+    "bets": [
+      {
+        "q": "You won a prize. Which do you take?",
+        "sure": "$50 now",
+        "gamble": "50% chance of $120",
+        "p": 0.5,
+        "winT": "You won $120!",
+        "loseT": "No luck this time: $0"
+      },
+      {
+        "q": "A second prize. Which do you take?",
+        "sure": "$80 now",
+        "gamble": "50% chance of $150",
+        "p": 0.5,
+        "winT": "You won $150!",
+        "loseT": "No luck this time: $0"
+      },
+      {
+        "q": "You have to pay a fine. Which do you choose?",
+        "sure": "Pay $40",
+        "gamble": "50% chance to pay $100, or nothing",
+        "p": 0.5,
+        "winT": "Lucky: you pay nothing!",
+        "loseT": "Unlucky: you pay $100"
+      },
+      {
+        "q": "One more prize. Which do you take?",
+        "sure": "$30 now",
+        "gamble": "10% chance of $400",
+        "p": 0.1,
+        "winT": "Jackpot: $400!",
+        "loseT": "No luck this time: $0"
+      }
+    ],
+    "info": [
+      {
+        "q": "Choose an apartment to rent",
+        "opts": [
+          "Apartamento A",
+          "Apartamento B",
+          "Apartamento C"
+        ],
+        "rows": [
+          [
+            "Renda",
+            "$1,450",
+            "$1,380",
+            "$1,520"
+          ],
+          [
+            "Área",
+            "560 pés quadrados",
+            "610 pés quadrados",
+            "520 pés quadrados"
+          ],
+          [
+            "Deslocação",
+            "25 min",
+            "40 min",
+            "15 min"
+          ],
+          [
+            "Luz",
+            "Luminoso",
+            "Médio",
+            "Muito luminoso"
+          ],
+          [
+            "Ruído",
+            "Silencioso",
+            "Muito silencioso",
+            "Rua movimentada"
+          ],
+          [
+            "Andar",
+            "3.º, com elevador",
+            "1.º",
+            "6.º, sem elevador"
+          ],
+          [
+            "Animais",
+            "Permitidos",
+            "Não",
+            "Permitidos"
+          ],
+          [
+            "Caução",
+            "1 mês",
+            "2 meses",
+            "1 mês"
+          ]
+        ]
+      },
+      {
+        "q": "Contratar um de três candidatos",
+        "opts": [
+          "Alex",
+          "Jordan",
+          "Sam"
+        ],
+        "rows": [
+          [
+            "Experiência",
+            "6 anos",
+            "3 anos",
+            "9 anos"
+          ],
+          [
+            "Teste de competências",
+            "82%",
+            "91%",
+            "74%"
+          ],
+          [
+            "Entrevista",
+            "Calmo, estruturado",
+            "Energético",
+            "Muito confiante"
+          ],
+          [
+            "Referências",
+            "Fortes",
+            "Boas",
+            "Mistas"
+          ],
+          [
+            "Pretensão salarial",
+            "$68k",
+            "$60k",
+            "$75k"
+          ],
+          [
+            "Pode começar",
+            "Em 1 mês",
+            "Agora",
+            "Em 2 meses"
+          ]
+        ]
+      }
+    ],
+    "crowd": [
+      {
+        "need": "Precisas de um sítio tranquilo para trabalhar durante duas horas.",
+        "opts": [
+          {
+            "t": "Café Luna",
+            "d": "Animado, com música, sempre cheio",
+            "badge": "O mais popular",
+            "likes": 5,
+            "likesT": "Os teus amigos adoram-no",
+            "social": true
+          },
+          {
+            "t": "Sala de Leitura",
+            "d": "Silenciosa, mesas grandes, tomadas",
+            "social": false
+          }
+        ]
+      },
+      {
+        "need": "Precisas de um portátil leve, porque viajas todas as semanas.",
+        "opts": [
+          {
+            "t": "ProBook 16",
+            "d": "Potente, pesa 5,3 lb",
+            "badge": "Mais vendido",
+            "likes": 4,
+            "likesT": "Toda a gente no trabalho tem um",
+            "social": true
+          },
+          {
+            "t": "AirLite 13",
+            "d": "Pesa 2,4 lb, bateria de longa duração",
+            "social": false
+          }
+        ]
+      },
+      {
+        "need": "Adoras ficção científica. É noite de cinema com os amigos.",
+        "opts": [
+          {
+            "t": "Optar pela comédia",
+            "d": "Quatro dos cinco amigos votaram nele",
+            "likes": 4,
+            "likesT": "Voto do grupo",
+            "social": true
+          },
+          {
+            "t": "Sugerir o teu filme de ficção científica",
+            "d": "Acabou de estreiar e tem ótimas críticas",
+            "social": false
+          }
+        ]
+      },
+      {
+        "need": "Precisas de ténis de corrida novos. O teste da loja diz que precisas de apoio extra.",
+        "opts": [
+          {
+            "t": "TrailFly X",
+            "d": "Leves, mas sem apoio extra",
+            "badge": "O preferido do teu melhor amigo",
+            "likes": 3,
+            "likesT": "Três amigos recomendam-no",
+            "social": true
+          },
+          {
+            "t": "StableRun 2",
+            "d": "Apoio extra, corresponde ao teu teste",
+            "social": false
+          }
+        ]
+      }
+    ]
+  },
+  "minutes": 8,
+  "pops": [
+    3,
+    5,
+    7,
+    9,
+    11,
+    13
+  ]
+}

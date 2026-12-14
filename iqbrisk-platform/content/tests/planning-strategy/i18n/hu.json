@@ -1,0 +1,163 @@
+{
+  "ui": {
+    "tag": "Tervezés és stratégia · 10 perc",
+    "title": "Mennyire gondolsz <em>előre</em>?",
+    "desc": "Újjáépítendő tornyok, átrendezendő színes labdák, tervezendő kiszállítási útvonalak és kimérendő víz. Minden fejtörőnek van legjobb megoldása. Nézd meg, milyen közel jutsz hozzá, és hogy először tervezel, vagy cselekedve tanulsz.",
+    "parts": "rész",
+    "minutes": "perc",
+    "puzzles": "fejtörő",
+    "start": "Teszt indítása",
+    "go": "Indítás",
+    "partOf": "{n}. rész, összesen {t}",
+    "skip": "Fejtörő kihagyása",
+    "rules": [
+      "Húzd az elemeket az ujjaddal, vagy koppints a felvételhez, majd a lerakáshoz.",
+      "Szánj időt az első lépés előtt: a tervezési idő is része az eredményednek.",
+      "Minden fejtörő megmutatja a lehető legkisebb lépésszámot.",
+      "Minden megáll, ha elhagyod az alkalmazást."
+    ],
+    "disclaimer": "Az eredményeid olyan eddésmértékek, amelyeket a kognitív kutatásban használt klasszikus tervezési feladatok, például a Hanoi-torony és a London-torony inspiráltak. Ez nem klinikai vagy szabványosított vizsgálat.",
+    "sec": {
+      "tower": {
+        "name": "Tornyok",
+        "title": "Mozgasd át a tornyot",
+        "instr": "Vidd az egész tornyot a jobb oldali rúdra. Egyszerre csak egy korongot mozgathatsz, és nagyobb korong soha nem kerülhet kisebbre."
+      },
+      "london": {
+        "name": "Színes labdák",
+        "title": "Párosítsd a képpel",
+        "instr": "Rendezd át a labdákat, hogy egyezzenek a kis képpel. A rudakon 3, 2 és 1 labda fér el. Igyekezz a lehető legkevesebb lépést használni."
+      },
+      "route": {
+        "name": "Kiszállítási útvonalak",
+        "title": "Tervezd meg a legrövidebb útvonalat",
+        "instr": "A furgonod a telephelyről indul, minden megállót érint, és visszatér. Koppints a megállókra a kívánt sorrendben. A rövidebb jobb."
+      },
+      "jugs": {
+        "name": "Vödör",
+        "title": "Mérj ki pontosan",
+        "instr": "Két vödröd és korlátlan víz van. Töltsd meg, ürítsd ki és öntögetj köztük, amíg az egyik vödörben pontosan a kért mennyiség nem lesz."
+      }
+    },
+    "moves": "Lépések",
+    "best": "Legjobb lehetséges",
+    "towerQ": "Vidd át mind a {n} korongot a jobb oldali rúdra",
+    "towerHint": "Húzz vagy koppints egy felső korongra, majd egy rúdra",
+    "towerIllegal": "Nagyobb korong nem kerülhet kisebbre",
+    "londonQ": "Alakítsd úgy, mint a képen",
+    "londonSub": "{n} lépésben megoldható",
+    "goal": "Cél",
+    "londonHint": "Húzz vagy koppints egy felső labdára, majd egy rúdra",
+    "londonFull": "Az a rúd tele van",
+    "routeQ": "Érints meg mind a {n} megállót, és térj vissza",
+    "distance": "Távolság",
+    "km": "mérföld",
+    "stops": "Megállók",
+    "undo": "Visszavonás",
+    "send": "Indítsd el a furgont",
+    "routeBest": "Ez a lehető legrövidebb útvonal!",
+    "routeOver": "{p}%-kal hosszabb a legjobb útvonalnál",
+    "jugsQ": "Érj el pontosan {g} {u} mennyiséget az egyik kancsóban",
+    "litre": "L",
+    "fill": "Töltés",
+    "empty": "Ürítés",
+    "perfect": "Tökéletes: a lehető legkevesebb lépés!",
+    "solvedIn": "Megoldva {n} lépésben",
+    "levels": [
+      [
+        88,
+        "Kiemelkedő"
+      ],
+      [
+        72,
+        "Magas"
+      ],
+      [
+        55,
+        "Jó"
+      ],
+      [
+        38,
+        "Fejlődő"
+      ],
+      [
+        0,
+        "Kezdődő"
+      ]
+    ],
+    "types": {
+      "master": [
+        "A nagymester",
+        "Több lépéssel előre látsz, és szinte mindig megtalálod a legrövidebb utat. A tervezés az egyik egyértelmű erősséged."
+      ],
+      "strategist": [
+        "A stratégus",
+        "Időt szánsz a gondolkodásra, mielőtt cselekszel, és ez megtérül: a megoldásaid közel vannak a lehető legjobbhoz."
+      ],
+      "quick": [
+        "A gyors tervező",
+        "Gyorsan tervezel, és mégis hatékony megoldásokat találsz. A tervet menet közben építed fel."
+      ],
+      "careful": [
+        "A gondos építő",
+        "Átgondolod, mielőtt cselekszel, de néhány terv útközben plusz lépéseket igényel. A nagy célok alcélokra bontása segít a legtöbbet."
+      ],
+      "explorer": [
+        "A felfedező",
+        "Belevetsd magad, és cselekvés közben tanulsz. Eléred a célt, de gyakran plusz lépésekkel. Egy rövid szünet az első lépés előtt nagy különbséget jelenthet."
+      ],
+      "low": [
+        "Az improvizátor",
+        "Inkább cselekszel, és menet közben igazodsz. Ha egy-két lépéssel előrebb tervezel, a megoldásaid sokkal rövidebbek lesznek."
+      ]
+    },
+    "yourType": "A tervezési típusod",
+    "profile": "A profilod",
+    "domains": {
+      "tower": "Lépésenkénti tervezés",
+      "london": "Célorientált tervezés",
+      "route": "Útvonaloptimalizálás",
+      "jugs": "Problémamegoldás"
+    },
+    "styleH": "A tervezési stílusod",
+    "styleFast": "Gyorsan cselekszel",
+    "styleSlow": "Először tervezel",
+    "styleQuick": "Általában gyorsan teszed az első lépést, és menet közben tervezel. Ez egyszerű feladatoknál hatékony, de a nagyobb problémáknál egy hosszabb első ránézés megtérül.",
+    "styleDelib": "Általában átgondolod az első lépésedet. Ez a szokás a bonyolult, többlépéses problémáknál válik be a legjobban.",
+    "numbers": "A számaid",
+    "stPlan": "Átlagos idő az első lépés előtt",
+    "sec_s": "mp",
+    "stExtra": "Összes plusz lépés",
+    "stRoute": "Útvonalak a legjobbhoz képest",
+    "optimal": "Optimális",
+    "stIllegal": "Szabálytalan lépések",
+    "blind": "Hogyan tervezhetsz még jobban",
+    "tips": {
+      "tower": "bontsd a nagy célt alcélokra: a négyes torony áthelyezéséhez először vidd el az útból a rá épült hármas tornyot.",
+      "london": "indulj ki a célból: gondold meg, melyik labdát kell utoljára elhelyezni, és tartsd szabadon a helyét.",
+      "route": "nézd át az egész térképet az első koppintás előtt: a közeli megállókat keresd fel együtt, és kerüld el, hogy keresztezd a saját utad.",
+      "jugs": "gondolkodj visszafelé: kérdezd meg, milyen állapot van egy lépéssel a cél előtt, majd hogyan érheted el azt az állapotot."
+    },
+    "again": "Teszteld újra",
+    "backAria": "Vissza a tesztekhez",
+    "navLabel": "Tesztek",
+    "backTests": "Vissza a tesztekhez"
+  },
+  "minutes": 10,
+  "jugs": [
+    {
+      "cap": [
+        3,
+        5
+      ],
+      "goal": 4
+    },
+    {
+      "cap": [
+        4,
+        7
+      ],
+      "goal": 5
+    }
+  ]
+}

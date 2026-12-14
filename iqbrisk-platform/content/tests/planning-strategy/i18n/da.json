@@ -1,0 +1,163 @@
+{
+  "ui": {
+    "tag": "Planlægning & strategi · 10 minutter",
+    "title": "Hvor langt frem i tiden <em>tænker du</em>?",
+    "desc": "Tårne der skal bygges op, farvede kugler der skal flyttes rundt, leveringsruter der skal planlægges og vand der skal måles op. Hver opgave har en bedste løsning. Find ud af, hvor tæt på du kommer, og om du planlægger først eller lærer ved at prøve.",
+    "parts": "dele",
+    "minutes": "minutter",
+    "puzzles": "opgaver",
+    "start": "Start testen",
+    "go": "Start",
+    "partOf": "Del {n} af {t}",
+    "skip": "Spring denne opgave over",
+    "rules": [
+      "Træk brikkerne med fingeren, eller tryk for at samle op og tryk igen for at placere.",
+      "Tag dig god tid før det første træk: Planlægningstiden tæller med i dit resultat.",
+      "Hver opgave viser det mindst mulige antal træk.",
+      "Alt sættes på pause, hvis du forlader appen."
+    ],
+    "disclaimer": "Dine resultater er et træningsmål inspireret af klassiske planlægningsopgaver fra kognitiv forskning, såsom Hanois tårn og Tower of London. Dette er ikke en klinisk eller standardiseret vurdering.",
+    "sec": {
+      "tower": {
+        "name": "Tårne",
+        "title": "Flyt tårnet",
+        "instr": "Flyt hele tårnet over på den højre pind. Flyt én skive ad gangen, og læg aldrig en større skive oven på en mindre."
+      },
+      "london": {
+        "name": "Farvede kugler",
+        "title": "Match billedet",
+        "instr": "Flyt kuglerne rundt, så de matcher det lille billede. Pindene rummer 3, 2 og 1 kugler. Prøv at bruge så få træk som muligt."
+      },
+      "route": {
+        "name": "Leveringsruter",
+        "title": "Planlæg den korteste rute",
+        "instr": "Din varevogn starter ved depotet, besøger hvert stop og kører tilbage. Tryk på stoppunkterne i den rækkefølge, du vil. Jo kortere, jo bedre."
+      },
+      "jugs": {
+        "name": "Vandkander",
+        "title": "Mål præcist",
+        "instr": "Du har to kander og uendeligt med vand. Fyld, tøm og hæld mellem dem, indtil én kande indeholder præcis den mængde, der bliver bedt om."
+      }
+    },
+    "moves": "Træk",
+    "best": "Bedst mulige",
+    "towerQ": "Flyt alle {n} skiver til den højre pind",
+    "towerHint": "Træk eller tryk på en øverste skive, derefter på en pind",
+    "towerIllegal": "En større skive må ikke lægges på en mindre",
+    "londonQ": "Få det til at ligne billedet",
+    "londonSub": "Muligt på {n} træk",
+    "goal": "Mål",
+    "londonHint": "Træk eller tryk på en øverste kugle, derefter på en pind",
+    "londonFull": "Den pind er fuld",
+    "routeQ": "Besøg alle {n} stop og vend tilbage",
+    "distance": "Afstand",
+    "km": "mi",
+    "stops": "Stop",
+    "undo": "Fortryd",
+    "send": "Send vognen",
+    "routeBest": "Den kortest mulige rute!",
+    "routeOver": "{p}% længere end den bedste rute",
+    "jugsQ": "Få præcis {g} {u} i én kande",
+    "litre": "L",
+    "fill": "Fyld",
+    "empty": "Tøm",
+    "perfect": "Perfekt: færrest mulige træk!",
+    "solvedIn": "Løst på {n} træk",
+    "levels": [
+      [
+        88,
+        "Enestående"
+      ],
+      [
+        72,
+        "Høj"
+      ],
+      [
+        55,
+        "God"
+      ],
+      [
+        38,
+        "Under udvikling"
+      ],
+      [
+        0,
+        "Begyndende"
+      ]
+    ],
+    "types": {
+      "master": [
+        "Stormesteren",
+        "Du ser flere træk frem og finder næsten altid den korteste vej. Planlægning er en af dine klare styrker."
+      ],
+      "strategist": [
+        "Strategen",
+        "Du tager dig tid til at tænke, før du handler, og det betaler sig: dine løsninger ligger tæt på det bedst mulige."
+      ],
+      "quick": [
+        "Den hurtige planlægger",
+        "Du planlægger hurtigt og finder alligevel effektive løsninger. Du bygger planen, mens du bevæger dig."
+      ],
+      "careful": [
+        "Den omhyggelige bygmester",
+        "Du tænker, før du handler, men nogle planer kræver ekstra træk undervejs. Det hjælper dig mest at dele store mål op i delmål."
+      ],
+      "explorer": [
+        "Udforskeren",
+        "Du kaster dig ud i det og lærer ved at prøve. Du når målet, men ofte med ekstra træk. En kort pause før det første træk kan gøre en stor forskel."
+      ],
+      "low": [
+        "Improvisatoren",
+        "Du foretrækker at handle og justere undervejs. Hvis du planlægger ét eller to træk længere frem, bliver dine løsninger meget kortere."
+      ]
+    },
+    "yourType": "Din planlægningstype",
+    "profile": "Din profil",
+    "domains": {
+      "tower": "Planlægning trin for trin",
+      "london": "Planlægning mod et mål",
+      "route": "Ruteoptimering",
+      "jugs": "Problemløsning"
+    },
+    "styleH": "Din planlægningsstil",
+    "styleFast": "Handler hurtigt",
+    "styleSlow": "Planlægger først",
+    "styleQuick": "Du laver normalt dit første træk hurtigt og planlægger undervejs. Det er effektivt ved simple opgaver, men større problemer belønner et længere første blik.",
+    "styleDelib": "Du tænker normalt, før du laver dit første træk. Den vane betaler sig mest ved komplekse problemer med flere trin.",
+    "numbers": "Dine tal",
+    "stPlan": "Gennemsnitlig tid før første træk",
+    "sec_s": "sek.",
+    "stExtra": "Ekstra træk i alt",
+    "stRoute": "Ruter sammenlignet med den bedste",
+    "optimal": "Optimal",
+    "stIllegal": "Træk mod reglerne",
+    "blind": "Sådan planlægger du endnu bedre",
+    "tips": {
+      "tower": "del et stort mål op i delmål: for at flytte et tårn på fire skal du først flytte tårnet på tre, der ligger ovenpå, af vejen.",
+      "london": "start fra målet: spørg dig selv, hvilken kugle der skal placeres sidst, og hold dens plads fri.",
+      "route": "kig på hele kortet, før du trykker første gang: besøg stoppesteder tæt på hinanden i samme tur, og undgå at krydse din egen rute.",
+      "jugs": "arbejd baglæns: spørg hvilken tilstand der ligger ét trin før målet, og hvordan du når den tilstand."
+    },
+    "again": "Tag testen igen",
+    "backAria": "Tilbage til testene",
+    "navLabel": "Tests",
+    "backTests": "Tilbage til testene"
+  },
+  "minutes": 10,
+  "jugs": [
+    {
+      "cap": [
+        3,
+        5
+      ],
+      "goal": 4
+    },
+    {
+      "cap": [
+        4,
+        7
+      ],
+      "goal": 5
+    }
+  ]
+}

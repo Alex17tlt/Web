@@ -57,6 +57,10 @@
     "independentMind": {
       "name": "Niezależny umysł",
       "description": "Piętnaście lekcji o presji grupy, autorytecie i rolach. Sprawdź, jak działasz, i poznaj swój profil niezależności."
+    },
+    "hiddenJustice": {
+      "name": "Ukryta psychologia sprawiedliwości",
+      "description": "Dziesięć lekcji o tym, co po cichu kieruje sędziami i ławnikami: głód, liczby, nastroje, twarze i historie. Potem zobacz własną mapę."
     }
   },
   "tests": {
@@ -95,6 +99,14 @@
     "emotionalIntelligence": {
       "name": "Test inteligencji emocjonalnej",
       "description": "Pięć wyzwań dotyczących przelotnych wyrazów twarzy, szczerych i wymuszonych uśmiechów, tonu wiadomości oraz codziennych sytuacji."
+    },
+    "decisionStyle": {
+      "name": "Test stylu podejmowania decyzji",
+      "description": "Codzienne dylematy, baloniki, zakłady i wybory, przy których inni mają swoje zdanie. Profil tego, jak podejmujesz decyzje."
+    },
+    "planningStrategy": {
+      "name": "Test planowania i strategii",
+      "description": "Wieże, kolorowe kulki, trasy dostaw i dzbanki z wodą. Zobacz, czy najpierw planujesz, czy uczysz się przez działanie."
     }
   },
   "legal": {

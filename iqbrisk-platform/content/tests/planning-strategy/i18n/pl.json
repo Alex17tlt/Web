@@ -1,0 +1,163 @@
+{
+  "ui": {
+    "tag": "Planowanie i strategia · 10 minut",
+    "title": "Jak daleko w przyszłość <em>myślisz</em>?",
+    "desc": "Wieże do odbudowania, kolorowe kulki do przestawienia, trasy dostaw do zaplanowania i woda do odmierzenia. Każda łamigłówka ma najlepsze rozwiązanie. Sprawdź, jak blisko najlepszego rozwiązania dojdziesz — i czy najpierw planujesz, czy uczysz się w działaniu.",
+    "parts": "części",
+    "minutes": "minuty",
+    "puzzles": "łamigłówki",
+    "start": "Rozpocznij test",
+    "go": "Start",
+    "partOf": "Część {n} z {t}",
+    "skip": "Pomiń tę łamigłówkę",
+    "rules": [
+      "Przeciągaj elementy palcem albo dotknij, aby podnieść, i dotknij, aby położyć.",
+      "Nie spiesz się przed pierwszym ruchem: czas na planowanie wlicza się do wyniku.",
+      "Każda łamigłówka pokazuje najmniejszą możliwą liczbę ruchów.",
+      "Gdy opuścisz aplikację, wszystko zostaje wstrzymane."
+    ],
+    "disclaimer": "Twoje wyniki to miara treningowa inspirowana klasycznymi zadaniami planistycznymi stosowanymi w badaniach poznawczych, takimi jak Wieża Hanoi i Wieża Londyńska. To nie jest badanie kliniczne ani standaryzowane.",
+    "sec": {
+      "tower": {
+        "name": "Wieże",
+        "title": "Przenieś wieżę",
+        "instr": "Przenieś całą wieżę na prawy palik. Przenoś po jednym krążku i nigdy nie kładź większego krążka na mniejszym."
+      },
+      "london": {
+        "name": "Kolorowe kulki",
+        "title": "Odtwórz obrazek",
+        "instr": "Przestaw kulki tak, aby układ wyglądał jak na małym obrazku. Paliki mieszczą 3, 2 i 1 kulkę. Postaraj się użyć jak najmniejszej liczby ruchów."
+      },
+      "route": {
+        "name": "Trasy dostaw",
+        "title": "Zaplanuj najkrótszą trasę",
+        "instr": "Twój bus startuje z bazy, odwiedza każdy przystanek i wraca. Dotykaj przystanków w wybranej kolejności. Im krótsza trasa, tym lepiej."
+      },
+      "jugs": {
+        "name": "Dzbanki z wodą",
+        "title": "Odmierz dokładnie",
+        "instr": "Masz dwa dzbanki i nieograniczoną ilość wody. Napełniaj, opróżniaj i przelewaj wodę między nimi, aż jeden dzbanek będzie zawierał dokładnie żądaną ilość."
+      }
+    },
+    "moves": "Ruchy",
+    "best": "Możliwe minimum",
+    "towerQ": "Przenieś wieżę z {n} krążków na prawy palik",
+    "towerHint": "Przeciągnij lub dotknij górnego krążka, a potem palika",
+    "towerIllegal": "Nie można położyć większego krążka na mniejszym",
+    "londonQ": "Odtwórz układ z obrazka",
+    "londonSub": "Możliwe w {n} ruchach",
+    "goal": "Cel",
+    "londonHint": "Przeciągnij lub dotknij górnej kulki, a potem palika",
+    "londonFull": "Ten palik jest pełny",
+    "routeQ": "Odwiedź każdy z {n} przystanków i wróć",
+    "distance": "Dystans",
+    "km": "mi",
+    "stops": "Przystanki",
+    "undo": "Cofnij",
+    "send": "Wyślij busa",
+    "routeBest": "Najkrótsza możliwa trasa!",
+    "routeOver": "o {p}% dłuższa niż najlepsza trasa",
+    "jugsQ": "Odmierz dokładnie {g} {u} w jednym dzbanku",
+    "litre": "L",
+    "fill": "Nalej",
+    "empty": "Opróżnij",
+    "perfect": "Idealnie: najmniejsza możliwa liczba ruchów!",
+    "solvedIn": "Rozwiązane w {n} ruchach",
+    "levels": [
+      [
+        88,
+        "Wybitnie"
+      ],
+      [
+        72,
+        "Wysoko"
+      ],
+      [
+        55,
+        "Dobrze"
+      ],
+      [
+        38,
+        "W rozwoju"
+      ],
+      [
+        0,
+        "Na starcie"
+      ]
+    ],
+    "types": {
+      "master": [
+        "Arcymistrz",
+        "Widzisz kilka ruchów do przodu i prawie zawsze znajdujesz najkrótszą drogę. Planowanie to jedna z Twoich wyraźnych mocnych stron."
+      ],
+      "strategist": [
+        "Strateg",
+        "Poświęcasz czas na zastanowienie się, zanim działasz, i to się opłaca: Twoje rozwiązania są bliskie najlepszym możliwym."
+      ],
+      "quick": [
+        "Szybki planista",
+        "Planujesz szybko i mimo to znajdujesz efektywne rozwiązania. Budujesz plan w trakcie działania."
+      ],
+      "careful": [
+        "Ostrożny budowniczy",
+        "Myślisz, zanim działasz, ale niektóre plany wymagają dodatkowych ruchów po drodze. Najbardziej pomoże Ci dzielenie dużych celów na podcele."
+      ],
+      "explorer": [
+        "Odkrywca",
+        "Rzucasz się na głęboką wodę i uczysz się przez działanie. Osiągasz cel, ale często z dodatkowymi ruchami. Krótka pauza przed pierwszym ruchem może wiele zmienić."
+      ],
+      "low": [
+        "Improwizator",
+        "Wolisz działać i dostosowywać się w trakcie. Planowanie o jeden lub dwa kroki dalej znacznie skróci Twoje rozwiązania."
+      ]
+    },
+    "yourType": "Twój typ planowania",
+    "profile": "Twój profil",
+    "domains": {
+      "tower": "Planowanie krok po kroku",
+      "london": "Planowanie do celu",
+      "route": "Optymalizacja trasy",
+      "jugs": "Rozwiązywanie problemów"
+    },
+    "styleH": "Twój styl planowania",
+    "styleFast": "Na szybko",
+    "styleSlow": "Z planem",
+    "styleQuick": "Zwykle szybko wykonujesz pierwszy ruch i planujesz w trakcie. Przy prostych zadaniach to efektywne, ale większe problemy nagradzają dłuższe przyjrzenie się na start.",
+    "styleDelib": "Zwykle myślisz, zanim wykonasz pierwszy ruch. Ten nawyk najbardziej się opłaca przy złożonych, wieloetapowych problemach.",
+    "numbers": "Twoje wyniki",
+    "stPlan": "Średni czas przed pierwszym ruchem",
+    "sec_s": "s",
+    "stExtra": "Dodatkowe ruchy łącznie",
+    "stRoute": "Trasy w porównaniu z najlepszą",
+    "optimal": "Optymalna",
+    "stIllegal": "Ruchy wbrew zasadom",
+    "blind": "Jak planować jeszcze lepiej",
+    "tips": {
+      "tower": "podziel duży cel na podcele: żeby przenieść wieżę z czterech krążków, najpierw odsuń wieżę z trzech, która na niej leży.",
+      "london": "zacznij od celu: zastanów się, która kula musi stanąć ostatnia, i zostaw jej miejsce wolne.",
+      "route": "obejrzyj całą mapę przed pierwszym tapnięciem: odwiedzaj pobliskie punkty razem i nie krzyżuj własnej trasy.",
+      "jugs": "pracuj wstecz: zapytaj, jaki stan występuje o jeden krok przed celem, a następnie jak do tego stanu dotrzeć."
+    },
+    "again": "Zrób test ponownie",
+    "backAria": "Powrót do testów",
+    "navLabel": "Testy",
+    "backTests": "Powrót do testów"
+  },
+  "minutes": 10,
+  "jugs": [
+    {
+      "cap": [
+        3,
+        5
+      ],
+      "goal": 4
+    },
+    {
+      "cap": [
+        4,
+        7
+      ],
+      "goal": 5
+    }
+  ]
+}

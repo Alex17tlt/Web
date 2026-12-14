@@ -1,0 +1,163 @@
+{
+  "ui": {
+    "tag": "Planificare și strategie · 10 minute",
+    "title": "Cât de departe <em>gândești înainte</em>?",
+    "desc": "Turnuri de reconstruit, bile colorate de rearanjat, rute de livrare de planificat și apă de măsurat. Fiecare puzzle are o soluție optimă. Află cât de aproape ajungi și dacă planifici mai întâi sau înveți făcând.",
+    "parts": "părți",
+    "minutes": "minute",
+    "puzzles": "puzzle-uri",
+    "start": "Începe testul",
+    "go": "Start",
+    "partOf": "Partea {n} din {t}",
+    "skip": "Omite acest puzzle",
+    "rules": [
+      "Trage piesele cu degetul sau apasă ca să ridici și apasă din nou ca să așezi.",
+      "Ia-ți timp înainte de prima mutare: timpul de planificare face parte din rezultatul tău.",
+      "Fiecare puzzle afișează cel mai mic număr posibil de mutări.",
+      "Totul se pune pe pauză dacă ieși din aplicație."
+    ],
+    "disclaimer": "Rezultatele tale sunt o măsură de antrenament inspirată din sarcini clasice de planificare folosite în cercetarea cognitivă, precum Turnul din Hanoi și Turnul din Londra. Aceasta nu este o evaluare clinică sau standardizată.",
+    "sec": {
+      "tower": {
+        "name": "Turnuri",
+        "title": "Mută turnul",
+        "instr": "Mută tot turnul pe cuișorul din dreapta. Mută un disc pe rând și nu pune niciodată un disc mai mare peste unul mai mic."
+      },
+      "london": {
+        "name": "Bile colorate",
+        "title": "Reproduce imaginea",
+        "instr": "Rearanjează bilele ca să arate ca în imaginea mică. Cuișoarele pot ține 3, 2 și 1 bile. Încearcă să folosești cât mai puține mutări."
+      },
+      "route": {
+        "name": "Rute de livrare",
+        "title": "Planifică cea mai scurtă rută",
+        "instr": "Furgoneta ta pornește din depou, trece pe la fiecare oprire și revine. Apasă opririle în ordinea în care vrei. Mai scurt e mai bine."
+      },
+      "jugs": {
+        "name": "Cănile cu apă",
+        "title": "Măsoară exact",
+        "instr": "Ai două căni și apă nelimitată. Umple, golește și toarnă între ele până când o cană conține exact cantitatea cerută."
+      }
+    },
+    "moves": "Mutări",
+    "best": "Minim posibil",
+    "towerQ": "Mută toate cele {n} discuri pe cuișorul din dreapta",
+    "towerHint": "Trage sau atinge discul de sus, apoi cuișorul",
+    "towerIllegal": "Un disc mai mare nu poate fi pus peste unul mai mic",
+    "londonQ": "Fă-o să arate ca imaginea",
+    "londonSub": "Posibil în {n} mutări",
+    "goal": "Obiectiv",
+    "londonHint": "Trage sau atinge bila de sus, apoi cuișorul",
+    "londonFull": "Cuișorul acela e plin",
+    "routeQ": "Trece pe la toate cele {n} opriri și revino",
+    "distance": "Distanță",
+    "km": "mi",
+    "stops": "Opriri",
+    "undo": "Anulează",
+    "send": "Trimite furgoneta",
+    "routeBest": "Cea mai scurtă rută posibilă!",
+    "routeOver": "{p}% mai lungă decât cea mai bună rută",
+    "jugsQ": "Obține exact {g} {u} într-un singur vas",
+    "litre": "L",
+    "fill": "Umple",
+    "empty": "Golește",
+    "perfect": "Perfect: numărul minim de mutări!",
+    "solvedIn": "Rezolvat în {n} mutări",
+    "levels": [
+      [
+        88,
+        "Excepțional"
+      ],
+      [
+        72,
+        "Ridicat"
+      ],
+      [
+        55,
+        "Bun"
+      ],
+      [
+        38,
+        "În dezvoltare"
+      ],
+      [
+        0,
+        "Emergent"
+      ]
+    ],
+    "types": {
+      "master": [
+        "Marele maestru",
+        "Vezi mai multe mutări înainte și aproape întotdeauna găsești drumul cel mai scurt. Planificarea este unul dintre punctele tale forte clare."
+      ],
+      "strategist": [
+        "Strategul",
+        "Îți iei timp să gândești înainte să acționezi, și merită: soluțiile tale sunt aproape de cel mai bun rezultat posibil."
+      ],
+      "quick": [
+        "Planificatorul rapid",
+        "Planifici rapid și tot găsești soluții eficiente. Îți construiești planul în timp ce te miști."
+      ],
+      "careful": [
+        "Constructorul atent",
+        "Gândești înainte să acționezi, dar unele planuri necesită mutări în plus pe parcurs. Împărțirea obiectivelor mari în sub-obiective te va ajuta cel mai mult."
+      ],
+      "explorer": [
+        "Exploratorul",
+        "Te arunci și înveți făcând. Ajungi la țintă, dar adesea cu mutări în plus. O scurtă pauză înainte de prima mutare poate face o mare diferență."
+      ],
+      "low": [
+        "Improvizatorul",
+        "Preferi să acționezi și să te adaptezi pe parcurs. Planificarea cu unul sau doi pași înainte îți va face soluțiile mult mai scurte."
+      ]
+    },
+    "yourType": "Tipul tău de planificare",
+    "profile": "Profilul tău",
+    "domains": {
+      "tower": "Planificare pas cu pas",
+      "london": "Planificare spre un obiectiv",
+      "route": "Optimizarea traseului",
+      "jugs": "Rezolvarea problemelor"
+    },
+    "styleH": "Stilul tău de planificare",
+    "styleFast": "Acționează repede",
+    "styleSlow": "Planifică întâi",
+    "styleQuick": "De obicei faci prima mutare repede și planifici pe parcurs. E eficient la sarcini simple, dar problemele mai mari răsplătesc o privire mai atentă la început.",
+    "styleDelib": "De obicei te gândești înainte de prima mutare. Acest obicei dă roade mai ales la problemele complexe, cu mai mulți pași.",
+    "numbers": "Cifrele tale",
+    "stPlan": "Timp mediu până la prima mutare",
+    "sec_s": "sec",
+    "stExtra": "Mutări în plus în total",
+    "stRoute": "Trasee comparate cu cel mai bun",
+    "optimal": "Optimal",
+    "stIllegal": "Mutări împotriva regulilor",
+    "blind": "Cum să planifici și mai bine",
+    "tips": {
+      "tower": "împarte un obiectiv mare în sub-obiective: ca să muți un turn de patru, mută mai întâi turnul de trei aflat deasupra lui la o parte.",
+      "london": "pornește de la obiectiv: întreabă-te care minge trebuie pusă ultima și păstrează-i locul liber.",
+      "route": "uită-te la toată harta înainte de prima atingere: vizitează împreună opririle din apropiere și evită să-ți traversezi propriul traseu.",
+      "jugs": "lucrează invers: întreabă-te care stare se află cu un pas înaintea scopului, apoi cum ajungi la acea stare."
+    },
+    "again": "Reia testul",
+    "backAria": "Înapoi la teste",
+    "navLabel": "Teste",
+    "backTests": "Înapoi la teste"
+  },
+  "minutes": 10,
+  "jugs": [
+    {
+      "cap": [
+        3,
+        5
+      ],
+      "goal": 4
+    },
+    {
+      "cap": [
+        4,
+        7
+      ],
+      "goal": 5
+    }
+  ]
+}

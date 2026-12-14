@@ -1,0 +1,678 @@
+{
+  "ui": {
+    "tag": "Stil decizional · 8 minute",
+    "title": "Ce fel de <em>decident</em> ești?",
+    "desc": "Dileme de zi cu zi, un balon pe care îl poți umfla pentru bani, pariuri, informații ascunse și alegeri în care toți ceilalți au o părere. Nu există răspunsuri corecte: doar stilul tău.",
+    "parts": "părți",
+    "minutes": "minute",
+    "typesN": "tipuri",
+    "start": "Începe testul",
+    "go": "Începe",
+    "partOf": "Partea {n} din {t}",
+    "or": "sau",
+    "rules": [
+      "Nu există răspunsuri corecte sau greșite.",
+      "Alege ce ai face cu adevărat, nu ce sună mai bine.",
+      "Cât de repede iei deciziile face parte din profilul tău.",
+      "Totul se pune pe pauză dacă ieși din aplicație."
+    ],
+    "disclaimer": "Profilul tău se bazează pe cercetări despre stiluri decizionale, asumarea riscurilor și influența socială, inclusiv sarcini precum Balloon Analogue Risk Task. Banii din acest test nu sunt reali. Aceasta nu este o evaluare clinică sau standardizată.",
+    "sec": {
+      "life": {
+        "name": "Alegeri de zi cu zi",
+        "title": "Ce ai face?",
+        "instr": "Șase situații din viața reală, cu câte două opțiuni fiecare. Mergi pe primul răspuns sincer."
+      },
+      "risk": {
+        "name": "Jocuri de risc",
+        "title": "Umflă sau încasează",
+        "instr": "Fiecare umflare adaugă $1 în balon, dar balonul poate exploda în orice moment și pierzi banii aceia. Încasează oricând vrei. Apoi câteva pariuri rapide."
+      },
+      "info": {
+        "name": "Informații ascunse",
+        "title": "Cât trebuie să știi?",
+        "instr": "Informațiile sunt ascunse după plăcuțe. Deschide-le pe câte vrei, apoi decide. Le poți deschide pe toate sau pe niciuna: alegerea îți aparține."
+      },
+      "crowd": {
+        "name": "Alți oameni",
+        "title": "Alegerea ta sau a lor?",
+        "instr": "Patru alegeri în care prietenii, evaluările sau grupul au o părere. Alege ce ai alege cu adevărat."
+      },
+      "life2": {
+        "name": "Mai multe alegeri",
+        "title": "Încă câteva situații",
+        "instr": "Încă șase situații din viața de zi cu zi. Ai încredere în primul răspuns."
+      }
+    },
+    "balQ": "Balonul {n} din {t}",
+    "thisBal": "În acest balon",
+    "bank": "Banii tăi",
+    "pump": "Umflă +$1",
+    "collect": "Încasează",
+    "betK": "Pariu rapid",
+    "sure": "Garantat",
+    "sureD": "Fără risc",
+    "flip": "Șansă",
+    "flipD": "Poate mai bine, poate mai rău",
+    "infoHint": "Atinge plăcuțele ca să dezvălui informațiile, apoi alege.",
+    "opened": "Informații deschise: {n} din {t}",
+    "needK": "Ce îți trebuie",
+    "balanced": "Echilibrat",
+    "axes": {
+      "A": [
+        "Intuiție",
+        "Analiză"
+      ],
+      "R": [
+        "Prudență",
+        "Risc"
+      ],
+      "S": [
+        "Judecată",
+        "Alții"
+      ],
+      "P": [
+        "Deliberat",
+        "Rapid"
+      ]
+    },
+    "types": {
+      "aro": [
+        "Strategul",
+        "Riscuri calculate, decizia e doar a ta.",
+        "Aduni informațiile, cântărești șansele și apoi acționezi cu îndrăzneală, chiar și când alții ar aștepta. Ai mai multă încredere în analiza ta decât în mulțime.",
+        [
+          "Vezi oportunități pe care alții le ratează",
+          "Rămâi cu sânge rece când o decizie e riscantă"
+        ],
+        [
+          "S-ar putea să subestimezi ce știu alții",
+          "Încrederea în cifrele tale poate ascunde puncte moarte"
+        ],
+        "Înainte de o miză mare, cere unei persoane în care ai încredere să argumenteze împotriva ei."
+      ],
+      "ars": [
+        "Negociatorul",
+        "Mișcări îndrăznețe, susținute de date și aliați.",
+        "Îți plac alegerile ambițioase, dar verifici cifrele și îi aduci pe alții cu tine. Ești în elementul tău când miza e mare și echipa e implicată.",
+        [
+          "Transformi ideile în planuri comune",
+          "Echilibrezi curajul cu dovezile"
+        ],
+        [
+          "S-ar putea să cauți validare pentru ideile riscante",
+          "Entuziasmul grupului poate face o miză să pară mai sigură"
+        ],
+        "Când toți sunt de acord cu planul tău îndrăzneț, verifică cifrele încă o dată."
+      ],
+      "aco": [
+        "Arhitectul",
+        "Planuri atente, construite pe fapte.",
+        "Studiezi detaliile, eviți riscurile inutile și te bazezi pe propria judecată. Deciziile tale sunt rareori spectaculoase și rareori greșite.",
+        [
+          "Iei decizii solide și bine argumentate",
+          "Ești greu de grăbit sau de manipulat"
+        ],
+        [
+          "Poți rata oportunități în timp ce analizezi",
+          "Prea multă prudență poate costa la fel de mult ca riscul"
+        ],
+        "Stabilește un termen limită pentru fiecare decizie: „destul de bun” azi bate adesea „perfect” luna viitoare."
+      ],
+      "acs": [
+        "Protectorul",
+        "Alegeri sigure care îi protejează pe toți.",
+        "Analizezi faptele, preferi varianta sigură și îți pasă de modul în care alegerile tale îi afectează pe alții. Oamenii îți încredințează decizii importante.",
+        [
+          "Ești o persoană de încredere și gânditoare",
+          "Ții cont de toți cei implicați"
+        ],
+        [
+          "S-ar putea să eviți schimbarea prea mult timp",
+          "Îngrijorările altora pot deveni ale tale"
+        ],
+        "Din când în când, alege varianta pe care ai prefera-o dacă nimeni nu ar vedea ce ai ales."
+      ],
+      "iro": [
+        "Jucătorul",
+        "Ascultă intuiția și joacă pentru a câștiga.",
+        "Decizi rapid, îți urmezi instinctul și îți place să încerci norocul. Când intuiția nu te înșală, ajungi acolo cu mult înaintea oricui.",
+        [
+          "Acționezi rapid când alții ezită",
+          "Nu te temi de incertitudine"
+        ],
+        [
+          "Intuiția te poate înșela fără niciun semn de avertizare",
+          "Riscurile mari fără verificări te pot costa scump"
+        ],
+        "Pentru deciziile pe care nu le poți anula, așteaptă o noapte și verifică mai întâi un fapt esențial."
+      ],
+      "irs": [
+        "Aventurierul",
+        "Urmărește scânteia și îi ia și pe ceilalți cu el.",
+        "Îți plac experiențele noi, ai încredere în sentimentele tale și îți împărtășești alegerile cu ceilalți. Energia ta îi face pe oameni să vrea să se alăture.",
+        [
+          "Le faci viața interesantă tuturor celor din jur",
+          "Te adaptezi rapid la situații noi"
+        ],
+        [
+          "Entuziasmul grupului te poate purta prea departe",
+          "S-ar putea să sari peste detaliile care contează"
+        ],
+        "Când tot grupul e entuziasmat, fii tu cel care întreabă: ce ar putea merge prost?"
+      ],
+      "ico": [
+        "Navigatorul",
+        "Intuiție liniștită, direcție stabilă.",
+        "Ai încredere în simțul tău interior despre ceea ce e corect și preferi drumuri sigure și familiare. Rareori urmezi mulțimea și rareori iei riscuri inutile.",
+        [
+          "Știi ce vrei",
+          "Rămâi calm și independent"
+        ],
+        [
+          "S-ar putea să rămâi prea mult în zona ta de confort",
+          "Intuiția poate confunda familiarul cu ce e mai bun"
+        ],
+        "Încearcă câte un lucru mic și nou în fiecare lună: îți antrenează intuiția cu experiențe proaspete."
+      ],
+      "ics": [
+        "Diplomatul",
+        "Simte atmosfera și îi ține pe toți în barcă.",
+        "Simți ce simt oamenii, preferi armonia și alegi variante care par sigure pentru grup. Oamenii se simt ascultați când iei tu decizia.",
+        [
+          "Construiești încredere și consens",
+          "Observi de ce au nevoie ceilalți"
+        ],
+        [
+          "S-ar putea să îți pui propriile nevoi pe ultimul loc",
+          "Alegerea grupului nu e mereu cea mai bună"
+        ],
+        "Înainte să îi întrebi pe ceilalți, notează mai întâi răspunsul tău, apoi compară."
+      ]
+    },
+    "yourType": "Tipul tău de decizie",
+    "profile": "Profilul tău",
+    "strengthsH": "Punctele tale forte",
+    "watchH": "Ferește-te de",
+    "numbers": "Cifrele tale",
+    "stBank": "Bani din baloane",
+    "stPop": "Baloane sparte",
+    "stGamble": "Pariuri unde ai ales norocul",
+    "stInfo": "Fapte deschise",
+    "stTime": "Timp mediu per alegere",
+    "sec_s": "sec",
+    "tipH": "Un obicei pentru decizii mai bune",
+    "again": "Refă testul",
+    "backAria": "Înapoi la teste",
+    "navLabel": "Teste",
+    "backTests": "Înapoi la teste"
+  },
+  "content": {
+    "life": [
+      {
+        "tag": "Vacanță",
+        "q": "Alegi unde să mergi în vacanță.",
+        "opts": [
+          {
+            "t": "Rezervă locul care ți s-a părut potrivit",
+            "d": "L-ai văzut o dată și ți-a plăcut",
+            "w": {
+              "A": -1
+            }
+          },
+          {
+            "t": "Compari mai întâi cinci opțiuni",
+            "d": "Prețuri, recenzii, vreme, zboruri",
+            "w": {
+              "A": 1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Carieră",
+        "q": "Ai două oferte de muncă pe masă.",
+        "opts": [
+          {
+            "t": "O companie stabilă",
+            "d": "Salariu bun și un traseu clar",
+            "w": {
+              "R": -1
+            }
+          },
+          {
+            "t": "Un startup la început de drum",
+            "d": "Salariu mai mic, dar cu acțiuni care ar putea valora mult",
+            "w": {
+              "R": 1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Achiziție mare",
+        "q": "Vrei să cumperi o mașină.",
+        "opts": [
+          {
+            "t": "Întrebi mai întâi prietenii și familia",
+            "d": "Părerea lor contează pentru tine",
+            "w": {
+              "S": 1
+            }
+          },
+          {
+            "t": "Cercetezi și decizi singur",
+            "d": "E banii tăi și mașina ta.",
+            "w": {
+              "S": -1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Intuiție sau cifre",
+        "q": "Cifrele arată opțiunea A. Intuiția îți spune B.",
+        "opts": [
+          {
+            "t": "Mergi pe cifre",
+            "d": "Emoțiile te pot înșela",
+            "w": {
+              "A": 1
+            }
+          },
+          {
+            "t": "Mergi pe intuiție",
+            "d": "Ceva nu se potrivește la A",
+            "w": {
+              "A": -1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Restaurant nou",
+        "q": "La un restaurant în care nu ai mai fost, comenzi…",
+        "opts": [
+          {
+            "t": "Ceva ce nu ai mai gustat",
+            "d": "Altfel de ce ai merge într-un loc nou?",
+            "w": {
+              "R": 1
+            }
+          },
+          {
+            "t": "Un fel de mâncare care îți place sigur",
+            "d": "Fără surprize neplăcute",
+            "w": {
+              "R": -1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Planul echipei",
+        "q": "Echipa ta preferă un plan diferit de al tău.",
+        "opts": [
+          {
+            "t": "Mergi cu echipa",
+            "d": "Acordul contează mai mult",
+            "w": {
+              "S": 1
+            }
+          },
+          {
+            "t": "Îți aperi planul",
+            "d": "Crezi că e mai bun",
+            "w": {
+              "S": -1
+            }
+          }
+        ]
+      }
+    ],
+    "life2": [
+      {
+        "tag": "Un an în străinătate",
+        "q": "Ți se oferă un an în străinătate. Trebuie să răspunzi până mâine.",
+        "opts": [
+          {
+            "t": "Spui da",
+            "d": "Te descurci oricum",
+            "w": {
+              "R": 1
+            }
+          },
+          {
+            "t": "Spui nu",
+            "d": "Prea multe necunoscute",
+            "w": {
+              "R": -1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Oraș nou",
+        "q": "Te-ai rătăcit într-un oraș pe care nu-l cunoști.",
+        "opts": [
+          {
+            "t": "Întrebi un localnic",
+            "d": "Oamenii știu cel mai bine",
+            "w": {
+              "S": 1
+            }
+          },
+          {
+            "t": "Te descurci cu harta",
+            "d": "Îți place să găsești singur drumul",
+            "w": {
+              "S": -1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Decizie mare",
+        "q": "Înainte de o decizie importantă, de obicei…",
+        "opts": [
+          {
+            "t": "Notezi argumentele pro și contra",
+            "d": "Te ajută să le vezi pe hârtie",
+            "w": {
+              "A": 1
+            }
+          },
+          {
+            "t": "Dormi o noapte pe gândit",
+            "d": "Răspunsul vine de la sine",
+            "w": {
+              "A": -1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Economii",
+        "q": "Ai economii de care nu vei avea nevoie zece ani.",
+        "opts": [
+          {
+            "t": "Le păstrezi cât mai sigur",
+            "d": "Încet, dar sigur",
+            "w": {
+              "R": -1
+            }
+          },
+          {
+            "t": "Alegi ceva cu potențial de creștere",
+            "d": "Cu suișuri și coborâșuri pe drum",
+            "w": {
+              "R": 1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Ideea nouă",
+        "q": "Ai o idee neobișnuită la serviciu.",
+        "opts": [
+          {
+            "t": "O testezi discret întâi",
+            "d": "O prezinți doar când funcționează",
+            "w": {
+              "S": -1
+            }
+          },
+          {
+            "t": "O împărtășești și ceri păreri",
+            "d": "Alții o pot îmbunătăți",
+            "w": {
+              "S": 1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Mutarea",
+        "q": "Trebuie să alegi un apartament nou astăzi.",
+        "opts": [
+          {
+            "t": "Alegi cel în care te-ai simțit ca acasă",
+            "d": "Prima impresie contează",
+            "w": {
+              "A": -1
+            }
+          },
+          {
+            "t": "Faci un tabel rapid cu datele",
+            "d": "Chirie, navetă, spațiu",
+            "w": {
+              "A": 1
+            }
+          }
+        ]
+      }
+    ],
+    "bets": [
+      {
+        "q": "Ai câștigat un premiu. Pe care îl iei?",
+        "sure": "$50 acum",
+        "gamble": "50% șansă de $120",
+        "p": 0.5,
+        "winT": "Ai câștigat $120!",
+        "loseT": "De data asta nu ai avut noroc: $0"
+      },
+      {
+        "q": "Un al doilea premiu. Pe care îl iei?",
+        "sure": "$80 acum",
+        "gamble": "50% șansă de $150",
+        "p": 0.5,
+        "winT": "Ai câștigat $150!",
+        "loseT": "De data asta nu ai avut noroc: $0"
+      },
+      {
+        "q": "Trebuie să plătești o amendă. Ce alegi?",
+        "sure": "Plătești $40",
+        "gamble": "50% șansă să plătești $100, sau nimic",
+        "p": 0.5,
+        "winT": "Noroc: nu plătești nimic!",
+        "loseT": "Fără noroc: plătești $100"
+      },
+      {
+        "q": "Încă un premiu. Pe care îl iei?",
+        "sure": "$30 acum",
+        "gamble": "10% șansă de $400",
+        "p": 0.1,
+        "winT": "Jackpot: $400!",
+        "loseT": "De data asta nu ai avut noroc: $0"
+      }
+    ],
+    "info": [
+      {
+        "q": "Alege un apartament de închiriat",
+        "opts": [
+          "Apartamentul A",
+          "Apartamentul B",
+          "Apartamentul C"
+        ],
+        "rows": [
+          [
+            "Chirie",
+            "$1,450",
+            "$1,380",
+            "$1,520"
+          ],
+          [
+            "Suprafață",
+            "560 ft²",
+            "610 ft²",
+            "520 ft²"
+          ],
+          [
+            "Drum la serviciu",
+            "25 min",
+            "40 min",
+            "15 min"
+          ],
+          [
+            "Lumină",
+            "Luminos",
+            "Mediu",
+            "Foarte luminos"
+          ],
+          [
+            "Zgomot",
+            "Liniștit",
+            "Foarte liniștit",
+            "Stradă aglomerată"
+          ],
+          [
+            "Etaj",
+            "Et. 3, cu lift",
+            "Et. 1",
+            "Et. 6, fără lift"
+          ],
+          [
+            "Animale",
+            "Permise",
+            "Nu",
+            "Permise"
+          ],
+          [
+            "Garanție",
+            "1 lună",
+            "2 luni",
+            "1 lună"
+          ]
+        ]
+      },
+      {
+        "q": "Angajează unul dintre cei trei candidați",
+        "opts": [
+          "Alex",
+          "Jordan",
+          "Sam"
+        ],
+        "rows": [
+          [
+            "Experiență",
+            "6 ani",
+            "3 ani",
+            "9 ani"
+          ],
+          [
+            "Test de abilități",
+            "82%",
+            "91%",
+            "74%"
+          ],
+          [
+            "Interviu",
+            "Calm, structurat",
+            "Energic",
+            "Foarte încrezător"
+          ],
+          [
+            "Referințe",
+            "Puternice",
+            "Bune",
+            "Mixte"
+          ],
+          [
+            "Cerere de salar",
+            "68.000 $",
+            "60.000 $",
+            "75.000 $"
+          ],
+          [
+            "Poți începe",
+            "Într-o lună",
+            "Acum",
+            "În două luni"
+          ]
+        ]
+      }
+    ],
+    "crowd": [
+      {
+        "need": "Ai nevoie de un loc liniștit ca să lucrezi două ore.",
+        "opts": [
+          {
+            "t": "Cafeneaua Luna",
+            "d": "Animată, cu muzică, mereu plină",
+            "badge": "Cea mai populară",
+            "likes": 5,
+            "likesT": "Prietenii tăi o adoră",
+            "social": true
+          },
+          {
+            "t": "Sala de lectură",
+            "d": "Liniștită, mese mari, prize",
+            "social": false
+          }
+        ]
+      },
+      {
+        "need": "Ai nevoie de un laptop ușor, pentru că călătorești în fiecare săptămână.",
+        "opts": [
+          {
+            "t": "ProBook 16",
+            "d": "Puternic, cântărește 2,4 kg",
+            "badge": "Cel mai vândut",
+            "likes": 4,
+            "likesT": "Toți colegii au unul",
+            "social": true
+          },
+          {
+            "t": "AirLite 13",
+            "d": "Cântărește 1,1 kg, baterie de lungă durată",
+            "social": false
+          }
+        ]
+      },
+      {
+        "need": "Iubești science-fiction. E seara de film cu prietenii.",
+        "opts": [
+          {
+            "t": "Mergi la comedie",
+            "d": "Patru din cinci prieteni au votat pentru ea",
+            "likes": 4,
+            "likesT": "Vot de grup",
+            "social": true
+          },
+          {
+            "t": "Propune filmul tău SF",
+            "d": "Tocmai a apărut și are recenzii excelente",
+            "social": false
+          }
+        ]
+      },
+      {
+        "need": "Ai nevoie de adidași noi de alergat. Testul magazinului spune că ai nevoie de susținere suplimentară.",
+        "opts": [
+          {
+            "t": "TrailFly X",
+            "d": "Ușori, dar fără susținere suplimentară",
+            "badge": "Preferatul prietenului tău cel mai bun",
+            "likes": 3,
+            "likesT": "Trei prieteni îl recomandă",
+            "social": true
+          },
+          {
+            "t": "StableRun 2",
+            "d": "Susținere suplimentară, corespunde testului tău",
+            "social": false
+          }
+        ]
+      }
+    ]
+  },
+  "minutes": 8,
+  "pops": [
+    3,
+    5,
+    7,
+    9,
+    11,
+    13
+  ]
+}

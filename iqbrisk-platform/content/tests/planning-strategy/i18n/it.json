@@ -1,0 +1,163 @@
+{
+  "ui": {
+    "tag": "Pianificazione e strategia · 10 minuti",
+    "title": "Fino a che punto <em>pensi</em> in anticipo?",
+    "desc": "Torri da ricostruire, palline colorate da riordinare, percorsi di consegna da pianificare e acqua da misurare. Ogni puzzle ha una soluzione ottimale. Scopri quanto ci arrivi vicino e se pianifichi prima o impari facendo.",
+    "parts": "parti",
+    "minutes": "minuti",
+    "puzzles": "puzzle",
+    "start": "Inizia il test",
+    "go": "Inizia",
+    "partOf": "Parte {n} di {t}",
+    "skip": "Salta questo puzzle",
+    "rules": [
+      "Trascina i pezzi con il dito, oppure tocca per prendere e tocca per posare.",
+      "Prenditi tutto il tempo prima della prima mossa: il tempo di pianificazione fa parte del tuo risultato.",
+      "Ogni puzzle mostra il numero minimo possibile di mosse.",
+      "Tutto va in pausa se esci dall'app."
+    ],
+    "disclaimer": "I tuoi risultati sono una misura di allenamento ispirata ai classici compiti di pianificazione usati nella ricerca cognitiva, come la Torre di Hanoi e la Torre di Londra. Non si tratta di una valutazione clinica o standardizzata.",
+    "sec": {
+      "tower": {
+        "name": "Torri",
+        "title": "Sposta la torre",
+        "instr": "Sposta l'intera torre sul piolo di destra. Muovi un disco alla volta e non mettere mai un disco più grande su uno più piccolo."
+      },
+      "london": {
+        "name": "Palline colorate",
+        "title": "Riproduci l'immagine",
+        "instr": "Riordina le palline per riprodurre la piccola immagine. I pioli contengono 3, 2 e 1 palline. Cerca di usare il minor numero di mosse."
+      },
+      "route": {
+        "name": "Percorsi di consegna",
+        "title": "Pianifica il percorso più breve",
+        "instr": "Il tuo furgone parte dal deposito, visita ogni fermata e torna indietro. Tocca le fermate nell'ordine che vuoi. Più breve è, meglio è."
+      },
+      "jugs": {
+        "name": "Brocche d'acqua",
+        "title": "Misura esattamente",
+        "instr": "Hai due brocche e acqua illimitata. Riempi, svuota e travasa da una all'altra finché una brocca non contiene esattamente la quantità richiesta."
+      }
+    },
+    "moves": "Mosse",
+    "best": "Ottimale",
+    "towerQ": "Sposta tutti i {n} dischi sul piolo di destra",
+    "towerHint": "Trascina o tocca un disco in cima, poi un piolo",
+    "towerIllegal": "Un disco più grande non può andare su uno più piccolo",
+    "londonQ": "Rendi tutto come nell'immagine",
+    "londonSub": "Possibile in {n} mosse",
+    "goal": "Obiettivo",
+    "londonHint": "Trascina o tocca una pallina in cima, poi un piolo",
+    "londonFull": "Quel piolo è pieno",
+    "routeQ": "Visita tutte le {n} fermate e torna indietro",
+    "distance": "Distanza",
+    "km": "mi",
+    "stops": "Fermate",
+    "undo": "Annulla",
+    "send": "Fai partire il furgone",
+    "routeBest": "Il percorso più breve possibile!",
+    "routeOver": "{p}% più lungo del percorso migliore",
+    "jugsQ": "Ottieni esattamente {g} {u} in una sola brocca",
+    "litre": "L",
+    "fill": "Riempi",
+    "empty": "Svuota",
+    "perfect": "Perfetto: il minor numero di mosse possibile!",
+    "solvedIn": "Risolto in {n} mosse",
+    "levels": [
+      [
+        88,
+        "Eccezionale"
+      ],
+      [
+        72,
+        "Alto"
+      ],
+      [
+        55,
+        "Buono"
+      ],
+      [
+        38,
+        "In sviluppo"
+      ],
+      [
+        0,
+        "Emergente"
+      ]
+    ],
+    "types": {
+      "master": [
+        "Il Grande Maestro",
+        "Vedi diverse mosse in anticipo e quasi sempre trovi il percorso più breve. La pianificazione è chiaramente uno dei tuoi punti di forza."
+      ],
+      "strategist": [
+        "Lo Stratega",
+        "Ti prendi il tempo di pensare prima di agire, e ne vale la pena: le tue soluzioni sono vicine al risultato migliore possibile."
+      ],
+      "quick": [
+        "Il Pianificatore Rapido",
+        "Piani in fretta e trovi comunque soluzioni efficienti. Costruisci il piano mentre ti muovi."
+      ],
+      "careful": [
+        "Il Costruttore Attento",
+        "Pensi prima di agire, ma alcuni piani richiedono qualche mossa in più lungo il percorso. Suddividere i grandi obiettivi in sotto-obiettivi ti aiuterà maggiormente."
+      ],
+      "explorer": [
+        "L'Esploratore",
+        "Ti tuffi e impari facendo. Raggiungi l'obiettivo, ma spesso con mosse in più. Una breve pausa prima della prima mossa può fare una grande differenza."
+      ],
+      "low": [
+        "L'Improvvisatore",
+        "Preferisci agire e sistemare man mano. Pianificare uno o due passi più avanti renderà le tue soluzioni molto più brevi."
+      ]
+    },
+    "yourType": "Il tuo tipo di pianificazione",
+    "profile": "Il tuo profilo",
+    "domains": {
+      "tower": "Pianificazione passo a passo",
+      "london": "Pianificazione verso l'obiettivo",
+      "route": "Ottimizzazione del percorso",
+      "jugs": "Risoluzione di problemi"
+    },
+    "styleH": "Il tuo stile di pianificazione",
+    "styleFast": "Agisce in fretta",
+    "styleSlow": "Pianifica prima",
+    "styleQuick": "Di solito fai la prima mossa in fretta e pianifichi per strada. È efficiente per i compiti semplici, ma i problemi più grandi premiano uno sguardo iniziale più lungo.",
+    "styleDelib": "Di solito pensi prima di fare la prima mossa. Quest'abitudine paga soprattutto sui problemi complessi e articolati in più passi.",
+    "numbers": "I tuoi numeri",
+    "stPlan": "Tempo medio prima della prima mossa",
+    "sec_s": "sec",
+    "stExtra": "Mosse extra in totale",
+    "stRoute": "Percorsi rispetto al migliore",
+    "optimal": "Ottimale",
+    "stIllegal": "Mosse non valide",
+    "blind": "Come pianificare ancora meglio",
+    "tips": {
+      "tower": "suddividi un grande obiettivo in sotto-obiettivi: per spostare una torre di quattro, prima sposta via la torre di tre che sta sopra.",
+      "london": "parti dall'obiettivo: chiediti quale pallina deve essere piazzata per ultima e tieni libero il suo posto.",
+      "route": "guarda tutta la mappa prima del primo tocco: visita insieme le tappe vicine ed evita di incrociare il tuo stesso percorso.",
+      "jugs": "lavora a ritroso: chiediti quale stato viene un passo prima dell'obiettivo, poi come raggiungere quello stato."
+    },
+    "again": "Rifai il test",
+    "backAria": "Torna ai test",
+    "navLabel": "Test",
+    "backTests": "Torna ai test"
+  },
+  "minutes": 10,
+  "jugs": [
+    {
+      "cap": [
+        3,
+        5
+      ],
+      "goal": 4
+    },
+    {
+      "cap": [
+        4,
+        7
+      ],
+      "goal": 5
+    }
+  ]
+}

@@ -1,0 +1,678 @@
+{
+  "ui": {
+    "tag": "Styl rozhodování · 8 minut",
+    "title": "Jaký jsi typ <em>rozhodovače</em>?",
+    "desc": "Každodenní dilemata, balónek, který můžeš nafukovat pro peníze, sázky, skryté informace a volby, kde má svůj názor každý ostatní. Správné odpovědi neexistují: jen tvůj styl.",
+    "parts": "části",
+    "minutes": "minut",
+    "typesN": "typy",
+    "start": "Spustit test",
+    "go": "Start",
+    "partOf": "Část {n} z {t}",
+    "or": "nebo",
+    "rules": [
+      "Neexistují správné ani špatné odpovědi.",
+      "Vyber si, co bys opravdu udělal/a, ne to, co zní nejlépe.",
+      "Jak rychle se rozhodneš, je součástí tvého profilu.",
+      "Když aplikaci opustíš, všechno se pozastaví."
+    ],
+    "disclaimer": "Tvůj profil vychází z výzkumu rozhodovacích stylů, riskování a sociálního vlivu, včetně úloh jako Balloon Analogue Risk Task. Peníze v tomto testu nejsou skutečné. Nejedná se o klinické ani standardizované posouzení.",
+    "sec": {
+      "life": {
+        "name": "Každodenní volby",
+        "title": "Co bys udělal/a?",
+        "instr": "Šest situací ze skutečného života, vždy dvě možnosti. Řiď se svou první upřímnou odpovědí."
+      },
+      "risk": {
+        "name": "Riskantní hry",
+        "title": "Nafoukni, nebo vyber",
+        "instr": "Každé nafouknutí přidá do balónku $1, ale ten může kdykoli prasknout a ty o ty peníze přijdeš. Peníze si můžeš vybrat, kdykoli budeš chtít. Pak následuje pár rychlých sázek."
+      },
+      "info": {
+        "name": "Skryté informace",
+        "title": "Kolik toho potřebuješ vědět?",
+        "instr": "Fakta jsou skrytá za kartami. Otevři jich tolik, kolik chceš, a pak se rozhodni. Můžeš otevřít všechny, nebo žádné: záleží jen na tobě."
+      },
+      "crowd": {
+        "name": "Ostatní lidé",
+        "title": "Tvoje volba, nebo ta jejich?",
+        "instr": "Čtyři volby, kde mají názor přátelé, hodnocení nebo skupina. Vyber si, co bys opravdu zvolil/a."
+      },
+      "life2": {
+        "name": "Další volby",
+        "title": "Ještě pár situací",
+        "instr": "Šest dalších situací z běžného života. Věř své první odpovědi."
+      }
+    },
+    "balQ": "Balónek {n} z {t}",
+    "thisBal": "V tomto balónku",
+    "bank": "Tvoje banka",
+    "pump": "Nafouknout +$1",
+    "collect": "Vybrat",
+    "betK": "Rychlá sázka",
+    "sure": "Zaručené",
+    "sureD": "Bez rizika",
+    "flip": "Šance",
+    "flipD": "Může být líp, může být hůř",
+    "infoHint": "Klepej na karty a odhal fakta, pak se rozhodni.",
+    "opened": "Otevřeno faktů: {n} z {t}",
+    "needK": "Co potřebuješ",
+    "balanced": "Vyváženě",
+    "axes": {
+      "A": [
+        "Intuice",
+        "Analýza"
+      ],
+      "R": [
+        "Opatrnost",
+        "Riziko"
+      ],
+      "S": [
+        "Vlastní úsudek",
+        "Ostatní"
+      ],
+      "P": [
+        "Přemýšlení",
+        "Rychlost"
+      ]
+    },
+    "types": {
+      "aro": [
+        "Strateg",
+        "Počítaná rizika, rozhoduješ sám.",
+        "Sbíráš fakta, vážíš šance a pak jednáš odvážně, i když by jiní čekali. Věříš své analýze víc než davu.",
+        [
+          "Všimneš si příležitostí, které jiní přehlédnou",
+          "Zůstaneš v klidu, i když je rozhodnutí rizikové"
+        ],
+        [
+          "Můžeš podcenit, co vědí ostatní",
+          "Důvěra ve tvá čísla může skrývat slepá místa"
+        ],
+        "Před velkou sázkou požádej jednoho člověka, kterému důvěřuješ, aby ti proti tomu argumentoval."
+      ],
+      "ars": [
+        "Vyjednavač",
+        "Odvážné kroky, podložené daty a spojenci.",
+        "Máš rád ambiciózní volby, ale kontroluješ čísla a bereš s sebou lidi. Nejlépe funguješ, když jde o hodně a je zapojený tým.",
+        [
+          "Proměňuješ nápady ve společné plány",
+          "Vyvažuješ odvahu s důkazy"
+        ],
+        [
+          "Můžeš honit uznání pro rizikové nápady",
+          "Skupinové nadšení může sázku vypadat bezpečněji"
+        ],
+        "Když s tvým odvážným plánem souhlasí všichni, zkontroluj čísla ještě jednou."
+      ],
+      "aco": [
+        "Architekt",
+        "Pečlivé plány, postavené na faktech.",
+        "Studuješ detaily, vyhýbáš se zbytečnému riziku a spoléháš na vlastní úsudek. Tvá rozhodnutí nejsou nikdy spektakulární a nikdy nejsou špatná.",
+        [
+          "Děláš solidní, dobře zdůvodněná rozhodnutí",
+          "Nedá se tě spěchat ani manipulovat"
+        ],
+        [
+          "Můžeš zmeškat příležitosti, zatímco analyzuješ",
+          "Přílišná opatrnost může stát stejně jako riziko"
+        ],
+        "Nastav si termín pro každé rozhodnutí: dost dobré dnes často porazí dokonalé příští měsíc."
+      ],
+      "acs": [
+        "Strážce",
+        "Bezpečné volby, které chrání všechny.",
+        "Díváš se na fakta, preferuješ bezpečnou volbu a záleží ti na tom, jak tvá rozhodnutí ovlivní ostatní. Lidé ti důvěřují s důležitými rozhodnutími.",
+        [
+          "Jsi spolehlivý a promyšlený",
+          "Zvažuješ všechny zúčastněné"
+        ],
+        [
+          "Můžeš se příliš dlouho vyhýbat změně",
+          "Obavy ostatních se mohou stát tvými"
+        ],
+        "Občas zvol možnost, kterou bys vybral, kdyby nikdo nemohl vidět tvou volbu."
+      ],
+      "iro": [
+        "Hráč",
+        "Věří intuici a hraje na výhru.",
+        "Rozhoduješ rychle, řídíš se instinktem a užíváš si šance. Když je tvé střevo správně, dorazíš mnohem dřív než kdokoli jiný.",
+        [
+          "Jednáš rychle, když ostatní váhají",
+          "Nebojíš se nejistoty"
+        ],
+        [
+          "Střevní pocity mohou být špatně bez varování",
+          "Velká rizika bez ověření mohou být drahá"
+        ],
+        "U rozhodnutí, která nejde vzít zpět, vyčkej jednu noc a nejdřív ověř jeden klíčový fakt."
+      ],
+      "irs": [
+        "Dobrodruh",
+        "Jde za jiskrou a bere ostatní s sebou.",
+        "Miluješ nové zážitky, věříš svým pocitům a své rozhodnutí sdílíš s ostatními. Tvá energie lidi láká, aby se k tobě přidali.",
+        [
+          "Děláš život zajímavějším pro všechny kolem sebe",
+          "Rychle se přizpůsobíš novým situacím"
+        ],
+        [
+          "Nadšení skupiny tě může zanést příliš daleko",
+          "Můžeš přehlédnout detaily, na kterých záleží"
+        ],
+        "Když je celá skupina nadšená, buď ten, kdo se zeptá: co se může pokazit?"
+      ],
+      "ico": [
+        "Navigátor",
+        "Tichá intuice, stálý kurz.",
+        "Spoléháš na svůj vnitřní pocit, co je správné, a dáváš přednost bezpečným, známým cestám. Málokdy jdeš s davem a málokdy riskuješ zbytečně.",
+        [
+          "Víš, co chceš",
+          "Zachováváš klid a nezávislost"
+        ],
+        [
+          "Můžeš zůstat ve své komfortní zóně příliš dlouho",
+          "Intuice může známé zaměnit za nejlepší"
+        ],
+        "Zkus každý měsíc jednu malou novinku: trénuje to tvou intuici čerstvou zkušeností."
+      ],
+      "ics": [
+        "Diplomat",
+        "Vycítí atmosféru a udrží všechny v hře.",
+        "Vnímáš, co lidé cítí, dáváš přednost harmonii a volíš možnosti, které se skupině jeví jako bezpečné. Když se rozhoduješ, ostatní se cítí vyslyšeni.",
+        [
+          "Buduješ důvěru a shodu",
+          "Všímáš si, co ostatní potřebují"
+        ],
+        [
+          "Můžeš své vlastní potřeby odsouvat na poslední místo",
+          "Volba skupiny není vždy ta nejlepší"
+        ],
+        "Než se zeptáš ostatních, nejdřív si zapiš vlastní odpověď a pak ji porovnej."
+      ]
+    },
+    "yourType": "Tvůj typ rozhodování",
+    "profile": "Tvůj profil",
+    "strengthsH": "Tvé silné stránky",
+    "watchH": "Na co si dát pozor",
+    "numbers": "Tvoje čísla",
+    "stBank": "Peníze z balónků",
+    "stPop": "Prasklé balónky",
+    "stGamble": "Sázky, kde padla volba na náhodu",
+    "stInfo": "Otevřené fakty",
+    "stTime": "Průměrný čas na volbu",
+    "sec_s": "s",
+    "tipH": "Jeden návyk pro lepší rozhodování",
+    "again": "Udělat test znovu",
+    "backAria": "Zpět na testy",
+    "navLabel": "Testy",
+    "backTests": "Zpět na testy"
+  },
+  "content": {
+    "life": [
+      {
+        "tag": "Dovolená",
+        "q": "Vybíráš, kam pojedeš na dovolenou.",
+        "opts": [
+          {
+            "t": "Rezervuj místo, které ti přišlo to pravé",
+            "d": "Vidíš to jednou a hned se ti to líbí",
+            "w": {
+              "A": -1
+            }
+          },
+          {
+            "t": "Nejdřív porovnáš pět možností",
+            "d": "Ceny, recenze, počasí, letenky",
+            "w": {
+              "A": 1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Kariéra",
+        "q": "Na stole máš dvě pracovní nabídky.",
+        "opts": [
+          {
+            "t": "Stabilní firma",
+            "d": "Dobrý plat a jasná cesta",
+            "w": {
+              "R": -1
+            }
+          },
+          {
+            "t": "Mladý startup",
+            "d": "Nižší plat, ale akcie, které jednou můžou být hodně vartné",
+            "w": {
+              "R": 1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Velký nákup",
+        "q": "Chceš koupit auto.",
+        "opts": [
+          {
+            "t": "Nejdřív se zeptáš přátel a rodiny",
+            "d": "Jejich názor je pro tebe důležitý",
+            "w": {
+              "S": 1
+            }
+          },
+          {
+            "t": "Vše si zjistíš a rozhodneš se samostatně",
+            "d": "Jsou to tvoje peníze a tvoje auto",
+            "w": {
+              "S": -1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Cit nebo čísla",
+        "q": "Čísla ukazují na možnost A. Tvůj cit říká B.",
+        "opts": [
+          {
+            "t": "Řídíš se čísly",
+            "d": "Pocity mohou klamat",
+            "w": {
+              "A": 1
+            }
+          },
+          {
+            "t": "Řídíš se citem",
+            "d": "Něco ti na A nesedí",
+            "w": {
+              "A": -1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Nová restaurace",
+        "q": "V restauraci, kterou ještě neznáš, si objednáš…",
+        "opts": [
+          {
+            "t": "Něco, co ještě nikdy nezkusíš",
+            "d": "Proč jinak chodit na nová místa?",
+            "w": {
+              "R": 1
+            }
+          },
+          {
+            "t": "Jídlo, o kterém víš, že ti chutná",
+            "d": "Bez nepříjemných překvapení",
+            "w": {
+              "R": -1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Týmový plán",
+        "q": "Tvůj tým preferuje jiný plán než ty.",
+        "opts": [
+          {
+            "t": "Přidáš se k týmu",
+            "d": "Dohoda je pro tebe důležitější",
+            "w": {
+              "S": 1
+            }
+          },
+          {
+            "t": "Obhájíš svůj plán",
+            "d": "Věříš, že je lepší",
+            "w": {
+              "S": -1
+            }
+          }
+        ]
+      }
+    ],
+    "life2": [
+      {
+        "tag": "Rok v zahraničí",
+        "q": "Nabídnou ti rok v zahraničí. Odpovědět musíš do zítra.",
+        "opts": [
+          {
+            "t": "Řekneš ano",
+            "d": "Nějak to vyřešíš",
+            "w": {
+              "R": 1
+            }
+          },
+          {
+            "t": "Řekneš ne",
+            "d": "Je tam příliš mnoho neznámých",
+            "w": {
+              "R": -1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Nové město",
+        "q": "Ztratíš se v městě, které neznáš.",
+        "opts": [
+          {
+            "t": "Zeptáš se místních",
+            "d": "Místní to vědí nejlíp",
+            "w": {
+              "S": 1
+            }
+          },
+          {
+            "t": "Poradíš si s mapou",
+            "d": "Baví tě hledat cestu na vlastní pěst",
+            "w": {
+              "S": -1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Velké rozhodnutí",
+        "q": "Před důležitým rozhodnutím obvykle…",
+        "opts": [
+          {
+            "t": "Zapíšu si klady a zápory",
+            "d": "Pomáhá mi, když to vidím na papíře",
+            "w": {
+              "A": 1
+            }
+          },
+          {
+            "t": "Nechám si to vydřát",
+            "d": "Odpověď přijde sama",
+            "w": {
+              "A": -1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Úspory",
+        "q": "Máš úspory, které dalších deset let potřebovat nebudš.",
+        "opts": [
+          {
+            "t": "Uložím je co nejbezpečněji",
+            "d": "Pomalu, ale jistě",
+            "w": {
+              "R": -1
+            }
+          },
+          {
+            "t": "Zvolím něco, co může víc růst",
+            "d": "I když to bude občas kolísat",
+            "w": {
+              "R": 1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Nový nápad",
+        "q": "Máš v práci neobvyklý nápad.",
+        "opts": [
+          {
+            "t": "Nejdřív ho v tichosti vyzkouším",
+            "d": "Ukážu ho, až bude fungovat",
+            "w": {
+              "S": -1
+            }
+          },
+          {
+            "t": "Sdílím ho a žádám zpětnou vazbu",
+            "d": "Ostatní ho pomůžou vylepšit",
+            "w": {
+              "S": 1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Stěhování",
+        "q": "Dnes musíš vybrat nový byt.",
+        "opts": [
+          {
+            "t": "Vyberu ten, který mi přišel jako domov",
+            "d": "První dojem se počítá",
+            "w": {
+              "A": -1
+            }
+          },
+          {
+            "t": "Udělám si rychlou tabulku faktů",
+            "d": "Nájem, cesta do práce, velikost",
+            "w": {
+              "A": 1
+            }
+          }
+        ]
+      }
+    ],
+    "bets": [
+      {
+        "q": "Vyhráváš cenu. Kterou si vybereš?",
+        "sure": "Hned $50",
+        "gamble": "50% šance na $120",
+        "p": 0.5,
+        "winT": "Vyhráváš $120!",
+        "loseT": "Tentokrát žádné štěstí: $0"
+      },
+      {
+        "q": "Druhá cena. Kterou si vybereš?",
+        "sure": "Hned $80",
+        "gamble": "50% šance na $150",
+        "p": 0.5,
+        "winT": "Vyhráváš $150!",
+        "loseT": "Tentokrát žádné štěstí: $0"
+      },
+      {
+        "q": "Musíš zaplatit pokutu. Co si vybereš?",
+        "sure": "Zaplatím $40",
+        "gamble": "50% šance zaplatit $100, nebo nic",
+        "p": 0.5,
+        "winT": "Máš štěstí: nezaplatíš nic!",
+        "loseT": "Máš smůlu: zaplatíš $100"
+      },
+      {
+        "q": "Ještě jedna cena. Kterou si vybereš?",
+        "sure": "Hned $30",
+        "gamble": "10% šance na $400",
+        "p": 0.1,
+        "winT": "Jackpot: $400!",
+        "loseT": "Tentokrát žádné štěstí: $0"
+      }
+    ],
+    "info": [
+      {
+        "q": "Vyber si byt k pronájmu",
+        "opts": [
+          "Byt A",
+          "Byt B",
+          "Byt C"
+        ],
+        "rows": [
+          [
+            "Nájem",
+            "$1,450",
+            "$1,380",
+            "$1,520"
+          ],
+          [
+            "Velikost",
+            "560 čtverečních stop",
+            "610 čtverečních stop",
+            "520 čtverečních stop"
+          ],
+          [
+            "Dojíždění",
+            "25 min",
+            "40 min",
+            "15 min"
+          ],
+          [
+            "Světlo",
+            "Světlý",
+            "Průměrný",
+            "Velmi světlý"
+          ],
+          [
+            "Hluk",
+            "Tichý",
+            "Velmi tichý",
+            "Rušná ulice"
+          ],
+          [
+            "Patro",
+            "3. patro, výtah",
+            "1. patro",
+            "6. patro, bez výtahu"
+          ],
+          [
+            "Zvířata",
+            "Povoleno",
+            "Ne",
+            "Povoleno"
+          ],
+          [
+            "Kauce",
+            "1 měsíc",
+            "2 měsíce",
+            "1 měsíc"
+          ]
+        ]
+      },
+      {
+        "q": "Najmi jednoho ze tří kandidátů",
+        "opts": [
+          "Alex",
+          "Jordan",
+          "Sam"
+        ],
+        "rows": [
+          [
+            "Zkušenosti",
+            "6 let",
+            "3 roky",
+            "9 let"
+          ],
+          [
+            "Test dovedností",
+            "82%",
+            "91%",
+            "74%"
+          ],
+          [
+            "Pohovor",
+            "Klidný, strukturovaný",
+            "Energický",
+            "Velmi sebevědomý"
+          ],
+          [
+            "Reference",
+            "Silné",
+            "Dobré",
+            "Smíšené"
+          ],
+          [
+            "Požadovaný plat",
+            "$68k",
+            "$60k",
+            "$75k"
+          ],
+          [
+            "Může začít",
+            "Za 1 měsíc",
+            "Hned",
+            "Za 2 měsíce"
+          ]
+        ]
+      }
+    ],
+    "crowd": [
+      {
+        "need": "Potřebuješ klidné místo, kde budeš dvě hodiny pracovat.",
+        "opts": [
+          {
+            "t": "Café Luna",
+            "d": "Živé, hudba, vždy plno",
+            "badge": "Nejoblíbenější",
+            "likes": 5,
+            "likesT": "Tvoji kamarádi ho milují",
+            "social": true
+          },
+          {
+            "t": "Čítárna",
+            "d": "Tichá, velké stoly, zásuvky",
+            "social": false
+          }
+        ]
+      },
+      {
+        "need": "Potřebuješ lehký notebook, protože každý týden cestuješ.",
+        "opts": [
+          {
+            "t": "ProBook 16",
+            "d": "Výkonný, váží 5.3 lb",
+            "badge": "Bestseller",
+            "likes": 4,
+            "likesT": "V práci ho má každý",
+            "social": true
+          },
+          {
+            "t": "AirLite 13",
+            "d": "Váží 2.4 lb, dlouhá výdrž baterie",
+            "social": false
+          }
+        ]
+      },
+      {
+        "need": "Miluješ sci-fi. S kamarády máte filmový večer.",
+        "opts": [
+          {
+            "t": "Vyber komedii",
+            "d": "Čtyři z pěti kamarádů pro ni hlasovali",
+            "likes": 4,
+            "likesT": "Hlasování skupiny",
+            "social": true
+          },
+          {
+            "t": "Navrhni svůj sci-fi tip",
+            "d": "Právě vyšel a má skvělé recenze",
+            "social": false
+          }
+        ]
+      },
+      {
+        "need": "Potřebuješ nové běžecké boty. Test v obchodě ukázal, že potřebuješ zvýšenou oporu.",
+        "opts": [
+          {
+            "t": "TrailFly X",
+            "d": "Lehké, ale bez zvýšené opory",
+            "badge": "Favorit tvého nejlepšího kamaráda",
+            "likes": 3,
+            "likesT": "Tři kamarádi je doporučují",
+            "social": true
+          },
+          {
+            "t": "StableRun 2",
+            "d": "Zvýšená opora, odpovídá tvému testu",
+            "social": false
+          }
+        ]
+      }
+    ]
+  },
+  "minutes": 8,
+  "pops": [
+    3,
+    5,
+    7,
+    9,
+    11,
+    13
+  ]
+}

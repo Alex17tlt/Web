@@ -1,0 +1,163 @@
+{
+  "ui": {
+    "tag": "Planeerimine ja strateegia · 10 minutit",
+    "title": "Kui kaugele ette <em>mõtled</em>?",
+    "desc": "Torne ümber ehitada, värvilisi palli ümber paigutada, kohaletoimetamise marsruute planeerida ja vett mõõta. Igal mõistatusel on parim lahendus. Uuri välja, kui lähedale sa jõuad, ja kas sa planeerid kõigepealt või õpid tegutsedes.",
+    "parts": "osa",
+    "minutes": "minutit",
+    "puzzles": "mõistatust",
+    "start": "Alusta testi",
+    "go": "Alusta",
+    "partOf": "Osa {n} / {t}",
+    "skip": "Jäta see mõistatus vahele",
+    "rules": [
+      "Lohista tükke sõrmega või puuduta, et üles võtta, ja puuduta uuesti, et paigutada.",
+      "Võta enne esimest käiku rahulikult aega: planeerimise aeg on osa sinu tulemusest.",
+      "Iga mõistatus näitab vähimat võimalikku käikude arvu.",
+      "Kõik peatub, kui sa rakendusest lahkud."
+    ],
+    "disclaimer": "Sinu tulemused on treeningmõõdik, mis on inspireeritud kognitiivses uurimistöös kasutatavatest klassilistest planeerimisülesannetest, näiteks Hanoi torn ja Londoni torn. See ei ole kliiniline ega standardiseeritud hindamine.",
+    "sec": {
+      "tower": {
+        "name": "Tornid",
+        "title": "Teisalda torn",
+        "instr": "Teisalda kogu torn paremale pulgale. Liiguta korraga üht ketast ja ära pane kunagi suuremat ketast väiksema peale."
+      },
+      "london": {
+        "name": "Värvilised pallid",
+        "title": "Sobita pildiga",
+        "instr": "Paiguta pallid ümber, et need vastaksid väikesele pildile. Pulgad mahutavad 3, 2 ja 1 palli. Püüa kasutada võimalikult vähe käike."
+      },
+      "route": {
+        "name": "Kohaletoimetamise marsruudid",
+        "title": "Planeeri lühim marsruut",
+        "instr": "Sinu kaubik alustab laost, külastab kõiki peatuskohti ja tuleb tagasi. Puuduta peatuskohti soovitud järjekorras. Lühem on parem."
+      },
+      "jugs": {
+        "name": "Veekannud",
+        "title": "Mõõta täpselt",
+        "instr": "Sul on kaks kannu ja piiramatult vett. Täida, tühjenda ja kalla ümber, kuni ühes kannus on täpselt küsitud kogus."
+      }
+    },
+    "moves": "Käigud",
+    "best": "Parim võimalik",
+    "towerQ": "Teisalda kõik {n} ketast paremale pulgale",
+    "towerHint": "Lohista või puuduta ülemist ketast, seejärel pulka",
+    "towerIllegal": "Suuremat ketast ei saa panna väiksema peale",
+    "londonQ": "Tee pildiga sarnaseks",
+    "londonSub": "Võimalik {n} käiguga",
+    "goal": "Eesmärk",
+    "londonHint": "Lohista või puuduta ülemist palli, seejärel pulka",
+    "londonFull": "See pulk on täis",
+    "routeQ": "Külasta kõik {n} peatuskohta ja pöördu tagasi",
+    "distance": "Vahemaa",
+    "km": "mi",
+    "stops": "Peatuskohad",
+    "undo": "Võta tagasi",
+    "send": "Saada kaubik teele",
+    "routeBest": "Lühim võimalik marsruut!",
+    "routeOver": "{p}% pikem kui parim marsruut",
+    "jugsQ": "Tee üks kann täpselt {g} {u} täis",
+    "litre": "L",
+    "fill": "Täida",
+    "empty": "Tühjenda",
+    "perfect": "Suurepärane: võimalikult väheste käikudega!",
+    "solvedIn": "Lahendatud {n} käiguga",
+    "levels": [
+      [
+        88,
+        "Erakordne"
+      ],
+      [
+        72,
+        "Kõrge"
+      ],
+      [
+        55,
+        "Hea"
+      ],
+      [
+        38,
+        "Arenduv"
+      ],
+      [
+        0,
+        "Algav"
+      ]
+    ],
+    "types": {
+      "master": [
+        "Suurmeister",
+        "Näed mitu käiku ette ja leiad peaaegu alati lühima tee. Planeerimine on üks sinu selgeid tugevusi."
+      ],
+      "strategist": [
+        "Strateeg",
+        "Võtad enne tegutsemist aega mõtlemiseks ja see tasub end ära: sinu lahendused on peaaegu nii head kui võimalik."
+      ],
+      "quick": [
+        "Kiirplaneerija",
+        "Planeerid kiiresti ja leiad siiski tõhusaid lahendusi. Plaan valmib käigu pealt."
+      ],
+      "careful": [
+        "Ettevaatlik ehitaja",
+        "Mõtled enne tegutsemist, kuid mõni plaan vajab teel veel lisakäike. Suure eesmärgi tükeldamine alameesmärkideks aitab sind kõige rohkem."
+      ],
+      "explorer": [
+        "Avastaja",
+        "Sukeldud kohe asjasse ja õpid tegutsedes. Eesmärgini jõuad küll, kuid sageli lisakäikude hinnaga. Lühike paus enne esimest käiku võib palju muuta."
+      ],
+      "low": [
+        "Improviseerija",
+        "Eelistad tegutseda ja kohandada käigu pealt. Kui planeerid ühe või kahe sammu kaugemale, muutuvad sinu lahendused palju lühemaks."
+      ]
+    },
+    "yourType": "Sinu planeerimistüüp",
+    "profile": "Sinu profiil",
+    "domains": {
+      "tower": "Samm-sammuline planeerimine",
+      "london": "Eesmärgipõhine planeerimine",
+      "route": "Teekonna optimeerimine",
+      "jugs": "Probleemide lahendamine"
+    },
+    "styleH": "Sinu planeerimisstiil",
+    "styleFast": "Tegutseb kiiresti",
+    "styleSlow": "Planeerib enne",
+    "styleQuick": "Tavaliselt teed esimese käigu kiiresti ja plaanid tee pealt. See on lihtsate ülesannete puhul tõhus, kuid suuremad probleemid tasuvad ära pikema esimese pilgu.",
+    "styleDelib": "Tavaliselt mõtled enne esimest käiku. See harjumus tasub end ära kõige rohkem keerukate, mitu sammu nõudvate probleemide puhul.",
+    "numbers": "Sinu arvud",
+    "stPlan": "Keskmine aeg enne esimest käiku",
+    "sec_s": "s",
+    "stExtra": "Lisakäike kokku",
+    "stRoute": "Teekondi võrreldes parimaga",
+    "optimal": "Optimaalne",
+    "stIllegal": "Reeglitevastased käigud",
+    "blind": "Kuidas veelgi paremini planeerida",
+    "tips": {
+      "tower": "jaga suur eesmärk alameesmärkideks: et liigutada neljaosalist torni, vii kõigepealt kolmeosaline torn, mis selle peal on, teelt kõrvale.",
+      "london": "lähtu eesmärgist: mõtle, milline pall tuleb paigutada viimasena, ja hoia selle koht vaba.",
+      "route": "vaata enne esimest vajutust kogu kaart üle: külasta lähedal asuvaid peatuskohti koos ja väldi oma tee ületamist.",
+      "jugs": "tööta tagurpidi: küsi, milline olek on üks samm enne eesmärki, ja kuidas sinna jõuda."
+    },
+    "again": "Tee test uuesti",
+    "backAria": "Tagasi testide juurde",
+    "navLabel": "Testid",
+    "backTests": "Tagasi testide juurde"
+  },
+  "minutes": 10,
+  "jugs": [
+    {
+      "cap": [
+        3,
+        5
+      ],
+      "goal": 4
+    },
+    {
+      "cap": [
+        4,
+        7
+      ],
+      "goal": 5
+    }
+  ]
+}

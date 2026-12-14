@@ -57,6 +57,10 @@
     "independentMind": {
       "name": "Neatkarīgs prāts",
       "description": "Piecpadsmit nodarbības par grupas spiedienu, autoritāti un lomām. Uzzini, kā rīkojies, un saņem savu neatkarības profilu."
+    },
+    "hiddenJustice": {
+      "name": "Taisnīguma slēptā psiholoģija",
+      "description": "Desmit nodarbības par to, kas klusām ietekmē tiesnešus un zvērinātos: izsalkums, skaitļi, noskaņojums, sejas un stāsti. Pēc tam apskati savu karti."
     }
   },
   "tests": {
@@ -95,6 +99,14 @@
     "emotionalIntelligence": {
       "name": "Emocionālās inteliģences tests",
       "description": "Pieci izaicinājumi par acumirklī redzamām sejām, īstiem un pieklājīgiem smaidiem, ziņu toni un ikdienas situācijām."
+    },
+    "decisionStyle": {
+      "name": "Lēmumu stila tests",
+      "description": "Ikdienas dilemmas, baloni, likmes un izvēles, par kurām citiem ir sava doma. Profils par to, kā tu izlemj."
+    },
+    "planningStrategy": {
+      "name": "Plānošanas un stratēģijas tests",
+      "description": "Torņi, krāsainas bumbas, piegādes maršruti un krūzes ar ūdeni. Uzzini, vai vispirms plāno vai mācies darot."
     }
   },
   "legal": {

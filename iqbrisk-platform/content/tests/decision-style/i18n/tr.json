@@ -1,0 +1,678 @@
+{
+  "ui": {
+    "tag": "Karar stili · 8 dakika",
+    "title": "Nasıl bir <em>karar verici</em>sin?",
+    "desc": "Günlük ikilemler, para için pompalayabileceğin bir balon, bahisler, gizli bilgiler ve herkesin bir fikri olduğu seçimler. Doğru cevap yok: sadece senin stilin var.",
+    "parts": "bölüm",
+    "minutes": "dakika",
+    "typesN": "tür",
+    "start": "Teste başla",
+    "go": "Başla",
+    "partOf": "Bölüm {n} / {t}",
+    "or": "veya",
+    "rules": [
+      "Doğru ya da yanlış cevap yok.",
+      "En iyi görüneni değil, gerçekten ne yapacağını seç.",
+      "Ne kadar hızlı karar verdiğin de profilinin bir parçası.",
+      "Uygulamadan çıkarsan her şey duraklar."
+    ],
+    "disclaimer": "Profilin; karar stilleri, risk alma ve sosyal etki üzerine yapılan, Balloon Analogue Risk Task gibi görevleri de içeren araştırmalara dayanıyor. Bu testteki para gerçek değil. Bu, klinik ya da standartlaştırılmış bir değerlendirme değildir.",
+    "sec": {
+      "life": {
+        "name": "Günlük seçimler",
+        "title": "Sen ne yapardın?",
+        "instr": "Gerçek hayattan altı durum, her birinde iki seçenek. İlk dürüst cevabınla ilerle."
+      },
+      "risk": {
+        "name": "Risk oyunları",
+        "title": "Pompala mı, topla mı?",
+        "instr": "Her pompalama balona $1 ekler ama balon her an patlayabilir ve o parayı kaybedersin. İstediğin an toplayabilirsin. Sonrasında birkaç hızlı bahis."
+      },
+      "info": {
+        "name": "Gizli bilgi",
+        "title": "Ne kadar bilmeye ihtiyacın var?",
+        "instr": "Bilgiler kartların arkasında gizli. İstediğin kadarını aç, sonra karar ver. Hepsini de açabilirsin, hiçbirini de: karar senin."
+      },
+      "crowd": {
+        "name": "Başkaları",
+        "title": "Seçim senin mi, onların mı?",
+        "instr": "Arkadaşların, puanlar ya da kalabalığın fikir sahibi olduğu dört seçim. Gerçekten hangisini seçerdin, onu seç."
+      },
+      "life2": {
+        "name": "Daha fazla seçim",
+        "title": "Birkaç durum daha",
+        "instr": "Günlük hayattan altı durum daha. İlk cevabına güven."
+      }
+    },
+    "balQ": "Balon {n} / {t}",
+    "thisBal": "Bu balonda",
+    "bank": "Kasan",
+    "pump": "Pompala +$1",
+    "collect": "Topla",
+    "betK": "Hızlı bahis",
+    "sure": "Garantili",
+    "sureD": "Risksiz",
+    "flip": "Şans",
+    "flipD": "Daha iyi de olabilir, daha kötü de",
+    "infoHint": "Bilgileri görmek için kartlara dokun, sonra seç.",
+    "opened": "Açılan bilgi: {n} / {t}",
+    "needK": "Gereken kadar",
+    "balanced": "Dengeli",
+    "axes": {
+      "A": [
+        "Sezgi",
+        "Analiz"
+      ],
+      "R": [
+        "Temkin",
+        "Risk"
+      ],
+      "S": [
+        "Öz yargı",
+        "Başkaları"
+      ],
+      "P": [
+        "Düşünceli",
+        "Hızlı"
+      ]
+    },
+    "types": {
+      "aro": [
+        "Stratejist",
+        "Hesaplı riskler, karar tamamen senin.",
+        "Olguları toplar, olasılıkları tartar ve sonra, başkaları beklese bile, cesurca harekete geçersin. Kalabalığa değil, kendi analizine güvenirsin.",
+        [
+          "Başkalarının gözünden kaçan fırsatları yakalarsın",
+          "Karar riskliyken bile soğukkanlı kalırsın"
+        ],
+        [
+          "Başkalarının bildiklerini hafife alabilirsin",
+          "Rakamlarına duyduğun güven, kör noktaları gizleyebilir"
+        ],
+        "Büyük bir bahse girmeden önce, güvendiğin bir kişiden bu karara karşı argüman üretmesini iste."
+      ],
+      "ars": [
+        "Anlaşmacı",
+        "Cesur hamleler, veri ve müttefik desteğiyle.",
+        "İddialı seçimleri seversin; ama rakamları kontrol eder ve insanları da yanında götürürsün. Risk yüksek ve ekip işin içindeyken en iyi performansını gösterirsin.",
+        [
+          "Fikirleri ortak planlara dönüştürürsün",
+          "Cesaretini kanıtlarla dengelersin"
+        ],
+        [
+          "Riskli fikirlerin için başkalarının onayını arayabilirsin",
+          "Grubun coşkusu, kumarı olduğundan daha güvenli gösterebilir"
+        ],
+        "Herkes cesur planını onayladığında, rakamları bir kez daha kontrol et."
+      ],
+      "aco": [
+        "Mimar",
+        "Olgular üzerine kurulu, özenli planlar.",
+        "Detayları inceler, gereksiz riskten kaçınır ve kendi yargına güvenirsin. Kararların nadiren gösterişli, nadiren de yanlıştır.",
+        [
+          "Sağlam ve iyi düşünülmüş seçimler yaparsın",
+          "Seni aceleye getirmek ya da manipüle etmek zordur"
+        ],
+        [
+          "Analiz ederken bazı fırsatları kaçırabilirsin",
+          "Aşırı temkin, risk kadar pahalıya mal olabilir"
+        ],
+        "Her karara bir son tarih koy: bugünün 'yeterince iyisi', çoğu zaman gelecek ayın 'mükemmeli'ni yener."
+      ],
+      "acs": [
+        "Koruyucu",
+        "Herkesi koruyan güvenli seçimler.",
+        "Olgulara bakar, güvenli seçeneği tercih eder ve seçimlerinin başkalarını nasıl etkilediğini önemsersin. İnsanlar önemli kararları sana emanet eder.",
+        [
+          "Güvenilir ve düşüncelisin",
+          "İlgili herkesi göz önünde bulundurursun"
+        ],
+        [
+          "Değişimden gereğinden uzun süre kaçınabilirsin",
+          "Başkalarının endişeleri seninki haline gelebilir"
+        ],
+        "Arada bir, seçimini kimse göremeyecek olsaydı seçeceğin seçeneği seç."
+      ],
+      "iro": [
+        "Kumarbaz",
+        "İçgüdüsüne güvenir, kazanmak için oynar.",
+        "Hızlı karar verir, içgüdülerini takip eder ve risk almanın tadını çıkarırsın. İçgüdün haklı çıktığında, oraya herkesten çok önce varırsın.",
+        [
+          "Başkaları tereddüt ederken hızla harekete geçersin",
+          "Belirsizlikten korkmazsın"
+        ],
+        [
+          "İçgüdüler, haber vermeden yanlış çıkabilir",
+          "Kontrolsüz büyük riskler pahalıya patlayabilir"
+        ],
+        "Geri alamayacağın kararlar için bir gece bekle ve önce önemli bir gerçeği kontrol et."
+      ],
+      "irs": [
+        "Maceracı",
+        "Kıvılcımın peşinden gider, insanları da yanına katar.",
+        "Yeni deneyimleri seversin, duygularına güvenirsin ve seçimlerini başkalarıyla paylaşırsın. Enerjin insanların sana katılmak istemesini sağlar.",
+        [
+          "Çevrendeki herkes için hayatı ilginç kılıyorsun",
+          "Yeni durumlara hızla uyum sağlarsın"
+        ],
+        [
+          "Grubun coşkusu seni fazla ileri götürebilir",
+          "Önemli detayları atlayabilirsin"
+        ],
+        "Tüm grup heyecanlandığında, 'neler ters gidebilir?' diye soran kişi sen ol."
+      ],
+      "ico": [
+        "Navigatör",
+        "Sessiz sezgi, istikrarlı rota.",
+        "Neyin doğru olduğuna dair iç sezgine güvenirsin ve güvenli, tanıdık yolları tercih edersin. Nadiren kalabalığa uyarsın, gereksiz riskler de almazsın.",
+        [
+          "Ne istediğini biliyorsun",
+          "Sakin ve bağımsız kalırsın"
+        ],
+        [
+          "Konfor alanında fazla uzun kalabilirsin",
+          "Sezgi, tanıdık olanı en iyisi sanabilir"
+        ],
+        "Her ay küçük yeni bir şey dene: bu, sezgini taze deneyimlerle geliştirir."
+      ],
+      "ics": [
+        "Diplomat",
+        "Ortamı okur, herkesi yanında tutar.",
+        "İnsanların ne hissettiğini sezersin, uyumu tercih eder ve grup için güvenli gelen seçenekleri seçersin. Sen karar verirken insanlar kendini duyulmuş hisseder.",
+        [
+          "Güven ve uzlaşı oluşturursun",
+          "Başkalarının neye ihtiyacı olduğunu fark edersin"
+        ],
+        [
+          "Kendi ihtiyaçlarını sona bırakabilirsin",
+          "Grubun seçimi her zaman en iyisi değildir"
+        ],
+        "Başkalarına sormadan önce kendi cevabını yaz, sonra karşılaştır."
+      ]
+    },
+    "yourType": "Karar tipin",
+    "profile": "Profilin",
+    "strengthsH": "Güçlü yönlerin",
+    "watchH": "Dikkat et",
+    "numbers": "Rakamların",
+    "stBank": "Balonlardan kazanılan para",
+    "stPop": "Patlatılan balon",
+    "stGamble": "Şansı seçtiğin bahisler",
+    "stInfo": "Açtığın bilgiler",
+    "stTime": "Seçim başına ortalama süre",
+    "sec_s": "sn",
+    "tipH": "Daha iyi kararlar için bir alışkanlık",
+    "again": "Testi tekrar yap",
+    "backAria": "Testlere dön",
+    "navLabel": "Testler",
+    "backTests": "Testlere dön"
+  },
+  "content": {
+    "life": [
+      {
+        "tag": "Tatil",
+        "q": "Tatile nereye gideceğini seçiyorsun.",
+        "opts": [
+          {
+            "t": "İçine sinen yeri rezerve et",
+            "d": "Bir kez gördün ve beğendin",
+            "w": {
+              "A": -1
+            }
+          },
+          {
+            "t": "Önce beş seçeneği karşılaştır",
+            "d": "Fiyatlar, yorumlar, hava durumu, uçuşlar",
+            "w": {
+              "A": 1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Kariyer",
+        "q": "Masanda iki iş teklifi var.",
+        "opts": [
+          {
+            "t": "Köklü bir şirket",
+            "d": "İyi maaş ve net bir kariyer yolu",
+            "w": {
+              "R": -1
+            }
+          },
+          {
+            "t": "Genç bir girişim",
+            "d": "Daha düşük maaş ama çok değer kazanabilecek hisseler",
+            "w": {
+              "R": 1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Büyük alışveriş",
+        "q": "Bir araba almak istiyorsun.",
+        "opts": [
+          {
+            "t": "Önce arkadaşlarına ve ailene sor",
+            "d": "Onların görüşü senin için önemli",
+            "w": {
+              "S": 1
+            }
+          },
+          {
+            "t": "Araştır ve tek başına karar ver",
+            "d": "Para senin, araba da senin",
+            "w": {
+              "S": -1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Sezgi mi, rakamlar mı?",
+        "q": "Rakamlar A seçeneğini gösteriyor. Sezgin B diyor.",
+        "opts": [
+          {
+            "t": "Rakamlara güven",
+            "d": "Duygular yanıltabilir",
+            "w": {
+              "A": 1
+            }
+          },
+          {
+            "t": "Sezgine güven",
+            "d": "A'da bir terslik var",
+            "w": {
+              "A": -1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Yeni restoran",
+        "q": "Daha önce hiç gitmediğin bir restoranda sipariş verirsin…",
+        "opts": [
+          {
+            "t": "Hiç denemediğin bir şey",
+            "d": "Yoksa yeni bir yere gitmenin anlamı ne?",
+            "w": {
+              "R": 1
+            }
+          },
+          {
+            "t": "Sevdiğinden emin olduğun bir yemek",
+            "d": "Kötü sürpriz yok",
+            "w": {
+              "R": -1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Ekip planı",
+        "q": "Ekibin, seninkinden farklı bir planı tercih ediyor.",
+        "opts": [
+          {
+            "t": "Ekibe uy",
+            "d": "Uzlaşma daha önemli",
+            "w": {
+              "S": 1
+            }
+          },
+          {
+            "t": "Planını savun",
+            "d": "Daha iyi olduğuna inanıyorsun",
+            "w": {
+              "S": -1
+            }
+          }
+        ]
+      }
+    ],
+    "life2": [
+      {
+        "tag": "Bir yıl yurt dışında",
+        "q": "Bir yıl yurt dışında kalma teklifi aldın. Yarına kadar cevap vermen gerekiyor.",
+        "opts": [
+          {
+            "t": "Evet de",
+            "d": "Bir yolunu bulursun",
+            "w": {
+              "R": 1
+            }
+          },
+          {
+            "t": "Hayır de",
+            "d": "Bilinmeyen çok fazla",
+            "w": {
+              "R": -1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Yeni şehir",
+        "q": "Bilmediğin bir şehirde kayboldun.",
+        "opts": [
+          {
+            "t": "Bir yerliye sor",
+            "d": "En iyisini insanlar bilir",
+            "w": {
+              "S": 1
+            }
+          },
+          {
+            "t": "Haritayla kendin çöz",
+            "d": "Yolu kendin bulmayı seversin",
+            "w": {
+              "S": -1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Büyük karar",
+        "q": "Önemli bir karar vermeden önce genellikle…",
+        "opts": [
+          {
+            "t": "Artıları ve eksileri yazarım",
+            "d": "Kâğıt üstünde görünce netleşiyor",
+            "w": {
+              "A": 1
+            }
+          },
+          {
+            "t": "Bir gece düşünürüm",
+            "d": "Cevap kendiliğinden gelir",
+            "w": {
+              "A": -1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Birikim",
+        "q": "On yıl boyunca ihtiyacın olmayacak bir birikimin var.",
+        "opts": [
+          {
+            "t": "Olabildiğince güvende tutarım",
+            "d": "Yavaş ama istikrarlı",
+            "w": {
+              "R": -1
+            }
+          },
+          {
+            "t": "Daha çok büyüyebilecek bir şey seçerim",
+            "d": "Yol boyunca iniş çıkışlar olur",
+            "w": {
+              "R": 1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Yeni fikir",
+        "q": "İşte alışılmadık bir fikrin var.",
+        "opts": [
+          {
+            "t": "Önce sessizce denerim",
+            "d": "İşe yaradığını görünce gösteririm",
+            "w": {
+              "S": -1
+            }
+          },
+          {
+            "t": "Paylaşır ve geri bildirim isterim",
+            "d": "Başkaları daha iyi hale getirir",
+            "w": {
+              "S": 1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Taşınma",
+        "q": "Bugün yeni bir daire seçmen gerekiyor.",
+        "opts": [
+          {
+            "t": "Kendini evde hissettireni seçerim",
+            "d": "İlk izlenim önemlidir",
+            "w": {
+              "A": -1
+            }
+          },
+          {
+            "t": "Bilgileri hızlıca bir tabloda toplarım",
+            "d": "Kira, ulaşım, büyüklük",
+            "w": {
+              "A": 1
+            }
+          }
+        ]
+      }
+    ],
+    "bets": [
+      {
+        "q": "Bir ödül kazandın. Hangisini alırsın?",
+        "sure": "Şimdi $50",
+        "gamble": "%50 ihtimalle $120",
+        "p": 0.5,
+        "winT": "$120 kazandın!",
+        "loseT": "Bu kez şans yok: $0"
+      },
+      {
+        "q": "İkinci ödül. Hangisini alırsın?",
+        "sure": "Şimdi $80",
+        "gamble": "%50 ihtimalle $150",
+        "p": 0.5,
+        "winT": "$150 kazandın!",
+        "loseT": "Bu kez şans yok: $0"
+      },
+      {
+        "q": "Bir ceza ödemen gerekiyor. Hangisini seçersin?",
+        "sure": "$40 öde",
+        "gamble": "%50 ihtimalle $100 ödersin, ya da hiç ödemezsin",
+        "p": 0.5,
+        "winT": "Şanslısın: hiç ödemedin!",
+        "loseT": "Şanssızsın: $100 ödedin"
+      },
+      {
+        "q": "Bir ödül daha. Hangisini alırsın?",
+        "sure": "Şimdi $30",
+        "gamble": "%10 ihtimalle $400",
+        "p": 0.1,
+        "winT": "Jackpot: $400!",
+        "loseT": "Bu kez şans yok: $0"
+      }
+    ],
+    "info": [
+      {
+        "q": "Kiralamak için bir daire seç",
+        "opts": [
+          "Daire A",
+          "Daire B",
+          "Daire C"
+        ],
+        "rows": [
+          [
+            "Kira",
+            "$1,450",
+            "$1,380",
+            "$1,520"
+          ],
+          [
+            "Boyut",
+            "560 ft²",
+            "610 ft²",
+            "520 ft²"
+          ],
+          [
+            "Ulaşım",
+            "25 dk",
+            "40 dk",
+            "15 dk"
+          ],
+          [
+            "Işık",
+            "Aydınlık",
+            "Ortalama",
+            "Çok aydınlık"
+          ],
+          [
+            "Gürültü",
+            "Sessiz",
+            "Çok sessiz",
+            "Kalabalık sokak"
+          ],
+          [
+            "Kat",
+            "3. kat, asansörlü",
+            "1. kat",
+            "6. kat, asansörsüz"
+          ],
+          [
+            "Evcil hayvan",
+            "İzinli",
+            "Yok",
+            "İzinli"
+          ],
+          [
+            "Depozito",
+            "1 ay",
+            "2 ay",
+            "1 ay"
+          ]
+        ]
+      },
+      {
+        "q": "Üç adaydan birini işe al",
+        "opts": [
+          "Alex",
+          "Jordan",
+          "Sam"
+        ],
+        "rows": [
+          [
+            "Deneyim",
+            "6 yıl",
+            "3 yıl",
+            "9 yıl"
+          ],
+          [
+            "Yetenek testi",
+            "82%",
+            "91%",
+            "74%"
+          ],
+          [
+            "Mülakat",
+            "Sakin, düzenli",
+            "Enerjik",
+            "Çok özgüvenli"
+          ],
+          [
+            "Referanslar",
+            "Güçlü",
+            "İyi",
+            "Karışık"
+          ],
+          [
+            "Maaş talebi",
+            "$68k",
+            "$60k",
+            "$75k"
+          ],
+          [
+            "İşe başlama",
+            "1 ay sonra",
+            "Hemen",
+            "2 ay sonra"
+          ]
+        ]
+      }
+    ],
+    "crowd": [
+      {
+        "need": "İki saat çalışmak için sessiz bir yere ihtiyacın var.",
+        "opts": [
+          {
+            "t": "Café Luna",
+            "d": "Canlı, müzik var, hep dolu",
+            "badge": "En popüler",
+            "likes": 5,
+            "likesT": "Arkadaşlarının favorisi",
+            "social": true
+          },
+          {
+            "t": "Okuma Odası",
+            "d": "Sessiz, geniş masalar, prizler",
+            "social": false
+          }
+        ]
+      },
+      {
+        "need": "Hafif bir dizüstü bilgisayara ihtiyacın var, çünkü her hafta seyahat ediyorsun.",
+        "opts": [
+          {
+            "t": "ProBook 16",
+            "d": "Güçlü, 5.3 lb ağırlığında",
+            "badge": "Çok satan",
+            "likes": 4,
+            "likesT": "İşte herkesin biri var",
+            "social": true
+          },
+          {
+            "t": "AirLite 13",
+            "d": "2.4 lb ağırlığında, uzun pil ömrü",
+            "social": false
+          }
+        ]
+      },
+      {
+        "need": "Bilim kurguyu seviyorsun. Bu akşam arkadaşlarla film gecesi.",
+        "opts": [
+          {
+            "t": "Komediyi seç",
+            "d": "Beş arkadaşından dördü buna oy verdi",
+            "likes": 4,
+            "likesT": "Grup oyu",
+            "social": true
+          },
+          {
+            "t": "Bilim kurgu seçimini öner",
+            "d": "Yeni çıktı ve harika yorumlar aldı",
+            "social": false
+          }
+        ]
+      },
+      {
+        "need": "Yeni koşu ayakkabısına ihtiyacın var. Mağaza testi ekstra desteğe ihtiyacın olduğunu söylüyor.",
+        "opts": [
+          {
+            "t": "TrailFly X",
+            "d": "Hafif ama ekstra destek yok",
+            "badge": "En yakın arkadaşının favorisi",
+            "likes": 3,
+            "likesT": "Üç arkadaşın bunu öneriyor",
+            "social": true
+          },
+          {
+            "t": "StableRun 2",
+            "d": "Ekstra destek, testine tam uyuyor",
+            "social": false
+          }
+        ]
+      }
+    ]
+  },
+  "minutes": 8,
+  "pops": [
+    3,
+    5,
+    7,
+    9,
+    11,
+    13
+  ]
+}

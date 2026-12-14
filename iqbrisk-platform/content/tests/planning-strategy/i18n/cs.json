@@ -1,0 +1,163 @@
+{
+  "ui": {
+    "tag": "Plánování a strategie · 10 minut",
+    "title": "Jak daleko dopředu <em>myslíš</em>?",
+    "desc": "Věže k přestavění, barevné koule k přeskládání, doručovací trasy k naplánování a voda k odměření. Každý hlavolam má nejlepší řešení. Zjisti, jak blízko ideálnímu řešení se dostaneš, a jestli nejdřív plánuješ, nebo se učíš praxí.",
+    "parts": "části",
+    "minutes": "minuty",
+    "puzzles": "hlavolamy",
+    "start": "Spustit test",
+    "go": "Start",
+    "partOf": "Část {n} z {t}",
+    "skip": "Přeskočit tento hlavolam",
+    "rules": [
+      "Kousky přetahuj prstem, nebo klepnutím zvedni a dalším klepnutím polož.",
+      "Před prvním tahem si vezmi čas: čas na plánování je součástí tvého výsledku.",
+      "Každý hlavolam ukazuje nejmenší možný počet tahů.",
+      "Když aplikaci opustíš, všechno se pozastaví."
+    ],
+    "disclaimer": "Tvé výsledky jsou tréninkový ukazatel inspirovaný klasickými plánovacími úlohami z kognitivního výzkumu, jako je Hanojská věž a Věž z Londýna. Nejde o klinické ani standardizované vyšetření.",
+    "sec": {
+      "tower": {
+        "name": "Věže",
+        "title": "Přestav věž",
+        "instr": "Přesuň celou věž na pravý kolík. Vždy přesouvej jen jeden kotouč a nikdy nedávej větší kotouč na menší."
+      },
+      "london": {
+        "name": "Barevné koule",
+        "title": "Srovnej podle obrázku",
+        "instr": "Přesklaď koule tak, aby odpovídaly malému obrázku. Kolíky pojmou 3, 2 a 1 kouli. Snaž se použít co nejméně tahů."
+      },
+      "route": {
+        "name": "Doručovací trasy",
+        "title": "Naplánuj nejkratší trasu",
+        "instr": "Tvá dodávka vyjede z depa, objede všechny zastávky a vrátí se zpět. Klepni na zastávky v pořadí, v jakém je chceš objet. Čím kratší trasa, tím lepší."
+      },
+      "jugs": {
+        "name": "Džbány na vodu",
+        "title": "Odměř přesně",
+        "instr": "Máš dva džbány a vody neomezeně. Naplňuj je, vyprazdňuj a přlévej mezi nimi, dokud jeden džbán neobsahuje přesně požadované množství."
+      }
+    },
+    "moves": "Tahy",
+    "best": "Nejlepší možné",
+    "towerQ": "Přesuň všech {n} kotoučů na pravý kolík",
+    "towerHint": "Přetáhni nebo klepni na horní kotouč, poté na kolík",
+    "towerIllegal": "Větší kotouč nesmí na menší",
+    "londonQ": "Uspořádej to jako na obrázku",
+    "londonSub": "Možné v {n} tazích",
+    "goal": "Cíl",
+    "londonHint": "Přetáhni nebo klepni na horní kouli, poté na kolík",
+    "londonFull": "Ten kolík je plný",
+    "routeQ": "Objed všech {n} zastávek a vrať se",
+    "distance": "Vzdálenost",
+    "km": "mil",
+    "stops": "Zastávky",
+    "undo": "Zpět",
+    "send": "Vydat dodávku",
+    "routeBest": "Nejkratší možná trasa!",
+    "routeOver": "{p}% delší než nejlepší trasa",
+    "jugsQ": "Nalij přesně {g} {u} do jednoho džbánu",
+    "litre": "L",
+    "fill": "Naplnit",
+    "empty": "Vyprázdnit",
+    "perfect": "Perfektně: co nejméně tahů!",
+    "solvedIn": "Vyřešeno za {n} tahů",
+    "levels": [
+      [
+        88,
+        "Výjimečné"
+      ],
+      [
+        72,
+        "Vysoké"
+      ],
+      [
+        55,
+        "Dobré"
+      ],
+      [
+        38,
+        "Rozvíjející se"
+      ],
+      [
+        0,
+        "Začínající"
+      ]
+    ],
+    "types": {
+      "master": [
+        "Velmistr",
+        "Vidíš několik tahů dopředu a téměř vždy najdeš nejkratší cestu. Plánování je jedna z tvých zjevných silných stránek."
+      ],
+      "strategist": [
+        "Strateg",
+        "Než jednáš, dáš si čas na rozmyšlenou, a vyplatí se to: tvá řešení jsou blízko nejlepšímu možnému."
+      ],
+      "quick": [
+        "Rychlý plánovač",
+        "Plánuješ rychle a přesto nacházíš efektivní řešení. Plán si buduješ průběžně, zatímco se pohybuješ."
+      ],
+      "careful": [
+        "Opatrný stavitel",
+        "Přemýšlíš, než jednáš, ale některé plány potřebují po cestě tahy navíc. Nejvíc ti pomůže rozdělit velký cíl na dílčí cíle."
+      ],
+      "explorer": [
+        "Průzkumník",
+        "Vrhněš se do toho a učíš se děláním. Cíl dosáhneš, ale často s tahy navíc. Krátká pauza před prvním tahem může udělat velký rozdíl."
+      ],
+      "low": [
+        "Improvizátor",
+        "Radši jednáš a přizpůsobuješ se průběžně. Naplánování jednoho či dvou kroků dopředu výrazně zkrátí tvá řešení."
+      ]
+    },
+    "yourType": "Tvůj typ plánování",
+    "profile": "Tvůj profil",
+    "domains": {
+      "tower": "Plánování krok za krokem",
+      "london": "Plánování k cíli",
+      "route": "Optimalizace trasy",
+      "jugs": "Řešení problémů"
+    },
+    "styleH": "Tvůj styl plánování",
+    "styleFast": "Jedná hned",
+    "styleSlow": "Plán první",
+    "styleQuick": "Obvykle uděláš první tah rychle a plánuješ průběžně. U jednoduchých úkolů je to efektivní, ale u větších problémů se vyplatí delší první rozhlédnutí.",
+    "styleDelib": "Obvykle se nejdřív zamyslíš, než uděláš první tah. Ten zvyk se nejvíc vyplácí u složitých, vícekrokových problémů.",
+    "numbers": "Tvoje čísla",
+    "stPlan": "Průměrný čas před prvním tahem",
+    "sec_s": "s",
+    "stExtra": "Tahy navíc celkem",
+    "stRoute": "Trasy ve srovnání s nejlepší",
+    "optimal": "Optimální",
+    "stIllegal": "Tahy proti pravidlům",
+    "blind": "Jak plánovat ještě lépe",
+    "tips": {
+      "tower": "rozděl velký cíl na dílčí cíle: než přesuneš věž ze čtyř, nejdřív odlož stranou věž ze tří, která je na ní.",
+      "london": "začni od cíle: zamysli se, který míč musí být umístěn poslední, a nech mu místo volné.",
+      "route": "prohlédni si celou mapu, než klepneš poprvé: okolní zastávky navštiv společně a vyhni se křížení vlastní trasy.",
+      "jugs": "pracuj zpětně: zeptej se, který stav je jeden krok před cílem, a pak jak se do tohoto stavu dostat."
+    },
+    "again": "Udělat test znovu",
+    "backAria": "Zpět na testy",
+    "navLabel": "Testy",
+    "backTests": "Zpět na testy"
+  },
+  "minutes": 10,
+  "jugs": [
+    {
+      "cap": [
+        3,
+        5
+      ],
+      "goal": 4
+    },
+    {
+      "cap": [
+        4,
+        7
+      ],
+      "goal": 5
+    }
+  ]
+}

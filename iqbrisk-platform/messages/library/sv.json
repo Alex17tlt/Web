@@ -57,6 +57,10 @@
     "independentMind": {
       "name": "Oberoende sinne",
       "description": "Femton lektioner om grupptryck, auktoritet och roller. Se hur du agerar och få din självständighetsprofil."
+    },
+    "hiddenJustice": {
+      "name": "Den dolda psykologin bakom rättvisan",
+      "description": "Tio lektioner om vad som i smyg styr domare och juryer: hunger, siffror, humör, ansikten och berättelser. Se sedan din egen karta."
     }
   },
   "tests": {
@@ -95,6 +99,14 @@
     "emotionalIntelligence": {
       "name": "Emotionellt intelligenstest",
       "description": "Fem utmaningar om kort visade ansikten, äkta och artiga leenden, ton i meddelanden och vardagssituationer."
+    },
+    "decisionStyle": {
+      "name": "Beslutsstilstest",
+      "description": "Vardagsdilemman, ballonger, spel och val där andra har en åsikt. En profil över hur du fattar beslut."
+    },
+    "planningStrategy": {
+      "name": "Planerings- och strategitest",
+      "description": "Torn, färgade bollar, leveransrutter och vattenkannor. Se om du planerar först eller lär dig genom att göra."
     }
   },
   "legal": {

@@ -1,0 +1,678 @@
+{
+  "ui": {
+    "tag": "Lēmumu stils · 8 minūtes",
+    "title": "Kāds <em>lēmumu pieņēmējs</em> tu esi?",
+    "desc": "Ikdienas dilemmas, balons, ko vari pūt naudas dēļ, likmes, slēpta informācija un izvēles, kur visiem pārējiem ir sava doma. Nav pareizo atbilžu — tikai tavs stils.",
+    "parts": "daļas",
+    "minutes": "minūtes",
+    "typesN": "tipi",
+    "start": "Sākt testu",
+    "go": "Sākt",
+    "partOf": "Daļa {n} no {t}",
+    "or": "vai",
+    "rules": [
+      "Nav pareizu vai nepareizu atbilžu.",
+      "Izvēlies to, ko tiešām darītu, nevis to, kas skan labāk.",
+      "Arī tas, cik ātri izlemj, ir daļa no tava profila.",
+      "Viss apstājas, ja pamet lietotni."
+    ],
+    "disclaimer": "Tavs profils balstās pētījumos par lēmumu stiliem, riska uzņemšanos un sociālo ietekmi, tostarp uzdevumos, kas līdzīgi Balona analogā riska testam. Nauda šajā testā nav īsta. Tas nav klīniskais vai standartizētais novērtējums.",
+    "sec": {
+      "life": {
+        "name": "Ikdienas izvēles",
+        "title": "Ko tu darītu?",
+        "instr": "Sešas dzīves situācijas, pa divām iespējām katrā. Paļaujies uz savu pirmo godīgo atbildi."
+      },
+      "risk": {
+        "name": "Riska spēles",
+        "title": "Pūt vai savāc",
+        "instr": "Katrs piesitiens balonam pievieno $1, bet tas jebkurā brīdī var plīst, un tu zaudē šo naudu. Savāc, kad vien gribi. Pēc tam dažas ātras likmes."
+      },
+      "info": {
+        "name": "Slēptā informācija",
+        "title": "Cik daudz tev jāzina?",
+        "instr": "Fakti ir paslēpti aiz flīzēm. Atver tik, cik gribi, un tad izlemj. Atver visus vai nevienu — tas ir atkarīgs no tevis."
+      },
+      "crowd": {
+        "name": "Citi cilvēki",
+        "title": "Tava izvēle vai viņu?",
+        "instr": "Četras izvēles, kur draugiem, vērtējumiem vai grupai ir sava doma. Izvēlies to, ko tiešām izvēlētos."
+      },
+      "life2": {
+        "name": "Vēl izvēles",
+        "title": "Vēl dažas situācijas",
+        "instr": "Vēl sešas situācijas no ikdienas. Uzticies savai pirmajai atbildei."
+      }
+    },
+    "balQ": "Balons {n} no {t}",
+    "thisBal": "Šajā balonā",
+    "bank": "Uzkrājums",
+    "pump": "Pūt +$1",
+    "collect": "Savākt",
+    "betK": "Ātra likme",
+    "sure": "Garantēts",
+    "sureD": "Bez riska",
+    "flip": "Iespēja",
+    "flipD": "Var būt labāk, var būt sliktāk",
+    "infoHint": "Uzsit uz flīzēm, lai atklātu faktus, un tad izvēlies.",
+    "opened": "Atvērti fakti: {n} no {t}",
+    "needK": "Kas tev vajadzīgs",
+    "balanced": "Līdzsvarots",
+    "axes": {
+      "A": [
+        "Intuīcija",
+        "Analīze"
+      ],
+      "R": [
+        "Atsargums",
+        "Risks"
+      ],
+      "S": [
+        "Sava galva",
+        "Citi"
+      ],
+      "P": [
+        "Apsvērts",
+        "Ātri"
+      ]
+    },
+    "types": {
+      "aro": [
+        "Stratēģis",
+        "Aprēķināti riski, izlemj pats.",
+        "Tu savāc faktus, izvērtē izredzes un tad rīkojies drosmīgi, pat tad, ja citi gaidītu. Savai analīzei tu uzticies vairāk nekā pūlim.",
+        [
+          "Tu pamanīt iespējas, ko citi palaiž garām",
+          "Tu saglabā mieru, kad lēmums ir riskants"
+        ],
+        [
+          "Tu vari novērtēt par zemu to, ko citi zina",
+          "Paļāvība uz saviem skaitļiem var slēpt aklās zonas"
+        ],
+        "Pirms lielas likmes palūg vienam cilvēkam, kuram uzticies, argumentēt pret to."
+      ],
+      "ars": [
+        "Darījumu meistars",
+        "Drosmīgi soļi, ko pamato dati un sabiedrotie.",
+        "Tev patīk ambiciozas izvēles, bet tu pārbaudi skaitļus un ņem līdzi cilvēkus. Vislabāk tev izdodas tad, kad likmes ir lielas un komanda ir iesaistīta.",
+        [
+          "Tu pārvērš idejas par kopīgiem plāniem",
+          "Tu līdzsvaro drosmi ar pierādījumiem"
+        ],
+        [
+          "Tu vari meklēt citu apstiprinājumu riskantām idejām",
+          "Grupas sajūsminājums var likt riskam šķist drošākam"
+        ],
+        "Kad visi piekrīt tavam drosmīgajam plānam, vēlreiz pārbaudi skaitļus."
+      ],
+      "aco": [
+        "Arhitekts",
+        "Rūpīgi plāni, kas balstīti uz faktiem.",
+        "Tu izpēti detaļas, izvairies no nevajadzīga riska un paļaujies uz savu vērtējumu. Tavi lēmumi reti ir iespaidīgi un reti nepareizi.",
+        [
+          "Tu pieņem pārdomātus, labi argumentētus lēmumus",
+          "Tev ir grūti piespiest steigties vai ar tevi manipulēt"
+        ],
+        [
+          "Analizējot, tu vari palaist iespējas garām",
+          "Pārāk liels atsargums var izmaksāt tikpat dārgi kā risks"
+        ],
+        "Nosaki termiņu katram lēmumam: pietiekami labais šodien bieži pārspēj ideālo nākammonthā nākamā mēnesī."
+      ],
+      "acs": [
+        "Aizsargs",
+        "Drošas izvēles, kas pasargā visus.",
+        "Tu raugās uz faktiem, dod priekšroku drošam variantam un rūpējies par to, kā tavas izvēles ietekmē citus. Cilvēki uzticas tev svarīgos lēmumos.",
+        [
+          "Tu esi uzticams un pārdomāts",
+          "Tu ņem vērā visus iesaistītos"
+        ],
+        [
+          "Tu vari pārāk ilgi izvairīties no pārmaiņām",
+          "Citu cilvēku raizes var kļūt par tavām"
+        ],
+        "Reizēm izvēlies to variantu, ko izvēlētos, ja neviens neredzētu tavu izvēli."
+      ],
+      "iro": [
+        "Azartspēlētājs",
+        "Paļaujas uz intuīciju un spēlē, lai uzvarētu.",
+        "Tu izlemj ātri, seko savai intuīcijai un izjūt prieku riskēt. Kad intuīcija ir pareiza, tu nonāci mērķī krietni ātrāk par jebkuru citu.",
+        [
+          "Tu rīkojies ātri, kad citi vilcinās",
+          "Tu nebīsties nenoteiktības"
+        ],
+        [
+          "Intuīcija var kļūdīties bez iepriekšēja brīdinājuma",
+          "Lieli riski bez pārbaudēm var izmaksāt dārgi"
+        ],
+        "Lēmumiem, ko nevari atsaukt, pagaidi vienu nakti un vispirms pārbaudi vienu galveno faktu."
+      ],
+      "irs": [
+        "Piedzīvotājs",
+        "Seko dzirkstelei un aizrauj citus līdzi.",
+        "Mīli jaunu pieredzi, uzticies savām sajūtām un stāsti citiem par savu izvēli. Tava enerģija liek cilvēkiem gribēt tev pievienoties.",
+        [
+          "Tu padari dzīvi interesantu visiem ap tevi",
+          "Ātri pielāgojies jaunām situācijām"
+        ],
+        [
+          "Grupas entuziasms var aizvest tevi pārāk tālu",
+          "Vari palaist garām svarīgas detaļas"
+        ],
+        "Kad visa grupa ir sajūsmā, esi tas, kas pajautā: kas varētu noiet greizi?"
+      ],
+      "ico": [
+        "Stūrmanis",
+        "Klusā intuīcija, stabils kurss.",
+        "Uzticies savai iekšējai izjūtai par to, kas ir pareizi, un izvēlies drošus, pazīstamus ceļus. Reti seko pūlim un reti uzņemies nevajadzīgus riskus.",
+        [
+          "Zini, ko gribi",
+          "Saglabā mieru un neatkarību"
+        ],
+        [
+          "Vari pārāk ilgi palikt savā komforta zonā",
+          "Intuīcija var uzskatīt pazīstamo par labāko"
+        ],
+        "Katru mēnesi pamēģini vienu mazu jaunu lietu: tas trenē tavu intuīciju ar svaigu pieredzi."
+      ],
+      "ics": [
+        "Diplomāts",
+        "Izjūt noskaņojumu un notur visus kopā.",
+        "Sajūti cilvēku emocijas, dod priekšroku harmonijai un izvēlies variantus, kas grupai šķiet droši. Cilvēki jūtas sadzirdēti, kad tu izlemj.",
+        [
+          "Radi uzticību un saskaņu",
+          "Pamanāmi, kas citiem vajadzīgs"
+        ],
+        [
+          "Vari savas vajadzības likt pēdējā vietā",
+          "Grupas izvēle ne vienmēr ir labākā"
+        ],
+        "Pirms jautā citiem, vispirms pieraksti savu atbildi, tad salīdzini."
+      ]
+    },
+    "yourType": "Tavs lēmumu tips",
+    "profile": "Tavs profils",
+    "strengthsH": "Tavas stiprās puses",
+    "watchH": "Uz ko uzmanīties",
+    "numbers": "Tavi skaitļi",
+    "stBank": "Nauda no baloniem",
+    "stPop": "Plessti baloni",
+    "stGamble": "Likmes, kurās izvēlējies nejaušību",
+    "stInfo": "Fakti, ko atvēri",
+    "stTime": "Vidējais laiks vienai izvēlei",
+    "sec_s": "sek.",
+    "tipH": "Viens ieradums labākiem lēmumiem",
+    "again": "Veic testu vēlreiz",
+    "backAria": "Atpakaļ pie testiem",
+    "navLabel": "Testi",
+    "backTests": "Atpakaļ pie testiem"
+  },
+  "content": {
+    "life": [
+      {
+        "tag": "Atvaļinājums",
+        "q": "Tu izvēlies, kur doties atvaļinājumā.",
+        "opts": [
+          {
+            "t": "Rezervē vietu, kas šķita īstā",
+            "d": "Redzēji vienreiz un tas tev patika",
+            "w": {
+              "A": -1
+            }
+          },
+          {
+            "t": "Vispirms salīdzini piecus variantus",
+            "d": "Cenas, atsauksmes, laikapstākļi, lidojumi",
+            "w": {
+              "A": 1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Karjera",
+        "q": "Tev uz galda ir divi darba piedāvājumi.",
+        "opts": [
+          {
+            "t": "Stabils uzņēmums",
+            "d": "Laba alga un skaidrs ceļš",
+            "w": {
+              "R": -1
+            }
+          },
+          {
+            "t": "Jauns startaps",
+            "d": "Zemāka alga, bet akcijas, kas varētu būt vērtas ļoti daudz",
+            "w": {
+              "R": 1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Liels pirkums",
+        "q": "Vēlies nopirkt auto.",
+        "opts": [
+          {
+            "t": "Vispirms pajautā draugiem un ģimenei",
+            "d": "Viņu viedoklis tev ir svarīgs",
+            "w": {
+              "S": 1
+            }
+          },
+          {
+            "t": "Izpēti un izlem neatkarīgi",
+            "d": "Tā ir tava nauda un tavs auto",
+            "w": {
+              "S": -1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Intuīcija vai skaitļi",
+        "q": "Skaitļi norāda uz A variantu. Tava intuīcija saka B.",
+        "opts": [
+          {
+            "t": "Paļaujies uz skaitļiem",
+            "d": "Sajūtas var maldināt",
+            "w": {
+              "A": 1
+            }
+          },
+          {
+            "t": "Paļaujies uz intuīciju",
+            "d": "Kaut kas par A variantu liek šaubīties",
+            "w": {
+              "A": -1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Jauns restorāns",
+        "q": "Restorānā, kurā ierodies pirmo reizi, tu pasūti…",
+        "opts": [
+          {
+            "t": "Kaut ko, kas tev vēl nav garšojis",
+            "d": "Kāpēc vēl doties uz jaunu vietu?",
+            "w": {
+              "R": 1
+            }
+          },
+          {
+            "t": "Ēdiens, par kuru zini, ka tev tas garšo",
+            "d": "Bez sliktiem pārsteigumiem",
+            "w": {
+              "R": -1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Komandas plāns",
+        "q": "Tava komanda dod priekšroku citam plānam, nevis tavam.",
+        "opts": [
+          {
+            "t": "Piekrīti komandai",
+            "d": "Vienošanās ir svarīgāka",
+            "w": {
+              "S": 1
+            }
+          },
+          {
+            "t": "Aizstāvi savu plānu",
+            "d": "Tev šķiet, ka tas ir labāks",
+            "w": {
+              "S": -1
+            }
+          }
+        ]
+      }
+    ],
+    "life2": [
+      {
+        "tag": "Gads ārzemēs",
+        "q": "Tev piedāvā gadu ārzemēs. Jāatbild līdz rītdienai.",
+        "opts": [
+          {
+            "t": "Saki jā",
+            "d": "Izdomāsi ceļā",
+            "w": {
+              "R": 1
+            }
+          },
+          {
+            "t": "Saki nē",
+            "d": "Pārāk daudz nezināmā",
+            "w": {
+              "R": -1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Jauna pilsēta",
+        "q": "Nezināmā pilsētā nevari atrast ceļu.",
+        "opts": [
+          {
+            "t": "Pajautā kādam vietējam",
+            "d": "Cilvēki zina vislabāk",
+            "w": {
+              "S": 1
+            }
+          },
+          {
+            "t": "Orientējies pēc kartes",
+            "d": "Tev patīk pats atrast ceļu",
+            "w": {
+              "S": -1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Liels lēmums",
+        "q": "Pirms svarīga lēmuma tu parasti…",
+        "opts": [
+          {
+            "t": "Pieraksti plusus un mīnusus",
+            "d": "Uz papīra viss ir pārskatāmāk",
+            "w": {
+              "A": 1
+            }
+          },
+          {
+            "t": "Atstāj uz rītu",
+            "d": "Atbilde atnāk pati no sevis",
+            "w": {
+              "A": -1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Uzkrājumi",
+        "q": "Tev ir uzkrājumi, kas tev nebūs vajadzīgi desmit gadus.",
+        "opts": [
+          {
+            "t": "Glabā tos pēc iespējas droši",
+            "d": "Lēni, bet droši",
+            "w": {
+              "R": -1
+            }
+          },
+          {
+            "t": "Izvēlies kaut ko, kas varētu augt vairāk",
+            "d": "Ar pacēlumiem un kritumiem ceļā",
+            "w": {
+              "R": 1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Jauna ideja",
+        "q": "Darbā tev rodas neparasta ideja.",
+        "opts": [
+          {
+            "t": "Vispirms to klusām izmēģini",
+            "d": "Parādi to, kad tas darbojas",
+            "w": {
+              "S": -1
+            }
+          },
+          {
+            "t": "Padalies ar to un palūdz atsauksmes",
+            "d": "Citi to padarīs labāku",
+            "w": {
+              "S": 1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Pārcelšanās",
+        "q": "Šodien tev jāizvēlas jauns dzīvoklis.",
+        "opts": [
+          {
+            "t": "Izvēlies to, kurā juties kā mājās",
+            "d": "Pirmie iespaidi ir svarīgi",
+            "w": {
+              "A": -1
+            }
+          },
+          {
+            "t": "Ātri uzraksti faktus tabulā",
+            "d": "Īre, ceļš uz darbu, izmērs",
+            "w": {
+              "A": 1
+            }
+          }
+        ]
+      }
+    ],
+    "bets": [
+      {
+        "q": "Tu laimēji balvu. Kuru izvēlies?",
+        "sure": "$50 tūlīt",
+        "gamble": "50% iespēja iegūt $120",
+        "p": 0.5,
+        "winT": "Tu laimēji $120!",
+        "loseT": "Šoreiz nepaveicās: $0"
+      },
+      {
+        "q": "Otra balva. Kuru izvēlies?",
+        "sure": "$80 tūlīt",
+        "gamble": "50% iespēja iegūt $150",
+        "p": 0.5,
+        "winT": "Tu laimēji $150!",
+        "loseT": "Šoreiz nepaveicās: $0"
+      },
+      {
+        "q": "Tev jāmaksā naudas sods. Ko izvēlies?",
+        "sure": "Samaksā $40",
+        "gamble": "50% iespēja maksāt $100 vai neko",
+        "p": 0.5,
+        "winT": "Paveicās: tu nemaksā neko!",
+        "loseT": "Nepaveicās: tu maksā $100"
+      },
+      {
+        "q": "Vēl viena balva. Kuru izvēlies?",
+        "sure": "$30 tūlīt",
+        "gamble": "10% iespēja iegūt $400",
+        "p": 0.1,
+        "winT": "Džekpots: $400!",
+        "loseT": "Šoreiz nepaveicās: $0"
+      }
+    ],
+    "info": [
+      {
+        "q": "Izvēlies dzīvokli īrei",
+        "opts": [
+          "Dzīvoklis A",
+          "Dzīvoklis B",
+          "Dzīvoklis C"
+        ],
+        "rows": [
+          [
+            "Īre",
+            "$1,450",
+            "$1,380",
+            "$1,520"
+          ],
+          [
+            "Platība",
+            "560 kvadrātpēdas",
+            "610 kvadrātpēdas",
+            "520 kvadrātpēdas"
+          ],
+          [
+            "Ceļš uz darbu",
+            "25 min",
+            "40 min",
+            "15 min"
+          ],
+          [
+            "Gaisma",
+            "Gaišs",
+            "Vidējs",
+            "Ļoti gaišs"
+          ],
+          [
+            "Troksnis",
+            "Kluss",
+            "Ļoti kluss",
+            "Dzīva iela"
+          ],
+          [
+            "Stāvs",
+            "3. stāvs, lifts",
+            "1. stāvs",
+            "6. stāvs, bez lifta"
+          ],
+          [
+            "Mājdzīvnieki",
+            "Atļauti",
+            "Nē",
+            "Atļauti"
+          ],
+          [
+            "Depozīts",
+            "1 mēnesis",
+            "2 mēneši",
+            "1 mēnesis"
+          ]
+        ]
+      },
+      {
+        "q": "Pieņem darbā vienu no trim kandidātiem",
+        "opts": [
+          "Aleks",
+          "Džordans",
+          "Sems"
+        ],
+        "rows": [
+          [
+            "Pieredze",
+            "6 gadi",
+            "3 gadi",
+            "9 gadi"
+          ],
+          [
+            "Prasmju tests",
+            "82%",
+            "91%",
+            "74%"
+          ],
+          [
+            "Intervija",
+            "Mierīgs, strukturēts",
+            "Enerģisks",
+            "Ļoti pašpārliecināts"
+          ],
+          [
+            "Atsauksmes",
+            "Spēcīgs",
+            "Labs",
+            "Dažāds"
+          ],
+          [
+            "Algas pieprasījums",
+            "$68k",
+            "$60k",
+            "$75k"
+          ],
+          [
+            "Var sākt",
+            "Mēneša laikā",
+            "Uzreiz",
+            "Divu mēnešu laikā"
+          ]
+        ]
+      }
+    ],
+    "crowd": [
+      {
+        "need": "Tev vajag klusu vietu darbam divas stundas.",
+        "opts": [
+          {
+            "t": "Kafejnīca Luna",
+            "d": "Dzīva, mūzika, vienmēr pilna",
+            "badge": "Populārākā",
+            "likes": 5,
+            "likesT": "Tavi draugi to mīl",
+            "social": true
+          },
+          {
+            "t": "Lasītava",
+            "d": "Klusa, lieli galdi, rozetes",
+            "social": false
+          }
+        ]
+      },
+      {
+        "need": "Tev vajag vieglu klēpjdatoru, jo tu ceļo katru nedēļu.",
+        "opts": [
+          {
+            "t": "ProBook 16",
+            "d": "Jaudīgs, sver 5,3 mārciņas",
+            "badge": "Pārdodākais",
+            "likes": 4,
+            "likesT": "Visiem darbā tāds ir",
+            "social": true
+          },
+          {
+            "t": "AirLite 13",
+            "d": "Sver 2,4 mārciņas, ilgs akumulatora darbības laiks",
+            "social": false
+          }
+        ]
+      },
+      {
+        "need": "Tu mīli zinātnisko fantastiku. Šodien ir filmu vakars ar draugiem.",
+        "opts": [
+          {
+            "t": "Aiziet uz komēdiju",
+            "d": "Četri no pieciem draugiem par to balsoja",
+            "likes": 4,
+            "likesT": "Grupas balsojums",
+            "social": true
+          },
+          {
+            "t": "Iesaki savu zinātniskās fantastikas filmu",
+            "d": "Tā tikko iznākusi un saņēmusi lieliskas atsauksmes",
+            "social": false
+          }
+        ]
+      },
+      {
+        "need": "Tev vajag jaunus skriešanas apavus. Veikala tests rāda, ka tev vajag papildu atbalstu.",
+        "opts": [
+          {
+            "t": "TrailFly X",
+            "d": "Viegli, bet bez papildu atbalsta",
+            "badge": "Tava labākā drauga favorīts",
+            "likes": 3,
+            "likesT": "Trīs draugi to iesaka",
+            "social": true
+          },
+          {
+            "t": "StableRun 2",
+            "d": "Papildu atbalsts, atbilst tavam testam",
+            "social": false
+          }
+        ]
+      }
+    ]
+  },
+  "minutes": 8,
+  "pops": [
+    3,
+    5,
+    7,
+    9,
+    11,
+    13
+  ]
+}

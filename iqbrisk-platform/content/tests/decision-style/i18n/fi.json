@@ -1,0 +1,678 @@
+{
+  "ui": {
+    "tag": "Päätöstyyli · 8 minuuttia",
+    "title": "Millainen <em>päätöksentekijä</em> olet?",
+    "desc": "Arjen dilemmoja, pallo, jota pumppaamalla voitat rahaa, vetoja, piilotettua tietoa ja valintoja, joissa kaikilla muilla on mielipide. Oikeita vastauksia ei ole: vain oma tyylisi.",
+    "parts": "osaa",
+    "minutes": "minuuttia",
+    "typesN": "tyyppiä",
+    "start": "Aloita testi",
+    "go": "Aloita",
+    "partOf": "Osa {n}/{t}",
+    "or": "tai",
+    "rules": [
+      "Oikeita tai vääriä vastauksia ei ole.",
+      "Valitse se, mitä tekisit oikeasti, äläkä sitä, mikä kuulostaa parhaalta.",
+      "Myös se, kuinka nopeasti päätät, on osa profiiliasi.",
+      "Kaikki pysähtyy, jos poistut sovelluksesta."
+    ],
+    "disclaimer": "Profiilisi perustuu päätöksentekotyylejä, riskinottoa ja sosiaalista vaikutusta käsittelevään tutkimukseen, mukaan lukien tehtävät kuten Balloon Analogue Risk Task. Tämän testin raha ei ole oikeaa. Tämä ei ole kliininen tai standardoitu arviointi.",
+    "sec": {
+      "life": {
+        "name": "Arjen valinnat",
+        "title": "Mitä tekisit?",
+        "instr": "Kuusi aitoa elämäntilannetta, kussakin kaksi vaihtoehtoa. Luota ensimmäiseen rehelliseen vastaukseesi."
+      },
+      "risk": {
+        "name": "Riskipelit",
+        "title": "Pumppaa tai kotiuta",
+        "instr": "Jokainen pumppaus lisää palloon $1, mutta se voi puhjeta milloin tahansa, ja silloin menetät rahat. Kotiuta aina kun haluat. Sen jälkeen muutama pikaveto."
+      },
+      "info": {
+        "name": "Piilotettu tieto",
+        "title": "Kuinka paljon sinun tarvitsee tietää?",
+        "instr": "Faktat ovat piilossa ruutujen takana. Avaa niin monta kuin haluat, ja päätä sitten. Avaa kaikki tai ei yhtään: sinä päätät."
+      },
+      "crowd": {
+        "name": "Muut ihmiset",
+        "title": "Oma valintasi vai muiden?",
+        "instr": "Neljä valintaa, joissa ystävillä, arvosteluilla tai ryhmällä on mielipide. Valitse se, minkä oikeasti valitsisit."
+      },
+      "life2": {
+        "name": "Lisää valintoja",
+        "title": "Muutama tilanne lisää",
+        "instr": "Kuusi tilannetta lisää arjesta. Luota ensimmäiseen vastaukseesi."
+      }
+    },
+    "balQ": "Pallo {n}/{t}",
+    "thisBal": "Tässä pallossa",
+    "bank": "Kotiutetut",
+    "pump": "Pumppaa +$1",
+    "collect": "Kotiuta",
+    "betK": "Pikaveto",
+    "sure": "Taattu",
+    "sureD": "Riskitön",
+    "flip": "Mahdollisuus",
+    "flipD": "Voi olla parempi, voi olla huonompi",
+    "infoHint": "Napauta ruutuja paljastaaksesi faktat ja valitse sitten.",
+    "opened": "Faktoja avattu: {n}/{t}",
+    "needK": "Tarpeen mukaan",
+    "balanced": "Tasapainoinen",
+    "axes": {
+      "A": [
+        "Intuitio",
+        "Analyysi"
+      ],
+      "R": [
+        "Varovaisuus",
+        "Riski"
+      ],
+      "S": [
+        "Oma harkinta",
+        "Muut"
+      ],
+      "P": [
+        "Harkittu",
+        "Nopea"
+      ]
+    },
+    "types": {
+      "aro": [
+        "Strategi",
+        "Laskelmoituja riskejä, päätät itse.",
+        "Keräät faktoja, punnit todennäköisyyksiä ja toimit sitten rohkeasti, vaikka muut odottaisivat. Luotat omaan analyysiisi enemmän kuin joukkoon.",
+        [
+          "Huomaat mahdollisuuksia, jotka muut ohittavat",
+          "Pysyt rauhallisena, kun päätös on riskialtis"
+        ],
+        [
+          "Saat aliarvioida, mitä muut tietävät",
+          "Luottamus omiin lukuihisi voi peittää sokeat pisteet"
+        ],
+        "Ennen isoä panostusta pyydä yhtä luottamaasi henkilöä esittämään vastaväitteitä."
+      ],
+      "ars": [
+        "Kaupantekijä",
+        "Rohkeita siirtoja, tukena data ja liittolaiset.",
+        "Pidät kunnianhimoisista valinnoista, mutta tarkistat luvut ja otat ihmisiä mukaan. Olet parhaimmillasi, kun panokset ovat korkeat ja tiimi on mukana.",
+        [
+          "Käännät ideat yhteisiksi suunnitelmiksi",
+          "Tasapainotat rohkeutta ja näyttöä"
+        ],
+        [
+          "Saat tavoitella muiden hyväksyntää riskialttiille ideoille",
+          "Ryhmän innostus voi saada riskin näyttämään turvallisemmalta"
+        ],
+        "Kun kaikki ovat samaa mieltä rohkeasta suunnitelmastasi, tarkista luvut vielä kerran."
+      ],
+      "aco": [
+        "Arkkitehti",
+        "Huolellisia suunnitelmia, pohjana faktat.",
+        "Perehdyt yksityiskohtiin, vältät tarpeetonta riskiä ja luotat omaan harkintaasi. Päätöksesi ovat harvoin näyttäviä ja harvoin vääriä.",
+        [
+          "Teet vankkoja, hyvin perusteltuja valintoja",
+          "Sinua on vaikea hoputtaa tai manipuloida"
+        ],
+        [
+          "Saat ohittaa mahdollisuuksia analysoinnin lomassa",
+          "Liika varovaisuus voi maksaa yhtä paljon kuin riski"
+        ],
+        "Aseta jokaiselle päätökselle aikaraja: riittävän hyvä tänään voittaa usein täydellinen ensi kuussa."
+      ],
+      "acs": [
+        "Suojelija",
+        "Turvallisia valintoja, jotka suojaavat kaikkia.",
+        "Katsot faktoja, suosit turvallista vaihtoehtoa ja välität siitä, miten valintasi vaikuttavat muihin. Ihmiset luottavat sinuun tärkeissä päätöksissä.",
+        [
+          "Olet luotettava ja harkitsevainen",
+          "Ottaat huomioon kaikki asianosaiset"
+        ],
+        [
+          "Saat vältellä muutosta liian pitkään",
+          "Muiden huolet voivat muuttua omiksesi"
+        ],
+        "Aika ajoin valitse se vaihtoehto, jonka valitsisit, jos kukaan ei voisi nähdä valintaasi."
+      ],
+      "iro": [
+        "Uhkapeluri",
+        "Luottaa vaistoon ja pelaa voittaakseen.",
+        "Päätät nopeasti, seuraat vaistoasi ja nautit riskien ottamisesta. Kun vaistosi osuu oikeaan, olet perillä kauan ennen muita.",
+        [
+          "Toimit nopeasti, kun muut epäröivät",
+          "Et pelkää epävarmuutta"
+        ],
+        [
+          "Vaistot voivat pettää varoittamatta",
+          "Tarkistamattomat suuret riskit voivat tulla kalliiksi"
+        ],
+        "Jos päätöstä ei voi perua, odota yksi yö ja tarkista ensin yksi keskeinen tosiasia."
+      ],
+      "irs": [
+        "Seikkailija",
+        "Seuraa kipinää ja vie muut mukanaan.",
+        "Rakastat uusia kokemuksia, luotat tunteisiisi ja jaat valintasi muiden kanssa. Energiasi saa ihmiset haluamaan liittyä seuraasi.",
+        [
+          "Teet elämästä kiinnostavan kaikille ympärilläsi",
+          "Sovaudut nopeasti uusiin tilanteisiin"
+        ],
+        [
+          "Ryhmän innostus voi viedä sinut liian pitkälle",
+          "Saatat ohittaa tärkeät yksityiskohdat"
+        ],
+        "Kun koko ryhmä on innoissaan, ole se, joka kysyy: mitä voisi mennä pieleen?"
+      ],
+      "ico": [
+        "Navigaattori",
+        "Hiljainen intuitio, vakaa suunta.",
+        "Luotat sisäiseen vaistoon siitä, mikä on oikein, ja suosit turvallisia, tuttuja polkuja. Seuraat harvoin joukkoa etkä ota tarpeettomia riskejä.",
+        [
+          "Tiedät, mitä haluat",
+          "Pysyt rauhallisena ja itsenäisenä"
+        ],
+        [
+          "Saatat pysyä mukavuusalueellasi liian kauan",
+          "Intuitio voi pitää tuttua parhaana"
+        ],
+        "Kokeile joka kuukausi yhtä pientä uutta asiaa: se harjoittaa intuitiotasi tuoreella kokemuksella."
+      ],
+      "ics": [
+        "Diplomaatti",
+        "Lukee tunnelman ja pitää kaikki mukana.",
+        "Aistit muiden tunteet, suosit harmoniaa ja valitset vaihtoehtoja, jotka tuntuvat ryhmästä turvallisilta. Ihmiset kokevat tulleensa kuulluiksi, kun teet päätöksen.",
+        [
+          "Rakennat luottamusta ja yhteisymmärrystä",
+          "Huomaat, mitä muut tarvitsevat"
+        ],
+        [
+          "Saatat jättää omat tarpeesi viimeiseksi",
+          "Ryhmän valinta ei ole aina paras"
+        ],
+        "Ennen kuin kysyt muilta, kirjoita ensin oma vastauksesi ylös ja vertaa sitten."
+      ]
+    },
+    "yourType": "Päätöstyyppisi",
+    "profile": "Profiilisi",
+    "strengthsH": "Vahvuutesi",
+    "watchH": "Varottavaa",
+    "numbers": "Lukusi",
+    "stBank": "Rahaa ilmapalloista",
+    "stPop": "Puhjettuja ilmapalloja",
+    "stGamble": "Panokset, joissa valitsit sattuman",
+    "stInfo": "Avaamasi faktat",
+    "stTime": "Keskimääräinen aika per valinta",
+    "sec_s": "s",
+    "tipH": "Yksi tapa parempiin päätöksiin",
+    "again": "Tee testi uudelleen",
+    "backAria": "Takaisin testeihin",
+    "navLabel": "Testit",
+    "backTests": "Takaisin testeihin"
+  },
+  "content": {
+    "life": [
+      {
+        "tag": "Loma",
+        "q": "Valitset, minne menet lomalle.",
+        "opts": [
+          {
+            "t": "Varaa paikka, joka tuntui oikealta",
+            "d": "Näit sen kerran ja pidit siitä",
+            "w": {
+              "A": -1
+            }
+          },
+          {
+            "t": "Vertaa ensin viittä vaihtoehtoa",
+            "d": "Hinnat, arvostelut, sää, lennot",
+            "w": {
+              "A": 1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Ura",
+        "q": "Pöydälläsi on kaksi työtarjousta.",
+        "opts": [
+          {
+            "t": "Vakaa yritys",
+            "d": "Hyvä palkka ja selkeä urapolku",
+            "w": {
+              "R": -1
+            }
+          },
+          {
+            "t": "Nuori startup",
+            "d": "Pienempi palkka, mutta osakkeita, jotka voivat olla hyvin arvokkaita",
+            "w": {
+              "R": 1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Iso ostos",
+        "q": "Haluat ostaa auton.",
+        "opts": [
+          {
+            "t": "Kysy ensin ystäviltä ja perheeltä",
+            "d": "Heidän mielipiteensä on sinulle tärkeä",
+            "w": {
+              "S": 1
+            }
+          },
+          {
+            "t": "Selvitä asiat ja päätä yksin",
+            "d": "Se on sinun rahasi ja autosi",
+            "w": {
+              "S": -1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Vatsanpää vai luvut",
+        "q": "Luvut viittaavat vaihtoehtoon A. Vatsanpääsi sanoo B.",
+        "opts": [
+          {
+            "t": "Luota lukuihin",
+            "d": "Tunteet voivat johtaa harhaan",
+            "w": {
+              "A": 1
+            }
+          },
+          {
+            "t": "Luota vatsanpäähän",
+            "d": "Jokin A:ssa tuntuu oudolta",
+            "w": {
+              "A": -1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Uusi ravintola",
+        "q": "Ravintolassa, jossa et ole aiemmin käynyt, tilaat…",
+        "opts": [
+          {
+            "t": "Jotain, mitä et ole koskaan maistanut",
+            "d": "Miksi muuten mennä uuteen paikkaan?",
+            "w": {
+              "R": 1
+            }
+          },
+          {
+            "t": "Ruokalaji, josta tiedät pitäväsi",
+            "d": "Ei ikäviä yllätyksiä",
+            "w": {
+              "R": -1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Tiimin suunnitelma",
+        "q": "Tiimisi pitää eri suunnitelmasta kuin sinä.",
+        "opts": [
+          {
+            "t": "Mene tiimin mukaan",
+            "d": "Sopu on tärkeämpää",
+            "w": {
+              "S": 1
+            }
+          },
+          {
+            "t": "Puolusta suunnitelmaasi",
+            "d": "Uskot, että se on parempi",
+            "w": {
+              "S": -1
+            }
+          }
+        ]
+      }
+    ],
+    "life2": [
+      {
+        "tag": "Vuosi ulkomailla",
+        "q": "Sinulle tarjotaan vuotta ulkomailla. Sinun on vastattava huomiseen mennessä.",
+        "opts": [
+          {
+            "t": "Sano kyllä",
+            "d": "Selvittelet asiat kyllä",
+            "w": {
+              "R": 1
+            }
+          },
+          {
+            "t": "Sano ei",
+            "d": "Epävarmuutta on liikaa",
+            "w": {
+              "R": -1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Uusi kaupunki",
+        "q": "Olet eksynyt kaupunkiin, jota et tunne.",
+        "opts": [
+          {
+            "t": "Kysy paikalliselta",
+            "d": "Paikalliset tietävät parhaiten",
+            "w": {
+              "S": 1
+            }
+          },
+          {
+            "t": "Selvitä reitti kartalla",
+            "d": "Pidät siitä, että löydät tien itse",
+            "w": {
+              "S": -1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Iso päätös",
+        "q": "Ennen tärkeää päätöstä sinä yleensä…",
+        "opts": [
+          {
+            "t": "Kirjaat plussat ja miinukset ylös",
+            "d": "Paperilla näkeminen auttaa",
+            "w": {
+              "A": 1
+            }
+          },
+          {
+            "t": "Nukut yön yli",
+            "d": "Vastaus tulee itsestään",
+            "w": {
+              "A": -1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Säästöt",
+        "q": "Sinulla on säästöjä, joita et tarvitse kymmeneen vuoteen.",
+        "opts": [
+          {
+            "t": "Pidät ne mahdollisimman turvassa",
+            "d": "Hidasta mutta varmaa",
+            "w": {
+              "R": -1
+            }
+          },
+          {
+            "t": "Valitset jotain, mikä voi kasvaa enemmän",
+            "d": "Nousuja ja laskuja matkan varrella",
+            "w": {
+              "R": 1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Uusi idea",
+        "q": "Sinulla on epätavallinen idea töissä.",
+        "opts": [
+          {
+            "t": "Kokeilet sitä ensin hiljaisuudessa",
+            "d": "Näytät sen vasta, kun se toimii",
+            "w": {
+              "S": -1
+            }
+          },
+          {
+            "t": "Jaat sen ja pyydät palautetta",
+            "d": "Muut tekevät siitä paremman",
+            "w": {
+              "S": 1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Muutto",
+        "q": "Sinun täytyy valita uusi asunto tänään.",
+        "opts": [
+          {
+            "t": "Valitset sen, joka tuntui kodilta",
+            "d": "Ensivaikutelma merkitsee paljon",
+            "w": {
+              "A": -1
+            }
+          },
+          {
+            "t": "Teet nopean taulukon faktoista",
+            "d": "Vuokra, työmatka, koko",
+            "w": {
+              "A": 1
+            }
+          }
+        ]
+      }
+    ],
+    "bets": [
+      {
+        "q": "Voitit palkinnon. Kumman valitset?",
+        "sure": "$50 heti",
+        "gamble": "50 % mahdollisuus voittaa $120",
+        "p": 0.5,
+        "winT": "Voitit $120!",
+        "loseT": "Ei onnea tällä kertaa: $0"
+      },
+      {
+        "q": "Toinen palkinto. Kumman valitset?",
+        "sure": "$80 heti",
+        "gamble": "50 % mahdollisuus voittaa $150",
+        "p": 0.5,
+        "winT": "Voitit $150!",
+        "loseT": "Ei onnea tällä kertaa: $0"
+      },
+      {
+        "q": "Joudut maksamaan sakon. Mitä valitset?",
+        "sure": "Maksat $40",
+        "gamble": "50 % mahdollisuus maksaa $100 tai ei mitään",
+        "p": 0.5,
+        "winT": "Hyvä tuuri: et maksa mitään!",
+        "loseT": "Huono tuuri: maksat $100"
+      },
+      {
+        "q": "Vielä yksi palkinto. Kumman valitset?",
+        "sure": "$30 heti",
+        "gamble": "10 % mahdollisuus voittaa $400",
+        "p": 0.1,
+        "winT": "Jackpot: $400!",
+        "loseT": "Ei onnea tällä kertaa: $0"
+      }
+    ],
+    "info": [
+      {
+        "q": "Valitse vuokra-asunto",
+        "opts": [
+          "Asunto A",
+          "Asunto B",
+          "Asunto C"
+        ],
+        "rows": [
+          [
+            "Vuokra",
+            "$1,450",
+            "$1,380",
+            "$1,520"
+          ],
+          [
+            "Koko",
+            "560 neliöjalkaa",
+            "610 neliöjalkaa",
+            "520 neliöjalkaa"
+          ],
+          [
+            "Työmatka",
+            "25 min",
+            "40 min",
+            "15 min"
+          ],
+          [
+            "Valoisuus",
+            "Valoisa",
+            "Keskimääräinen",
+            "Erittäin valoisa"
+          ],
+          [
+            "Melu",
+            "Hiljainen",
+            "Erittäin hiljainen",
+            "Vilkas katu"
+          ],
+          [
+            "Kerros",
+            "3. kerros, hissi",
+            "1. kerros",
+            "6. kerros, ei hissiä"
+          ],
+          [
+            "Lemmikit",
+            "Sallittu",
+            "Ei",
+            "Sallittu"
+          ],
+          [
+            "Vakuus",
+            "1 kuukausi",
+            "2 kuukautta",
+            "1 kuukausi"
+          ]
+        ]
+      },
+      {
+        "q": "Palkkaa yksi kolmesta hakijasta",
+        "opts": [
+          "Alex",
+          "Jordan",
+          "Sam"
+        ],
+        "rows": [
+          [
+            "Kokemus",
+            "6 vuotta",
+            "3 vuotta",
+            "9 vuotta"
+          ],
+          [
+            "Taitotesti",
+            "82%",
+            "91%",
+            "74%"
+          ],
+          [
+            "Haastattelu",
+            "Rauhallinen, jäsennelty",
+            "Energinen",
+            "Erittäin itsevarma"
+          ],
+          [
+            "Suositukset",
+            "Vahvat",
+            "Hyvät",
+            "Sekalaiset"
+          ],
+          [
+            "Palkkatoive",
+            "$68k",
+            "$60k",
+            "$75k"
+          ],
+          [
+            "Voit aloittaa",
+            "Kuukauden kuluttua",
+            "Heti",
+            "Kahden kuukauden kuluttua"
+          ]
+        ]
+      }
+    ],
+    "crowd": [
+      {
+        "need": "Tarvitset rauhallisen paikan työskentelyyn kahdeksi tunniksi.",
+        "opts": [
+          {
+            "t": "Café Luna",
+            "d": "Eläväinen, musiikkia, aina täynnä",
+            "badge": "Suosituin",
+            "likes": 5,
+            "likesT": "Ystäväsi tykkäävät siitä",
+            "social": true
+          },
+          {
+            "t": "Lukusali",
+            "d": "Rauhallinen, isot pöydät, pistorasiat",
+            "social": false
+          }
+        ]
+      },
+      {
+        "need": "Tarvitset kevyen kannettavan, koska matkustat joka viikko.",
+        "opts": [
+          {
+            "t": "ProBook 16",
+            "d": "Tehokas, painaa 5,3 lb",
+            "badge": "Myydyin",
+            "likes": 4,
+            "likesT": "Kaikilla työpaikalla on sellainen",
+            "social": true
+          },
+          {
+            "t": "AirLite 13",
+            "d": "Painaa 2,4 lb, pitkä akunkesto",
+            "social": false
+          }
+        ]
+      },
+      {
+        "need": "Rakastat sci-fiä. Tänään on elokuvailta ystävien kanssa.",
+        "opts": [
+          {
+            "t": "Valitse komedia",
+            "d": "Neljä viidestä ystävästä äänesti sitä",
+            "likes": 4,
+            "likesT": "Ryhmääänestys",
+            "social": true
+          },
+          {
+            "t": "Ehdota sci-fi-valintaasi",
+            "d": "Se on juuri ilmestynyt ja saanut loistavat arvostelut",
+            "social": false
+          }
+        ]
+      },
+      {
+        "need": "Tarvitset uudet juoksukengät. Kaupan testin mukaan tarvitset lisätukea.",
+        "opts": [
+          {
+            "t": "TrailFly X",
+            "d": "Kevyt, mutta ei lisätukea",
+            "badge": "Parhaan ystäväsi suosikki",
+            "likes": 3,
+            "likesT": "Kolme ystävää suosittelee sitä",
+            "social": true
+          },
+          {
+            "t": "StableRun 2",
+            "d": "Lisätuki, vastaa testitulostasi",
+            "social": false
+          }
+        ]
+      }
+    ]
+  },
+  "minutes": 8,
+  "pops": [
+    3,
+    5,
+    7,
+    9,
+    11,
+    13
+  ]
+}

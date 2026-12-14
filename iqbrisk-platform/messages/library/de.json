@@ -116,6 +116,10 @@
     "independentMind": {
       "name": "Unabhängiger Geist",
       "description": "Fünfzehn Lektionen zu Gruppendruck, Autorität und Rollen. Erfahre, wie du handelst, und erhalte dein Unabhängigkeitsprofil."
+    },
+    "hiddenJustice": {
+      "name": "Die verborgene Psychologie der Justiz",
+      "description": "Zehn Lektionen darüber, was Richter und Geschworene unbemerkt steuert: Hunger, Zahlen, Stimmungen, Gesichter und Geschichten. Danach siehst du deine eigene Karte."
     }
   },
   "tests": {
@@ -154,6 +158,14 @@
     "emotionalIntelligence": {
       "name": "Test zur emotionalen Intelligenz",
       "description": "Fünf Herausforderungen zu flüchtigen Gesichtern, echten und höflichen Lächeln, Nachrichtentönen und Alltagssituationen."
+    },
+    "decisionStyle": {
+      "name": "Entscheidungsstil-Test",
+      "description": "Alltägliche Dilemmata, Luftballons, Wetten und Entscheidungen, bei denen andere eine Meinung haben. Ein Profil darüber, wie du entscheidest."
+    },
+    "planningStrategy": {
+      "name": "Planungs- und Strategietest",
+      "description": "Türme, farbige Bälle, Lieferwege und Wasserkrüge. Finde heraus, ob du erst planst oder durch Ausprobieren lernst."
     }
   },
   "legal": {

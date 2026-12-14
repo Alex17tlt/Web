@@ -1,0 +1,163 @@
+{
+  "ui": {
+    "tag": "Planification & stratégie · 10 minutes",
+    "title": "Jusqu'où <em>réfléchis-tu</em> à l'avance ?",
+    "desc": "Des tours à reconstruire, des billes colorées à réorganiser, des tournées de livraison à planifier et de l'eau à mesurer. Chaque énigme a une solution optimale. Découvre à quel point tu t'en approches, et si tu planifies d'abord ou si tu apprends en faisant.",
+    "parts": "parties",
+    "minutes": "minutes",
+    "puzzles": "énigmes",
+    "start": "Commencer le test",
+    "go": "Commencer",
+    "partOf": "Partie {n} sur {t}",
+    "skip": "Passer cette énigme",
+    "rules": [
+      "Fais glisser les pièces avec ton doigt, ou touche pour prendre puis touche pour poser.",
+      "Prends ton temps avant le premier coup : le temps de planification compte dans ton résultat.",
+      "Chaque énigme indique le nombre minimal de coups possible.",
+      "Tout se met en pause si tu quittes l'application."
+    ],
+    "disclaimer": "Tes résultats constituent une mesure d'entraînement inspirée des tâches de planification classiques utilisées en recherche cognitive, comme la tour de Hanoï et la tour de Londres. Il ne s'agit pas d'une évaluation clinique ou standardisée.",
+    "sec": {
+      "tower": {
+        "name": "Tours",
+        "title": "Déplace la tour",
+        "instr": "Déplace toute la tour sur la tige de droite. Déplace un disque à la fois et ne pose jamais un disque plus grand sur un plus petit."
+      },
+      "london": {
+        "name": "Billes colorées",
+        "title": "Reproduis l'image",
+        "instr": "Réorganise les billes pour reproduire la petite image. Les tiges contiennent 3, 2 et 1 billes. Essaie d'utiliser le moins de coups possible."
+      },
+      "route": {
+        "name": "Tournées de livraison",
+        "title": "Planifie le trajet le plus court",
+        "instr": "Ton camion part du dépôt, passe par chaque arrêt et revient. Touche les arrêts dans l'ordre que tu veux. Plus c'est court, mieux c'est."
+      },
+      "jugs": {
+        "name": "Cruches d'eau",
+        "title": "Mesure exactement",
+        "instr": "Tu as deux cruches et de l'eau à volonté. Remplis, vide et transvase de l'une à l'autre jusqu'à ce qu'une cruche contienne exactement la quantité demandée."
+      }
+    },
+    "moves": "Coups",
+    "best": "Optimal",
+    "towerQ": "Déplace les {n} disques sur la tige de droite",
+    "towerHint": "Fais glisser ou touche un disque du dessus, puis une tige",
+    "towerIllegal": "Un disque plus grand ne peut pas aller sur un plus petit",
+    "londonQ": "Reproduis l'image",
+    "londonSub": "Possible en {n} coups",
+    "goal": "Objectif",
+    "londonHint": "Fais glisser ou touche une bille du dessus, puis une tige",
+    "londonFull": "Cette tige est pleine",
+    "routeQ": "Passe par les {n} arrêts et reviens",
+    "distance": "Distance",
+    "km": "mi",
+    "stops": "Arrêts",
+    "undo": "Annuler",
+    "send": "Envoie le camion",
+    "routeBest": "Le trajet le plus court possible !",
+    "routeOver": "{p} % plus long que le meilleur trajet",
+    "jugsQ": "Obtiens exactement {g} {u} dans un seul récipient",
+    "litre": "L",
+    "fill": "Remplir",
+    "empty": "Vider",
+    "perfect": "Parfait : le minimum de coups possible !",
+    "solvedIn": "Résolu en {n} coups",
+    "levels": [
+      [
+        88,
+        "Exceptionnel"
+      ],
+      [
+        72,
+        "Élevé"
+      ],
+      [
+        55,
+        "Bon"
+      ],
+      [
+        38,
+        "En développement"
+      ],
+      [
+        0,
+        "Émergent"
+      ]
+    ],
+    "types": {
+      "master": [
+        "Le Grand Maître",
+        "Tu vois plusieurs coups à l'avance et tu trouves presque toujours le chemin le plus court. La planification est clairement l'une de tes forces."
+      ],
+      "strategist": [
+        "Le Stratège",
+        "Tu prends le temps de réfléchir avant d'agir, et ça paie : tes solutions sont proches du meilleur résultat possible."
+      ],
+      "quick": [
+        "Le Planificateur rapide",
+        "Tu planifies vite et trouves quand même des solutions efficaces. Tu construis ton plan en pleine action."
+      ],
+      "careful": [
+        "Le Bâtisseur minutieux",
+        "Tu réfléchis avant d'agir, mais certains plans demandent des coups en plus en chemin. Découper les grands objectifs en sous-objectifs t'aidera le plus."
+      ],
+      "explorer": [
+        "L'Explorateur",
+        "Tu te lances et tu apprends en faisant. Tu atteins l'objectif, mais souvent avec des coups en plus. Une courte pause avant le premier coup peut faire toute la différence."
+      ],
+      "low": [
+        "L'Improvisateur",
+        "Tu préfères agir et ajuster au fur et à mesure. Planifier un ou deux coups plus loin rendra tes solutions bien plus courtes."
+      ]
+    },
+    "yourType": "Ton type de planification",
+    "profile": "Ton profil",
+    "domains": {
+      "tower": "Planification pas à pas",
+      "london": "Planification vers un objectif",
+      "route": "Optimisation d'itinéraire",
+      "jugs": "Résolution de problèmes"
+    },
+    "styleH": "Ton style de planification",
+    "styleFast": "Agit vite",
+    "styleSlow": "Anticipe",
+    "styleQuick": "Tu fais généralement ton premier coup rapidement et tu planifies en chemin. C'est efficace pour les tâches simples, mais les problèmes plus gros récompensent un premier coup d'œil plus long.",
+    "styleDelib": "Tu réfléchis généralement avant ton premier coup. Cette habitude paie surtout sur les problèmes complexes à plusieurs étapes.",
+    "numbers": "Tes chiffres",
+    "stPlan": "Temps moyen avant le premier coup",
+    "sec_s": "s",
+    "stExtra": "Coups en plus au total",
+    "stRoute": "Parcours comparés au meilleur",
+    "optimal": "Optimal",
+    "stIllegal": "Coups contre les règles",
+    "blind": "Comment planifier encore mieux",
+    "tips": {
+      "tower": "découpe un grand objectif en sous-objectifs : pour déplacer une tour de quatre, déplace d'abord hors du chemin la tour de trois posée dessus.",
+      "london": "pars de l'objectif : demande-toi quelle balle doit être placée en dernier, et garde sa place libre.",
+      "route": "regarde toute la carte avant le premier appui : regroupe les arrêts proches et évite de croiser ton propre chemin.",
+      "jugs": "procédez à rebours : demandez-vous quel état se trouve une étape avant l'objectif, puis comment atteindre cet état."
+    },
+    "again": "Refaire le test",
+    "backAria": "Retour aux tests",
+    "navLabel": "Tests",
+    "backTests": "Retour aux tests"
+  },
+  "minutes": 10,
+  "jugs": [
+    {
+      "cap": [
+        3,
+        5
+      ],
+      "goal": 4
+    },
+    {
+      "cap": [
+        4,
+        7
+      ],
+      "goal": 5
+    }
+  ]
+}

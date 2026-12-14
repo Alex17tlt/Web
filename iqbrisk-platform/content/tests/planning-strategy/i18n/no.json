@@ -1,0 +1,163 @@
+{
+  "ui": {
+    "tag": "Planlegging og strategi · 10 minutter",
+    "title": "Hvor langt frem <em>tenker du</em>?",
+    "desc": "Tårn som skal bygges opp, fargede baller som skal stokkes om, leveringsruter som skal planlegges og vann som skal måles. Hver oppgave har en best løsning. Finn ut hvor nær du kommer, og om du planlegger først eller lærer ved å gjøre.",
+    "parts": "deler",
+    "minutes": "minutter",
+    "puzzles": "oppgaver",
+    "start": "Start testen",
+    "go": "Start",
+    "partOf": "Del {n} av {t}",
+    "skip": "Hopp over denne oppgaven",
+    "rules": [
+      "Dra brikkene med fingeren, eller trykk for å plukke opp og trykk for å plassere.",
+      "Ta deg tid før det første trekket: planleggingstiden er en del av resultatet ditt.",
+      "Hver oppgave viser det minst mulige antall trekk.",
+      "Alt settes på pause hvis du forlater appen."
+    ],
+    "disclaimer": "Resultatene dine er et treningsmål inspirert av klassiske planleggingsoppgaver brukt i kognitiv forskning, som Hanois tårn og Tower of London. Dette er ikke en klinisk eller standardisert vurdering.",
+    "sec": {
+      "tower": {
+        "name": "Tårn",
+        "title": "Flytt tårnet",
+        "instr": "Flytt hele tårnet til høyre pinne. Flytt én skive om gangen, og legg aldri en større skive på en mindre."
+      },
+      "london": {
+        "name": "Fargede baller",
+        "title": "Match bildet",
+        "instr": "Stokk om ballene så de matcher det lille bildet. Pinnene rommer 3, 2 og 1 ball. Prøv å bruke færrest mulig trekk."
+      },
+      "route": {
+        "name": "Leveringsruter",
+        "title": "Planlegg korteste rute",
+        "instr": "Varebilen din starter på lageret, besøker alle stoppene og kommer tilbake. Trykk på stoppene i den rekkefølgen du vil. Kortere er bedre."
+      },
+      "jugs": {
+        "name": "Vannkanner",
+        "title": "Mål nøyaktig",
+        "instr": "Du har to kanner og ubegrenset vann. Fyll, tøm og hell mellom dem til én kanne inneholder nøyaktig mengden som er bedt om."
+      }
+    },
+    "moves": "Trekk",
+    "best": "Best mulig",
+    "towerQ": "Flytt alle {n} skivene til høyre pinne",
+    "towerHint": "Dra eller trykk på en øverste skive, så en pinne",
+    "towerIllegal": "En større skive kan ikke legges på en mindre",
+    "londonQ": "Få det til å se ut som bildet",
+    "londonSub": "Mulig på {n} trekk",
+    "goal": "Mål",
+    "londonHint": "Dra eller trykk på en øverste ball, så en pinne",
+    "londonFull": "Den pinnen er full",
+    "routeQ": "Besøk alle {n} stoppene og kom tilbake",
+    "distance": "Distanse",
+    "km": "mi",
+    "stops": "Stopp",
+    "undo": "Angre",
+    "send": "Send varebilen",
+    "routeBest": "Den kortest mulige ruten!",
+    "routeOver": "{p}% lenger enn den beste ruten",
+    "jugsQ": "Få nøyaktig {g} {u} i én kanne",
+    "litre": "L",
+    "fill": "Fyll",
+    "empty": "Tøm",
+    "perfect": "Perfekt: færrest mulig trekk!",
+    "solvedIn": "Løst på {n} trekk",
+    "levels": [
+      [
+        88,
+        "Enestående"
+      ],
+      [
+        72,
+        "Høy"
+      ],
+      [
+        55,
+        "God"
+      ],
+      [
+        38,
+        "Under utvikling"
+      ],
+      [
+        0,
+        "Begynnende"
+      ]
+    ],
+    "types": {
+      "master": [
+        "Stormesteren",
+        "Du ser flere trekk fremover og finner nesten alltid den korteste veien. Planlegging er en av dine klare styrker."
+      ],
+      "strategist": [
+        "Strategen",
+        "Du tar deg tid til å tenke før du handler, og det lønner seg: løsningene dine ligger nær det best mulige."
+      ],
+      "quick": [
+        "Den raske planleggeren",
+        "Du planlegger raskt og finner likevel effektive løsninger. Du bygger planen underveis."
+      ],
+      "careful": [
+        "Den omhyggelige byggeren",
+        "Du tenker før du handler, men noen planer trenger ekstra trekk på veien. Å dele store mål opp i delmål hjelper deg mest."
+      ],
+      "explorer": [
+        "Utforskeren",
+        "Du kaster deg ut i det og lærer ved å gjøre. Du når målet, men ofte med ekstra trekk. En kort pause før første trekk kan utgjøre en stor forskjell."
+      ],
+      "low": [
+        "Improvisatoren",
+        "Du foretrekker å handle og justere underveis. Å planlegge ett eller to steg lenger frem gjør løsningene dine mye kortere."
+      ]
+    },
+    "yourType": "Din planleggingstype",
+    "profile": "Din profil",
+    "domains": {
+      "tower": "Planlegging steg for steg",
+      "london": "Planlegging mot et mål",
+      "route": "Ruteoptimalisering",
+      "jugs": "Problemløsning"
+    },
+    "styleH": "Din planleggingsstil",
+    "styleFast": "Handler raskt",
+    "styleSlow": "Planlegger først",
+    "styleQuick": "Du gjør vanligvis ditt første trekk raskt og planlegger underveis. Det er effektivt for enkle oppgaver, men ved større problemer lønner det seg å studere oppgaven litt lenger først.",
+    "styleDelib": "Du tenker vanligvis før ditt første trekk. Denne vanen lønner seg mest på komplekse problemer med flere steg.",
+    "numbers": "Tallene dine",
+    "stPlan": "Gjennomsnittlig tid før første trekk",
+    "sec_s": "sek",
+    "stExtra": "Ekstra trekk totalt",
+    "stRoute": "Ruter sammenlignet med den beste",
+    "optimal": "Optimal",
+    "stIllegal": "Trekk mot reglene",
+    "blind": "Slik planlegger du enda bedre",
+    "tips": {
+      "tower": "del et stort mål opp i delmål: for å flytte et tårn på fire, flytt først tårnet på tre som ligger på toppen, til side.",
+      "london": "start med målet: spør deg hvilken ball som må plasseres sist, og hold plassen dens fri.",
+      "route": "se på hele kartet før du trykker første gang: besøk stopp som ligger nær hverandre i samme tur, og unngå å krysse ditt eget spor.",
+      "jugs": "Arbeid baklengs: spør hvilken tilstand som ligger ett steg før målet, og hvordan du når den tilstanden."
+    },
+    "again": "Ta testen igjen",
+    "backAria": "Tilbake til testene",
+    "navLabel": "Tester",
+    "backTests": "Tilbake til testene"
+  },
+  "minutes": 10,
+  "jugs": [
+    {
+      "cap": [
+        3,
+        5
+      ],
+      "goal": 4
+    },
+    {
+      "cap": [
+        4,
+        7
+      ],
+      "goal": 5
+    }
+  ]
+}

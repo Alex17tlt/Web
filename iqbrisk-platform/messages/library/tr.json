@@ -57,6 +57,10 @@
     "independentMind": {
       "name": "Bağımsız Zihin",
       "description": "Grup baskısı, otorite ve roller üzerine on beş ders. Nasıl davrandığını gör ve bağımsızlık profilini çıkar."
+    },
+    "hiddenJustice": {
+      "name": "Adaletin Gizli Psikolojisi",
+      "description": "Hâkimleri ve jürileri sessizce yönlendiren şeyler üzerine on ders: açlık, sayılar, ruh hâlleri, yüzler ve hikâyeler. Sonra kendi haritanı gör."
     }
   },
   "tests": {
@@ -95,6 +99,14 @@
     "emotionalIntelligence": {
       "name": "Duygusal zeka testi",
       "description": "Anlık yüz ifadeleri, gerçek ve nazik gülümsemeler, mesaj tonu ve günlük durumlar üzerine beş zorlu görev."
+    },
+    "decisionStyle": {
+      "name": "Karar stili testi",
+      "description": "Günlük ikilemler, balonlar, bahisler ve başkalarının da fikir sahibi olduğu seçimler. Nasıl karar verdiğine dair bir profil."
+    },
+    "planningStrategy": {
+      "name": "Planlama ve strateji testi",
+      "description": "Kuleler, renkli toplar, teslimat rotaları ve su bidonları. Önce plan mı yapıyorsun, yoksa yaparak mı öğreniyorsun, gör."
     }
   },
   "legal": {

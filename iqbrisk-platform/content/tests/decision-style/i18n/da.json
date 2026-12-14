@@ -1,0 +1,678 @@
+{
+  "ui": {
+    "tag": "Beslutningsstil · 8 minutter",
+    "title": "Hvilken slags <em>beslutningstager</em> er du?",
+    "desc": "Hverdagsgåder, en ballon du kan pumpe op for penge, væddemål, skjult information og valg, hvor alle andre har en mening. Der findes ikke rigtige svar: kun din stil.",
+    "parts": "dele",
+    "minutes": "minutter",
+    "typesN": "typer",
+    "start": "Start testen",
+    "go": "Start",
+    "partOf": "Del {n} af {t}",
+    "or": "eller",
+    "rules": [
+      "Der findes ikke rigtige eller forkerte svar.",
+      "Vælg det, du virkelig ville gøre – ikke det, der lyder bedst.",
+      "Hvor hurtigt du beslutter dig, er en del af din profil.",
+      "Alt sættes på pause, hvis du forlader appen."
+    ],
+    "disclaimer": "Din profil er baseret på forskning i beslutningsstile, risikovillighed og social påvirkning, herunder opgaver som Balloon Analogue Risk Task. Pengene i denne test er ikke rigtige. Dette er ikke en klinisk eller standardiseret vurdering.",
+    "sec": {
+      "life": {
+        "name": "Hverdagsgåder",
+        "title": "Hvad ville du gøre?",
+        "instr": "Seks situationer fra virkeligheden med to muligheder hver. Gå med dit første ærlige svar."
+      },
+      "risk": {
+        "name": "Risikospil",
+        "title": "Pump op eller hæv",
+        "instr": "Hver pumpning tilføjer $1 til ballonen, men den kan gå i stykker når som helst, og så mister du pengene. Hæv pengene, når du vil. Derefter kommer et par hurtige væddemål."
+      },
+      "info": {
+        "name": "Skjult information",
+        "title": "Hvor meget skal du vide?",
+        "instr": "Faktaerne er skjult bag felter. Åbn så mange, du vil, og beslut derefter. Åbn dem alle eller ingen: det er op til dig."
+      },
+      "crowd": {
+        "name": "Andre mennesker",
+        "title": "Dit valg eller deres?",
+        "instr": "Fire valg, hvor venner, anmeldelser eller gruppen har en mening. Vælg det, du virkelig ville vælge."
+      },
+      "life2": {
+        "name": "Flere valg",
+        "title": "Et par situationer til",
+        "instr": "Seks situationer mere fra hverdagen. Stol på dit første svar."
+      }
+    },
+    "balQ": "Ballon {n} af {t}",
+    "thisBal": "I denne ballon",
+    "bank": "Din bank",
+    "pump": "Pump +$1",
+    "collect": "Hæv",
+    "betK": "Hurtigt væddemål",
+    "sure": "Garanteret",
+    "sureD": "Ingen risiko",
+    "flip": "Chance",
+    "flipD": "Kunne være bedre, kunne være værre",
+    "infoHint": "Tryk på felterne for at afsløre fakta, og vælg derefter.",
+    "opened": "Fakta åbnet: {n} af {t}",
+    "needK": "Hvad du har brug for",
+    "balanced": "Balanceret",
+    "axes": {
+      "A": [
+        "Intuition",
+        "Analyse"
+      ],
+      "R": [
+        "Forsigtig",
+        "Risiko"
+      ],
+      "S": [
+        "Dømmekraft",
+        "Andre"
+      ],
+      "P": [
+        "Overvejet",
+        "Hurtig"
+      ]
+    },
+    "types": {
+      "aro": [
+        "Strategen",
+        "Beregnede risici, dit eget valg.",
+        "Du samler fakta, vejer oddsene og handler derefter dristigt, selv når andre ville vente. Du stoler mere på din analyse end på mængden.",
+        [
+          "Du spotter muligheder, som andre overser",
+          "Du bevarer roen, når en beslutning er risikabel"
+        ],
+        [
+          "Du kan undervurdere, hvad andre ved",
+          "Tillid til dine tal kan skjule blinde vinkler"
+        ],
+        "Før et stort sats: Bed én person, du stoler på, om at argumentere imod."
+      ],
+      "ars": [
+        "Aftalemageren",
+        "Dristige træk, bakket op af data og allierede.",
+        "Du kan lide ambitiøse valg, men tjekker tallene og tager folk med. Du er bedst, når der står meget på spil, og teamet er involveret.",
+        [
+          "Du omsætter idéer til fælles planer",
+          "Du balancerer mod med fakta"
+        ],
+        [
+          "Du kan jagte anerkendelse for risikable idéer",
+          "Gruppebegejstring kan få en sats til at se sikrere ud"
+        ],
+        "Når alle er enige i din dristige plan, så tjek tallene én gang til."
+      ],
+      "aco": [
+        "Arkitekten",
+        "Omhyggelige planer, bygget på fakta.",
+        "Du studerer detaljerne, undgår unødig risiko og stoler på din egen dømmekraft. Dine beslutninger er sjældent spektakulære og sjældent forkerte.",
+        [
+          "Du træffer solide, velbegrundede valg",
+          "Det er svært at presse eller manipulere dig"
+        ],
+        [
+          "Du kan gå glip af chancer, mens du analyserer",
+          "For meget forsigtighed kan koste lige så meget som risiko"
+        ],
+        "Sæt en deadline for hver beslutning: godt nok i dag slår ofte perfekt næste måned."
+      ],
+      "acs": [
+        "Vogteren",
+        "Sikre valg, der beskytter alle.",
+        "Du ser på fakta, foretrækker den sikre løsning og bryder dig om, hvordan dine valg påvirker andre. Folk stoler på dig med vigtige beslutninger.",
+        [
+          "Du er pålidelig og omtænksom",
+          "Du tager hensyn til alle involverede"
+        ],
+        [
+          "Du kan undgå forandringer for længe",
+          "Andres bekymringer kan blive dine egne"
+        ],
+        "Vælg en gang imellem den mulighed, du ville tage, hvis ingen kunne se dit valg."
+      ],
+      "iro": [
+        "Gambleren",
+        "Stoler på maven og spiller for at vinde.",
+        "Du beslutter dig hurtigt, følger dine instinkter og nyder at tage chancer. Når maven har ret, når du frem længe før alle andre.",
+        [
+          "Du handler hurtigt, når andre tøver",
+          "Du er ikke bange for usikkerhed"
+        ],
+        [
+          "Mavefornemmelser kan tage fejl uden varsel",
+          "Store risici uden tjek kan blive dyrt"
+        ],
+        "Ved beslutninger, du ikke kan fortryde, så vent en nat og tjek ét vigtigt faktum først."
+      ],
+      "irs": [
+        "Eventyreren",
+        "Følger gnisten og tager folk med.",
+        "Du elsker nye oplevelser, stoler på dine følelser og deler dine valg med andre. Din energi får folk til at ville være med.",
+        [
+          "Du gør livet interessant for alle omkring dig",
+          "Du tilpasser dig hurtigt nye situationer"
+        ],
+        [
+          "Gruppebegejstring kan drive dig for langt",
+          "Du kan springe vigtige detaljer over"
+        ],
+        "Når hele gruppen er begejstret, så vær den, der spørger: Hvad kan gå galt?"
+      ],
+      "ico": [
+        "Navigatoren",
+        "Stille intuition, stabil kurs.",
+        "Du stoler på din indre fornemmelse af, hvad der er rigtigt, og foretrækker sikre, kendte veje. Du følger sjældent mængden og tager sjældent unødvendige risici.",
+        [
+          "Du ved, hvad du vil",
+          "Du forbliver rolig og uafhængig"
+        ],
+        [
+          "Du kan blive for længe i din komfortzone",
+          "Intuitionen kan forveksle det kendte med det bedste"
+        ],
+        "Prøv én lille ny ting hver måned: Det træner din intuition med friske oplevelser."
+      ],
+      "ics": [
+        "Diplomaten",
+        "Aflæser stemningen og holder alle om bord.",
+        "Du mærker, hvad folk føler, foretrækker harmoni og vælger muligheder, der føles trygge for gruppen. Folk føler sig hørt, når du beslutter.",
+        [
+          "Du skaber tillid og enighed",
+          "Du lægger mærke til, hvad andre har brug for"
+        ],
+        [
+          "Du kan komme til at sætte dine egne behov sidst",
+          "Gruppens valg er ikke altid det bedste"
+        ],
+        "Før du spørger andre, så skriv dit eget svar ned først, og sammenlign derefter."
+      ]
+    },
+    "yourType": "Din beslutningstype",
+    "profile": "Din profil",
+    "strengthsH": "Dine styrker",
+    "watchH": "Vær opmærksom på",
+    "numbers": "Dine tal",
+    "stBank": "Penge fra balloner",
+    "stPop": "Sprængte balloner",
+    "stGamble": "Væddemål, hvor du valgte chancen",
+    "stInfo": "Fakta, du åbnede",
+    "stTime": "Gennemsnitlig tid pr. valg",
+    "sec_s": "sek",
+    "tipH": "Én vane for bedre beslutninger",
+    "again": "Tag testen igen",
+    "backAria": "Tilbage til testene",
+    "navLabel": "Tests",
+    "backTests": "Tilbage til testene"
+  },
+  "content": {
+    "life": [
+      {
+        "tag": "Ferie",
+        "q": "Du vælger, hvor du vil tage på ferie.",
+        "opts": [
+          {
+            "t": "Book stedet, der føltes rigtigt",
+            "d": "Du så det én gang og kunne lide det",
+            "w": {
+              "A": -1
+            }
+          },
+          {
+            "t": "Sammenlign fem muligheder først",
+            "d": "Priser, anmeldelser, vejr, fly",
+            "w": {
+              "A": 1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Karriere",
+        "q": "Der ligger to jobtilbud på dit bord.",
+        "opts": [
+          {
+            "t": "Et stabilt firma",
+            "d": "God løn og en klar vej",
+            "w": {
+              "R": -1
+            }
+          },
+          {
+            "t": "En ung startup",
+            "d": "Lavere løn, men aktier, der kan blive meget værd",
+            "w": {
+              "R": 1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Stort køb",
+        "q": "Du vil købe en bil.",
+        "opts": [
+          {
+            "t": "Spørg venner og familie først",
+            "d": "Deres mening betyder noget for dig",
+            "w": {
+              "S": 1
+            }
+          },
+          {
+            "t": "Undersøg og beslut selv",
+            "d": "Det er dine penge og din bil",
+            "w": {
+              "S": -1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Mavefornemmelse eller tal",
+        "q": "Tallene peger på mulighed A. Din mavefornemmelse siger B.",
+        "opts": [
+          {
+            "t": "Følg tallene",
+            "d": "Følelser kan vildlede",
+            "w": {
+              "A": 1
+            }
+          },
+          {
+            "t": "Følg din mavefornemmelse",
+            "d": "Noget føles forkert ved A",
+            "w": {
+              "A": -1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Ny restaurant",
+        "q": "På en restaurant, du aldrig har været på, bestiller du…",
+        "opts": [
+          {
+            "t": "Noget, du aldrig har prøvet",
+            "d": "Hvorfor ellers tage et nyt sted hen?",
+            "w": {
+              "R": 1
+            }
+          },
+          {
+            "t": "En ret, du ved, du kan lide",
+            "d": "Ingen dårlige overraskelser",
+            "w": {
+              "R": -1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Teamets plan",
+        "q": "Dit team foretrækker en anden plan end din.",
+        "opts": [
+          {
+            "t": "Følg teamet",
+            "d": "Enighed betyder mere",
+            "w": {
+              "S": 1
+            }
+          },
+          {
+            "t": "Forsvar din plan",
+            "d": "Du tror, den er bedre",
+            "w": {
+              "S": -1
+            }
+          }
+        ]
+      }
+    ],
+    "life2": [
+      {
+        "tag": "Et år i udlandet",
+        "q": "Du tilbydes et år i udlandet. Du skal svare senest i morgen.",
+        "opts": [
+          {
+            "t": "Sig ja",
+            "d": "Du klarer det",
+            "w": {
+              "R": 1
+            }
+          },
+          {
+            "t": "Sig nej",
+            "d": "Der er for meget, du ikke ved",
+            "w": {
+              "R": -1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Ny by",
+        "q": "Du er faret vild i en by, du ikke kender.",
+        "opts": [
+          {
+            "t": "Spørg en lokal",
+            "d": "Lokale ved det bedst",
+            "w": {
+              "S": 1
+            }
+          },
+          {
+            "t": "Find ud af det med kortet",
+            "d": "Du kan lide at finde vej selv",
+            "w": {
+              "S": -1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Stor beslutning",
+        "q": "Før en vigtig beslutning plejer du at…",
+        "opts": [
+          {
+            "t": "Skriver plusser og minusser ned",
+            "d": "Det hjælper at se det på papir",
+            "w": {
+              "A": 1
+            }
+          },
+          {
+            "t": "Sover på det",
+            "d": "Svaret kommer af sig selv",
+            "w": {
+              "A": -1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Opsparing",
+        "q": "Du har en opsparing, du først får brug for om ti år.",
+        "opts": [
+          {
+            "t": "Holder den så sikker som muligt",
+            "d": "Langsomt men sikkert",
+            "w": {
+              "R": -1
+            }
+          },
+          {
+            "t": "Vælger noget, der kan vokse mere",
+            "d": "Med op- og nedture undervejs",
+            "w": {
+              "R": 1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Ny idé",
+        "q": "Du har en usædvanlig idé på arbejdet.",
+        "opts": [
+          {
+            "t": "Tester den i det skjulte først",
+            "d": "Viser den, når den virker",
+            "w": {
+              "S": -1
+            }
+          },
+          {
+            "t": "Deler den og beder om feedback",
+            "d": "Andre kan gøre den bedre",
+            "w": {
+              "S": 1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Flytning",
+        "q": "Du skal vælge en ny lejlighed i dag.",
+        "opts": [
+          {
+            "t": "Vælger den, der føltes som et hjem",
+            "d": "Første indtryk tæller",
+            "w": {
+              "A": -1
+            }
+          },
+          {
+            "t": "Laver en hurtig tabel med fakta",
+            "d": "Husleje, pendling, størrelse",
+            "w": {
+              "A": 1
+            }
+          }
+        ]
+      }
+    ],
+    "bets": [
+      {
+        "q": "Du har vundet en præmie. Hvilken vælger du?",
+        "sure": "$50 nu",
+        "gamble": "50% chance for $120",
+        "p": 0.5,
+        "winT": "Du vandt $120!",
+        "loseT": "Ingen held denne gang: $0"
+      },
+      {
+        "q": "En præmie til. Hvilken vælger du?",
+        "sure": "$80 nu",
+        "gamble": "50% chance for $150",
+        "p": 0.5,
+        "winT": "Du vandt $150!",
+        "loseT": "Ingen held denne gang: $0"
+      },
+      {
+        "q": "Du skal betale en bøde. Hvilken mulighed vælger du?",
+        "sure": "Betal $40",
+        "gamble": "50% chance for at betale $100, eller intet",
+        "p": 0.5,
+        "winT": "Heldet er med dig: du betaler intet!",
+        "loseT": "Uheld: du betaler $100"
+      },
+      {
+        "q": "Endnu en præmie. Hvilken vælger du?",
+        "sure": "$30 nu",
+        "gamble": "10% chance for $400",
+        "p": 0.1,
+        "winT": "Jackpot: $400!",
+        "loseT": "Ingen held denne gang: $0"
+      }
+    ],
+    "info": [
+      {
+        "q": "Vælg en lejebolig",
+        "opts": [
+          "Lejlighed A",
+          "Lejlighed B",
+          "Lejlighed C"
+        ],
+        "rows": [
+          [
+            "Husleje",
+            "$1,450",
+            "$1,380",
+            "$1,520"
+          ],
+          [
+            "Størrelse",
+            "560 kvadratfod",
+            "610 kvadratfod",
+            "520 kvadratfod"
+          ],
+          [
+            "Pendling",
+            "25 min",
+            "40 min",
+            "15 min"
+          ],
+          [
+            "Dagslys",
+            "Lyst",
+            "Middel",
+            "Meget lyst"
+          ],
+          [
+            "Støj",
+            "Stille",
+            "Meget stille",
+            "Larmende gade"
+          ],
+          [
+            "Etage",
+            "3. sal, elevator",
+            "1. sal",
+            "6. sal, uden elevator"
+          ],
+          [
+            "Kæledyr",
+            "Tilladt",
+            "Nej",
+            "Tilladt"
+          ],
+          [
+            "Depositum",
+            "1 måned",
+            "2 måneder",
+            "1 måned"
+          ]
+        ]
+      },
+      {
+        "q": "Ansæt en af tre kandidater",
+        "opts": [
+          "Alex",
+          "Jordan",
+          "Sam"
+        ],
+        "rows": [
+          [
+            "Erfaring",
+            "6 år",
+            "3 år",
+            "9 år"
+          ],
+          [
+            "Færdighedstest",
+            "82%",
+            "91%",
+            "74%"
+          ],
+          [
+            "Interview",
+            "Rolig, struktureret",
+            "Energisk",
+            "Meget selvsikker"
+          ],
+          [
+            "Referencer",
+            "Stærk",
+            "God",
+            "Blandet"
+          ],
+          [
+            "Lønkrav",
+            "$68k",
+            "$60k",
+            "$75k"
+          ],
+          [
+            "Kan starte",
+            "Om 1 måned",
+            "Nu",
+            "Om 2 måneder"
+          ]
+        ]
+      }
+    ],
+    "crowd": [
+      {
+        "need": "Du har brug for et roligt sted at arbejde i to timer.",
+        "opts": [
+          {
+            "t": "Café Luna",
+            "d": "Livligt, musik, altid fuldt",
+            "badge": "Mest populært",
+            "likes": 5,
+            "likesT": "Dine venner elsker det",
+            "social": true
+          },
+          {
+            "t": "Læsesalen",
+            "d": "Stille, store borde, stikkontakter",
+            "social": false
+          }
+        ]
+      },
+      {
+        "need": "Du har brug for en let bærbar, fordi du rejser hver uge.",
+        "opts": [
+          {
+            "t": "ProBook 16",
+            "d": "Kraftfuld, vejer 5,3 lb",
+            "badge": "Bestseller",
+            "likes": 4,
+            "likesT": "Alle på arbejdet har en",
+            "social": true
+          },
+          {
+            "t": "AirLite 13",
+            "d": "Vejer 2,4 lb, lang batterilevetid",
+            "social": false
+          }
+        ]
+      },
+      {
+        "need": "Du elsker science fiction. Det er filmaften med vennerne.",
+        "opts": [
+          {
+            "t": "Vælg komedien",
+            "d": "Fire af fem venner stemte på den",
+            "likes": 4,
+            "likesT": "Gruppeafstemning",
+            "social": true
+          },
+          {
+            "t": "Foreslå din sci-fi-film",
+            "d": "Den er lige udkommet og har fantastiske anmeldelser",
+            "social": false
+          }
+        ]
+      },
+      {
+        "need": "Du skal have nye løbesko. Butikkens test siger, at du har brug for ekstra støtte.",
+        "opts": [
+          {
+            "t": "TrailFly X",
+            "d": "Let, men uden ekstra støtte",
+            "badge": "Din bedste vens favorit",
+            "likes": 3,
+            "likesT": "Tre venner anbefaler den",
+            "social": true
+          },
+          {
+            "t": "StableRun 2",
+            "d": "Ekstra støtte, matcher din test",
+            "social": false
+          }
+        ]
+      }
+    ]
+  },
+  "minutes": 8,
+  "pops": [
+    3,
+    5,
+    7,
+    9,
+    11,
+    13
+  ]
+}

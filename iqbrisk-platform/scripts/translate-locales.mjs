@@ -53,6 +53,25 @@ const MODEL = process.env.MODEL || "z-ai/glm-5.3-flash";
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+// Global cap on simultaneous OpenRouter requests, shared by every job and chunk.
+// Raise with REQUESTS=24 if you are not being rate limited. JOBS is how many files run at once.
+const MAX_REQUESTS = Math.max(1, Number(process.env.REQUESTS) || 16);
+const MAX_JOBS = Math.max(1, Number(process.env.JOBS) || 6);
+let activeRequests = 0;
+const waiting = [];
+async function acquireSlot() {
+  if (activeRequests < MAX_REQUESTS) {
+    activeRequests++;
+    return;
+  }
+  await new Promise((resolve) => waiting.push(resolve));
+}
+function releaseSlot() {
+  const next = waiting.shift();
+  if (next) next(); // hand the slot straight to the next waiter
+  else activeRequests--;
+}
+
 function parseJsonContent(rawText) {
   const trimmed = String(rawText).trim();
   const fenced = trimmed.match(/^```(?:json)?\s*([\s\S]*?)\s*```$/i);
@@ -70,24 +89,30 @@ async function callJsonLLM(systemPrompt, userPayload, attempt = 1, useJsonMode =
       ],
     };
     if (useJsonMode) body.response_format = { type: "json_object" };
-    const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${OPENROUTER_KEY}`,
-        "Content-Type": "application/json",
-        "X-Title": "IQBrisk locale translation",
-      },
-      body: JSON.stringify(body),
-    });
+    await acquireSlot();
+    let res, text, data;
+    try {
+      res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${OPENROUTER_KEY}`,
+          "Content-Type": "application/json",
+          "X-Title": "IQBrisk locale translation",
+        },
+        body: JSON.stringify(body),
+      });
+      if (res.ok) data = await res.json();
+      else text = await res.text();
+    } finally {
+      releaseSlot();
+    }
     if (!res.ok) {
-      const text = await res.text();
       if (useJsonMode && res.status === 400 && /response_format|json_object/i.test(text)) {
         console.warn("  [json mode unsupported, retrying without response_format]");
         return callJsonLLM(systemPrompt, userPayload, attempt, false);
       }
       throw new Error(`OpenRouter HTTP ${res.status}: ${text}`);
     }
-    const data = await res.json();
     const rawText = data.choices?.[0]?.message?.content || "";
     return parseJsonContent(rawText);
   } catch (err) {
@@ -259,7 +284,8 @@ function applyTranslations(obj, map, prefix = "") {
 
 async function translateEntries(entries, langCode, meta, contextNote = "") {
   const CHUNK_SIZE = 45;
-  const CONCURRENCY = 3;
+  // All chunks start at once; the global request limiter decides how many are really in flight.
+  const CONCURRENCY = Infinity;
   const chunks = [];
   for (let i = 0; i < entries.length; i += CHUNK_SIZE) {
     chunks.push(entries.slice(i, i + CHUNK_SIZE));
@@ -289,7 +315,7 @@ async function translateEntries(entries, langCode, meta, contextNote = "") {
       const payload = { items: Object.fromEntries(chunk.map((e, i) => [String(i), e.text])) };
       const started = Date.now();
       const tick = () => new Date().toLocaleTimeString("en-GB", { hour12: false });
-      console.log(`    ${tick()}  chunk ${idx + 1}/${chunks.length}  requesting ${chunk.length} strings`);
+      console.log(`    ${tick()}  [${langCode}] chunk ${idx + 1}/${chunks.length}  requesting ${chunk.length} strings`);
       const res = await callJsonLLM(systemPrompt, payload);
       const outItems = res?.items || {};
 
@@ -302,10 +328,10 @@ async function translateEntries(entries, langCode, meta, contextNote = "") {
       });
 
       const took = ((Date.now() - started) / 1000).toFixed(1);
-      console.log(`    ${tick()}  chunk ${idx + 1}/${chunks.length}  received${failed.length ? `, ${failed.length} to repair` : ""}  ${took}s`);
+      console.log(`    ${tick()}  [${langCode}] chunk ${idx + 1}/${chunks.length}  received${failed.length ? `, ${failed.length} to repair` : ""}  ${took}s`);
       let pending = failed;
       for (let attempt = 1; pending.length > 0 && attempt <= 4; attempt++) {
-        console.log(`    ${tick()}  chunk ${idx + 1}/${chunks.length}  repair ${attempt}/4 for ${pending.length} strings`);
+        console.log(`    ${tick()}  [${langCode}] chunk ${idx + 1}/${chunks.length}  repair ${attempt}/4 for ${pending.length} strings`);
         const repairPrompt =
           systemPrompt +
           "\nCRITICAL FIX: Your previous attempt had placeholder or HTML tag mismatches. Match every {placeholder}, ${var}, and HTML tag (<...>) from the English string character-for-character, in the same order. Do not drop <b> or </b>.";
@@ -332,6 +358,7 @@ async function translateEntries(entries, langCode, meta, contextNote = "") {
   }
 
   await Promise.all(Array.from({ length: Math.min(CONCURRENCY, chunks.length) }, () => worker()));
+  // Note: worker() pulls from a shared cursor, so every chunk is handled exactly once.
   return resultByPath;
 }
 
@@ -385,7 +412,7 @@ async function translateJsonFile(relEn, relOut, langCode, meta, mode = "generic"
           ? STYLE_NOTE
           : "";
   const chunks = Math.max(1, Math.ceil(entries.length / 45));
-  console.log(`    ${entries.length} strings, ${chunks} chunk${chunks === 1 ? "" : "s"} of up to 45, 3 at a time`);
+  console.log(`    [${langCode}] ${entries.length} strings, ${chunks} chunk${chunks === 1 ? "" : "s"} of up to 45`);
   const map = await translateEntries(entries, langCode, meta, note);
   const out = applyTranslations(structuredClone(src), map);
 
@@ -422,7 +449,7 @@ async function translateCourseFile(relEn, relOut, langCode, meta, isSharpMind = 
     : `Note: Keep Big Five scales.*.short labels very short (max 8-10 chars) so they fit around the radar SVG.`);
 
   const chunks = Math.max(1, Math.ceil(entries.length / 45));
-  console.log(`    ${entries.length} strings, ${chunks} chunk${chunks === 1 ? "" : "s"} of up to 45, 3 at a time`);
+  console.log(`    [${langCode}] ${entries.length} strings, ${chunks} chunk${chunks === 1 ? "" : "s"} of up to 45`);
   const map = await translateEntries(entries, langCode, meta, note);
   const out = applyTranslations(structuredClone(src), map);
   out.lang = langCode;
@@ -573,21 +600,43 @@ async function translateNewContent() {
   }
 
   console.log("The course file is the slow one (about 900 strings). Each chunk line means a request is in flight.\n");
+  console.log(`Running up to ${MAX_JOBS} files at once, ${MAX_REQUESTS} requests in flight (env JOBS / REQUESTS to change).\n`);
   const started = Date.now();
-  for (let i = 0; i < jobs.length; i++) {
-    const job = jobs[i];
-    const meta = TARGET_LOCALES[job.lang];
-    console.log(`\n[${i + 1}/${jobs.length}] ${job.lang}  ${meta.name}  ${job.label}  |  ${jobs.length - i - 1} after this  |  elapsed ${fmtDuration(Date.now() - started)}`);
-    if (job.kind === "test") {
-      await translateJsonFile(`content/tests/${job.slug}/i18n/en.json`, `content/tests/${job.slug}/i18n/${job.lang}.json`, job.lang, meta, "style-test");
-    } else if (job.kind === "course") {
-      await translateCourseFile(JUSTICE_EN, justiceOut(job.lang), job.lang, meta, false, shouldSkipJustice, JUSTICE_NOTE);
-    } else {
-      await translateMissingJson("messages/library/en.json", `messages/library/${job.lang}.json`, job.lang, meta);
+  let next = 0;
+  let finished = 0;
+  const failures = [];
+  async function jobWorker() {
+    while (next < jobs.length) {
+      const i = next++;
+      const job = jobs[i];
+      const meta = TARGET_LOCALES[job.lang];
+      console.log(`\n[start ${i + 1}/${jobs.length}] ${job.lang}  ${meta.name}  ${job.label}  |  elapsed ${fmtDuration(Date.now() - started)}`);
+      try {
+        if (job.kind === "test") {
+          await translateJsonFile(`content/tests/${job.slug}/i18n/en.json`, `content/tests/${job.slug}/i18n/${job.lang}.json`, job.lang, meta, "style-test");
+        } else if (job.kind === "course") {
+          await translateCourseFile(JUSTICE_EN, justiceOut(job.lang), job.lang, meta, false, shouldSkipJustice, JUSTICE_NOTE);
+        } else {
+          await translateMissingJson("messages/library/en.json", `messages/library/${job.lang}.json`, job.lang, meta);
+        }
+        finished++;
+        console.log(`[done ${finished}/${jobs.length}] ${job.lang} ${job.label}  |  elapsed ${fmtDuration(Date.now() - started)}`);
+      } catch (err) {
+        failures.push({ job, err });
+        console.error(`[FAILED] ${job.lang} ${job.label}: ${err.message}`);
+      }
     }
   }
+  await Promise.all(Array.from({ length: Math.min(MAX_JOBS, jobs.length) }, () => jobWorker()));
 
-  console.log(`\nDone in ${fmtDuration(Date.now() - started)}. Run: node scripts/check-locales.mjs`);
+  console.log(`\nDone in ${fmtDuration(Date.now() - started)}. ${finished}/${jobs.length} files written.`);
+  if (failures.length) {
+    console.error(`${failures.length} failed (run the same command again to retry just those):`);
+    for (const f of failures) console.error(`  ${f.job.lang} ${f.job.label}`);
+    process.exitCode = 1;
+  } else {
+    console.log("Run: node scripts/check-locales.mjs");
+  }
 }
 
 (async function main() {

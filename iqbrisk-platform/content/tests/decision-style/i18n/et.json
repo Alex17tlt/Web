@@ -1,0 +1,678 @@
+{
+  "ui": {
+    "tag": "Otsustamisstiil · 8 minutit",
+    "title": "Missugune <em>otsustaja</em> sa oled?",
+    "desc": "Igapäevased dilemmad, õhupall, mida saad pumbata raha võitmiseks, kihlused, peidetud info ja valikud, kus kõigil teistel on oma arvamus. Õigeid vastuseid pole: ainult sinu stiil.",
+    "parts": "osa",
+    "minutes": "minutit",
+    "typesN": "tüüpi",
+    "start": "Alusta testi",
+    "go": "Alusta",
+    "partOf": "Osa {n} / {t}",
+    "or": "või",
+    "rules": [
+      "Õigeid ega valesid vastuseid pole.",
+      "Vali see, mida sa tõeliselt teeksid, mitte see, mis kõlab kõige paremini.",
+      "Ka see, kui kiiresti otsustad, on osa sinu profiilist.",
+      "Kui rakendusest lahkud, peatub kõik."
+    ],
+    "disclaimer": "Sinu profiil põhineb otsustamisstiilide, riskikäitumise ja sotsiaalse mõju uuringutel, sealhulgas sellistel ülesannetel nagu Balloon Analogue Risk Task. Selles testis olev raha ei ole päris. See ei ole kliiniline ega standardiseeritud hindamine.",
+    "sec": {
+      "life": {
+        "name": "Igapäevased valikud",
+        "title": "Mida sa teeksid?",
+        "instr": "Kuus elulist olukorda, kummalgi kaks valikut. Usalda oma esimest ausat vastust."
+      },
+      "risk": {
+        "name": "Riskimängud",
+        "title": "Pumba või võta välja",
+        "instr": "Iga pumbatus lisab õhupallile $1, kuid õhupall võib igal hetkel lõhkeda ja sa kaotad selle raha. Võta raha välja, millal iganes soovid. Seejärel mõned kiired kihlused."
+      },
+      "info": {
+        "name": "Peidetud info",
+        "title": "Kui palju sa teada pead?",
+        "instr": "Faktid on peidetud klotside taha. Ava nii palju, kui tahad, ja otsusta siis. Ava kõik või mitte ühtegi: otsustad sina."
+      },
+      "crowd": {
+        "name": "Teised inimesed",
+        "title": "Sinu valik või nende oma?",
+        "instr": "Neli valikut, kus sõpradel, hinnangutel või grupil on oma arvamus. Vali see, mida tõeliselt valiksid."
+      },
+      "life2": {
+        "name": "Veel valikuid",
+        "title": "Veel mõned olukorrad",
+        "instr": "Veel kuus olukorda igapäevaelust. Usalda oma esimest vastust."
+      }
+    },
+    "balQ": "Õhupall {n} / {t}",
+    "thisBal": "Selles õhupallis",
+    "bank": "Sinu kassa",
+    "pump": "Pumba +$1",
+    "collect": "Võta välja",
+    "betK": "Kiire kihlus",
+    "sure": "Garanteeritud",
+    "sureD": "Riskivaba",
+    "flip": "Võimalus",
+    "flipD": "Võib olla parem, võib olla halvem",
+    "infoHint": "Puuduta klotsidel, et fakte näha, ja vali siis.",
+    "opened": "Avatud fakte: {n} / {t}",
+    "needK": "Mida sa vajad",
+    "balanced": "Tasakaalukas",
+    "axes": {
+      "A": [
+        "Intuitsioon",
+        "Analüüs"
+      ],
+      "R": [
+        "Ettevaatlikkus",
+        "Risk"
+      ],
+      "S": [
+        "Oma hinnang",
+        "Teised"
+      ],
+      "P": [
+        "Kaalutlev",
+        "Kiire"
+      ]
+    },
+    "types": {
+      "aro": [
+        "Strateeg",
+        "Kaalutud riskid, otsustad ise.",
+        "Kogud faktid kokku, kaalud võimalusi ja tegutsead seejärel julgelt, isegi siis, kui teised ootaksid. Oma analüüsi usaldad rohkem kui teiste arvamust.",
+        [
+          "Märkad võimalusi, mida teised ei näe",
+          "Jääad rahulikuks, kui otsus on riskantne"
+        ],
+        [
+          "Võid alahinnata, kui palju teised teavad",
+          "Usk oma numbritesse võib varjata pimedaid laike"
+        ],
+        "Enne suurt panust palu ühel inimesel, keda usaldad, selle vastu vaielda."
+      ],
+      "ars": [
+        "Tehingumeister",
+        "Julged sammud, mille tagalas on andmed ja liitlased.",
+        "Sulle meeldivad ambitsioonikad valikud, aga kontrollid numbreid ja võtad teised kaasa. Oled parimas vormis, kui panused on suured ja meeskond on kaasas.",
+        [
+          "Muudad ideed ühisteks plaanideks",
+          "Hoiad tasakaalu julguse ja tõendite vahel"
+        ],
+        [
+          "Võid riskantsete ideede puhul otsida teiste heakskiitu",
+          "Grupi entusiasm võib riskiopa turvalisemaks teha"
+        ],
+        "Kui kõik nõustuvad sinu julge plaaniga, kontrolli numbreid veel korra."
+      ],
+      "aco": [
+        "Arhitekt",
+        "Hoolikad plaanid, mis toetuvad faktidele.",
+        "Uurid detailid läbi, väldid tarbetut riski ja toetud oma hinnangule. Sinu otsused on harva hiilgavad ja harva valed.",
+        [
+          "Teed kindlaid ja hästi põhjendatud valikuid",
+          "Sind on raske kiirustama panna või manipuleerida"
+        ],
+        [
+          "Analüüsides võid mõne võimaluse mööda lasta",
+          "Liigne ettevaatlikkus võib olla sama kallis kui risk"
+        ],
+        "Sea igale otsusele tähtaeg: täna piisavalt hea lahendus on sageli parem kui järgmise kuu täiuslik."
+      ],
+      "acs": [
+        "Kaitsja",
+        "Turvalised valikud, mis kaitsevad kõiki.",
+        "Vaatad faktid üle, eelistad turvalist valikut ja hoolid sellest, kuidas sinu valikud teisi mõjutavad. Inimesed usaldavad sulle olulised otsused.",
+        [
+          "Oled usaldusväärne ja mõtlik",
+          "Arvestad kõiki osapooli"
+        ],
+        [
+          "Võid muudatusi liiga kaua vältida",
+          "Teiste mured võivad sinu omaks saada"
+        ],
+        "Aeg-ajalt vali see variant, mille valiksid, kui keegi ei saaks sinu valikut näha."
+      ],
+      "iro": [
+        "Mängur",
+        "Usaldab sisehäält ja mängib võitmiseks.",
+        "Otsustad kiiresti, järgid oma instinkte ja naudid riskivõtmist. Kui su sisehääl osutub õigeks, jõuad kohale palju varem kui keegi teine.",
+        [
+          "Tegutsead kiiresti, kui teised kõhklevad",
+          "Sa ei karda ebakindlust"
+        ],
+        [
+          "Sisehääl võib ilma hoiatuseta valeks osutuda",
+          "Suured riskid ilma kontrollita võivad kalliks maksma minna"
+        ],
+        "Kui otsust ei saa tagasi võtta, oota üks öö ja kontrolli kõigepealt üht olulist fakti."
+      ],
+      "irs": [
+        "Seikleja",
+        "Järgib sädent ja kaasab inimesi kaasa.",
+        "Sa armastad uusi kogemusi, usaldad oma tundeid ja jagad oma valikuid teistega. Sinu energia paneb inimesi soovima sinuga kaasa tulla.",
+        [
+          "Sa teed elu põnevaks kõigile sinu ümber",
+          "Sa kohaned kiiresti uute olukordadega"
+        ],
+        [
+          "Grupi entusiasm võib sind liiga kaugele viia",
+          "Sa võid vahele jätta olulised detailid"
+        ],
+        "Kui kogu grupp on vaimustuses, ole see, kes küsib: mis võiks valesti minna?"
+      ],
+      "ico": [
+        "Navigaator",
+        "Vaikne intuitsioon, kindel suund.",
+        "Sa usaldad oma sisemist tunnet selle kohta, mis on õige, ja eelistad ohutuid ja tuttavaid teid. Sa käid harva massiga kaasa ja võtad harva tarbetuid riske.",
+        [
+          "Sa tead, mida tahad",
+          "Sa jääad rahulikuks ja sõltumatuks"
+        ],
+        [
+          "Sa võid mugavustsoonis liiga kauaks jääda",
+          "Intuitsioon võib tuttava ekslikult parimaks pidada"
+        ],
+        "Proovi igal kuul ühte väikest uut asja: see treenib sinu intuitsiooni värske kogemusega."
+      ],
+      "ics": [
+        "Diplomaat",
+        "Tunneb olukorra hõngu ja hoiab kõik kaasas.",
+        "Sa tajud, mida inimesed tunnevad, eelistad harmooniat ja valid selliseid valikuid, mis tunduvad grupile ohutud. Kui sina otsustad, tunnevad inimesed, et neid kuulatakse.",
+        [
+          "Sa lood usaldust ja üksmeelt",
+          "Sa märkad, mida teised vajavad"
+        ],
+        [
+          "Sa võid oma vajadused viimasele jätta",
+          "Grupi valik ei ole alati parim"
+        ],
+        "Enne kui teistelt küsid, kirjuta kõigepealt üles oma vastus ja võrdle seejärel."
+      ]
+    },
+    "yourType": "Sinu otsustamisviis",
+    "profile": "Sinu profiil",
+    "strengthsH": "Sinu tugevused",
+    "watchH": "Pea silmas",
+    "numbers": "Sinu arvud",
+    "stBank": "Raha õhupallidest",
+    "stPop": "Lõhkatud õhupalle",
+    "stGamble": "Panused, kus valisid juhuse",
+    "stInfo": "Avatud faktid",
+    "stTime": "Keskmine aeg valiku kohta",
+    "sec_s": "sek",
+    "tipH": "Üks harjumus paremate otsuste jaoks",
+    "again": "Tee test uuesti",
+    "backAria": "Tagasi testide juurde",
+    "navLabel": "Testid",
+    "backTests": "Tagasi testide juurde"
+  },
+  "content": {
+    "life": [
+      {
+        "tag": "Puhkus",
+        "q": "Sa valid, kuhu puhkusele minna.",
+        "opts": [
+          {
+            "t": "Broneeri koht, mis tundus õige",
+            "d": "You saw it once and liked it",
+            "w": {
+              "A": -1
+            }
+          },
+          {
+            "t": "Compare five options first",
+            "d": "Prices, reviews, weather, flights",
+            "w": {
+              "A": 1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Career",
+        "q": "Two job offers are on your table.",
+        "opts": [
+          {
+            "t": "A stable company",
+            "d": "Good salary and a clear path",
+            "w": {
+              "R": -1
+            }
+          },
+          {
+            "t": "A young startup",
+            "d": "Lower salary, but shares that could be worth a lot",
+            "w": {
+              "R": 1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Big purchase",
+        "q": "You want to buy a car.",
+        "opts": [
+          {
+            "t": "Ask friends and family first",
+            "d": "Their opinion matters to you",
+            "w": {
+              "S": 1
+            }
+          },
+          {
+            "t": "Research and decide alone",
+            "d": "It is your money and your car",
+            "w": {
+              "S": -1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Gut or numbers",
+        "q": "The numbers point to option A. Your gut says B.",
+        "opts": [
+          {
+            "t": "Go with the numbers",
+            "d": "Feelings can mislead",
+            "w": {
+              "A": 1
+            }
+          },
+          {
+            "t": "Go with your gut",
+            "d": "Something feels off about A",
+            "w": {
+              "A": -1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "New restaurant",
+        "q": "At a restaurant you have never been to, you order…",
+        "opts": [
+          {
+            "t": "Something you have never tried",
+            "d": "Why else go somewhere new?",
+            "w": {
+              "R": 1
+            }
+          },
+          {
+            "t": "A dish you know you like",
+            "d": "No bad surprises",
+            "w": {
+              "R": -1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Team plan",
+        "q": "Your team prefers a different plan from yours.",
+        "opts": [
+          {
+            "t": "Go with the team",
+            "d": "Agreement matters more",
+            "w": {
+              "S": 1
+            }
+          },
+          {
+            "t": "Defend your plan",
+            "d": "You believe it is better",
+            "w": {
+              "S": -1
+            }
+          }
+        ]
+      }
+    ],
+    "life2": [
+      {
+        "tag": "A year abroad",
+        "q": "You are offered a year abroad. You must answer by tomorrow.",
+        "opts": [
+          {
+            "t": "Say yes",
+            "d": "You will figure it out",
+            "w": {
+              "R": 1
+            }
+          },
+          {
+            "t": "Say no",
+            "d": "Too much is unknown",
+            "w": {
+              "R": -1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "New city",
+        "q": "You are lost in a city you do not know.",
+        "opts": [
+          {
+            "t": "Ask a local",
+            "d": "People know best",
+            "w": {
+              "S": 1
+            }
+          },
+          {
+            "t": "Work it out with the map",
+            "d": "You like finding the way yourself",
+            "w": {
+              "S": -1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Suur otsus",
+        "q": "Enne tähtsat otsust sa tavaliselt…",
+        "opts": [
+          {
+            "t": "Kirjutan üles plussid ja miinused",
+            "d": "Paberil näeb asja selgemini",
+            "w": {
+              "A": 1
+            }
+          },
+          {
+            "t": "Magan asja üle",
+            "d": "Vastus tuleb iseenesest",
+            "w": {
+              "A": -1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Säästud",
+        "q": "Sul on säästud, mida sa ei vaja järgmise kümne aasta jooksul.",
+        "opts": [
+          {
+            "t": "Hoiaksin neid võimalikult turvaliselt",
+            "d": "Aeglaselt, aga kindlalt",
+            "w": {
+              "R": -1
+            }
+          },
+          {
+            "t": "Valiksin midagi, mis võib rohkem kasvada",
+            "d": "Tõusude ja langustega teel",
+            "w": {
+              "R": 1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Uus idee",
+        "q": "Sul on tööl ebatavaline idee.",
+        "opts": [
+          {
+            "t": "Katsetan seda kõigepealt vaikselt",
+            "d": "Näitan seda, kui see töötab",
+            "w": {
+              "S": -1
+            }
+          },
+          {
+            "t": "Jagan seda ja küsin tagasisidet",
+            "d": "Teised teevad selle paremaks",
+            "w": {
+              "S": 1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Kolimine",
+        "q": "Täna pead sa valima uue korteri.",
+        "opts": [
+          {
+            "t": "Valin selle, mis tundus kodune",
+            "d": "Esimene mulje loeb",
+            "w": {
+              "A": -1
+            }
+          },
+          {
+            "t": "Teen faktidest kiire tabeli",
+            "d": "Üür, sõiduaeg, suurus",
+            "w": {
+              "A": 1
+            }
+          }
+        ]
+      }
+    ],
+    "bets": [
+      {
+        "q": "Sa võitsid auhinna. Kumb sa valiksid?",
+        "sure": "$50 kohe",
+        "gamble": "50% võimalus saada $120",
+        "p": 0.5,
+        "winT": "Sa võitsid $120!",
+        "loseT": "Seekord ei vedanud: $0"
+      },
+      {
+        "q": "Teine auhind. Kumb sa valiksid?",
+        "sure": "$80 kohe",
+        "gamble": "50% võimalus saada $150",
+        "p": 0.5,
+        "winT": "Sa võitsid $150!",
+        "loseT": "Seekord ei vedanud: $0"
+      },
+      {
+        "q": "Sa pead maksma trahvi. Kumb sa valiksid?",
+        "sure": "Maksan $40",
+        "gamble": "50% võimalus maksta $100 või mitte midagi",
+        "p": 0.5,
+        "winT": "Vedas: sa ei maksa midagi!",
+        "loseT": "Ei vedanud: sa maksad $100"
+      },
+      {
+        "q": "Veel üks auhind. Kumb sa valiksid?",
+        "sure": "$30 kohe",
+        "gamble": "10% võimalus saada $400",
+        "p": 0.1,
+        "winT": "Peavõit: $400!",
+        "loseT": "Seekord ei vedanud: $0"
+      }
+    ],
+    "info": [
+      {
+        "q": "Vali üüritav korter",
+        "opts": [
+          "Korter A",
+          "Korter B",
+          "Korter C"
+        ],
+        "rows": [
+          [
+            "Üür",
+            "$1,450",
+            "$1,380",
+            "$1,520"
+          ],
+          [
+            "Suurus",
+            "560 m²",
+            "610 m²",
+            "520 m²"
+          ],
+          [
+            "Sõiduaeg",
+            "25 min",
+            "40 min",
+            "15 min"
+          ],
+          [
+            "Valgus",
+            "Hele",
+            "Keskmine",
+            "Väga hele"
+          ],
+          [
+            "Müra",
+            "Vaikne",
+            "Väga vaikne",
+            "Elav tänav"
+          ],
+          [
+            "Korrus",
+            "3., liftiga",
+            "1.",
+            "6., liftita"
+          ],
+          [
+            "Lemmikloomad",
+            "Lubatud",
+            "Ei",
+            "Lubatud"
+          ],
+          [
+            "Tagatisraha",
+            "1 kuu",
+            "2 kuud",
+            "1 kuu"
+          ]
+        ]
+      },
+      {
+        "q": "Palga üks kolmest kandidaadist",
+        "opts": [
+          "Alex",
+          "Jordan",
+          "Sam"
+        ],
+        "rows": [
+          [
+            "Kogemus",
+            "6 aastat",
+            "3 aastat",
+            "9 aastat"
+          ],
+          [
+            "Oskustest",
+            "82%",
+            "91%",
+            "74%"
+          ],
+          [
+            "Intervjuu",
+            "Rahulik, struktureeritud",
+            "Energiline",
+            "Väga enesekindel"
+          ],
+          [
+            "Soovitused",
+            "Tugevad",
+            "Head",
+            "Vastuolulised"
+          ],
+          [
+            "Palgasoov",
+            "$68k",
+            "$60k",
+            "$75k"
+          ],
+          [
+            "Saab alustada",
+            "1 kuu pärast",
+            "Kohe",
+            "2 kuu pärast"
+          ]
+        ]
+      }
+    ],
+    "crowd": [
+      {
+        "need": "Vajad rahulikku kohta, kus kaks tundi tööd teha.",
+        "opts": [
+          {
+            "t": "Café Luna",
+            "d": "Elav, muusikat, alati täis",
+            "badge": "Populaarseim",
+            "likes": 5,
+            "likesT": "Sinu sõbrad armastavad seda",
+            "social": true
+          },
+          {
+            "t": "Lugemissaal",
+            "d": "Vaikne, suured lauad, pistikupesad",
+            "social": false
+          }
+        ]
+      },
+      {
+        "need": "Sul on vaja kerget sülearvutit, sest oled igal nädalal teel.",
+        "opts": [
+          {
+            "t": "ProBook 16",
+            "d": "Võimas, kaalub 5,3 naela",
+            "badge": "Müüduim",
+            "likes": 4,
+            "likesT": "Kõigil tööl on see olemas",
+            "social": true
+          },
+          {
+            "t": "AirLite 13",
+            "d": "Kaalub 2,4 naela, pikk aku tööiga",
+            "social": false
+          }
+        ]
+      },
+      {
+        "need": "Armastad teadusulmet. Täna on sõpradega filmiõhtu.",
+        "opts": [
+          {
+            "t": "Vali komöödia",
+            "d": "Neli viiest sõbrast hääletas selle poolt",
+            "likes": 4,
+            "likesT": "Grupihääletus",
+            "social": true
+          },
+          {
+            "t": "Soovita oma teadusulme valikut",
+            "d": "See on just ilmunud ja saanud suurepäraseid arvustusi",
+            "social": false
+          }
+        ]
+      },
+      {
+        "need": "Sul on vaja uusi jooksujalatse. Poe test näitab, et vajad lisatuge.",
+        "opts": [
+          {
+            "t": "TrailFly X",
+            "d": "Kerge, kuid ilma lisatoeta",
+            "badge": "Sinu parima sõbra lemmik",
+            "likes": 3,
+            "likesT": "Kolm sõpra soovitab seda",
+            "social": true
+          },
+          {
+            "t": "StableRun 2",
+            "d": "Lisatugi, sobib sinu testi tulemusega",
+            "social": false
+          }
+        ]
+      }
+    ]
+  },
+  "minutes": 8,
+  "pops": [
+    3,
+    5,
+    7,
+    9,
+    11,
+    13
+  ]
+}

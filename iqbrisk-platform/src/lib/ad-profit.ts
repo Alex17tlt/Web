@@ -23,8 +23,20 @@ export async function loadAdProfit(input: {
   if (!window.ok) return { usdCents: null, spendUsdCents: null, reason: window.reason };
   const scopes = readMetaScopes(process.env);
   let spendUsdCents = 0;
+  let configuredCount = 0;
   for (const funnel of window.funnels) {
-    const report = await loadSharedMetaReport(scopes[funnel], { from: input.fromKey, to: input.toKey });
+    const scope = scopes[funnel];
+    if (scope.status === "not-configured") {
+      // If user specifically picked an unconfigured flow, say so.
+      if (window.funnels.length === 1) {
+        return { usdCents: null, spendUsdCents: null, reason: "Meta Ads is not configured for this funnel yet." };
+      }
+      continue;
+    }
+    if (scope.status === "invalid-scope") {
+      return { usdCents: null, spendUsdCents: null, reason: "Meta Ads scope is invalid for this funnel." };
+    }
+    const report = await loadSharedMetaReport(scope, { from: input.fromKey, to: input.toKey });
     if (report.status !== "ready") {
       return { usdCents: null, spendUsdCents: null, reason: "Meta ad spend is unavailable for this range." };
     }
@@ -33,6 +45,10 @@ export async function loadAdProfit(input: {
       return { usdCents: null, spendUsdCents: null, reason: `No USD rate for Meta spend in ${report.currency}.` };
     }
     spendUsdCents += cents;
+    configuredCount++;
+  }
+  if (configuredCount === 0) {
+    return { usdCents: null, spendUsdCents: null, reason: "Meta Ads is not configured yet." };
   }
   return {
     usdCents: profitUsdCents(input.revenueUsdCents, spendUsdCents),

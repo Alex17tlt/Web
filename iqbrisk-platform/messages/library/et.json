@@ -57,6 +57,10 @@
     "independentMind": {
       "name": "Sõltumatu meel",
       "description": "Viisteist õppetundi rühmasurve, autoriteedi ja rollide kohta. Vaata, kuidas sa käitud, ja saa seejärel oma sõltumatuse profiil."
+    },
+    "hiddenJustice": {
+      "name": "Õigluse varjatud psühholoogia",
+      "description": "Kümme õppetundi sellest, mis vaikselt juhib kohtunikke ja vandekohtunikke: nälg, numbrid, meeleolud, näod ja lood. Seejärel vaata omaenda kaarti."
     }
   },
   "tests": {
@@ -95,6 +99,14 @@
     "emotionalIntelligence": {
       "name": "Emotsionaalse intelligentsuse test",
       "description": "Viis väljakutset vilkuvate nägude, pärite ja viisakate naeratuste, sõnumite tooni ja igapäevaste olukordade kohta."
+    },
+    "decisionStyle": {
+      "name": "Otsustusstiili test",
+      "description": "Igapäevased dilemmad, õhupallid, kihlveod ja valikud, kus teistel on oma arvamus. Profiil sellest, kuidas sa otsustad."
+    },
+    "planningStrategy": {
+      "name": "Planeerimis- ja strateegiatest",
+      "description": "Tornid, värvilised pallid, kohaletoimetamise marsruudid ja veekannud. Vaata, kas plaanid kõigepealt või õpid tegemise käigus."
     }
   },
   "legal": {

@@ -1,0 +1,163 @@
+{
+  "ui": {
+    "tag": "Plānošana un stratēģija · 10 minūtes",
+    "title": "Cik tālu uz priekšu <em>tu domā</em>?",
+    "desc": "Torņi, ko pārbūvēt, krāsainas bumbas, ko pārkārtot, piegādes maršruti, ko plānot, un ūdens, ko izmērīt. Katram uzdevumam ir labākais risinājums. Uzzini, cik tuvu tam nonāc, un vai vispirms plāno vai mācies darot.",
+    "parts": "daļas",
+    "minutes": "minūtes",
+    "puzzles": "uzdevumi",
+    "start": "Sākt testu",
+    "go": "Sākt",
+    "partOf": "{n}. daļa no {t}",
+    "skip": "Izlaist šo uzdevumu",
+    "rules": [
+      "Velc gabaliņus ar pirkstu vai spied, lai paņemtu, un vēlreiz spied, lai novietotu.",
+      "Nesteidzies pirms pirmā gājiena: plānošanas laiks ir daļa no tava rezultāta.",
+      "Katrs uzdevums parāda mazāko iespējamo gājienu skaitu.",
+      "Ja pamet lietotni, viss apstājas."
+    ],
+    "disclaimer": "Tavi rezultāti ir treniņa rādītājs, kas iedvesmots no klasiskajiem plānošanas uzdevumiem, ko izmanto kognitīvajos pētījumos, piemēram, Hanojas tornis un Londonas tornis. Tas nav klīnisks vai standartizēts novērtējums.",
+    "sec": {
+      "tower": {
+        "name": "Torņi",
+        "title": "Pārcel torni",
+        "instr": "Pārcel visu torni uz labējo stabiņu. Katru reizi pārcel vienu disku un nekad neliec lielāku disku uz mazāka."
+      },
+      "london": {
+        "name": "Krāsainās bumbas",
+        "title": "Saskaņo ar attēlu",
+        "instr": "Pārkārto bumbas tā, lai tās atbilstu mazajam attēlam. Uz stabiņiem iet 3, 2 un 1 bumba. Mēģini iztikt ar pēc iespējas mazāk gājienu."
+      },
+      "route": {
+        "name": "Piegādes maršruti",
+        "title": "Ieplāno īsāko maršrutu",
+        "instr": "Tavs furgons startē depo, apmeklē visas pieturas un atgriežas. Spied pieturas sev vēlamajā secībā. Jo īsāks, jo labāk."
+      },
+      "jugs": {
+        "name": "Ūdens krūzes",
+        "title": "Nomērī precīzi",
+        "instr": "Tev ir divas krūzes un neierobežots ūdens. Pildi, iztukšo un pārleji ūdeni starp tām, līdz vienā krūzē ir tieši vajadzīgais daudzums."
+      }
+    },
+    "moves": "Gājieni",
+    "best": "Labākais iespējamais",
+    "towerQ": "Pārcel visus {n} diskus uz labējo stabiņu",
+    "towerHint": "Velc vai spied augšējo disku, tad stabiņu",
+    "towerIllegal": "Lielāku disku nevar novietot uz mazāka",
+    "londonQ": "Sarīko tā, kā attēlā",
+    "londonSub": "Iespējams {n} gājienos",
+    "goal": "Mērķis",
+    "londonHint": "Velc vai spied augšējo bumbu, tad stabiņu",
+    "londonFull": "Šis stabiņš ir pilns",
+    "routeQ": "Apmeklē visas {n} pieturas un atgriezies",
+    "distance": "Attālums",
+    "km": "jūdz.",
+    "stops": "Pieturas",
+    "undo": "Atsaukt",
+    "send": "Sūtīt furgonu",
+    "routeBest": "Īsākais iespējamais maršruts!",
+    "routeOver": "{p}% garāks par labāko maršrutu",
+    "jugsQ": "Iegūsti tieši {g} {u} vienā krūzē",
+    "litre": "L",
+    "fill": "Pilt",
+    "empty": "Iztukšot",
+    "perfect": "Ideāli: pēc iespējas mazāk gājienu!",
+    "solvedIn": "Atrisināts {n} gājienos",
+    "levels": [
+      [
+        88,
+        "Izcils"
+      ],
+      [
+        72,
+        "Augsts"
+      ],
+      [
+        55,
+        "Labs"
+      ],
+      [
+        38,
+        "Attīstās"
+      ],
+      [
+        0,
+        "Iezīmējas"
+      ]
+    ],
+    "types": {
+      "master": [
+        "Lielmeistars",
+        "Tu redzi vairākus gājienus uz priekšu un gandrīz vienmēr atrodi īsāko ceļu. Plānošana ir viena no tavām izteiktajām stiprajām pusēm."
+      ],
+      "strategist": [
+        "Stratēģs",
+        "Tu velti laiku domāšanai pirms rīcības, un tas atmaksājas: tavi risinājumi ir gandrīz optimāli."
+      ],
+      "quick": [
+        "Ātrais plānotājs",
+        "Tu plāno ātri un tomēr atrodi efektīvus risinājumus. Tu veido plānu, jau veicot gājienus."
+      ],
+      "careful": [
+        "Rūpīgais būvētājs",
+        "Tu padomā pirms rīcības, taču dažiem plāniem pa ceļam vajadzīgi papildu gājieni. Visvairāk tev palīdzēs lielu mērķu sadalīšana apakšmērķos."
+      ],
+      "explorer": [
+        "Izpētnieks",
+        "Tu meties darbā un mācies, darot. Mērķi sasniedz, bet bieži ar papildu gājieniem. Īsa pauze pirms pirmā gājiena var būtiski mainīt rezultātu."
+      ],
+      "low": [
+        "Improvizators",
+        "Tu dod priekšroku darbībai un pielāgojies ceļa gaitā. Ja plānosi vienu vai divus soļus tālāk uz priekšu, tavi risinājumi kļūs daudz īsāki."
+      ]
+    },
+    "yourType": "Tavs plānošanas tips",
+    "profile": "Tavs profils",
+    "domains": {
+      "tower": "Plānošana soli pa solim",
+      "london": "Plānošana uz mērķi",
+      "route": "Maršruta optimizācija",
+      "jugs": "Problēmu risināšana"
+    },
+    "styleH": "Tavs plānošanas stils",
+    "styleFast": "Rīkojas ātri",
+    "styleSlow": "Vispirms plāno",
+    "styleQuick": "Parasti tu ātri veic pirmo gājienu un plāno jau ceļā. Vienkāršiem uzdevumiem tas ir efektīvi, bet lielākas problēmas atalgo, ja sākumā rūpīgāk ielūkojies situācijā.",
+    "styleDelib": "Parasti tu padomā pirms pirmā gājiena. Šis ieradums visvairāk atmaksājas sarežģītās, vairāku soļu problēmās.",
+    "numbers": "Tavi rādītāji",
+    "stPlan": "Vidējais laiks pirms pirmā gājiena",
+    "sec_s": "sek",
+    "stExtra": "Papildu gājieni kopā",
+    "stRoute": "Maršruti salīdzinājumā ar labāko",
+    "optimal": "Optimāls",
+    "stIllegal": "Gājieni pret noteikumiem",
+    "blind": "Kā plānot vēl labāk",
+    "tips": {
+      "tower": "sadali lielu mērķi apakšmērķos: lai pārvietotu torni no četriem gredzeniem, vispirms aizvāc no ceļa trīs gredzenu torni, kas atrodas virs tā.",
+      "london": "sāc no mērķa: padomā, kura bumba jānovieto pēdējā, un turi tās vietu brīvu.",
+      "route": "apskati visu karti pirms pirmā pieskāriena: tuvumā esošās pieturas apmeklē vienā reizē un izvairies šķērsot savu ceļu.",
+      "jugs": "work backwards: ask which state comes one step before the goal, then how to reach that state."
+    },
+    "again": "Take the test again",
+    "backAria": "Back to tests",
+    "navLabel": "Tests",
+    "backTests": "Back to tests"
+  },
+  "minutes": 10,
+  "jugs": [
+    {
+      "cap": [
+        3,
+        5
+      ],
+      "goal": 4
+    },
+    {
+      "cap": [
+        4,
+        7
+      ],
+      "goal": 5
+    }
+  ]
+}

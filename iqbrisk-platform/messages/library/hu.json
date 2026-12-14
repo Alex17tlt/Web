@@ -57,6 +57,10 @@
     "independentMind": {
       "name": "Független elme",
       "description": "Tizenöt lecke a csoportnyomásról, tekintélyről és szerepekről. Nézd meg, hogyan cselekszel, majd kapd meg a függetlenségi profilodat."
+    },
+    "hiddenJustice": {
+      "name": "Az igazságszolgáltatás rejtett pszichológiája",
+      "description": "Tíz lecke arról, mi vezérel észrevétlenül a bírókat és az esküdteket: az éhség, a számok, a hangulatok, az arcok és a történetek. Aztán megnézheted a saját térképedet."
     }
   },
   "tests": {
@@ -95,6 +99,14 @@
     "emotionalIntelligence": {
       "name": "Érzelmi intelligenciateszt",
       "description": "Öt kihívás múló arckifejezésekről, valódi és udvarias mosolyokról, üzenetek hangneméről és mindennapi helyzetekről."
+    },
+    "decisionStyle": {
+      "name": "Döntési stílus teszt",
+      "description": "Mindennapi dilemmák, lufik, fogadások és választások, amelyekbe mások is beleszólnak. Egy profil arról, hogyan döntesz."
+    },
+    "planningStrategy": {
+      "name": "Tervezési és stratégiai teszt",
+      "description": "Tornyok, színes labdák, kézbesítési útvonalak és vizeskancsók. Nézd meg, előbb tervezel-e, vagy cselekedve tanulsz."
     }
   },
   "legal": {

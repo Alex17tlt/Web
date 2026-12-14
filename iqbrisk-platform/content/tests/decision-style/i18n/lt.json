@@ -1,0 +1,678 @@
+{
+  "ui": {
+    "tag": "Sprendimų stilius · 8 minutės",
+    "title": "Koks tu <em>sprendimų priėmėjas</em>?",
+    "desc": "Kasdienės dilemos, balionas, kurį gali pūsti dėl pinigų, statymai, paslėpta informacija ir pasirinkimai, kuriuose visi kiti turi nuomonę. Teisingų atsakymų nėra – tik tavo stilius.",
+    "parts": "dalys",
+    "minutes": "minutės",
+    "typesN": "tipai",
+    "start": "Pradėti testą",
+    "go": "Pradėti",
+    "partOf": "{n} dalis iš {t}",
+    "or": "arba",
+    "rules": [
+      "Teisingų arba neteisingų atsakymų nėra.",
+      "Rinkis tai, ką iš tikrųjų darytum, o ne tai, kas skamba geriausiai.",
+      "Tai, kaip greitai sprendži, taip pat yra tavo profilio dalis.",
+      "Palikus programėlę, viskas pristabdoma."
+    ],
+    "disclaimer": "Tavo profilis remiasi tyrimais apie sprendimų stilius, rizikavimą ir socialinę įtaką, įskaitant tokias užduotis kaip Balloon Analogue Risk Task. Šio testo pinigai nėra tikri. Tai nėra klinikinis ar standartizuotas vertinimas.",
+    "sec": {
+      "life": {
+        "name": "Kasdieniai pasirinkimai",
+        "title": "Ką darytum?",
+        "instr": "Šešios realaus gyvenimo situacijos, po du variantus kiekvienoje. Rinkis pirmąjį sąžiningą atsakymą."
+      },
+      "risk": {
+        "name": "Rizikos žaidimai",
+        "title": "Pūsk arba paimk",
+        "instr": "Kiekvienas pūtimas prideda $1 prie baliono, bet jis gali sprogti bet kuriuo momentu, ir tada prarasi tuos pinigus. Paimk pinigus, kada tik nori. Po to – keli greiti statymai."
+      },
+      "info": {
+        "name": "Paslėpta informacija",
+        "title": "Kiek tau reikia žinoti?",
+        "instr": "Faktai paslėpti už kortelių. Atverk tiek, kiek nori, o tada apsispręsk. Gali atverti visus arba nė vieno – sprendimas tavo."
+      },
+      "crowd": {
+        "name": "Kiti žmonės",
+        "title": "Tavo pasirinkimas ar jų?",
+        "instr": "Keturi pasirinkimai, kuriuose nuomonę turi draugai, įvertinimai ar grupė. Rinkis tai, ką iš tikrųjų pasirinktum."
+      },
+      "life2": {
+        "name": "Daugiau pasirinkimų",
+        "title": "Dar kelios situacijos",
+        "instr": "Dar šešios kasdienio gyvenimo situacijos. Pasitikėk pirmuoju atsakymu."
+      }
+    },
+    "balQ": "Balionas {n} iš {t}",
+    "thisBal": "Šiame balione",
+    "bank": "Tavo sąskaita",
+    "pump": "Pūsti +$1",
+    "collect": "Paimti",
+    "betK": "Greitas statymas",
+    "sure": "Garantuota",
+    "sureD": "Be rizikos",
+    "flip": "Šansas",
+    "flipD": "Gali būti ir geriau, ir blogiau",
+    "infoHint": "Paliesk korteles, kad pamatytum faktus, tada rinkis.",
+    "opened": "Atverta faktų: {n} iš {t}",
+    "needK": "Tik būtina",
+    "balanced": "Subalansuota",
+    "axes": {
+      "A": [
+        "Intuityvi",
+        "Analizė"
+      ],
+      "R": [
+        "Atsargumas",
+        "Rizika"
+      ],
+      "S": [
+        "Savo nuomonė",
+        "Kiti"
+      ],
+      "P": [
+        "Apdairiai",
+        "Greitai"
+      ]
+    },
+    "types": {
+      "aro": [
+        "Strategas",
+        "Apskaičiuota rizika, sprendimas tavo.",
+        "Tu surenki faktus, pasveri galimybes ir tada drąsiai veiki, net kai kiti lauktų. Savo analize pasitiki labiau nei minia.",
+        [
+          "Pastebi galimybes, kurias kiti praleidžia",
+          "Išlieki ramus, kai sprendimas rizikingas"
+        ],
+        [
+          "Gali per mažai įvertinti tai, ką žino kiti",
+          "Pasitikėjimas savo skaičiais gali slėpti akląsias zonas"
+        ],
+        "Prieš didelį statymą paprašyk vieno žmogaus, kuriuo pasitiki, ginčyti prieš tai."
+      ],
+      "ars": [
+        "Sandorių meistras",
+        "Drąsūs žingsniai, paremti duomenimis ir sąjungininkais.",
+        "Mėgsti ambicingus pasirinkimus, bet patikrini skaičius ir pasiimi žmones su savimi. Geriausiai sekasi, kai statymai dideli ir komanda įsitraukusi.",
+        [
+          "Paversti idėjas bendrais planais",
+          "Subalansuoti drąsą su įrodymais"
+        ],
+        [
+          "Gali ieškoti patvirtinimo rizikingoms idėjoms",
+          "Grupės susijaudinimas gali padaryti lošimą saugesniu"
+        ],
+        "Kai visi pritaria tavo drąsiam planui, dar kartą patikrink skaičius."
+      ],
+      "aco": [
+        "Architektas",
+        "Atidūs planai, paremti faktais.",
+        "Studi detalės, vengi nereikalingos rizikos ir pasitiki savo nuomone. Tavo sprendimai retai būna įspūdingi ir retai klaidingi.",
+        [
+          "Priimi pagrįstus ir apgalvotus sprendimus",
+          "Sunku skubinti ar manipuliuoti"
+        ],
+        [
+          "Gali praleisti galimybes, kol analizuoji",
+          "Per didelis atsargumas gali kainuoti tiek pat, kiek rizika"
+        ],
+        "Nustatyk terminą kiekvienam sprendimui: pakankamai geras šiandien dažnai geriau nei tobulas kitą mėnesį."
+      ],
+      "acs": [
+        "Sargybinis",
+        "Saugūs pasirinkimai, kurie apsaugo visus.",
+        "Žiūri į faktus, teiki pirmenybę saugiam variantui ir rūpinasi, kaip tavo sprendimai veikia kitus. Žmonės tave pasitiki svarbiais sprendimais.",
+        [
+          "Esi patikimas ir apgalvotas",
+          "Svarstai visus susijusius"
+        ],
+        [
+          "Gali per ilgai vengti pokyčių",
+          "Kitų žmonių rūpesčiai gali tapti tavo"
+        ],
+        "Kartą pasirink tą variantą, kurį rinktum, jei niekas nematytų tavo sprendimo."
+      ],
+      "iro": [
+        "Lošėjas",
+        "Pasitiki intuicija ir žaidžia laimėti.",
+        "Sprendi greitai, seki savo instinktais ir mėgaujasi rizika. Kai tavo intuicija teisinga, pasieki tikslą daug anksčiau nei kiti.",
+        [
+          "Veiki greitai, kai kiti dvejoja",
+          "Nebijai neapibrėžtumo"
+        ],
+        [
+          "Intuicija gali apsigauti be įspėjimo",
+          "Didelė rizika be patikrinimų gali brangiai kainuoti"
+        ],
+        "Jei sprendimo negalima atšaukti, palauk naktį ir pirmiausia patikrink vieną svarbų faktą."
+      ],
+      "irs": [
+        "Nuotykių ieškotojas",
+        "Sekia įkvėpimo kibirkštimi ir įtraukia kitus.",
+        "Mėgsti naujus potyrius, pasitiki savo jausmais ir savo pasirinkimais dalijiesi su kitais. Tavo energija skatina žmones prisijungti prie tavęs.",
+        [
+          "Aplinkiniams darai gyvenimą įdomesniu",
+          "Greitai prisitaikai prie naujų situacijų"
+        ],
+        [
+          "Grupės entuziazmas gali tave nunešti per toli",
+          "Gali praleisti pro akis svarbias detales"
+        ],
+        "Kai visa grupė susižavėjusi, būk tas, kuris paklausia: kas gali nueiti ne taip?"
+      ],
+      "ico": [
+        "Navigatorius",
+        "Rami intuicija, tvirtas kursas.",
+        "Pasitiki vidiniu jausmu, kas yra teisinga, ir renkiesi saugius, pažįstamus kelius. Retai seki paskui minią ir retai imiesi nereikalingos rizikos.",
+        [
+          "Žinai, ko nori",
+          "Išlieki ramus ir nepriklausomas"
+        ],
+        [
+          "Gali per ilgai užsibūti savo komforto zonoje",
+          "Intuicija gali pažįstamą supainioti su geriausiu"
+        ],
+        "Kiekvieną mėnesį išbandyk po vieną nedidelį naują dalyką — tai lavina tavo intuiciją šviežia patirtimi."
+      ],
+      "ics": [
+        "Diplomatas",
+        "Jaučia aplinkinių nuotaiką ir visus laiko drauge.",
+        "Junti, ką jaučia žmonės, vertini harmoniją ir renkiesi variantus, kurie grupei atrodo saugūs. Kai apsisprendi, žmonės jaučiasi išgirsti.",
+        [
+          "Kuri pasitikėjimą ir sutarimą",
+          "Pastebi, ko reikia kitiems"
+        ],
+        [
+          "Gali savo poreikius nustumti į paskutinę vietą",
+          "Grupės pasirinkimas ne visada pats geriausias"
+        ],
+        "Prieš klausdamas kitų, pirmiausia užsirašyk savo atsakymą, o tada palygink."
+      ]
+    },
+    "yourType": "Tavo sprendimų tipas",
+    "profile": "Tavo profilis",
+    "strengthsH": "Tavo stiprybės",
+    "watchH": "Į ką atkreipti dėmesį",
+    "numbers": "Tavo skaičiai",
+    "stBank": "Pinigai iš balionų",
+    "stPop": "Praplauti balionai",
+    "stGamble": "Statymai, kai rinkaisi šansą",
+    "stInfo": "Faktai, kuriuos atvėrei",
+    "stTime": "Vidutinis laikas vienam pasirinkimui",
+    "sec_s": "sek.",
+    "tipH": "Vienas įprotis geresniems sprendimams",
+    "again": "Atlik testą dar kartą",
+    "backAria": "Atgal į testus",
+    "navLabel": "Testai",
+    "backTests": "Atgal į testus"
+  },
+  "content": {
+    "life": [
+      {
+        "tag": "Atostogos",
+        "q": "Tu renkiesi, kur vyksi atostogauti.",
+        "opts": [
+          {
+            "t": "Užsisakyk vietą, kuri atrodė teisinga.",
+            "d": "Matei vieną kartą ir tau patiko",
+            "w": {
+              "A": -1
+            }
+          },
+          {
+            "t": "Pirmiausia palygink penkis variantus",
+            "d": "Kainos, atsiliepimai, oras, skrydžiai",
+            "w": {
+              "A": 1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Karjera",
+        "q": "Ant tavo stalo – du darbo pasiūlymai.",
+        "opts": [
+          {
+            "t": "Stabili įmonė",
+            "d": "Geras atlyginimas ir aiški kryptis",
+            "w": {
+              "R": -1
+            }
+          },
+          {
+            "t": "Jauna startuolė",
+            "d": "Mažesnis atlyginimas, bet akcijos, kurios gali būti vertos nemažai",
+            "w": {
+              "R": 1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Didelis pirkinys",
+        "q": "Nori nusipirkti automobilį.",
+        "opts": [
+          {
+            "t": "Pirmiausia paklausk draugų ir šeimos",
+            "d": "Jų nuomonė tau svarbi",
+            "w": {
+              "S": 1
+            }
+          },
+          {
+            "t": "Išsiaiškink ir apsispręsk savarankiškai",
+            "d": "Tai tavo pinigai ir tavo automobilis",
+            "w": {
+              "S": -1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Intuicija ar skaičiai",
+        "q": "Skaičiai rodo A variantą. Tavo intuicija sako B.",
+        "opts": [
+          {
+            "t": "Pasikliauk skaičiais",
+            "d": "Jausmai gali klaidinti",
+            "w": {
+              "A": 1
+            }
+          },
+          {
+            "t": "Pasikliauk intuicija",
+            "d": "A variante kažkas ne taip",
+            "w": {
+              "A": -1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Naujas restoranas",
+        "q": "Restorane, kuriame niekada nebuvai, užsisakai…",
+        "opts": [
+          {
+            "t": "Ką nors, ko niekada neregiejai",
+            "d": "Kam dar važiuoti į naują vietą?",
+            "w": {
+              "R": 1
+            }
+          },
+          {
+            "t": "Patiekalą, kurį tikrai mėgsti",
+            "d": "Be nemalonių staigmenų",
+            "w": {
+              "R": -1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Komandos planas",
+        "q": "Tavo komanda renkasi kitokį planą nei tavo.",
+        "opts": [
+          {
+            "t": "Pasikliauk komanda",
+            "d": "Sutarti svarbiau",
+            "w": {
+              "S": 1
+            }
+          },
+          {
+            "t": "Gink savo planą",
+            "d": "Tiki, kad tavo planas geresnis",
+            "w": {
+              "S": -1
+            }
+          }
+        ]
+      }
+    ],
+    "life2": [
+      {
+        "tag": "Metai užsienyje",
+        "q": "Siūlo praleisti metus užsienyje. Atsakyti turi iki rytojaus.",
+        "opts": [
+          {
+            "t": "Pasakyk „taip“",
+            "d": "Kažkaip susitvarkysi",
+            "w": {
+              "R": 1
+            }
+          },
+          {
+            "t": "Pasakyk „ne“",
+            "d": "Per daug nežinomybės",
+            "w": {
+              "R": -1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Naujas miestas",
+        "q": "Pasiklydai mieste, kurio nepažįsti.",
+        "opts": [
+          {
+            "t": "Paklausk vietinio",
+            "d": "Vietiniai žino geriausiai",
+            "w": {
+              "S": 1
+            }
+          },
+          {
+            "t": "Orientuokis pagal žemėlapį",
+            "d": "Mėgsti susirasti kelią savarankiškai",
+            "w": {
+              "S": -1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Didelis sprendimas",
+        "q": "Prieš svarbų sprendimą paprastai…",
+        "opts": [
+          {
+            "t": "Užsirašau privalumus ir trūkumus",
+            "d": "Matyti popieriuje padeda",
+            "w": {
+              "A": 1
+            }
+          },
+          {
+            "t": "Palaukiu iki rytojaus",
+            "d": "Atsakymas atsiranda savaime",
+            "w": {
+              "A": -1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Santaupos",
+        "q": "Turi santaupų, kurių dešimt metų nenaudosi.",
+        "opts": [
+          {
+            "t": "Laikyčiau jas kuo saugiau",
+            "d": "Lėtai, bet stabiliai",
+            "w": {
+              "R": -1
+            }
+          },
+          {
+            "t": "Rinkčiausi tai, kas gali augti labiau",
+            "d": "Su pakilimais ir nuosmukiais pakeliui",
+            "w": {
+              "R": 1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Nauja idėja",
+        "q": "Darbe turi neįprastą idėją.",
+        "opts": [
+          {
+            "t": "Pirmiausia tyliai išbandysiu",
+            "d": "Parodysiu, kai veiks",
+            "w": {
+              "S": -1
+            }
+          },
+          {
+            "t": "Pasidalinsiu ir paprašysiu atsiliepimų",
+            "d": "Kiti padarys ją geresnę",
+            "w": {
+              "S": 1
+            }
+          }
+        ]
+      },
+      {
+        "tag": "Kraustymasis",
+        "q": "Šiandien turi išsirinkti naują butą.",
+        "opts": [
+          {
+            "t": "Išsirinksiu tą, kuris jautėsi kaip namai",
+            "d": "Pirmasis įspūdis svarbus",
+            "w": {
+              "A": -1
+            }
+          },
+          {
+            "t": "Sudarysiu greitą faktų lentelę",
+            "d": "Nuoma, kelias į darbą, dydis",
+            "w": {
+              "A": 1
+            }
+          }
+        ]
+      }
+    ],
+    "bets": [
+      {
+        "q": "Laimėjai prizą. Ką pasirinksi?",
+        "sure": "$50 dabar",
+        "gamble": "50% tikimybė gauti $120",
+        "p": 0.5,
+        "winT": "Laimėjai $120!",
+        "loseT": "Šįkart nepasisekė: $0"
+      },
+      {
+        "q": "Antras prizas. Ką pasirinksi?",
+        "sure": "$80 dabar",
+        "gamble": "50% tikimybė gauti $150",
+        "p": 0.5,
+        "winT": "Laimėjai $150!",
+        "loseT": "Šįkart nepasisekė: $0"
+      },
+      {
+        "q": "Turi sumokėti baudą. Ką pasirinksi?",
+        "sure": "Sumokėti $40",
+        "gamble": "50% tikimybė sumokėti $100 arba nieko",
+        "p": 0.5,
+        "winT": "Pasisekė: nemoki nieko!",
+        "loseT": "Nepasisekė: moki $100"
+      },
+      {
+        "q": "Dar vienas prizas. Ką pasirinksi?",
+        "sure": "$30 dabar",
+        "gamble": "10% tikimybė gauti $400",
+        "p": 0.1,
+        "winT": "Džekpotas: $400!",
+        "loseT": "Šįkart nepasisekė: $0"
+      }
+    ],
+    "info": [
+      {
+        "q": "Išsirink butą nuomai",
+        "opts": [
+          "Butas A",
+          "Butas B",
+          "Butas C"
+        ],
+        "rows": [
+          [
+            "Nuoma",
+            "$1,450",
+            "$1,380",
+            "$1,520"
+          ],
+          [
+            "Dydis",
+            "560 kv. pėdų",
+            "610 kv. pėdų",
+            "520 kv. pėdų"
+          ],
+          [
+            "Kelias į darbą",
+            "25 min",
+            "40 min",
+            "15 min"
+          ],
+          [
+            "Šviesa",
+            "Šviesus",
+            "Vidutinis",
+            "Labai šviesus"
+          ],
+          [
+            "Triukšmas",
+            "Ramus",
+            "Labai ramus",
+            "Judri gatvė"
+          ],
+          [
+            "Aukštas",
+            "3 aukštas, liftas",
+            "1 aukštas",
+            "6 aukštas, be lifto"
+          ],
+          [
+            "Gyvūnai",
+            "Leidžiama",
+            "Ne",
+            "Leidžiama"
+          ],
+          [
+            "Užstatas",
+            "1 mėnesio",
+            "2 mėnesių",
+            "1 mėnesio"
+          ]
+        ]
+      },
+      {
+        "q": "Įdarbink vieną iš trijų kandidatų",
+        "opts": [
+          "Alex",
+          "Jordan",
+          "Sam"
+        ],
+        "rows": [
+          [
+            "Patirtis",
+            "6 metų",
+            "3 metų",
+            "9 metų"
+          ],
+          [
+            "Įgūdžių testas",
+            "82%",
+            "91%",
+            "74%"
+          ],
+          [
+            "Interviu",
+            "Ramus, sistemingas",
+            "Energingas",
+            "Labai užtikrintas"
+          ],
+          [
+            "Rekomendacijos",
+            "Stiprios",
+            "Geros",
+            "Išmaišytos"
+          ],
+          [
+            "Pageidaujamas atlyginimas",
+            "$68k",
+            "$60k",
+            "$75k"
+          ],
+          [
+            "Gali pradėti",
+            "Po 1 mėnesio",
+            "Iš karto",
+            "Po 2 mėnesių"
+          ]
+        ]
+      }
+    ],
+    "crowd": [
+      {
+        "need": "Tau reikia ramios vietos, kurioje galėtum dirbti dvi valandas.",
+        "opts": [
+          {
+            "t": "Café Luna",
+            "d": "Gyvybinga, muzika, visada pilna",
+            "badge": "Populiariausia",
+            "likes": 5,
+            "likesT": "Tavo draugai ją mėgsta",
+            "social": true
+          },
+          {
+            "t": "Skaitykla",
+            "d": "Rami, dideli stalai, lizdai",
+            "social": false
+          }
+        ]
+      },
+      {
+        "need": "Tau reikia lengvo nešiojamojo kompiuterio, nes keliauji kiekvieną savaitę.",
+        "opts": [
+          {
+            "t": "ProBook 16",
+            "d": "Galingas, sveria 5,3 svaro",
+            "badge": "Bestseleris",
+            "likes": 4,
+            "likesT": "Visi darbe jį turi",
+            "social": true
+          },
+          {
+            "t": "AirLite 13",
+            "d": "Sveria 2,4 svaro, ilgas baterijos veikimo laikas",
+            "social": false
+          }
+        ]
+      },
+      {
+        "need": "Mėgsti mokslinę fantastiką. Šiandien – filmų vakaras su draugais.",
+        "opts": [
+          {
+            "t": "Rinkis komediją",
+            "d": "Keturi iš penkių draugų balsavo už ją",
+            "likes": 4,
+            "likesT": "Grupės balsavimas",
+            "social": true
+          },
+          {
+            "t": "Pasiūlyk savo mokslinės fantastikos filmą",
+            "d": "Ką tik pasirodė ir turi puikių atsiliepimų",
+            "social": false
+          }
+        ]
+      },
+      {
+        "need": "Tau reikia naujų bėgimo batelių. Parduotuvės testas rodo, kad tau reikia papildomos atramos.",
+        "opts": [
+          {
+            "t": "TrailFly X",
+            "d": "Lengvi, bet be papildomos atramos",
+            "badge": "Tavo geriausio draugo favoritas",
+            "likes": 3,
+            "likesT": "Trys draugai juos rekomenduoja",
+            "social": true
+          },
+          {
+            "t": "StableRun 2",
+            "d": "Papildoma atrama, atitinka tavo testą",
+            "social": false
+          }
+        ]
+      }
+    ]
+  },
+  "minutes": 8,
+  "pops": [
+    3,
+    5,
+    7,
+    9,
+    11,
+    13
+  ]
+}

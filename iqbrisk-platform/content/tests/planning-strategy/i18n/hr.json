@@ -1,0 +1,163 @@
+{
+  "ui": {
+    "tag": "Planiranje i strategija · 10 minuta",
+    "title": "Koliko daleko unaprijed <em>razmišljaš</em>?",
+    "desc": "Kule za ponovno sastavljanje, obojane kuglice za preslagivanje, dostavne rute za planiranje i voda za mjerenje. Svaka zagonetka ima najbolje rješenje. Otkrij koliko mu blizu dolaziš i planiraš li prvo ili učiš radeći.",
+    "parts": "dijelovi",
+    "minutes": "minuta",
+    "puzzles": "zagonetke",
+    "start": "Počni test",
+    "go": "Počni",
+    "partOf": "Dio {n} od {t}",
+    "skip": "Preskoči ovu zagonetku",
+    "rules": [
+      "Povuci dijelove prstom ili dodirni da ih podigneš, pa dodirni da ih spustiš.",
+      "Ne žuri s prvim potezom: vrijeme planiranja dio je tvog rezultata.",
+      "Svaka zagonetka prikazuje najmanji mogući broj poteza.",
+      "Ako izađeš iz aplikacije, sve se pauzira."
+    ],
+    "disclaimer": "Tvoji rezultati mjera su za treniranje inspirirana klasičnim zadacima planiranja iz kognitivnih istraživanja, poput Hanojske kule i Londonske kule. Ovo nije klinička ni standardizirana procjena.",
+    "sec": {
+      "tower": {
+        "name": "Kule",
+        "title": "Preseli kulu",
+        "instr": "Premjesti cijelu kulu na desni štap. Micaj samo jedan disk odjednom i nikad ne stavi veći disk na manji."
+      },
+      "london": {
+        "name": "Obojane kuglice",
+        "title": "Uskladi sa slikom",
+        "instr": "Presloži kuglice da odgovaraju maloj slici. Štapovi drže 3, 2 i 1 kuglicu. Pokušaj koristiti najmanji broj poteza."
+      },
+      "route": {
+        "name": "Dostavne rute",
+        "title": "Isplaniraj najkraću rutu",
+        "instr": "Tvoj kombi kreće iz depoa, posjećuje svaku stanicu i vraća se. Dodirni stanice redoslijedom kojim želiš. Kraće je bolje."
+      },
+      "jugs": {
+        "name": "Vodeni krčazi",
+        "title": "Izmjeri točno",
+        "instr": "Imaš dva krčaga i neograničenu količinu vode. Puni, prazni i prelijevaj između njih dok jedan krčag ne sadrži točno traženu količinu."
+      }
+    },
+    "moves": "Potezi",
+    "best": "Najbolje moguće",
+    "towerQ": "Premjesti svih {n} diskova na desni štap",
+    "towerHint": "Povuci ili dodirni gornji disk, pa štap",
+    "towerIllegal": "Veći disk ne može ići na manji",
+    "londonQ": "Složi da izgleda kao na slici",
+    "londonSub": "Moguće u {n} poteza",
+    "goal": "Cilj",
+    "londonHint": "Povuci ili dodirni gornju kuglicu, pa štap",
+    "londonFull": "Taj je štap pun",
+    "routeQ": "Posjeti svih {n} stanica i vrati se",
+    "distance": "Udaljenost",
+    "km": "mi",
+    "stops": "Stanice",
+    "undo": "Poništi",
+    "send": "Pošalji kombi",
+    "routeBest": "Najkraća moguća ruta!",
+    "routeOver": "{p}% duža od najbolje rute",
+    "jugsQ": "Dobij točno {g} {u} u jednom vrču",
+    "litre": "L",
+    "fill": "Napuni",
+    "empty": "Isprazni",
+    "perfect": "Savršeno: najmanji mogući broj poteza!",
+    "solvedIn": "Riješeno u {n} poteza",
+    "levels": [
+      [
+        88,
+        "Izvanredno"
+      ],
+      [
+        72,
+        "Visoko"
+      ],
+      [
+        55,
+        "Dobro"
+      ],
+      [
+        38,
+        "U razvoju"
+      ],
+      [
+        0,
+        "U začetku"
+      ]
+    ],
+    "types": {
+      "master": [
+        "Velmajstor",
+        "Vidiš nekoliko poteza unaprijed i gotovo uvijek pronalaziš najkraći put. Planiranje je jedna od tvojih jasnih snaga."
+      ],
+      "strategist": [
+        "Strateg",
+        "Prije nego što djeluješ, uzmeš si vremena za razmišljanje, i to se isplati: tvoja su rješenja blizu najboljih mogućih."
+      ],
+      "quick": [
+        "Brzi planer",
+        "Brzo planiraš, a ipak pronalaziš učinkovita rješenja. Plan gradiš usput, dok izvodiš poteze."
+      ],
+      "careful": [
+        "Pažljivi graditelj",
+        "Razmisliš prije nego što djeluješ, ali neki planovi putem zahtijevaju dodatne poteze. Najviše će ti pomoći razbijanje velikih ciljeva na podciljeve."
+      ],
+      "explorer": [
+        "Istraživač",
+        "Baciš se na posao i učiš kroz rad. Do cilja dođeš, ali često s dodatnim potezima. Kratka pauza prije prvog poteza može puno promijeniti."
+      ],
+      "low": [
+        "Improvizator",
+        "Radije odmah djeluješ i prilagođavaš se usput. Ako planiraš korak ili dva dalje unaprijed, tvoja će rješenja biti znatno kraća."
+      ]
+    },
+    "yourType": "Tvoj tip planiranja",
+    "profile": "Tvoj profil",
+    "domains": {
+      "tower": "Planiranje korak po korak",
+      "london": "Planiranje prema cilju",
+      "route": "Optimizacija rute",
+      "jugs": "Rješavanje problema"
+    },
+    "styleH": "Tvoj stil planiranja",
+    "styleFast": "Radi brzo",
+    "styleSlow": "Prvo misli",
+    "styleQuick": "Prvi potez obično napraviš brzo i planiraš usput. To je učinkovito kod jednostavnih zadataka, ali veći problemi donose više ako im prvo posvetiš duži pogled.",
+    "styleDelib": "Obično razmisliš prije prvog poteza. Ta se navika najviše isplati kod složenih problema s više koraka.",
+    "numbers": "Tvoji brojevi",
+    "stPlan": "Prosječno vrijeme prije prvog poteza",
+    "sec_s": "s",
+    "stExtra": "Ukupno dodatnih poteza",
+    "stRoute": "Rute u usporedbi s najboljom",
+    "optimal": "Optimalno",
+    "stIllegal": "Potezi protiv pravila",
+    "blind": "Kako planirati još bolje",
+    "tips": {
+      "tower": "razbij veliki cilj na podciljeve: da premjestiš toranj od četiri, prvo makni s puta toranj od tri koji stoji na njemu.",
+      "london": "počni od cilja: pitaj se koja se kugla stavlja posljednja i drži njeno mjesto slobodnim.",
+      "route": "pogledaj cijelu kartu prije prvog dodira: obližnje točke obiđi uzastopce i izbjegavaj presijecanje vlastitog puta.",
+      "jugs": "radi unatrag: pitaj se koje stanje dolazi jedan korak prije cilja, a zatim kako doći do tog stanja."
+    },
+    "again": "Ponovi test",
+    "backAria": "Natrag na testove",
+    "navLabel": "Testovi",
+    "backTests": "Natrag na testove"
+  },
+  "minutes": 10,
+  "jugs": [
+    {
+      "cap": [
+        3,
+        5
+      ],
+      "goal": 4
+    },
+    {
+      "cap": [
+        4,
+        7
+      ],
+      "goal": 5
+    }
+  ]
+}
