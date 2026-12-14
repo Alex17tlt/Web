@@ -13,7 +13,9 @@ export type MetricId =
   | "payingUsers"
   | "trialRevenue"
   | "reportRevenue"
-  | "renewalRevenue";
+  | "renewalRevenue"
+  | "trialCount"
+  | "upsellCount";
 
 type Metric = { kind: MetricKind; pick: (day: DynamicsDay) => number | null };
 
@@ -28,6 +30,8 @@ export const METRICS: Record<MetricId, Metric> = {
   trialRevenue: { kind: "money", pick: (d) => d.trialUsdCents },
   reportRevenue: { kind: "money", pick: (d) => d.reportUsdCents },
   renewalRevenue: { kind: "money", pick: (d) => d.renewalUsdCents },
+  trialCount: { kind: "count", pick: (d) => d.trialCount },
+  upsellCount: { kind: "count", pick: (d) => d.upsellCount },
 };
 
 const usd = new Intl.NumberFormat("en", { style: "currency", currency: "USD" });

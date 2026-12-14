@@ -7,8 +7,8 @@ import { blendedAdRatios, readMetaCommerce, type PaymentTotals } from "@/lib/met
 import { DynamicsCards, type DynamicsCard } from "./dynamics/DynamicsCards";
 import type { DynamicsView } from "./dynamics/metrics";
 import {
-  createMetaInsightsLoader,
   isMetaDateRangeValid,
+  loadSharedMetaReport,
   metaWeekRanges,
   META_FUNNELS,
   META_MAX_DAYS,
@@ -18,7 +18,7 @@ import {
   type MetaDateRange,
 } from "@/lib/meta-insights";
 
-const loadMetaReport = createMetaInsightsLoader();
+const loadMetaReport = loadSharedMetaReport;
 const countFormat = new Intl.NumberFormat("en");
 const roasFormat = new Intl.NumberFormat("en", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const currencyFormatter = (currency: string) => new Intl.NumberFormat("en", { style: "currency", currency });

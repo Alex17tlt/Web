@@ -1,3 +1,4 @@
+import { Suspense, type ReactNode } from "react";
 import { unlockFunnel } from "./actions";
 import { hasFunnelAccess } from "@/lib/funnel-access";
 import { formatMoney } from "@/lib/format";
@@ -12,8 +13,10 @@ import {
   paymentMethodReport,
   payFailuresReport,
   payOutcomeReport,
+  renewalForecastReport,
   resolveDateBounds,
   revenueReport,
+  trialRenewalReport,
   type CardCheckoutReport,
   type CheckoutFormReport,
   type CountryDiagnostics,
@@ -26,11 +29,13 @@ import {
   type PayOutcomeReport,
   type RevenueReport,
 } from "@/lib/funnel";
+import { formatChargedPrices, type RenewalForecast, type TrialRenewalCohort } from "@/lib/revenue-metrics";
 import { getQuizFlows, AFTER_QUIZ_STEPS } from "@/lib/quiz-flows";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { DateRangeFilter } from "./DateRangeFilter";
 import { CountryPicker } from "./CountryPicker";
 import { MetaAdsSection } from "./MetaAdsSection";
+import { MetricCard, ProfitCard, ProfitFallback, StripeBalanceFallback, StripeBalanceSection } from "./RevenueExtras";
 import { DynamicsCards, type DynamicsCard } from "./dynamics/DynamicsCards";
 
 type DynamicsCtx = { from: string; to: string; flow: string; country: string };
@@ -717,43 +722,74 @@ function usd(cents: number) {
   return formatMoney(cents, "USD", "en");
 }
 
-function RevenueSection({ report, ctx }: { report: RevenueReport; ctx: DynamicsCtx }) {
+function chargedPriceLabel(groups: RevenueReport["trialPrices"]) {
+  return formatChargedPrices(groups, (cents, currency) => {
+    try {
+      return formatMoney(cents, currency, "en");
+    } catch {
+      return `${cents} ${currency}`;
+    }
+  });
+}
+
+function expectedRenewals(count: number) {
+  return (Math.round(count * 10) / 10).toLocaleString("en", { maximumFractionDigits: 1 });
+}
+
+function forecastSub(cohort: TrialRenewalCohort, forecast: RenewalForecast) {
+  if (cohort.rate == null) {
+    const waiting = forecast.activeTrials
+      ? ` ${forecast.activeTrials.toLocaleString()} trials are still set to renew.`
+      : "";
+    return `Needs a trial-to-renewal rate from matured trials in this range.${waiting}`;
+  }
+  const count = `${expectedRenewals(forecast.expectedCount ?? 0)} expected renewals from ${forecast.activeTrials.toLocaleString()} trials still set to renew, at the list monthly price before tax.`;
+  if (forecast.usdCents == null && forecast.skippedCurrencies.length) {
+    return `${count} No list price for ${forecast.skippedCurrencies.join(", ")}.`;
+  }
+  return count;
+}
+
+function RevenueSection({ report, ctx, children }: { report: RevenueReport; ctx: DynamicsCtx; children?: ReactNode }) {
   const rates = `Converted at ${report.usdPerEur} USD per EUR and ${report.usdPerJpy} USD per JPY.`;
   const skipped = report.skippedCurrencies.length
-    ? ` Charges in ${report.skippedCurrencies.join(", ")} were left out.`
+    ? ` Charges in ${report.skippedCurrencies.join(", ")} were left out of the USD totals.`
     : "";
-  const note = `${rates} Includes trial, upsell, and renewal charges.${skipped}`;
-
-  if (report.payingUsers === 0 || report.arppuUsdCents === null) {
-    return (
-      <div className="card p-6">
-        <h2 className="text-lg font-extrabold text-ink">Average revenue per paying user</h2>
-        <p className="mt-2 text-sm text-muted">No paid charges in this range.</p>
-        <p className="mt-3 text-xs text-muted">{note}</p>
-      </div>
-    );
-  }
+  const note = `${rates} Includes trial, upsell, and renewal charges. Refunded upsells and renewals are left out.${skipped}`;
 
   const cards: DynamicsCard[] = ([
     {
       id: "arppu",
       label: "ARPPU",
-      value: usd(report.arppuUsdCents),
-      sub: "Average revenue per paying user, in US dollars.",
+      value: report.arppuUsdCents == null ? "—" : usd(report.arppuUsdCents),
+      sub: report.arppuUsdCents == null ? "No paid charges in a known currency." : "Average revenue per paying user, in US dollars.",
       valueClass: "text-4xl text-brand",
       subClass: "mt-2 text-sm text-muted",
       featured: true,
     },
     { id: "revenue", label: "Total revenue", value: usd(report.revenueUsdCents) },
     { id: "payingUsers", label: "Paying users", value: report.payingUsers.toLocaleString() },
-    { id: "trialRevenue", label: "Trial revenue", value: usd(report.trialUsdCents) },
-    { id: "reportRevenue", label: "Upsell revenue", value: usd(report.reportUsdCents) },
     { id: "renewalRevenue", label: "Renewal revenue", value: usd(report.renewalUsdCents) },
   ] satisfies (Omit<DynamicsCard, "valueClass"> & { valueClass?: string })[]).map((c) => ({ valueClass: "text-2xl text-ink", ...c }));
 
+  const productCards: DynamicsCard[] = [
+    { id: "trialCount", kind: "count", label: "Trials bought", value: report.trialCount.toLocaleString(), sub: chargedPriceLabel(report.trialPrices), valueClass: "text-2xl text-ink" },
+    { id: "trialRevenue", label: "Trial revenue", value: usd(report.trialUsdCents), valueClass: "text-2xl text-ink" },
+    { id: "upsellCount", kind: "count", label: "Upsells bought", value: report.upsellCount.toLocaleString(), sub: chargedPriceLabel(report.upsellPrices), valueClass: "text-2xl text-ink" },
+    { id: "reportRevenue", label: "Upsell revenue", value: usd(report.reportUsdCents), valueClass: "text-2xl text-ink" },
+  ];
+
   return (
     <div className="space-y-4">
-      <DynamicsCards cards={cards} ctx={ctx} gridClass="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5" />
+      <DynamicsCards cards={cards} ctx={ctx} gridClass="grid grid-cols-2 gap-4 lg:grid-cols-3" />
+      {children}
+      <section aria-labelledby="trials-upsells-heading" className="card space-y-4 p-4 sm:p-5">
+        <div>
+          <h2 id="trials-upsells-heading" className="text-lg font-extrabold text-ink">Trials & upsells</h2>
+          <p className="mt-1 text-xs text-muted">Quantity bought and the price actually charged. Revenue is the USD total for this range.</p>
+        </div>
+        <DynamicsCards cards={productCards} ctx={ctx} inset gridClass="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3" />
+      </section>
       <p className="text-xs text-muted">{note}</p>
     </div>
   );
@@ -1264,10 +1300,43 @@ export default async function FunnelPage({
 
   if (section === "revenue") {
     const revenue = revenueReport(since, until, selectedFlowId, selectedCountry);
+    const cohort = trialRenewalReport(since, until, selectedFlowId, selectedCountry);
+    const forecast = renewalForecastReport(cohort.rate, selectedFlowId, selectedCountry);
+    const profitInput = {
+      revenueUsdCents: revenue.revenueUsdCents,
+      country: activeCountry,
+      flow: activeFlow,
+      fromKey,
+      toKey,
+      isAllTime: range === "all" && !isCustom,
+    };
     return (
       <main className="mx-auto max-w-6xl px-3 sm:px-6 md:px-8 py-6 sm:py-8 space-y-6 sm:space-y-8 overflow-x-hidden">
         {header}
-        <RevenueSection report={revenue} ctx={dynamicsCtx} />
+        <RevenueSection report={revenue} ctx={dynamicsCtx}>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <MetricCard
+              label="Trial to first renewal"
+              value={continuedLabel(cohort.rate)}
+              sub={
+                cohort.matured === 0
+                  ? "No trial in this range has finished its trial window yet."
+                  : `${cohort.converted.toLocaleString()} of ${cohort.matured.toLocaleString()} matured trials paid a first renewal.`
+              }
+            />
+            <MetricCard
+              label="Renewal forecast"
+              value={forecast.usdCents == null ? "—" : usd(forecast.usdCents)}
+              sub={forecastSub(cohort, forecast)}
+            />
+            <Suspense fallback={<ProfitFallback />}>
+              <ProfitCard {...profitInput} />
+            </Suspense>
+          </div>
+        </RevenueSection>
+        <Suspense fallback={<StripeBalanceFallback />}>
+          <StripeBalanceSection />
+        </Suspense>
         <MetaAdsSection activeFlow={activeFlow} selectedCountry={selectedCountry} dateBounds={dateBounds} />
         <GeoDiagnosticsSection
           diagnostics={geoDiagnostics}

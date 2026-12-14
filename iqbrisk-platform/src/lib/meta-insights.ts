@@ -240,6 +240,7 @@ async function fetchReport(scope: ReadyScope, range: MetaDateRange, fetcher: typ
 /** Fetch only from a server component. Cache complete, normalized reports, never errors or upstream URLs. */
 export function createMetaInsightsLoader(fetcher: typeof fetch = fetch) {
   const cache = new Map<string, { expires: number; report: Awaited<ReturnType<typeof fetchReport>> }>();
+  const inflight = new Map<string, Promise<MetaReport>>();
   return async (scope: MetaScope, range: MetaDateRange): Promise<MetaReport> => {
     if (scope.status !== "ready") return { status: scope.status };
     if (!isMetaDateRangeValid(range)) return { status: "invalid-range" };
@@ -247,17 +248,28 @@ export function createMetaInsightsLoader(fetcher: typeof fetch = fetch) {
     const key = JSON.stringify([tokenId, scope.accountIds, scope.campaignIds, range.from, range.to]);
     const cached = cache.get(key);
     if (cached && cached.expires > Date.now()) return cached.report;
-    try {
-      const report = await fetchReport(scope, range, fetcher);
-      cache.delete(key);
-      if (cache.size >= MAX_CACHE_ENTRIES) {
-        const oldest = cache.keys().next().value;
-        if (oldest !== undefined) cache.delete(oldest);
+    const pending = inflight.get(key);
+    if (pending) return pending;
+    const run = (async (): Promise<MetaReport> => {
+      try {
+        const report = await fetchReport(scope, range, fetcher);
+        cache.delete(key);
+        if (cache.size >= MAX_CACHE_ENTRIES) {
+          const oldest = cache.keys().next().value;
+          if (oldest !== undefined) cache.delete(oldest);
+        }
+        cache.set(key, { expires: Date.now() + CACHE_MS, report });
+        return report;
+      } catch {
+        return { status: "unavailable" };
+      } finally {
+        inflight.delete(key);
       }
-      cache.set(key, { expires: Date.now() + CACHE_MS, report });
-      return report;
-    } catch {
-      return { status: "unavailable" };
-    }
+    })();
+    inflight.set(key, run);
+    return run;
   };
 }
+
+/** One loader for the revenue page, so profit and the Meta section share a cache. */
+export const loadSharedMetaReport = createMetaInsightsLoader();

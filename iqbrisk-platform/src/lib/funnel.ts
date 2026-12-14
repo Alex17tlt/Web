@@ -1,7 +1,15 @@
-import { and, count, countDistinct, eq, gte, inArray, isNotNull, isNull, lt } from "drizzle-orm";
+import { and, count, countDistinct, eq, gt, gte, inArray, isNotNull, isNull, lt, lte } from "drizzle-orm";
 import { db } from "@/db";
-import { checkouts, funnelEvents, reportPurchases, subscriptionRenewals, users } from "@/db/schema";
+import { checkouts, funnelEvents, reportPurchases, subscriptionRenewals, subscriptions, users } from "@/db/schema";
 import { config } from "./config";
+import {
+  monthlyRenewalMinor,
+  renewalForecast,
+  summarizeRevenue,
+  trialRenewalCohort,
+  type RenewalForecast,
+  type TrialRenewalCohort,
+} from "./revenue-metrics";
 import { getFlowSteps, getQuizFlows } from "./quiz-flows";
 
 export const FUNNEL_STEPS = getFlowSteps("default");
@@ -703,6 +711,10 @@ export type RevenueReport = {
   reportUsdCents: number;
   renewalUsdCents: number;
   renewalsCount: number;
+  trialCount: number;
+  upsellCount: number;
+  trialPrices: { amountCents: number; currency: string; count: number }[];
+  upsellPrices: { amountCents: number; currency: string; count: number }[];
   skippedCurrencies: string[];
   usdPerEur: number;
   usdPerJpy: number;
@@ -791,54 +803,106 @@ export function revenueReport(since: Date | null, until: Date | null = null, flo
     .where(and(...renewalFilters))
     .all();
 
-  const payers = new Set<string>();
-  const skipped = new Set<string>();
-  let revenueUsdCents = 0;
-  let trialUsdCents = 0;
-  let reportUsdCents = 0;
-  let renewalUsdCents = 0;
-  let renewalsCount = 0;
-
-  for (const charge of charges.values()) {
-    if (charge.refunded) continue;
-    const usd = toUsdCents(charge.amountCents, charge.currency);
-    if (usd == null) {
-      skipped.add(charge.currency.toUpperCase());
-      continue;
-    }
-    revenueUsdCents += usd;
-    if (charge.kind === "report") reportUsdCents += usd;
-    else trialUsdCents += usd;
-    payers.add(charge.email);
-  }
-
-  for (const renewal of renewalRows) {
-    const usd = toUsdCents(renewal.amountCents, renewal.currency);
-    if (usd == null) {
-      skipped.add(renewal.currency.toUpperCase());
-      continue;
-    }
-    revenueUsdCents += usd;
-    renewalUsdCents += usd;
-    renewalsCount++;
-    if (renewal.email) {
-      payers.add(renewal.email.trim().toLowerCase());
-    }
-  }
-
-  const payingUsers = payers.size;
+  const summary = summarizeRevenue(charges.values(), renewalRows, toUsdCents);
   return {
-    revenueUsdCents,
-    payingUsers,
-    arppuUsdCents: payingUsers > 0 ? Math.round(revenueUsdCents / payingUsers) : null,
-    trialUsdCents,
-    reportUsdCents,
-    renewalUsdCents,
-    renewalsCount,
-    skippedCurrencies: [...skipped].sort(),
+    ...summary,
     usdPerEur: config.analytics.usdPerEur,
     usdPerJpy: config.analytics.usdPerJpy,
   };
+}
+
+const ID_CHUNK = 500;
+
+function checkoutFlowFilter(flowId?: string | null) {
+  if (!flowId || flowId === "all") return null;
+  return inArray(
+    checkouts.funnelSessionId,
+    db.select({ sessionId: funnelEvents.sessionId }).from(funnelEvents).where(eq(funnelEvents.flow, flowId)),
+  );
+}
+
+/**
+ * Paid trials in the selected cohort whose trial window has already ended,
+ * and how many of those paid a first renewal that is still not refunded.
+ */
+export function trialRenewalReport(
+  since: Date | null,
+  until: Date | null = null,
+  flowId?: string | null,
+  country?: string | null,
+): TrialRenewalCohort {
+  const maturedCutoff = new Date(Date.now() - config.pricing.trialDays * 86_400_000);
+  const filters = [
+    inArray(checkouts.status, ["paid", "fulfilled"]),
+    eq(checkouts.kind, "subscription"),
+    gt(checkouts.amountCents, 0),
+    lte(checkouts.createdAt, maturedCutoff),
+    since ? gte(checkouts.createdAt, since) : null,
+    until ? lt(checkouts.createdAt, until) : null,
+    country && country !== "all" ? eq(checkouts.country, country) : null,
+    checkoutFlowFilter(flowId),
+  ].filter((filter) => filter !== null);
+
+  const matured = db.select({ id: checkouts.id }).from(checkouts).where(and(...filters)).all();
+  if (!matured.length) return trialRenewalCohort(0, 0);
+
+  const converted = new Set<string>();
+  for (let i = 0; i < matured.length; i += ID_CHUNK) {
+    const ids = matured.slice(i, i + ID_CHUNK).map((row) => row.id);
+    const rows = db
+      .selectDistinct({ checkoutId: subscriptions.checkoutId })
+      .from(subscriptionRenewals)
+      .innerJoin(subscriptions, eq(subscriptions.id, subscriptionRenewals.subscriptionId))
+      .where(
+        and(
+          eq(subscriptionRenewals.status, "paid"),
+          isNull(subscriptionRenewals.refundedAt),
+          inArray(subscriptions.checkoutId, ids),
+        ),
+      )
+      .all();
+    for (const row of rows) {
+      if (row.checkoutId) converted.add(row.checkoutId);
+    }
+  }
+  return trialRenewalCohort(matured.length, converted.size);
+}
+
+/**
+ * Expected first renewals from subscriptions still set to renew.
+ * The date range is not applied: these trials can still convert whenever they started.
+ * Flow and country filters still apply. The rate comes from the selected cohort.
+ */
+export function renewalForecastReport(
+  ratePercent: number | null,
+  flowId?: string | null,
+  country?: string | null,
+): RenewalForecast {
+  const filters = [
+    eq(subscriptions.status, "trialing"),
+    inArray(checkouts.status, ["paid", "fulfilled"]),
+    eq(checkouts.kind, "subscription"),
+    gt(checkouts.amountCents, 0),
+    country && country !== "all" ? eq(checkouts.country, country) : null,
+    checkoutFlowFilter(flowId),
+  ].filter((filter) => filter !== null);
+
+  const rows = db
+    .select({
+      currency: subscriptions.currency,
+      checkoutCurrency: checkouts.currency,
+    })
+    .from(subscriptions)
+    .innerJoin(checkouts, eq(checkouts.id, subscriptions.checkoutId))
+    .where(and(...filters))
+    .all();
+
+  return renewalForecast(
+    ratePercent,
+    rows.map((row) => ({ currency: (row.currency ?? row.checkoutCurrency ?? "").toUpperCase() })),
+    monthlyRenewalMinor,
+    toUsdCents,
+  );
 }
 
 export type DynamicsDay = {
@@ -856,6 +920,8 @@ export type DynamicsDay = {
   trialUsdCents: number;
   reportUsdCents: number;
   renewalUsdCents: number;
+  trialCount: number;
+  upsellCount: number;
 };
 
 export type DynamicsReport = {
@@ -924,6 +990,8 @@ export function dynamicsReport(params: {
       trialUsdCents: revenue.trialUsdCents,
       reportUsdCents: revenue.reportUsdCents,
       renewalUsdCents: revenue.renewalUsdCents,
+      trialCount: revenue.trialCount,
+      upsellCount: revenue.upsellCount,
     });
   }
 
