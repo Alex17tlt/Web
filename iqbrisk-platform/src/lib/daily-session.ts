@@ -30,7 +30,18 @@ export function getDailySession(userId: string): DailySession {
     .where(and(eq(gameResults.userId, userId), gte(gameResults.createdAt, today)))
     .orderBy(desc(gameResults.createdAt))
     .all();
-  const playedToday = new Set(todayGames.map((g) => g.game));
+
+  // Last time each game was played, so we rotate instead of repeating yesterday's game
+  const lastPlayed = new Map<string, number>();
+  for (const r of db
+    .select({ game: gameResults.game, at: gameResults.createdAt })
+    .from(gameResults)
+    .where(eq(gameResults.userId, userId))
+    .orderBy(desc(gameResults.createdAt))
+    .all()) {
+    if (!lastPlayed.has(r.game)) lastPlayed.set(r.game, r.at.getTime());
+  }
+  const recentCutoff = today.getTime() - DAY_MS; // yesterday 00:00 UTC onward counts as recent
 
   // 1. Game for the weakest skill that has a game
   const attempt = getLatestAttempt(userId);
@@ -39,7 +50,9 @@ export function getDailySession(userId: string): DailySession {
   const gameDone = todayGames.length > 0;
   const game = gameDone
     ? (GAMES.find((g) => g.slug === todayGames[0].game) ?? candidates[0])
-    : (candidates.find((g) => !playedToday.has(g.slug)) ?? GAMES[0]);
+    : (candidates.find((g) => (lastPlayed.get(g.slug) ?? 0) < recentCutoff) ?? // weakest skill, not played since before yesterday
+      [...candidates].sort((a, b) => (lastPlayed.get(a.slug) ?? 0) - (lastPlayed.get(b.slug) ?? 0))[0] ?? // all recent: the one left alone longest
+      GAMES[0]);
 
   // 2. Next lesson of the course touched most recently
   const all = activitySince(userId);
