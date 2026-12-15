@@ -46,12 +46,12 @@ export async function DailySessionCard({ session, streak }: { session: DailySess
 
       <ol className="mt-4 grid gap-3 md:grid-cols-3">
         {session.tasks.map((task) => (
-          <li key={task.kind} className="rounded-2xl border border-line/60 bg-surface-2 p-4">
+          <li key={task.kind} className="flex flex-col rounded-2xl border border-line/60 bg-surface-2 p-4">
             <div className="flex items-center justify-between">
               <span className="text-2xl" aria-hidden="true">{task.done ? "✅" : ICON[task.kind]}</span>
               {task.done && <span className="text-xs font-bold text-accent">{t("doneLabel")}</span>}
             </div>
-            <p className="mt-2 text-sm font-bold">{label(task)}</p>
+            <p className="mt-2 flex-1 text-sm font-bold">{label(task)}</p>
             {!task.done &&
               (task.kind === "game" ? (
                 <Link href={task.href} className="btn btn-primary btn-sm mt-3 w-full justify-center">{t("start")}</Link>
