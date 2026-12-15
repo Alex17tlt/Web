@@ -160,7 +160,13 @@ export function RuleRushGame({ bests }: Props) {
           game: "rule-rush",
           level: levelRef.current,
           score,
-          detail: { solved: score, mistakes: mistakesRef.current, maxCombo: maxComboRef.current },
+          detail: {
+            solved: score,
+            mistakes: mistakesRef.current,
+            maxCombo: maxComboRef.current,
+            total: score + mistakesRef.current,
+            durationMs: DURATION_SEC * 1000,
+          },
         });
         if ("best" in res) {
           posthog.capture("game_completed", {

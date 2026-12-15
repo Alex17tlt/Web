@@ -5,6 +5,7 @@ import { activitySince, DAY_MS, dateKey } from "@/lib/activity";
 import { getGame } from "@/lib/games";
 import { getSkillScores } from "@/lib/skills";
 import { getLatestAttempt } from "@/lib/queries";
+import { getXpSince } from "@/lib/xp";
 import { DOMAINS, type Domain } from "@/lib/types";
 
 /** Tests that report an IQ score (the others score 0-100 and are not comparable with the signup IQ). */
@@ -41,8 +42,7 @@ export function getProgress(userId: string, days = 30): Progress {
   const recentActivity = activity.filter((a) => a.createdAt >= since);
 
   const activeDays = new Set([...recentGames, ...recentActivity].map((r) => dateKey(r.createdAt))).size;
-  const xp =
-    recentGames.reduce((sum, g) => sum + (g.detail?.xpEarned ?? 20), 0) + recentActivity.length * 15;
+  const xp = getXpSince(userId, since);
 
   // Same numbers as the blueprint circles: only domains that grew since signup
   const skills = getSkillScores(userId);

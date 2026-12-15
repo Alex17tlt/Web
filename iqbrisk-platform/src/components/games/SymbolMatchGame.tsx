@@ -165,6 +165,8 @@ export function SymbolMatchGame({ bests }: Props) {
           correctMatches: correctCountRef.current,
           mistakes: mistakesRef.current,
           maxCombo: maxComboRef.current,
+          total: correctCountRef.current + mistakesRef.current,
+          durationMs: GAME_DURATION_SEC * 1000,
         },
       });
 

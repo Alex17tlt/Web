@@ -145,7 +145,15 @@ export function NBackGame({ bests }: Props) {
     setPhase("done");
     setResult({ accuracy, hits, misses, falseAlarms });
     startTransition(async () => {
-      const res = await saveGameResult({ game: "n-back", level: n, score: accuracy, detail: { hits, misses, falseAlarms } });
+      const res = await saveGameResult({ game: "n-back", level: n, score: accuracy, detail: {
+          hits,
+          misses,
+          falseAlarms,
+          mistakes: misses + falseAlarms,
+          total,
+          durationMs: LEAD_MS + seq.length * TRIAL_MS,
+        },
+      });
       if ("best" in res) {
         posthog.capture("game_completed", {
           game: "n_back",

@@ -88,6 +88,7 @@ export function StroopSwitchGame({ bests }: Props) {
   const correctCountRef = useRef(0);
   const reactionTimesRef = useRef<number[]>([]);
   const trialStartTimeRef = useRef(0);
+  const startedAtRef = useRef(0);
   const levelRef = useRef(level);
   const timeoutIdRef = useRef<number | null>(null);
   const answerHandlerRef = useRef<(color: ColorKey) => void>(() => {});
@@ -169,6 +170,7 @@ export function StroopSwitchGame({ bests }: Props) {
     correctCountRef.current = 0;
     reactionTimesRef.current = [];
     levelRef.current = level;
+    startedAtRef.current = Date.now();
 
     setCorrectCount(0);
     setTrialIndex(0);
@@ -210,6 +212,9 @@ export function StroopSwitchGame({ bests }: Props) {
         detail: {
           correctCount: correctCountRef.current,
           avgReactionMs,
+          mistakes: TOTAL_TRIALS - correctCountRef.current,
+          total: TOTAL_TRIALS,
+          durationMs: Date.now() - startedAtRef.current,
         },
       });
 

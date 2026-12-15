@@ -5,6 +5,7 @@ import { Avatar } from "@/components/Avatar";
 import { Logo } from "@/components/Logo";
 import { NavLinks } from "@/components/NavLinks";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { TimezoneSync } from "@/components/TimezoneSync";
 import { requireMember } from "@/lib/auth/session";
 import { config } from "@/lib/config";
 
@@ -19,10 +20,12 @@ export default async function PlatformLayout({ children }: { children: React.Rea
     { href: "/courses", label: t("courses") },
     { href: "/tests", label: t("tests") },
     { href: "/games", label: t("games") },
+    { href: "/achievements", label: t("achievements") },
   ];
 
   return (
     <div className="flex min-h-screen flex-col">
+      <TimezoneSync known={user.timezone} />
       <PostHogIdentity user={{ id: user.id, email: user.email, username: user.username, locale: user.locale }} />
       <header className="site-header">
         <div className="mx-auto flex h-[72px] max-w-6xl items-center gap-4 px-5 md:gap-6">

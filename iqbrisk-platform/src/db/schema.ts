@@ -24,6 +24,7 @@ export const users = sqliteTable("users", {
   resultSeenAt: integer("result_seen_at", { mode: "timestamp_ms" }),
   progressEmails: integer("progress_emails", { mode: "boolean" }).notNull().default(true),
   progressEmailAt: integer("progress_email_at", { mode: "timestamp_ms" }),
+  timezone: text("timezone"), // IANA name reported by the browser, e.g. "Europe/Berlin"; null until first seen
   createdAt: createdAt(),
 });
 
@@ -195,6 +196,7 @@ export const gameResults = sqliteTable(
     level: integer("level").notNull(), // schulte: grid size; n-back: n
     score: integer("score").notNull(), // schulte: ms (lower = better); n-back: accuracy % (higher = better)
     detail: text("detail", { mode: "json" }).$type<Record<string, number>>(),
+    tzOffsetMin: integer("tz_offset_min"), // user's UTC offset in minutes when played; null = unknown
     createdAt: createdAt(),
   },
   (t) => [index("game_results_user_game_idx").on(t.userId, t.game, t.level)],
@@ -210,6 +212,7 @@ export const activityLog = sqliteTable(
     ref: text("ref").notNull(), // test slug, or "<course slug>:<lesson index>"
     score: integer("score"), // IQ for IQ-type tests; null otherwise
     pct: integer("pct"), // 0-100 result of the test, when it maps to a skill
+    tzOffsetMin: integer("tz_offset_min"), // user's UTC offset in minutes when finished; null = unknown
     createdAt: createdAt(),
   },
   (t) => [index("activity_log_user_idx").on(t.userId, t.createdAt)],
@@ -229,7 +232,38 @@ export const skillEvents = sqliteTable(
   (t) => [index("skill_events_user_idx").on(t.userId, t.domain, t.createdAt)],
 );
 
+/** Every XP award, one row each. Totals are sums of this table. */
+export const xpEvents = sqliteTable(
+  "xp_events",
+  {
+    id: text("id").primaryKey(),
+    userId: text("user_id").notNull().references(() => users.id),
+    amount: integer("amount").notNull(),
+    source: text("source", { enum: ["game", "activity", "badge"] }).notNull(),
+    ref: text("ref").notNull(), // game result id, activity id or badge id
+    createdAt: createdAt(),
+  },
+  (t) => [
+    uniqueIndex("xp_events_unique_idx").on(t.userId, t.source, t.ref),
+    index("xp_events_user_idx").on(t.userId, t.createdAt),
+  ],
+);
+
+/** Badges a member has unlocked. seenAt stays null until the unlock has been celebrated. */
+export const userAchievements = sqliteTable(
+  "user_achievements",
+  {
+    id: text("id").primaryKey(),
+    userId: text("user_id").notNull().references(() => users.id),
+    badgeId: text("badge_id").notNull(),
+    unlockedAt: integer("unlocked_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date()),
+    seenAt: integer("seen_at", { mode: "timestamp_ms" }),
+  },
+  (t) => [uniqueIndex("user_achievements_unique_idx").on(t.userId, t.badgeId)],
+);
+
 export type ActivityLog = typeof activityLog.$inferSelect;
+export type UserAchievement = typeof userAchievements.$inferSelect;
 export type Lead = typeof leads.$inferSelect;
 export type User = typeof users.$inferSelect;
 export type LoginCode = typeof loginCodes.$inferSelect;

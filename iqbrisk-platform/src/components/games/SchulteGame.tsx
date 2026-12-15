@@ -87,7 +87,7 @@ export function SchulteGame({ bests }: Props) {
     setElapsed(ms);
     setDoneMs(ms);
     startTransition(async () => {
-      const res = await saveGameResult({ game: "schulte", level: size, score: ms, detail: { mistakes } });
+      const res = await saveGameResult({ game: "schulte", level: size, score: ms, detail: { mistakes, durationMs: ms, total: max } });
       if ("best" in res) {
         posthog.capture("game_completed", {
           game: "schulte",

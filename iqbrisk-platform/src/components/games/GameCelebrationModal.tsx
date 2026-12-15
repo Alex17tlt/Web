@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useFormatter, useTranslations } from "next-intl";
 import type { SaveGameResponse } from "@/app/(platform)/games/actions";
+import { getBadge } from "@/lib/achievements";
 import { formatScore, getGame } from "@/lib/games";
 
 interface Props {
@@ -26,6 +27,7 @@ export function GameCelebrationModal({ slug, score, locale, response, onPlayAgai
   const ts = useTranslations("skills");
   const fmt = useFormatter();
   const tdom = useTranslations("domains");
+  const ta = useTranslations("achievements");
   const isBest = response?.isBest ?? false;
   const tier = response?.tier;
   const streak = response?.streak;
@@ -105,6 +107,23 @@ export function GameCelebrationModal({ slug, score, locale, response, onPlayAgai
           </p>
         </div>
       </div>
+
+      {response && response.newBadges.length > 0 && (
+        <div className="mt-6 rounded-2xl border border-brand/30 bg-brand-soft p-4">
+          <p className="text-sm font-extrabold text-brand">{ta("newBadges", { count: response.newBadges.length })}</p>
+          <ul className="mt-3 flex flex-wrap justify-center gap-4">
+            {response.newBadges.flatMap((id) => getBadge(id) ?? []).map((badge) => (
+              <li key={badge.id} className="flex items-center gap-2 text-left">
+                <span aria-hidden="true" className="text-3xl">{badge.icon}</span>
+                <span>
+                  <span className="block text-sm font-bold leading-tight">{ta(`badges.${badge.id}.name`)}</span>
+                  <span className="block text-xs font-semibold text-accent">{ta("xpReward", { xp: badge.xp })}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
 
       {/* Actions */}
       <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">

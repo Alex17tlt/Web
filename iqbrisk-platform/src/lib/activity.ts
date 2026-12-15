@@ -1,6 +1,8 @@
 import { and, desc, eq, gte } from "drizzle-orm";
 import { db } from "@/db";
-import { activityLog, gameResults } from "@/db/schema";
+import { activityLog, gameResults, users } from "@/db/schema";
+import { tzOffsetMinutes } from "@/lib/timezone";
+import { ACTIVITY_XP, addXp } from "@/lib/xp";
 
 export const DAY_MS = 86_400_000;
 
@@ -33,6 +35,12 @@ export function activitySince(userId: string, since?: Date) {
     .all();
 }
 
+/** The member's current UTC offset (minutes), from the timezone their browser last reported. Null if never seen. */
+export function userTzOffset(userId: string): number | null {
+  const row = db.select({ tz: users.timezone }).from(users).where(eq(users.id, userId)).get();
+  return tzOffsetMinutes(row?.tz);
+}
+
 /** Records a finished test or completed lesson. Same ref within a minute counts once. */
 export function recordActivity(userId: string, kind: "test" | "lesson", ref: string, score: number | null, pct: number | null = null) {
   const recent = db
@@ -43,7 +51,9 @@ export function recordActivity(userId: string, kind: "test" | "lesson", ref: str
     .limit(1)
     .get();
   if (recent && Date.now() - recent.at.getTime() < 60_000) return false;
-  db.insert(activityLog).values({ id: crypto.randomUUID(), userId, kind, ref, score, pct }).run();
+  const id = crypto.randomUUID();
+  db.insert(activityLog).values({ id, userId, kind, ref, score, pct, tzOffsetMin: userTzOffset(userId) }).run();
+  addXp(userId, "activity", id, ACTIVITY_XP);
   return true;
 }
 

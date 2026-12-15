@@ -1,4 +1,6 @@
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
+import { AchievementsTeaser } from "@/components/AchievementsTeaser";
+import { BadgeToast } from "@/components/BadgeToast";
 import { BellCurve } from "@/components/BellCurve";
 import { CertificatePreview } from "@/components/CertificatePreview";
 import { DailySessionCard } from "@/components/DailySessionCard";
@@ -11,6 +13,7 @@ import { RankingCard } from "@/components/RankingCard";
 import { ShareButton } from "@/components/ShareButton";
 import { SkillCard } from "@/components/SkillCard";
 import { buyReport } from "@/app/(offer)/upsell/actions";
+import { awardAchievements, buildMetrics, getEarned, getUnseenBadges } from "@/lib/achievements-db";
 import { requireMember } from "@/lib/auth/session";
 import { buildCertificate } from "@/lib/certificate";
 import { config } from "@/lib/config";
@@ -73,6 +76,10 @@ export default async function DashboardPage({ searchParams }: Props) {
   const countryName = country ? (new Intl.DisplayNames([locale], { type: "region" }).of(country) ?? country) : null;
   const local = country ? localPercentile(percentile, country) : null;
   const room = (p: number) => tr("roomLine", { rank: rankInRoom(p) });
+  awardAchievements(user.id); // also unlocks anything earned before badges existed
+  const earnedBadges = getEarned(user.id);
+  const unseenBadges = getUnseenBadges(user.id);
+  const ta = await getTranslations("achievements");
   const inviteUrl = `${config.siteUrl}/?ref=${referralCode(user.id)}`;
 
   return (
@@ -86,7 +93,11 @@ export default async function DashboardPage({ searchParams }: Props) {
         />
       )}
 
+      <BadgeToast badges={unseenBadges.map((b) => ({ id: b.id, icon: b.icon, xp: b.xp, name: ta(`badges.${b.id}.name`) }))} />
+
       <DailySessionCard session={getDailySession(user.id)} streak={getUserDailyStreak(user.id)} />
+
+      <AchievementsTeaser earned={earnedBadges} metrics={buildMetrics(user.id)} />
 
       <div className="space-y-5 sm:space-y-6">
         <header>

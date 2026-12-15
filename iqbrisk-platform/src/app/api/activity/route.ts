@@ -2,6 +2,7 @@ import { z } from "zod";
 import { getCurrentUser } from "@/lib/auth/session";
 import { recordActivity } from "@/lib/activity";
 import { COURSES } from "@/lib/courses";
+import { awardAchievements } from "@/lib/achievements-db";
 import { creditSkill, testQuality } from "@/lib/skills";
 import { TESTS, testDomain } from "@/lib/tests";
 import { hasAccess, getLatestSubscription } from "@/lib/queries";
@@ -38,5 +39,6 @@ export async function POST(req: Request) {
   const isNew = recordActivity(user.id, kind, ref, kind === "test" ? (score ?? null) : null, kind === "test" && pct != null ? Math.round(pct) : null);
   const domain = kind === "test" ? testDomain(ref) : undefined;
   if (isNew && domain && pct != null) creditSkill(user.id, domain, `test:${ref}`, testQuality(pct), "test");
+  if (isNew) awardAchievements(user.id); // shown on the member's next dashboard visit
   return new Response(null, { status: 204 });
 }

@@ -2,7 +2,8 @@ import { and, asc, desc, eq } from "drizzle-orm";
 import { db } from "@/db";
 import { gameResults } from "@/db/schema";
 import { activeDateKeys, computeStreak, dateKey, type StreakResult } from "@/lib/activity";
-import { evaluateTier, GAMES, getGame } from "@/lib/games";
+import { GAMES, getGame } from "@/lib/games";
+import { getTotalXp } from "@/lib/xp";
 
 export function bestResult(userId: string, slug: string, level: number) {
   const lowerIsBetter = getGame(slug)?.better === "lower";
@@ -90,18 +91,7 @@ const LEVEL_THRESHOLDS = [
 ];
 
 export function getUserBrainStats(userId: string): BrainStats {
-  const records = db
-    .select({ game: gameResults.game, level: gameResults.level, score: gameResults.score, detail: gameResults.detail })
-    .from(gameResults)
-    .where(eq(gameResults.userId, userId))
-    .all();
-
-  let totalXp = 0;
-  for (const r of records) {
-    totalXp += 20; // base XP for completing a workout game
-    const tier = evaluateTier(r.game, r.level, r.score);
-    totalXp += tier.xpBonus;
-  }
+  const totalXp = getTotalXp(userId);
 
   // Determine user level
   let current = LEVEL_THRESHOLDS[0];

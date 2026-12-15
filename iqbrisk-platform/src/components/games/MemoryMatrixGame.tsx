@@ -9,6 +9,7 @@ import { GameCelebrationModal } from "./GameCelebrationModal";
 
 const SIZES = [3, 4, 5];
 const TOTAL_ROUNDS = 7;
+const nowMs = () => Date.now();
 
 type Phase = "intro" | "memorize" | "recall" | "feedback" | "done";
 
@@ -67,6 +68,7 @@ export function MemoryMatrixGame({ bests }: Props) {
   const correctCountRef = useRef(0);
   const targetCountRef = useRef(0);
   const mistakesRef = useRef(0);
+  const startedAtRef = useRef(0);
   const patternRef = useRef<number[]>([]);
 
   function clearTimers() {
@@ -91,6 +93,7 @@ export function MemoryMatrixGame({ bests }: Props) {
     correctCountRef.current = 0;
     targetCountRef.current = 0;
     mistakesRef.current = 0;
+    startedAtRef.current = nowMs();
 
     startRound(0);
   }
@@ -179,6 +182,8 @@ export function MemoryMatrixGame({ bests }: Props) {
           correctTiles: correctCountRef.current,
           totalTiles: targetCountRef.current,
           mistakes: mistakesRef.current,
+          total: targetCountRef.current,
+          durationMs: nowMs() - startedAtRef.current,
         },
       });
 

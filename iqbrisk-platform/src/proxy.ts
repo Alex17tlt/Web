@@ -8,6 +8,8 @@ import { LOCALE_COOKIE, normalizeLocale } from "@/i18n/locales";
  * The choice is stored in the NEXT_LOCALE cookie so following pages stay in that language.
  */
 export function proxy(request: NextRequest) {
+  // Page navigations only: never interfere with server-action / form POSTs (e.g. the account language switch).
+  if (request.method !== "GET" && request.method !== "HEAD") return NextResponse.next();
   const locale = normalizeLocale(request.nextUrl.searchParams.get("lang"));
   if (!locale) return NextResponse.next();
 

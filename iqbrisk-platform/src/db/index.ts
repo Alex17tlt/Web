@@ -95,6 +95,39 @@ function ensureActivityStorage(sqlite: Database.Database) {
   }
 }
 
+/** XP ledger, badges, timezone capture. Safe to run on every start; db:push creates the same on fresh databases. */
+function ensureAchievementStorage(sqlite: Database.Database) {
+  const users = sqlite.prepare("SELECT 1 AS ok FROM sqlite_master WHERE type = 'table' AND name = 'users'").get();
+  if (!users) return;
+  const has = (table: string, column: string) =>
+    (sqlite.prepare(`PRAGMA table_info(${table})`).all() as { name: string }[]).some((c) => c.name === column);
+  if (!has("users", "timezone")) sqlite.exec("ALTER TABLE users ADD COLUMN timezone text");
+  for (const table of ["game_results", "activity_log"]) {
+    const exists = sqlite.prepare("SELECT 1 AS ok FROM sqlite_master WHERE type = 'table' AND name = ?").get(table);
+    if (exists && !has(table, "tz_offset_min")) sqlite.exec(`ALTER TABLE ${table} ADD COLUMN tz_offset_min integer`);
+  }
+  sqlite.exec(`
+    CREATE TABLE IF NOT EXISTS xp_events (
+      id text PRIMARY KEY NOT NULL,
+      user_id text NOT NULL REFERENCES users(id),
+      amount integer NOT NULL,
+      source text NOT NULL,
+      ref text NOT NULL,
+      created_at integer NOT NULL
+    );
+    CREATE UNIQUE INDEX IF NOT EXISTS xp_events_unique_idx ON xp_events(user_id, source, ref);
+    CREATE INDEX IF NOT EXISTS xp_events_user_idx ON xp_events(user_id, created_at);
+    CREATE TABLE IF NOT EXISTS user_achievements (
+      id text PRIMARY KEY NOT NULL,
+      user_id text NOT NULL REFERENCES users(id),
+      badge_id text NOT NULL,
+      unlocked_at integer NOT NULL,
+      seen_at integer
+    );
+    CREATE UNIQUE INDEX IF NOT EXISTS user_achievements_unique_idx ON user_achievements(user_id, badge_id);
+  `);
+}
+
 function open() {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   const sqlite = new Database(file);
@@ -104,6 +137,7 @@ function open() {
   addFunnelColumns(sqlite);
   ensureSubscriptionRenewalsTable(sqlite);
   ensureActivityStorage(sqlite);
+  ensureAchievementStorage(sqlite);
   return drizzle(sqlite, { schema });
 }
 

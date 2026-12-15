@@ -12,6 +12,9 @@ import {
   type DailyStreakInfo,
   type DailyWorkoutProgress,
 } from "@/lib/game-results";
+import { awardAchievements, markBadgesSeen } from "@/lib/achievements-db";
+import { userTzOffset } from "@/lib/activity";
+import { addXp } from "@/lib/xp";
 import { creditSkill, gameQuality } from "@/lib/skills";
 import { evaluateTier, GAME_SLUGS, getGame, type TierResult } from "@/lib/games";
 
@@ -19,7 +22,16 @@ const Input = z.object({
   game: z.enum(GAME_SLUGS),
   level: z.number().int(),
   score: z.number().int().min(0).max(3_600_000),
-  detail: z.record(z.string(), z.number()).optional(),
+  // Standard keys are documented on GameDetail in lib/games.ts; games may add their own numeric extras
+  detail: z
+    .object({
+      durationMs: z.number().int().min(0).max(3_600_000).optional(),
+      mistakes: z.number().int().min(0).max(10_000).optional(),
+      total: z.number().int().min(0).max(10_000).optional(),
+      avgReactionMs: z.number().int().min(0).max(60_000).optional(),
+    })
+    .catchall(z.number())
+    .optional(),
 });
 
 export interface SaveGameResponse {
@@ -30,6 +42,8 @@ export interface SaveGameResponse {
   xpEarned: number;
   streak: DailyStreakInfo;
   dailyWorkout: DailyWorkoutProgress;
+  /** Badge ids unlocked by this result (already marked as seen: the celebration shows them). */
+  newBadges: string[];
 }
 
 export async function saveGameResult(raw: unknown): Promise<SaveGameResponse | { error: true }> {
@@ -48,20 +62,25 @@ export async function saveGameResult(raw: unknown): Promise<SaveGameResponse | {
   const tier = evaluateTier(slug, level, score);
   const xpEarned = 20 + tier.xpBonus + (isBest ? 15 : 0);
 
+  const resultId = crypto.randomUUID();
   db.insert(gameResults)
     .values({
-      id: crypto.randomUUID(),
+      id: resultId,
       userId: user.id,
       game: slug,
       level,
       score,
       detail: { ...detail, xpEarned, tier: tier.percentile },
+      tzOffsetMin: userTzOffset(user.id),
     })
     .run();
+  addXp(user.id, "game", resultId, xpEarned);
 
   const skill = creditSkill(user.id, game.domain, `game:${slug}`, gameQuality(tier.tier), "game");
   const streak = getUserDailyStreak(user.id);
   const dailyWorkout = getDailyWorkoutProgress(user.id);
+  const newBadges = awardAchievements(user.id).map((b) => b.id);
+  markBadgesSeen(user.id, newBadges);
 
   revalidatePath("/games", "layout"); // refreshes bests + recent results
   return {
@@ -72,5 +91,6 @@ export async function saveGameResult(raw: unknown): Promise<SaveGameResponse | {
     xpEarned,
     streak,
     dailyWorkout,
+    newBadges,
   };
 }

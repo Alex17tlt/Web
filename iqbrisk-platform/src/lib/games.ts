@@ -70,6 +70,24 @@ export const GAMES = [
   },
 ] as const;
 
+/**
+ * What every game stores in game_results.detail, so results can be compared across games.
+ * Games may add their own extra numeric keys (hits, maxCombo, ...); these stay the same everywhere.
+ */
+export interface GameDetail {
+  /** Wall-clock time from the first trial to the end, in ms. */
+  durationMs?: number;
+  /** Wrong answers, misses and false alarms combined. */
+  mistakes?: number;
+  /** Trials, tiles, cells or puzzles that were attempted. */
+  total?: number;
+  /** Mean time to respond, in ms, where the game measures it. */
+  avgReactionMs?: number;
+  xpEarned?: number;
+  tier?: number;
+  [extra: string]: number | undefined;
+}
+
 export type GameSlug = (typeof GAMES)[number]["slug"];
 export const GAME_SLUGS = GAMES.map((g) => g.slug) as [GameSlug, ...GameSlug[]];
 

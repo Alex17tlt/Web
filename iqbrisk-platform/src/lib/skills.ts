@@ -12,11 +12,11 @@ import { DOMAINS, type Domain } from "@/lib/types";
 export const SKILL_CEILING = 99;
 const GAME_STEP = 0.8; // points for a diamond game, before dampening
 const TEST_STEP = 2.0; // points for a top test result
-const GAME_QUALITY: Record<PerformanceTier, number> = { bronze: 0.25, silver: 0.5, gold: 0.8, diamond: 1 };
+const GAME_QUALITY: Record<PerformanceTier, number> = { bronze: 0.3, silver: 0.6, gold: 0.9, diamond: 1 };
 const REPEAT_DAMPING = [1, 0.5, 0.25, 0.1]; // same game again on the same day
 const DAILY_CAP = 2.0; // per domain per UTC day
 const LIFETIME_CAP = 20; // total growth over the starting score, per domain
-const TAPER_RANGE = 20; // gains shrink in the last 20 points below the ceiling
+const TAPER_RANGE = 10; // gains shrink in the last 20 points below the ceiling
 const TEST_COOLDOWN_DAYS = 7;
 export const RECENT_DAYS = 14;
 
