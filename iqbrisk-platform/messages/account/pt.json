@@ -37,6 +37,12 @@
       "title": "Apoio ao cliente",
       "body": "Dúvidas sobre o teu resultado, faturação ou acesso? Estamos aqui para ajudar.",
       "cta": "Contactar apoio por e-mail"
+    },
+    "theme": {
+      "title": "Aparência",
+      "light": "Claro",
+      "dark": "Escuro",
+      "system": "Sistema"
     }
   }
 }

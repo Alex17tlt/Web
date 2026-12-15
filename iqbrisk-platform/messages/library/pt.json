@@ -281,5 +281,152 @@
     "gainToday": "+{points} hoje",
     "toNextPoint": "{percent}% para {next}",
     "gainLine": "A tua habilidade de {domain} +{points}"
+  },
+  "achievements": {
+    "title": "Conquistas",
+    "subtitle": "Pequenas vitórias que se somam. Cada emblema também te dá XP bónus.",
+    "earnedCount": "{earned} de {total} conquistados",
+    "xpReward": "+{xp} XP",
+    "earnedOn": "Conquistado a {date}",
+    "locked": "Bloqueado",
+    "progress": "{current} de {target}",
+    "nextUp": "A seguir",
+    "latest": "Emblemas recentes",
+    "viewAll": "Ver todos os emblemas",
+    "noneYet": "Joga um jogo ou termina uma lição para ganhares o teu primeiro emblema.",
+    "newBadge": "Novo emblema!",
+    "newBadges": "{count, plural, one {# novo emblema} other {# novos emblemas}}",
+    "toastTitle": "Ganhaste {count, plural, one {um novo emblema} other {# novos emblemas}}!",
+    "toastClose": "Boa!",
+    "toastSeeAll": "Ver os meus emblemas",
+    "categories": {
+      "streak": "Sequências",
+      "games": "Jogos",
+      "skills": "Competências",
+      "learning": "Aprendizagem",
+      "milestones": "Marcos"
+    },
+    "badges": {
+      "streak_3": {
+        "name": "A aquecer",
+        "description": "Fica ativo 3 dias seguidos."
+      },
+      "streak_7": {
+        "name": "Uma semana completa",
+        "description": "Fica ativo 7 dias seguidos."
+      },
+      "streak_14": {
+        "name": "Ritmo de duas semanas",
+        "description": "Fica ativo 14 dias seguidos."
+      },
+      "streak_30": {
+        "name": "Hábito criado",
+        "description": "Fica ativo 30 dias seguidos."
+      },
+      "streak_60": {
+        "name": "Imparável",
+        "description": "Fica ativo 60 dias seguidos."
+      },
+      "streak_100": {
+        "name": "Centurião",
+        "description": "Fica ativo 100 dias seguidos."
+      },
+      "games_first": {
+        "name": "Primeiro passo",
+        "description": "Termina o teu primeiro jogo cerebral."
+      },
+      "games_all_tried": {
+        "name": "Explorador",
+        "description": "Experimenta os 6 jogos cerebrais."
+      },
+      "games_10": {
+        "name": "A arrancar",
+        "description": "Termina 10 jogos cerebrais."
+      },
+      "games_50": {
+        "name": "Assíduo",
+        "description": "Termina 50 jogos cerebrais."
+      },
+      "games_100": {
+        "name": "Dedicado",
+        "description": "Termina 100 jogos cerebrais."
+      },
+      "games_250": {
+        "name": "Mestre dos jogos",
+        "description": "Termina 250 jogos cerebrais."
+      },
+      "tier_gold_first": {
+        "name": "Toque de ouro",
+        "description": "Alcança o nível de ouro em qualquer jogo."
+      },
+      "tier_diamond_first": {
+        "name": "Mente de diamante",
+        "description": "Alcança o nível de diamante em qualquer jogo."
+      },
+      "tier_diamond_5": {
+        "name": "Colecionador de diamantes",
+        "description": "Alcança o nível de diamante 5 vezes."
+      },
+      "diamond_every_game": {
+        "name": "Brilho em tudo",
+        "description": "Alcança o nível de diamante em todos os jogos."
+      },
+      "personal_bests_10": {
+        "name": "Sempre a melhorar",
+        "description": "Supera o teu melhor resultado 10 vezes."
+      },
+      "skill_first_point": {
+        "name": "Primeiro crescimento",
+        "description": "Aumenta qualquer competência em 1 ponto."
+      },
+      "skill_plus_5": {
+        "name": "Progresso real",
+        "description": "Aumenta uma competência em 5 pontos."
+      },
+      "skill_mastered": {
+        "name": "Competência dominada",
+        "description": "Leva uma competência até ao limite de treino."
+      },
+      "skill_all_domains": {
+        "name": "Equilíbrio total",
+        "description": "Melhora as 5 competências em pelo menos 1 ponto."
+      },
+      "lesson_first": {
+        "name": "Mente curiosa",
+        "description": "Completa a tua primeira lição."
+      },
+      "course_first": {
+        "name": "Formado",
+        "description": "Termina um curso completo."
+      },
+      "course_all": {
+        "name": "Erudito",
+        "description": "Termina os 4 cursos."
+      },
+      "test_first": {
+        "name": "Testado",
+        "description": "Termina o teu primeiro teste."
+      },
+      "tests_all": {
+        "name": "Colecionador de testes",
+        "description": "Experimenta os 10 testes."
+      },
+      "day_triple": {
+        "name": "Tripla jogada",
+        "description": "Termina 3 jogos num só dia."
+      },
+      "active_20_of_30": {
+        "name": "Consistente",
+        "description": "Mantém-te ativo em 20 dos últimos 30 dias."
+      },
+      "level_3": {
+        "name": "Estratega",
+        "description": "Atinge o nível 3."
+      },
+      "level_6": {
+        "name": "Mente mestra",
+        "description": "Atinge o nível 6."
+      }
+    }
   }
 }

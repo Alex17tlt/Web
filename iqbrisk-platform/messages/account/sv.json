@@ -37,6 +37,12 @@
       "title": "Support",
       "body": "Frågor om ditt resultat, fakturering eller åtkomst? Vi hjälper dig gärna.",
       "cta": "E-postsupport"
+    },
+    "theme": {
+      "title": "Utseende",
+      "light": "Ljust",
+      "dark": "Mörkt",
+      "system": "System"
     }
   }
 }

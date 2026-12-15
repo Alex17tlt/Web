@@ -33,10 +33,30 @@
       "done": "Pontosság {accuracy}: {hits} találat, {misses} kihagyás, {falseAlarms} téves riasztás."
     },
     "stroopSwitch": {
-      "name": "Stroop váltakozó szabályokkal"
+      "name": "Stroop váltakozó szabályokkal",
+      "description": "Reagálj gyorsan a színekre, miközben kiszűröd a zavaró szavakat. A kognitív rugalmasságot és a gátlókontrollt fejleszti.",
+      "instructions": "Figyeld alaposan a feladatot! Párosítsd a TINTASZÍNT vagy az ÍRT SZÓT, ahogy jelezve van.",
+      "levelLabel": "{level}. szint",
+      "cueInk": "PÁROSÍTSD A TINTASZÍNT",
+      "cueWord": "PÁROSÍTSD AZ ÍRT SZÓT",
+      "trial": "{current}/{total} próba",
+      "done": "Pontosság: {accuracy} – {total} közül {correct} helyes, átlagosan {avgTime} mp alatt.",
+      "colors": {
+        "red": "Piros",
+        "blue": "Kék",
+        "green": "Zöld",
+        "yellow": "Sárga"
+      }
     },
     "symbolMatch": {
-      "name": "Szimbólumpárosítás"
+      "name": "Szimbólumpárosítás",
+      "description": "Párosítsd a szimbólumokat a számokhoz a lehető leggyorsabban, 60 másodperc alatt. A mentális kódolást és a feldolgozási sebességet méri.",
+      "instructions": "Használd a fenti kódkulcsot! Koppints minden szimbólumhoz a megfelelő számra, mielőtt lejár az idő.",
+      "levelLabel": "{count} szimbólum",
+      "timeLeft": "Hátralévő idő",
+      "matches": "Egyezések",
+      "combo": "Sorozat",
+      "done": "{count} helyes párosítást végeztél 60 másodperc alatt {mistakes, plural, =0 {hiba nélkül} one {# hibával} other {# hibával}}."
     },
     "ruleRush": {
       "name": "Szabályroham",
@@ -55,6 +75,45 @@
       "soundOn": "Hang be",
       "soundOff": "Hang ki",
       "done": "{count} fejtörőt oldottál meg 60 másodperc alatt."
+    },
+    "streak": {
+      "count": "{count} napos sorozat",
+      "activeToday": "A sorozat aktív! Játssz holnap is, hogy folytatódjon!",
+      "atRisk": "Játssz ma, hogy megőrizd a {count} napos sorozatod!",
+      "start": "Játssz ma egy játékot, hogy elinduljon a napi sorozatod!"
+    },
+    "dailyWorkout": {
+      "title": "Napi agyedzés",
+      "progress": "{completed}/{target} játék",
+      "done": "A napi edzés kész! +50 XP bónuszt szereztél",
+      "recommend": "Javasolt következő: {game}",
+      "completedTitle": "Edzés kész"
+    },
+    "tier": {
+      "diamond": "Gyémánt",
+      "gold": "Arany",
+      "silver": "Ezüst",
+      "bronze": "Bronz",
+      "topPercent": "Legjobb {percent}%"
+    },
+    "celebration": {
+      "title": "Játék kész!",
+      "newBest": "Új személyes rekord!",
+      "xpEarned": "+{xp} XP",
+      "streakBonus": "Sorozat meghosszabbítva!",
+      "streakAt": "{count} aktív nap",
+      "dailyWorkoutBonus": "Napi cél teljesítve!",
+      "nextGame": "Következő agyjáték →",
+      "playAgain": "Játssz újra",
+      "allGames": "Összes játék"
+    },
+    "memoryMatrix": {
+      "name": "Memóriamátrix",
+      "description": "Jegyezd meg és idézd vissza a felvillanó mintázatokat. A térbeli munkamemóriát edzi.",
+      "instructions": "Figyeld jól a rácsot! Ha a mezők eltűnnek, koppints az összes cellára, ami korábban világított.",
+      "levelLabel": "{size} × {size}",
+      "trial": "{current}/{total} kör",
+      "done": "Pontosság: {accuracy} – {total} mezőből {correct} helyesen visszaidézve."
     }
   },
   "courses": {
@@ -222,5 +281,152 @@
     "gainToday": "+{points} ma",
     "toNextPoint": "{percent}% a {next} szintig",
     "gainLine": "A {domain} képességed +{points}"
+  },
+  "achievements": {
+    "title": "Eredmények",
+    "subtitle": "Kis győzelmek, amelyek összeadódnak. Minden jelvényért bónusz XP is jár.",
+    "earnedCount": "{earned}/{total} megszerezve",
+    "xpReward": "+{xp} XP",
+    "earnedOn": "Megszerezve: {date}",
+    "locked": "Zárolt",
+    "progress": "{current}/{target}",
+    "nextUp": "Következik",
+    "latest": "Legutóbbi jelvények",
+    "viewAll": "Összes jelvény",
+    "noneYet": "Játssz egy játékot vagy fejezz be egy leckét, hogy megszerezd az első jelvényedet.",
+    "newBadge": "Új jelvény!",
+    "newBadges": "{count, plural, one {# új jelvény} other {# új jelvény}}",
+    "toastTitle": "Szereztél {count, plural, one {egy új jelvényt} other {# új jelvényt}}!",
+    "toastClose": "Szuper!",
+    "toastSeeAll": "Jelvényeim",
+    "categories": {
+      "streak": "Sorozatok",
+      "games": "Játékok",
+      "skills": "Készségek",
+      "learning": "Tanulás",
+      "milestones": "Mérföldkövek"
+    },
+    "badges": {
+      "streak_3": {
+        "name": "Bemelegítés",
+        "description": "Légy aktív 3 napig egymás után."
+      },
+      "streak_7": {
+        "name": "Egy teljes hét",
+        "description": "Légy aktív 7 napig egymás után."
+      },
+      "streak_14": {
+        "name": "Kéthetes ritmus",
+        "description": "Légy aktív 14 napig egymás után."
+      },
+      "streak_30": {
+        "name": "Szokás kialakítva",
+        "description": "Légy aktív 30 napig egymás után."
+      },
+      "streak_60": {
+        "name": "Megállíthatatlan",
+        "description": "Légy aktív 60 napig egymás után."
+      },
+      "streak_100": {
+        "name": "Centurio",
+        "description": "Légy aktív 100 napig egymás után."
+      },
+      "games_first": {
+        "name": "Első lépés",
+        "description": "Fejezd be az első agyjátékodat."
+      },
+      "games_all_tried": {
+        "name": "Felfedező",
+        "description": "Próbáld ki mind a 6 agyjátékot."
+      },
+      "games_10": {
+        "name": "Beindulva",
+        "description": "Fejezz be 10 agyjátékot."
+      },
+      "games_50": {
+        "name": "Rendszeres",
+        "description": "Fejezz be 50 agyjátékot."
+      },
+      "games_100": {
+        "name": "Kitartó",
+        "description": "Fejezz be 100 agyjátékot."
+      },
+      "games_250": {
+        "name": "Játékmester",
+        "description": "Fejezz be 250 agyjátékot."
+      },
+      "tier_gold_first": {
+        "name": "Aranyszerű érintés",
+        "description": "Érd el az arany fokozatot bármelyik játékban."
+      },
+      "tier_diamond_first": {
+        "name": "Gyémánt elme",
+        "description": "Érd el a gyémánt fokozatot bármelyik játékban."
+      },
+      "tier_diamond_5": {
+        "name": "Gyémántgyűjtő",
+        "description": "Érd el a gyémánt fokozatot 5 alkalommal."
+      },
+      "diamond_every_game": {
+        "name": "Sokoldalú ragyogás",
+        "description": "Érd el a gyémánt fokozatot minden játékban."
+      },
+      "personal_bests_10": {
+        "name": "Folyamatos fejlődés",
+        "description": "Felülmúld a saját legjobb eredményedet 10 alkalommal."
+      },
+      "skill_first_point": {
+        "name": "Első fejlődés",
+        "description": "Növelj meg bármelyik képességet 1 ponttal."
+      },
+      "skill_plus_5": {
+        "name": "Valódi előrehaladás",
+        "description": "Növelj meg egy képességet 5 ponttal."
+      },
+      "skill_mastered": {
+        "name": "Képesség elsajátítva",
+        "description": "Vidd el az egyik képességet egészen a gyakorlási határáig."
+      },
+      "skill_all_domains": {
+        "name": "Sokoldalú",
+        "description": "Emeld legalább 1 ponttal mind az 5 képességet."
+      },
+      "lesson_first": {
+        "name": "Kíváncsi elme",
+        "description": "Fejezd be az első leckédet."
+      },
+      "course_first": {
+        "name": "Végzett",
+        "description": "Fejezz be egy teljes tanfolyamot."
+      },
+      "course_all": {
+        "name": "Tudós",
+        "description": "Fejezd be mind a 4 tanfolyamot."
+      },
+      "test_first": {
+        "name": "Kipróbált",
+        "description": "Fejezd be az első tesztedet."
+      },
+      "tests_all": {
+        "name": "Tesztgyűjtő",
+        "description": "Próbáld ki mind a 10 tesztet."
+      },
+      "day_triple": {
+        "name": "Tripla teljesítés",
+        "description": "Fejezz be 3 játékot egyetlen nap alatt."
+      },
+      "active_20_of_30": {
+        "name": "Kitartó",
+        "description": "Légy aktív az elmúlt 30 nap 20 napján."
+      },
+      "level_3": {
+        "name": "Stratég",
+        "description": "Érd el a 3. szintet."
+      },
+      "level_6": {
+        "name": "Agymester",
+        "description": "Érd el a 6. szintet."
+      }
+    }
   }
 }

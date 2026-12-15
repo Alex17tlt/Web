@@ -33,10 +33,30 @@
       "done": "Tarkkuus {accuracy}: {hits} osumaa, {misses} ohi, {falseAlarms} virhehälytystä."
     },
     "stroopSwitch": {
-      "name": "Stroop vaihtuvilla säännöillä"
+      "name": "Stroop vaihtuvilla säännöillä",
+      "description": "Reagoi nopeasti väreihin suodattaessaan ristiriitaisia sanoja. Harjoittaa kognitiivista joustavuutta ja estoa.",
+      "instructions": "Katso ohjetta huolellisesti. Yhdistä joko MUSTEEN VÄRIIN tai KIRJOITETTUUN SANAAN ohjeen mukaan.",
+      "levelLabel": "Taso {level}",
+      "cueInk": "YHDISTÄ MUSTEEN VÄRI",
+      "cueWord": "YHDISTÄ SANATEKSTI",
+      "trial": "Koe {current} / {total}",
+      "done": "Tarkkuus {accuracy}: {correct} / {total} oikein, keskimäärin {avgTime}s.",
+      "colors": {
+        "red": "Punainen",
+        "blue": "Sininen",
+        "green": "Vihreä",
+        "yellow": "Keltainen"
+      }
     },
     "symbolMatch": {
-      "name": "Symbolien yhdistäminen"
+      "name": "Symbolien yhdistäminen",
+      "description": "Yhdistä symbolit numeroihin mahdollisimman nopeasti 60 sekunnissa. Testaa henkistä koodausta ja käsittelynopeutta.",
+      "instructions": "Käytä yläosan avainkoodia. Napauta vastaava numero jokaiselle symbolille ennen kuin aika loppuu.",
+      "levelLabel": "{count} symbolia",
+      "timeLeft": "Aikaa jäljellä",
+      "matches": "Osumat",
+      "combo": "Putki",
+      "done": "Teit {count} oikeaa paria 60 sekunnissa, {mistakes, plural, =0 {ilman virheitä} one {# virheellä} other {# virheellä}}."
     },
     "ruleRush": {
       "name": "Sääntöryntäys",
@@ -55,6 +75,45 @@
       "soundOn": "Ääni päällä",
       "soundOff": "Ääni pois",
       "done": "Ratkaisit {count} tehtävää 60 sekunnissa."
+    },
+    "streak": {
+      "count": "{count} päivän putki",
+      "activeToday": "Putki käynnissä! Pelaa huomenna jatkaaksesi sitä.",
+      "atRisk": "Pelaa tänään ylläpitääksesi {count} päivän putkesi!",
+      "start": "Pelaa peli tänään aloittaaksesi päivittäisen aivoputkesi!"
+    },
+    "dailyWorkout": {
+      "title": "Päivittäinen aivotreeni",
+      "progress": "{completed} / {target} peliä",
+      "done": "Päivittäinen treeni valmis! +50 XP bonus ansaittu",
+      "recommend": "Suositeltu seuraava: {game}",
+      "completedTitle": "Treeni valmis"
+    },
+    "tier": {
+      "diamond": "Timantti",
+      "gold": "Kulta",
+      "silver": "Hopea",
+      "bronze": "Pronssi",
+      "topPercent": "Parhaat {percent} %"
+    },
+    "celebration": {
+      "title": "Peli ohi!",
+      "newBest": "Uusi ennätyksesi!",
+      "xpEarned": "+{xp} XP",
+      "streakBonus": "Putki pidennetty!",
+      "streakAt": "{count} päivää aktiivisena",
+      "dailyWorkoutBonus": "Päivittäinen tavoite saavutettu!",
+      "nextGame": "Seuraava aivopeli →",
+      "playAgain": "Pelaa uudelleen",
+      "allGames": "Kaikki pelit"
+    },
+    "memoryMatrix": {
+      "name": "Muistimatriisi",
+      "description": "Muista ja toista välähtäviä ruutukuvioita. Harjoittaa spatiaalista työmuistia.",
+      "instructions": "Katso ruudukkoa huolellisesti. Kun ruudut katoavat, napauta kaikkia valossa olleita ruutuja.",
+      "levelLabel": "{size} × {size}",
+      "trial": "Kierros {current} / {total}",
+      "done": "Tarkkuus {accuracy}: {correct} / {total} ruutua muistettu oikein."
     }
   },
   "courses": {
@@ -222,5 +281,152 @@
     "gainToday": "+{points} tänään",
     "toNextPoint": "{percent} % kohti {next}",
     "gainLine": "{domain}-taitosi +{points}"
+  },
+  "achievements": {
+    "title": "Saavutukset",
+    "subtitle": "Pienet voitot, jotka kasautuvat. Jokainen merkki tuo myös bonus-XP:tä.",
+    "earnedCount": "Ansaittu {earned}/{total}",
+    "xpReward": "+{xp} XP",
+    "earnedOn": "Ansaittu {date}",
+    "locked": "Lukittu",
+    "progress": "{current} / {target}",
+    "nextUp": "Seuraavaksi",
+    "latest": "Uusimmat merkit",
+    "viewAll": "Näytä kaikki merkit",
+    "noneYet": "Pelaa peli tai suorita oppitunti loppuun, niin ansaitset ensimmäisen merkkisi.",
+    "newBadge": "Uusi merkki!",
+    "newBadges": "{count, plural, one {# uusi merkki} other {# uutta merkkiä}}",
+    "toastTitle": "Ansaitsit {count, plural, one {uuden merkin} other {# uutta merkkiä}}!",
+    "toastClose": "Hienoa!",
+    "toastSeeAll": "Katso merkkini",
+    "categories": {
+      "streak": "Putket",
+      "games": "Pelit",
+      "skills": "Taidot",
+      "learning": "Oppiminen",
+      "milestones": "Virstanpylväät"
+    },
+    "badges": {
+      "streak_3": {
+        "name": "Lämmittely",
+        "description": "Ole aktiivinen 3 päivää peräkkäin."
+      },
+      "streak_7": {
+        "name": "Kokonainen viikko",
+        "description": "Ole aktiivinen 7 päivää peräkkäin."
+      },
+      "streak_14": {
+        "name": "Kahden viikon rytmi",
+        "description": "Ole aktiivinen 14 päivää peräkkäin."
+      },
+      "streak_30": {
+        "name": "Tottumus vakiintunut",
+        "description": "Ole aktiivinen 30 päivää peräkkäin."
+      },
+      "streak_60": {
+        "name": "Pysäyttämätön",
+        "description": "Ole aktiivinen 60 päivää peräkkäin."
+      },
+      "streak_100": {
+        "name": "Satasankari",
+        "description": "Ole aktiivinen 100 päivää peräkkäin."
+      },
+      "games_first": {
+        "name": "Ensimmäinen siirto",
+        "description": "Pelaa ensimmäinen aivopelisi loppuun."
+      },
+      "games_all_tried": {
+        "name": "Tutkimusmatkailija",
+        "description": "Kokeile kaikkia 6 aivopeliä."
+      },
+      "games_10": {
+        "name": "Vauhtiin",
+        "description": "Pelaa 10 aivopeliä loppuun."
+      },
+      "games_50": {
+        "name": "Vakiopelaaja",
+        "description": "Pelaa 50 aivopeliä loppuun."
+      },
+      "games_100": {
+        "name": "Omistautunut",
+        "description": "Pelaa 100 aivopeliä loppuun."
+      },
+      "games_250": {
+        "name": "Pelimestari",
+        "description": "Pelaa 250 aivopeliä loppuun."
+      },
+      "tier_gold_first": {
+        "name": "Kultainen ote",
+        "description": "Saavuta kultataso jossakin pelissä."
+      },
+      "tier_diamond_first": {
+        "name": "Timanttiaivot",
+        "description": "Saavuta timanttitaso jossakin pelissä."
+      },
+      "tier_diamond_5": {
+        "name": "Timanttikeräilijä",
+        "description": "Saavuta timanttitaso 5 kertaa."
+      },
+      "diamond_every_game": {
+        "name": "Kaikin puolin loistava",
+        "description": "Saavuta timanttitaso jokaisessa pelissä."
+      },
+      "personal_bests_10": {
+        "name": "Aina eteenpäin",
+        "description": "Päihitä oma ennätyksesi 10 kertaa."
+      },
+      "skill_first_point": {
+        "name": "Ensimmäinen kasvu",
+        "description": "Paranna mitä tahansa taitoa yhdellä pisteellä."
+      },
+      "skill_plus_5": {
+        "name": "Todellista edistymistä",
+        "description": "Paranna jotain taitoa 5 pisteellä."
+      },
+      "skill_mastered": {
+        "name": "Taito hallussa",
+        "description": "Vie jokin taito harjoitusrajalle asti."
+      },
+      "skill_all_domains": {
+        "name": "Monipuolinen",
+        "description": "Paranna kaikkia 5 taitoa vähintään yhdellä pisteellä."
+      },
+      "lesson_first": {
+        "name": "Uteliaat aivot",
+        "description": "Suorita ensimmäinen oppituntisi loppuun."
+      },
+      "course_first": {
+        "name": "Valmistunut",
+        "description": "Suorita koko kurssi loppuun."
+      },
+      "course_all": {
+        "name": "Tutkija",
+        "description": "Suorita kaikki 4 kurssia loppuun."
+      },
+      "test_first": {
+        "name": "Testattu",
+        "description": "Suorita ensimmäinen testisi loppuun."
+      },
+      "tests_all": {
+        "name": "Testikeräilijä",
+        "description": "Kokeile kaikkia 10 testiä."
+      },
+      "day_triple": {
+        "name": "Kolmoisvoitto",
+        "description": "Suorita 3 peliä loppuun yhden päivän aikana."
+      },
+      "active_20_of_30": {
+        "name": "Johdonmukainen",
+        "description": "Ole aktiivisena 20 päivänä viimeisen 30 päivän aikana."
+      },
+      "level_3": {
+        "name": "Strategi",
+        "description": "Saavuta taso 3."
+      },
+      "level_6": {
+        "name": "Nero",
+        "description": "Saavuta taso 6."
+      }
+    }
   }
 }

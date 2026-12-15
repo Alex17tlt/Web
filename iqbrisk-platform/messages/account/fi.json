@@ -37,6 +37,12 @@
       "title": "Tuki",
       "body": "Kysyttävää tuloksistasi, laskutuksesta tai pääsystä palveluun? Autamme mielellämme.",
       "cta": "Lähetä tukeen sähköpostia"
+    },
+    "theme": {
+      "title": "Ulkoasu",
+      "light": "Vaalea",
+      "dark": "Tumma",
+      "system": "Järjestelmä"
     }
   }
 }

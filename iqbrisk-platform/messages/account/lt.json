@@ -37,6 +37,12 @@
       "title": "Pagalba",
       "body": "Turi klausimų apie savo rezultatą, atsiskaitymą ar prieigą? Mielai padėsime.",
       "cta": "Rašyti į pagalbą"
+    },
+    "theme": {
+      "title": "Appearance",
+      "light": "Light",
+      "dark": "Dark",
+      "system": "System"
     }
   }
 }

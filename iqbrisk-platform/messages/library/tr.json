@@ -33,10 +33,30 @@
       "done": "Doğruluk {accuracy}: {hits} isabet, {misses} kaçırılan, {falseAlarms} yanlış alarm."
     },
     "stroopSwitch": {
-      "name": "Değişen Kurallarla Stroop"
+      "name": "Değişen Kurallarla Stroop",
+      "description": "Çelişkili kelimeleri eleyerek renklere hızlıca tepki ver. Bilişsel esnekliği ve dürtü kontrolünü geliştirir.",
+      "instructions": "Yönergeyi dikkatlice incele. Belirtildiği şekilde ya MÜREKKEP RENGİNİ ya da YAZILI KELİMEYİ eşleştir.",
+      "levelLabel": "Seviye {level}",
+      "cueInk": "MÜREKKEP RENGİNİ EŞLEŞTİR",
+      "cueWord": "YAZILI KELİMEYİ EŞLEŞTİR",
+      "trial": "Deneme {current}/{total}",
+      "done": "Doğruluk {accuracy}: {total} denemeden {correct} doğru, ortalama {avgTime} sn.",
+      "colors": {
+        "red": "Kırmızı",
+        "blue": "Mavi",
+        "green": "Yeşil",
+        "yellow": "Sarı"
+      }
     },
     "symbolMatch": {
-      "name": "Sembol Eşleştirme"
+      "name": "Sembol Eşleştirme",
+      "description": "60 saniyede sembolleri rakamlarla olabildiğince hızlı eşleştir. Zihinsel kodlama ve işlem hızını ölçer.",
+      "instructions": "Üstteki kod tablosunu kullan. Süre bitmeden her sembolün karşılık geldiği rakama dokun.",
+      "levelLabel": "{count} Sembol",
+      "timeLeft": "Kalan Süre",
+      "matches": "Eşleşme",
+      "combo": "Seri",
+      "done": "60 saniyede {count} doğru eşleştirmeyi {mistakes, plural, =0 {hatasız} one {# hata ile} other {# hata ile}} tamamladın."
     },
     "ruleRush": {
       "name": "Kural Koşusu",
@@ -55,6 +75,45 @@
       "soundOn": "Ses açık",
       "soundOff": "Ses kapalı",
       "done": "60 saniyede {count} bulmaca çözdün."
+    },
+    "streak": {
+      "count": "{count} Günlük Seri",
+      "activeToday": "Serin aktif! Devam etmesi için yarın da oyna.",
+      "atRisk": "{count} günlük serini korumak için bugün oyna!",
+      "start": "Günlük beyin serini başlatmak için bugün bir oyun oyna!"
+    },
+    "dailyWorkout": {
+      "title": "Günlük Beyin Antrenmanı",
+      "progress": "{target} oyundan {completed} tamamlandı",
+      "done": "Günlük antrenman tamamlandı! +50 XP bonus kazandın",
+      "recommend": "Sıradaki öneri: {game}",
+      "completedTitle": "Antrenman Tamamlandı"
+    },
+    "tier": {
+      "diamond": "Elmas",
+      "gold": "Altın",
+      "silver": "Gümüş",
+      "bronze": "Bronz",
+      "topPercent": "En iyi %{percent}"
+    },
+    "celebration": {
+      "title": "Oyun Bitti!",
+      "newBest": "Yeni Kişisel Rekor!",
+      "xpEarned": "+{xp} XP",
+      "streakBonus": "Seri Uzatıldı!",
+      "streakAt": "{count} Gün Aktif",
+      "dailyWorkoutBonus": "Günlük Hedef Tamamlandı!",
+      "nextGame": "Sıradaki Beyin Oyunu →",
+      "playAgain": "Tekrar Oyna",
+      "allGames": "Tüm Oyunlar"
+    },
+    "memoryMatrix": {
+      "name": "Hafıza Matrisi",
+      "description": "Yanıp sönen kare desenlerini hatırla ve yeniden oluştur. Mekânsal çalışma belleğini geliştirir.",
+      "instructions": "Izgarayı dikkatle izle. Kareler kaybolduğunda, yanan tüm hücrelere dokun.",
+      "levelLabel": "{size} × {size}",
+      "trial": "Tur {current}/{total}",
+      "done": "Doğruluk {accuracy}: {total} kareden {correct} tanesi doğru hatırlandı."
     }
   },
   "courses": {
@@ -222,5 +281,152 @@
     "gainToday": "Bugün +{points}",
     "toNextPoint": "{next} için %{percent}",
     "gainLine": "{domain} becerin +{points}"
+  },
+  "achievements": {
+    "title": "Başarımlar",
+    "subtitle": "Küçük zaferler birikir. Her rozet sana ayrıca bonus XP kazandırır.",
+    "earnedCount": "{total} rozetten {earned} kazanıldı",
+    "xpReward": "+{xp} XP",
+    "earnedOn": "{date} tarihinde kazanıldı",
+    "locked": "Kilitli",
+    "progress": "{current} / {target}",
+    "nextUp": "Sıradaki",
+    "latest": "Son rozetler",
+    "viewAll": "Tüm rozetleri gör",
+    "noneYet": "İlk rozetini kazanmak için bir oyun oyna ya da bir ders tamamla.",
+    "newBadge": "Yeni rozet!",
+    "newBadges": "{count, plural, one {# yeni rozet} other {# yeni rozet}}",
+    "toastTitle": "{count, plural, one {Yeni bir rozet} other {# yeni rozet}} kazandın!",
+    "toastClose": "Harika!",
+    "toastSeeAll": "Rozetlerimi gör",
+    "categories": {
+      "streak": "Seri",
+      "games": "Oyunlar",
+      "skills": "Beceriler",
+      "learning": "Öğrenme",
+      "milestones": "Kilometre taşları"
+    },
+    "badges": {
+      "streak_3": {
+        "name": "Isınma",
+        "description": "3 gün üst üste aktif ol."
+      },
+      "streak_7": {
+        "name": "Tam bir hafta",
+        "description": "7 gün üst üste aktif ol."
+      },
+      "streak_14": {
+        "name": "İki haftalık ritim",
+        "description": "14 gün üst üste aktif ol."
+      },
+      "streak_30": {
+        "name": "Alışkanlık oturdu",
+        "description": "30 gün üst üste aktif ol."
+      },
+      "streak_60": {
+        "name": "Durmak yok",
+        "description": "60 gün üst üste aktif ol."
+      },
+      "streak_100": {
+        "name": "Yüzbaşı",
+        "description": "100 gün üst üste aktif ol."
+      },
+      "games_first": {
+        "name": "İlk hamle",
+        "description": "İlk beyin oyununu tamamla."
+      },
+      "games_all_tried": {
+        "name": "Kaşif",
+        "description": "6 beyin oyununun hepsini dene."
+      },
+      "games_10": {
+        "name": "Yolun başı",
+        "description": "10 beyin oyunu tamamla."
+      },
+      "games_50": {
+        "name": "Düzenli",
+        "description": "50 beyin oyunu tamamla."
+      },
+      "games_100": {
+        "name": "Kararlı",
+        "description": "100 beyin oyunu tamamla."
+      },
+      "games_250": {
+        "name": "Oyun ustası",
+        "description": "250 beyin oyunu tamamla."
+      },
+      "tier_gold_first": {
+        "name": "Altın dokunuş",
+        "description": "Herhangi bir oyunda altın seviyeye ulaş."
+      },
+      "tier_diamond_first": {
+        "name": "Elmas zihin",
+        "description": "Herhangi bir oyunda elmas seviyeye ulaş."
+      },
+      "tier_diamond_5": {
+        "name": "Elmas koleksiyoncusu",
+        "description": "5 kez elmas seviyeye ulaş."
+      },
+      "diamond_every_game": {
+        "name": "Her yönden parlak",
+        "description": "Her oyunda elmas seviyeye ulaş."
+      },
+      "personal_bests_10": {
+        "name": "Hep daha iyiye",
+        "description": "Kendi rekorunu 10 kez kır."
+      },
+      "skill_first_point": {
+        "name": "İlk gelişim",
+        "description": "Herhangi bir beceriyi 1 puan yükselt."
+      },
+      "skill_plus_5": {
+        "name": "Gerçek ilerleme",
+        "description": "Bir beceriyi 5 puan yükselt."
+      },
+      "skill_mastered": {
+        "name": "Beceride ustalık",
+        "description": "Bir beceriyi antrenman sınırına kadar yükselt."
+      },
+      "skill_all_domains": {
+        "name": "Dengeli gelişim",
+        "description": "5 beceriyi de en az 1 puan geliştir."
+      },
+      "lesson_first": {
+        "name": "Meraklı zihin",
+        "description": "İlk dersini tamamla."
+      },
+      "course_first": {
+        "name": "Mezun",
+        "description": "Bir kursu tamamen bitir."
+      },
+      "course_all": {
+        "name": "Bilgin",
+        "description": "4 kursun tamamını bitir."
+      },
+      "test_first": {
+        "name": "Test tamam",
+        "description": "İlk testini tamamla."
+      },
+      "tests_all": {
+        "name": "Test koleksiyoncusu",
+        "description": "10 testin tümünü dene."
+      },
+      "day_triple": {
+        "name": "Üçlü seri",
+        "description": "Tek günde 3 oyun tamamla."
+      },
+      "active_20_of_30": {
+        "name": "İstikrarlı",
+        "description": "Son 30 günün 20'sinde aktif ol."
+      },
+      "level_3": {
+        "name": "Stratejist",
+        "description": "3. seviyeye ulaş."
+      },
+      "level_6": {
+        "name": "Deha",
+        "description": "6. seviyeye ulaş."
+      }
+    }
   }
 }

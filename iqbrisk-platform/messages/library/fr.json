@@ -281,5 +281,152 @@
     "gainToday": "+{points} aujourd'hui",
     "toNextPoint": "{percent}% vers {next}",
     "gainLine": "Ta compétence {domain} +{points}"
+  },
+  "achievements": {
+    "title": "Réussites",
+    "subtitle": "De petites victoires qui s'accumulent. Chaque badge te rapporte aussi des XP en bonus.",
+    "earnedCount": "{earned} sur {total} obtenus",
+    "xpReward": "+{xp} XP",
+    "earnedOn": "Obtenu le {date}",
+    "locked": "Verrouillé",
+    "progress": "{current} sur {target}",
+    "nextUp": "Prochain objectif",
+    "latest": "Derniers badges",
+    "viewAll": "Voir tous les badges",
+    "noneYet": "Joue à un jeu ou termine une leçon pour gagner ton premier badge.",
+    "newBadge": "Nouveau badge !",
+    "newBadges": "{count, plural, one {# nouveau badge} other {# nouveaux badges}}",
+    "toastTitle": "Tu as gagné {count, plural, one {un nouveau badge} other {# nouveaux badges}} !",
+    "toastClose": "Super !",
+    "toastSeeAll": "Voir mes badges",
+    "categories": {
+      "streak": "Séries",
+      "games": "Jeux",
+      "skills": "Compétences",
+      "learning": "Apprentissage",
+      "milestones": "Étapes"
+    },
+    "badges": {
+      "streak_3": {
+        "name": "Échauffement",
+        "description": "Sois actif 3 jours de suite."
+      },
+      "streak_7": {
+        "name": "Une semaine complète",
+        "description": "Sois actif 7 jours de suite."
+      },
+      "streak_14": {
+        "name": "Rythme de deux semaines",
+        "description": "Sois actif 14 jours de suite."
+      },
+      "streak_30": {
+        "name": "Habitude prise",
+        "description": "Sois actif 30 jours de suite."
+      },
+      "streak_60": {
+        "name": "Inarrêtable",
+        "description": "Sois actif 60 jours de suite."
+      },
+      "streak_100": {
+        "name": "Centurion",
+        "description": "Sois actif 100 jours de suite."
+      },
+      "games_first": {
+        "name": "Premier pas",
+        "description": "Termine ton premier jeu cérébral."
+      },
+      "games_all_tried": {
+        "name": "Explorateur",
+        "description": "Essaie les 6 jeux cérébraux."
+      },
+      "games_10": {
+        "name": "Bien lancé",
+        "description": "Termine 10 jeux cérébraux."
+      },
+      "games_50": {
+        "name": "Régulier",
+        "description": "Termine 50 jeux cérébraux."
+      },
+      "games_100": {
+        "name": "Assidu",
+        "description": "Termine 100 jeux cérébraux."
+      },
+      "games_250": {
+        "name": "Maître du jeu",
+        "description": "Termine 250 jeux cérébraux."
+      },
+      "tier_gold_first": {
+        "name": "Golden touch",
+        "description": "Reach gold tier in any game."
+      },
+      "tier_diamond_first": {
+        "name": "Diamond mind",
+        "description": "Reach diamond tier in any game."
+      },
+      "tier_diamond_5": {
+        "name": "Diamond collector",
+        "description": "Reach diamond tier 5 times."
+      },
+      "diamond_every_game": {
+        "name": "All-round brilliance",
+        "description": "Reach diamond tier in every game."
+      },
+      "personal_bests_10": {
+        "name": "Always improving",
+        "description": "Beat your own best result 10 times."
+      },
+      "skill_first_point": {
+        "name": "First growth",
+        "description": "Raise any skill by 1 point."
+      },
+      "skill_plus_5": {
+        "name": "Real progress",
+        "description": "Raise a skill by 5 points."
+      },
+      "skill_mastered": {
+        "name": "Skill mastered",
+        "description": "Take a skill all the way to its practice limit."
+      },
+      "skill_all_domains": {
+        "name": "Well rounded",
+        "description": "Improve all 5 skills by at least 1 point."
+      },
+      "lesson_first": {
+        "name": "Curious mind",
+        "description": "Complete your first lesson."
+      },
+      "course_first": {
+        "name": "Graduate",
+        "description": "Finish a whole course."
+      },
+      "course_all": {
+        "name": "Scholar",
+        "description": "Finish all 4 courses."
+      },
+      "test_first": {
+        "name": "Tested",
+        "description": "Finish your first test."
+      },
+      "tests_all": {
+        "name": "Test collector",
+        "description": "Try all 10 tests."
+      },
+      "day_triple": {
+        "name": "Triple play",
+        "description": "Finish 3 games in one day."
+      },
+      "active_20_of_30": {
+        "name": "Consistent",
+        "description": "Be active on 20 of the last 30 days."
+      },
+      "level_3": {
+        "name": "Strategist",
+        "description": "Reach level 3."
+      },
+      "level_6": {
+        "name": "Mastermind",
+        "description": "Reach level 6."
+      }
+    }
   }
 }

@@ -33,10 +33,30 @@
       "done": "Täpsus {accuracy}: {hits} tabamust, {misses} möödalasku, {falseAlarms} valehäiret."
     },
     "stroopSwitch": {
-      "name": "Stroopi test vahelduvate reeglitega"
+      "name": "Stroopi test vahelduvate reeglitega",
+      "description": "Reageeri värvi kiiresti, ignoreerides vastuolulisi sõnu. Treenib kognitiivset paindlikkust ja inhibitsiooni.",
+      "instructions": "Vaata juhist tähelepanelikult. Võrdle kas TINDI VÄRVI või KIRJUTATUD SÕNA, nagu juhitud.",
+      "levelLabel": "Tase {level}",
+      "cueInk": "VÕRDLE TINDI VÄRVI",
+      "cueWord": "VÕRDLE SÕNA TEKSTI",
+      "trial": "Katse {current} {total}st",
+      "done": "Täpsus {accuracy}: {correct} {total}st õigesti, keskmine aeg {avgTime}s.",
+      "colors": {
+        "red": "Punane",
+        "blue": "Sinine",
+        "green": "Roheline",
+        "yellow": "Kollane"
+      }
     },
     "symbolMatch": {
-      "name": "Sümbolite sobitamine"
+      "name": "Sümbolite sobitamine",
+      "description": "Ühenda sümbolid numbritega nii kiiresti kui võimalik 60 sekundiga. Testib vaimset kodeerimist ja töötluskiirust.",
+      "instructions": "Kasuta üleval olevat võtmetabelit. Koputa iga sümbi vastavat numbrit enne, kui aeg otsa saab.",
+      "levelLabel": "{count} sümbolit",
+      "timeLeft": "Aega jäänud",
+      "matches": "Sobitused",
+      "combo": "Jada",
+      "done": "Tegi 60 sekundiga {count} õiget vastet {mistakes, plural, =0 {ilma vigadeta} one {# veaga} other {# veaga}}."
     },
     "ruleRush": {
       "name": "Reegliralli",
@@ -55,6 +75,45 @@
       "soundOn": "Heli sisse",
       "soundOff": "Heli välja",
       "done": "Lahendasid {count} mõistatust 60 sekundiga."
+    },
+    "streak": {
+      "count": "{count} päeva järjest",
+      "activeToday": "Jada käib! Mängi homme, et seda jätkata.",
+      "atRisk": "Mängi täna, et hoida oma {count} päeva pikkune jada!",
+      "start": "Mängi täna mängu ja alusta oma igapäevast ajujada!"
+    },
+    "dailyWorkout": {
+      "title": "Igapäevane ajuvõimlemine",
+      "progress": "{completed} {target} mängust",
+      "done": "Igapäevane treening tehtud! +50 XP boonus teenitud",
+      "recommend": "Järgmine soovitus: {game}",
+      "completedTitle": "Treening tehtud"
+    },
+    "tier": {
+      "diamond": "Teemant",
+      "gold": "Kuld",
+      "silver": "Hõbe",
+      "bronze": "Pronks",
+      "topPercent": "Top {percent}%"
+    },
+    "celebration": {
+      "title": "Mäng läbi!",
+      "newBest": "Uus isiklik rekord!",
+      "xpEarned": "+{xp} XP",
+      "streakBonus": "Jada pikenes!",
+      "streakAt": "{count} aktiivset päeva",
+      "dailyWorkoutBonus": "Igapäevane eesmärk täidetud!",
+      "nextGame": "Järgmine ajumäng →",
+      "playAgain": "Mängi uuesti",
+      "allGames": "Kõik mängud"
+    },
+    "memoryMatrix": {
+      "name": "Mälumaatriks",
+      "description": "Jäta meelde ja taasta vilkuvad ruutude mustrid. Treenib ruumilist töömälu.",
+      "instructions": "Vaata ruudustikku tähelepanelikult. Kui ruudud kaovad, koputa kõiki lahtreid, mis olid süttinud.",
+      "levelLabel": "{size} × {size}",
+      "trial": "Voor {current} {total}st",
+      "done": "Täpsus {accuracy}: {correct} {total} ruudust õigesti meenutatud."
     }
   },
   "courses": {
@@ -222,5 +281,152 @@
     "gainToday": "+{points} täna",
     "toNextPoint": "{percent}% kuni {next}",
     "gainLine": "Sinu {domain} oskus +{points}"
+  },
+  "achievements": {
+    "title": "Saavutused",
+    "subtitle": "Väikesed võidud, mis liituvad. Iga märk toob sulle ka boonus-XP.",
+    "earnedCount": "{earned} {total}-st teenitud",
+    "xpReward": "+{xp} XP",
+    "earnedOn": "Teenitud {date}",
+    "locked": "Lukus",
+    "progress": "{current} {target}-st",
+    "nextUp": "Järgmisena",
+    "latest": "Uusimad märgid",
+    "viewAll": "Vaata kõiki märke",
+    "noneYet": "Mängi mängu või lõpeta tund, et teenida oma esimene märk.",
+    "newBadge": "Uus märk!",
+    "newBadges": "{count, plural, one {# uus märk} other {# uut märki}}",
+    "toastTitle": "Sa teenisid {count, plural, one {uue märgi} other {# uut märki}}!",
+    "toastClose": "Tubli!",
+    "toastSeeAll": "Vaata oma märke",
+    "categories": {
+      "streak": "Seeriad",
+      "games": "Mängud",
+      "skills": "Oskused",
+      "learning": "Õppimine",
+      "milestones": "Verstapostid"
+    },
+    "badges": {
+      "streak_3": {
+        "name": "Soojendus",
+        "description": "Ole aktiivne 3 päeva järjest."
+      },
+      "streak_7": {
+        "name": "Terve nädal",
+        "description": "Ole aktiivne 7 päeva järjest."
+      },
+      "streak_14": {
+        "name": "Kahe nädala rütm",
+        "description": "Ole aktiivne 14 päeva järjest."
+      },
+      "streak_30": {
+        "name": "Harjumus olemas",
+        "description": "Ole aktiivne 30 päeva järjest."
+      },
+      "streak_60": {
+        "name": "Peatamatu",
+        "description": "Ole aktiivne 60 päeva järjest."
+      },
+      "streak_100": {
+        "name": "Sadamnik",
+        "description": "Ole aktiivne 100 päeva järjest."
+      },
+      "games_first": {
+        "name": "Esimene samm",
+        "description": "Lõpeta oma esimene ajumäng."
+      },
+      "games_all_tried": {
+        "name": "Avastaja",
+        "description": "Proovi kõiki 6 ajumängu."
+      },
+      "games_10": {
+        "name": "Käima saanud",
+        "description": "Lõpeta 10 ajumängu."
+      },
+      "games_50": {
+        "name": "Regulaarne",
+        "description": "Lõpeta 50 ajumängu."
+      },
+      "games_100": {
+        "name": "Pühendunud",
+        "description": "Lõpeta 100 ajumängu."
+      },
+      "games_250": {
+        "name": "Mängumeister",
+        "description": "Lõpeta 250 ajumängu."
+      },
+      "tier_gold_first": {
+        "name": "Kuldsed käed",
+        "description": "Saavuta mängus kuldne tase."
+      },
+      "tier_diamond_first": {
+        "name": "Teemantmõistus",
+        "description": "Saavuta mängus teemandi tase."
+      },
+      "tier_diamond_5": {
+        "name": "Teemantide kollektsionäär",
+        "description": "Saavuta teemandi tase 5 korda."
+      },
+      "diamond_every_game": {
+        "name": "Kõikjal hiilgav",
+        "description": "Saavuta teemandi tase igas mängus."
+      },
+      "personal_bests_10": {
+        "name": "Alati paremaks",
+        "description": "Ületa omaenda parimat tulemust 10 korda."
+      },
+      "skill_first_point": {
+        "name": "Esimene kasv",
+        "description": "Tõsta mis tahes oskust 1 punkti võrra."
+      },
+      "skill_plus_5": {
+        "name": "Päris edu",
+        "description": "Tõsta oskust 5 punkti võrra."
+      },
+      "skill_mastered": {
+        "name": "Oskus selge",
+        "description": "Vii oskus kuni treeninglimiit välja."
+      },
+      "skill_all_domains": {
+        "name": "Ümar areng",
+        "description": "Paranda kõiki 5 oskust vähemalt 1 punkti võrra."
+      },
+      "lesson_first": {
+        "name": "Uudishimulik",
+        "description": "Lõpeta oma esimene õppetund."
+      },
+      "course_first": {
+        "name": "Lõpetaja",
+        "description": "Läbi terve kursus."
+      },
+      "course_all": {
+        "name": "Õpetlane",
+        "description": "Läbi kõik 4 kursust."
+      },
+      "test_first": {
+        "name": "Proovitud",
+        "description": "Lõpeta oma esimene test."
+      },
+      "tests_all": {
+        "name": "Testide kollektsionäär",
+        "description": "Proovi läbi kõik 10 testi."
+      },
+      "day_triple": {
+        "name": "Kolmikmäng",
+        "description": "Lõpeta ühel päeval 3 mängu."
+      },
+      "active_20_of_30": {
+        "name": "Järjekindel",
+        "description": "Ole aktiivne 20 viimase 30 päeva jooksul."
+      },
+      "level_3": {
+        "name": "Strateeg",
+        "description": "Saavuta 3. taseme."
+      },
+      "level_6": {
+        "name": "Strateegiameister",
+        "description": "Saavuta 6. taseme."
+      }
+    }
   }
 }

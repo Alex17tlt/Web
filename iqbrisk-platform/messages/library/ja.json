@@ -281,5 +281,152 @@
     "gainToday": "今日 +{points}",
     "toNextPoint": "{next}まで {percent}%",
     "gainLine": "{domain}スキルが +{points}"
+  },
+  "achievements": {
+    "title": "実績",
+    "subtitle": "小さな達成がどんどん積み重なる。バッジを獲得するたびにボーナスXPももらえます。",
+    "earnedCount": "{total}個中{earned}個を獲得",
+    "xpReward": "+{xp} XP",
+    "earnedOn": "{date}に獲得",
+    "locked": "ロック中",
+    "progress": "{current} / {target}",
+    "nextUp": "次の目標",
+    "latest": "最新のバッジ",
+    "viewAll": "すべてのバッジを見る",
+    "noneYet": "ゲームをプレイしたりレッスンを終えたりして、最初のバッジを獲得しましょう。",
+    "newBadge": "新しいバッジ!",
+    "newBadges": "{count, plural, other {新しいバッジ #個}}",
+    "toastTitle": "{count, plural, other {新しいバッジを#個獲得しました}}!",
+    "toastClose": "やったね!",
+    "toastSeeAll": "マイバッジを見る",
+    "categories": {
+      "streak": "連続記録",
+      "games": "ゲーム",
+      "skills": "スキル",
+      "learning": "学習",
+      "milestones": "マイルストーン"
+    },
+    "badges": {
+      "streak_3": {
+        "name": "ウォームアップ",
+        "description": "3日連続でアクティブになろう。"
+      },
+      "streak_7": {
+        "name": "丸1週間",
+        "description": "7日連続でアクティブになろう。"
+      },
+      "streak_14": {
+        "name": "2週間のリズム",
+        "description": "14日連続でアクティブになろう。"
+      },
+      "streak_30": {
+        "name": "習慣化",
+        "description": "30日連続でアクティブになろう。"
+      },
+      "streak_60": {
+        "name": "止まらない",
+        "description": "60日連続でアクティブになろう。"
+      },
+      "streak_100": {
+        "name": "センチュリオン",
+        "description": "100日連続でアクティブになろう。"
+      },
+      "games_first": {
+        "name": "最初の一歩",
+        "description": "初めての脳トレゲームをクリアしよう。"
+      },
+      "games_all_tried": {
+        "name": "エクスプローラー",
+        "description": "6種類の脳トレゲームをすべて試そう。"
+      },
+      "games_10": {
+        "name": "いい調子",
+        "description": "脳トレゲームを10回クリアしよう。"
+      },
+      "games_50": {
+        "name": "常連",
+        "description": "脳トレゲームを50回クリアしよう。"
+      },
+      "games_100": {
+        "name": "本気モード",
+        "description": "脳トレゲームを100回クリアしよう。"
+      },
+      "games_250": {
+        "name": "ゲームマスター",
+        "description": "脳トレゲームを250回クリアしよう。"
+      },
+      "tier_gold_first": {
+        "name": "ゴールデンタッチ",
+        "description": "いずれかのゲームでゴールドランクに到達しよう。"
+      },
+      "tier_diamond_first": {
+        "name": "ダイヤモンドマインド",
+        "description": "いずれかのゲームでダイヤモンドランクに到達しよう。"
+      },
+      "tier_diamond_5": {
+        "name": "ダイヤモンドコレクター",
+        "description": "ダイヤモンドランクに5回到達しよう。"
+      },
+      "diamond_every_game": {
+        "name": "オールラウンドの輝き",
+        "description": "すべてのゲームでダイヤモンドランクに到達しよう。"
+      },
+      "personal_bests_10": {
+        "name": "絶え間ない成長",
+        "description": "自己ベストを10回更新しよう。"
+      },
+      "skill_first_point": {
+        "name": "はじめての成長",
+        "description": "どれかのスキルを1ポイント上げよう。"
+      },
+      "skill_plus_5": {
+        "name": "着実な進歩",
+        "description": "スキルを5ポイント上げよう。"
+      },
+      "skill_mastered": {
+        "name": "スキルマスター",
+        "description": "スキルを練習の上限まで伸ばそう。"
+      },
+      "skill_all_domains": {
+        "name": "バランス抜群",
+        "description": "5つのスキルをすべて1ポイント以上アップしよう。"
+      },
+      "lesson_first": {
+        "name": "好奇心旺盛",
+        "description": "はじめてのレッスンを完了しよう。"
+      },
+      "course_first": {
+        "name": "卒業",
+        "description": "コースを最後まで完了しよう。"
+      },
+      "course_all": {
+        "name": "博士",
+        "description": "4つのコースすべてを完了しよう。"
+      },
+      "test_first": {
+        "name": "テストデビュー",
+        "description": "はじめてのテストを完了しよう。"
+      },
+      "tests_all": {
+        "name": "テストコレクター",
+        "description": "全10種類のテストを試そう。"
+      },
+      "day_triple": {
+        "name": "トリプルプレイ",
+        "description": "1日で3つのゲームを完了しよう。"
+      },
+      "active_20_of_30": {
+        "name": "継続の達人",
+        "description": "直近30日のうち20日間アクティブでいよう。"
+      },
+      "level_3": {
+        "name": "ストラテジスト",
+        "description": "レベル3に到達しよう。"
+      },
+      "level_6": {
+        "name": "マスターマインド",
+        "description": "レベル6に到達しよう。"
+      }
+    }
   }
 }

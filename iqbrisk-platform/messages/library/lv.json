@@ -33,10 +33,30 @@
       "done": "Precizitāte {accuracy}: {hits} trāpījumi, {misses} garām, {falseAlarms} viltus trauksmes."
     },
     "stroopSwitch": {
-      "name": "Strūpa uzdevums ar mainīgiem noteikumiem"
+      "name": "Strūpa uzdevums ar mainīgiem noteikumiem",
+      "description": "Ātri reaģē uz krāsām, ignorējot pretrunīgos vārdus. Trenē kognitīvo elastību un inhibīciju.",
+      "instructions": "Rūpīgi skaties uz uzdevumu. Sakrā vai nu DRUKAS KRĀSU, vai UZRAKSTĪTO VĀRDU, kā norādīts.",
+      "levelLabel": "Līmenis {level}",
+      "cueInk": "SAKRĀ KRĀSU",
+      "cueWord": "SAKRĀ VĀRDU",
+      "trial": "Mēģinājums {current} no {total}",
+      "done": "Precizitāte {accuracy}: {correct} no {total} pareizi, vidēji {avgTime}s.",
+      "colors": {
+        "red": "Sarkans",
+        "blue": "Zils",
+        "green": "Zaļš",
+        "yellow": "Dzeltens"
+      }
     },
     "symbolMatch": {
-      "name": "Simbolu savietošana"
+      "name": "Simbolu savietošana",
+      "description": "Sakrā simbolus ar cipariem pēc iespējas ātrāk 60 sekundēs. Testē mentālo kodēšanu un apstrādes ātrumu.",
+      "instructions": "Izmanto augšpusē esošo kodu atslēgu. Katram simbolam pieskaries atbilstošajam ciparam, pirms laiks beidzas.",
+      "levelLabel": "{count} simboli",
+      "timeLeft": "Atlicis laiks",
+      "matches": "Sakritības",
+      "combo": "Sērija",
+      "done": "60 sekundēs atradi {count} pareizus pārus {mistakes, plural, =0 {bez kļūdām} one {ar # kļūdu} other {ar # kļūdām}}."
     },
     "ruleRush": {
       "name": "Noteikumu ātrums",
@@ -55,6 +75,45 @@
       "soundOn": "Skaņa ieslēgta",
       "soundOff": "Skaņa izslēgta",
       "done": "Atrisināji {count} mīklas 60 sekundēs."
+    },
+    "streak": {
+      "count": "{count} dienu sērija",
+      "activeToday": "Sērija ir aktīva! Spēlē arī rīt, lai turpinātu.",
+      "atRisk": "Spēlē šodien, lai saglabātu savu {count} dienu sēriju!",
+      "start": "Spēlē šodien, lai sāktu savu ikdienas sēriju!"
+    },
+    "dailyWorkout": {
+      "title": "Ikdienas smadzeņu treniņš",
+      "progress": "{completed} no {target} spēlēm",
+      "done": "Ikdienas treniņš pabeigts! Nopelnīts +50 XP bonuss",
+      "recommend": "Ieteicams tālāk: {game}",
+      "completedTitle": "Treniņš pabeigts"
+    },
+    "tier": {
+      "diamond": "Dimants",
+      "gold": "Zelts",
+      "silver": "Sudrabs",
+      "bronze": "Bronza",
+      "topPercent": "Labāko {percent}%"
+    },
+    "celebration": {
+      "title": "Spēle pabeigta!",
+      "newBest": "Jauns personīgais rekords!",
+      "xpEarned": "+{xp} XP",
+      "streakBonus": "Sērija pagarināta!",
+      "streakAt": "{count} aktīvas dienas",
+      "dailyWorkoutBonus": "Ikdienas mērķis sasniegts!",
+      "nextGame": "Nākamā spēle →",
+      "playAgain": "Spēlēt vēlreiz",
+      "allGames": "Visas spēles"
+    },
+    "memoryMatrix": {
+      "name": "Atmiņas matrica",
+      "description": "Iegaumē un atveido mirgojošos lauciņu rakstus. Trenē telpisko darba atmiņu.",
+      "instructions": "Rūpīgi vēro režģi. Kad lauciņi izzūd, pieskaries visiem lauciņiem, kas bija iedegti.",
+      "levelLabel": "{size} × {size}",
+      "trial": "Kārta {current} no {total}",
+      "done": "Precizitāte {accuracy}: pareizi atcerēti {correct} no {total} lauciņiem."
     }
   },
   "courses": {
@@ -222,5 +281,152 @@
     "gainToday": "+{points} šodien",
     "gainLine": "Tava {domain} prasme +{points}",
     "toNextPoint": "{percent}% līdz {next}"
+  },
+  "achievements": {
+    "title": "Sasniegumi",
+    "subtitle": "Mazas uzvaras, kas sakrājas. Katra nozīmīte tev dod arī bonusa XP.",
+    "earnedCount": "Iegūtas {earned} no {total}",
+    "xpReward": "+{xp} XP",
+    "earnedOn": "Iegūta {date}",
+    "locked": "Bloķēta",
+    "progress": "{current} no {target}",
+    "nextUp": "Nākamais",
+    "latest": "Jaunākās nozīmītes",
+    "viewAll": "Skatīt visas nozīmītes",
+    "noneYet": "Spēlē spēli vai pabeidz mācību stundu, lai iegūtu savu pirmo nozīmīti.",
+    "newBadge": "Jauna nozīmīte!",
+    "newBadges": "{count, plural, one {# jauna nozīmīte} other {# jaunas nozīmītes}}",
+    "toastTitle": "Tu iegūsti {count, plural, one {jaunu nozīmīti} other {# jaunas nozīmītes}}!",
+    "toastClose": "Lieliski!",
+    "toastSeeAll": "Skatīt manas nozīmītes",
+    "categories": {
+      "streak": "Sērijas",
+      "games": "Spēles",
+      "skills": "Prasmes",
+      "learning": "Mācības",
+      "milestones": "Posmi"
+    },
+    "badges": {
+      "streak_3": {
+        "name": "Iesildīšanās",
+        "description": "Esi aktīvs 3 dienas pēc kārtas."
+      },
+      "streak_7": {
+        "name": "Vesela nedēļa",
+        "description": "Esi aktīvs 7 dienas pēc kārtas."
+      },
+      "streak_14": {
+        "name": "Divu nedēļu ritms",
+        "description": "Esi aktīvs 14 dienas pēc kārtas."
+      },
+      "streak_30": {
+        "name": "Ieradums izveidots",
+        "description": "Esi aktīvs 30 dienas pēc kārtas."
+      },
+      "streak_60": {
+        "name": "Neapturams",
+        "description": "Esi aktīvs 60 dienas pēc kārtas."
+      },
+      "streak_100": {
+        "name": "Centurions",
+        "description": "Esi aktīvs 100 dienas pēc kārtas."
+      },
+      "games_first": {
+        "name": "Pirmais solis",
+        "description": "Pabeidz savu pirmo prāta spēli."
+      },
+      "games_all_tried": {
+        "name": "Pētnieks",
+        "description": "Izmēģini visas 6 prāta spēles."
+      },
+      "games_10": {
+        "name": "Uzņem tempu",
+        "description": "Pabeidz 10 prāta spēles."
+      },
+      "games_50": {
+        "name": "Regulārs",
+        "description": "Pabeidz 50 prāta spēles."
+      },
+      "games_100": {
+        "name": "Mērķtiecīgs",
+        "description": "Pabeidz 100 prāta spēles."
+      },
+      "games_250": {
+        "name": "Spēļu meistars",
+        "description": "Pabeidz 250 prāta spēles."
+      },
+      "tier_gold_first": {
+        "name": "Zelta pieskāriens",
+        "description": "Sasniedz zelta līmeni kādā spēlē."
+      },
+      "tier_diamond_first": {
+        "name": "Dimanta prāts",
+        "description": "Sasniedz dimanta līmeni kādā spēlē."
+      },
+      "tier_diamond_5": {
+        "name": "Dimantu kolekcionārs",
+        "description": "Sasniedz dimanta līmeni 5 reizes."
+      },
+      "diamond_every_game": {
+        "name": "Vispusīga izcilība",
+        "description": "Sasniedz dimanta līmeni visās spēlēs."
+      },
+      "personal_bests_10": {
+        "name": "Vienmēr uz priekšu",
+        "description": "Pārspēj savu labāko rezultātu 10 reizes."
+      },
+      "skill_first_point": {
+        "name": "Pirmā izaugsme",
+        "description": "Uzlabo kādu prasmi par 1 punktu."
+      },
+      "skill_plus_5": {
+        "name": "Reāls progress",
+        "description": "Uzlabo prasmi par 5 punktiem."
+      },
+      "skill_mastered": {
+        "name": "Prasmes meistars",
+        "description": "Noved prasmi līdz tās maksimālajam treniņa līmenim."
+      },
+      "skill_all_domains": {
+        "name": "Vispusīgs",
+        "description": "Uzlabo visas 5 prasmes vismaz par 1 punktu."
+      },
+      "lesson_first": {
+        "name": "Zinātkārs prāts",
+        "description": "Pabeidz savu pirmo nodarbību."
+      },
+      "course_first": {
+        "name": "Absolvents",
+        "description": "Pabeidz visu kursu."
+      },
+      "course_all": {
+        "name": "Zinātājs",
+        "description": "Pabeidz visus 4 kursus."
+      },
+      "test_first": {
+        "name": "Pārbaudīts",
+        "description": "Pabeidz savu pirmo testu."
+      },
+      "tests_all": {
+        "name": "Testu kolekcionārs",
+        "description": "Izmēģini visus 10 testus."
+      },
+      "day_triple": {
+        "name": "Trīskārša spēle",
+        "description": "Pabeidz 3 spēles vienā dienā."
+      },
+      "active_20_of_30": {
+        "name": "Konsekvents",
+        "description": "Esi aktīvs 20 dienās no pēdējām 30."
+      },
+      "level_3": {
+        "name": "Stratēģs",
+        "description": "Sasniedz 3. līmeni."
+      },
+      "level_6": {
+        "name": "Prāta spēks",
+        "description": "Sasniedz 6. līmeni."
+      }
+    }
   }
 }

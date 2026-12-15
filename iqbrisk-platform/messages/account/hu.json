@@ -37,6 +37,12 @@
       "title": "Ügyfélszolgálat",
       "body": "Kérdésed van az eredménnyel, számlázással vagy hozzáféréssel kapcsolatban? Szívesen segítünk.",
       "cta": "E-mail támogatás"
+    },
+    "theme": {
+      "title": "Megjelenés",
+      "light": "Világos",
+      "dark": "Sötét",
+      "system": "Rendszer"
     }
   }
 }

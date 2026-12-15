@@ -33,10 +33,30 @@
       "done": "Nøjagtighed {accuracy}: {hits} hits, {misses} missede, {falseAlarms} falske alarmer."
     },
     "stroopSwitch": {
-      "name": "Stroop med skiftende regler"
+      "name": "Stroop med skiftende regler",
+      "description": "Reager hurtigt på farver, mens du filtrerer modstridende ord. Træner kognitiv fleksibilitet og hæmning.",
+      "instructions": "Kig nøje på opgaven. Match enten BLÆKFARVEN eller DET SKREVNE ORD, som angivet.",
+      "levelLabel": "Niveau {level}",
+      "cueInk": "MATCH BLÆKFARVEN",
+      "cueWord": "MATCH ORDTEKSTEN",
+      "trial": "Forsøg {current} af {total}",
+      "done": "Præcision {accuracy}: {correct} af {total} rigtige med et gennemsnit på {avgTime}s.",
+      "colors": {
+        "red": "Rød",
+        "blue": "Blå",
+        "green": "Grøn",
+        "yellow": "Gul"
+      }
     },
     "symbolMatch": {
-      "name": "Match symbolerne"
+      "name": "Match symbolerne",
+      "description": "Match symboler med tal, så hurtigt du kan, på 60 sekunder. Tester mental kodning og behandlingshastighed.",
+      "instructions": "Brug kodenøglen øverst. Tryk på det tilsvarende tal for hvert symbol, inden tiden løber ud.",
+      "levelLabel": "{count} symboler",
+      "timeLeft": "Tid tilbage",
+      "matches": "Match",
+      "combo": "Streak",
+      "done": "Lavede {count} rigtige match på 60 sekunder med {mistakes, plural, =0 {ingen fejl} one {# fejl} other {# fejl}}."
     },
     "ruleRush": {
       "name": "Regel-Rush",
@@ -55,6 +75,45 @@
       "soundOn": "Lyd til",
       "soundOff": "Lyd fra",
       "done": "Du løste {count} puslespil på 60 sekunder."
+    },
+    "streak": {
+      "count": "{count} dages streak",
+      "activeToday": "Streak aktiv! Spil i morgen for at holde den i gang.",
+      "atRisk": "Spil i dag for at fastholde din streak på {count} dage!",
+      "start": "Spil et spil i dag og start din daglige hjerne-streak!"
+    },
+    "dailyWorkout": {
+      "title": "Daglig hjernetræning",
+      "progress": "{completed} af {target} spil",
+      "done": "Dagens træning gennemført! +50 XP-bonus optjent",
+      "recommend": "Anbefalet næste: {game}",
+      "completedTitle": "Træning gennemført"
+    },
+    "tier": {
+      "diamond": "Diamant",
+      "gold": "Guld",
+      "silver": "Sølv",
+      "bronze": "Bronze",
+      "topPercent": "Top {percent} %"
+    },
+    "celebration": {
+      "title": "Spillet er færdigt!",
+      "newBest": "Ny personlig rekord!",
+      "xpEarned": "+{xp} XP",
+      "streakBonus": "Streak forlænget!",
+      "streakAt": "Aktiv i {count} dage",
+      "dailyWorkoutBonus": "Dagens mål nået!",
+      "nextGame": "Næste hjernespil →",
+      "playAgain": "Spil igen",
+      "allGames": "Alle spil"
+    },
+    "memoryMatrix": {
+      "name": "Memory Matrix",
+      "description": "Husk og genskab mønstre af blinkende felter. Træner rumlig arbejdshukommelse.",
+      "instructions": "Kig nøje på gitteret. Når felterne forsvinder, skal du trykke på alle de felter, der lyste op.",
+      "levelLabel": "{size} × {size}",
+      "trial": "Runde {current} af {total}",
+      "done": "Præcision {accuracy}: {correct} af {total} felter husket korrekt."
     }
   },
   "courses": {
@@ -222,5 +281,152 @@
     "gainToday": "+{points} i dag",
     "toNextPoint": "{percent}% til {next}",
     "gainLine": "Din {domain}-færdighed +{points}"
+  },
+  "achievements": {
+    "title": "Præstationer",
+    "subtitle": "Små sejre, der tæller sammen. Hver badge giver dig også bonus-XP.",
+    "earnedCount": "{earned} af {total} optjent",
+    "xpReward": "+{xp} XP",
+    "earnedOn": "Optjent {date}",
+    "locked": "Låst",
+    "progress": "{current} af {target}",
+    "nextUp": "Næste",
+    "latest": "Seneste badges",
+    "viewAll": "Se alle badges",
+    "noneYet": "Spil et spil eller afslut en lektion for at tjene din første badge.",
+    "newBadge": "Ny badge!",
+    "newBadges": "{count, plural, one {# ny badge} other {# nye badges}}",
+    "toastTitle": "Du optjente {count, plural, one {en ny badge} other {# nye badges}}!",
+    "toastClose": "Fedt!",
+    "toastSeeAll": "Se mine badges",
+    "categories": {
+      "streak": "Streaks",
+      "games": "Spil",
+      "skills": "Færdigheder",
+      "learning": "Læring",
+      "milestones": "Milepæle"
+    },
+    "badges": {
+      "streak_3": {
+        "name": "Varmes op",
+        "description": "Vær aktiv 3 dage i træk."
+      },
+      "streak_7": {
+        "name": "En hel uge",
+        "description": "Vær aktiv 7 dage i træk."
+      },
+      "streak_14": {
+        "name": "To-ugers rytme",
+        "description": "Vær aktiv 14 dage i træk."
+      },
+      "streak_30": {
+        "name": "Vane skabt",
+        "description": "Vær aktiv 30 dage i træk."
+      },
+      "streak_60": {
+        "name": "Ustoppelig",
+        "description": "Vær aktiv 60 dage i træk."
+      },
+      "streak_100": {
+        "name": "Centurion",
+        "description": "Vær aktiv 100 dage i træk."
+      },
+      "games_first": {
+        "name": "Første træk",
+        "description": "Afslut dit første hjernespil."
+      },
+      "games_all_tried": {
+        "name": "Opdager",
+        "description": "Prøv alle 6 hjernespil."
+      },
+      "games_10": {
+        "name": "I gang",
+        "description": "Afslut 10 hjernespil."
+      },
+      "games_50": {
+        "name": "Jævnlig",
+        "description": "Afslut 50 hjernespil."
+      },
+      "games_100": {
+        "name": "Dedikeret",
+        "description": "Afslut 100 hjernespil."
+      },
+      "games_250": {
+        "name": "Spilmester",
+        "description": "Afslut 250 hjernespil."
+      },
+      "tier_gold_first": {
+        "name": "Gyldent touch",
+        "description": "Nå guldniveau i et spil."
+      },
+      "tier_diamond_first": {
+        "name": "Diamantsind",
+        "description": "Nå diamantniveau i et spil."
+      },
+      "tier_diamond_5": {
+        "name": "Diamantsamler",
+        "description": "Nå diamantniveau 5 gange."
+      },
+      "diamond_every_game": {
+        "name": "Brillant på alle fronter",
+        "description": "Nå diamantniveau i alle spil."
+      },
+      "personal_bests_10": {
+        "name": "Altid i udvikling",
+        "description": "Slå din egen rekord 10 gange."
+      },
+      "skill_first_point": {
+        "name": "Første fremgang",
+        "description": "Hæv en færdighed med 1 point."
+      },
+      "skill_plus_5": {
+        "name": "Rigtig fremgang",
+        "description": "Hæv en færdighed med 5 point."
+      },
+      "skill_mastered": {
+        "name": "Færdighed mestret",
+        "description": "Før en færdighed helt til træningsgrænsen."
+      },
+      "skill_all_domains": {
+        "name": "Alsidig",
+        "description": "Forbedr alle 5 færdigheder med mindst 1 point."
+      },
+      "lesson_first": {
+        "name": "Nysgerrigt sind",
+        "description": "Gennemfør din første lektion."
+      },
+      "course_first": {
+        "name": "Dimittend",
+        "description": "Gennemfør et helt kursus."
+      },
+      "course_all": {
+        "name": "Lærerak",
+        "description": "Gennemfør alle 4 kurser."
+      },
+      "test_first": {
+        "name": "Testet",
+        "description": "Gennemfør din første test."
+      },
+      "tests_all": {
+        "name": "Testsamler",
+        "description": "Prøv alle 10 test."
+      },
+      "day_triple": {
+        "name": "Hattrick",
+        "description": "Gennemfør 3 spil på én dag."
+      },
+      "active_20_of_30": {
+        "name": "Vedholdende",
+        "description": "Vær aktiv i 20 af de seneste 30 dage."
+      },
+      "level_3": {
+        "name": "Strateg",
+        "description": "Nå niveau 3."
+      },
+      "level_6": {
+        "name": "Mastermind",
+        "description": "Nå niveau 6."
+      }
+    }
   }
 }

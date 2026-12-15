@@ -87,6 +87,14 @@ function checkMessage(en, loc, label) {
   }
 }
 
+/** Test sources keep ui.levels as [minScore, label, text]; locale files store {label, text}. Compare like with like. */
+function levelsAsObjects(obj) {
+  if (!Array.isArray(obj?.ui?.levels) || !obj.ui.levels.every((l) => Array.isArray(l) && l.length === 3)) return obj;
+  const out = structuredClone(obj);
+  out.ui.levels = out.ui.levels.map(([, label, text]) => ({ label, text }));
+  return out;
+}
+
 function checkJsonPair(enRel, locRel) {
   const locAbs = path.join(root, locRel);
   if (!fs.existsSync(locAbs)) {
@@ -94,7 +102,7 @@ function checkJsonPair(enRel, locRel) {
     errors++;
     return null;
   }
-  const enObj = readJson(enRel);
+  const enObj = levelsAsObjects(readJson(enRel));
   const locObj = readJson(locRel);
   const en = flat(enObj);
   const loc = flat(locObj);
@@ -189,32 +197,47 @@ if (process.argv.includes("--dashboard")) {
   process.exit(errors ? 1 : 0);
 }
 
+// Every English source under messages/, content/ and public/ is found automatically, so a new
+// translatable file can never be left out of this check. (Course sources are the *-en.js files.)
+function discoverEnglishSources() {
+  const jsonFiles = [];
+  const courseFiles = [];
+  const visit = (rel) => {
+    for (const entry of fs.readdirSync(path.join(root, rel), { withFileTypes: true })) {
+      const child = `${rel}/${entry.name}`;
+      if (entry.isDirectory()) visit(child);
+      else if (entry.name === "en.json") jsonFiles.push(child);
+      else if (/^[\w-]+-en\.js$/.test(entry.name) && child.startsWith("content/courses/")) courseFiles.push(child);
+    }
+  };
+  for (const top of ["messages", "content", "public"]) visit(top);
+  return { jsonFiles: jsonFiles.sort(), courseFiles: courseFiles.sort() };
+}
+
+const { jsonFiles, courseFiles } = discoverEnglishSources();
+console.log(`Checking ${jsonFiles.length} JSON sources and ${courseFiles.length} course sources in ${ALL_LOCALES.length} locales.`);
+
 for (const lang of ALL_LOCALES) {
-  for (const dir of MESSAGE_DIRS) {
-    checkJsonPair(`${dir}/en.json`, `${dir}/${lang}.json`);
-  }
-  const quiz = checkJsonPair("public/test/i18n/en.json", `public/test/i18n/${lang}.json`);
-  if (quiz) {
-    const word = quiz.screens?.mword?.word;
-    const optD = quiz.questions?.q33?.options?.d;
-    if (typeof word === "string" || typeof optD === "string") {
-      const shown = word?.trim()?.toLocaleLowerCase(quiz.intl || lang);
-      const answer = optD?.trim()?.toLocaleLowerCase(quiz.intl || lang);
-      if (!shown || shown !== answer) {
-        console.error(`QUIZ MEMORY WORD MISMATCH [${lang}]: mword="${shown}" vs q33.d="${answer}"`);
-        errors++;
+  for (const en of jsonFiles) {
+    const dir = path.posix.dirname(en);
+    const parsed = checkJsonPair(en, `${dir}/${lang}.json`);
+    if (en === "public/test/i18n/en.json" && parsed) {
+      const quiz = parsed;
+      const word = quiz.screens?.mword?.word;
+      const optD = quiz.questions?.q33?.options?.d;
+      if (typeof word === "string" || typeof optD === "string") {
+        const shown = word?.trim()?.toLocaleLowerCase(quiz.intl || lang);
+        const answer = optD?.trim()?.toLocaleLowerCase(quiz.intl || lang);
+        if (!shown || shown !== answer) {
+          console.error(`QUIZ MEMORY WORD MISMATCH [${lang}]: mword="${shown}" vs q33.d="${answer}"`);
+          errors++;
+        }
       }
     }
   }
-  checkJsonPair("content/tests/quick-iq/i18n/en.json", `content/tests/quick-iq/i18n/${lang}.json`);
-  checkJsonPair("content/tests/spatial-thinking/i18n/en.json", `content/tests/spatial-thinking/i18n/${lang}.json`);
-  for (const slug of ["verbal-intelligence", "visual-memory", "focus-concentration", "emotional-intelligence", "decision-style", "planning-strategy"]) {
-    checkJsonPair(`content/tests/${slug}/i18n/en.json`, `content/tests/${slug}/i18n/${lang}.json`);
+  for (const en of courseFiles) {
+    checkCoursePair(en, en.replace(/-en\.js$/, `-${lang}.js`), lang);
   }
-  checkCoursePair("content/courses/sharp-mind/content-en.js", `content/courses/sharp-mind/content-${lang}.js`, lang);
-  checkCoursePair("content/courses/beyond-iq/portrait-en.js", `content/courses/beyond-iq/portrait-${lang}.js`, lang);
-  checkCoursePair("content/courses/independent-mind/independent-en.js", `content/courses/independent-mind/independent-${lang}.js`, lang);
-  checkCoursePair("content/courses/hidden-psychology-of-justice/justice-en.js", `content/courses/hidden-psychology-of-justice/justice-${lang}.js`, lang);
 }
 
 console.log(errors === 0 ? `OK: All ${ALL_LOCALES.length} locales passed validation!` : `FAILED with ${errors} error(s).`);

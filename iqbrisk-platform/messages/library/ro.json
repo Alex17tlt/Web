@@ -33,10 +33,30 @@
       "done": "Acuratețe {accuracy}: {hits} reușite, {misses} ratate, {falseAlarms} alarme false."
     },
     "stroopSwitch": {
-      "name": "Stroop cu reguli alternante"
+      "name": "Stroop cu reguli alternante",
+      "description": "Reacționează rapid la culori, filtrând cuvintele conflictuale. Antrenează flexibilitatea cognitivă și inhibiția.",
+      "instructions": "Privește atent indicația. Asociază fie CULOAREA CERNELEI, fie CUVÂNTUL SCRIS, după cum se cere.",
+      "levelLabel": "Nivelul {level}",
+      "cueInk": "ASOCIAZĂ CULOAREA CERNELEI",
+      "cueWord": "ASOCIAZĂ CUVÂNTUL SCRIS",
+      "trial": "Încercarea {current} din {total}",
+      "done": "Precizie {accuracy}: {correct} din {total} corecte, în medie {avgTime}s.",
+      "colors": {
+        "red": "Roșu",
+        "blue": "Albastru",
+        "green": "Verde",
+        "yellow": "Galben"
+      }
     },
     "symbolMatch": {
-      "name": "Asocierea simbolurilor"
+      "name": "Asocierea simbolurilor",
+      "description": "Asociază simbolurile cu cifrele cât mai repede posibil, în 60 de secunde. Testează codificarea mentală și viteza de procesare.",
+      "instructions": "Folosește cheia de coduri de sus. Atinge numărul corespunzător fiecărui simbol înainte să se termine timpul.",
+      "levelLabel": "{count} simboluri",
+      "timeLeft": "Timp rămas",
+      "matches": "Potriviri",
+      "combo": "Serie",
+      "done": "Ai completat {count} potriviri corecte în 60 de secunde cu {mistakes, plural, =0 {0 greșeli} one {# greșeală} few {# greșeli} other {# de greșeli}}."
     },
     "ruleRush": {
       "name": "Goana după reguli",
@@ -55,6 +75,45 @@
       "soundOn": "Sunet activat",
       "soundOff": "Sunet dezactivat",
       "done": "Ai rezolvat {count} puzzle-uri în 60 de secunde."
+    },
+    "streak": {
+      "count": "Serie de {count} zile",
+      "activeToday": "Serie activă! Joacă mâine ca să o menții.",
+      "atRisk": "Joacă astăzi ca să-ți păstrezi seria de {count} zile!",
+      "start": "Joacă un joc astăzi ca să începi seria ta zilică de antrenament mintal!"
+    },
+    "dailyWorkout": {
+      "title": "Antrenament zilnic pentru creier",
+      "progress": "{completed} din {target} jocuri",
+      "done": "Antrenament zilnic finalizat! Ai câștigat bonusul de +50 XP",
+      "recommend": "Următorul joc recomandat: {game}",
+      "completedTitle": "Antrenament finalizat"
+    },
+    "tier": {
+      "diamond": "Diamant",
+      "gold": "Aur",
+      "silver": "Argint",
+      "bronze": "Bronz",
+      "topPercent": "Top {percent}%"
+    },
+    "celebration": {
+      "title": "Joc terminat!",
+      "newBest": "Record personal nou!",
+      "xpEarned": "+{xp} XP",
+      "streakBonus": "Serie prelungită!",
+      "streakAt": "{count} zile active",
+      "dailyWorkoutBonus": "Obiectiv zilnic îndeplinit!",
+      "nextGame": "Următorul joc →",
+      "playAgain": "Joacă din nou",
+      "allGames": "Toate jocurile"
+    },
+    "memoryMatrix": {
+      "name": "Matricea memoriei",
+      "description": "Memorează și reprodusează tiparele de celule care clipesc. Antrenează memoria de lucru spațială.",
+      "instructions": "Privește cu atenție grila. Când pătrățelele dispar, atinge toate celulele care au fost aprinse.",
+      "levelLabel": "{size} × {size}",
+      "trial": "Runda {current} din {total}",
+      "done": "Precizie {accuracy}: {correct} din {total} celule reținute corect."
     }
   },
   "courses": {
@@ -222,5 +281,152 @@
     "gainToday": "+{points} azi",
     "toNextPoint": "{percent}% până la {next}",
     "gainLine": "Abilitatea ta {domain} +{points}"
+  },
+  "achievements": {
+    "title": "Realizări",
+    "subtitle": "Mici victorii care se adună. Fiecare insignă îți aduce și XP bonus.",
+    "earnedCount": "{earned} din {total} obținute",
+    "xpReward": "+{xp} XP",
+    "earnedOn": "Obținută pe {date}",
+    "locked": "Blocată",
+    "progress": "{current} din {target}",
+    "nextUp": "Urmează",
+    "latest": "Insigne recente",
+    "viewAll": "Vezi toate insignele",
+    "noneYet": "Joacă un joc sau termină o lecție ca să-ți câștigi prima insignă.",
+    "newBadge": "Insignă nouă!",
+    "newBadges": "{count, plural, one {# insignă nouă} few {# insigne noi} other {# de insigne noi}}",
+    "toastTitle": "Ai primit {count, plural, one {o insignă nouă} few {# insigne noi} other {# de insigne noi}}!",
+    "toastClose": "Super!",
+    "toastSeeAll": "Vezi insignele mele",
+    "categories": {
+      "streak": "Serii",
+      "games": "Jocuri",
+      "skills": "Abilități",
+      "learning": "Învățare",
+      "milestones": "Etape"
+    },
+    "badges": {
+      "streak_3": {
+        "name": "Încălzire",
+        "description": "Fii activ 3 zile la rând."
+      },
+      "streak_7": {
+        "name": "O săptămână întreagă",
+        "description": "Fii activ 7 zile la rând."
+      },
+      "streak_14": {
+        "name": "Ritm de două săptămâni",
+        "description": "Fii activ 14 zile la rând."
+      },
+      "streak_30": {
+        "name": "Obicei format",
+        "description": "Fii activ 30 de zile la rând."
+      },
+      "streak_60": {
+        "name": "De neoprit",
+        "description": "Fii activ 60 de zile la rând."
+      },
+      "streak_100": {
+        "name": "Centurion",
+        "description": "Fii activ 100 de zile la rând."
+      },
+      "games_first": {
+        "name": "Primul pas",
+        "description": "Termină primul tău joc de antrenament cerebral."
+      },
+      "games_all_tried": {
+        "name": "Explorator",
+        "description": "Încearcă toate cele 6 jocuri de antrenament cerebral."
+      },
+      "games_10": {
+        "name": "Te lansezi",
+        "description": "Termină 10 jocuri de antrenament cerebral."
+      },
+      "games_50": {
+        "name": "Obișnuit",
+        "description": "Termină 50 de jocuri de antrenament cerebral."
+      },
+      "games_100": {
+        "name": "Dedicat",
+        "description": "Termină 100 de jocuri de antrenament cerebral."
+      },
+      "games_250": {
+        "name": "Maestru al jocurilor",
+        "description": "Termină 250 de jocuri de antrenament cerebral."
+      },
+      "tier_gold_first": {
+        "name": "Atingerea de aur",
+        "description": "Atinge nivelul de aur în orice joc."
+      },
+      "tier_diamond_first": {
+        "name": "Minte de diamant",
+        "description": "Atinge nivelul de diamant în orice joc."
+      },
+      "tier_diamond_5": {
+        "name": "Colecționar de diamante",
+        "description": "Atinge nivelul de diamant de 5 ori."
+      },
+      "diamond_every_game": {
+        "name": "Brilianță totală",
+        "description": "Atinge nivelul de diamant în toate jocurile."
+      },
+      "personal_bests_10": {
+        "name": "Tot mai bine",
+        "description": "Depășește-ți propriul record de 10 ori."
+      },
+      "skill_first_point": {
+        "name": "Primul progres",
+        "description": "Crește orice abilitate cu 1 punct."
+      },
+      "skill_plus_5": {
+        "name": "Progres real",
+        "description": "Crește o abilitate cu 5 puncte."
+      },
+      "skill_mastered": {
+        "name": "Abilitate stăpânită",
+        "description": "Adu o abilitate până la limita de antrenament."
+      },
+      "skill_all_domains": {
+        "name": "Echilibrat",
+        "description": "Îmbunătățește toate cele 5 abilități cu cel puțin 1 punct."
+      },
+      "lesson_first": {
+        "name": "Minte curioasă",
+        "description": "Termină prima ta lecție."
+      },
+      "course_first": {
+        "name": "Absolvent",
+        "description": "Termină un curs întreg."
+      },
+      "course_all": {
+        "name": "Erudit",
+        "description": "Termină toate cele 4 cursuri."
+      },
+      "test_first": {
+        "name": "Testat",
+        "description": "Termină primul tău test."
+      },
+      "tests_all": {
+        "name": "Colecționar de teste",
+        "description": "Încearcă toate cele 10 teste."
+      },
+      "day_triple": {
+        "name": "Triplă reușită",
+        "description": "Termină 3 jocuri într-o singură zi."
+      },
+      "active_20_of_30": {
+        "name": "Constant",
+        "description": "Fii activ în 20 din ultimele 30 de zile."
+      },
+      "level_3": {
+        "name": "Strateg",
+        "description": "Atinge nivelul 3."
+      },
+      "level_6": {
+        "name": "Minte de geniu",
+        "description": "Atinge nivelul 6."
+      }
+    }
   }
 }

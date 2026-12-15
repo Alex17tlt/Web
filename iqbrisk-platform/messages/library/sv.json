@@ -33,10 +33,30 @@
       "done": "Noggrannhet {accuracy}: {hits} träffar, {misses} missar, {falseAlarms} felaktiga."
     },
     "stroopSwitch": {
-      "name": "Stroop med växlande regler"
+      "name": "Stroop med växlande regler",
+      "description": "Reagera snabbt på färger medan du filtrerar bort motsägelsefulla ord. Tränar kognitiv flexibilitet och inhibition.",
+      "instructions": "Titta noga på instruktionen. Matcha antingen BLÄCKFÄRGEN eller DET SKRIVNA ORDET, beroende på vad som anges.",
+      "levelLabel": "Nivå {level}",
+      "cueInk": "MATCHA BLÄCKFÄRGEN",
+      "cueWord": "MATCHA ORDET",
+      "trial": "Försök {current} av {total}",
+      "done": "Träffsäkerhet {accuracy}: {correct} av {total} rätt, i genomsnitt {avgTime}s.",
+      "colors": {
+        "red": "Röd",
+        "blue": "Blå",
+        "green": "Grön",
+        "yellow": "Gul"
+      }
     },
     "symbolMatch": {
-      "name": "Matcha symboler"
+      "name": "Matcha symboler",
+      "description": "Matcha symboler till siffror så snabbt du kan på 60 sekunder. Testar mental kodning och bearbetningshastighet.",
+      "instructions": "Använd kodnyckeln högst upp. Tryck på motsvarande siffra för varje symbol innan tiden tar slut.",
+      "levelLabel": "{count} symboler",
+      "timeLeft": "Tid kvar",
+      "matches": "Träffar",
+      "combo": "Svit",
+      "done": "Klarade {count} rätt matchningar på 60 sekunder med {mistakes, plural, =0 {inga fel} one {# fel} other {# fel}}."
     },
     "ruleRush": {
       "name": "Regelrusch",
@@ -55,6 +75,45 @@
       "soundOn": "Ljud på",
       "soundOff": "Ljud av",
       "done": "Du löste {count} pussel på 60 sekunder."
+    },
+    "streak": {
+      "count": "{count} dagars streak",
+      "activeToday": "Streaken är aktiv! Spela imorgon för att hålla den igång.",
+      "atRisk": "Spela idag för att behålla din {count}-dagars streak!",
+      "start": "Spela ett spel idag för att starta din dagliga hjärnstreak!"
+    },
+    "dailyWorkout": {
+      "title": "Daglig hjärnträning",
+      "progress": "{completed} av {target} spel",
+      "done": "Dagens pass klart! +50 XP i bonus tjänat",
+      "recommend": "Rekommenderas härnäst: {game}",
+      "completedTitle": "Passet klart"
+    },
+    "tier": {
+      "diamond": "Diamant",
+      "gold": "Guld",
+      "silver": "Silver",
+      "bronze": "Brons",
+      "topPercent": "Topp {percent}%"
+    },
+    "celebration": {
+      "title": "Spelet klart!",
+      "newBest": "Nytt personbästa!",
+      "xpEarned": "+{xp} XP",
+      "streakBonus": "Streak förlängd!",
+      "streakAt": "{count} aktiva dagar",
+      "dailyWorkoutBonus": "Dagligt mål uppnått!",
+      "nextGame": "Nästa hjärnspel →",
+      "playAgain": "Spela igen",
+      "allGames": "Alla spel"
+    },
+    "memoryMatrix": {
+      "name": "Minnesmatris",
+      "description": "Kom ihåg och återskapa blinkande rutormönster. Tränar det rumsliga arbetsminnet.",
+      "instructions": "Titta noga på rutnätet. När rutorna försvinner, tryck på alla rutor som var upplysta.",
+      "levelLabel": "{size} × {size}",
+      "trial": "Omgång {current} av {total}",
+      "done": "Träffsäkerhet {accuracy}: {correct} av {total} rutor rätt."
     }
   },
   "courses": {
@@ -222,5 +281,152 @@
     "gainToday": "+{points} idag",
     "gainLine": "Din färdighet inom {domain} +{points}",
     "toNextPoint": "{percent}% till {next}"
+  },
+  "achievements": {
+    "title": "Prestationer",
+    "subtitle": "Små segrar som summeras. Varje märke ger dig dessutom bonus-XP.",
+    "earnedCount": "{earned} av {total} intjänade",
+    "xpReward": "+{xp} XP",
+    "earnedOn": "Intjänat {date}",
+    "locked": "Låst",
+    "progress": "{current} av {target}",
+    "nextUp": "Härnäst",
+    "latest": "Senaste märken",
+    "viewAll": "Visa alla märken",
+    "noneYet": "Spela ett spel eller klara en lektion för att få ditt första märke.",
+    "newBadge": "Nytt märke!",
+    "newBadges": "{count, plural, one {# nytt märke} other {# nya märken}}",
+    "toastTitle": "Du har tjänat {count, plural, one {ett nytt märke} other {# nya märken}}!",
+    "toastClose": "Toppen!",
+    "toastSeeAll": "Se mina märken",
+    "categories": {
+      "streak": "Sviter",
+      "games": "Spel",
+      "skills": "Färdigheter",
+      "learning": "Lärande",
+      "milestones": "Milstolpar"
+    },
+    "badges": {
+      "streak_3": {
+        "name": "Värmer upp",
+        "description": "Var aktiv 3 dagar i rad."
+      },
+      "streak_7": {
+        "name": "En hel vecka",
+        "description": "Var aktiv 7 dagar i rad."
+      },
+      "streak_14": {
+        "name": "Tvåveckorsrytm",
+        "description": "Var aktiv 14 dagar i rad."
+      },
+      "streak_30": {
+        "name": "Vanan sitter",
+        "description": "Var aktiv 30 dagar i rad."
+      },
+      "streak_60": {
+        "name": "Ostoppbar",
+        "description": "Var aktiv 60 dagar i rad."
+      },
+      "streak_100": {
+        "name": "Centurion",
+        "description": "Var aktiv 100 dagar i rad."
+      },
+      "games_first": {
+        "name": "Första draget",
+        "description": "Klara ditt första hjärnspel."
+      },
+      "games_all_tried": {
+        "name": "Utforskare",
+        "description": "Prova alla 6 hjärnspel."
+      },
+      "games_10": {
+        "name": "Kommer igång",
+        "description": "Klara 10 hjärnspel."
+      },
+      "games_50": {
+        "name": "Stammis",
+        "description": "Klara 50 hjärnspel."
+      },
+      "games_100": {
+        "name": "Dedikerad",
+        "description": "Klara 100 hjärnspel."
+      },
+      "games_250": {
+        "name": "Spelmästare",
+        "description": "Klara 250 hjärnspel."
+      },
+      "tier_gold_first": {
+        "name": "Gyllene touch",
+        "description": "Nå guld-nivån i ett spel."
+      },
+      "tier_diamond_first": {
+        "name": "Diamant-hjärna",
+        "description": "Nå diamant-nivån i ett spel."
+      },
+      "tier_diamond_5": {
+        "name": "Diamantsamlare",
+        "description": "Nå diamant-nivån 5 gånger."
+      },
+      "diamond_every_game": {
+        "name": "Allround-briljans",
+        "description": "Nå diamant-nivån i alla spel."
+      },
+      "personal_bests_10": {
+        "name": "Alltid bättre",
+        "description": "Slå ditt eget rekord 10 gånger."
+      },
+      "skill_first_point": {
+        "name": "Första framstegen",
+        "description": "Höj en färdighet med 1 poäng."
+      },
+      "skill_plus_5": {
+        "name": "Riktiga framsteg",
+        "description": "Höj en färdighet med 5 poäng."
+      },
+      "skill_mastered": {
+        "name": "Färdighet bemästrad",
+        "description": "Ta en färdighet hela vägen till träningsgränsen."
+      },
+      "skill_all_domains": {
+        "name": "Väl avrundad",
+        "description": "Förbättra alla 5 färdigheter med minst 1 poäng."
+      },
+      "lesson_first": {
+        "name": "Nyfiken själ",
+        "description": "Slutför din första lektion."
+      },
+      "course_first": {
+        "name": "Examen",
+        "description": "Slutför en hel kurs."
+      },
+      "course_all": {
+        "name": "Lärde",
+        "description": "Slutför alla 4 kurser."
+      },
+      "test_first": {
+        "name": "Testad",
+        "description": "Slutför ditt första test."
+      },
+      "tests_all": {
+        "name": "Testsamlare",
+        "description": "Prova alla 10 tester."
+      },
+      "day_triple": {
+        "name": "Trippel",
+        "description": "Slutför 3 spel på en dag."
+      },
+      "active_20_of_30": {
+        "name": "Konsekvent",
+        "description": "Var aktiv 20 av de senaste 30 dagarna."
+      },
+      "level_3": {
+        "name": "Strateg",
+        "description": "Nå nivå 3."
+      },
+      "level_6": {
+        "name": "Mästarnivå",
+        "description": "Nå nivå 6."
+      }
+    }
   }
 }

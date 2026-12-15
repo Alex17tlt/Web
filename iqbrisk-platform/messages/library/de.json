@@ -281,5 +281,152 @@
     "gainToday": "+{points} heute",
     "toNextPoint": "{percent} % bis {next}",
     "gainLine": "Dein {domain}-Skill +{points}"
+  },
+  "achievements": {
+    "title": "Erfolge",
+    "subtitle": "Kleine Erfolge, die sich summieren. Jedes Abzeichen bringt dir außerdem Bonus-XP.",
+    "earnedCount": "{earned} von {total} verdient",
+    "xpReward": "+{xp} XP",
+    "earnedOn": "Verdient am {date}",
+    "locked": "Gesperrt",
+    "progress": "{current} von {target}",
+    "nextUp": "Als Nächstes",
+    "latest": "Neueste Abzeichen",
+    "viewAll": "Alle Abzeichen ansehen",
+    "noneYet": "Spiel ein Spiel oder schließe eine Lektion ab und sichere dir dein erstes Abzeichen.",
+    "newBadge": "Neues Abzeichen!",
+    "newBadges": "{count, plural, one {# neues Abzeichen} other {# neue Abzeichen}}",
+    "toastTitle": "Du hast {count, plural, one {ein neues Abzeichen} other {# neue Abzeichen}} verdient!",
+    "toastClose": "Super!",
+    "toastSeeAll": "Meine Abzeichen ansehen",
+    "categories": {
+      "streak": "Serien",
+      "games": "Spiele",
+      "skills": "Fähigkeiten",
+      "learning": "Lernen",
+      "milestones": "Meilensteine"
+    },
+    "badges": {
+      "streak_3": {
+        "name": "Aufwärmen",
+        "description": "Sei 3 Tage in Folge aktiv."
+      },
+      "streak_7": {
+        "name": "Eine ganze Woche",
+        "description": "Sei 7 Tage in Folge aktiv."
+      },
+      "streak_14": {
+        "name": "Zwei-Wochen-Rhythmus",
+        "description": "Sei 14 Tage in Folge aktiv."
+      },
+      "streak_30": {
+        "name": "Gewohnheit etabliert",
+        "description": "Sei 30 Tage in Folge aktiv."
+      },
+      "streak_60": {
+        "name": "Unaufhaltsam",
+        "description": "Sei 60 Tage in Folge aktiv."
+      },
+      "streak_100": {
+        "name": "Zenturio",
+        "description": "Sei 100 Tage in Folge aktiv."
+      },
+      "games_first": {
+        "name": "Erster Schritt",
+        "description": "Schließe dein erstes Denkspiel ab."
+      },
+      "games_all_tried": {
+        "name": "Entdecker",
+        "description": "Probiere alle 6 Denkspiele aus."
+      },
+      "games_10": {
+        "name": "Durchgestartet",
+        "description": "Schließe 10 Denkspiele ab."
+      },
+      "games_50": {
+        "name": "Stammspieler",
+        "description": "Schließe 50 Denkspiele ab."
+      },
+      "games_100": {
+        "name": "Engagiert",
+        "description": "Schließe 100 Denkspiele ab."
+      },
+      "games_250": {
+        "name": "Spielmeister",
+        "description": "Schließe 250 Denkspiele ab."
+      },
+      "tier_gold_first": {
+        "name": "Goldhändchen",
+        "description": "Erreiche in einem Spiel die Gold-Stufe."
+      },
+      "tier_diamond_first": {
+        "name": "Diamant-Kopf",
+        "description": "Erreiche in einem Spiel die Diamant-Stufe."
+      },
+      "tier_diamond_5": {
+        "name": "Diamant-Sammler",
+        "description": "Erreiche 5-mal die Diamant-Stufe."
+      },
+      "diamond_every_game": {
+        "name": "Rundum glänzend",
+        "description": "Erreiche die Diamant-Stufe in jedem Spiel."
+      },
+      "personal_bests_10": {
+        "name": "Immer besser",
+        "description": "Schlage deine Bestleistung 10-mal."
+      },
+      "skill_first_point": {
+        "name": "Erster Fortschritt",
+        "description": "Verbessere eine Fähigkeit um 1 Punkt."
+      },
+      "skill_plus_5": {
+        "name": "Echter Fortschritt",
+        "description": "Verbessere eine Fähigkeit um 5 Punkte."
+      },
+      "skill_mastered": {
+        "name": "Fähigkeit gemeistert",
+        "description": "Bringe eine Fähigkeit bis an ihre Trainingsgrenze."
+      },
+      "skill_all_domains": {
+        "name": "Alleskönner",
+        "description": "Verbessere alle 5 Fähigkeiten um mindestens 1 Punkt."
+      },
+      "lesson_first": {
+        "name": "Wissensdurst",
+        "description": "Schließe deine erste Lektion ab."
+      },
+      "course_first": {
+        "name": "Absolvent",
+        "description": "Schließe einen kompletten Kurs ab."
+      },
+      "course_all": {
+        "name": "Gelehrter",
+        "description": "Schließe alle 4 Kurse ab."
+      },
+      "test_first": {
+        "name": "Getestet",
+        "description": "Schließe deinen ersten Test ab."
+      },
+      "tests_all": {
+        "name": "Test-Sammler",
+        "description": "Probiere alle 10 Tests aus."
+      },
+      "day_triple": {
+        "name": "Drei am Tag",
+        "description": "Schließe 3 Spiele an einem Tag ab."
+      },
+      "active_20_of_30": {
+        "name": "Konstant dran",
+        "description": "Sei an 20 der letzten 30 Tage aktiv."
+      },
+      "level_3": {
+        "name": "Stratege",
+        "description": "Erreiche Level 3."
+      },
+      "level_6": {
+        "name": "Meisterdenker",
+        "description": "Erreiche Level 6."
+      }
+    }
   }
 }

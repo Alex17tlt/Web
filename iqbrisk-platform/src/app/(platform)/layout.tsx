@@ -12,6 +12,7 @@ import { config } from "@/lib/config";
 export default async function PlatformLayout({ children }: { children: React.ReactNode }) {
   const { user } = await requireMember();
   const t = await getTranslations("nav");
+  const ta = await getTranslations("achievements");
   const tc = await getTranslations("common");
   const tl = await getTranslations("legal");
 
@@ -20,7 +21,7 @@ export default async function PlatformLayout({ children }: { children: React.Rea
     { href: "/courses", label: t("courses") },
     { href: "/tests", label: t("tests") },
     { href: "/games", label: t("games") },
-    { href: "/achievements", label: t("achievements") },
+    { href: "/achievements", label: ta("title") },
   ];
 
   return (

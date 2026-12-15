@@ -33,10 +33,30 @@
       "done": "Tikslumas {accuracy}: {hits} pataikymai, {misses} praleista, {falseAlarms} klaidingi paspaudimai."
     },
     "stroopSwitch": {
-      "name": "Stroopo užduotis su kintančiomis taisyklėmis"
+      "name": "Stroopo užduotis su kintančiomis taisyklėmis",
+      "description": "Greitai reaguok į spalvas ir nekreipk dėmesio į klaidinančius žodžius. Treniruoja pažinimo lankstumą ir slopinimą.",
+      "instructions": "Atidžiai įsižiūrėk į užduotį. Pasirink RAŠALO SPALVĄ arba PARAŠYTĄ ŽODĮ, kaip nurodyta.",
+      "levelLabel": "Lygis {level}",
+      "cueInk": "LYGINK RAŠALO SPALVĄ",
+      "cueWord": "LYGINK ŽODŽIO TEKSTĄ",
+      "trial": "Bandymas {current} iš {total}",
+      "done": "Tikslumas {accuracy}: teisingai {correct} iš {total}, vidutiniškai per {avgTime}s.",
+      "colors": {
+        "red": "Raudona",
+        "blue": "Mėlyna",
+        "green": "Žalia",
+        "yellow": "Geltona"
+      }
     },
     "symbolMatch": {
-      "name": "Simbolių susiejimas"
+      "name": "Simbolių susiejimas",
+      "description": "Per 60 sekundžių kuo greičiau suporink simbolius su skaitmenimis. Tikrina protinį kodavimą ir apdorojimo greitį.",
+      "instructions": "Naudok kodo lentelę viršuje. Bakstelėk kiekvienam simboliui atitinkantį skaičių, kol nesibaigė laikas.",
+      "levelLabel": "{count} simbolių",
+      "timeLeft": "Liko laiko",
+      "matches": "Sutapimai",
+      "combo": "Serija",
+      "done": "Per 60 sekundžių atlikai {count} teisingų atitikmenų ir padarei {mistakes, plural, =0 {nei vienos klaidos} one {# klaidą} few {# klaidas} many {# klaidų} other {# klaidos}}."
     },
     "ruleRush": {
       "name": "Taisyklių lenktynės",
@@ -55,6 +75,45 @@
       "soundOn": "Garsas įjungtas",
       "soundOff": "Garsas išjungtas",
       "done": "Per 60 sekundžių išspręsta galvosūkių: {count}."
+    },
+    "streak": {
+      "count": "{count} dienų serija",
+      "activeToday": "Serija aktyvi! Sužaisk ir rytoj, kad ji tęstųsi.",
+      "atRisk": "Sužaisk šiandien, kad palaikytum savo {count} dienų seriją!",
+      "start": "Sužaisk šiandien ir pradėk savo kasdienę smegenų treniruočių seriją!"
+    },
+    "dailyWorkout": {
+      "title": "Kasdienė smegenų treniruotė",
+      "progress": "{completed} iš {target} žaidimų",
+      "done": "Kasdienė treniruotė atlikta! Gavai papildomai +50 XP",
+      "recommend": "Kita rekomendacija: {game}",
+      "completedTitle": "Treniruotė atlikta"
+    },
+    "tier": {
+      "diamond": "Deimantas",
+      "gold": "Auksas",
+      "silver": "Sidabras",
+      "bronze": "Bronza",
+      "topPercent": "Geriausiųjų {percent}%"
+    },
+    "celebration": {
+      "title": "Žaidimas baigtas!",
+      "newBest": "Naujas asmeninis rekordas!",
+      "xpEarned": "+{xp} XP",
+      "streakBonus": "Serija pratęsta!",
+      "streakAt": "Aktyvios dienos: {count}",
+      "dailyWorkoutBonus": "Kasdienis tikslas pasiektas!",
+      "nextGame": "Kitas smegenų žaidimas →",
+      "playAgain": "Žaisti dar kartą",
+      "allGames": "Visi žaidimai"
+    },
+    "memoryMatrix": {
+      "name": "Atminties matrica",
+      "description": "Įsimink ir atkurk mirksinčių kvadratėlių raštus. Treniruoja erdvinę darbinę atmintį.",
+      "instructions": "Atidžiai stebėk tinklelį. Kai kvadratėliai išnyks, bakstelėk visus langelius, kurie buvo įsižiebę.",
+      "levelLabel": "{size} × {size}",
+      "trial": "Ratas {current} iš {total}",
+      "done": "Tikslumas {accuracy}: teisingai atkūrei {correct} iš {total} kvadratėlių."
     }
   },
   "courses": {
@@ -222,5 +281,152 @@
     "gainToday": "+{points} šiandien",
     "toNextPoint": "{percent}% iki {next}",
     "gainLine": "Tavo {domain} įgūdis +{points}"
+  },
+  "achievements": {
+    "title": "Pasiekimai",
+    "subtitle": "Mažos pergalės, kurios kaupiasi. Kiekvienas ženklelis taip pat duoda papildomų XP.",
+    "earnedCount": "Gauta {earned} iš {total}",
+    "xpReward": "+{xp} XP",
+    "earnedOn": "Gauta {date}",
+    "locked": "Užrakinta",
+    "progress": "{current} iš {target}",
+    "nextUp": "Toliau",
+    "latest": "Naujausi ženkleliai",
+    "viewAll": "Peržiūrėti visus ženklelius",
+    "noneYet": "Žaisk žaidimą arba užbaik pamoką ir gauk pirmąjį ženklelį.",
+    "newBadge": "Naujas ženklelis!",
+    "newBadges": "{count, plural, one {# naujas ženklelis} few {# nauji ženkleliai} many {# naujo ženklelio} other {# naujų ženklelių}}",
+    "toastTitle": "Gavai {count, plural, one {naują ženklelį} few {# naujus ženklelius} many {# naujo ženklelio} other {# naujų ženklelių}}!",
+    "toastClose": "Puiku!",
+    "toastSeeAll": "Mano ženkleliai",
+    "categories": {
+      "streak": "Serijos",
+      "games": "Žaidimai",
+      "skills": "Įgūdžiai",
+      "learning": "Mokymasis",
+      "milestones": "Etapai"
+    },
+    "badges": {
+      "streak_3": {
+        "name": "Apšilimas",
+        "description": "Būk aktyvus 3 dienas iš eilės."
+      },
+      "streak_7": {
+        "name": "Visa savaitė",
+        "description": "Būk aktyvus 7 dienas iš eilės."
+      },
+      "streak_14": {
+        "name": "Dviejų savaičių ritmas",
+        "description": "Būk aktyvus 14 dienų iš eilės."
+      },
+      "streak_30": {
+        "name": "Įprotis susiformavo",
+        "description": "Būk aktyvus 30 dienų iš eilės."
+      },
+      "streak_60": {
+        "name": "Nesustabdomas",
+        "description": "Būk aktyvus 60 dienų iš eilės."
+      },
+      "streak_100": {
+        "name": "Centurionas",
+        "description": "Būk aktyvus 100 dienų iš eilės."
+      },
+      "games_first": {
+        "name": "Pirmas žingsnis",
+        "description": "Užbaik pirmąjį smegenų žaidimą."
+      },
+      "games_all_tried": {
+        "name": "Tyrinėtojas",
+        "description": "Išbandyk visus 6 smegenų žaidimus."
+      },
+      "games_10": {
+        "name": "Įsibėgėjimas",
+        "description": "Užbaik 10 smegenų žaidimų."
+      },
+      "games_50": {
+        "name": "Nuolatinis",
+        "description": "Užbaik 50 smegenų žaidimų."
+      },
+      "games_100": {
+        "name": "Atsidavęs",
+        "description": "Užbaik 100 smegenų žaidimų."
+      },
+      "games_250": {
+        "name": "Žaidimų meistras",
+        "description": "Užbaik 250 smegenų žaidimų."
+      },
+      "tier_gold_first": {
+        "name": "Auksinis palietimas",
+        "description": "Pasiek auksinį lygį bet kuriame žaidime."
+      },
+      "tier_diamond_first": {
+        "name": "Deimantinis protas",
+        "description": "Pasiek deimantinį lygį bet kuriame žaidime."
+      },
+      "tier_diamond_5": {
+        "name": "Deimantų kolekcionierius",
+        "description": "Pasiek deimantinį lygį 5 kartus."
+      },
+      "diamond_every_game": {
+        "name": "Visapusiška išmonė",
+        "description": "Pasiek deimantinį lygį visuose žaidimuose."
+      },
+      "personal_bests_10": {
+        "name": "Nuolat tobulėji",
+        "description": "Pagerink savo asmeninį rekordą 10 kartų."
+      },
+      "skill_first_point": {
+        "name": "Pirmasis augimas",
+        "description": "Pakelk bet kurį įgūdį 1 tašku."
+      },
+      "skill_plus_5": {
+        "name": "Tikra pažanga",
+        "description": "Pakelk vieną įgūdį 5 taškais."
+      },
+      "skill_mastered": {
+        "name": "Įgūdis įvaldytas",
+        "description": "Nuvesk įgūdį iki pat jo praktikos ribos."
+      },
+      "skill_all_domains": {
+        "name": "Visapusiškas",
+        "description": "Pakelk visus 5 įgūdžius bent po 1 tašką."
+      },
+      "lesson_first": {
+        "name": "Smalsus protas",
+        "description": "Užbaik pirmąją pamoką."
+      },
+      "course_first": {
+        "name": "Absolventas",
+        "description": "Užbaik visą kursą."
+      },
+      "course_all": {
+        "name": "Eruditas",
+        "description": "Užbaik visus 4 kursus."
+      },
+      "test_first": {
+        "name": "Išbandytas",
+        "description": "Užbaik pirmąjį testą."
+      },
+      "tests_all": {
+        "name": "Testų kolekcionierius",
+        "description": "Išbandyk visus 10 testų."
+      },
+      "day_triple": {
+        "name": "Trigubas žaidimas",
+        "description": "Užbaik 3 žaidimus per vieną dieną."
+      },
+      "active_20_of_30": {
+        "name": "Pastovus",
+        "description": "Būk aktyvus 20 iš paskutinių 30 dienų."
+      },
+      "level_3": {
+        "name": "Strategas",
+        "description": "Pasiek 3 lygį."
+      },
+      "level_6": {
+        "name": "Genijus",
+        "description": "Pasiek 6 lygį."
+      }
+    }
   }
 }

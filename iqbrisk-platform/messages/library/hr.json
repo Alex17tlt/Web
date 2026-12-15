@@ -33,10 +33,30 @@
       "done": "Točnost {accuracy}: {hits} pogodaka, {misses} promašaja, {falseAlarms} lažnih uzbuna."
     },
     "stroopSwitch": {
-      "name": "Stroop s promjenom pravila"
+      "name": "Stroop s promjenom pravila",
+      "description": "Brzo reagiraj na boje dok filtriraš zbunjujuće riječi. Trenira kognitivnu fleksibilnost i inhibiciju.",
+      "instructions": "Pažljivo pogledaj zadatak. Uskladi BOJU TINTE ili NAPISANU RIJEČ, ovisno o uputi.",
+      "levelLabel": "Razina {level}",
+      "cueInk": "USKLADI BOJU TINTE",
+      "cueWord": "USKLADI NAPISANU RIJEČ",
+      "trial": "Pokušaj {current} od {total}",
+      "done": "Točnost {accuracy}: {correct} od {total} točno, u prosjeku {avgTime} s.",
+      "colors": {
+        "red": "Crvena",
+        "blue": "Plava",
+        "green": "Zelena",
+        "yellow": "Žuta"
+      }
     },
     "symbolMatch": {
-      "name": "Uparivanje simbola"
+      "name": "Uparivanje simbola",
+      "description": "Uskladi simbole s brojkama što brže možeš u 60 sekundi. Testira mentalno kodiranje i brzinu obrade.",
+      "instructions": "Koristi ključ koda na vrhu. Dodirni odgovarajući broj za svaki simbol prije nego istekne vrijeme.",
+      "levelLabel": "{count} simbola",
+      "timeLeft": "Preostalo vrijeme",
+      "matches": "Pogodci",
+      "combo": "Niz",
+      "done": "Postignuto {count} točnih sparivanja u 60 sekundi uz {mistakes, plural, =0 {bez grešaka} one {# grešku} few {# greške} other {# grešaka}}."
     },
     "ruleRush": {
       "name": "Utrka pravila",
@@ -55,6 +75,45 @@
       "soundOn": "Zvuk uključen",
       "soundOff": "Zvuk isključen",
       "done": "Riješeno {count} zagonetki u 60 sekundi."
+    },
+    "streak": {
+      "count": "{count}-dnevni niz",
+      "activeToday": "Niz je aktivan! Igraj sutra da ga nastaviš.",
+      "atRisk": "Igraj danas da zadržiš niz od {count} dana!",
+      "start": "Igraj igru danas i započni svoj dnevni niz!"
+    },
+    "dailyWorkout": {
+      "title": "Dnevni trening mozga",
+      "progress": "{completed} od {target} igara",
+      "done": "Dnevni trening završen! Osvojen bonus od +50 XP",
+      "recommend": "Sljedeća preporuka: {game}",
+      "completedTitle": "Trening završen"
+    },
+    "tier": {
+      "diamond": "Dijamant",
+      "gold": "Zlato",
+      "silver": "Srebro",
+      "bronze": "Bronca",
+      "topPercent": "Najboljih {percent}%"
+    },
+    "celebration": {
+      "title": "Igra završena!",
+      "newBest": "Novi osobni rekord!",
+      "xpEarned": "+{xp} XP",
+      "streakBonus": "Niz produžen!",
+      "streakAt": "Aktivno {count} dana",
+      "dailyWorkoutBonus": "Dnevni cilj ostvaren!",
+      "nextGame": "Sljedeća mozgalica →",
+      "playAgain": "Igraj ponovno",
+      "allGames": "Sve igre"
+    },
+    "memoryMatrix": {
+      "name": "Matrica pamćenja",
+      "description": "Zapamti i reproduciraj uzorke treptajućih pločica. Trenira prostornu radnu memoriju.",
+      "instructions": "Pažljivo promatraj mrežu. Kad pločice nestanu, dodirni sva polja koja su svijetlila.",
+      "levelLabel": "{size} × {size}",
+      "trial": "Runda {current} od {total}",
+      "done": "Točnost {accuracy}: {correct} od {total} pločica točno zapamćeno."
     }
   },
   "courses": {
@@ -222,5 +281,152 @@
     "gainToday": "+{points} danas",
     "toNextPoint": "{percent}% do {next}",
     "gainLine": "Tvoja vještina {domain} +{points}"
+  },
+  "achievements": {
+    "title": "Postignuća",
+    "subtitle": "Male pobjede koje se zbrajaju. Svaka značka donosi ti i bonus XP.",
+    "earnedCount": "Osvojeno {earned} od {total}",
+    "xpReward": "+{xp} XP",
+    "earnedOn": "Osvojeno {date}",
+    "locked": "Zaključano",
+    "progress": "{current} od {target}",
+    "nextUp": "Sljedeće",
+    "latest": "Najnovije značke",
+    "viewAll": "Pogledaj sve značke",
+    "noneYet": "Zaigraj igru ili završi lekciju i osvoji svoju prvu značku.",
+    "newBadge": "Nova značka!",
+    "newBadges": "{count, plural, one {# nova značka} few {# nove značke} many {# novih znački} other {# novih znački}}",
+    "toastTitle": "Imaš {count, plural, one {novu značku} few {# nove značke} many {# novih znački} other {# novih znački}}!",
+    "toastClose": "Bravo!",
+    "toastSeeAll": "Pogledaj moje značke",
+    "categories": {
+      "streak": "Nizovi",
+      "games": "Igre",
+      "skills": "Vještine",
+      "learning": "Učenje",
+      "milestones": "Prekretnice"
+    },
+    "badges": {
+      "streak_3": {
+        "name": "Zagrijavanje",
+        "description": "Budi aktivan/na 3 dana zaredom."
+      },
+      "streak_7": {
+        "name": "Cijeli tjedan",
+        "description": "Budi aktivan/na 7 dana zaredom."
+      },
+      "streak_14": {
+        "name": "Dvotjedni ritam",
+        "description": "Budi aktivan/na 14 dana zaredom."
+      },
+      "streak_30": {
+        "name": "Navika stvorena",
+        "description": "Budi aktivan/na 30 dana zaredom."
+      },
+      "streak_60": {
+        "name": "Nezaustavljiv",
+        "description": "Budi aktivan/na 60 dana zaredom."
+      },
+      "streak_100": {
+        "name": "Centurion",
+        "description": "Budi aktivan/na 100 dana zaredom."
+      },
+      "games_first": {
+        "name": "Prvi potez",
+        "description": "Završi svoju prvu igru za mozak."
+      },
+      "games_all_tried": {
+        "name": "Istraživač",
+        "description": "Isprobaj svih 6 igara za mozak."
+      },
+      "games_10": {
+        "name": "U zamahu",
+        "description": "Završi 10 igara za mozak."
+      },
+      "games_50": {
+        "name": "Redovit",
+        "description": "Završi 50 igara za mozak."
+      },
+      "games_100": {
+        "name": "Posvećen",
+        "description": "Završi 100 igara za mozak."
+      },
+      "games_250": {
+        "name": "Majstor igara",
+        "description": "Završi 250 igara za mozak."
+      },
+      "tier_gold_first": {
+        "name": "Zlatni dodir",
+        "description": "Dostigni zlatni rang u bilo kojoj igri."
+      },
+      "tier_diamond_first": {
+        "name": "Dijamantni um",
+        "description": "Dostigni dijamantni rang u bilo kojoj igri."
+      },
+      "tier_diamond_5": {
+        "name": "Kolekcionar dijamanata",
+        "description": "Dostigni dijamantni rang 5 puta."
+      },
+      "diamond_every_game": {
+        "name": "Svestrani briljant",
+        "description": "Dostigni dijamantni rang u svakoj igri."
+      },
+      "personal_bests_10": {
+        "name": "Stalno napreduješ",
+        "description": "Sruši vlastiti rekord 10 puta."
+      },
+      "skill_first_point": {
+        "name": "Prvi napredak",
+        "description": "Povećaj bilo koju vještinu za 1 bod."
+      },
+      "skill_plus_5": {
+        "name": "Pravi napredak",
+        "description": "Povećaj vještinu za 5 bodova."
+      },
+      "skill_mastered": {
+        "name": "Vještina savladana",
+        "description": "Dovedi vještinu do samog vrha vježbanja."
+      },
+      "skill_all_domains": {
+        "name": "Svestran um",
+        "description": "Poboljšaj svih 5 vještina za barem 1 bod."
+      },
+      "lesson_first": {
+        "name": "Radoznali um",
+        "description": "Završi svoju prvu lekciju."
+      },
+      "course_first": {
+        "name": "Diplomac",
+        "description": "Završi cijeli tečaj."
+      },
+      "course_all": {
+        "name": "Učenjak",
+        "description": "Završi sva 4 tečaja."
+      },
+      "test_first": {
+        "name": "Testiran",
+        "description": "Završi svoj prvi test."
+      },
+      "tests_all": {
+        "name": "Kolekcionar testova",
+        "description": "Isprobaj svih 10 testova."
+      },
+      "day_triple": {
+        "name": "Trostruka igra",
+        "description": "Završi 3 igre u jednom danu."
+      },
+      "active_20_of_30": {
+        "name": "Postojan",
+        "description": "Budi aktivan 20 od zadnjih 30 dana."
+      },
+      "level_3": {
+        "name": "Strateg",
+        "description": "Dostigni 3. razinu."
+      },
+      "level_6": {
+        "name": "Genije",
+        "description": "Dostigni 6. razinu."
+      }
+    }
   }
 }

@@ -37,6 +37,12 @@
       "title": "Wsparcie",
       "body": "Masz pytania dotyczące wyniku, płatności lub dostępu? Chętnie pomożemy.",
       "cta": "Napisz do wsparcia"
+    },
+    "theme": {
+      "title": "Wygląd",
+      "light": "Jasny",
+      "dark": "Ciemny",
+      "system": "Systemowy"
     }
   }
 }

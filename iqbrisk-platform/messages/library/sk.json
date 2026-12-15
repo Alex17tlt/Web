@@ -33,10 +33,30 @@
       "done": "Presnosť {accuracy}: {hits} zásahov, {misses} vynechaných, {falseAlarms} falošných poplachov."
     },
     "stroopSwitch": {
-      "name": "Stroop so striedaním pravidiel"
+      "name": "Stroop so striedaním pravidiel",
+      "description": "Pozorne sleduj inštrukciu. Priraď FARBU PÍSMA alebo NAPÍSANÉ SLOVO podľa pokynu.",
+      "instructions": "Pozorne si prečítaj výzvu. Priraď buď FARBU PÍSMA alebo NAPÍSANÉ SLOVO podľa pokynu.",
+      "levelLabel": "Úroveň {level}",
+      "cueInk": "PRIRAĎ NAPÍSANÉ SLOVO",
+      "cueWord": "POROVNAJ TEXT SLOVA",
+      "trial": "Pokus {current} z {total}",
+      "done": "Presnosť {accuracy}: {correct} z {total} správne, priemerne za {avgTime}s.",
+      "colors": {
+        "red": "Modrá",
+        "blue": "Zelená",
+        "green": "Žltá",
+        "yellow": "Priraď symboly k číslam čo najrýchlejšie do 60 sekúnd. Testuje mentálne kódovanie a rýchlosť spracovania."
+      }
     },
     "symbolMatch": {
-      "name": "Priraďovanie symbolov"
+      "name": "Priraďovanie symbolov",
+      "description": "Použi kľúč kódu hore. Pre každý symbol klepni zodpovedajúce číslo skôr, než vyprší čas.",
+      "instructions": "Použi kľúč kódov hore. Klepni na príslušné číslo ku každému symbolu skôr, než vyprší čas.",
+      "levelLabel": "{count} symbolov",
+      "timeLeft": "Zhody",
+      "matches": "Zhody",
+      "combo": "Séria",
+      "done": "Za 60 sekúnd: {count} správnych párov {mistakes, plural, =0 {bez chyby} one {s # chybou} few {s # chybami} many {s # chybami} other {s # chybami}}."
     },
     "ruleRush": {
       "name": "Pretek pravidiel",
@@ -55,6 +75,45 @@
       "soundOn": "Zvuk zapnutý",
       "soundOff": "Zvuk vypnutý",
       "done": "Vyriešených hádaniek za 60 sekúnd: {count}"
+    },
+    "streak": {
+      "count": "{count}dňová séria",
+      "activeToday": "Séria je aktívna! Zahraj si zajtra, aby pokračovala.",
+      "atRisk": "Zahraj si dnes a udrž si {count}dňovú sériu!",
+      "start": "Zahraj si dnes hru a odštartuj svoju dennú mozgovú sériu!"
+    },
+    "dailyWorkout": {
+      "title": "Denný tréning mozgu",
+      "progress": "{completed} z {target} hier",
+      "done": "Denný tréning dokončený! Bonus +50 XP je tvoj.",
+      "recommend": "Ďalej odporúčame: {game}",
+      "completedTitle": "Tréning dokončený"
+    },
+    "tier": {
+      "diamond": "Diamant",
+      "gold": "Zlato",
+      "silver": "Striebro",
+      "bronze": "Bronz",
+      "topPercent": "Top {percent} %"
+    },
+    "celebration": {
+      "title": "Hra dokončená!",
+      "newBest": "Nový osobný rekord!",
+      "xpEarned": "+{xp} XP",
+      "streakBonus": "Séria predĺžená!",
+      "streakAt": "Aktívnych dní: {count}",
+      "dailyWorkoutBonus": "Denný cieľ splnený!",
+      "nextGame": "Ďalšia mozgová hra →",
+      "playAgain": "Hrať znova",
+      "allGames": "Pamäťová matica"
+    },
+    "memoryMatrix": {
+      "name": "Zapamätaj si a znovu vytvor blikajúce vzory dlaždíc. Trénuje priestorovú pracovnú pamäť.",
+      "description": "Pozorne sleduj mriežku. Keď dlaždice zmiznú, klepni na všetky polia, ktoré boli rozsvietené.",
+      "instructions": "Pozorne sleduj mriežku. Keď dlaždice zmiznú, klepni na všetky políčka, ktoré boli rozsvietené.",
+      "levelLabel": "{size} × {size}",
+      "trial": "Kolo {current} z {total}",
+      "done": "Presnosť {accuracy}: správne zapamätaných {correct} z {total} dlaždíc."
     }
   },
   "courses": {
@@ -222,5 +281,152 @@
     "gainToday": "+{points} dnes",
     "gainLine": "Tvoja zručnosť {domain} +{points}",
     "toNextPoint": "{percent}% do {next}"
+  },
+  "achievements": {
+    "title": "Úspechy",
+    "subtitle": "Malé víťazstvá, ktoré sa sčítajú. Každý odznak ti navyše prináša bonusové XP.",
+    "earnedCount": "Získané {earned} z {total}",
+    "xpReward": "+{xp} XP",
+    "earnedOn": "Získané {date}",
+    "locked": "Uzamknuté",
+    "progress": "{current} z {target}",
+    "nextUp": "Nasleduje",
+    "latest": "Najnovšie odznaky",
+    "viewAll": "Zobraziť všetky odznaky",
+    "noneYet": "Zahraj si hru alebo dokonči lekciu a získaj svoj prvý odznak.",
+    "newBadge": "Nový odznak!",
+    "newBadges": "{count, plural, one {# nový odznak} few {# nové odznaky} other {# nových odznakov}}",
+    "toastTitle": "Máš {count, plural, one {nový odznak} few {# nové odznaky} other {# nových odznakov}}!",
+    "toastClose": "Skvelé!",
+    "toastSeeAll": "Moje odznaky",
+    "categories": {
+      "streak": "Série",
+      "games": "Hry",
+      "skills": "Zručnosti",
+      "learning": "Učenie",
+      "milestones": "Míľniky"
+    },
+    "badges": {
+      "streak_3": {
+        "name": "Rozbiehanie",
+        "description": "Trénuj 3 dni v rade."
+      },
+      "streak_7": {
+        "name": "Celý týždeň",
+        "description": "Trénuj 7 dní v rade."
+      },
+      "streak_14": {
+        "name": "Dvojtýždňový rytmus",
+        "description": "Trénuj 14 dní v rade."
+      },
+      "streak_30": {
+        "name": "Návyk zažitý",
+        "description": "Trénuj 30 dní v rade."
+      },
+      "streak_60": {
+        "name": "Neprekonateľný",
+        "description": "Trénuj 60 dní v rade."
+      },
+      "streak_100": {
+        "name": "Centurión",
+        "description": "Trénuj 100 dní v rade."
+      },
+      "games_first": {
+        "name": "Prvý ťah",
+        "description": "Dokonči svoju prvú hru pre mozog."
+      },
+      "games_all_tried": {
+        "name": "Prieskumník",
+        "description": "Vyskúšaj všetkých 6 hier pre mozog."
+      },
+      "games_10": {
+        "name": "Už to ide",
+        "description": "Dokonči 10 hier pre mozog."
+      },
+      "games_50": {
+        "name": "Pravidelný hráč",
+        "description": "Dokonči 50 hier pre mozog."
+      },
+      "games_100": {
+        "name": "S plným nasadením",
+        "description": "Dokonči 100 hier pre mozog."
+      },
+      "games_250": {
+        "name": "Majster hier",
+        "description": "Dokonči 250 hier pre mozog."
+      },
+      "tier_gold_first": {
+        "name": "Zlatý dotyk",
+        "description": "Dosiahni zlatú úroveň v ľubovoľnej hre."
+      },
+      "tier_diamond_first": {
+        "name": "Diamantová myseľ",
+        "description": "Dosiahni diamantovú úroveň v ľubovoľnej hre."
+      },
+      "tier_diamond_5": {
+        "name": "Zberateľ diamantov",
+        "description": "Dosiahni diamantovú úroveň 5-krát."
+      },
+      "diamond_every_game": {
+        "name": "Brilantnosť vo všetkom",
+        "description": "Dosiahni diamantovú úroveň v každej hre."
+      },
+      "personal_bests_10": {
+        "name": "Neustále zlepšovanie",
+        "description": "Prekonaj svoje vlastné maximum 10-krát."
+      },
+      "skill_first_point": {
+        "name": "Prvý rast",
+        "description": "Zvýš ľubovoľnú zručnosť o 1 bod."
+      },
+      "skill_plus_5": {
+        "name": "Skutočný pokrok",
+        "description": "Zvýš zručnosť o 5 bodov."
+      },
+      "skill_mastered": {
+        "name": "Zručnosť zvládnutá",
+        "description": "Dotiahni zručnosť až k jej tréningovému limitu."
+      },
+      "skill_all_domains": {
+        "name": "Všestranný",
+        "description": "Zlepši všetkých 5 zručností aspoň o 1 bod."
+      },
+      "lesson_first": {
+        "name": "Zvedavá myseľ",
+        "description": "Dokonči svoju prvú lekciu."
+      },
+      "course_first": {
+        "name": "Absolvent",
+        "description": "Dokonči celý kurz."
+      },
+      "course_all": {
+        "name": "Učenec",
+        "description": "Dokonči všetky 4 kurzy."
+      },
+      "test_first": {
+        "name": "Otestovaný",
+        "description": "Dokonči svoj prvý test."
+      },
+      "tests_all": {
+        "name": "Zberateľ testov",
+        "description": "Vyskúšaj všetkých 10 testov."
+      },
+      "day_triple": {
+        "name": "Trojitý výkon",
+        "description": "Dokonči 3 hry za jeden deň."
+      },
+      "active_20_of_30": {
+        "name": "Pravidelný",
+        "description": "Buď aktívny počas 20 z posledných 30 dní."
+      },
+      "level_3": {
+        "name": "Stratég",
+        "description": "Dosiahni 3. úroveň."
+      },
+      "level_6": {
+        "name": "Mozg operácie",
+        "description": "Dosiahni 6. úroveň."
+      }
+    }
   }
 }
