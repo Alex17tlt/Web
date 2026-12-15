@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getFormatter, getLocale, getTranslations } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 import { MemoryMatrixGame } from "@/components/games/MemoryMatrixGame";
 import { NBackGame } from "@/components/games/NBackGame";
 import { RuleRushGame } from "@/components/games/RuleRushGame";
@@ -8,8 +8,8 @@ import { SchulteGame } from "@/components/games/SchulteGame";
 import { StroopSwitchGame } from "@/components/games/StroopSwitchGame";
 import { SymbolMatchGame } from "@/components/games/SymbolMatchGame";
 import { requireMember } from "@/lib/auth/session";
-import { bestResult, recentResults } from "@/lib/game-results";
-import { formatScore, getGame } from "@/lib/games";
+import { bestResult } from "@/lib/game-results";
+import { getGame } from "@/lib/games";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -21,12 +21,9 @@ export default async function GamePage({ params }: Props) {
 
   const t = await getTranslations("games");
   const td = await getTranslations("domains");
-  const format = await getFormatter();
-  const locale = await getLocale();
 
   const bests: Record<number, number | null> = {};
   for (const level of game.levels) bests[level] = bestResult(user.id, game.slug, level)?.score ?? null;
-  const recent = recentResults(user.id, game.slug);
 
   function renderGame() {
     switch (game!.slug) {
@@ -63,25 +60,6 @@ export default async function GamePage({ params }: Props) {
       </div>
 
       {renderGame()}
-
-      <section className="card p-6 md:p-8">
-        <h2 className="text-lg font-bold">{t("recent")}</h2>
-        {recent.length === 0 ? (
-          <p className="mt-3 text-sm text-muted">{t("noRecent")}</p>
-        ) : (
-          <ul className="mt-4 divide-y divide-line">
-            {recent.map((r) => (
-              <li key={r.id} className="flex items-center justify-between gap-4 py-3 text-sm">
-                <span className="text-muted">{format.dateTime(r.createdAt, { dateStyle: "medium", timeStyle: "short" })}</span>
-                <span className="text-muted">
-                  {t(`${game.msg}.levelLabel`, { size: r.level, n: r.level, count: r.level, level: r.level })}
-                </span>
-                <span className="font-bold tabular-nums">{formatScore(game.slug, r.score, locale)}</span>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
     </div>
   );
 }
