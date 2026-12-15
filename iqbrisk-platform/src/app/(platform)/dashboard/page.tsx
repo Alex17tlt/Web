@@ -1,4 +1,7 @@
+import { eq } from "drizzle-orm";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
+import { db } from "@/db";
+import { users } from "@/db/schema";
 import { AchievementsTeaser } from "@/components/AchievementsTeaser";
 import { BadgeToast } from "@/components/BadgeToast";
 import { BellCurve } from "@/components/BellCurve";
@@ -81,6 +84,72 @@ export default async function DashboardPage({ searchParams }: Props) {
   const unseenBadges = getUnseenBadges(user.id);
   const ta = await getTranslations("achievements");
   const inviteUrl = `${config.siteUrl}/?ref=${referralCode(user.id)}`;
+  const firstVisit = !user.dashboardSeenAt;
+  if (firstVisit) {
+    db.update(users).set({ dashboardSeenAt: new Date() }).where(eq(users.id, user.id)).run();
+  }
+
+  const reportBlock = (
+    <div className="space-y-5 sm:space-y-6">
+      <header>
+        <h1 className="text-3xl font-extrabold sm:text-4xl">{tr("title")}</h1>
+        <p className="mt-2 max-w-2xl text-muted">{tr("subtitle")}</p>
+      </header>
+
+      {existing && <p className="notice">{tb("alreadyMember")}</p>}
+      {error && (
+        <p className="notice bg-red-50 text-red-800 dark:bg-red-950/60 dark:text-red-300">{t("purchaseError")}</p>
+      )}
+
+      <div className="rounded-3xl border border-line bg-surface">
+        <section aria-labelledby="dashboard-score" className="grid lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+          <div className="rounded-t-3xl border-b border-line bg-brand-soft p-5 sm:p-8 lg:rounded-tr-none lg:border-r lg:border-b-0">
+            <h2 id="dashboard-score" className="font-semibold text-muted">{tr("yourScore")}</h2>
+            <p className="mt-1 text-6xl leading-none font-extrabold tracking-tight tabular-nums sm:text-7xl">{format.number(iq)}</p>
+            <p className="mt-2 font-semibold">{tr(`range.${iqRange(iq)}`)}</p>
+            <dl className="mt-5 grid grid-cols-2 gap-4 border-t border-line pt-4 sm:mt-6">
+              <div className="min-w-0">
+                <dt className="text-sm font-semibold">{tr("betterThan")}</dt>
+                <dd className="mt-1 text-2xl font-bold tabular-nums">{format.number(percent, { style: "percent" })}</dd>
+                <dd className="mt-1 text-sm text-muted">{tr("betterThanBody", { percent })}</dd>
+              </div>
+              <div className="min-w-0">
+                <dt className="text-sm font-semibold">{tr("aboveAverage")}</dt>
+                <dd className="mt-1 text-2xl font-bold tabular-nums">{format.number(points, { signDisplay: "exceptZero" })}</dd>
+                <dd className="mt-1 text-sm text-muted">{tr("aboveAverageBody", { points })}</dd>
+              </div>
+            </dl>
+          </div>
+          <div className="grid min-w-0 place-items-center px-2 py-4 sm:p-6">
+            <BellCurve iq={iq} youLabel={tr("youLabel", { iq })} xLabel={tr("xAxis")} yLabel={tr("yAxis")} />
+          </div>
+          <div className="border-t border-line px-5 py-4 sm:px-8 lg:col-span-2">
+            <h3 className="font-bold">{tr("meaningTitle")}</h3>
+            <p className="mt-1 max-w-4xl text-sm text-muted">{tr("meaningBody", { iq, percent, points })}</p>
+          </div>
+        </section>
+
+        <section className="grid gap-3 rounded-b-3xl border-t border-line bg-surface-2 px-5 py-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-6 sm:px-8">
+          <div>
+            <h2 className="font-bold">{tr("packTitle")}</h2>
+            <p className="mt-1 text-sm text-muted">{ownsReport ? tr("packBodyOwned") : tr("packBody")}</p>
+          </div>
+          {ownsReport ? (
+            <a href={`/api/report/${attempt.id}`} className="btn btn-primary justify-self-start">
+              {t("downloadReport")}
+            </a>
+          ) : (
+            <form action={buyReport}>
+              <input type="hidden" name="from" value="dashboard" />
+              <button className="btn btn-primary" type="submit">
+                {t("unlockReport")}
+              </button>
+            </form>
+          )}
+        </section>
+      </div>
+    </div>
+  );
 
   return (
     <div className="space-y-10 sm:space-y-14">
@@ -95,69 +164,13 @@ export default async function DashboardPage({ searchParams }: Props) {
 
       <BadgeToast badges={unseenBadges.map((b) => ({ id: b.id, icon: b.icon, xp: b.xp, name: ta(`badges.${b.id}.name`) }))} />
 
+      {firstVisit && reportBlock}
+
       <DailySessionCard session={getDailySession(user.id)} streak={getUserDailyStreak(user.id)} />
 
       <AchievementsTeaser earned={earnedBadges} metrics={buildMetrics(user.id)} />
 
-      <div className="space-y-5 sm:space-y-6">
-        <header>
-          <h1 className="text-3xl font-extrabold sm:text-4xl">{tr("title")}</h1>
-          <p className="mt-2 max-w-2xl text-muted">{tr("subtitle")}</p>
-        </header>
-
-        {existing && <p className="notice">{tb("alreadyMember")}</p>}
-        {error && (
-          <p className="notice bg-red-50 text-red-800 dark:bg-red-950/60 dark:text-red-300">{t("purchaseError")}</p>
-        )}
-
-        <div className="rounded-3xl border border-line bg-surface">
-          <section aria-labelledby="dashboard-score" className="grid lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-            <div className="rounded-t-3xl border-b border-line bg-brand-soft p-5 sm:p-8 lg:rounded-tr-none lg:border-r lg:border-b-0">
-              <h2 id="dashboard-score" className="font-semibold text-muted">{tr("yourScore")}</h2>
-              <p className="mt-1 text-6xl leading-none font-extrabold tracking-tight tabular-nums sm:text-7xl">{format.number(iq)}</p>
-              <p className="mt-2 font-semibold">{tr(`range.${iqRange(iq)}`)}</p>
-              <dl className="mt-5 grid grid-cols-2 gap-4 border-t border-line pt-4 sm:mt-6">
-                <div className="min-w-0">
-                  <dt className="text-sm font-semibold">{tr("betterThan")}</dt>
-                  <dd className="mt-1 text-2xl font-bold tabular-nums">{format.number(percent, { style: "percent" })}</dd>
-                  <dd className="mt-1 text-sm text-muted">{tr("betterThanBody", { percent })}</dd>
-                </div>
-                <div className="min-w-0">
-                  <dt className="text-sm font-semibold">{tr("aboveAverage")}</dt>
-                  <dd className="mt-1 text-2xl font-bold tabular-nums">{format.number(points, { signDisplay: "exceptZero" })}</dd>
-                  <dd className="mt-1 text-sm text-muted">{tr("aboveAverageBody", { points })}</dd>
-                </div>
-              </dl>
-            </div>
-            <div className="grid min-w-0 place-items-center px-2 py-4 sm:p-6">
-              <BellCurve iq={iq} youLabel={tr("youLabel", { iq })} xLabel={tr("xAxis")} yLabel={tr("yAxis")} />
-            </div>
-            <div className="border-t border-line px-5 py-4 sm:px-8 lg:col-span-2">
-              <h3 className="font-bold">{tr("meaningTitle")}</h3>
-              <p className="mt-1 max-w-4xl text-sm text-muted">{tr("meaningBody", { iq, percent, points })}</p>
-            </div>
-          </section>
-
-          <section className="grid gap-3 rounded-b-3xl border-t border-line bg-surface-2 px-5 py-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-6 sm:px-8">
-            <div>
-              <h2 className="font-bold">{tr("packTitle")}</h2>
-              <p className="mt-1 text-sm text-muted">{ownsReport ? tr("packBodyOwned") : tr("packBody")}</p>
-            </div>
-            {ownsReport ? (
-              <a href={`/api/report/${attempt.id}`} className="btn btn-primary justify-self-start">
-                {t("downloadReport")}
-              </a>
-            ) : (
-              <form action={buyReport}>
-                <input type="hidden" name="from" value="dashboard" />
-                <button className="btn btn-primary" type="submit">
-                  {t("unlockReport")}
-                </button>
-              </form>
-            )}
-          </section>
-        </div>
-      </div>
+      {!firstVisit && reportBlock}
 
       <DashboardSection title={tr("standingTitle")} blurb={tr("standingBlurb")}>
         <div className={country && countryName && local !== null ? "grid gap-4 md:grid-cols-2" : undefined}>

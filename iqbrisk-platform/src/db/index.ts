@@ -128,6 +128,16 @@ function ensureAchievementStorage(sqlite: Database.Database) {
   `);
 }
 
+/** First dashboard visit. Existing members are marked seen once, when the column is added. */
+function ensureDashboardSeen(sqlite: Database.Database) {
+  const users = sqlite.prepare("SELECT 1 AS ok FROM sqlite_master WHERE type = 'table' AND name = 'users'").get();
+  if (!users) return;
+  const cols = sqlite.prepare("PRAGMA table_info(users)").all() as { name: string }[];
+  if (cols.some((col) => col.name === "dashboard_seen_at")) return;
+  sqlite.exec("ALTER TABLE users ADD COLUMN dashboard_seen_at integer");
+  sqlite.exec("UPDATE users SET dashboard_seen_at = created_at");
+}
+
 function open() {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   const sqlite = new Database(file);
@@ -138,6 +148,7 @@ function open() {
   ensureSubscriptionRenewalsTable(sqlite);
   ensureActivityStorage(sqlite);
   ensureAchievementStorage(sqlite);
+  ensureDashboardSeen(sqlite);
   return drizzle(sqlite, { schema });
 }
 

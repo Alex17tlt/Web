@@ -22,6 +22,7 @@ export const users = sqliteTable("users", {
   locale: text("locale").notNull().default("en"),
   tokenVersion: integer("token_version").notNull().default(1),
   resultSeenAt: integer("result_seen_at", { mode: "timestamp_ms" }),
+  dashboardSeenAt: integer("dashboard_seen_at", { mode: "timestamp_ms" }), // set on the first dashboard render
   progressEmails: integer("progress_emails", { mode: "boolean" }).notNull().default(true),
   progressEmailAt: integer("progress_email_at", { mode: "timestamp_ms" }),
   timezone: text("timezone"), // IANA name reported by the browser, e.g. "Europe/Berlin"; null until first seen

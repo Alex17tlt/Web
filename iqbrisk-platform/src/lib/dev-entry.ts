@@ -44,6 +44,7 @@ export function ensureDevMember(): User {
         avatar: defaultAvatarFor(DEV_EMAIL),
         locale: "en",
         resultSeenAt: new Date(),
+        dashboardSeenAt: new Date(),
       })
       .returning()
       .get();
