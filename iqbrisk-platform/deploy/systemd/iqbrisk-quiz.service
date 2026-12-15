@@ -1,0 +1,25 @@
+[Unit]
+Description=IQBrisk quiz funnel (Next.js)
+After=network-online.target iqbrisk.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=iqbrisk
+Group=iqbrisk
+WorkingDirectory=/srv/iqbrisk/app
+EnvironmentFile=/etc/iqbrisk/iqbrisk.env
+Environment=NODE_ENV=production
+Environment=NEXT_DIST_DIR=.next-quiz
+# Must match deploy-quiz.sh's build-time assetPrefix and Caddy's /_quiz/* route.
+Environment=NEXT_ASSET_PREFIX=https://app.iqbrisk.com/_quiz
+# Replace /usr/bin/node if `which node` shows a different path
+ExecStart=/usr/bin/node node_modules/next/dist/bin/next start -p 3001 -H 127.0.0.1
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+
+[Install]
+WantedBy=multi-user.target
