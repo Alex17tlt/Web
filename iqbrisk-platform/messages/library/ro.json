@@ -113,5 +113,85 @@
     "terms": "Termeni și condiții",
     "privacy": "Politica de confidențialitate",
     "refund": "Politica de rambursare"
+  },
+  "daily": {
+    "title": "Sesiunea de azi",
+    "subtitle": "Trei pași scurți, în total cam 10 minute.",
+    "progress": "{done} din {total} gata",
+    "start": "Începe",
+    "doneLabel": "Gata",
+    "complete": "Ai terminat tot pentru azi. Bravo!",
+    "task": {
+      "game": "Joacă {name}",
+      "lesson": "Continuă {name}: lecția {n}",
+      "test": "Fă testul {name} ({minutes} min)"
+    },
+    "streak": {
+      "count": "{count, plural, one {# zi la rând} few {# zile la rând} other {# de zile la rând}}",
+      "none": "Fă un pas azi ca să începi seria.",
+      "active": "Ești pe val. Ne vedem mâine!",
+      "keep": "Fă un pas azi ca să ții seria vie.",
+      "freeze": "Un îngheț de serie gratuit ți-a salvat seria. Bine ai revenit!",
+      "badge": "{count, plural, one {# zi} few {# zile} other {# de zile}}",
+      "ready": "Pregătit"
+    },
+    "warmingUp": "Încălzire",
+    "xpBoost": "Bonus de XP pentru creier",
+    "level": "Nivelul {level}",
+    "toNext": "{percent}% până la nivelul {next}",
+    "best": "Cel mai bun",
+    "levels": {
+      "1": "Începător",
+      "2": "Explorator",
+      "3": "Strateg",
+      "4": "Maestru",
+      "5": "Expert",
+      "6": "Geniu"
+    }
+  },
+  "progress": {
+    "title": "Progresul tău",
+    "blurb": "O privire asupra progresului tău din ultimele 30 de zile.",
+    "statDays": "Zile active",
+    "statSessions": "Sesiuni",
+    "statXp": "XP câștigat",
+    "growthTitle": "Unde faci progrese",
+    "growthRow": "+{points} puncte de când ai început",
+    "sessionsN": "{count, plural, one {# sesiune} few {# sesiuni} other {# de sesiuni}}",
+    "iqTitle": "Evoluția IQ-ului tău",
+    "iqBody": "De la {baseline} la {latest}. Continuă așa!",
+    "empty": "Progresul tău va apărea aici după prima sesiune. Fiecare pas contează!",
+    "retestTitle": "Gata pentru o nouă evaluare?",
+    "retestBody": "A trecut ceva timp. Refă testul Quick IQ și vezi cât de departe ai ajuns.",
+    "retestCta": "Refă Quick IQ",
+    "emailTitle": "E-mailul lunar de progres",
+    "emailBody": "O dată pe lună îți trimitem un scurt rezumat al reușitelor tale.",
+    "emailLabel": "Trimite-mi e-mailul lunar de progres",
+    "emailSave": "Salvează"
+  },
+  "progressEmail": {
+    "subject": {
+      "active": "Luna ta pe IQBrisk: {days, plural, one {# zi activă} few {# zile active} other {# de zile active}}",
+      "back": "Jocurile tale de antrenament cerebral te așteaptă, {name}"
+    },
+    "active": {
+      "intro": "Iată ce ai construit în ultimele 30 de zile.",
+      "growthTitle": "Unde progresezi",
+      "growthRow": "{domain}: +{points} puncte",
+      "iq": "IQ-ul tău a trecut de la {baseline} la {latest}.",
+      "keepGoing": "Pașii mici de zi cu zi se adună. Continuă așa!",
+      "cta": "Deschide panoul meu"
+    },
+    "back": {
+      "intro": "Fără grabă. Cursurile, testele și jocurile tale sunt gata oricând vrei tu.",
+      "body": "Un singur joc scurt astăzi e suficient ca să pornești o serie nouă.",
+      "cta": "Joacă un joc rapid"
+    },
+    "stats": {
+      "days": "Zile active",
+      "sessions": "Sesiuni",
+      "xp": "XP câștigat"
+    },
+    "footer": "Poți dezactiva aceste e-mailuri din setările contului."
   }
 }

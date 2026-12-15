@@ -41,6 +41,13 @@ export async function updateProfile(formData: FormData) {
   redirect("/account?saved=1");
 }
 
+export async function updateProgressEmails(formData: FormData) {
+  const user = await requireUser();
+  db.update(users).set({ progressEmails: formData.get("progressEmails") === "on" }).where(eq(users.id, user.id)).run();
+  revalidatePath("/account");
+  redirect("/account?saved=1");
+}
+
 export async function updateLanguage(formData: FormData) {
   const user = await requireUser();
   const locale = normalizeLocale(String(formData.get("locale") ?? ""));

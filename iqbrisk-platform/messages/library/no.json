@@ -113,5 +113,85 @@
     "terms": "Bruksvilkår",
     "privacy": "Personvernerklæring",
     "refund": "Refusjonspolicy"
+  },
+  "daily": {
+    "title": "Dagens økt",
+    "subtitle": "Tre korte steg, omtrent 10 minutter totalt.",
+    "progress": "{done} av {total} fullført",
+    "start": "Start",
+    "doneLabel": "Ferdig",
+    "complete": "Alt gjort for i dag. Bra jobbet!",
+    "task": {
+      "game": "Spill {name}",
+      "lesson": "Fortsett {name}: leksjon {n}",
+      "test": "Ta {name}-testen ({minutes} min)"
+    },
+    "streak": {
+      "count": "{count, plural, one {# dag på rad} other {# dager på rad}}",
+      "none": "Gjør ett steg i dag for å starte streaken din.",
+      "active": "Du har god flyt. Vi sees i morgen!",
+      "keep": "Gjør ett steg i dag for å holde streaken i live.",
+      "freeze": "En gratis streak-frysning holdt streaken trygg. Velkommen tilbake!",
+      "badge": "{count, plural, one {# dag} other {# dager}}",
+      "ready": "Klar"
+    },
+    "warmingUp": "Varmer opp",
+    "xpBoost": "Hjerne-XP-boost",
+    "level": "Nivå {level}",
+    "toNext": "{percent}% til nivå {next}",
+    "best": "Best",
+    "levels": {
+      "1": "Nybegynner",
+      "2": "Utforsker",
+      "3": "Strateg",
+      "4": "Fokusmester",
+      "5": "Smidighetsekspert",
+      "6": "Mastermind"
+    }
+  },
+  "progress": {
+    "title": "Fremgangen din",
+    "blurb": "Se hvor langt du har kommet de siste 30 dagene.",
+    "statDays": "Aktive dager",
+    "statSessions": "Økter",
+    "statXp": "Opptjent XP",
+    "growthTitle": "Der du blir bedre",
+    "growthRow": "+{points} poeng siden du startet",
+    "sessionsN": "{count, plural, one {# økt} other {# økter}}",
+    "iqTitle": "IQ-utviklingen din",
+    "iqBody": "Fra {baseline} til {latest}. Fortsett sånn!",
+    "empty": "Fremgangen din vises her etter første økt. Hvert steg teller!",
+    "retestTitle": "Klar for et ferskt resultat?",
+    "retestBody": "Det er en stund siden sist. Ta Quick IQ-testen på nytt og se hvor langt du har kommet.",
+    "retestCta": "Ta Quick IQ på nytt",
+    "emailTitle": "Månedlig fremgangs-e-post",
+    "emailBody": "Én gang i måneden sender vi en kort oppsummering av fremgangen din.",
+    "emailLabel": "Send meg den månedlige fremgangs-e-posten",
+    "emailSave": "Lagre"
+  },
+  "progressEmail": {
+    "subject": {
+      "active": "Din måned på IQBrisk: {days, plural, one {# aktiv dag} other {# aktive dager}}",
+      "back": "Hjernespillene dine venter, {name}"
+    },
+    "active": {
+      "intro": "Dette har du bygget opp de siste 30 dagene.",
+      "growthTitle": "Her blir du bedre",
+      "growthRow": "{domain}: +{points} poeng",
+      "iq": "IQ-en din har gått fra {baseline} til {latest}.",
+      "keepGoing": "Små daglige steg teller. Fortsett sånn!",
+      "cta": "Åpne dashbordet"
+    },
+    "back": {
+      "intro": "Ikke noe stress. Kursene, testene og spillene dine er klare når du er.",
+      "body": "Ett kort spill i dag er nok til å starte en ny rekke.",
+      "cta": "Spill et raskt spill"
+    },
+    "stats": {
+      "days": "Aktive dager",
+      "sessions": "Økter",
+      "xp": "Opptjent XP"
+    },
+    "footer": "Du kan slå av disse e-postene i kontoinnstillingene dine."
   }
 }

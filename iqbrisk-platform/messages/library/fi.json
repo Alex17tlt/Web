@@ -113,5 +113,85 @@
     "terms": "Käyttöehdot",
     "privacy": "Tietosuojakäytäntö",
     "refund": "Palautuskäytäntö"
+  },
+  "daily": {
+    "title": "Päivän sessio",
+    "subtitle": "Kolme pikaista vaihetta, yhteensä noin 10 minuuttia.",
+    "progress": "{done}/{total} tehty",
+    "start": "Aloita",
+    "doneLabel": "Valmis",
+    "complete": "Kaikki tehty tänään. Hienoa työtä!",
+    "task": {
+      "game": "Pelaa {name}",
+      "lesson": "Jatka {name}: osa {n}",
+      "test": "Tee {name}-testi ({minutes} min)"
+    },
+    "streak": {
+      "count": "{count, plural, one {# päivä putkeen} other {# päivää putkeen}}",
+      "none": "Tee yksi vaihe tänään ja aloita putkesi.",
+      "active": "Hyvää menoa! Nähdään huomenna!",
+      "keep": "Tee yksi vaihe tänään, niin putki jatkuu.",
+      "freeze": "Ilmainen putken jäädytys pelasti putkesi. Tervetuloa takaisin!",
+      "badge": "{count, plural, one {# päivä} other {# päivää}}",
+      "ready": "Valmis"
+    },
+    "warmingUp": "Lämmittelyssä",
+    "xpBoost": "Aivojen XP-bonus",
+    "level": "Taso {level}",
+    "toNext": "{percent} % tasoon {next}",
+    "best": "Paras",
+    "levels": {
+      "1": "Aloittelija",
+      "2": "Tutkija",
+      "3": "Strategi",
+      "4": "Keskittymismestari",
+      "5": "Ketteryysasiantuntija",
+      "6": "Aivonero"
+    }
+  },
+  "progress": {
+    "title": "Edistymisesi",
+    "blurb": "Näin olet edennyt viimeisen 30 päivän aikana.",
+    "statDays": "Aktiivipäivät",
+    "statSessions": "Sessiot",
+    "statXp": "Ansaittu XP",
+    "growthTitle": "Missä edistyt",
+    "growthRow": "+{points} pistettä aloituksesta lähtien",
+    "sessionsN": "{count, plural, one {# sessio} other {# sessiota}}",
+    "iqTitle": "IQ-kehityksesi",
+    "iqBody": "Aluksi {baseline}, nyt {latest}. Jatka samaan malliin!",
+    "empty": "Edistymisesi näkyy täällä ensimmäisen session jälkeen. Jokainen vaihe vie eteenpäin!",
+    "retestTitle": "Haluatko tuoreen tuloksen?",
+    "retestBody": "Aikaa on kulunut. Tee Quick IQ -testi uudelleen ja näe, miten paljon olet edennyt.",
+    "retestCta": "Tee Quick IQ uudelleen",
+    "emailTitle": "Kuukausittainen edistymisviesti",
+    "emailBody": "Kerran kuussa lähetämme sinulle lyhyen yhteenvedon onnistumisistasi.",
+    "emailLabel": "Lähetä minulle kuukausittainen edistymisviesti",
+    "emailSave": "Tallenna"
+  },
+  "progressEmail": {
+    "subject": {
+      "active": "Kuukausisi IQBriskissa: {days, plural, one {# aktiivinen päivä} other {# aktiivista päivää}}",
+      "back": "Aivopelisi odottavat, {name}"
+    },
+    "active": {
+      "intro": "Tässä, mitä olet saanut aikaan viimeisen 30 päivän aikana.",
+      "growthTitle": "Missä edistyt",
+      "growthRow": "{domain}: +{points} pistettä",
+      "iq": "IQ:si muuttui tasosta {baseline} tasoon {latest}.",
+      "keepGoing": "Pienet päivittäiset askeleet kertyvät. Jatka samaan malliin!",
+      "cta": "Avaa kojelauta"
+    },
+    "back": {
+      "intro": "Ei kiirettä. Kurssit, testit ja pelit odottavat valmiina, kun sinulle sopii.",
+      "body": "Yksi lyhyt peli tänään riittää aloittamaan uuden putken.",
+      "cta": "Pelaa pikapeli"
+    },
+    "stats": {
+      "days": "Aktiiviset päivät",
+      "sessions": "Istunnot",
+      "xp": "Ansaittu XP"
+    },
+    "footer": "Voit poistaa nämä sähköpostit käytöstä tilin asetuksista."
   }
 }

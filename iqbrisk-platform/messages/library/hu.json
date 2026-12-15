@@ -113,5 +113,85 @@
     "terms": "Felhasználási feltételek",
     "privacy": "Adatvédelmi irányelvek",
     "refund": "Visszatérítési szabályzat"
+  },
+  "daily": {
+    "title": "Mai edzés",
+    "subtitle": "Három rövid lépés, összesen kb. 10 perc.",
+    "progress": "{done}/{total} kész",
+    "start": "Indítás",
+    "doneLabel": "Kész",
+    "complete": "Mára minden kész. Remek munka!",
+    "task": {
+      "game": "{name} indítása",
+      "lesson": "{name} folytatása: {n}. lecke",
+      "test": "{name} teszt kitöltése ({minutes} perc)"
+    },
+    "streak": {
+      "count": "{count, plural, other {# napos sorozat}}",
+      "none": "Tegyél meg ma egy lépést, és elindul a sorozatod!",
+      "active": "Remekül megy! Holnap találkozunk!",
+      "keep": "Tegyél meg ma egy lépést, hogy folytatódjon a sorozatod!",
+      "freeze": "Egy ingyenes sorozatvédő megmentette a sorozatod. Üdvözöllek újra!",
+      "badge": "{count, plural, other {# nap}}",
+      "ready": "Indulásra kész"
+    },
+    "warmingUp": "Bemelegítés",
+    "xpBoost": "Agy-XP bónusz",
+    "level": "{level}. szint",
+    "toNext": "{percent}% a {next}. szintig",
+    "best": "Legjobb",
+    "levels": {
+      "1": "Kezdő",
+      "2": "Felfedező",
+      "3": "Stratégus",
+      "4": "Fókuszguru",
+      "5": "Agilis pro",
+      "6": "Agymester"
+    }
+  },
+  "progress": {
+    "title": "A fejlődésed",
+    "blurb": "Nézd meg, mennyit fejlődtél az elmúlt 30 napban!",
+    "statDays": "Aktív napok",
+    "statSessions": "Edzések",
+    "statXp": "Szerzett XP",
+    "growthTitle": "Hol fejlődsz",
+    "growthRow": "+{points} pont az indulás óta",
+    "sessionsN": "{count, plural, other {# edzés}}",
+    "iqTitle": "Az IQ-görbéd",
+    "iqBody": "Kezdetben {baseline}, most {latest}. Csak így tovább!",
+    "empty": "Az első edzés után itt jelenik meg a fejlődésed. Minden lépés számít!",
+    "retestTitle": "Jöhet egy friss mérés?",
+    "retestBody": "Egy ideje már nem mérted magad. Végezd el újra a Quick IQ tesztet, és nézd meg, mennyit fejlődtél!",
+    "retestCta": "Quick IQ újra",
+    "emailTitle": "Havi összefoglaló e-mail",
+    "emailBody": "Havonta egyszer rövid összefoglalót küldünk a sikereidről.",
+    "emailLabel": "Küldj nekem havi összefoglalót",
+    "emailSave": "Mentés"
+  },
+  "progressEmail": {
+    "subject": {
+      "active": "Az IQBrisk-hónapod: {days, plural, one {# aktív nap} other {# aktív nap}}",
+      "back": "Az agyjátékaid várnak rád, {name}"
+    },
+    "active": {
+      "intro": "Ez építettél az elmúlt 30 napban.",
+      "growthTitle": "Ahol fejlődöl",
+      "growthRow": "{domain}: +{points} pont",
+      "iq": "Az IQ-d {baseline}-ról {latest}-ra változott.",
+      "keepGoing": "A kis napi lépések összeadódnak. Csak így tovább!",
+      "cta": "Vezérlőpult megnyitása"
+    },
+    "back": {
+      "intro": "Nincs sietség. A kurzusaid, tesztjeid és játékaid akkor várnak rád, amikor neked jó.",
+      "body": "Egy rövid játék ma elég, hogy friss sorozatot indíts.",
+      "cta": "Játssz egy gyors játékot"
+    },
+    "stats": {
+      "days": "Aktív napok",
+      "sessions": "Munkamenetek",
+      "xp": "Szerzett XP"
+    },
+    "footer": "Ezeket az e-maileket kikapcsolhatod a fiókbeállításokban."
   }
 }

@@ -1,6 +1,7 @@
 import { and, asc, desc, eq } from "drizzle-orm";
 import { db } from "@/db";
 import { gameResults } from "@/db/schema";
+import { activeDateKeys, computeStreak, dateKey, type StreakResult } from "@/lib/activity";
 import { evaluateTier, GAMES, getGame } from "@/lib/games";
 
 export function bestResult(userId: string, slug: string, level: number) {
@@ -24,86 +25,15 @@ export function recentResults(userId: string, slug: string, limit = 8) {
     .all();
 }
 
-export interface DailyStreakInfo {
-  currentStreak: number;
-  playedToday: boolean;
-  streakAtRisk: boolean;
-  longestStreak: number;
+export type DailyStreakInfo = StreakResult;
+
+/** Streak across games, tests and lessons, with one free freeze. */
+export function getUserDailyStreak(userId: string): DailyStreakInfo {
+  return computeStreak(activeDateKeys(userId));
 }
 
 function toDateKey(date: Date): string {
-  const y = date.getUTCFullYear();
-  const m = String(date.getUTCMonth() + 1).padStart(2, "0");
-  const d = String(date.getUTCDate()).padStart(2, "0");
-  return `${y}-${m}-${d}`;
-}
-
-export function getUserDailyStreak(userId: string): DailyStreakInfo {
-  const records = db
-    .select({ createdAt: gameResults.createdAt })
-    .from(gameResults)
-    .where(eq(gameResults.userId, userId))
-    .orderBy(desc(gameResults.createdAt))
-    .all();
-
-  if (records.length === 0) {
-    return { currentStreak: 0, playedToday: false, streakAtRisk: false, longestStreak: 0 };
-  }
-
-  const dateSet = new Set<string>();
-  for (const r of records) {
-    dateSet.add(toDateKey(r.createdAt));
-  }
-
-  const sortedDates = Array.from(dateSet).sort().reverse(); // newest first
-  const todayKey = toDateKey(new Date());
-  const yesterdayKey = toDateKey(new Date(Date.now() - 86_400_000));
-
-  const playedToday = dateSet.has(todayKey);
-  const playedYesterday = dateSet.has(yesterdayKey);
-  const streakAtRisk = !playedToday && playedYesterday;
-
-  let currentStreak = 0;
-  let checkTime = playedToday ? Date.now() : Date.now() - 86_400_000;
-
-  if (playedToday || playedYesterday) {
-    while (true) {
-      const key = toDateKey(new Date(checkTime));
-      if (dateSet.has(key)) {
-        currentStreak++;
-        checkTime -= 86_400_000;
-      } else {
-        break;
-      }
-    }
-  }
-
-  // Calculate longest streak
-  let longestStreak = 0;
-  let tempStreak = 0;
-  const chronological = Array.from(dateSet).sort();
-  for (let i = 0; i < chronological.length; i++) {
-    if (i === 0) {
-      tempStreak = 1;
-    } else {
-      const prev = new Date(chronological[i - 1]).getTime();
-      const curr = new Date(chronological[i]).getTime();
-      const diffDays = Math.round((curr - prev) / 86_400_000);
-      if (diffDays === 1) {
-        tempStreak++;
-      } else {
-        tempStreak = 1;
-      }
-    }
-    if (tempStreak > longestStreak) longestStreak = tempStreak;
-  }
-
-  return {
-    currentStreak,
-    playedToday,
-    streakAtRisk,
-    longestStreak: Math.max(longestStreak, currentStreak),
-  };
+  return dateKey(date);
 }
 
 export interface DailyWorkoutProgress {

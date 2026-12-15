@@ -113,5 +113,85 @@
     "terms": "Kullanım Koşulları",
     "privacy": "Gizlilik Politikası",
     "refund": "İade Politikası"
+  },
+  "daily": {
+    "title": "Bugünkü seans",
+    "subtitle": "Üç kısa adım, toplamda yaklaşık 10 dakika.",
+    "progress": "{done}/{total} tamamlandı",
+    "start": "Başla",
+    "doneLabel": "Tamamlandı",
+    "complete": "Bugünlük her şey tamam. Harika iş!",
+    "task": {
+      "game": "{name} oyna",
+      "lesson": "{name}: ders {n} ile devam et",
+      "test": "{name} testini çöz ({minutes} dk)"
+    },
+    "streak": {
+      "count": "{count, plural, one {# gün üst üste} other {# gün üst üste}}",
+      "none": "Serini başlatmak için bugün bir adım at.",
+      "active": "Çok iyi gidiyorsun. Yarın görüşürüz!",
+      "keep": "Serini sürdürmek için bugün bir adım at.",
+      "freeze": "Ücretsiz bir seri dondurma serini güvende tuttu. Tekrar hoş geldin!",
+      "badge": "{count, plural, one {# gün} other {# gün}}",
+      "ready": "Hazır"
+    },
+    "warmingUp": "Isınıyor",
+    "xpBoost": "Beyin XP bonusu",
+    "level": "Seviye {level}",
+    "toNext": "Seviye {next}'e %{percent}",
+    "best": "En iyi",
+    "levels": {
+      "1": "Acemi",
+      "2": "Kaşif",
+      "3": "Stratejist",
+      "4": "Odak Ustası",
+      "5": "Çeviklik Uzmanı",
+      "6": "Deha"
+    }
+  },
+  "progress": {
+    "title": "İlerlemen",
+    "blurb": "Son 30 günde ne kadar yol aldığına hızlı bir bakış.",
+    "statDays": "Aktif günler",
+    "statSessions": "Seanslar",
+    "statXp": "Kazanılan XP",
+    "growthTitle": "Geliştiğin alanlar",
+    "growthRow": "Başlangıçtan beri +{points} puan",
+    "sessionsN": "{count, plural, one {# seans} other {# seans}}",
+    "iqTitle": "IQ trendin",
+    "iqBody": "{baseline} puanından {latest} puanına. Böyle devam!",
+    "empty": "İlerlemen ilk seansından sonra burada görünecek. Her adım önemli!",
+    "retestTitle": "Güncel bir sonuca hazır mısın?",
+    "retestBody": "Epey zaman geçti. Quick IQ testini yeniden çöz ve ne kadar yol aldığını gör.",
+    "retestCta": "Quick IQ testini yeniden çöz",
+    "emailTitle": "Aylık gelişim e-postası",
+    "emailBody": "Ayda bir, başarılarını özetleyen kısa bir e-posta gönderiyoruz.",
+    "emailLabel": "Aylık gelişim e-postasını bana gönder",
+    "emailSave": "Kaydet"
+  },
+  "progressEmail": {
+    "subject": {
+      "active": "Your month on IQBrisk: {days, plural, one {# active day} other {# active days}}",
+      "back": "Your brain games are waiting, {name}"
+    },
+    "active": {
+      "intro": "Here is what you built over the last 30 days.",
+      "growthTitle": "Where you're improving",
+      "growthRow": "{domain}: +{points} points",
+      "iq": "Your IQ moved from {baseline} to {latest}.",
+      "keepGoing": "Small daily steps add up. Keep it going!",
+      "cta": "Open my dashboard"
+    },
+    "back": {
+      "intro": "No rush. Your courses, tests and games are ready whenever you are.",
+      "body": "One short game today is enough to start a fresh streak.",
+      "cta": "Play a quick game"
+    },
+    "stats": {
+      "days": "Active days",
+      "sessions": "Sessions",
+      "xp": "XP earned"
+    },
+    "footer": "You can turn off these emails in your account settings."
   }
 }

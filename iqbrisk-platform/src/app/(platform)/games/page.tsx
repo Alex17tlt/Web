@@ -3,11 +3,12 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { requireMember } from "@/lib/auth/session";
 import {
   bestResult,
-  getDailyWorkoutProgress,
   getUserBrainStats,
   getUserDailyStreak,
 } from "@/lib/game-results";
-import { evaluateTier, formatScore, GAMES, getGame } from "@/lib/games";
+import { DailySessionCard } from "@/components/DailySessionCard";
+import { getDailySession } from "@/lib/daily-session";
+import { evaluateTier, formatScore, GAMES } from "@/lib/games";
 
 const ICONS: Record<string, React.ReactNode> = {
   schulte: (
@@ -72,12 +73,11 @@ export default async function GamesPage() {
   const t = await getTranslations("games");
   const tn = await getTranslations("nav");
   const td = await getTranslations("domains");
+  const td2 = await getTranslations("daily");
   const locale = await getLocale();
 
   const streak = getUserDailyStreak(user.id);
-  const workout = getDailyWorkoutProgress(user.id);
   const brainStats = getUserBrainStats(user.id);
-  const recommendedGame = getGame(workout.recommendedSlug);
 
   return (
     <div className="space-y-8">
@@ -88,76 +88,21 @@ export default async function GamesPage() {
         <p className="mt-2 text-muted">{t("subtitle")}</p>
       </div>
 
-      {/* Gamification Hub Banner: Streak + Daily Workout + XP */}
-      <div className="grid gap-4 md:grid-cols-3">
-        {/* 1. Daily Streak Card */}
-        <div className="card card-glow flex flex-col justify-between p-6">
-          <div className="flex items-center justify-between">
-            <span className="text-3xl">🔥</span>
-            <span className="rounded-full bg-amber-500/15 px-3 py-1 text-xs font-black text-amber-600 dark:text-amber-400 uppercase tracking-wide">
-              {streak.currentStreak > 0 ? `${streak.currentStreak} Days` : "Ready"}
-            </span>
-          </div>
-          <div className="mt-4">
-            <h3 className="text-lg font-black">{t("streak.count", { count: streak.currentStreak })}</h3>
-            <p className="mt-1 text-xs font-semibold text-muted">
-              {streak.playedToday
-                ? t("streak.activeToday")
-                : streak.streakAtRisk
-                  ? t("streak.atRisk", { count: streak.currentStreak })
-                  : t("streak.start")}
-            </p>
-          </div>
-        </div>
+      <DailySessionCard session={getDailySession(user.id)} streak={streak} />
 
-        {/* 2. Daily Brain Workout Card */}
-        <div className="card card-glow flex flex-col justify-between p-6">
-          <div className="flex items-center justify-between">
-            <span className="text-3xl">{workout.isComplete ? "🎉" : "🎯"}</span>
-            <div className="flex items-center gap-1.5">
-              {Array.from({ length: workout.target }, (_, i) => {
-                const filled = i < workout.completed;
-                return (
-                  <span
-                    key={i}
-                    className={`h-2.5 w-2.5 rounded-full transition-all ${
-                      filled ? "bg-accent shadow-[0_0_8px_rgba(19,184,166,0.6)]" : "bg-line"
-                    }`}
-                  />
-                );
-              })}
-            </div>
-          </div>
-          <div className="mt-4">
-            <h3 className="text-lg font-black">{t("dailyWorkout.title")}</h3>
-            <p className="mt-1 text-xs font-semibold text-muted">
-              {workout.isComplete
-                ? t("dailyWorkout.done")
-                : t("dailyWorkout.progress", { completed: workout.completed, target: workout.target })}
-            </p>
-            {!workout.isComplete && recommendedGame && (
-              <Link
-                href={`/games/${recommendedGame.slug}`}
-                className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-brand hover:underline"
-              >
-                {t("dailyWorkout.recommend", { game: t(`${recommendedGame.msg}.name`) })} →
-              </Link>
-            )}
-          </div>
-        </div>
-
-        {/* 3. Brain Score & XP Card */}
+      {/* Brain Score & XP */}
+      <div className="grid gap-4">
         <div className="card card-glow flex flex-col justify-between p-6">
           <div className="flex items-center justify-between">
             <span className="text-3xl">⚡</span>
             <span className="rounded-full bg-brand-soft px-3 py-1 text-xs font-black text-brand uppercase tracking-wide">
-              Level {brainStats.level}
+              {td2("level", { level: brainStats.level })}
             </span>
           </div>
           <div className="mt-4">
             <h3 className="text-lg font-black">{brainStats.totalXp} XP</h3>
             <p className="mt-1 text-xs font-semibold text-muted">
-              {brainStats.levelTitle} · {brainStats.progressPercent}% to Level {brainStats.level + 1}
+              {td2(`levels.${brainStats.level}`)} · {td2("toNext", { percent: brainStats.progressPercent, next: brainStats.level + 1 })}
             </p>
             <div className="track mt-3 h-2">
               <div
@@ -211,14 +156,14 @@ export default async function GamesPage() {
               <div className="mt-6 pt-4 border-t border-line/60">
                 <div className="flex items-center justify-between text-sm">
                   <div>
-                    <p className="text-xs font-bold text-muted uppercase">Best</p>
+                    <p className="text-xs font-bold text-muted uppercase">{td2("best")}</p>
                     <p className="font-extrabold text-ink">
                       {best ? formatScore(g.slug, best.score, locale) : t("noBest")}
                     </p>
                   </div>
                   {tier && (
                     <span className="rounded-full bg-surface-2 border border-line px-2.5 py-1 text-xs font-bold">
-                      {TIER_ICONS[tier.tier]} {t(`tier.${tier.tier}`)}
+                      {tier.tier === "bronze" ? `🌱 ${td2("warmingUp")}` : `${TIER_ICONS[tier.tier]} ${t(`tier.${tier.tier}`)}`}
                     </span>
                   )}
                 </div>

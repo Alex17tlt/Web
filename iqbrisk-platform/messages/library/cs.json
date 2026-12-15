@@ -113,5 +113,85 @@
     "terms": "Podmínky užití",
     "privacy": "Zásady ochrany osobních údajů",
     "refund": "Zásady vracení plateb"
+  },
+  "daily": {
+    "title": "Dnešní trénink",
+    "subtitle": "Tři krátké kroky, dohromady asi 10 minut.",
+    "progress": "Hotovo {done} z {total}",
+    "start": "Start",
+    "doneLabel": "Hotovo",
+    "complete": "Pro dnešek vše hotovo. Skvělá práce!",
+    "task": {
+      "game": "Zahrát {name}",
+      "lesson": "Pokračovat v {name}: lekce {n}",
+      "test": "Udělat test {name} ({minutes} min)"
+    },
+    "streak": {
+      "count": "{count, plural, one {# den v řadě} few {# dny v řadě} many {# dne v řadě} other {# dní v řadě}}",
+      "none": "Udělej dnes jeden krok a nastartuj svou sérii.",
+      "active": "Jde ti to skvěle. Uvidíme se zítra!",
+      "keep": "Udělej dnes jeden krok a udrž si svou sérii.",
+      "freeze": "Tvou sérii zachránilo bezplatné zmrazení. Vítej zpátky!",
+      "badge": "{count, plural, one {# den} few {# dny} many {# dne} other {# dní}}",
+      "ready": "Připraveno"
+    },
+    "warmingUp": "Zahřívání",
+    "xpBoost": "XP boost pro mozek",
+    "level": "Úroveň {level}",
+    "toNext": "{percent}% do úrovně {next}",
+    "best": "Nejlepší",
+    "levels": {
+      "1": "Začátečník",
+      "2": "Průzkumník",
+      "3": "Strateg",
+      "4": "Fokusmistr",
+      "5": "Obratnost",
+      "6": "Génius"
+    }
+  },
+  "progress": {
+    "title": "Tvůj pokrok",
+    "blurb": "Pohled na tvůj pokrok za posledních 30 dní.",
+    "statDays": "Aktivní dny",
+    "statSessions": "Tréninky",
+    "statXp": "Získané XP",
+    "growthTitle": "V čem se zlepšuješ",
+    "growthRow": "+{points} bodů od začátku",
+    "sessionsN": "{count, plural, one {# trénink} few {# tréninky} many {# tréninku} other {# tréninků}}",
+    "iqTitle": "Vývoj tvého IQ",
+    "iqBody": "Z {baseline} na {latest}. Jen tak dál!",
+    "empty": "Tvůj pokrok se tu ukáže po prvním tréninku. Každý krok se počítá!",
+    "retestTitle": "Chceš nový pohled na své výsledky?",
+    "retestBody": "Už to chvíli trvá. Znovu si udělej test Quick IQ a uvidíš svůj pokrok.",
+    "retestCta": "Znovu Quick IQ",
+    "emailTitle": "Měsíční e-mail s pokrokem",
+    "emailBody": "Jednou měsíčně ti pošleme krátké shrnutí tvých úspěchů.",
+    "emailLabel": "Posílat mi měsíční e-mail s pokrokem",
+    "emailSave": "Uložit"
+  },
+  "progressEmail": {
+    "subject": {
+      "active": "Tvůj měsíc na IQBrisk: {days, plural, one {# aktivní den} few {# aktivní dny} many {# aktivních dní} other {# aktivních dní}}",
+      "back": "Tvé mozkové hry čekají, {name}"
+    },
+    "active": {
+      "intro": "Tohle je tvůj pokrok za posledních 30 dní.",
+      "growthTitle": "Kde se zlepšuješ",
+      "growthRow": "{domain}: +{points} bodů",
+      "iq": "Tvé IQ se posunulo z {baseline} na {latest}.",
+      "keepGoing": "Malé každodenní krůčky se sčítají. Jen tak dál!",
+      "cta": "Otevřít můj přehled"
+    },
+    "back": {
+      "intro": "Nespěchej. Tvé kurzy, testy a hry na tebe čekají, až budeš mít chvíli.",
+      "body": "Jedna krátká hra dnes stačí, aby se rozběhla nová série.",
+      "cta": "Zahrát si rychlou hru"
+    },
+    "stats": {
+      "days": "Aktivní dny",
+      "sessions": "Relace",
+      "xp": "Získané XP"
+    },
+    "footer": "Tyto e-maily můžeš vypnout v nastavení účtu."
   }
 }

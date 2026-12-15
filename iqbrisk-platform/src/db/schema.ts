@@ -22,6 +22,8 @@ export const users = sqliteTable("users", {
   locale: text("locale").notNull().default("en"),
   tokenVersion: integer("token_version").notNull().default(1),
   resultSeenAt: integer("result_seen_at", { mode: "timestamp_ms" }),
+  progressEmails: integer("progress_emails", { mode: "boolean" }).notNull().default(true),
+  progressEmailAt: integer("progress_email_at", { mode: "timestamp_ms" }),
   createdAt: createdAt(),
 });
 
@@ -198,6 +200,21 @@ export const gameResults = sqliteTable(
   (t) => [index("game_results_user_game_idx").on(t.userId, t.game, t.level)],
 );
 
+/** Tests finished and course lessons completed. Games live in game_results. */
+export const activityLog = sqliteTable(
+  "activity_log",
+  {
+    id: text("id").primaryKey(),
+    userId: text("user_id").notNull().references(() => users.id),
+    kind: text("kind", { enum: ["test", "lesson"] }).notNull(),
+    ref: text("ref").notNull(), // test slug, or "<course slug>:<lesson index>"
+    score: integer("score"), // IQ for IQ-type tests; null otherwise
+    createdAt: createdAt(),
+  },
+  (t) => [index("activity_log_user_idx").on(t.userId, t.createdAt)],
+);
+
+export type ActivityLog = typeof activityLog.$inferSelect;
 export type Lead = typeof leads.$inferSelect;
 export type User = typeof users.$inferSelect;
 export type LoginCode = typeof loginCodes.$inferSelect;

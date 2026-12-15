@@ -140,6 +140,7 @@ function advance(ans){
 }
 
 function result(timeout){
+  try{fetch('/api/activity',{method:'POST',credentials:'same-origin',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:'test',ref:location.pathname.split('/')[2],score:null})}).catch(function(){})}catch(e){}
   const secs = Math.min(TOTAL, Math.round((Date.now() - st.t0) / 1000));
   const pts = st.ans.reduce((s, a, k) => a === Q[k].a ? s + Q[k].w : s, 0);
   const max = Q.reduce((s, q) => s + q.w, 0);

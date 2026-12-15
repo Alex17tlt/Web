@@ -566,6 +566,7 @@ function cellSVG(c){
 function complete(li){
   const L = C.lessons[li], r = resOf(L.id), nextL = C.lessons[li + 1];
   st.done[L.id] = true; save();
+  try{fetch('/api/activity',{method:'POST',credentials:'same-origin',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:'lesson',ref:location.pathname.split('/')[2]+':'+li,score:null})}).catch(function(){})}catch(e){}
   const all = C.lessons.every(l => st.done[l.id]);
   const sums = Object.values(r.sums);
   app.innerHTML = `<header class="hd"><div class="hdi"><a class="x" href="#/" aria-label="${U.close}">${ICON.x}</a><div class="segs">${L.steps.map(() => '<i class="on"></i>').join('')}</div><span class="sc">✓</span></div></header>

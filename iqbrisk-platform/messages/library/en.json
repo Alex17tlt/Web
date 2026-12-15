@@ -168,5 +168,89 @@
       "description": "Towers, coloured balls, delivery routes and water jugs. See whether you plan first or learn by doing."
     }
   },
-  "legal": { "terms": "Terms of Use", "privacy": "Privacy Policy", "refund": "Refund Policy" }
+  "legal": {
+    "terms": "Terms of Use",
+    "privacy": "Privacy Policy",
+    "refund": "Refund Policy"
+  },
+  "daily": {
+    "title": "Today's session",
+    "subtitle": "Three short steps, about 10 minutes in total.",
+    "progress": "{done} of {total} done",
+    "start": "Start",
+    "doneLabel": "Done",
+    "complete": "All done for today. Great work!",
+    "task": {
+      "game": "Play {name}",
+      "lesson": "Continue {name}: lesson {n}",
+      "test": "Take the {name} test ({minutes} min)"
+    },
+    "streak": {
+      "count": "{count, plural, one {# day in a row} other {# days in a row}}",
+      "none": "Do one step today to start your streak.",
+      "active": "You're on a roll. See you tomorrow!",
+      "keep": "Do one step today to keep your streak going.",
+      "freeze": "A free streak freeze kept your streak safe. Welcome back!",
+      "badge": "{count, plural, one {# day} other {# days}}",
+      "ready": "Ready"
+    },
+    "warmingUp": "Warming up",
+    "xpBoost": "Brain XP boost",
+    "level": "Level {level}",
+    "toNext": "{percent}% to level {next}",
+    "best": "Best",
+    "levels": {
+      "1": "Novice",
+      "2": "Explorer",
+      "3": "Strategist",
+      "4": "Focus Master",
+      "5": "Agility Expert",
+      "6": "Mastermind"
+    }
+  },
+  "progress": {
+    "title": "Your progress",
+    "blurb": "A look at how far you've come in the last 30 days.",
+    "statDays": "Active days",
+    "statSessions": "Sessions",
+    "statXp": "XP earned",
+    "growthTitle": "Where you're improving",
+    "growthRow": "+{points} points since you started",
+    "sessionsN": "{count, plural, one {# session} other {# sessions}}",
+    "iqTitle": "Your IQ trend",
+    "iqBody": "From {baseline} to {latest}. Keep it up!",
+    "empty": "Your progress will show up here after your first session. Every step counts!",
+    "retestTitle": "Ready for a fresh look?",
+    "retestBody": "It's been a while. Retake the Quick IQ test and see how far you've come.",
+    "retestCta": "Retake Quick IQ",
+    "emailTitle": "Monthly progress email",
+    "emailBody": "Once a month we send a short summary of your wins.",
+    "emailLabel": "Send me the monthly progress email",
+    "emailSave": "Save"
+  },
+  "progressEmail": {
+    "subject": {
+      "active": "Your month on IQBrisk: {days, plural, one {# active day} other {# active days}}",
+      "back": "Your brain games are waiting, {name}"
+    },
+    "active": {
+      "intro": "Here is what you built over the last 30 days.",
+      "growthTitle": "Where you're improving",
+      "growthRow": "{domain}: +{points} points",
+      "iq": "Your IQ moved from {baseline} to {latest}.",
+      "keepGoing": "Small daily steps add up. Keep it going!",
+      "cta": "Open my dashboard"
+    },
+    "back": {
+      "intro": "No rush. Your courses, tests and games are ready whenever you are.",
+      "body": "One short game today is enough to start a fresh streak.",
+      "cta": "Play a quick game"
+    },
+    "stats": {
+      "days": "Active days",
+      "sessions": "Sessions",
+      "xp": "XP earned"
+    },
+    "footer": "You can turn off these emails in your account settings."
+  }
 }

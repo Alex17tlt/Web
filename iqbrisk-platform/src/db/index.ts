@@ -58,6 +58,30 @@ function ensureSubscriptionRenewalsTable(sqlite: Database.Database) {
   `);
 }
 
+/** Daily-session and progress features: activity_log table and two users columns. Safe to run on every start. */
+function ensureActivityStorage(sqlite: Database.Database) {
+  const users = sqlite.prepare("SELECT 1 AS ok FROM sqlite_master WHERE type = 'table' AND name = 'users'").get();
+  if (!users) return; // fresh database: db:push creates everything
+  const cols = sqlite.prepare("PRAGMA table_info(users)").all() as { name: string }[];
+  if (!cols.some((col) => col.name === "progress_emails")) {
+    sqlite.exec("ALTER TABLE users ADD COLUMN progress_emails integer NOT NULL DEFAULT 1");
+  }
+  if (!cols.some((col) => col.name === "progress_email_at")) {
+    sqlite.exec("ALTER TABLE users ADD COLUMN progress_email_at integer");
+  }
+  sqlite.exec(`
+    CREATE TABLE IF NOT EXISTS activity_log (
+      id text PRIMARY KEY NOT NULL,
+      user_id text NOT NULL REFERENCES users(id),
+      kind text NOT NULL,
+      ref text NOT NULL,
+      score integer,
+      created_at integer NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS activity_log_user_idx ON activity_log(user_id, created_at);
+  `);
+}
+
 function open() {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   const sqlite = new Database(file);
@@ -66,6 +90,7 @@ function open() {
   sqlite.pragma("busy_timeout = 5000");
   addFunnelColumns(sqlite);
   ensureSubscriptionRenewalsTable(sqlite);
+  ensureActivityStorage(sqlite);
   return drizzle(sqlite, { schema });
 }
 

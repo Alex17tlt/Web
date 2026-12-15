@@ -22,6 +22,7 @@ const TIER_ICONS: Record<string, string> = {
 
 export function GameCelebrationModal({ slug, score, locale, response, onPlayAgain }: Props) {
   const t = useTranslations("games");
+  const td = useTranslations("daily");
   const isBest = response?.isBest ?? false;
   const tier = response?.tier;
   const streak = response?.streak;
@@ -46,10 +47,19 @@ export function GameCelebrationModal({ slug, score, locale, response, onPlayAgai
 
       {tier && (
         <div className="mt-3 inline-flex items-center gap-2 rounded-full border border-line bg-surface-2 px-3.5 py-1 text-sm font-bold">
-          <span>{TIER_ICONS[tier.tier] ?? "⭐"}</span>
-          <span>{t(`tier.${tier.tier}`)}</span>
-          <span className="text-muted">·</span>
-          <span className="text-muted">{t("tier.topPercent", { percent: tier.percentile })}</span>
+          {tier.tier === "bronze" ? (
+            <>
+              <span>🌱</span>
+              <span>{td("warmingUp")}</span>
+            </>
+          ) : (
+            <>
+              <span>{TIER_ICONS[tier.tier] ?? "⭐"}</span>
+              <span>{t(`tier.${tier.tier}`)}</span>
+              <span className="text-muted">·</span>
+              <span className="text-muted">{t("tier.topPercent", { percent: tier.percentile })}</span>
+            </>
+          )}
         </div>
       )}
 
@@ -59,14 +69,14 @@ export function GameCelebrationModal({ slug, score, locale, response, onPlayAgai
         <div className="rounded-2xl border border-line/60 bg-surface-2 p-4 text-center">
           <span className="text-2xl">⚡</span>
           <p className="mt-1 text-lg font-black text-ink">{t("celebration.xpEarned", { xp: xpEarned })}</p>
-          <p className="text-xs font-semibold text-muted">Brain XP Boost</p>
+          <p className="text-xs font-semibold text-muted">{td("xpBoost")}</p>
         </div>
 
         {/* Streak Card */}
         <div className="rounded-2xl border border-line/60 bg-surface-2 p-4 text-center">
           <span className="text-2xl">🔥</span>
           <p className="mt-1 text-lg font-black text-ink">
-            {streak ? t("streak.count", { count: streak.currentStreak }) : "1 Day Streak"}
+            {t("streak.count", { count: streak?.currentStreak ?? 1 })}
           </p>
           <p className="text-xs font-semibold text-accent">{t("celebration.streakBonus")}</p>
         </div>

@@ -419,6 +419,7 @@ RUN.jugs = async i => {
 
 /* ---------- result ---------- */
 function result(){
+  try{fetch('/api/activity',{method:'POST',credentials:'same-origin',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:'test',ref:location.pathname.split('/')[2],score:null})}).catch(function(){})}catch(e){}
   const keys = SEC, dom = {}; keys.forEach(k => dom[k] = avg(R[k]));
   const idx = Math.round(avg(Object.values(dom)) * 100);
   const plan = avg(R.plan.map(p => p.ms)) / 1000, deliberate = plan >= 5, efficient = idx >= 65;

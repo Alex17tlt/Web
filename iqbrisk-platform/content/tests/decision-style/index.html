@@ -393,6 +393,7 @@ RUN.crowd = async i => {
 
 /* ---------- result ---------- */
 function result(){
+  try{fetch('/api/activity',{method:'POST',credentials:'same-origin',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:'test',ref:location.pathname.split('/')[2],score:null})}).catch(function(){})}catch(e){}
   const ax = k => clamp(avg(X[k]), -1, 1);
   const bal = X.pumps.length ? avg(X.pumps) : 2;
   X.R.push(clamp((bal - 5.5) / 3.5, -1, 1), clamp((bal - 5.5) / 3.5, -1, 1));

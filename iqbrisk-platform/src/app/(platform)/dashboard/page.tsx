@@ -1,10 +1,12 @@
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import { BellCurve } from "@/components/BellCurve";
 import { CertificatePreview } from "@/components/CertificatePreview";
+import { DailySessionCard } from "@/components/DailySessionCard";
 import { DashboardPopups } from "@/components/DashboardPopups";
 import { GoBeyondCards } from "@/components/GoBeyondCards";
 import { InviteLink } from "@/components/InviteLink";
 import { MetaPurchase } from "@/components/MetaPurchase";
+import { ProgressSection } from "@/components/ProgressSection";
 import { RankingCard } from "@/components/RankingCard";
 import { ShareButton } from "@/components/ShareButton";
 import { SkillCard } from "@/components/SkillCard";
@@ -12,6 +14,9 @@ import { buyReport } from "@/app/(offer)/upsell/actions";
 import { requireMember } from "@/lib/auth/session";
 import { buildCertificate } from "@/lib/certificate";
 import { config } from "@/lib/config";
+import { getDailySession } from "@/lib/daily-session";
+import { getUserDailyStreak } from "@/lib/game-results";
+import { getProgress } from "@/lib/progress";
 import { majorAmount } from "@/lib/format";
 import { recordFunnelStep } from "@/lib/funnel";
 import { getFunnelSessionForUser, getLatestAttempt, getPaidCheckout, getReportPurchase, getUserCountry } from "@/lib/queries";
@@ -45,6 +50,7 @@ export default async function DashboardPage({ searchParams }: Props) {
   const tres = await getTranslations("result");
   const tg = await getTranslations("games");
   const tt = await getTranslations("tests");
+  const tp = await getTranslations("progress");
   const td = await getTranslations("domains");
   const locale = await getLocale();
   const format = await getFormatter();
@@ -75,6 +81,8 @@ export default async function DashboardPage({ searchParams }: Props) {
           contentName="Brain Booster Pack"
         />
       )}
+
+      <DailySessionCard session={getDailySession(user.id)} streak={getUserDailyStreak(user.id)} />
 
       <div className="space-y-5 sm:space-y-6">
         <header>
@@ -160,6 +168,10 @@ export default async function DashboardPage({ searchParams }: Props) {
             />
           )}
         </div>
+      </DashboardSection>
+
+      <DashboardSection title={tp("title")} blurb={tp("blurb")}>
+        <ProgressSection progress={getProgress(user.id)} />
       </DashboardSection>
 
       <DashboardSection title={tr("blueprintTitle")} blurb={tr("blueprintBlurb")}>

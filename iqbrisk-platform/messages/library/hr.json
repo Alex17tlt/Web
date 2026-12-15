@@ -113,5 +113,85 @@
     "terms": "Uvjeti korištenja",
     "privacy": "Pravila o privatnosti",
     "refund": "Politika povrata sredstava"
+  },
+  "daily": {
+    "title": "Današnja sesija",
+    "subtitle": "Tri kratka koraka, ukupno oko 10 minuta.",
+    "progress": "{done} od {total} dovršeno",
+    "start": "Počni",
+    "doneLabel": "Gotovo",
+    "complete": "Sve je gotovo za danas. Odličan posao!",
+    "task": {
+      "game": "Igraj {name}",
+      "lesson": "Nastavi {name}: lekcija {n}",
+      "test": "Riješi {name} test ({minutes} min)"
+    },
+    "streak": {
+      "count": "{count, plural, one {# dan u nizu} few {# dana u nizu} other {# dana u nizu}}",
+      "none": "Napravi jedan korak danas i započni svoj niz.",
+      "active": "Niz ti ide odlično. Vidimo se sutra!",
+      "keep": "Napravi jedan korak danas i nastavi svoj niz.",
+      "freeze": "Tvoj je niz spašen besplatnim zamrzavanjem. Drago nam je što si natrag!",
+      "badge": "{count, plural, one {# dan} few {# dana} other {# dana}}",
+      "ready": "Spremno"
+    },
+    "warmingUp": "Zagrijavanje",
+    "xpBoost": "XP boost za mozak",
+    "level": "Razina {level}",
+    "toNext": "{percent}% do razine {next}",
+    "best": "Najbolje",
+    "levels": {
+      "1": "Početnik",
+      "2": "Istraživač",
+      "3": "Strateg",
+      "4": "Majstor fokusa",
+      "5": "Ekspert agilnosti",
+      "6": "Genije"
+    }
+  },
+  "progress": {
+    "title": "Tvoj napredak",
+    "blurb": "Pogled na tvoj napredak u zadnjih 30 dana.",
+    "statDays": "Aktivni dani",
+    "statSessions": "Sesije",
+    "statXp": "Zarađeni XP",
+    "growthTitle": "Gdje napreduješ",
+    "growthRow": "+{points} bodova od početka",
+    "sessionsN": "{count, plural, one {# sesija} few {# sesije} other {# sesija}}",
+    "iqTitle": "Tvoj IQ trend",
+    "iqBody": "Od {baseline} do {latest}. Samo naprijed!",
+    "empty": "Nakon prve sesije tvoj će se napredak prikazati ovdje. Svaki korak se računa!",
+    "retestTitle": "Želiš novi rezultat?",
+    "retestBody": "Prošlo je neko vrijeme. Riješi ponovno Quick IQ test i provjeri svoj napredak.",
+    "retestCta": "Ponovi Quick IQ",
+    "emailTitle": "Mjesečni e-mail o napretku",
+    "emailBody": "Jednom mjesečno šaljemo kratak sažetak tvojih uspjeha.",
+    "emailLabel": "Šalji mi mjesečni e-mail o napretku",
+    "emailSave": "Spremi"
+  },
+  "progressEmail": {
+    "subject": {
+      "active": "Tvoj mjesec na IQBrisku: {days, plural, one {# aktivan dan} few {# aktivna dana} other {# aktivnih dana}}",
+      "back": "Igre za mozak te čekaju, {name}"
+    },
+    "active": {
+      "intro": "Evo što si izgradio/izgradila u zadnjih 30 dana.",
+      "growthTitle": "Gdje napreduješ",
+      "growthRow": "{domain}: +{points} bodova",
+      "iq": "Tvoj IQ se promijenio s {baseline} na {latest}.",
+      "keepGoing": "Mali svakodnevni koraci se zbrajaju. Nastavi tako!",
+      "cta": "Otvori svoju nadzornu ploču"
+    },
+    "back": {
+      "intro": "Nema žurbe. Tvoji tečajevi, testovi i igre spremni su kad god poželiš.",
+      "body": "Jedna kratka igra danas dovoljna je za početak novog niza.",
+      "cta": "Odigraj brzu igru"
+    },
+    "stats": {
+      "days": "Aktivni dani",
+      "sessions": "Sesije",
+      "xp": "Osvojeni XP"
+    },
+    "footer": "Ove e-poruke možeš isključiti u postavkama računa."
   }
 }

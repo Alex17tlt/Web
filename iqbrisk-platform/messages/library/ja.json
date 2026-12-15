@@ -172,5 +172,85 @@
     "terms": "利用規約",
     "privacy": "プライバシーポリシー",
     "refund": "返金ポリシー"
+  },
+  "daily": {
+    "title": "今日のセッション",
+    "subtitle": "短めの3ステップ、合計約10分です。",
+    "progress": "{total}件中{done}件 完了",
+    "start": "スタート",
+    "doneLabel": "完了",
+    "complete": "今日はここまで全部完了！おつかれさま！",
+    "task": {
+      "game": "{name}をプレイ",
+      "lesson": "{name}を続ける：レッスン{n}",
+      "test": "{name}テストを受ける（{minutes}分）"
+    },
+    "streak": {
+      "count": "{count, plural, one {#日連続} other {#日連続}}",
+      "none": "今日1ステップクリアで、連続記録スタート！",
+      "active": "絶好調！また明日！",
+      "keep": "今日1ステップクリアで、連続記録をキープ！",
+      "freeze": "無料のストリークフリーズが連続記録を守りました。おかえりなさい！",
+      "badge": "{count, plural, one {#日} other {#日}}",
+      "ready": "準備OK"
+    },
+    "warmingUp": "ウォームアップ中",
+    "xpBoost": "脳XPブースト",
+    "level": "レベル{level}",
+    "toNext": "レベル{next}まであと{percent}%",
+    "best": "ベスト",
+    "levels": {
+      "1": "ビギナー",
+      "2": "エクスプローラー",
+      "3": "ストラテジスト",
+      "4": "集中マスター",
+      "5": "スピードエキスパート",
+      "6": "マスターマインド"
+    }
+  },
+  "progress": {
+    "title": "あなたの進捗",
+    "blurb": "この30日間の成長をふり返ってみましょう。",
+    "statDays": "活動日数",
+    "statSessions": "セッション数",
+    "statXp": "獲得XP",
+    "growthTitle": "伸びている分野",
+    "growthRow": "スタート時より+{points}ポイント",
+    "sessionsN": "{count, plural, one {#回} other {#回}}",
+    "iqTitle": "IQの推移",
+    "iqBody": "{baseline}から{latest}へ。この調子で続けよう！",
+    "empty": "最初のセッションを終えると、ここに進捗が表示されます。一歩ひとつがあなたの力になります！",
+    "retestTitle": "今の実力、確かめてみない？",
+    "retestBody": "しばらくぶりですね。Quick IQテストを再受験して、ここまでの成長を確かめましょう。",
+    "retestCta": "Quick IQを再受験",
+    "emailTitle": "毎月の進捗メール",
+    "emailBody": "月に1回、あなたの頑張りを短くまとめてお届けします。",
+    "emailLabel": "毎月の進捗メールを受け取る",
+    "emailSave": "保存"
+  },
+  "progressEmail": {
+    "subject": {
+      "active": "IQBriskでの1か月: {days, plural, one {#日アクティブ} other {#日アクティブ}}",
+      "back": "{name}さん、脳トレゲームがあなたを待っていますよ"
+    },
+    "active": {
+      "intro": "この30日間であなたが積み重ねてきた成果です。",
+      "growthTitle": "上達している分野",
+      "growthRow": "{domain}: +{points}ポイント",
+      "iq": "あなたのIQは{baseline}から{latest}に変化しました。",
+      "keepGoing": "小さな毎日の積み重ねが大きな成果につながります。この調子で続けましょう!",
+      "cta": "ダッシュボードを開く"
+    },
+    "back": {
+      "intro": "急ぐ必要はありません。コースもテストもゲームも、あなたの好きなときにいつでも待っています。",
+      "body": "今日は短いゲームを1回プレイするだけで、新しい連続記録をスタートできます。",
+      "cta": "サクッと1ゲーム"
+    },
+    "stats": {
+      "days": "アクティブ日数",
+      "sessions": "セッション数",
+      "xp": "獲得XP"
+    },
+    "footer": "これらのメールはアカウント設定でオフにできます。"
   }
 }

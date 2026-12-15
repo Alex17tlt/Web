@@ -482,25 +482,34 @@ function setDot(obj, dotPath, value) {
   cur[parts[parts.length - 1]] = value;
 }
 
-/** Fill catalog keys added to en.json without retranslating an existing locale file. */
+// Library keys that are translated from en.json: catalog cards and the daily-session / progress copy.
+const LIBRARY_PREFIXES = [
+  "courses.independentMind.",
+  "tests.verbalIntelligence.",
+  "tests.visualMemory.",
+  "tests.focusConcentration.",
+  "tests.emotionalIntelligence.",
+  "courses.hiddenJustice.",
+  "tests.decisionStyle.",
+  "tests.planningStrategy.",
+  "daily.",
+  "progress.",
+  "progressEmail.",
+];
+
+function missingLibraryEntries(src, dest) {
+  const present = new Set(walkStrings(dest, "", []));
+  return collectStrings(src, shouldSkipGeneric).filter(
+    (entry) => !present.has(entry.path) && LIBRARY_PREFIXES.some((prefix) => entry.path.startsWith(prefix)),
+  );
+}
+
+/** Fill library keys added to en.json without retranslating an existing locale file. */
 async function translateMissingJson(relEn, relOut, langCode, meta) {
   const outPath = path.join(root, relOut);
   const src = JSON.parse(fs.readFileSync(path.join(root, relEn), "utf8"));
   const dest = JSON.parse(fs.readFileSync(outPath, "utf8"));
-  const present = new Set(walkStrings(dest, "", []));
-  const catalogPrefixes = [
-    "courses.independentMind.",
-    "tests.verbalIntelligence.",
-    "tests.visualMemory.",
-    "tests.focusConcentration.",
-    "tests.emotionalIntelligence.",
-    "courses.hiddenJustice.",
-    "tests.decisionStyle.",
-    "tests.planningStrategy.",
-  ];
-  const missing = collectStrings(src, shouldSkipGeneric).filter(
-    (entry) => !present.has(entry.path) && catalogPrefixes.some((prefix) => entry.path.startsWith(prefix)),
-  );
+  const missing = missingLibraryEntries(src, dest);
   if (!missing.length) {
     console.log(`  [library up to date] ${relOut}`);
     return;
@@ -509,7 +518,7 @@ async function translateMissingJson(relEn, relOut, langCode, meta) {
     missing,
     langCode,
     meta,
-    "Note: These are short catalog card titles and descriptions.",
+    "Note: This is UI copy for a consumer app (catalog card titles, a daily session checklist, a progress dashboard and a monthly progress email). Keep the tone warm, encouraging and positive, never negative or judgmental. Keep ICU plural syntax such as {count, plural, one {# day} other {# days}} and use the correct plural categories for the target language. Keep placeholders such as {name}, {n}, {minutes}, {count}, {points}, {domain}, {done} and {total} unchanged. Keep it short enough for buttons and small cards.",
   );
   for (const entry of missing) setDot(dest, entry.path, map[entry.path]);
   fs.writeFileSync(outPath, JSON.stringify(dest, null, 2) + "\n", "utf8");
@@ -530,20 +539,12 @@ const MESSAGE_DIRS = [
 const NEW_TESTS = ["decision-style", "planning-strategy"];
 const JUSTICE_EN = "content/courses/hidden-psychology-of-justice/justice-en.js";
 const justiceOut = (lang) => `content/courses/hidden-psychology-of-justice/justice-${lang}.js`;
-const CARD_PATHS = [
-  "courses.hiddenJustice.name",
-  "courses.hiddenJustice.description",
-  "tests.decisionStyle.name",
-  "tests.decisionStyle.description",
-  "tests.planningStrategy.name",
-  "tests.planningStrategy.description",
-];
 
 function cardsMissing(lang) {
   const file = path.join(root, `messages/library/${lang}.json`);
-  if (!fs.existsSync(file)) return CARD_PATHS.length;
-  const present = new Set(walkStrings(JSON.parse(fs.readFileSync(file, "utf8")), "", []));
-  return CARD_PATHS.filter((p) => !present.has(p)).length;
+  const src = JSON.parse(fs.readFileSync(path.join(root, "messages/library/en.json"), "utf8"));
+  if (!fs.existsSync(file)) return missingLibraryEntries(src, {}).length;
+  return missingLibraryEntries(src, JSON.parse(fs.readFileSync(file, "utf8"))).length;
 }
 
 function fmtDuration(ms) {
@@ -585,7 +586,7 @@ async function translateNewContent() {
       if (!row.tests[slug]) jobs.push({ lang: row.lang, label: slug, kind: "test", slug });
     }
     if (!row.course) jobs.push({ lang: row.lang, label: "hidden-psychology-of-justice", kind: "course" });
-    if (!row.cards) jobs.push({ lang: row.lang, label: "library cards", kind: "cards" });
+    if (!row.cards) jobs.push({ lang: row.lang, label: "library copy", kind: "cards" });
   }
 
   const doneLocales = rows.filter((row) => NEW_TESTS.every((slug) => row.tests[slug]) && row.course && row.cards).length;

@@ -113,5 +113,85 @@
     "terms": "Kasutustingimused",
     "privacy": "Privaatsuspoliitika",
     "refund": "Tagasimaksepoliitika"
+  },
+  "daily": {
+    "title": "Tänane sessioon",
+    "subtitle": "Kolm lühikest sammu, kokku umbes 10 minutit.",
+    "progress": "{done} / {total} tehtud",
+    "start": "Alusta",
+    "doneLabel": "Tehtud",
+    "complete": "Täna on kõik tehtud. Tubli töö!",
+    "task": {
+      "game": "Mängi {name}",
+      "lesson": "Jätka {name}: tund {n}",
+      "test": "Tee {name} test ({minutes} min)"
+    },
+    "streak": {
+      "count": "{count, plural, one {# päev järjest} other {# päeva järjest}}",
+      "none": "Tee täna üks samm, et alustada oma jada.",
+      "active": "Sul läheb hästi. Kohtume homme!",
+      "keep": "Tee täna üks samm, et sinu jada jätkuks.",
+      "freeze": "Tasuta külmutus hoidis sinu jada alles. Tere tagasi!",
+      "badge": "{count, plural, one {# päev} other {# päeva}}",
+      "ready": "Valmis"
+    },
+    "warmingUp": "Soojeneb",
+    "xpBoost": "Aju XP boonus",
+    "level": "Tase {level}",
+    "toNext": "{percent}% tasemeni {next}",
+    "best": "Parim",
+    "levels": {
+      "1": "Algaja",
+      "2": "Avastaja",
+      "3": "Strateeg",
+      "4": "Fookusmeister",
+      "5": "Nõtkusekspert",
+      "6": "Suurmeister"
+    }
+  },
+  "progress": {
+    "title": "Sinu areng",
+    "blurb": "Pilk sellele, kui kaugele oled viimase 30 päeva jooksul jõudnud.",
+    "statDays": "Aktiivsed päevad",
+    "statSessions": "Sessioonid",
+    "statXp": "Kogutud XP",
+    "growthTitle": "Kus sa arened",
+    "growthRow": "+{points} punkti alates algusest",
+    "sessionsN": "{count, plural, one {# sessioon} other {# sessiooni}}",
+    "iqTitle": "Sinu IQ trend",
+    "iqBody": "Alates {baseline} kuni {latest}. Nii edasi!",
+    "empty": "Sinu areng ilmub siia pärast esimest sessiooni. Iga samm loeb!",
+    "retestTitle": "Valmis värskeks ülevaateks?",
+    "retestBody": "On juba mõni aeg möödunud. Tee Quick IQ test uuesti ja vaata, kui kaugele oled jõudnud.",
+    "retestCta": "Tee Quick IQ uuesti",
+    "emailTitle": "Igakuine arengu e-kiri",
+    "emailBody": "Kord kuus saadame lühikokkuvõtte sinu saavutustest.",
+    "emailLabel": "Saada mulle igakuine arengu e-kiri",
+    "emailSave": "Salvesta"
+  },
+  "progressEmail": {
+    "subject": {
+      "active": "Sinu kuu IQBriskis: {days, plural, one {# aktiivne päev} other {# aktiivset päeva}}",
+      "back": "Sinu ajumängud ootavad, {name}"
+    },
+    "active": {
+      "intro": "Siin on, mida sa viimase 30 päevaga saavutasid.",
+      "growthTitle": "Kus sa arened",
+      "growthRow": "{domain}: +{points} punkti",
+      "iq": "Sinu IQ on liikunud {baseline} pealt {latest} peale.",
+      "keepGoing": "Väikesed igapäevased sammud kogunevad. Jätka nii!",
+      "cta": "Ava minu ülevaade"
+    },
+    "back": {
+      "intro": "Pole kiiret. Sinu kursused, testid ja mängud ootavad sind, kui sina valmis oled.",
+      "body": "Üks lühike mäng täna piisab, et alustada uut järjepidevust.",
+      "cta": "Mängi kiiret mängu"
+    },
+    "stats": {
+      "days": "Aktiivsed päevad",
+      "sessions": "Sessioonid",
+      "xp": "Kogutud XP"
+    },
+    "footer": "Neid e-kirju saab välja lülitada konto seadetest."
   }
 }

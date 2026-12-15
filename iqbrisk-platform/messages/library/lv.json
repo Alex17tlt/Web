@@ -113,5 +113,85 @@
     "terms": "Lietošanas noteikumi",
     "privacy": "Privātuma politika",
     "refund": "Naudas atmaksas politika"
+  },
+  "daily": {
+    "title": "Šodienas sesija",
+    "subtitle": "Trīs īsi soļi, kopā aptuveni 10 minūtes.",
+    "progress": "Paveikts {done} no {total}",
+    "start": "Sākt",
+    "doneLabel": "Pabeigts",
+    "complete": "Šodien viss padarīts. Lieliski!",
+    "task": {
+      "game": "Spēlēt {name}",
+      "lesson": "Turpināt {name}: nodarbība {n}",
+      "test": "Izpildīt {name} testu ({minutes} min)"
+    },
+    "streak": {
+      "count": "{count, plural, one {# diena pēc kārtas} other {# dienas pēc kārtas}}",
+      "none": "Izpildi šodien vienu soli un sāc savu sēriju.",
+      "active": "Tev iet lieliski. Redzamies rīt!",
+      "keep": "Izpildi šodien vienu soli, lai turpinātu savu sēriju.",
+      "freeze": "Bezmaksas sērijas sasaldējums saglabāja tavu sēriju. Laipni lūdzam atpakaļ!",
+      "badge": "{count, plural, one {# diena} other {# dienas}}",
+      "ready": "Gatavs"
+    },
+    "warmingUp": "Iesildās",
+    "xpBoost": "Smadzeņu XP bonuss",
+    "level": "Līmenis {level}",
+    "toNext": "{percent}% līdz līmenim {next}",
+    "best": "Labākais",
+    "levels": {
+      "1": "Iesācējs",
+      "2": "Pētnieks",
+      "3": "Stratēģis",
+      "4": "Fokuss",
+      "5": "Agilitāte",
+      "6": "Ģēnijs"
+    }
+  },
+  "progress": {
+    "title": "Tavs progress",
+    "blurb": "Ieskaties savā progresā pēdējo 30 dienu laikā.",
+    "statDays": "Aktīvās dienas",
+    "statSessions": "Sesijas",
+    "statXp": "Nopelnītie XP",
+    "growthTitle": "Kas tev uzlabojas",
+    "growthRow": "+{points} punkti kopš sākuma",
+    "sessionsN": "{count, plural, one {# sesija} other {# sesijas}}",
+    "iqTitle": "Tavs IQ trends",
+    "iqBody": "No {baseline} līdz {latest}. Turpini tā!",
+    "empty": "Tavs progress parādīsies šeit pēc pirmās sesijas. Katrs solis skaitās!",
+    "retestTitle": "Laiks jaunam ieskatam?",
+    "retestBody": "Ir pagājis laiks. Atkārto Quick IQ testu un paskaties, kā mainās tavs rezultāts.",
+    "retestCta": "Atkārtot Quick IQ",
+    "emailTitle": "Ikmēneša progresa e-pasts",
+    "emailBody": "Reizi mēnesī saņemsi īsu kopsavilkumu par saviem sasniegumiem.",
+    "emailLabel": "Sūtīt man ikmēneša progresa e-pastu",
+    "emailSave": "Saglabāt"
+  },
+  "progressEmail": {
+    "subject": {
+      "active": "Tavs mēnesis IQBrisk: {days, plural, one {# aktīva diena} other {# aktīvas dienas}}",
+      "back": "Tavas smadzeņu spēles te gaida, {name}"
+    },
+    "active": {
+      "intro": "Šeit ir tavs progress pēdējo 30 dienu laikā.",
+      "growthTitle": "Kur notiek uzlabojumi",
+      "growthRow": "{domain}: +{points} punkti",
+      "iq": "Tavs IQ mainījās no {baseline} līdz {latest}.",
+      "keepGoing": "Mazas ikdienas darbības summējas. Turpini tā!",
+      "cta": "Atvērt manu pārskatu"
+    },
+    "back": {
+      "intro": "Nav steigas. Tavi kursi, testi un spēles ir gatavi jebkurā brīdī.",
+      "body": "Viena īsa spēle šodien pietiek, lai uzsāktu jaunu sēriju.",
+      "cta": "Spēlēt ātru spēli"
+    },
+    "stats": {
+      "days": "Aktīvās dienas",
+      "sessions": "Sesijas",
+      "xp": "Nopelnītie XP"
+    },
+    "footer": "Šos e-pastus vari izslēgt sava konta iestatījumos."
   }
 }

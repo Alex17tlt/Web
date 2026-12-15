@@ -312,6 +312,7 @@ function answerText(q){
   if(q.type === 'rapid') return q.items.map(x => `${x.t} ${x.f ? U.fact : U.opinion}`.replace(/\s(\S+)$/, ': $1')).join(' · ');
 }
 function result(timeout){
+  try{fetch('/api/activity',{method:'POST',credentials:'same-origin',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:'test',ref:location.pathname.split('/')[2],score:null})}).catch(function(){})}catch(e){}
   clearInterval(rt);
   const W = Q.reduce((m, q) => m + q.w, 0), got = Q.reduce((m, q, k) => m + frac(q, st.ans[k]) * q.w, 0);
   const full = Q.filter((q, k) => frac(q, st.ans[k]) === 1).length;

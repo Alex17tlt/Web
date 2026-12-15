@@ -113,5 +113,85 @@
     "terms": "Användarvillkor",
     "privacy": "Integritetspolicy",
     "refund": "Återbetalningspolicy"
+  },
+  "daily": {
+    "title": "Dagens pass",
+    "subtitle": "Tre korta steg, totalt cirka 10 minuter.",
+    "progress": "{done} av {total} klara",
+    "start": "Starta",
+    "doneLabel": "Klar",
+    "complete": "Allt klart för idag. Bra jobbat!",
+    "task": {
+      "game": "Spela {name}",
+      "lesson": "Fortsätt {name}: lektion {n}",
+      "test": "Gör {name}-testet ({minutes} min)"
+    },
+    "streak": {
+      "count": "{count, plural, one {# dag i rad} other {# dagar i rad}}",
+      "none": "Gör ett steg idag för att starta din streak.",
+      "active": "Du är i full rullning. Vi ses imorgon!",
+      "keep": "Gör ett steg idag för att hålla din streak vid liv.",
+      "freeze": "En gratis streakfrys höll din streak säker. Välkommen tillbaka!",
+      "badge": "{count, plural, one {# dag} other {# dagar}}",
+      "ready": "Redo"
+    },
+    "warmingUp": "Värmer upp",
+    "xpBoost": "Hjärn-XP-boost",
+    "level": "Nivå {level}",
+    "toNext": "{percent}% till nivå {next}",
+    "best": "Bäst",
+    "levels": {
+      "1": "Nybörjare",
+      "2": "Utforskare",
+      "3": "Strateg",
+      "4": "Fokusmästare",
+      "5": "Smidighetsexpert",
+      "6": "Geni"
+    }
+  },
+  "progress": {
+    "title": "Din utveckling",
+    "blurb": "En titt på hur långt du har kommit de senaste 30 dagarna.",
+    "statDays": "Aktiva dagar",
+    "statSessions": "Pass",
+    "statXp": "Tjänade XP",
+    "growthTitle": "Där du växer",
+    "growthRow": "+{points} poäng sedan du började",
+    "sessionsN": "{count, plural, one {# pass} other {# pass}}",
+    "iqTitle": "Din IQ-trend",
+    "iqBody": "Från {baseline} till {latest}. Fortsätt så!",
+    "empty": "Din utveckling visas här efter ditt första pass. Varje steg räknas!",
+    "retestTitle": "Redo för en ny mätning?",
+    "retestBody": "Det är ett tag sedan nu. Gör om Quick IQ-testet och se hur långt du har kommit.",
+    "retestCta": "Gör om Quick IQ",
+    "emailTitle": "Månadsmejl om dina framsteg",
+    "emailBody": "En gång i månaden skickar vi en kort sammanfattning av dina framgångar.",
+    "emailLabel": "Skicka mig månadsmejlet om framsteg",
+    "emailSave": "Spara"
+  },
+  "progressEmail": {
+    "subject": {
+      "active": "Din månad på IQBrisk: {days, plural, one {# aktiv dag} other {# aktiva dagar}}",
+      "back": "Dina hjärnspel väntar, {name}"
+    },
+    "active": {
+      "intro": "Här är vad du har åstadkommit de senaste 30 dagarna.",
+      "growthTitle": "Där du utvecklas",
+      "growthRow": "{domain}: +{points} poäng",
+      "iq": "Ditt IQ har gått från {baseline} till {latest}.",
+      "keepGoing": "Små steg varje dag räknas. Fortsätt så!",
+      "cta": "Öppna min översikt"
+    },
+    "back": {
+      "intro": "Ingen stress. Dina kurser, tester och spel finns här när du är redo.",
+      "body": "Ett kort spel idag räcker för att starta en ny streak.",
+      "cta": "Spela ett snabbt spel"
+    },
+    "stats": {
+      "days": "Aktiva dagar",
+      "sessions": "Sessioner",
+      "xp": "Tjänade XP"
+    },
+    "footer": "Du kan stänga av dessa e-postmeddelanden i dina kontoinställningar."
   }
 }

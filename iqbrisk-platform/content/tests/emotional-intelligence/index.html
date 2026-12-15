@@ -349,6 +349,7 @@ RUN.words = async i => {
 
 /* ---------- result ---------- */
 function result(){
+  try{fetch('/api/activity',{method:'POST',credentials:'same-origin',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:'test',ref:location.pathname.split('/')[2],score:null})}).catch(function(){})}catch(e){}
   const dom = {faces:avg(R.faces), text:avg(R.text), situ:avg(R.situ), words:avg(R.words)};
   const idx = Math.round(avg(Object.values(dom)) * 100), keys = Object.keys(dom);
   const best = keys.slice().sort((a, b) => dom[b] - dom[a])[0], weak = keys.slice().sort((a, b) => dom[a] - dom[b])[0];

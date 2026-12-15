@@ -113,5 +113,85 @@
     "terms": "Regulamin",
     "privacy": "Polityka prywatności",
     "refund": "Polityka zwrotów"
+  },
+  "daily": {
+    "title": "Dzisiejsza sesja",
+    "subtitle": "Trzy krótkie kroki, łącznie około 10 minut.",
+    "progress": "Ukończono {done} z {total}",
+    "start": "Start",
+    "doneLabel": "Gotowe",
+    "complete": "Na dziś wszystko gotowe. Świetna robota!",
+    "task": {
+      "game": "Zagraj w {name}",
+      "lesson": "Kontynuuj {name}: lekcja {n}",
+      "test": "Rozwiąż test {name} ({minutes} min)"
+    },
+    "streak": {
+      "count": "{count, plural, one {# dzień z rzędu} few {# dni z rzędu} many {# dni z rzędu} other {# dnia z rzędu}}",
+      "none": "Zrób dziś jeden krok, aby rozpocząć serię.",
+      "active": "Świetnie ci idzie. Do zobaczenia jutro!",
+      "keep": "Zrób dziś jeden krok, aby utrzymać serię.",
+      "freeze": "Darmowe zamrożenie uratowało twoją serię. Witaj z powrotem!",
+      "badge": "{count, plural, one {# dzień} few {# dni} many {# dni} other {# dnia}}",
+      "ready": "Gotowy"
+    },
+    "warmingUp": "Rozgrzewka",
+    "xpBoost": "Boost XP dla mózgu",
+    "level": "Poziom {level}",
+    "toNext": "{percent}% do poziomu {next}",
+    "best": "Rekord",
+    "levels": {
+      "1": "Nowicjusz",
+      "2": "Odkrywca",
+      "3": "Strateg",
+      "4": "Mistrz koncentracji",
+      "5": "Ekspert zwinności",
+      "6": "Geniusz"
+    }
+  },
+  "progress": {
+    "title": "Twoje postępy",
+    "blurb": "Zobacz swoje postępy z ostatnich 30 dni.",
+    "statDays": "Aktywne dni",
+    "statSessions": "Sesje",
+    "statXp": "Zdobyte XP",
+    "growthTitle": "W czym robisz postępy",
+    "growthRow": "+{points} pkt od początku",
+    "sessionsN": "{count, plural, one {# sesja} few {# sesje} many {# sesji} other {# sesji}}",
+    "iqTitle": "Twój trend IQ",
+    "iqBody": "Od {baseline} do {latest}. Tak trzymaj!",
+    "empty": "Twoje postępy pojawią się tutaj po pierwszej sesji. Każdy krok się liczy!",
+    "retestTitle": "Czas na nowy pomiar?",
+    "retestBody": "Minęło już sporo czasu. Rozwiąż test Quick IQ ponownie i zobacz swoje postępy.",
+    "retestCta": "Powtórz Quick IQ",
+    "emailTitle": "Miesięczny e-mail z postępami",
+    "emailBody": "Raz w miesiącu wysyłamy krótkie podsumowanie twoich sukcesów.",
+    "emailLabel": "Wysyłaj mi miesięczny e-mail z postępami",
+    "emailSave": "Zapisz"
+  },
+  "progressEmail": {
+    "subject": {
+      "active": "Twój miesiąc w IQBrisk: {days, plural, one {# aktywny dzień} few {# aktywne dni} many {# aktywnych dni} other {# aktywnego dnia}}",
+      "back": "Twoje gry umysłowe na ciebie czekają, {name}"
+    },
+    "active": {
+      "intro": "Oto twój dorobek z ostatnich 30 dni.",
+      "growthTitle": "Gdzie robisz postępy",
+      "growthRow": "{domain}: +{points} pkt",
+      "iq": "Twoje IQ zmieniło się z {baseline} na {latest}.",
+      "keepGoing": "Małe codzienne kroki robią różnicę. Tak trzymaj!",
+      "cta": "Otwórz mój panel"
+    },
+    "back": {
+      "intro": "Bez pośpiechu. Twoje kursy, testy i gry czekają, kiedy tylko zechcesz.",
+      "body": "Jedna krótka gra dziś wystarczy, by rozpocząć nową passę.",
+      "cta": "Zagraj w szybką grę"
+    },
+    "stats": {
+      "days": "Aktywne dni",
+      "sessions": "Sesje",
+      "xp": "Zdobyte XP"
+    },
+    "footer": "Możesz wyłączyć te e-maile w ustawieniach konta."
   }
 }

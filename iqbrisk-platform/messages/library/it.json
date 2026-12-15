@@ -172,5 +172,85 @@
     "terms": "Termini di utilizzo",
     "privacy": "Informativa sulla privacy",
     "refund": "Politica di rimborso"
+  },
+  "daily": {
+    "title": "Sessione di oggi",
+    "subtitle": "Tre step brevi, circa 10 minuti in totale.",
+    "progress": "{done} di {total} completati",
+    "start": "Inizia",
+    "doneLabel": "Fatto",
+    "complete": "Tutto fatto per oggi. Ottimo lavoro!",
+    "task": {
+      "game": "Gioca a {name}",
+      "lesson": "Continua {name}: lezione {n}",
+      "test": "Fai il test {name} ({minutes} min)"
+    },
+    "streak": {
+      "count": "{count, plural, one {# giorno di fila} many {# giorni di fila} other {# giorni di fila}}",
+      "none": "Fai uno step oggi per iniziare la tua serie.",
+      "active": "Stai andando alla grande. A domani!",
+      "keep": "Fai uno step oggi per continuare la tua serie.",
+      "freeze": "Un congelamento gratuito ha messo al sicuro la tua serie. Bentornato!",
+      "badge": "{count, plural, one {# giorno} many {# giorni} other {# giorni}}",
+      "ready": "Pronto"
+    },
+    "warmingUp": "Riscaldamento",
+    "xpBoost": "Boost di Brain XP",
+    "level": "Livello {level}",
+    "toNext": "{percent}% al livello {next}",
+    "best": "Record",
+    "levels": {
+      "1": "Principiante",
+      "2": "Esploratore",
+      "3": "Stratega",
+      "4": "Maestro del Focus",
+      "5": "Esperto di Agilità",
+      "6": "Mente maestra"
+    }
+  },
+  "progress": {
+    "title": "I tuoi progressi",
+    "blurb": "Un riepilogo dei tuoi progressi negli ultimi 30 giorni.",
+    "statDays": "Giorni attivi",
+    "statSessions": "Sessioni",
+    "statXp": "XP guadagnati",
+    "growthTitle": "Dove stai migliorando",
+    "growthRow": "+{points} punti da quando hai iniziato",
+    "sessionsN": "{count, plural, one {# sessione} many {# sessioni} other {# sessioni}}",
+    "iqTitle": "L'andamento del tuo QI",
+    "iqBody": "Da {baseline} a {latest}. Continua così!",
+    "empty": "I tuoi progressi compariranno qui dopo la prima sessione. Ogni passo conta!",
+    "retestTitle": "Pronto per un nuovo test?",
+    "retestBody": "È passato un po' di tempo. Rifai il test Quick IQ e scopri quanto hai migliorato.",
+    "retestCta": "Rifai Quick IQ",
+    "emailTitle": "Email mensile dei progressi",
+    "emailBody": "Una volta al mese ti inviamo un breve riepilogo dei tuoi successi.",
+    "emailLabel": "Inviami l'email mensile dei progressi",
+    "emailSave": "Salva"
+  },
+  "progressEmail": {
+    "subject": {
+      "active": "Il tuo mese su IQBrisk: {days, plural, one {# giorno attivo} other {# giorni attivi}}",
+      "back": "I tuoi giochi per la mente ti aspettano, {name}"
+    },
+    "active": {
+      "intro": "Ecco cosa hai costruito negli ultimi 30 giorni.",
+      "growthTitle": "Dove stai migliorando",
+      "growthRow": "{domain}: +{points} punti",
+      "iq": "Il tuo QI è passato da {baseline} a {latest}.",
+      "keepGoing": "I piccoli passi di ogni giorno fanno la differenza. Continua così!",
+      "cta": "Apri la mia dashboard"
+    },
+    "back": {
+      "intro": "Nessuna fretta. I tuoi corsi, test e giochi sono pronti quando vuoi tu.",
+      "body": "Basta una partita veloce oggi per iniziare una nuova serie.",
+      "cta": "Gioca una partita veloce"
+    },
+    "stats": {
+      "days": "Giorni attivi",
+      "sessions": "Sessioni",
+      "xp": "XP guadagnati"
+    },
+    "footer": "Puoi disattivare queste email nelle impostazioni del tuo account."
   }
 }

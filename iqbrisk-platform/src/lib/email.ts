@@ -6,6 +6,7 @@ import { signToken } from "@/lib/auth/tokens";
 import { appUrl, config, offerFor } from "@/lib/config";
 import { formatDate, formatMoney } from "@/lib/format";
 import { getPaymentProvider } from "@/lib/payments";
+import type { Progress } from "@/lib/progress";
 
 const BRAND = "#315cff";
 
@@ -357,4 +358,56 @@ export async function sendPaymentFailedEmail(user: User, info: { amountCents: nu
   const html = layout(`${para(greeting)}${para(intro)}${para(body)}${button(link, cta)}`, esc(footer));
   const text = [greeting, "", intro, "", body, "", `${cta}: ${link}`, "", footer].join("\n");
   await sendEmail(user.email, t("billing.email.failed.subject"), html, text);
+}
+/** Monthly summary of the member's own wins, or a warm nudge after a quiet stretch. Never shows declines. */
+export async function sendProgressEmail(user: User, progress: Progress, variant: "active" | "back") {
+  const { locale, t } = await translator(user.locale);
+  const greeting = t("email.greeting", { name: user.username });
+  const footer = `${t("progressEmail.footer")} ${t("email.footer", { email: config.supportEmail })}`;
+  const settings = await loginLink(user, config.auth.reminderLinkTtl, "/account");
+  const settingsLabel = t("account.title");
+  const nf = new Intl.NumberFormat(locale);
+
+  if (variant === "back") {
+    const intro = t("progressEmail.back.intro");
+    const body = t("progressEmail.back.body");
+    const cta = t("progressEmail.back.cta");
+    const link = await loginLink(user, config.auth.reminderLinkTtl, "/games");
+    const html = layout(
+      `${para(greeting)}${para(intro)}${para(body)}${button(link, cta)}<p style="font-size:13px"><a href="${esc(settings)}" style="color:${BRAND}">${esc(settingsLabel)}</a></p>`,
+      esc(footer),
+    );
+    const text = [greeting, "", intro, "", body, "", `${cta}: ${link}`, "", `${settingsLabel}: ${settings}`, "", footer].join("\n");
+    await sendEmail(user.email, t("progressEmail.subject.back", { name: user.username }), html, text);
+    return;
+  }
+
+  const intro = t("progressEmail.active.intro");
+  const cta = t("progressEmail.active.cta");
+  const keepGoing = t("progressEmail.active.keepGoing");
+  const link = await loginLink(user, config.auth.reminderLinkTtl, "/dashboard");
+  const rows: [string, string][] = [
+    [t("progressEmail.stats.days"), nf.format(progress.activeDays)],
+    [t("progressEmail.stats.sessions"), nf.format(progress.sessions)],
+    [t("progressEmail.stats.xp"), nf.format(progress.xp)],
+  ];
+  const wins = progress.growth.slice(0, 3).map((g) =>
+    t("progressEmail.active.growthRow", { domain: t(`domains.${g.domain}`), points: g.gained }),
+  );
+  if (progress.iq) wins.push(t("progressEmail.active.iq", { baseline: progress.iq.baseline, latest: progress.iq.latest }));
+  const winsHtml = wins.length
+    ? `${heading(t("progressEmail.active.growthTitle"))}${wins.map((w) => `<p style="margin:0 0 8px">${esc(w)}</p>`).join("")}`
+    : "";
+
+  const html = layout(
+    `${para(greeting)}${para(intro)}${table(rows)}${winsHtml}${para(keepGoing)}${button(link, cta)}<p style="font-size:13px"><a href="${esc(settings)}" style="color:${BRAND}">${esc(settingsLabel)}</a></p>`,
+    esc(footer),
+  );
+  const text = [
+    greeting, "", intro, "",
+    ...rows.map(([k, v]) => `${k}: ${v}`), "",
+    ...wins.map((w) => `- ${w}`), ...(wins.length ? [""] : []),
+    keepGoing, "", `${cta}: ${link}`, "", `${settingsLabel}: ${settings}`, "", footer,
+  ].join("\n");
+  await sendEmail(user.email, t("progressEmail.subject.active", { days: progress.activeDays }), html, text);
 }

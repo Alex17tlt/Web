@@ -407,6 +407,7 @@ RUN.scene2 = async i => {
 
 /* ---------- result ---------- */
 function result(){
+  try{fetch('/api/activity',{method:'POST',credentials:'same-origin',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:'test',ref:location.pathname.split('/')[2],score:null})}).catch(function(){})}catch(e){}
   const det = ((S.scene1.n + S.scene2.n) / (S.scene1.t + S.scene2.t)) * .6 + S.change.v * .4;
   const dom = {sequence:S.corsi.v, pattern:S.matrix.v, detail:det, tracking:S.mot.v};
   const idx = Math.round(Object.values(dom).reduce((a, b) => a + b, 0) / 4 * 100);

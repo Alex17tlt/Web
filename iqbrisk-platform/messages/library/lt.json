@@ -113,5 +113,85 @@
     "terms": "Naudojimosi sąlygos",
     "privacy": "Privatumo politika",
     "refund": "Pinigų grąžinimo politika"
+  },
+  "daily": {
+    "title": "Šiandienos seansas",
+    "subtitle": "Trys trumpi žingsniai, iš viso apie 10 minučių.",
+    "progress": "{done} iš {total} atlikta",
+    "start": "Pradėti",
+    "doneLabel": "Atlikta",
+    "complete": "Šiandien viskas atlikta. Puikus darbas!",
+    "task": {
+      "game": "Žaisti {name}",
+      "lesson": "Tęsti {name}: pamoka {n}",
+      "test": "Atlik {name} testą ({minutes} min)"
+    },
+    "streak": {
+      "count": "{count, plural, one {# diena iš eilės} few {# dienos iš eilės} many {# dienų iš eilės} other {# dienų iš eilės}}",
+      "none": "Atlik šiandien vieną žingsnį ir pradėk savo seriją.",
+      "active": "Sekasi puikiai. Iki rytojaus!",
+      "keep": "Atlik šiandien vieną žingsnį, kad tavo serija tęstųsi.",
+      "freeze": "Nemokamas serijos užšaldymas apsaugojo tavo seriją. Malonu tave vėl matyti!",
+      "badge": "{count, plural, one {# diena} few {# dienos} many {# dienų} other {# dienų}}",
+      "ready": "Pasiruošta"
+    },
+    "warmingUp": "Apšilimas",
+    "xpBoost": "Papildomas smegenų XP",
+    "level": "Lygis {level}",
+    "toNext": "{percent}% iki {next} lygio",
+    "best": "Geriausias",
+    "levels": {
+      "1": "Naujokas",
+      "2": "Tyrinėtojas",
+      "3": "Strategas",
+      "4": "Dėmesio meistras",
+      "5": "Vikrumo ekspertas",
+      "6": "Genijus"
+    }
+  },
+  "progress": {
+    "title": "Tavo pažanga",
+    "blurb": "Žvilgsnis į tai, kiek nuėjai per paskutines 30 dienų.",
+    "statDays": "Aktyvios dienos",
+    "statSessions": "Seansai",
+    "statXp": "Uždirbta XP",
+    "growthTitle": "Kur tobulėji",
+    "growthRow": "+{points} taškų nuo pat pradžių",
+    "sessionsN": "{count, plural, one {# seansas} few {# seansai} many {# seansų} other {# seansų}}",
+    "iqTitle": "Tavo IQ tendencija",
+    "iqBody": "Nuo {baseline} iki {latest}. Taip ir toliau!",
+    "empty": "Tavo pažanga čia pasirodys po pirmojo seanso. Kiekvienas žingsnis skaičiuojasi!",
+    "retestTitle": "Gal metas atnaujinti rezultatus?",
+    "retestBody": "Praėjo nemažai laiko. Pakartok Quick IQ testą ir pamatyk, kiek pažengei.",
+    "retestCta": "Pakartoti Quick IQ",
+    "emailTitle": "Mėnesio pažangos el. laiškas",
+    "emailBody": "Kartą per mėnesį atsiunčiame trumpą tavo pasiekimų santrauką.",
+    "emailLabel": "Siųsti man mėnesio pažangos el. laišką",
+    "emailSave": "Išsaugoti"
+  },
+  "progressEmail": {
+    "subject": {
+      "active": "Tavo mėnuo su IQBrisk: {days, plural, one {# aktyvi diena} few {# aktyvių dienų} many {# aktyvios dienos} other {# aktyvios dienos}}",
+      "back": "Tavo smegenų žaidimai laukia, {name}"
+    },
+    "active": {
+      "intro": "Štai ką pasiekei per pastarąsias 30 dienų.",
+      "growthTitle": "Kur tobulėji",
+      "growthRow": "{domain}: +{points} taškų",
+      "iq": "Tavo IQ pasikeitė nuo {baseline} iki {latest}.",
+      "keepGoing": "Maži kasdieniai žingsniai kaupiasi. Taip ir toliau!",
+      "cta": "Mano pažanga"
+    },
+    "back": {
+      "intro": "Neskubėk. Tavo kursai, testai ir žaidimai laukia tavęs, kada tik norėsi.",
+      "body": "Šiandien užtenka vieno trumpo žaidimo, kad prasidėtų nauja serija.",
+      "cta": "Sužaisk trumpą žaidimą"
+    },
+    "stats": {
+      "days": "Aktyvios dienos",
+      "sessions": "Seansai",
+      "xp": "Uždirbta XP"
+    },
+    "footer": "Šiuos el. laiškus galite išjungti paskyros nustatymuose."
   }
 }

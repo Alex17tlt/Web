@@ -330,6 +330,7 @@ RUN.stream = async i => {
 
 /* ---------- result ---------- */
 function result(){
+  try{fetch('/api/activity',{method:'POST',credentials:'same-origin',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:'test',ref:location.pathname.split('/')[2],score:null})}).catch(function(){})}catch(e){}
   const g = S.gonogo, c = S.clock, f = S.flanker, s = S.search, st = S.stream;
   const control = clamp(1 - (g.com / g.nogoN) * .8 - (g.omi / g.goN) * .4, 0, 1);
   const vigil = clamp((c.hits / c.n) - c.fa * .04, 0, 1) * .65 + st.v * .35;

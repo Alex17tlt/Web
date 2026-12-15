@@ -7,7 +7,7 @@ import { requireMember } from "@/lib/auth/session";
 import { AVATARS } from "@/lib/avatars";
 import { config, offerFor } from "@/lib/config";
 import { formatMoney } from "@/lib/format";
-import { openCardUpdate, updateLanguage, updateProfile } from "./actions";
+import { openCardUpdate, updateLanguage, updateProfile, updateProgressEmails } from "./actions";
 
 const LANGUAGE_NAMES: Record<Locale, string> = {
   en: "English",
@@ -52,6 +52,7 @@ export default async function AccountPage({ searchParams }: Props) {
   const tc = await getTranslations("common");
   const tcert = await getTranslations("certificate.account");
   const tb = await getTranslations("billing");
+  const tpe = await getTranslations("progress");
   const format = await getFormatter();
   const locale = await getLocale();
 
@@ -163,6 +164,19 @@ export default async function AccountPage({ searchParams }: Props) {
                 ))}
               </select>
               <button className="btn btn-secondary shrink-0">{t("language.save")}</button>
+            </form>
+          </section>
+
+          {/* Monthly progress email */}
+          <section className="card p-6">
+            <h2 className="text-lg font-bold">{tpe("emailTitle")}</h2>
+            <p className="mt-1 text-sm text-muted">{tpe("emailBody")}</p>
+            <form action={updateProgressEmails} className="mt-4 flex items-center gap-3">
+              <label className="flex min-w-0 flex-1 items-center gap-2 text-sm font-semibold">
+                <input type="checkbox" name="progressEmails" defaultChecked={user.progressEmails} />
+                {tpe("emailLabel")}
+              </label>
+              <button className="btn btn-secondary shrink-0">{tpe("emailSave")}</button>
             </form>
           </section>
 
