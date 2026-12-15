@@ -392,7 +392,7 @@ export async function sendProgressEmail(user: User, progress: Progress, variant:
     [t("progressEmail.stats.xp"), nf.format(progress.xp)],
   ];
   const wins = progress.growth.slice(0, 3).map((g) =>
-    t("progressEmail.active.growthRow", { domain: t(`domains.${g.domain}`), points: g.gained }),
+    t("progressEmail.active.growthRow", { domain: t(`domains.${g.domain}`), points: new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(g.gained) }),
   );
   if (progress.iq) wins.push(t("progressEmail.active.iq", { baseline: progress.iq.baseline, latest: progress.iq.latest }));
   const winsHtml = wins.length

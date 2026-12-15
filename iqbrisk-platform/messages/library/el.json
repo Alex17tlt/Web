@@ -218,6 +218,9 @@
     "recentGain": "+{points} πρόσφατα",
     "celebrate": "Το σκορ σου στο {domain}: {from} → {to}",
     "growing": "Η δεξιότητά σου στο {domain} μεγαλώνει",
-    "moreAboutYou": "Περισσότερα για σένα"
+    "moreAboutYou": "Περισσότερα για σένα",
+    "gainToday": "+{points} σήμερα",
+    "toNextPoint": "{percent}% προς {next}",
+    "gainLine": "Η δεξιότητά σου {domain} +{points}"
   }
 }

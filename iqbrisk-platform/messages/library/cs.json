@@ -218,6 +218,9 @@
     "recentGain": "+{points} nedávno",
     "celebrate": "Tvé skóre {domain}: {from} → {to}",
     "growing": "Tvá dovednost {domain} roste",
-    "moreAboutYou": "Více o tobě"
+    "moreAboutYou": "Více o tobě",
+    "gainToday": "+{points} dnes",
+    "toNextPoint": "{percent}% do {next}",
+    "gainLine": "Tvá dovednost {domain} +{points}"
   }
 }

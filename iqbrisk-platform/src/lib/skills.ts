@@ -22,10 +22,18 @@ export const RECENT_DAYS = 14;
 
 export interface SkillScore {
   baseline: number;
+  /** Whole-number score shown on the circle (never above 99, never below the starting score). */
   current: number;
-  /** Whole points gained in the last 14 days (0 when under one point). */
+  /** Progress toward the next whole point, 0 to 1. */
+  fraction: number;
+  /** Points gained in the last 14 days, one decimal. 0 when under 0.1. */
   recentGain: number;
+  /** Points gained since UTC midnight, one decimal. 0 when under 0.1. */
+  todayGain: number;
 }
+
+const whole = (v: number) => Math.floor(v + 1e-9);
+const tenth = (v: number) => (v >= 0.05 ? Math.max(0.1, Math.round(v * 10) / 10) : 0);
 
 export type SkillScores = Record<Domain, SkillScore>;
 
@@ -55,16 +63,20 @@ export function getSkillScores(userId: string): SkillScores {
   const baseline = baselineScores(userId);
   const events = eventsFor(userId);
   const since = Date.now() - RECENT_DAYS * DAY_MS;
+  const startOfDay = new Date(`${dateKey(new Date())}T00:00:00.000Z`).getTime();
   const out = {} as SkillScores;
   for (const d of DOMAINS) {
     const mine = events.filter((e) => e.domain === d);
     const total = mine.reduce((s, e) => s + e.delta, 0);
     const recent = mine.filter((e) => e.createdAt.getTime() >= since).reduce((s, e) => s + e.delta, 0);
-    const current = Math.min(SKILL_CEILING, Math.round(baseline[d] + total));
+    const today = mine.filter((e) => e.createdAt.getTime() >= startOfDay).reduce((s, e) => s + e.delta, 0);
+    const exact = Math.min(SKILL_CEILING, baseline[d] + total);
     out[d] = {
       baseline: Math.round(baseline[d]),
-      current: Math.max(Math.round(baseline[d]), current),
-      recentGain: Math.round(recent) >= 1 ? Math.round(recent) : 0,
+      current: Math.max(Math.round(baseline[d]), whole(exact)),
+      fraction: exact >= SKILL_CEILING ? 0 : Math.max(0, exact - whole(exact)),
+      recentGain: tenth(recent),
+      todayGain: tenth(today),
     };
   }
   return out;
@@ -84,7 +96,7 @@ export function creditSkill(userId: string, domain: Domain, source: string, qual
   const mine = eventsFor(userId, domain);
   const total = mine.reduce((s, e) => s + e.delta, 0);
   const current = Math.min(SKILL_CEILING, baseline + total);
-  const before = Math.round(current);
+  const before = whole(current);
 
   const startOfDay = new Date(`${dateKey(new Date())}T00:00:00.000Z`);
   const today = mine.filter((e) => e.createdAt >= startOfDay);
@@ -107,6 +119,6 @@ export function creditSkill(userId: string, domain: Domain, source: string, qual
   } else {
     applied = 0;
   }
-  return { domain, applied, before, after: Math.round(Math.min(SKILL_CEILING, current + applied)) };
+  return { domain, applied, before, after: whole(Math.min(SKILL_CEILING, current + applied)) };
 }
 

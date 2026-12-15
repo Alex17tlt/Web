@@ -277,6 +277,9 @@
     "recentGain": "最近 +{points}",
     "celebrate": "{domain}スコア: {from} → {to}",
     "growing": "{domain}スキルが伸びています",
-    "moreAboutYou": "あなたをもっと知る"
+    "moreAboutYou": "あなたをもっと知る",
+    "gainToday": "今日 +{points}",
+    "toNextPoint": "{next}まで {percent}%",
+    "gainLine": "{domain}スキルが +{points}"
   }
 }

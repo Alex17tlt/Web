@@ -218,6 +218,9 @@
     "recentGain": "+{points} recent",
     "celebrate": "Scorul tău la {domain}: {from} → {to}",
     "growing": "Progresezi la {domain}",
-    "moreAboutYou": "Mai multe despre tine"
+    "moreAboutYou": "Mai multe despre tine",
+    "gainToday": "+{points} azi",
+    "toNextPoint": "{percent}% până la {next}",
+    "gainLine": "Abilitatea ta {domain} +{points}"
   }
 }

@@ -218,6 +218,9 @@
     "recentGain": "+{points} nesen",
     "celebrate": "Tavs {domain} rezultāts: {from} → {to}",
     "growing": "Tava {domain} prasme aug",
-    "moreAboutYou": "Vairāk par tevi"
+    "moreAboutYou": "Vairāk par tevi",
+    "gainToday": "+{points} šodien",
+    "gainLine": "Tava {domain} prasme +{points}",
+    "toNextPoint": "{percent}% līdz {next}"
   }
 }

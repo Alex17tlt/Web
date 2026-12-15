@@ -218,6 +218,9 @@
     "celebrate": "Sinu {domain} skoor: {from} → {to}",
     "growing": "Sinu {domain} oskus kasvab",
     "moreAboutYou": "Rohkem sinust",
-    "recentGain": "+{points} hiljuti"
+    "recentGain": "+{points} hiljuti",
+    "gainToday": "+{points} täna",
+    "toNextPoint": "{percent}% kuni {next}",
+    "gainLine": "Sinu {domain} oskus +{points}"
   }
 }

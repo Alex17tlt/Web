@@ -218,6 +218,9 @@
     "recentGain": "+{points} напоследък",
     "celebrate": "Резултатът ти за {domain}: {from} → {to}",
     "growing": "Умението ти за {domain} расте",
-    "moreAboutYou": "Още за теб"
+    "moreAboutYou": "Още за теб",
+    "gainToday": "+{points} днес",
+    "toNextPoint": "{percent}% до {next}",
+    "gainLine": "Умението ти {domain} +{points}"
   }
 }

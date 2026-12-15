@@ -20,9 +20,12 @@ type Props = {
   nowLabel?: string;
   /** Whole points gained recently, with its label, e.g. "+3 in the last 2 weeks". */
   recentGainLabel?: string;
+  /** 0 to 1 progress toward the next whole point, with its label ("40% to 76"). */
+  fraction?: number;
+  fractionLabel?: string;
 };
 
-export function SkillCard({ score, scaleLabel, name, tier, about, feedback, actionName, actionLabel, href, plainLink, primary, baseline, joinedLabel, nowLabel, recentGainLabel }: Props) {
+export function SkillCard({ score, scaleLabel, name, tier, about, feedback, actionName, actionLabel, href, plainLink, primary, baseline, joinedLabel, nowLabel, recentGainLabel, fraction, fractionLabel }: Props) {
   const grown = baseline !== undefined && score > baseline;
   const btn = `btn btn-sm shrink-0 ${primary ? "btn-primary" : "btn-secondary"}`;
   return (
@@ -36,6 +39,14 @@ export function SkillCard({ score, scaleLabel, name, tier, about, feedback, acti
               <span className="mt-1 text-xs font-semibold text-ink">
                 {joinedLabel} {baseline} → {nowLabel} {score}
               </span>
+            )}
+            {fraction !== undefined && fraction > 0 && (
+              <div className="mt-1.5 w-[88px]" title={fractionLabel}>
+                <div className="track h-1.5">
+                  <div className="h-full rounded-full bg-accent transition-[width] duration-700" style={{ width: `${Math.round(fraction * 100)}%` }} />
+                </div>
+                <span className="mt-0.5 block text-center text-[10px] font-semibold text-muted-2">{fractionLabel}</span>
+              </div>
             )}
             {recentGainLabel && (
               <span className="mt-1 rounded-full bg-emerald-500/15 px-2 py-0.5 text-xs font-bold text-emerald-700 dark:text-emerald-400">

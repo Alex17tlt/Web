@@ -218,6 +218,9 @@
     "recentGain": "+{points} nemrég",
     "celebrate": "{domain} pontszámod: {from} → {to}",
     "growing": "{domain} képességed fejlődik",
-    "moreAboutYou": "Többet rólad"
+    "moreAboutYou": "Többet rólad",
+    "gainToday": "+{points} ma",
+    "toNextPoint": "{percent}% a {next} szintig",
+    "gainLine": "A {domain} képességed +{points}"
   }
 }

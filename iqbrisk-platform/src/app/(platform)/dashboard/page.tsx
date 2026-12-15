@@ -54,6 +54,7 @@ export default async function DashboardPage({ searchParams }: Props) {
   const tp = await getTranslations("progress");
   const tk = await getTranslations("skills");
   const skills = getSkillScores(user.id);
+  const oneDecimal = (n: number) => format.number(n, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   const td = await getTranslations("domains");
   const locale = await getLocale();
   const format = await getFormatter();
@@ -202,7 +203,15 @@ export default async function DashboardPage({ searchParams }: Props) {
                 baseline={skills[d].baseline}
                 joinedLabel={tk("joined")}
                 nowLabel={tk("now")}
-                recentGainLabel={skills[d].recentGain > 0 ? tk("recentGain", { points: skills[d].recentGain }) : undefined}
+                recentGainLabel={
+                  skills[d].todayGain > 0
+                    ? tk("gainToday", { points: oneDecimal(skills[d].todayGain) })
+                    : skills[d].recentGain > 0
+                      ? tk("recentGain", { points: oneDecimal(skills[d].recentGain) })
+                      : undefined
+                }
+                fraction={skills[d].fraction}
+                fractionLabel={tk("toNextPoint", { percent: Math.round(skills[d].fraction * 100), next: Math.min(99, skills[d].current + 1) })}
               />
             );
           })}

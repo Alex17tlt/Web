@@ -218,6 +218,9 @@
     "recentGain": "+{points} nylig",
     "celebrate": "Din {domain}-poengsum: {from} → {to}",
     "growing": "Din {domain}-ferdighet vokser",
-    "moreAboutYou": "Mer om deg"
+    "moreAboutYou": "Mer om deg",
+    "gainToday": "+{points} i dag",
+    "toNextPoint": "{percent}% til {next}",
+    "gainLine": "Din {domain}-ferdighet +{points}"
   }
 }

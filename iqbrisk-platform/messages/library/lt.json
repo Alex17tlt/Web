@@ -218,6 +218,9 @@
     "recentGain": "+{points} neseniai",
     "celebrate": "Jūsų {domain} rezultatas: {from} → {to}",
     "growing": "Jūsų {domain} įgūdžiai auga",
-    "moreAboutYou": "Daugiau apie jus"
+    "moreAboutYou": "Daugiau apie jus",
+    "gainToday": "+{points} šiandien",
+    "toNextPoint": "{percent}% iki {next}",
+    "gainLine": "Tavo {domain} įgūdis +{points}"
   }
 }

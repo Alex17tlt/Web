@@ -218,6 +218,9 @@
     "recentGain": "Yakın zamanda +{points}",
     "celebrate": "{domain} puanın: {from} → {to}",
     "growing": "{domain} becerin gelişiyor",
-    "moreAboutYou": "Seninle ilgili daha fazlası"
+    "moreAboutYou": "Seninle ilgili daha fazlası",
+    "gainToday": "Bugün +{points}",
+    "toNextPoint": "{next} için %{percent}",
+    "gainLine": "{domain} becerin +{points}"
   }
 }

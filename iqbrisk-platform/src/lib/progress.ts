@@ -14,7 +14,7 @@ export const RETEST_AFTER_DAYS = 28;
 export interface DomainGrowth {
   domain: Domain;
   sessions: number;
-  /** Points gained since signup (same as the blueprint). Only domains that improved are listed. */
+  /** Points gained since signup, one decimal (same as the blueprint). Only domains that improved are listed. */
   gained: number;
 }
 
@@ -48,8 +48,8 @@ export function getProgress(userId: string, days = 30): Progress {
   const skills = getSkillScores(userId);
   const growth: DomainGrowth[] = [];
   for (const domain of DOMAINS) {
-    const gained = skills[domain].current - skills[domain].baseline;
-    if (gained > 0) {
+    const gained = Math.round((skills[domain].current - skills[domain].baseline + skills[domain].fraction) * 10) / 10;
+    if (gained >= 0.1) {
       growth.push({ domain, sessions: games.filter((g) => getGame(g.game)?.domain === domain).length, gained });
     }
   }

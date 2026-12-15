@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useTranslations } from "next-intl";
+import { useFormatter, useTranslations } from "next-intl";
 import type { SaveGameResponse } from "@/app/(platform)/games/actions";
 import { formatScore, getGame } from "@/lib/games";
 
@@ -24,6 +24,7 @@ export function GameCelebrationModal({ slug, score, locale, response, onPlayAgai
   const t = useTranslations("games");
   const td = useTranslations("daily");
   const ts = useTranslations("skills");
+  const fmt = useFormatter();
   const tdom = useTranslations("domains");
   const isBest = response?.isBest ?? false;
   const tier = response?.tier;
@@ -69,7 +70,9 @@ export function GameCelebrationModal({ slug, score, locale, response, onPlayAgai
         <p className="mt-3 text-sm font-bold text-accent">
           {response.skill.after > response.skill.before
             ? ts("celebrate", { domain: tdom(response.skill.domain), from: response.skill.before, to: response.skill.after })
-            : ts("growing", { domain: tdom(response.skill.domain) })}
+            : response.skill.applied >= 0.05
+              ? ts("gainLine", { domain: tdom(response.skill.domain), points: fmt.number(response.skill.applied, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) })
+              : ts("growing", { domain: tdom(response.skill.domain) })}
         </p>
       )}
 

@@ -277,6 +277,9 @@
     "recentGain": "+{points} recientemente",
     "celebrate": "Tu puntuación de {domain}: {from} → {to}",
     "growing": "Tu habilidad en {domain} está creciendo",
-    "moreAboutYou": "Más sobre ti"
+    "moreAboutYou": "Más sobre ti",
+    "gainToday": "+{points} hoy",
+    "toNextPoint": "{percent}% hasta {next}",
+    "gainLine": "Tu habilidad de {domain} +{points}"
   }
 }

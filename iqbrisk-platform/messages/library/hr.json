@@ -218,6 +218,9 @@
     "recentGain": "+{points} nedavno",
     "celebrate": "Tvoj rezultat za {domain}: {from} → {to}",
     "growing": "Tvoja vještina {domain} raste",
-    "moreAboutYou": "Više o tebi"
+    "moreAboutYou": "Više o tebi",
+    "gainToday": "+{points} danas",
+    "toNextPoint": "{percent}% do {next}",
+    "gainLine": "Tvoja vještina {domain} +{points}"
   }
 }

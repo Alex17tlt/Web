@@ -32,7 +32,7 @@ export async function ProgressSection({ progress }: { progress: Progress }) {
               <li key={g.domain}>
                 <div className="flex items-baseline justify-between gap-3 text-sm">
                   <span className="font-semibold">{td(g.domain)}</span>
-                  <span className="font-bold text-accent">{t("growthRow", { points: g.gained })}</span>
+                  <span className="font-bold text-accent">{t("growthRow", { points: format.number(g.gained, { maximumFractionDigits: 1 }) })}</span>
                 </div>
                 <div className="track mt-1.5 h-2">
                   <div className="fill h-full rounded-full" style={{ width: `${Math.min(100, 20 + g.gained)}%` }} />

@@ -218,6 +218,9 @@
     "recentGain": "+{points} viime aikoina",
     "celebrate": "{domain}-pisteesi: {from} → {to}",
     "growing": "{domain}-taitosi kehittyy",
-    "moreAboutYou": "Lisää sinusta"
+    "moreAboutYou": "Lisää sinusta",
+    "gainToday": "+{points} tänään",
+    "toNextPoint": "{percent} % kohti {next}",
+    "gainLine": "{domain}-taitosi +{points}"
   }
 }
