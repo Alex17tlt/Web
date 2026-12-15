@@ -12,11 +12,16 @@ export function ScoreRing({
   fill,
   size = 168,
   animate = true,
+  marker,
+  markerLabel,
 }: {
   value: number;
   fill: number;
   size?: number;
   animate?: boolean;
+  /** 0–100 position of a small tick on the ring, e.g. where the member started. */
+  marker?: number;
+  markerLabel?: string;
 }) {
   const format = useFormatter();
   const [currentValue, setCurrentValue] = useState(animate ? 0 : value);
@@ -68,6 +73,16 @@ export function ScoreRing({
   return (
     <div className="score-ring relative select-none" style={style}>
       <strong style={{ fontSize: Math.round(size * 0.3) }}>{format.number(currentValue)}</strong>
+      {marker !== undefined && (
+        <span
+          className="pointer-events-none absolute inset-0"
+          style={{ transform: `rotate(${Math.max(0, Math.min(100, marker)) * 3.6}deg)` }}
+          title={markerLabel}
+          aria-hidden="true"
+        >
+          <i className="absolute left-1/2 top-0 h-[13%] w-[4px] -translate-x-1/2 rounded-full bg-ink shadow-[0_0_0_2px_var(--iq-surface)]" />
+        </span>
+      )}
     </div>
   );
 }

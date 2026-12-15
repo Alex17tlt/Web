@@ -12,6 +12,7 @@ import {
   type DailyStreakInfo,
   type DailyWorkoutProgress,
 } from "@/lib/game-results";
+import { creditSkill, gameQuality } from "@/lib/skills";
 import { evaluateTier, GAME_SLUGS, getGame, type TierResult } from "@/lib/games";
 
 const Input = z.object({
@@ -22,6 +23,7 @@ const Input = z.object({
 });
 
 export interface SaveGameResponse {
+  skill: { domain: string; applied: number; before: number; after: number };
   best: number;
   isBest: boolean;
   tier: TierResult;
@@ -57,11 +59,13 @@ export async function saveGameResult(raw: unknown): Promise<SaveGameResponse | {
     })
     .run();
 
+  const skill = creditSkill(user.id, game.domain, `game:${slug}`, gameQuality(tier.tier), "game");
   const streak = getUserDailyStreak(user.id);
   const dailyWorkout = getDailyWorkoutProgress(user.id);
 
   revalidatePath("/games", "layout"); // refreshes bests + recent results
   return {
+    skill,
     best: isBest || !previous ? score : previous.score,
     isBest,
     tier,

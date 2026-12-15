@@ -252,5 +252,13 @@
       "xp": "獲得XP"
     },
     "footer": "これらのメールはアカウント設定でオフにできます。"
+  },
+  "skills": {
+    "joined": "登録日",
+    "now": "現在",
+    "recentGain": "最近 +{points}",
+    "celebrate": "{domain}スコア: {from} → {to}",
+    "growing": "{domain}スキルが伸びています",
+    "moreAboutYou": "あなたをもっと知る"
   }
 }

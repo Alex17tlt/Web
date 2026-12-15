@@ -34,7 +34,7 @@ export function activitySince(userId: string, since?: Date) {
 }
 
 /** Records a finished test or completed lesson. Same ref within a minute counts once. */
-export function recordActivity(userId: string, kind: "test" | "lesson", ref: string, score: number | null) {
+export function recordActivity(userId: string, kind: "test" | "lesson", ref: string, score: number | null, pct: number | null = null) {
   const recent = db
     .select({ id: activityLog.id, at: activityLog.createdAt })
     .from(activityLog)
@@ -43,7 +43,7 @@ export function recordActivity(userId: string, kind: "test" | "lesson", ref: str
     .limit(1)
     .get();
   if (recent && Date.now() - recent.at.getTime() < 60_000) return false;
-  db.insert(activityLog).values({ id: crypto.randomUUID(), userId, kind, ref, score }).run();
+  db.insert(activityLog).values({ id: crypto.randomUUID(), userId, kind, ref, score, pct }).run();
   return true;
 }
 

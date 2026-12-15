@@ -171,27 +171,35 @@
   },
   "progressEmail": {
     "subject": {
-      "active": "Your month on IQBrisk: {days, plural, one {# active day} other {# active days}}",
-      "back": "Your brain games are waiting, {name}"
+      "active": "IQBrisk'te bu ay: {days, plural, one {# aktif gün} other {# aktif gün}}",
+      "back": "Beyin oyunların seni bekliyor, {name}"
     },
     "active": {
-      "intro": "Here is what you built over the last 30 days.",
-      "growthTitle": "Where you're improving",
-      "growthRow": "{domain}: +{points} points",
-      "iq": "Your IQ moved from {baseline} to {latest}.",
-      "keepGoing": "Small daily steps add up. Keep it going!",
-      "cta": "Open my dashboard"
+      "intro": "Son 30 günde neler başardığına bir bak.",
+      "growthTitle": "Geliştiğin alanlar",
+      "growthRow": "{domain}: +{points} puan",
+      "iq": "IQ puanın {baseline} seviyesinden {latest} seviyesine ilerledi.",
+      "keepGoing": "Küçük günlük adımlar birikerek büyür. Böyle devam et!",
+      "cta": "Panelimi aç"
     },
     "back": {
-      "intro": "No rush. Your courses, tests and games are ready whenever you are.",
-      "body": "One short game today is enough to start a fresh streak.",
-      "cta": "Play a quick game"
+      "intro": "Acele yok. Kursların, testlerin ve oyunların sen hazır olduğun an seni bekliyor.",
+      "body": "Bugün kısa bir oyun bile yeni bir seri başlatmak için yeter.",
+      "cta": "Hızlı bir oyun oyna"
     },
     "stats": {
       "days": "Active days",
       "sessions": "Sessions",
       "xp": "XP earned"
     },
-    "footer": "You can turn off these emails in your account settings."
+    "footer": "Bu e-postaları hesap ayarlarından kapatabilirsin."
+  },
+  "skills": {
+    "joined": "Katıldı",
+    "now": "Şimdi",
+    "recentGain": "Yakın zamanda +{points}",
+    "celebrate": "{domain} puanın: {from} → {to}",
+    "growing": "{domain} becerin gelişiyor",
+    "moreAboutYou": "Seninle ilgili daha fazlası"
   }
 }

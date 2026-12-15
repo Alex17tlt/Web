@@ -252,5 +252,13 @@
       "xp": "XP guadagnati"
     },
     "footer": "Puoi disattivare queste email nelle impostazioni del tuo account."
+  },
+  "skills": {
+    "joined": "Iscritto",
+    "now": "Ora",
+    "recentGain": "+{points} di recente",
+    "celebrate": "Il tuo punteggio {domain}: {from} → {to}",
+    "growing": "La tua abilità {domain} sta crescendo",
+    "moreAboutYou": "Scopri di più su di te"
   }
 }

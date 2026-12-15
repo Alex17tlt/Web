@@ -252,5 +252,13 @@
       "xp": "XP verdient"
     },
     "footer": "Diese E-Mails kannst du in deinen Kontoeinstellungen deaktivieren."
+  },
+  "skills": {
+    "joined": "Beigetreten",
+    "now": "Aktuell",
+    "recentGain": "+{points} kürzlich",
+    "celebrate": "Dein {domain}-Score: {from} → {to}",
+    "growing": "Dein {domain}-Skill wächst",
+    "moreAboutYou": "Mehr über dich"
   }
 }

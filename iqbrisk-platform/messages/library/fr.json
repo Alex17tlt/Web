@@ -252,5 +252,13 @@
       "xp": "XP gagnés"
     },
     "footer": "Tu peux désactiver ces e-mails dans les paramètres de ton compte."
+  },
+  "skills": {
+    "joined": "Membre depuis",
+    "now": "Maintenant",
+    "recentGain": "+{points} récemment",
+    "celebrate": "Ton score en {domain} : {from} → {to}",
+    "growing": "Ta compétence en {domain} progresse",
+    "moreAboutYou": "En savoir plus sur toi"
   }
 }

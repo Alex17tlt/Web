@@ -6,6 +6,7 @@ import {
   getUserBrainStats,
   getUserDailyStreak,
 } from "@/lib/game-results";
+import { DOMAINS } from "@/lib/types";
 import { DailySessionCard } from "@/components/DailySessionCard";
 import { getDailySession } from "@/lib/daily-session";
 import { evaluateTier, formatScore, GAMES } from "@/lib/games";
@@ -115,8 +116,14 @@ export default async function GamesPage() {
       </div>
 
       {/* 5-Game Grid */}
+      {DOMAINS.map((domain) => {
+        const domainGames = GAMES.filter((g) => g.domain === domain);
+        if (!domainGames.length) return null;
+        return (
+      <section key={domain} className="space-y-4">
+        <h2 className="text-xl font-extrabold">{td(domain)}</h2>
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {GAMES.map((g) => {
+        {domainGames.map((g) => {
           const best = bestResult(user.id, g.slug, g.defaultLevel);
           const tier = best ? evaluateTier(g.slug, g.defaultLevel, best.score) : null;
           const domainClass = DOMAIN_STYLES[g.domain] ?? DOMAIN_STYLES.attention;
@@ -174,6 +181,9 @@ export default async function GamesPage() {
           );
         })}
       </div>
+      </section>
+        );
+      })}
     </div>
   );
 }

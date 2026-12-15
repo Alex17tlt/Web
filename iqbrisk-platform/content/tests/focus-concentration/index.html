@@ -330,7 +330,6 @@ RUN.stream = async i => {
 
 /* ---------- result ---------- */
 function result(){
-  try{fetch('/api/activity',{method:'POST',credentials:'same-origin',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:'test',ref:location.pathname.split('/')[2],score:null})}).catch(function(){})}catch(e){}
   const g = S.gonogo, c = S.clock, f = S.flanker, s = S.search, st = S.stream;
   const control = clamp(1 - (g.com / g.nogoN) * .8 - (g.omi / g.goN) * .4, 0, 1);
   const vigil = clamp((c.hits / c.n) - c.fa * .04, 0, 1) * .65 + st.v * .35;
@@ -338,6 +337,7 @@ function result(){
   const speed = clamp((s.ok / s.n) * .55 + (s.t ? 1 - clamp((s.t - 1200) / 4300, 0, 1) : 0) * .25 + (g.rt ? 1 - clamp((g.rt - 300) / 300, 0, 1) : 0) * .2, 0, 1);
   const dom = {control, vigilance:vigil, distraction:distr, speed};
   const idx = Math.round(avg(Object.values(dom)) * 100);
+  try{fetch('/api/activity',{method:'POST',credentials:'same-origin',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:'test',ref:location.pathname.split('/')[2],score:null,pct:idx})}).catch(function(){})}catch(e){}
   const keys = Object.keys(dom), best = keys.slice().sort((a, b) => dom[b] - dom[a])[0], weak = keys.slice().sort((a, b) => dom[a] - dom[b])[0];
   const lvl = U.levels.find(l => idx >= l[0]), type = idx >= 85 ? U.types.master : idx < 35 ? U.types.low : U.types[best];
   const drop = c.first - c.second, curve = drop > .2 ? U.curveDrop : drop < -.2 ? U.curveRise : U.curveFlat;

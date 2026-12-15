@@ -193,5 +193,13 @@
       "xp": "Osvojeni XP"
     },
     "footer": "Ove e-poruke možeš isključiti u postavkama računa."
+  },
+  "skills": {
+    "joined": "S nama od",
+    "now": "Sada",
+    "recentGain": "+{points} nedavno",
+    "celebrate": "Tvoj rezultat za {domain}: {from} → {to}",
+    "growing": "Tvoja vještina {domain} raste",
+    "moreAboutYou": "Više o tebi"
   }
 }

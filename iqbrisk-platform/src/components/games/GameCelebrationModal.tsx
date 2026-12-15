@@ -23,6 +23,8 @@ const TIER_ICONS: Record<string, string> = {
 export function GameCelebrationModal({ slug, score, locale, response, onPlayAgain }: Props) {
   const t = useTranslations("games");
   const td = useTranslations("daily");
+  const ts = useTranslations("skills");
+  const tdom = useTranslations("domains");
   const isBest = response?.isBest ?? false;
   const tier = response?.tier;
   const streak = response?.streak;
@@ -61,6 +63,14 @@ export function GameCelebrationModal({ slug, score, locale, response, onPlayAgai
             </>
           )}
         </div>
+      )}
+
+      {response?.skill && (
+        <p className="mt-3 text-sm font-bold text-accent">
+          {response.skill.after > response.skill.before
+            ? ts("celebrate", { domain: tdom(response.skill.domain), from: response.skill.before, to: response.skill.after })
+            : ts("growing", { domain: tdom(response.skill.domain) })}
+        </p>
       )}
 
       {/* Rewards Grid */}

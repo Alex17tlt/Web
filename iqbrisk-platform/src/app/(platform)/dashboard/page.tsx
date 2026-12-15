@@ -17,6 +17,7 @@ import { config } from "@/lib/config";
 import { getDailySession } from "@/lib/daily-session";
 import { getUserDailyStreak } from "@/lib/game-results";
 import { getProgress } from "@/lib/progress";
+import { getSkillScores } from "@/lib/skills";
 import { majorAmount } from "@/lib/format";
 import { recordFunnelStep } from "@/lib/funnel";
 import { getFunnelSessionForUser, getLatestAttempt, getPaidCheckout, getReportPurchase, getUserCountry } from "@/lib/queries";
@@ -51,6 +52,8 @@ export default async function DashboardPage({ searchParams }: Props) {
   const tg = await getTranslations("games");
   const tt = await getTranslations("tests");
   const tp = await getTranslations("progress");
+  const tk = await getTranslations("skills");
+  const skills = getSkillScores(user.id);
   const td = await getTranslations("domains");
   const locale = await getLocale();
   const format = await getFormatter();
@@ -177,7 +180,7 @@ export default async function DashboardPage({ searchParams }: Props) {
       <DashboardSection title={tr("blueprintTitle")} blurb={tr("blueprintBlurb")}>
         <div className="grid gap-4 lg:grid-cols-2 lg:[&>article]:grid lg:[&>article]:min-w-0 lg:[&>article]:grid-rows-[1fr_auto]">
           {DOMAINS.map((d) => {
-            const score = attempt.domainScores[d];
+            const score = skills[d].current;
             const tier = skillTier(score);
             const action = SKILL_ACTIONS[d];
             const test = action.kind === "test" ? getTest(action.slug) : undefined;
@@ -196,6 +199,10 @@ export default async function DashboardPage({ searchParams }: Props) {
                 href={isTest ? `/tests/${action.slug}/index.html` : `/games/${action.slug}`}
                 plainLink={isTest}
                 primary={tier === "building" || tier === "solid"}
+                baseline={skills[d].baseline}
+                joinedLabel={tk("joined")}
+                nowLabel={tk("now")}
+                recentGainLabel={skills[d].recentGain > 0 ? tk("recentGain", { points: skills[d].recentGain }) : undefined}
               />
             );
           })}

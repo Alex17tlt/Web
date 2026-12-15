@@ -193,5 +193,13 @@
       "xp": "XP câștigat"
     },
     "footer": "Poți dezactiva aceste e-mailuri din setările contului."
+  },
+  "skills": {
+    "joined": "Membru din",
+    "now": "Acum",
+    "recentGain": "+{points} recent",
+    "celebrate": "Scorul tău la {domain}: {from} → {to}",
+    "growing": "Progresezi la {domain}",
+    "moreAboutYou": "Mai multe despre tine"
   }
 }

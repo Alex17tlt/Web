@@ -252,5 +252,13 @@
       "xp": "XP earned"
     },
     "footer": "You can turn off these emails in your account settings."
+  },
+  "skills": {
+    "joined": "Joined",
+    "now": "Now",
+    "recentGain": "+{points} recently",
+    "celebrate": "Your {domain} score: {from} → {to}",
+    "growing": "Your {domain} skill is growing",
+    "moreAboutYou": "More about you"
   }
 }

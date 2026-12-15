@@ -495,6 +495,7 @@ const LIBRARY_PREFIXES = [
   "daily.",
   "progress.",
   "progressEmail.",
+  "skills.",
 ];
 
 function missingLibraryEntries(src, dest) {

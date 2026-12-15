@@ -1,4 +1,4 @@
-import { index, integer, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
+import { index, integer, real, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
 import type { Answer, DomainScores } from "../lib/types";
 
 const createdAt = () =>
@@ -209,9 +209,24 @@ export const activityLog = sqliteTable(
     kind: text("kind", { enum: ["test", "lesson"] }).notNull(),
     ref: text("ref").notNull(), // test slug, or "<course slug>:<lesson index>"
     score: integer("score"), // IQ for IQ-type tests; null otherwise
+    pct: integer("pct"), // 0-100 result of the test, when it maps to a skill
     createdAt: createdAt(),
   },
   (t) => [index("activity_log_user_idx").on(t.userId, t.createdAt)],
+);
+
+/** Small, capped skill gains earned by playing games and finishing tests. Never negative. */
+export const skillEvents = sqliteTable(
+  "skill_events",
+  {
+    id: text("id").primaryKey(),
+    userId: text("user_id").notNull().references(() => users.id),
+    domain: text("domain").notNull(),
+    delta: real("delta").notNull(),
+    source: text("source").notNull(), // "game:<slug>" or "test:<slug>"
+    createdAt: createdAt(),
+  },
+  (t) => [index("skill_events_user_idx").on(t.userId, t.domain, t.createdAt)],
 );
 
 export type ActivityLog = typeof activityLog.$inferSelect;

@@ -193,5 +193,13 @@
       "xp": "Tjänade XP"
     },
     "footer": "Du kan stänga av dessa e-postmeddelanden i dina kontoinställningar."
+  },
+  "skills": {
+    "joined": "Gick med",
+    "now": "Nu",
+    "recentGain": "+{points} nyligen",
+    "celebrate": "Din poäng för {domain}: {from} → {to}",
+    "growing": "Din färdighet inom {domain} växer",
+    "moreAboutYou": "Mer om dig"
   }
 }

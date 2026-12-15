@@ -79,7 +79,20 @@ function ensureActivityStorage(sqlite: Database.Database) {
       created_at integer NOT NULL
     );
     CREATE INDEX IF NOT EXISTS activity_log_user_idx ON activity_log(user_id, created_at);
+    CREATE TABLE IF NOT EXISTS skill_events (
+      id text PRIMARY KEY NOT NULL,
+      user_id text NOT NULL REFERENCES users(id),
+      domain text NOT NULL,
+      delta real NOT NULL,
+      source text NOT NULL,
+      created_at integer NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS skill_events_user_idx ON skill_events(user_id, domain, created_at);
   `);
+  const activityCols = sqlite.prepare("PRAGMA table_info(activity_log)").all() as { name: string }[];
+  if (!activityCols.some((col) => col.name === "pct")) {
+    sqlite.exec("ALTER TABLE activity_log ADD COLUMN pct integer");
+  }
 }
 
 function open() {

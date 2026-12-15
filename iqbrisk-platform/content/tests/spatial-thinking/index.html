@@ -134,9 +134,9 @@ function question(){
   window.scrollTo(0, 0);
 }
 function result(timeout){
-  try{fetch('/api/activity',{method:'POST',credentials:'same-origin',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:'test',ref:location.pathname.split('/')[2],score:null})}).catch(function(){})}catch(e){}
   const W = Q.reduce((m, q) => m + q.w, 0), got = Q.reduce((m, q, k) => m + (st.ans[k] === q.a ? q.w : 0), 0), right = Q.filter((q, k) => st.ans[k] === q.a).length;
   const score = Math.round(got / W * 100), lvl = U.levels.find(l => score >= l[0]);
+  try{fetch('/api/activity',{method:'POST',credentials:'same-origin',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:'test',ref:location.pathname.split('/')[2],score:null,pct:score})}).catch(function(){})}catch(e){}
   const secs = Math.round((Date.now() - st.t0) / 1000);
   const doms = Object.keys(U.domains).map(d => { const qs = Q.filter(q => q.d === d), ok = qs.filter(q => st.ans[Q.indexOf(q)] === q.a).length; return {d, ok, n:qs.length}; });
   const best = doms.slice().sort((a, b) => b.ok / b.n - a.ok / a.n)[0], weak = doms.slice().sort((a, b) => a.ok / a.n - b.ok / b.n)[0];

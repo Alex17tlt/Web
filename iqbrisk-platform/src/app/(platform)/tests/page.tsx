@@ -1,6 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { requireMember } from "@/lib/auth/session";
-import { TESTS } from "@/lib/tests";
+import { TESTS, testDomain } from "@/lib/tests";
+import { DOMAINS } from "@/lib/types";
 
 const ICONS: Record<(typeof TESTS)[number]["slug"], React.ReactNode> = {
   "quick-iq": (
@@ -82,6 +83,12 @@ export default async function TestsPage() {
   await requireMember();
   const t = await getTranslations("tests");
   const tn = await getTranslations("nav");
+  const td = await getTranslations("domains");
+  const tk = await getTranslations("skills");
+  const groups = [
+    ...DOMAINS.map((d) => ({ key: d as string, title: td(d), tests: TESTS.filter((x) => testDomain(x.slug) === d) })),
+    { key: "other", title: tk("moreAboutYou"), tests: TESTS.filter((x) => !testDomain(x.slug)) },
+  ].filter((g) => g.tests.length);
 
   return (
     <div className="space-y-8">
@@ -91,8 +98,11 @@ export default async function TestsPage() {
         <p className="mt-2 text-muted">{t("subtitle")}</p>
       </div>
 
-      <div className="grid gap-4 sm:gap-6 md:grid-cols-2">
-        {TESTS.map((test) => (
+      {groups.map((group) => (
+        <section key={group.key} className="space-y-4">
+          <h2 className="text-xl font-extrabold">{group.title}</h2>
+          <div className="grid gap-4 sm:gap-6 md:grid-cols-2">
+            {group.tests.map((test) => (
           // Full HTML document. A client-side link would request an app payload instead of the test.
           <a
             key={test.slug}
@@ -104,13 +114,15 @@ export default async function TestsPage() {
                 {ICONS[test.slug]}
               </svg>
             </span>
-            <h2 className="mt-4 text-xl font-extrabold">{t(`${test.msg}.name`)}</h2>
+            <h3 className="mt-4 text-xl font-extrabold">{t(`${test.msg}.name`)}</h3>
             <p className="mt-2 flex-1 text-muted">{t(`${test.msg}.description`)}</p>
             <p className="mt-4 text-sm font-semibold">{t("meta", { questions: test.questions, minutes: test.minutes })}</p>
             <span className="btn btn-primary btn-block mt-5 sm:w-auto sm:self-start">{t("open")}</span>
           </a>
-        ))}
-      </div>
+            ))}
+          </div>
+        </section>
+      ))}
     </div>
   );
 }
