@@ -174,7 +174,6 @@
     "statSessions": "Seansai",
     "statXp": "Uždirbta XP",
     "growthTitle": "Kur tobulėji",
-    "growthRow": "+{points} taškų nuo pat pradžių",
     "sessionsN": "{count, plural, one {# seansas} few {# seansai} many {# seansų} other {# seansų}}",
     "iqTitle": "Tavo IQ tendencija",
     "iqBody": "Nuo {baseline} iki {latest}. Taip ir toliau!",
@@ -185,7 +184,8 @@
     "emailTitle": "Mėnesio pažangos el. laiškas",
     "emailBody": "Kartą per mėnesį atsiunčiame trumpą tavo pasiekimų santrauką.",
     "emailLabel": "Siųsti man mėnesio pažangos el. laišką",
-    "emailSave": "Išsaugoti"
+    "emailSave": "Išsaugoti",
+    "growthRow": "+{points} taškų"
   },
   "progressEmail": {
     "subject": {

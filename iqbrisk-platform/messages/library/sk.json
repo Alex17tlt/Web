@@ -174,7 +174,6 @@
     "statSessions": "Tréningy",
     "statXp": "Získané XP",
     "growthTitle": "V čom sa zlepšuješ",
-    "growthRow": "+{points} bodov od začiatku",
     "sessionsN": "{count, plural, one {# tréning} few {# tréningy} many {# tréningu} other {# tréningov}}",
     "iqTitle": "Vývoj tvojho IQ",
     "iqBody": "Z {baseline} na {latest}. Len tak ďalej!",
@@ -185,7 +184,8 @@
     "emailTitle": "Mesačný e-mail s pokrokom",
     "emailBody": "Raz mesačne ti pošleme krátky súhrn tvojich úspechov.",
     "emailLabel": "Posielať mi mesačný e-mail s pokrokom",
-    "emailSave": "Uložiť"
+    "emailSave": "Uložiť",
+    "growthRow": "+{points} bodov"
   },
   "progressEmail": {
     "subject": {

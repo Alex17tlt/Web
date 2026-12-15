@@ -174,7 +174,6 @@
     "statSessions": "Συνεδρίες",
     "statXp": "Κερδισμένα XP",
     "growthTitle": "Πού βελτιώνεσαι",
-    "growthRow": "+{points} πόντοι από τότε που ξεκίνησες",
     "sessionsN": "{count, plural, one {# συνεδρία} other {# συνεδρίες}}",
     "iqTitle": "Η πορεία του IQ σου",
     "iqBody": "Από {baseline} σε {latest}. Συνέχισε έτσι!",
@@ -185,7 +184,8 @@
     "emailTitle": "Μηνιαίο email προόδου",
     "emailBody": "Μία φορά τον μήνα στέλνουμε μια σύντομη σύνοψη με τις επιτυχίες σου.",
     "emailLabel": "Στείλε μου το μηνιαίο email προόδου",
-    "emailSave": "Αποθήκευση"
+    "emailSave": "Αποθήκευση",
+    "growthRow": "+{points} πόντοι"
   },
   "progressEmail": {
     "subject": {

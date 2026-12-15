@@ -233,7 +233,6 @@
     "statSessions": "Séances",
     "statXp": "XP gagnés",
     "growthTitle": "Là où tu progresses",
-    "growthRow": "+{points} points depuis le début",
     "sessionsN": "{count, plural, one {# séance} other {# séances}}",
     "iqTitle": "Ton évolution de QI",
     "iqBody": "De {baseline} à {latest}. Continue comme ça !",
@@ -244,7 +243,8 @@
     "emailTitle": "E-mail mensuel de progression",
     "emailBody": "Chaque mois, on t'envoie un petit récap de tes réussites.",
     "emailLabel": "Envoie-moi l'e-mail mensuel de progression",
-    "emailSave": "Enregistrer"
+    "emailSave": "Enregistrer",
+    "growthRow": "+{points} points"
   },
   "progressEmail": {
     "subject": {

@@ -174,7 +174,6 @@
     "statSessions": "Økter",
     "statXp": "Opptjent XP",
     "growthTitle": "Der du blir bedre",
-    "growthRow": "+{points} poeng siden du startet",
     "sessionsN": "{count, plural, one {# økt} other {# økter}}",
     "iqTitle": "IQ-utviklingen din",
     "iqBody": "Fra {baseline} til {latest}. Fortsett sånn!",
@@ -185,7 +184,8 @@
     "emailTitle": "Månedlig fremgangs-e-post",
     "emailBody": "Én gang i måneden sender vi en kort oppsummering av fremgangen din.",
     "emailLabel": "Send meg den månedlige fremgangs-e-posten",
-    "emailSave": "Lagre"
+    "emailSave": "Lagre",
+    "growthRow": "+{points} poeng"
   },
   "progressEmail": {
     "subject": {

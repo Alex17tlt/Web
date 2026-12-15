@@ -174,7 +174,6 @@
     "statSessions": "Sesiuni",
     "statXp": "XP câștigat",
     "growthTitle": "Unde faci progrese",
-    "growthRow": "+{points} puncte de când ai început",
     "sessionsN": "{count, plural, one {# sesiune} few {# sesiuni} other {# de sesiuni}}",
     "iqTitle": "Evoluția IQ-ului tău",
     "iqBody": "De la {baseline} la {latest}. Continuă așa!",
@@ -185,7 +184,8 @@
     "emailTitle": "E-mailul lunar de progres",
     "emailBody": "O dată pe lună îți trimitem un scurt rezumat al reușitelor tale.",
     "emailLabel": "Trimite-mi e-mailul lunar de progres",
-    "emailSave": "Salvează"
+    "emailSave": "Salvează",
+    "growthRow": "+{points} puncte"
   },
   "progressEmail": {
     "subject": {

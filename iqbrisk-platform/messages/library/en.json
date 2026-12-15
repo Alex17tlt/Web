@@ -233,7 +233,7 @@
     "statSessions": "Sessions",
     "statXp": "XP earned",
     "growthTitle": "Where you're improving",
-    "growthRow": "+{points} points since you started",
+    "growthRow": "+{points} points",
     "sessionsN": "{count, plural, one {# session} other {# sessions}}",
     "iqTitle": "Your IQ trend",
     "iqBody": "From {baseline} to {latest}. Keep it up!",

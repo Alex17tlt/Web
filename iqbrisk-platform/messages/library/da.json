@@ -174,7 +174,6 @@
     "statSessions": "Sessioner",
     "statXp": "Optjent XP",
     "growthTitle": "Her bliver du bedre",
-    "growthRow": "+{points} point siden du startede",
     "sessionsN": "{count, plural, one {# session} other {# sessioner}}",
     "iqTitle": "Din IQ-udvikling",
     "iqBody": "Fra {baseline} til {latest}. Fortsæt sådan!",
@@ -185,7 +184,8 @@
     "emailTitle": "Månedlig fremgangsmail",
     "emailBody": "En gang om måneden sender vi en kort opsummering af dine resultater.",
     "emailLabel": "Send mig den månedlige fremgangsmail",
-    "emailSave": "Gem"
+    "emailSave": "Gem",
+    "growthRow": "+{points} point"
   },
   "progressEmail": {
     "subject": {

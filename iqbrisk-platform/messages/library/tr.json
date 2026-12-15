@@ -174,7 +174,6 @@
     "statSessions": "Seanslar",
     "statXp": "Kazanılan XP",
     "growthTitle": "Geliştiğin alanlar",
-    "growthRow": "Başlangıçtan beri +{points} puan",
     "sessionsN": "{count, plural, one {# seans} other {# seans}}",
     "iqTitle": "IQ trendin",
     "iqBody": "{baseline} puanından {latest} puanına. Böyle devam!",
@@ -185,7 +184,8 @@
     "emailTitle": "Aylık gelişim e-postası",
     "emailBody": "Ayda bir, başarılarını özetleyen kısa bir e-posta gönderiyoruz.",
     "emailLabel": "Aylık gelişim e-postasını bana gönder",
-    "emailSave": "Kaydet"
+    "emailSave": "Kaydet",
+    "growthRow": "+{points} puan"
   },
   "progressEmail": {
     "subject": {

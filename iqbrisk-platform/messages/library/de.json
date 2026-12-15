@@ -233,7 +233,6 @@
     "statSessions": "Sitzungen",
     "statXp": "XP verdient",
     "growthTitle": "Wo du dich verbesserst",
-    "growthRow": "+{points} Punkte seit deinem Start",
     "sessionsN": "{count, plural, one {# Sitzung} other {# Sitzungen}}",
     "iqTitle": "Dein IQ-Verlauf",
     "iqBody": "Von {baseline} bis {latest}. Mach weiter so!",
@@ -244,7 +243,8 @@
     "emailTitle": "Monatliche Fortschritts-E-Mail",
     "emailBody": "Einmal im Monat schicken wir dir eine kurze Zusammenfassung deiner Erfolge.",
     "emailLabel": "Schick mir die monatliche Fortschritts-E-Mail",
-    "emailSave": "Speichern"
+    "emailSave": "Speichern",
+    "growthRow": "+{points} Punkte"
   },
   "progressEmail": {
     "subject": {

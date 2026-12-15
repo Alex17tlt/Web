@@ -174,7 +174,6 @@
     "statSessions": "Sessiot",
     "statXp": "Ansaittu XP",
     "growthTitle": "Missä edistyt",
-    "growthRow": "+{points} pistettä aloituksesta lähtien",
     "sessionsN": "{count, plural, one {# sessio} other {# sessiota}}",
     "iqTitle": "IQ-kehityksesi",
     "iqBody": "Aluksi {baseline}, nyt {latest}. Jatka samaan malliin!",
@@ -185,7 +184,8 @@
     "emailTitle": "Kuukausittainen edistymisviesti",
     "emailBody": "Kerran kuussa lähetämme sinulle lyhyen yhteenvedon onnistumisistasi.",
     "emailLabel": "Lähetä minulle kuukausittainen edistymisviesti",
-    "emailSave": "Tallenna"
+    "emailSave": "Tallenna",
+    "growthRow": "+{points} pistettä"
   },
   "progressEmail": {
     "subject": {

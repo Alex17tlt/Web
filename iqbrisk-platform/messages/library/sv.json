@@ -174,7 +174,6 @@
     "statSessions": "Pass",
     "statXp": "Tjänade XP",
     "growthTitle": "Där du växer",
-    "growthRow": "+{points} poäng sedan du började",
     "sessionsN": "{count, plural, one {# pass} other {# pass}}",
     "iqTitle": "Din IQ-trend",
     "iqBody": "Från {baseline} till {latest}. Fortsätt så!",
@@ -185,7 +184,8 @@
     "emailTitle": "Månadsmejl om dina framsteg",
     "emailBody": "En gång i månaden skickar vi en kort sammanfattning av dina framgångar.",
     "emailLabel": "Skicka mig månadsmejlet om framsteg",
-    "emailSave": "Spara"
+    "emailSave": "Spara",
+    "growthRow": "+{points} poäng"
   },
   "progressEmail": {
     "subject": {

@@ -174,7 +174,6 @@
     "statSessions": "Сесии",
     "statXp": "Спечелени XP",
     "growthTitle": "Където се развиваш",
-    "growthRow": "+{points} точки от началото",
     "sessionsN": "{count, plural, one {# сесия} other {# сесии}}",
     "iqTitle": "Твоят IQ тренд",
     "iqBody": "От {baseline} до {latest}. Продължавай така!",
@@ -185,7 +184,8 @@
     "emailTitle": "Месечен имейл за напредък",
     "emailBody": "Веднъж месечно изпращаме кратко резюме на успехите ти.",
     "emailLabel": "Изпращай ми месечния имейл за напредък",
-    "emailSave": "Запази"
+    "emailSave": "Запази",
+    "growthRow": "+{points} точки"
   },
   "progressEmail": {
     "subject": {

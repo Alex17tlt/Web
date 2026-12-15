@@ -174,7 +174,6 @@
     "statSessions": "Sesijas",
     "statXp": "Nopelnītie XP",
     "growthTitle": "Kas tev uzlabojas",
-    "growthRow": "+{points} punkti kopš sākuma",
     "sessionsN": "{count, plural, one {# sesija} other {# sesijas}}",
     "iqTitle": "Tavs IQ trends",
     "iqBody": "No {baseline} līdz {latest}. Turpini tā!",
@@ -185,7 +184,8 @@
     "emailTitle": "Ikmēneša progresa e-pasts",
     "emailBody": "Reizi mēnesī saņemsi īsu kopsavilkumu par saviem sasniegumiem.",
     "emailLabel": "Sūtīt man ikmēneša progresa e-pastu",
-    "emailSave": "Saglabāt"
+    "emailSave": "Saglabāt",
+    "growthRow": "+{points} punkti"
   },
   "progressEmail": {
     "subject": {

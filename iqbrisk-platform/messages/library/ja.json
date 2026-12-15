@@ -233,7 +233,6 @@
     "statSessions": "セッション数",
     "statXp": "獲得XP",
     "growthTitle": "伸びている分野",
-    "growthRow": "スタート時より+{points}ポイント",
     "sessionsN": "{count, plural, one {#回} other {#回}}",
     "iqTitle": "IQの推移",
     "iqBody": "{baseline}から{latest}へ。この調子で続けよう！",
@@ -244,7 +243,8 @@
     "emailTitle": "毎月の進捗メール",
     "emailBody": "月に1回、あなたの頑張りを短くまとめてお届けします。",
     "emailLabel": "毎月の進捗メールを受け取る",
-    "emailSave": "保存"
+    "emailSave": "保存",
+    "growthRow": "+{points}ポイント"
   },
   "progressEmail": {
     "subject": {

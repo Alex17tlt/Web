@@ -174,7 +174,6 @@
     "statSessions": "Edzések",
     "statXp": "Szerzett XP",
     "growthTitle": "Hol fejlődsz",
-    "growthRow": "+{points} pont az indulás óta",
     "sessionsN": "{count, plural, other {# edzés}}",
     "iqTitle": "Az IQ-görbéd",
     "iqBody": "Kezdetben {baseline}, most {latest}. Csak így tovább!",
@@ -185,7 +184,8 @@
     "emailTitle": "Havi összefoglaló e-mail",
     "emailBody": "Havonta egyszer rövid összefoglalót küldünk a sikereidről.",
     "emailLabel": "Küldj nekem havi összefoglalót",
-    "emailSave": "Mentés"
+    "emailSave": "Mentés",
+    "growthRow": "+{points} pont"
   },
   "progressEmail": {
     "subject": {

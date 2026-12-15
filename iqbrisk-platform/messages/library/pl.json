@@ -174,7 +174,6 @@
     "statSessions": "Sesje",
     "statXp": "Zdobyte XP",
     "growthTitle": "W czym robisz postępy",
-    "growthRow": "+{points} pkt od początku",
     "sessionsN": "{count, plural, one {# sesja} few {# sesje} many {# sesji} other {# sesji}}",
     "iqTitle": "Twój trend IQ",
     "iqBody": "Od {baseline} do {latest}. Tak trzymaj!",
@@ -185,7 +184,8 @@
     "emailTitle": "Miesięczny e-mail z postępami",
     "emailBody": "Raz w miesiącu wysyłamy krótkie podsumowanie twoich sukcesów.",
     "emailLabel": "Wysyłaj mi miesięczny e-mail z postępami",
-    "emailSave": "Zapisz"
+    "emailSave": "Zapisz",
+    "growthRow": "+{points} pkt"
   },
   "progressEmail": {
     "subject": {

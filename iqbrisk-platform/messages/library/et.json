@@ -174,7 +174,6 @@
     "statSessions": "Sessioonid",
     "statXp": "Kogutud XP",
     "growthTitle": "Kus sa arened",
-    "growthRow": "+{points} punkti alates algusest",
     "sessionsN": "{count, plural, one {# sessioon} other {# sessiooni}}",
     "iqTitle": "Sinu IQ trend",
     "iqBody": "Alates {baseline} kuni {latest}. Nii edasi!",
@@ -185,7 +184,8 @@
     "emailTitle": "Igakuine arengu e-kiri",
     "emailBody": "Kord kuus saadame lühikokkuvõtte sinu saavutustest.",
     "emailLabel": "Saada mulle igakuine arengu e-kiri",
-    "emailSave": "Salvesta"
+    "emailSave": "Salvesta",
+    "growthRow": "+{points} punkti"
   },
   "progressEmail": {
     "subject": {

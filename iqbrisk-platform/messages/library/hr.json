@@ -174,7 +174,6 @@
     "statSessions": "Sesije",
     "statXp": "Zarađeni XP",
     "growthTitle": "Gdje napreduješ",
-    "growthRow": "+{points} bodova od početka",
     "sessionsN": "{count, plural, one {# sesija} few {# sesije} other {# sesija}}",
     "iqTitle": "Tvoj IQ trend",
     "iqBody": "Od {baseline} do {latest}. Samo naprijed!",
@@ -185,7 +184,8 @@
     "emailTitle": "Mjesečni e-mail o napretku",
     "emailBody": "Jednom mjesečno šaljemo kratak sažetak tvojih uspjeha.",
     "emailLabel": "Šalji mi mjesečni e-mail o napretku",
-    "emailSave": "Spremi"
+    "emailSave": "Spremi",
+    "growthRow": "+{points} bodova"
   },
   "progressEmail": {
     "subject": {
