@@ -10,5 +10,5 @@ APP_URL_VAL="$(sudo -u iqbrisk -H bash -c 'set -a; . /etc/iqbrisk/iqbrisk.env; s
 QUIZ_ASSET_PREFIX="${APP_URL_VAL%/}/_quiz"
 
 prepare_build ".next-quiz.tmp" "$QUIZ_ASSET_PREFIX"
-swap_and_restart "iqbrisk-quiz" ".next-quiz" ".next-quiz.tmp" 3001
+swap_and_restart "iqbrisk-quiz" ".next-quiz" ".next-quiz.tmp" 3002
 echo "✓ Done (quiz)"
