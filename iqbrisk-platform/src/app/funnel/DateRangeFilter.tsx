@@ -10,7 +10,7 @@ type Props = {
   toKey: string;
   activeFlow: string;
   activeCountry?: string;
-  section: "funnel" | "revenue";
+  section: "funnel" | "revenue" | "members";
   displayLabel: string;
   isCustom: boolean;
   todayKey: string;
@@ -25,11 +25,11 @@ const PRESETS: { id: FunnelRange; label: string }[] = [
   { id: "all", label: "All time" },
 ];
 
-function buildUrl(flow: string, country?: string, section: "funnel" | "revenue" = "funnel", range?: string, from?: string, to?: string) {
+function buildUrl(flow: string, country?: string, section: "funnel" | "revenue" | "members" = "funnel", range?: string, from?: string, to?: string) {
   const p = new URLSearchParams();
   if (flow && flow !== "all") p.set("flow", flow);
   if (country && country !== "all") p.set("country", country);
-  if (section === "revenue") p.set("section", "revenue");
+  if (section !== "funnel") p.set("section", section);
   if (range && range !== "all") p.set("range", range);
   if (from) p.set("from", from);
   if (to) p.set("to", to);

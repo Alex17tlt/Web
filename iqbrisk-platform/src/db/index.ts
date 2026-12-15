@@ -138,6 +138,23 @@ function ensureDashboardSeen(sqlite: Database.Database) {
   sqlite.exec("UPDATE users SET dashboard_seen_at = created_at");
 }
 
+/** Time-on-platform heartbeats. Safe to run on every start; db:push creates the same on fresh databases. */
+function ensureMemberActivityStorage(sqlite: Database.Database) {
+  const users = sqlite.prepare("SELECT 1 AS ok FROM sqlite_master WHERE type = 'table' AND name = 'users'").get();
+  if (!users) return;
+  sqlite.exec(`
+    CREATE TABLE IF NOT EXISTS member_activity (
+      id text PRIMARY KEY NOT NULL,
+      user_id text NOT NULL REFERENCES users(id),
+      day text NOT NULL,
+      seconds integer NOT NULL DEFAULT 0,
+      last_beat_at integer NOT NULL
+    );
+    CREATE UNIQUE INDEX IF NOT EXISTS member_activity_user_day_idx ON member_activity(user_id, day);
+    CREATE INDEX IF NOT EXISTS member_activity_day_idx ON member_activity(day);
+  `);
+}
+
 function open() {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   const sqlite = new Database(file);
@@ -149,6 +166,7 @@ function open() {
   ensureActivityStorage(sqlite);
   ensureAchievementStorage(sqlite);
   ensureDashboardSeen(sqlite);
+  ensureMemberActivityStorage(sqlite);
   return drizzle(sqlite, { schema });
 }
 

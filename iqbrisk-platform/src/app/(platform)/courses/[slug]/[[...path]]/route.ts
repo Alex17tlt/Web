@@ -4,6 +4,7 @@ import { getLocale } from "next-intl/server";
 import { redirect } from "next/navigation";
 import { requireMember } from "@/lib/auth/session";
 import { getCourse } from "@/lib/courses";
+import { withHeartbeat } from "@/lib/heartbeat-inject";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -66,7 +67,7 @@ export async function GET(_req: Request, { params }: Ctx) {
 
   try {
     if (path.extname(file).toLowerCase() === ".html") {
-      const html = await localizeHtml(await readFile(file, "utf8"), root, await getLocale());
+      const html = withHeartbeat(await localizeHtml(await readFile(file, "utf8"), root, await getLocale()));
       return new Response(html, {
         headers: {
           "Content-Type": type,

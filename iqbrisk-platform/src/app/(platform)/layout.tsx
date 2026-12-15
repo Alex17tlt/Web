@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Script from "next/script";
 import { getTranslations } from "next-intl/server";
 import { AccountOnlyFooter, PostHogIdentity } from "@/components/AccountOnlyFooter";
 import { Avatar } from "@/components/Avatar";
@@ -26,6 +27,7 @@ export default async function PlatformLayout({ children }: { children: React.Rea
 
   return (
     <div className="flex min-h-screen flex-col">
+      <Script src="/heartbeat.js" strategy="afterInteractive" />
       <TimezoneSync known={user.timezone} />
       <PostHogIdentity user={{ id: user.id, email: user.email, username: user.username, locale: user.locale }} />
       <header className="site-header">

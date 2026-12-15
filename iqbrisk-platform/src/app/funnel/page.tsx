@@ -35,6 +35,8 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 import { DateRangeFilter } from "./DateRangeFilter";
 import { CountryPicker } from "./CountryPicker";
 import { MetaAdsSection } from "./MetaAdsSection";
+import { MembersSection } from "./MembersSection";
+import { membersReport } from "@/lib/members-report";
 import { MetricCard, ProfitCard, ProfitFallback, StripeBalanceFallback, StripeBalanceSection } from "./RevenueExtras";
 import { DynamicsCards, type DynamicsCard } from "./dynamics/DynamicsCards";
 
@@ -796,12 +798,12 @@ function RevenueSection({ report, ctx, children }: { report: RevenueReport; ctx:
   );
 }
 
-function buildNavUrl(params: { range?: string; flow?: string; from?: string; to?: string; section?: "funnel" | "revenue"; country?: string }) {
+function buildNavUrl(params: { range?: string; flow?: string; from?: string; to?: string; section?: "funnel" | "revenue" | "members"; country?: string }) {
   const p = new URLSearchParams();
   if (params.range && params.range !== "all") p.set("range", params.range);
   if (params.flow && params.flow !== "all") p.set("flow", params.flow);
   if (params.country && params.country !== "all") p.set("country", params.country);
-  if (params.section === "revenue") p.set("section", "revenue");
+  if (params.section && params.section !== "funnel") p.set("section", params.section);
   if (params.from) p.set("from", params.from);
   if (params.to) p.set("to", params.to);
   const q = p.toString();
@@ -1060,7 +1062,7 @@ function AnalyticsHeader({
   todayKey,
   yesterdayKey,
 }: {
-  section: "funnel" | "revenue";
+  section: "funnel" | "revenue" | "members";
   activeFlow: string;
   activeCountry: string;
   availableCountries: { code: string; name: string }[];
@@ -1076,8 +1078,9 @@ function AnalyticsHeader({
   todayKey: string;
   yesterdayKey: string;
 }) {
-  const link = (flow: string, next: "funnel" | "revenue", country = activeCountry) =>
+  const link = (flow: string, next: "funnel" | "revenue" | "members", country = activeCountry) =>
     buildNavUrl({ range: range ?? undefined, flow, from, to, section: next, country });
+  const membersView = section === "members";
   const pill = (active: boolean) =>
     `rounded-lg px-3 py-1.5 text-xs font-bold transition ${active ? "bg-brand text-white font-extrabold shadow-sm" : "bg-surface-2 text-muted hover:text-ink"}`;
 
@@ -1096,6 +1099,9 @@ function AnalyticsHeader({
               </a>
               <a href={link(activeFlow, "revenue")} className={pill(section === "revenue")}>
                 Revenue
+              </a>
+              <a href={link(activeFlow, "members")} className={pill(section === "members")}>
+                Members
               </a>
             </div>
             {activeFlow === "quiz" && (
@@ -1116,7 +1122,9 @@ function AnalyticsHeader({
             )}
           </div>
           <h1 className="mt-2 text-2xl font-black text-ink md:text-3xl">
-            {activeFlow === "quiz"
+            {membersView
+              ? "Members"
+              : activeFlow === "quiz"
               ? section === "revenue"
                 ? `Revenue: /quiz Experiment${activeCountry !== "all" ? ` (${activeCountry})` : ""}`
                 : `Quiz Funnel: /quiz Experiment${activeCountry !== "all" ? ` (${activeCountry})` : ""}`
@@ -1125,7 +1133,9 @@ function AnalyticsHeader({
               : `Quiz Funnel & Split Tests${activeCountry !== "all" ? ` (${activeCountry})` : ""}`}
           </h1>
           <p className="mt-1 text-xs text-muted max-w-xl">
-            {activeFlow === "quiz"
+            {membersView
+              ? "How paying members use the platform: activity, time spent, dead accounts and levels."
+              : activeFlow === "quiz"
               ? "All funnel and revenue metrics strictly isolated for visitors touching the dedicated /quiz URL."
               : section === "revenue"
               ? "Average revenue per paying customer, in US dollars."
@@ -1134,21 +1144,23 @@ function AnalyticsHeader({
         </div>
 
         <div className="flex flex-wrap items-center gap-2 md:justify-end">
-          <CountryPicker
-            activeCountry={activeCountry}
-            activeFlow={activeFlow}
-            section={section}
-            range={range}
-            from={from}
-            to={to}
-            availableCountries={availableCountries}
-          />
+          {!membersView && (
+            <CountryPicker
+              activeCountry={activeCountry}
+              activeFlow={activeFlow}
+              section={section}
+              range={range}
+              from={from}
+              to={to}
+              availableCountries={availableCountries}
+            />
+          )}
           <ThemeToggle />
         </div>
       </div>
 
-      {/* Traffic Source Segmentation Tabs */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
+      {/* Traffic Source Segmentation Tabs (not applicable to member metrics) */}
+      {!membersView && <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-xs font-bold uppercase tracking-wider text-muted mr-1">Traffic Tab:</span>
           <a
@@ -1198,9 +1210,9 @@ function AnalyticsHeader({
               </a>
             ))}
         </div>
-      </div>
+      </div>}
 
-      {activeFlow === "quiz" && (
+      {!membersView && activeFlow === "quiz" && (
         <div className="rounded-xl border border-brand/20 bg-brand/5 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
           <div className="flex items-center gap-2">
             <span className="flex h-2 w-2 rounded-full bg-brand animate-pulse" />
@@ -1274,7 +1286,7 @@ export default async function FunnelPage({
 
   const dateBounds = resolveDateBounds({ range: sp.range, from: sp.from, to: sp.to });
   const { since, until, range, fromKey, toKey, todayKey, yesterdayKey, displayLabel, isCustom } = dateBounds;
-  const section = sp.section === "revenue" ? "revenue" : "funnel";
+  const section = sp.section === "revenue" ? "revenue" : sp.section === "members" ? "members" : "funnel";
   const selectedFlowId = activeFlow === "all" ? null : activeFlow;
   const geoDiagnostics = countryDiagnosticsReport(since, until, selectedFlowId);
   const dynamicsCtx: DynamicsCtx = { from: fromKey, to: toKey, flow: activeFlow, country: activeCountry };
@@ -1298,6 +1310,15 @@ export default async function FunnelPage({
       yesterdayKey={yesterdayKey}
     />
   );
+
+  if (section === "members") {
+    return (
+      <main className="mx-auto max-w-6xl px-3 sm:px-6 md:px-8 py-6 sm:py-8 space-y-6 sm:space-y-8 overflow-x-hidden">
+        {header}
+        <MembersSection report={membersReport(since, until)} rangeLabel={displayLabel} />
+      </main>
+    );
+  }
 
   if (section === "revenue") {
     const revenue = revenueReport(since, until, selectedFlowId, selectedCountry);

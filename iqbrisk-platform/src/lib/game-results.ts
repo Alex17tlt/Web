@@ -81,7 +81,7 @@ export interface BrainStats {
   progressPercent: number;
 }
 
-const LEVEL_THRESHOLDS = [
+export const LEVEL_THRESHOLDS = [
   { level: 1, title: "Novice", minXp: 0, maxXp: 150 },
   { level: 2, title: "Explorer", minXp: 150, maxXp: 350 },
   { level: 3, title: "Strategist", minXp: 350, maxXp: 650 },
@@ -90,16 +90,18 @@ const LEVEL_THRESHOLDS = [
   { level: 6, title: "Mastermind", minXp: 1550, maxXp: 2200 },
 ];
 
-export function getUserBrainStats(userId: string): BrainStats {
-  const totalXp = getTotalXp(userId);
-
-  // Determine user level
+/** The level threshold row a total XP falls into. Shared by the member UI and analytics. */
+export function levelForXp(totalXp: number) {
   let current = LEVEL_THRESHOLDS[0];
   for (const threshold of LEVEL_THRESHOLDS) {
-    if (totalXp >= threshold.minXp) {
-      current = threshold;
-    }
+    if (totalXp >= threshold.minXp) current = threshold;
   }
+  return current;
+}
+
+export function getUserBrainStats(userId: string): BrainStats {
+  const totalXp = getTotalXp(userId);
+  const current = levelForXp(totalXp);
 
   const isMaxLevel = current.level === LEVEL_THRESHOLDS[LEVEL_THRESHOLDS.length - 1].level && totalXp >= current.maxXp;
   const range = current.maxXp - current.minXp;

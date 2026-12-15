@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 type Props = {
   activeCountry: string;
   activeFlow: string;
-  section: "funnel" | "revenue";
+  section: "funnel" | "revenue" | "members";
   range?: string | null;
   from?: string;
   to?: string;
@@ -27,7 +27,7 @@ export function CountryPicker({
     const p = new URLSearchParams();
     if (activeFlow && activeFlow !== "all") p.set("flow", activeFlow);
     if (country && country !== "all") p.set("country", country);
-    if (section === "revenue") p.set("section", "revenue");
+    if (section !== "funnel") p.set("section", section);
     if (range && range !== "all") p.set("range", range);
     if (from) p.set("from", from);
     if (to) p.set("to", to);

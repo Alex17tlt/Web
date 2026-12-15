@@ -263,6 +263,19 @@ export const userAchievements = sqliteTable(
   (t) => [uniqueIndex("user_achievements_unique_idx").on(t.userId, t.badgeId)],
 );
 
+/** Active seconds per member per day (UTC+3 calendar day). Updated in place by /api/heartbeat. */
+export const memberActivity = sqliteTable(
+  "member_activity",
+  {
+    id: text("id").primaryKey(),
+    userId: text("user_id").notNull().references(() => users.id),
+    day: text("day").notNull(), // YYYY-MM-DD, UTC+3
+    seconds: integer("seconds").notNull().default(0),
+    lastBeatAt: integer("last_beat_at", { mode: "timestamp_ms" }).notNull(),
+  },
+  (t) => [uniqueIndex("member_activity_user_day_idx").on(t.userId, t.day), index("member_activity_day_idx").on(t.day)],
+);
+
 export type ActivityLog = typeof activityLog.$inferSelect;
 export type UserAchievement = typeof userAchievements.$inferSelect;
 export type Lead = typeof leads.$inferSelect;

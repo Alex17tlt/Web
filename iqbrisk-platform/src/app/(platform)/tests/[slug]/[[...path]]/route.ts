@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { redirect } from "next/navigation";
 import { requireMember } from "@/lib/auth/session";
+import { withHeartbeat } from "@/lib/heartbeat-inject";
 import { getTest } from "@/lib/tests";
 
 export const runtime = "nodejs";
@@ -42,7 +43,8 @@ export async function GET(_req: Request, { params }: Ctx) {
 
   try {
     const data = await readFile(file);
-    return new Response(new Uint8Array(data), {
+    const body = path.extname(file).toLowerCase() === ".html" ? withHeartbeat(data.toString("utf8")) : new Uint8Array(data);
+    return new Response(body, {
       headers: {
         "Content-Type": type,
         "Cache-Control": "private, no-cache",

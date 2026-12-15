@@ -1,6 +1,6 @@
 import { and, eq, gt, inArray, isNull, lt, lte, or } from "drizzle-orm";
 import { db } from "@/db";
-import { subscriptions, users } from "@/db/schema";
+import { memberActivity, subscriptions, users } from "@/db/schema";
 import { config } from "@/lib/config";
 import { sendProgressEmail, sendTrialReminderEmail } from "@/lib/email";
 import { getProgress, hasRecentActivity } from "@/lib/progress";
@@ -89,6 +89,18 @@ export async function sendProgressEmails(now = new Date()) {
   return { due: seen.size, sent };
 }
 
+/** Keeps member_activity bounded: rows whose day is older than 13 months are deleted. */
+export function pruneMemberActivity(now = new Date()) {
+  const cutoff = new Date(now.getTime());
+  cutoff.setUTCMonth(cutoff.getUTCMonth() - 13);
+  const result = db.delete(memberActivity).where(lt(memberActivity.day, cutoff.toISOString().slice(0, 10))).run();
+  return { pruned: result.changes };
+}
+
 export async function runScheduledJobs() {
-  return { trialReminders: await sendTrialReminders(), progressEmails: await sendProgressEmails() };
+  return {
+    trialReminders: await sendTrialReminders(),
+    progressEmails: await sendProgressEmails(),
+    memberActivity: pruneMemberActivity(),
+  };
 }
