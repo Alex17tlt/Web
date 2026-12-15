@@ -4,7 +4,7 @@ IQBrisk is a membership platform in this folder (`iqbrisk-platform`). The git re
 
 Stack: Next.js 16 (App Router), React 19, next-intl, SQLite through Drizzle and better-sqlite3, magic-link sessions (jose), Zod. Payments use a fake provider in development.
 
-Locales: en, de, fr, es, it. Shared copy lives in `messages/<locale>.json`. Account copy is in `messages/account/`, cancellation copy in `messages/cancel/`. `src/i18n/messages.ts` loads and merges those files.
+Locales (23): en, es, pt, fr, de, pl, tr, hu, ro, da, no, sv, hr, it, bg, el, lv, lt, sk, fi, cs, et, ja. Language priority everywhere (quiz and app): `?lang=xx` in the URL (strict override; `src/proxy.ts` writes it into the `NEXT_LOCALE` cookie) > `NEXT_LOCALE` cookie > browser language (`Accept-Language`) > `en`. Ad links can force a language with e.g. `?lang=pl`; unsupported codes are ignored. Shared copy lives in `messages/<locale>.json`. Account copy is in `messages/account/`, cancellation copy in `messages/cancel/`. `src/i18n/messages.ts` loads and merges those files.
 
 Members sign in with an emailed link, not by typing an email alone. A session lasts 30 days. The account page edits avatar, username, and language. Cancellation is reason, feedback, an optional counter-offer (only when `CANCEL_OFFER_PERCENT` is set), then confirm. Access continues until the end of the current period. The German confirm button is "Jetzt kündigen".
 

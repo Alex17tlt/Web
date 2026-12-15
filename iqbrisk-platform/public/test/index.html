@@ -1560,7 +1560,7 @@ function pickLocale(){const list=navigator.languages&&navigator.languages.length
 function fill(s,m){return String(s==null?'':s).replace(/\{(\w+)\}/g,function(_,k){return m[k]==null?'':m[k]})}
 function overlay(base,extra){if(extra==null||typeof extra!=='object')return base;if(Array.isArray(extra))return extra;const out=Array.isArray(base)?base.slice():Object.assign({},base);Object.keys(extra).forEach(function(k){const e=extra[k],b=base&&base[k];out[k]=(e&&typeof e==='object'&&!Array.isArray(e)&&b&&typeof b==='object'&&!Array.isArray(b))?overlay(b,e):e});return out}
 function applyScreenText(){const pack=PACK;if(!pack)return;S.forEach(function(s){const t=pack.screens&&pack.screens[s.id];if(!t)return;if(t.title)s.title=t.title;if(t.sub)s.sub=t.sub;if(t.text)s.text=t.text;if(t.btn)s.btn=t.btn;if(t.opts)s.opts=t.opts.slice();if(t.word&&s.v)s.v=Object.assign({},s.v,{word:t.word})})}
-function applyPack(pack){LOADER_Q=pack.loaderQ;UI2=pack.ui2;CT=pack.ct;OFFER_TXT=pack.offer;CATS=pack.cats;CHROME=pack.chrome;PACK=pack;document.documentElement.lang=QUIZ_LOCALE;const backBtn=document.getElementById('back');if(backBtn)backBtn.setAttribute('aria-label',CHROME.back);const skipBtn=document.getElementById('skiptest');if(skipBtn)skipBtn.textContent=CHROME.skip;const loginLink=document.getElementById('hdrLogin');if(loginLink){loginLink.textContent=(CHROME&&CHROME.login)||'Log in';loginLink.href=API_BASE_URL+'/login';}applyScreenText()}
+function applyPack(pack){LOADER_Q=pack.loaderQ;UI2=pack.ui2;CT=pack.ct;OFFER_TXT=pack.offer;CATS=pack.cats;CHROME=pack.chrome;PACK=pack;document.documentElement.lang=QUIZ_LOCALE;const backBtn=document.getElementById('back');if(backBtn)backBtn.setAttribute('aria-label',CHROME.back);const skipBtn=document.getElementById('skiptest');if(skipBtn)skipBtn.textContent=CHROME.skip;const loginLink=document.getElementById('hdrLogin');if(loginLink){loginLink.textContent=(CHROME&&CHROME.login)||'Log in';loginLink.href=API_BASE_URL+'/login?lang='+QUIZ_LOCALE;}applyScreenText()}
 function applyQuestions(data){const qs=PACK&&PACK.questions||{};data.questions.forEach(function(q){const t=qs[q.id];if(!t)return;if(t.title)q.title=t.title;if(t.sub)q.sub=t.sub;if(t.options)q.options.forEach(function(o){if(t.options[o.id])o.label=t.options[o.id]})})}
 function applyPrompts(data){const p=data.prompts||{};S.forEach(function(s){const x=p[s.id];if(!x)return;s.v=Object.assign({},s.v||{});if(x.word)s.v.word=x.word;if(x.digits)s.v.digits=x.digits;if(x.shapes)s.v.shapes=x.shapes.slice()})}
 async function loadPack(){QUIZ_LOCALE=pickLocale();const en=await fetch('i18n/en.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()});if(QUIZ_LOCALE==='en'){applyPack(en);return}try{const loc=await fetch('i18n/'+QUIZ_LOCALE+'.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()});applyPack(overlay(en,loc))}catch(e){QUIZ_LOCALE='en';applyPack(en)}}
@@ -1570,7 +1570,7 @@ async function loadPack(){QUIZ_LOCALE=pickLocale();const en=await fetch('i18n/en
     /(?:^|;\s*)iqb_has_account=1/.test(document.cookie)
   );
   if (hasAccount && API_BASE_URL) {
-    window.location.replace(API_BASE_URL + '/login');
+    window.location.replace(API_BASE_URL + '/login?lang=' + pickLocale());
     return;
   }
   fbclid();
