@@ -1,5 +1,5 @@
 [Unit]
-Description=IQBrisk platform (Next.js)
+Description=IQBrisk dashboard and analytics (Next.js)
 After=network-online.target
 Wants=network-online.target
 
@@ -10,6 +10,7 @@ Group=iqbrisk
 WorkingDirectory=/srv/iqbrisk/app
 EnvironmentFile=/etc/iqbrisk/iqbrisk.env
 Environment=NODE_ENV=production
+Environment=NEXT_DIST_DIR=.next-app
 # Replace /usr/bin/node if `which node` shows a different path
 ExecStart=/usr/bin/node node_modules/next/dist/bin/next start -p 3000 -H 127.0.0.1
 Restart=always

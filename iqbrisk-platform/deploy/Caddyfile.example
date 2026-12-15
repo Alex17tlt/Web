@@ -1,17 +1,17 @@
 # ── Landing + quiz (merge into your EXISTING iqbrisk.com block) ──
 iqbrisk.com, www.iqbrisk.com {
-	# Quiz: served by the platform app (public/test), shown on the brand domain
+	# Quiz: served by the quiz service (iqbrisk-quiz on 3001), shown on the brand domain
 	redir /test /test/ 308
 	handle /test/* {
 		rewrite /test/ /test/index.html?{query}
-		reverse_proxy 127.0.0.1:3000
+		reverse_proxy 127.0.0.1:3001
 	}
 
-	# Quiz experiment: served by the platform app (public/quiz)
+	# Quiz experiment: served by the quiz service (public/quiz)
 	redir /quiz /quiz/ 308
 	handle /quiz/* {
 		rewrite /quiz/ /quiz/index.html?{query}
-		reverse_proxy 127.0.0.1:3000
+		reverse_proxy 127.0.0.1:3001
 	}
 
 	handle {
@@ -31,5 +31,23 @@ app.iqbrisk.com {
 	}
 	redir /test/* https://iqbrisk.com{uri} 308
 	redir /quiz/* https://iqbrisk.com{uri} 308
-	reverse_proxy 127.0.0.1:3000
+
+	# Quiz Next.js assets (quiz build uses assetPrefix https://app.iqbrisk.com/_quiz)
+	@quiz_assets path /_quiz/*
+	handle @quiz_assets {
+		uri strip_prefix /_quiz
+		reverse_proxy 127.0.0.1:3001
+	}
+
+	# Quiz funnel pages and APIs → iqbrisk-quiz (port 3001)
+	@quiz_funnel path /login /ready /upsell /result /fake-checkout /verify/* \
+		/api/quiz/* /api/checkout /api/pricing /api/auth/enter /api/auth/handoff
+	handle @quiz_funnel {
+		reverse_proxy 127.0.0.1:3001
+	}
+
+	# Everything else (dashboard, analytics, payments, cron, auth/logout) → iqbrisk (port 3000)
+	handle {
+		reverse_proxy 127.0.0.1:3000
+	}
 }

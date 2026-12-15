@@ -47,7 +47,12 @@ your test STRIPE_SECRET_KEY (the new rolled one)
 Leave the price IDs and the webhook secret empty until the next steps.
 
 2.6 First build, Stripe prices and webhook
-sudo bash /srv/iqbrisk/app/deploy/deploy.sh
+Install the systemd units first so the deploy scripts can build their dist dirs and start the services:
+sudo cp /srv/iqbrisk/app/deploy/systemd/* /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo bash /srv/iqbrisk/app/deploy/deploy-app.sh
+sudo bash /srv/iqbrisk/app/deploy/deploy-quiz.sh
+sudo systemctl enable --now iqbrisk iqbrisk-quiz iqbrisk-jobs.timer iqbrisk-backup.timer
 sudo -u iqbrisk bash -c 'cd /srv/iqbrisk/app && node --env-file=/etc/iqbrisk/iqbrisk.env scripts/stripe-setup.mjs'
 The setup script finds your existing test prices and prints their IDs. Put them in the env file.
 
@@ -57,19 +62,16 @@ URL: https://app.iqbrisk.com/api/payments/stripe/webhook
 Events: checkout.session.completed, checkout.session.async_payment_succeeded, customer.subscription.created, customer.subscription.updated, customer.subscription.deleted, invoice.paid, invoice.payment_failed, charge.refunded, charge.dispute.created
 Copy the signing secret (whsec_…) into STRIPE_WEBHOOK_SECRET.
 
-2.7 Start the app and the timers
-sudo cp /srv/iqbrisk/app/deploy/systemd/* /etc/systemd/system/
-sudo systemctl daemon-reload
-sudo systemctl enable --now iqbrisk iqbrisk-jobs.timer iqbrisk-backup.timer
-systemctl status iqbrisk --no-pager
+2.7 Check the services and timers
+systemctl status iqbrisk iqbrisk-quiz --no-pager
 curl -s http://127.0.0.1:3000/api/health   # {"ok":true}
-If the service doesn't start, run journalctl -u iqbrisk -n 50. The startup check lists any missing settings.
+curl -s http://127.0.0.1:3001/api/health   # {"ok":true}
+If a service doesn't start, run journalctl -u iqbrisk -n 50 or journalctl -u iqbrisk-quiz -n 50. The startup check lists any missing settings.
 
 2.8 DNS and Caddy
 At your DNS provider, add an A record: app → your server's IP.
 Edit /etc/caddy/Caddyfile:
-Add the app.iqbrisk.com block from deploy/Caddyfile.example.
-In your existing iqbrisk.com block, add the redir /test … and handle /test/* { … } parts.
+Replace the app.iqbrisk.com block and the quiz parts of your existing iqbrisk.com block with the versions in deploy/Caddyfile.example (quiz paths go to 127.0.0.1:3001; the rest of app.iqbrisk.com goes to 127.0.0.1:3000).
 Wrap your current landing directives in handle { … }.
 Check the config and reload:
 sudo caddy validate --config /etc/caddy/Caddyfile && sudo systemctl reload caddy
@@ -91,7 +93,7 @@ Until Part 4 (the CDN) is done, the quiz always shows USD. Stripe still picks th
 
 Part 3: Go live
 Start with an empty database, so no rehearsal accounts remain:
-sudo systemctl stop iqbrisk
+sudo systemctl stop iqbrisk iqbrisk-quiz
 sudo -u iqbrisk bash -c 'cd /var/lib/iqbrisk && mkdir -p rehearsal && mv app.db* rehearsal/'
 In Stripe, switch to live mode. Put the live secret key in STRIPE_SECRET_KEY, then create the live prices:
 sudo -u iqbrisk bash -c 'cd /srv/iqbrisk/app && node --env-file=/etc/iqbrisk/iqbrisk.env scripts/stripe-setup.mjs'
@@ -103,7 +105,8 @@ Retries: Smart Retries, then cancel the subscription when retries fail.
 Customer portal: only "Update payment methods".
 Public details: statement descriptor IQBRISK.COM, support email, website iqbrisk.com.
 Rebuild and start:
-sudo bash /srv/iqbrisk/app/deploy/deploy.sh
-This creates the empty database and restarts the app. journalctl -u iqbrisk -n 20 should not show the "TEST mode" warning.
+sudo bash /srv/iqbrisk/app/deploy/deploy-app.sh
+sudo bash /srv/iqbrisk/app/deploy/deploy-quiz.sh
+This creates the empty database and starts both services. Each script restarts only its own component. journalctl -u iqbrisk -n 20 should not show the "TEST mode" warning.
 One real purchase: buy with your own card, check that everything works, then refund yourself in Stripe. That also tests the refund and access-revoke path with real money.
 Set up a free uptime monitor, for example UptimeRobot, on https://app.iqbrisk.com/api/health.
