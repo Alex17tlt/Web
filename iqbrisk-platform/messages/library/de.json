@@ -96,6 +96,24 @@
       "matches": "Treffer",
       "combo": "Serie",
       "done": "Erreichte {count} Treffer in 60 Sekunden mit {mistakes, plural, =0 {keinem Fehler} one {# Fehler} other {# Fehlern}}."
+    },
+    "ruleRush": {
+      "name": "Rule Rush",
+      "description": "Finde die versteckte Regel und wähle, was als Nächstes kommt. Schnelles visuelles Denken in 60 Sekunden.",
+      "instructions": "Achte darauf, wie sich die Form von Schritt zu Schritt verändert, und tippe dann auf die, die als Nächstes kommt. Bau eine Serie auf für extra Glanz!",
+      "levelEasy": "Leicht",
+      "levelMedium": "Mittel",
+      "levelHard": "Schwer",
+      "timeLeft": "Zeit übrig",
+      "solved": "Gelöst",
+      "combo": "Serie {count}",
+      "whatNext": "Was kommt als Nächstes?",
+      "feedbackGood": "Klasse!",
+      "feedbackTry": "Fast! Das war es.",
+      "optionLabel": "Option {n}",
+      "soundOn": "Ton an",
+      "soundOff": "Ton aus",
+      "done": "Du hast {count} Rätsel in 60 Sekunden gelöst."
     }
   },
   "courses": {

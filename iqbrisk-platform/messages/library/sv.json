@@ -37,6 +37,24 @@
     },
     "symbolMatch": {
       "name": "Matcha symboler"
+    },
+    "ruleRush": {
+      "name": "Regelrusch",
+      "description": "Hitta den dolda regeln och välj vad som kommer härnäst. Snabbt visuellt resonemang på 60 sekunder.",
+      "instructions": "Se hur formen förändras steg för steg och tryck på den som kommer härnäst. Bygg en svit för extra glans!",
+      "levelEasy": "Lätt",
+      "levelMedium": "Medel",
+      "levelHard": "Svår",
+      "timeLeft": "Tid kvar",
+      "solved": "Lösta",
+      "combo": "Svit {count}",
+      "whatNext": "Vad kommer härnäst?",
+      "feedbackGood": "Snyggt!",
+      "feedbackTry": "Nästan! Det var den här.",
+      "optionLabel": "Alternativ {n}",
+      "soundOn": "Ljud på",
+      "soundOff": "Ljud av",
+      "done": "Du löste {count} pussel på 60 sekunder."
     }
   },
   "courses": {

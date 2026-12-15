@@ -37,6 +37,24 @@
     },
     "symbolMatch": {
       "name": "Sümbolite sobitamine"
+    },
+    "ruleRush": {
+      "name": "Reegliralli",
+      "description": "Leia peidetud reegel ja vali, mis järgmisena tuleb. Kiire visuaalne mõtlemine 60 sekundiga.",
+      "instructions": "Jälgi, kuidas kuju samm-sammult muutub, ja koputa seejärel sellele, mis järgmisena tuleb. Kogu seeria ja saa lisasära!",
+      "levelEasy": "Lihtne",
+      "levelMedium": "Keskmine",
+      "levelHard": "Raske",
+      "timeLeft": "Aega jäänud",
+      "solved": "Lahendatud",
+      "combo": "Seeria {count}",
+      "whatNext": "Mis järgmisena tuleb?",
+      "feedbackGood": "Tubli!",
+      "feedbackTry": "Peaaegu! See oli õige.",
+      "optionLabel": "Valik {n}",
+      "soundOn": "Heli sisse",
+      "soundOff": "Heli välja",
+      "done": "Lahendasid {count} mõistatust 60 sekundiga."
     }
   },
   "courses": {

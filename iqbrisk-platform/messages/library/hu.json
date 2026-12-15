@@ -37,6 +37,24 @@
     },
     "symbolMatch": {
       "name": "Szimbólumpárosítás"
+    },
+    "ruleRush": {
+      "name": "Szabályroham",
+      "description": "Fedezd fel a rejtett szabályt, és válaszd ki, mi következik. Gyors vizuális gondolkodás 60 másodperc alatt.",
+      "instructions": "Figyeld, hogyan változik az alakzat lépésről lépésre, majd koppints arra, ami következik. Építs sorozatot az extra csillogásért!",
+      "levelEasy": "Könnyű",
+      "levelMedium": "Közepes",
+      "levelHard": "Nehéz",
+      "timeLeft": "Hátralévő idő",
+      "solved": "Megoldva",
+      "combo": "Sorozat {count}",
+      "whatNext": "Mi következik?",
+      "feedbackGood": "Ügyes!",
+      "feedbackTry": "Majdnem! Ez volt a helyes válasz.",
+      "optionLabel": "Opció {n}",
+      "soundOn": "Hang be",
+      "soundOff": "Hang ki",
+      "done": "{count} fejtörőt oldottál meg 60 másodperc alatt."
     }
   },
   "courses": {

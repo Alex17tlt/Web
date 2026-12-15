@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import { MemoryMatrixGame } from "@/components/games/MemoryMatrixGame";
 import { NBackGame } from "@/components/games/NBackGame";
+import { RuleRushGame } from "@/components/games/RuleRushGame";
 import { SchulteGame } from "@/components/games/SchulteGame";
 import { StroopSwitchGame } from "@/components/games/StroopSwitchGame";
 import { SymbolMatchGame } from "@/components/games/SymbolMatchGame";
@@ -39,6 +40,8 @@ export default async function GamePage({ params }: Props) {
         return <StroopSwitchGame bests={bests} />;
       case "symbol-match":
         return <SymbolMatchGame bests={bests} />;
+      case "rule-rush":
+        return <RuleRushGame bests={bests} />;
       default:
         return notFound();
     }

@@ -96,6 +96,24 @@
       "matches": "Matches",
       "combo": "Streak",
       "done": "Completed {count} correct matches in 60 seconds with {mistakes, plural, =0 {no errors} one {# error} other {# errors}}."
+    },
+    "ruleRush": {
+      "name": "Rule Rush",
+      "description": "Spot the hidden rule and pick what comes next. Fast visual reasoning in 60 seconds.",
+      "instructions": "Watch how the shape changes from step to step, then tap the one that comes next. Build a streak for extra sparkle!",
+      "levelEasy": "Easy",
+      "levelMedium": "Medium",
+      "levelHard": "Hard",
+      "timeLeft": "Time left",
+      "solved": "Solved",
+      "combo": "Streak {count}",
+      "whatNext": "What comes next?",
+      "feedbackGood": "Nice!",
+      "feedbackTry": "Almost! This was the one.",
+      "optionLabel": "Option {n}",
+      "soundOn": "Sound on",
+      "soundOff": "Sound off",
+      "done": "You solved {count} puzzles in 60 seconds."
     }
   },
   "courses": {

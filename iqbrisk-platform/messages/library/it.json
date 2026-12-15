@@ -96,6 +96,24 @@
       "matches": "Corretti",
       "combo": "Serie",
       "done": "{count} abbinamenti corretti in 60 secondi con {mistakes, plural, =0 {nessun errore} one {# errore} other {# errori}}."
+    },
+    "ruleRush": {
+      "name": "Corsa alle Regole",
+      "description": "Scopri la regola nascosta e scegli cosa viene dopo. Ragionamento visivo veloce in 60 secondi.",
+      "instructions": "Osserva come cambia la forma a ogni passo, poi tocca quella che viene dopo. Crea una serie per brillare ancora di più!",
+      "levelEasy": "Facile",
+      "levelMedium": "Medio",
+      "levelHard": "Difficile",
+      "timeLeft": "Tempo rimasto",
+      "solved": "Risolti",
+      "combo": "Serie {count}",
+      "whatNext": "Cosa viene dopo?",
+      "feedbackGood": "Ottimo!",
+      "feedbackTry": "Quasi! Era questa.",
+      "optionLabel": "Opzione {n}",
+      "soundOn": "Audio attivato",
+      "soundOff": "Audio disattivato",
+      "done": "Hai risolto {count} puzzle in 60 secondi."
     }
   },
   "courses": {

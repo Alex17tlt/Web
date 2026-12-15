@@ -96,6 +96,24 @@
       "matches": "Aciertos",
       "combo": "Racha",
       "done": "Completados {count} aciertos en 60 segundos con {mistakes, plural, =0 {ningún error} one {# error} other {# errores}}."
+    },
+    "ruleRush": {
+      "name": "Fiebre de Reglas",
+      "description": "Descubre la regla oculta y elige qué viene después. Razonamiento visual rápido en 60 segundos.",
+      "instructions": "Observa cómo cambia la forma paso a paso y toca la que viene después. ¡Haz una racha y gana brillo extra!",
+      "levelEasy": "Fácil",
+      "levelMedium": "Medio",
+      "levelHard": "Difícil",
+      "timeLeft": "Tiempo restante",
+      "solved": "Resueltos",
+      "combo": "Racha {count}",
+      "whatNext": "¿Qué viene después?",
+      "feedbackGood": "¡Genial!",
+      "feedbackTry": "¡Casi! Esta era la buena.",
+      "optionLabel": "Opción {n}",
+      "soundOn": "Sonido activado",
+      "soundOff": "Sonido desactivado",
+      "done": "Has resuelto {count} puzles en 60 segundos."
     }
   },
   "courses": {

@@ -49,12 +49,12 @@ export function referralCode(userId: string) {
   return createHash("sha256").update(`ref:${userId}`).digest("base64url").slice(0, 7).toLowerCase();
 }
 
-/** Where each skill is trained. Reasoning has no game, so it points at the matrix test. */
+/** Where each skill is trained first: a short game for every skill. */
 export const SKILL_ACTIONS: Record<
   Domain,
   { kind: "game"; slug: string; msg: string } | { kind: "test"; slug: string; msg: string }
 > = {
-  reasoning: { kind: "test", slug: "matrix-reasoning", msg: "matrixReasoning" },
+  reasoning: { kind: "game", slug: "rule-rush", msg: "ruleRush" },
   memory: { kind: "game", slug: "n-back", msg: "nback" },
   attention: { kind: "game", slug: "schulte", msg: "schulte" },
   speed: { kind: "game", slug: "symbol-match", msg: "symbolMatch" },

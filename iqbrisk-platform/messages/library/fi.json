@@ -37,6 +37,24 @@
     },
     "symbolMatch": {
       "name": "Symbolien yhdistäminen"
+    },
+    "ruleRush": {
+      "name": "Sääntöryntäys",
+      "description": "Havaitse piilossa oleva sääntö ja valitse, mikä tulee seuraavaksi. Nopeaa visuaalista päättelyä 60 sekunnissa.",
+      "instructions": "Katso, kuinka kuvio muuttuu askeleelta toiselle, ja napauta sitten sitä, joka tulee seuraavaksi. Kerää putki saadaksesi lisää kimalletta!",
+      "levelEasy": "Helppo",
+      "levelMedium": "Keskitaso",
+      "levelHard": "Vaikea",
+      "timeLeft": "Aikaa jäljellä",
+      "solved": "Ratkaistu",
+      "combo": "Putki {count}",
+      "whatNext": "Mikä tulee seuraavaksi?",
+      "feedbackGood": "Hienoa!",
+      "feedbackTry": "Melkein! Tämä oli se oikea.",
+      "optionLabel": "Vaihtoehto {n}",
+      "soundOn": "Ääni päällä",
+      "soundOff": "Ääni pois",
+      "done": "Ratkaisit {count} tehtävää 60 sekunnissa."
     }
   },
   "courses": {

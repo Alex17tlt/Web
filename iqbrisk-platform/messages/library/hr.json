@@ -37,6 +37,24 @@
     },
     "symbolMatch": {
       "name": "Uparivanje simbola"
+    },
+    "ruleRush": {
+      "name": "Utrka pravila",
+      "description": "Otkrij skriveno pravilo i odaberi što slijedi. Brzo vizualno zaključivanje u 60 sekundi.",
+      "instructions": "Promatraj kako se oblik mijenja iz koraka u korak, a zatim dodirni ono što slijedi. Napravi niz za dodatni sjaj!",
+      "levelEasy": "Lagano",
+      "levelMedium": "Srednje",
+      "levelHard": "Teško",
+      "timeLeft": "Preostalo vrijeme",
+      "solved": "Riješeno",
+      "combo": "Niz {count}",
+      "whatNext": "Što slijedi?",
+      "feedbackGood": "Bravo!",
+      "feedbackTry": "Skoro! Ovo je bilo točno.",
+      "optionLabel": "Opcija {n}",
+      "soundOn": "Zvuk uključen",
+      "soundOff": "Zvuk isključen",
+      "done": "Riješeno {count} zagonetki u 60 sekundi."
     }
   },
   "courses": {

@@ -96,6 +96,24 @@
       "levelLabel": "{size} × {size}",
       "trial": "{total}ラウンド中{current}回目",
       "done": "正解率{accuracy}: {total}個中{correct}個のタイルを正しく記憶しました。"
+    },
+    "ruleRush": {
+      "name": "ルール・ラッシュ",
+      "description": "隠れたルールを見つけて、次に来るものを選ぼう。60秒のスピード視覚推理。",
+      "instructions": "図形がステップごとにどう変わるか見て、次に来るものをタップ。連続正解でキラキラゲット!",
+      "levelEasy": "かんたん",
+      "levelMedium": "ふつう",
+      "levelHard": "むずかしい",
+      "timeLeft": "のこり時間",
+      "solved": "正解数",
+      "combo": "連続 {count}",
+      "whatNext": "次はどれ?",
+      "feedbackGood": "ナイス!",
+      "feedbackTry": "おしい!正解はこれでした。",
+      "optionLabel": "選択肢 {n}",
+      "soundOn": "サウンド オン",
+      "soundOff": "サウンド オフ",
+      "done": "60秒で {count} 問解きました。"
     }
   },
   "courses": {

@@ -364,8 +364,36 @@
   0%, 100% { box-shadow: 0 0 15px rgba(79, 121, 255, 0.2); }
   50% { box-shadow: 0 0 30px rgba(79, 121, 255, 0.45); }
 }
+/* Rule Rush */
+.rr-deal { animation: rr-deal 360ms cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: calc(var(--i, 0) * 70ms); }
+.rr-wobble { animation: rr-wobble 380ms ease-in-out both; }
+.rr-hop { animation: rr-hop 2.4s infinite ease-in-out; animation-delay: calc(var(--i, 0) * 0.6s); }
+.rr-float { animation: rr-float 3.2s infinite ease-in-out; animation-delay: calc(var(--i, 0) * 0.35s); }
+.rr-burst { animation: rr-burst 650ms ease-out both; }
+@keyframes rr-deal {
+  from { opacity: 0; transform: translateY(18px) scale(0.8) rotate(-6deg); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes rr-wobble {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-5deg) scale(0.97); }
+  75% { transform: rotate(5deg) scale(0.97); }
+}
+@keyframes rr-hop {
+  0%, 60%, 100% { transform: translateY(0); box-shadow: 0 0 0 rgba(79, 121, 255, 0); }
+  20% { transform: translateY(-6px); box-shadow: 0 8px 22px rgba(79, 121, 255, 0.35); }
+}
+@keyframes rr-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+@keyframes rr-burst {
+  from { opacity: 1; transform: translate(0, 0) scale(1); }
+  to { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.2); }
+}
 @media (prefers-reduced-motion: reduce) {
-  .iq-fade, .iq-pop, .fill, .iq-shake, .iq-pulse, .iq-glow { animation: none; }
+  .iq-fade, .iq-pop, .fill, .iq-shake, .iq-pulse, .iq-glow,
+  .rr-deal, .rr-wobble, .rr-hop, .rr-float, .rr-burst { animation: none; }
 }
 
 /* Japanese has no case and no word spaces. System fonts cover the glyphs Inter does not. */

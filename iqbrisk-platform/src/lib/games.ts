@@ -59,6 +59,15 @@ export const GAMES = [
     better: "higher",
     unit: "score",
   },
+  {
+    slug: "rule-rush",
+    msg: "ruleRush",
+    domain: "reasoning",
+    levels: [1, 2, 3],
+    defaultLevel: 1,
+    better: "higher",
+    unit: "score",
+  },
 ] as const;
 
 export type GameSlug = (typeof GAMES)[number]["slug"];
@@ -102,6 +111,14 @@ export function evaluateTier(slug: string, level: number, score: number): TierRe
       let thresholds = [50, 38, 26]; // 8 symbols default
       if (level === 6) thresholds = [55, 42, 28];
       if (level === 9) thresholds = [45, 34, 22];
+      if (score >= thresholds[0]) return { tier: "diamond", percentile: 3, percentileLabel: "Top 3%", xpBonus: 25 };
+      if (score >= thresholds[1]) return { tier: "gold", percentile: 15, percentileLabel: "Top 15%", xpBonus: 20 };
+      if (score >= thresholds[2]) return { tier: "silver", percentile: 35, percentileLabel: "Top 35%", xpBonus: 15 };
+      return { tier: "bronze", percentile: 60, percentileLabel: "Top 60%", xpBonus: 10 };
+    }
+    case "rule-rush": {
+      // Puzzles solved in 60s
+      const thresholds = level === 3 ? [11, 8, 5] : level === 2 ? [14, 10, 6] : [16, 12, 8];
       if (score >= thresholds[0]) return { tier: "diamond", percentile: 3, percentileLabel: "Top 3%", xpBonus: 25 };
       if (score >= thresholds[1]) return { tier: "gold", percentile: 15, percentileLabel: "Top 15%", xpBonus: 20 };
       if (score >= thresholds[2]) return { tier: "silver", percentile: 35, percentileLabel: "Top 35%", xpBonus: 15 };

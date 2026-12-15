@@ -37,6 +37,24 @@
     },
     "symbolMatch": {
       "name": "Přiřazování symbolů"
+    },
+    "ruleRush": {
+      "name": "Hon na pravidla",
+      "description": "Odhal skryté pravidlo a vyber, co přijde dál. Rychlé vizuální uvažování za 60 sekund.",
+      "instructions": "Sleduj, jak se tvar mění krok za krokem, a pak klepni na ten, který přijde další. Buduj sérii a přidej tomu lesk!",
+      "levelEasy": "Snadné",
+      "levelMedium": "Střední",
+      "levelHard": "Těžké",
+      "timeLeft": "Zbývá času",
+      "solved": "Vyřešeno",
+      "combo": "Série {count}",
+      "whatNext": "Co přijde dál?",
+      "feedbackGood": "Skvěle!",
+      "feedbackTry": "Skoro! Tohle byla ta správná.",
+      "optionLabel": "Možnost {n}",
+      "soundOn": "Zvuk zapnutý",
+      "soundOff": "Zvuk vypnutý",
+      "done": "Za 60 sekund jsi vyřešil/a {count} hlavolamů."
     }
   },
   "courses": {

@@ -37,6 +37,24 @@
     },
     "symbolMatch": {
       "name": "Dopasowywanie symboli"
+    },
+    "ruleRush": {
+      "name": "Wyścig reguł",
+      "description": "Odkryj ukrytą regułę i wybierz, co będzie następne. Szybkie rozumowanie wizualne w 60 sekund.",
+      "instructions": "Obserwuj, jak figura zmienia się z kroku na krok, a potem stuknij tę, która będzie następna. Buduj serię, żeby zgarnąć ekstra błysk!",
+      "levelEasy": "Łatwy",
+      "levelMedium": "Średni",
+      "levelHard": "Trudny",
+      "timeLeft": "Pozostały czas",
+      "solved": "Rozwiązane",
+      "combo": "Seria {count}",
+      "whatNext": "Co będzie następne?",
+      "feedbackGood": "Świetnie!",
+      "feedbackTry": "Prawie! To była poprawna odpowiedź.",
+      "optionLabel": "Opcja {n}",
+      "soundOn": "Dźwięk wł.",
+      "soundOff": "Dźwięk wył.",
+      "done": "Udało Ci się rozwiązać {count} łamigłówek w 60 sekund."
     }
   },
   "courses": {

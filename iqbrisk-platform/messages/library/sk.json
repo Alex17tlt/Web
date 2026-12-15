@@ -37,6 +37,24 @@
     },
     "symbolMatch": {
       "name": "Priraďovanie symbolov"
+    },
+    "ruleRush": {
+      "name": "Pretek pravidiel",
+      "description": "Odhaľ skryté pravidlo a vyber, čo príde ďalej. Rýchle vizuálne uvažovanie za 60 sekúnd.",
+      "instructions": "Sleduj, ako sa tvar mení krok za krokom, a potom klepni ten, ktorý príde ďalej. Buduj sériu a získaš extra iskry!",
+      "levelEasy": "Ľahké",
+      "levelMedium": "Stredné",
+      "levelHard": "Ťažké",
+      "timeLeft": "Zostáva",
+      "solved": "Vyriešené",
+      "combo": "Séria {count}",
+      "whatNext": "Čo príde ďalej?",
+      "feedbackGood": "Super!",
+      "feedbackTry": "Skoro! To bolo ono.",
+      "optionLabel": "Možnosť {n}",
+      "soundOn": "Zvuk zapnutý",
+      "soundOff": "Zvuk vypnutý",
+      "done": "Vyriešených hádaniek za 60 sekúnd: {count}"
     }
   },
   "courses": {

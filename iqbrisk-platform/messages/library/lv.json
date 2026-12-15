@@ -37,6 +37,24 @@
     },
     "symbolMatch": {
       "name": "Simbolu savietošana"
+    },
+    "ruleRush": {
+      "name": "Noteikumu ātrums",
+      "description": "Atrodi slēpto noteikumu un izvēlies, kas seko nākamais. Ātra vizuālā domāšana 60 sekundēs.",
+      "instructions": "Vēro, kā figūra mainās no soļa uz soli, un tad uzspied uz nākamās. Uzkrāj sēriju, lai spīdētu vēl spožāk!",
+      "levelEasy": "Viegls",
+      "levelMedium": "Vidējs",
+      "levelHard": "Grūts",
+      "timeLeft": "Atlikušais laiks",
+      "solved": "Atrisināts",
+      "combo": "Sērija {count}",
+      "whatNext": "Kas seko nākamais?",
+      "feedbackGood": "Malacis!",
+      "feedbackTry": "Gandrīz! Šī bija pareizā.",
+      "optionLabel": "Variants {n}",
+      "soundOn": "Skaņa ieslēgta",
+      "soundOff": "Skaņa izslēgta",
+      "done": "Atrisināji {count} mīklas 60 sekundēs."
     }
   },
   "courses": {

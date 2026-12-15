@@ -37,6 +37,24 @@
     },
     "symbolMatch": {
       "name": "Asocierea simbolurilor"
+    },
+    "ruleRush": {
+      "name": "Goana după reguli",
+      "description": "Descoperă regula ascunsă și alege ce urmează. Raționament vizual rapid în 60 de secunde.",
+      "instructions": "Privește cum se schimbă forma de la un pas la altul, apoi atinge figura care urmează. Fă o serie pentru un plus de sclipici!",
+      "levelEasy": "Ușor",
+      "levelMedium": "Mediu",
+      "levelHard": "Dificil",
+      "timeLeft": "Timp rămas",
+      "solved": "Rezolvate",
+      "combo": "Serie {count}",
+      "whatNext": "Ce urmează?",
+      "feedbackGood": "Bravo!",
+      "feedbackTry": "Aproape! Aceasta era varianta corectă.",
+      "optionLabel": "Varianta {n}",
+      "soundOn": "Sunet activat",
+      "soundOff": "Sunet dezactivat",
+      "done": "Ai rezolvat {count} puzzle-uri în 60 de secunde."
     }
   },
   "courses": {

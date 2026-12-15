@@ -96,6 +96,24 @@
       "matches": "Réussites",
       "combo": "Série",
       "done": "{count} symboles trouvés en 60 secondes avec {mistakes, plural, =0 {aucune erreur} one {# erreur} other {# erreurs}}."
+    },
+    "ruleRush": {
+      "name": "Rush des Règles",
+      "description": "Repère la règle cachée et choisis ce qui vient ensuite. Raisonnement visuel rapide en 60 secondes.",
+      "instructions": "Observe comment la forme change d'étape en étape, puis tape sur celle qui vient ensuite. Enchaîne les bonnes réponses pour faire briller ta série !",
+      "levelEasy": "Facile",
+      "levelMedium": "Moyen",
+      "levelHard": "Difficile",
+      "timeLeft": "Temps restant",
+      "solved": "Résolues",
+      "combo": "Série {count}",
+      "whatNext": "Quelle est la suite ?",
+      "feedbackGood": "Bravo !",
+      "feedbackTry": "Presque ! C'était la bonne.",
+      "optionLabel": "Option {n}",
+      "soundOn": "Son activé",
+      "soundOff": "Son désactivé",
+      "done": "Tu as résolu {count} énigmes en 60 secondes."
     }
   },
   "courses": {

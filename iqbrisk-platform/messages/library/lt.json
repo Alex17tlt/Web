@@ -37,6 +37,24 @@
     },
     "symbolMatch": {
       "name": "Simbolių susiejimas"
+    },
+    "ruleRush": {
+      "name": "Taisyklių lenktynės",
+      "description": "Atrask paslėptą taisyklę ir pasirink, kas bus toliau. Greitas vizualinis mąstymas per 60 sekundžių.",
+      "instructions": "Stebėk, kaip figūra keičiasi iš žingsnio į žingsnį, o tada bakstelėk tą, kuri bus toliau. Sukurk seriją ir gauk papildomo blizgesio!",
+      "levelEasy": "Lengva",
+      "levelMedium": "Vidutiniškai",
+      "levelHard": "Sunku",
+      "timeLeft": "Liko laiko",
+      "solved": "Išspręsta",
+      "combo": "Serija {count}",
+      "whatNext": "Kas bus toliau?",
+      "feedbackGood": "Puiku!",
+      "feedbackTry": "Beveik! Teisingas buvo šis.",
+      "optionLabel": "Variantas {n}",
+      "soundOn": "Garsas įjungtas",
+      "soundOff": "Garsas išjungtas",
+      "done": "Per 60 sekundžių išspręsta galvosūkių: {count}."
     }
   },
   "courses": {

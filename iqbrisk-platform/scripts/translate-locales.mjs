@@ -496,6 +496,7 @@ const LIBRARY_PREFIXES = [
   "progress.",
   "progressEmail.",
   "skills.",
+  "games.ruleRush.",
 ];
 
 function missingLibraryEntries(src, dest) {

@@ -96,6 +96,24 @@
       "levelLabel": "{size} × {size}",
       "trial": "Ronda {current} de {total}",
       "done": "Precisão {accuracy}: {correct} de {total} peças recordadas corretamente."
+    },
+    "ruleRush": {
+      "name": "Corrida às Regras",
+      "description": "Descobre a regra escondida e escolhe o que vem a seguir. Raciocínio visual rápido em 60 segundos.",
+      "instructions": "Observa como a forma muda a cada passo e toca na que vem a seguir. Faz uma sequência para ganhares brilho extra!",
+      "levelEasy": "Fácil",
+      "levelMedium": "Médio",
+      "levelHard": "Difícil",
+      "timeLeft": "Tempo restante",
+      "solved": "Resolvidos",
+      "combo": "Sequência {count}",
+      "whatNext": "O que vem a seguir?",
+      "feedbackGood": "Boa!",
+      "feedbackTry": "Quase! Era esta.",
+      "optionLabel": "Opção {n}",
+      "soundOn": "Som ligado",
+      "soundOff": "Som desligado",
+      "done": "Resolveste {count} puzzles em 60 segundos."
     }
   },
   "courses": {

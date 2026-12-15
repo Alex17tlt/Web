@@ -37,6 +37,24 @@
     },
     "symbolMatch": {
       "name": "Sembol Eşleştirme"
+    },
+    "ruleRush": {
+      "name": "Kural Koşusu",
+      "description": "Gizli kuralı bul ve sırada geleni seç. 60 saniyede hızlı görsel akıl yürütme.",
+      "instructions": "Şeklin adım adım nasıl değiştiğini izle, sonra sırada geleni seç. Seri yap, ekstra parıltı kazan!",
+      "levelEasy": "Kolay",
+      "levelMedium": "Orta",
+      "levelHard": "Zor",
+      "timeLeft": "Kalan süre",
+      "solved": "Çözülen",
+      "combo": "Seri {count}",
+      "whatNext": "Sırada ne var?",
+      "feedbackGood": "Harika!",
+      "feedbackTry": "Neredeyse! Doğru cevap buydu.",
+      "optionLabel": "Seçenek {n}",
+      "soundOn": "Ses açık",
+      "soundOff": "Ses kapalı",
+      "done": "60 saniyede {count} bulmaca çözdün."
     }
   },
   "courses": {

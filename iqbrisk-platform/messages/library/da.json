@@ -37,6 +37,24 @@
     },
     "symbolMatch": {
       "name": "Match symbolerne"
+    },
+    "ruleRush": {
+      "name": "Regel-Rush",
+      "description": "Spot den skjulte regel og vælg, hvad der kommer herefter. Hurtig visuel tænkning på 60 sekunder.",
+      "instructions": "Se hvordan figuren ændrer sig fra trin til trin, og tryk på den, der kommer herefter. Byg en streak for ekstra glimmer!",
+      "levelEasy": "Nem",
+      "levelMedium": "Mellem",
+      "levelHard": "Svær",
+      "timeLeft": "Tid tilbage",
+      "solved": "Løst",
+      "combo": "Streak {count}",
+      "whatNext": "Hvad kommer herefter?",
+      "feedbackGood": "Flot!",
+      "feedbackTry": "Næsten! Det var den rigtige.",
+      "optionLabel": "Mulighed {n}",
+      "soundOn": "Lyd til",
+      "soundOff": "Lyd fra",
+      "done": "Du løste {count} puslespil på 60 sekunder."
     }
   },
   "courses": {
