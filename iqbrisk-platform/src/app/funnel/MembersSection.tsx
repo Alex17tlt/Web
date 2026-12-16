@@ -42,50 +42,118 @@ function Bar({ label, count, total, tone = "brand", note }: { label: string; cou
   );
 }
 
-export function MembersSection({ report, rangeLabel }: { report: MembersReport; rangeLabel: string }) {
+const RATE_NOTE = "Each day's rate is the share of that day's members who did it that day.";
+const MINUTES_NOTE = "Each day averages members with tracked time that day.";
+
+function paymentIssues(count: number) {
+  return (
+    <span className="group/pay relative">
+      <button
+        type="button"
+        className="inline-flex h-5 w-5 cursor-help items-center justify-center rounded-full bg-rose-500/15 text-xs font-black leading-none text-rose-600 dark:text-rose-400"
+        aria-label={`${count.toLocaleString()} payment issues`}
+      >
+        !
+      </button>
+      <div className="invisible pointer-events-none absolute right-0 top-full z-30 mt-2 w-80 max-w-[90vw] rounded-2xl border border-line bg-surface p-4 text-left text-xs font-normal normal-case tracking-normal opacity-0 shadow-lg transition group-hover/pay:pointer-events-auto group-hover/pay:visible group-hover/pay:opacity-100 group-focus-within/pay:pointer-events-auto group-focus-within/pay:visible group-focus-within/pay:opacity-100">
+        <Suspense fallback={<p className="text-muted">Asking Stripe why the renewals failed…</p>}>
+          <PastDueBreakdown />
+        </Suspense>
+      </div>
+    </span>
+  );
+}
+
+export function MembersSection({ report, dynamics, rangeLabel }: { report: MembersReport; dynamics: MembersDynamics; rangeLabel: string }) {
   const { activeMembers: total, engagement, time, dead, levels } = report;
   const statusSub = Object.entries(report.byStatus)
     .map(([status, n]) => `${n.toLocaleString()} ${STATUS_LABELS[status] ?? status}`)
     .join(" · ");
   const deadTotal = dead.neverStarted + dead.lapsed;
+  const valueClass = "text-2xl text-ink";
+  const headlines: DynamicsCard[] = [
+    {
+      id: "activeMembers",
+      kind: "count",
+      label: "Active members",
+      value: total.toLocaleString(),
+      sub: statusSub || "No member has access right now.",
+      subClass: "mt-1 text-xs text-muted",
+      valueClass,
+      corner: report.byStatus.past_due > 0 ? paymentIssues(report.byStatus.past_due) : undefined,
+    },
+    {
+      id: "gameRate",
+      kind: "percent",
+      label: "Play games",
+      value: pct(engagement.games, total),
+      sub: `${engagement.games.toLocaleString()} of ${total.toLocaleString()} active members`,
+      valueClass,
+      detailNote: RATE_NOTE,
+    },
+    {
+      id: "testRate",
+      kind: "percent",
+      label: "Take tests",
+      value: pct(engagement.tests, total),
+      sub: `${engagement.tests.toLocaleString()} of ${total.toLocaleString()} active members`,
+      valueClass,
+      detailNote: RATE_NOTE,
+    },
+    {
+      id: "avgMinutes",
+      kind: "minutes",
+      label: "Avg time per active day",
+      value: minutes(time.avgMinutesPerActiveDay),
+      sub: time.trackedMembers ? `${time.trackedMembers.toLocaleString()} members tracked` : "No time tracked in this range yet.",
+      valueClass,
+      detailNote: MINUTES_NOTE,
+    },
+  ];
+  const lesson: DynamicsCard = {
+    id: "lessonRate",
+    kind: "percent",
+    label: "Completed a lesson",
+    value: pct(engagement.lessons, total),
+    sub: `${engagement.lessons.toLocaleString()} of ${total.toLocaleString()} active members`,
+    valueClass,
+    detailNote: RATE_NOTE,
+  };
+  const timeCards: DynamicsCard[] = [
+    {
+      id: "perActiveDay",
+      seriesId: "avgMinutes",
+      kind: "minutes",
+      label: "Per active day",
+      value: minutes(time.avgMinutesPerActiveDay),
+      sub: "Average on days they were active",
+      valueClass,
+      detailNote: MINUTES_NOTE,
+    },
+    {
+      id: "minutesPerMember",
+      plain: true,
+      label: "Per member, in range",
+      value: minutes(time.avgMinutesPerMember),
+      sub: "Average total per tracked member",
+      valueClass,
+    },
+    {
+      id: "medianMinutes",
+      kind: "minutes",
+      label: "Median member",
+      value: minutes(time.medianMinutesPerMember),
+      sub: "Half spend more, half less",
+      valueClass,
+      detailNote: "Each day is the median member with tracked time that day.",
+    },
+  ];
 
   return (
     <div className="space-y-6">
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <div className="group relative" tabIndex={report.byStatus.past_due ? 0 : undefined}>
-          <MetricCard
-            label="Active members"
-            value={total.toLocaleString()}
-            sub={statusSub || "No member has access right now."}
-            corner={
-              report.byStatus.past_due > 0 ? (
-                <span
-                  className="inline-flex h-5 w-5 shrink-0 cursor-help items-center justify-center rounded-full bg-rose-500/15 text-xs font-black leading-none text-rose-600 dark:text-rose-400"
-                  aria-label={`${report.byStatus.past_due.toLocaleString()} payment issues`}
-                >
-                  !
-                </span>
-              ) : undefined
-            }
-          />
-          {report.byStatus.past_due > 0 && (
-            <div className="invisible absolute left-0 top-full z-20 mt-2 w-80 max-w-[90vw] rounded-2xl border border-line bg-surface p-4 text-xs opacity-0 shadow-lg transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
-              <Suspense fallback={<p className="text-muted">Asking Stripe why the renewals failed…</p>}>
-                <PastDueBreakdown />
-              </Suspense>
-            </div>
-          )}
-        </div>
-        <MetricCard label="Play games" value={pct(engagement.games, total)} sub={`${engagement.games.toLocaleString()} of ${total.toLocaleString()} active members`} />
-        <MetricCard label="Take tests" value={pct(engagement.tests, total)} sub={`${engagement.tests.toLocaleString()} of ${total.toLocaleString()} active members`} />
-        <MetricCard
-          label="Avg time per active day"
-          value={minutes(time.avgMinutesPerActiveDay)}
-          sub={time.trackedMembers ? `${time.trackedMembers.toLocaleString()} members tracked` : "No time tracked in this range yet."}
-        />
-      </div>
-      <p className="-mt-3 text-xs text-muted">
-        Activity is counted over {rangeLabel}. Flow and country filters do not apply to member metrics.
+      <DynamicsCards cards={headlines} view={dynamics} gridClass="grid grid-cols-2 gap-4 lg:grid-cols-4" />
+      <p className="text-xs text-muted">
+        Activity is counted over {rangeLabel}. Flow and country filters do not apply to member metrics. Each day's rate uses that day's members.
       </p>
 
       <section className="card space-y-4 p-4 sm:p-6">
@@ -93,6 +161,7 @@ export function MembersSection({ report, rangeLabel }: { report: MembersReport; 
           <h2 className="text-lg font-extrabold text-ink">What active members do</h2>
           <p className="mt-0.5 text-xs text-muted">Share of active members with at least one completion in the range.</p>
         </div>
+        <DynamicsCards cards={[lesson]} view={dynamics} inset showNote={false} gridClass="grid grid-cols-2 gap-3 lg:grid-cols-4" />
         <div className="space-y-3.5">
           <Bar label="Played a game" count={engagement.games} total={total} />
           <Bar label="Finished a test" count={engagement.tests} total={total} />
@@ -108,11 +177,7 @@ export function MembersSection({ report, rangeLabel }: { report: MembersReport; 
             Active time only: the tab is visible and the member is clicking, tapping, typing or scrolling.
           </p>
         </div>
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-          <MetricCard label="Per active day" value={minutes(time.avgMinutesPerActiveDay)} sub="Average on days they were active" />
-          <MetricCard label="Per member, in range" value={minutes(time.avgMinutesPerMember)} sub="Average total per tracked member" />
-          <MetricCard label="Median member" value={minutes(time.medianMinutesPerMember)} sub="Half spend more, half less" />
-        </div>
+        <DynamicsCards cards={timeCards} view={dynamics} showNote={false} gridClass="grid grid-cols-1 gap-3 sm:grid-cols-3" />
         <p className="text-xs text-muted">
           {time.trackingSince
             ? `Tracking since ${time.trackingSince}: ${time.trackedMembers.toLocaleString()} of ${total.toLocaleString()} active members have tracked time. Earlier visits were never recorded.`

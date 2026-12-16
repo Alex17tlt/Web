@@ -17,10 +17,10 @@ execFileSync(process.execPath, ["node_modules/drizzle-kit/bin.cjs", "push", "--f
 
 const { db, backfillDashboardSeen } = await import("../src/db/index.ts");
 const { users, subscriptions, gameResults, activityLog, xpEvents, memberActivity } = await import("../src/db/schema.ts");
-const { classifyDead, classifyEngagement, summarizeTime, summarizePastDue, levelDistribution, DEAD_GRACE_DAYS, LAPSE_DAYS } = await import("../src/lib/members-metrics.ts");
+const { classifyDead, classifyEngagement, summarizeTime, summarizePastDue, levelDistribution, subscriptionCoversDay, DEAD_GRACE_DAYS, LAPSE_DAYS } = await import("../src/lib/members-metrics.ts");
 const { LEVEL_THRESHOLDS, levelForXp } = await import("../src/lib/game-results.ts");
 const { recordHeartbeat } = await import("../src/lib/heartbeat.ts");
-const { membersReport } = await import("../src/lib/members-report.ts");
+const { membersDynamics, membersReport } = await import("../src/lib/members-report.ts");
 const { pruneMemberActivity } = await import("../src/lib/jobs.ts");
 const { withHeartbeat } = await import("../src/lib/heartbeat-inject.ts");
 const { recordPaymentFailure, clearPaymentFailure } = await import("../src/lib/payment-failures.ts");
@@ -224,4 +224,64 @@ test("members from before dashboard_seen_at existed are backfilled once, so the 
   // Only L2, who signed up after the backfill and never opened the dashboard, stays "never entered": reported, not "dead".
   assert.equal(r.dead.neverEntered, 1);
   assert.equal(r.dead.newlyJoined, 2); // c and f
+});
+
+test("subscriptionCoversDay ends a canceled subscription at canceledAt and keeps canceling members until period end", () => {
+  const start = new Date("2026-06-06T00:00:00Z");
+  const end = new Date("2026-06-07T00:00:00Z");
+  const sub = (over) => ({
+    status: "active",
+    createdAt: new Date("2026-06-01T00:00:00Z"),
+    canceledAt: null,
+    currentPeriodEnd: new Date("2026-06-20T00:00:00Z"),
+    ...over,
+  });
+  assert.equal(subscriptionCoversDay(sub(), start, end), true);
+  assert.equal(subscriptionCoversDay(sub({ createdAt: new Date("2026-06-06T12:00:00Z") }), start, end), true);
+  assert.equal(subscriptionCoversDay(sub({ createdAt: end }), start, end), false);
+  assert.equal(subscriptionCoversDay(sub({ currentPeriodEnd: start }), start, end), false);
+  assert.equal(subscriptionCoversDay(sub({ status: "canceled", canceledAt: new Date("2026-06-06T01:00:00Z"), currentPeriodEnd: new Date("2026-12-01") }), start, end), true);
+  assert.equal(subscriptionCoversDay(sub({ status: "canceled", canceledAt: new Date("2026-06-05T00:00:00Z"), currentPeriodEnd: new Date("2026-12-01") }), start, end), false);
+  assert.equal(subscriptionCoversDay(sub({ status: "canceling", canceledAt: new Date("2026-06-01T00:00:00Z") }), start, end), true);
+  assert.equal(subscriptionCoversDay(sub({ status: "canceled", canceledAt: null, currentPeriodEnd: new Date("2026-06-05T00:00:00Z") }), start, end), false);
+  assert.equal(subscriptionCoversDay(sub({ status: "canceled", canceledAt: null, currentPeriodEnd: new Date("2026-06-08T00:00:00Z") }), start, end), true);
+});
+
+test("membersDynamics counts who was a member that day and the share who played", () => {
+  const at = (iso) => new Date(iso);
+  const user = (id) => db.insert(users).values({ id, email: `${id}@x.y`, username: id }).run();
+  user("dyn-a");
+  user("dyn-g");
+  user("dyn-r");
+  user("dyn-x");
+  db.insert(subscriptions).values({ id: "s-dyn-a", userId: "dyn-a", provider: "fake", status: "active", createdAt: at("2026-05-31T21:00:00Z"), currentPeriodEnd: at("2099-01-01T00:00:00Z") }).run();
+  db.insert(subscriptions).values({ id: "s-dyn-g", userId: "dyn-g", provider: "fake", status: "canceled", createdAt: at("2026-05-01T00:00:00Z"), canceledAt: at("2026-06-06T09:00:00Z"), currentPeriodEnd: at("2099-01-01T00:00:00Z") }).run();
+  db.insert(subscriptions).values({ id: "s-dyn-r-old", userId: "dyn-r", provider: "fake", status: "canceled", createdAt: at("2026-05-01T00:00:00Z"), canceledAt: at("2026-05-15T00:00:00Z"), currentPeriodEnd: at("2026-05-15T00:00:00Z") }).run();
+  db.insert(subscriptions).values({ id: "s-dyn-r", userId: "dyn-r", provider: "fake", status: "active", createdAt: at("2026-06-08T07:00:00Z"), currentPeriodEnd: at("2099-01-01T00:00:00Z") }).run();
+  db.insert(gameResults).values({ id: "dyn-game-a", userId: "dyn-a", game: "schulte", level: 3, score: 1000, createdAt: at("2026-06-06T10:00:00Z") }).run();
+  db.insert(gameResults).values({ id: "dyn-game-x", userId: "dyn-x", game: "schulte", level: 3, score: 1000, createdAt: at("2026-06-06T10:00:00Z") }).run();
+  for (const row of [
+    { id: "dyn-time-a", userId: "dyn-a", seconds: 120 },
+    { id: "dyn-time-g", userId: "dyn-g", seconds: 60 },
+    { id: "dyn-time-r", userId: "dyn-r", seconds: 600 },
+    { id: "dyn-time-x", userId: "dyn-x", seconds: 9999 },
+  ]) {
+    db.insert(memberActivity).values({ ...row, day: "2026-06-06", lastBeatAt: at("2026-06-06T10:00:00Z") }).run();
+  }
+
+  const view = membersDynamics("2026-06-04", "2026-06-10");
+  const on = (day) => view.days.indexOf(day);
+  assert.deepEqual(view.days, ["2026-06-04", "2026-06-05", "2026-06-06", "2026-06-07", "2026-06-08", "2026-06-09", "2026-06-10"]);
+  assert.equal(view.note, null);
+  assert.equal(view.series.activeMembers[on("2026-06-04")], 2);
+  assert.equal(view.series.gameRate[on("2026-06-04")], 0);
+  assert.equal(view.series.activeMembers[on("2026-06-06")], 2);
+  assert.equal(view.series.gameRate[on("2026-06-06")], 50);
+  assert.equal(view.series.testRate[on("2026-06-06")], 0);
+  assert.equal(view.series.avgMinutes[on("2026-06-06")], 1.5);
+  assert.equal(view.series.medianMinutes[on("2026-06-06")], 1.5);
+  assert.equal(view.series.activeMembers[on("2026-06-07")], 1);
+  assert.equal(view.series.gameRate[on("2026-06-07")], 0);
+  assert.equal(view.series.activeMembers[on("2026-06-08")], 2);
+  assert.equal(view.series.avgMinutes[on("2026-06-08")], null);
 });

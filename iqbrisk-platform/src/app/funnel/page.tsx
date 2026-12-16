@@ -36,7 +36,7 @@ import { DateRangeFilter } from "./DateRangeFilter";
 import { CountryPicker } from "./CountryPicker";
 import { MetaAdsSection } from "./MetaAdsSection";
 import { MembersSection } from "./MembersSection";
-import { membersReport } from "@/lib/members-report";
+import { membersDynamics, membersReport } from "@/lib/members-report";
 import { MetricCard, ProfitCard, ProfitFallback, StripeBalanceFallback, StripeBalanceSection } from "./RevenueExtras";
 import { DynamicsCards, type DynamicsCard } from "./dynamics/DynamicsCards";
 
@@ -1315,7 +1315,7 @@ export default async function FunnelPage({
     return (
       <main className="mx-auto max-w-6xl px-3 sm:px-6 md:px-8 py-6 sm:py-8 space-y-6 sm:space-y-8 overflow-x-hidden">
         {header}
-        <MembersSection report={membersReport(since, until)} rangeLabel={displayLabel} />
+        <MembersSection report={membersReport(since, until)} dynamics={membersDynamics(fromKey, toKey)} rangeLabel={displayLabel} />
       </main>
     );
   }
