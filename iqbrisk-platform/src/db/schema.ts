@@ -100,6 +100,11 @@ export const subscriptions = sqliteTable(
     currency: text("currency"), // "USD" / "EUR" / "JPY" as actually charged; null on old rows
     trialReminderSentAt: integer("trial_reminder_sent_at", { mode: "timestamp_ms" }),
     canceledAt: integer("canceled_at", { mode: "timestamp_ms" }),
+    // Why the latest renewal failed. Set by invoice.payment_failed, cleared when the member recovers.
+    paymentFailedAt: integer("payment_failed_at", { mode: "timestamp_ms" }),
+    paymentFailCode: text("payment_fail_code"), // Stripe decline_code, else code (e.g. "insufficient_funds")
+    paymentFailMessage: text("payment_fail_message"),
+    paymentFailAttempts: integer("payment_fail_attempts"),
     createdAt: createdAt(),
   },
   (t) => [index("subscriptions_user_idx").on(t.userId)],

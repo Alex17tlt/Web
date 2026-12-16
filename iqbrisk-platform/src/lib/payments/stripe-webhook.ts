@@ -7,7 +7,8 @@ import { sendPaymentFailedEmail, sendRenewalReceiptEmail } from "@/lib/email";
 import { funnelSessionOk, recordFunnelStep } from "@/lib/funnel";
 import { fulfillCheckout } from "@/lib/fulfillment";
 import { captureServerEvent } from "@/lib/posthog-server";
-import { idOf, localStatus, payKindFromIntentError, periodEnd, stripe } from "./stripe";
+import { clearPaymentFailure, recordPaymentFailure } from "@/lib/payment-failures";
+import { idOf, latestPaymentFailure, localStatus, payKindFromIntentError, periodEnd, stripe } from "./stripe";
 
 export async function handleStripeEvent(event: Stripe.Event) {
   switch (event.type) {
@@ -202,6 +203,7 @@ async function syncSubscription(stripeSubId: string) {
     })
     .where(eq(subscriptions.id, local.id))
     .run();
+  if (status !== "past_due") clearPaymentFailure(local.id); // recovered or ended: the old reason no longer applies
 }
 
 /** A report charge locks only the report. Returns true when this charge is that purchase. */
@@ -350,6 +352,15 @@ async function onInvoice(invoice: Stripe.Invoice, kind: "paid" | "failed") {
       });
     } catch (err) {
       console.error("[stripe] renewal telemetry failed", inv.id, err);
+    }
+  }
+
+  if (kind === "failed") {
+    try {
+      const reason = await latestPaymentFailure(local.providerCustomerId, idOf(inv.payment_intent ?? null));
+      recordPaymentFailure(local.id, { ...reason, attempts: inv.attempt_count ?? null });
+    } catch (err) {
+      console.error("[stripe] storing payment failure reason failed", inv.id, err); // never fail the webhook over telemetry
     }
   }
 

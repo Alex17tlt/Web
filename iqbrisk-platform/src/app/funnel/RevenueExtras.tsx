@@ -1,4 +1,5 @@
 import "server-only";
+import type { ReactNode } from "react";
 import { formatMoney } from "@/lib/format";
 import { loadAdProfit } from "@/lib/ad-profit";
 import type { BalanceBucket } from "@/lib/revenue-metrics";
@@ -16,10 +17,13 @@ function nativeMoney(amount: number, currency: string) {
   }
 }
 
-export function MetricCard({ label, value, sub }: { label: string; value: string; sub?: string }) {
+export function MetricCard({ label, value, sub, corner }: { label: string; value: string; sub?: string; corner?: ReactNode }) {
   return (
     <div className="card p-5">
-      <div className="text-xs font-bold uppercase tracking-wider text-muted">{label}</div>
+      <div className="flex items-start justify-between gap-2">
+        <div className="text-xs font-bold uppercase tracking-wider text-muted">{label}</div>
+        {corner}
+      </div>
       <div className="mt-2 text-2xl font-black tracking-tight text-ink">{value}</div>
       {sub && <p className="mt-1 text-xs text-muted">{sub}</p>}
     </div>

@@ -22,6 +22,7 @@ const { recordHeartbeat } = await import("../src/lib/heartbeat.ts");
 const { membersReport } = await import("../src/lib/members-report.ts");
 const { pruneMemberActivity } = await import("../src/lib/jobs.ts");
 const { withHeartbeat } = await import("../src/lib/heartbeat-inject.ts");
+const { recordPaymentFailure, clearPaymentFailure } = await import("../src/lib/payment-failures.ts");
 
 const DAY = 86_400_000;
 const now = new Date();
@@ -78,6 +79,27 @@ test("summarizePastDue buckets by decline reason and separates stale local statu
   ]);
   assert.equal(s.noRetryLeft, 1); // stale and unreachable rows never count as "no retry left"
   assert.deepEqual(summarizePastDue([]), { total: 0, groups: [], noRetryLeft: 0 });
+});
+
+test("payment failure reason is stored per attempt and cleared on recovery", () => {
+  db.insert(users).values({ id: "pf", email: "pf@x.y", username: "pf" }).run();
+  db.insert(subscriptions).values({ id: "s-pf", userId: "pf", provider: "stripe", status: "past_due", currentPeriodEnd: new Date("2020-01-01") }).run(); // expired, so it is not an "active member" in the report test below
+  const read = () => db.select().from(subscriptions).all().find((s) => s.id === "s-pf");
+
+  recordPaymentFailure("s-pf", { code: "insufficient_funds", message: "Your card has insufficient funds.", attempts: 1 }, new Date("2026-12-01T10:00:00Z"));
+  assert.equal(read().paymentFailCode, "insufficient_funds");
+  assert.equal(read().paymentFailAttempts, 1);
+
+  // A later attempt overwrites the earlier reason
+  recordPaymentFailure("s-pf", { code: "do_not_honor", message: "x".repeat(500), attempts: 2 }, new Date("2026-12-04T10:00:00Z"));
+  assert.equal(read().paymentFailCode, "do_not_honor");
+  assert.equal(read().paymentFailAttempts, 2);
+  assert.equal(read().paymentFailMessage.length, 300); // long messages are clipped
+  assert.equal(read().paymentFailedAt.toISOString(), "2026-12-04T10:00:00.000Z");
+
+  clearPaymentFailure("s-pf");
+  const cleared = read();
+  assert.deepEqual([cleared.paymentFailedAt, cleared.paymentFailCode, cleared.paymentFailMessage, cleared.paymentFailAttempts], [null, null, null, null]);
 });
 
 test("levelDistribution counts exact levels and cumulative reach", () => {

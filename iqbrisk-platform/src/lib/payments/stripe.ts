@@ -13,7 +13,30 @@ export function stripe() {
   return client;
 }
 
-export const idOf = (v: string | { id: string } | null | undefined) => (typeof v === "string" ? v : (v?.id ?? null));
+/**
+ * Why the latest charge on this customer failed, from the PaymentIntent's last_payment_error.
+ * Tries the invoice's own intent first, then the customer's most recent failed one (newer API versions
+ * no longer put payment_intent on the invoice). Never throws; returns nulls when Stripe has nothing.
+ */
+export async function latestPaymentFailure(customerId: string | null, paymentIntentId?: string | null) {
+  const none = { code: null as string | null, message: null as string | null };
+  try {
+    const s = stripe();
+    let pi: Stripe.PaymentIntent | null = paymentIntentId ? await s.paymentIntents.retrieve(paymentIntentId) : null;
+    if (!pi?.last_payment_error && customerId) {
+      const list = await s.paymentIntents.list({ customer: customerId, limit: 5 });
+      pi = list.data.find((p) => p.status !== "succeeded" && p.last_payment_error) ?? null;
+    }
+    const err = pi?.last_payment_error;
+    if (!err) return none;
+    return { code: err.decline_code || err.code || null, message: err.message ?? null };
+  } catch (err) {
+    console.error("[stripe] could not read the payment failure reason", err);
+    return none;
+  }
+}
+
+export const idOf =(v: string | { id: string } | null | undefined) => (typeof v === "string" ? v : (v?.id ?? null));
 
 // Field locations differ between Stripe API versions; read defensively.
 type SubShape = {

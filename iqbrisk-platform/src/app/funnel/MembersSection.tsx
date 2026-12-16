@@ -53,18 +53,27 @@ export function MembersSection({ report, rangeLabel }: { report: MembersReport; 
     <div className="space-y-6">
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         <div className="group relative" tabIndex={report.byStatus.past_due ? 0 : undefined}>
-          <MetricCard label="Active members" value={total.toLocaleString()} sub={statusSub || "No member has access right now."} />
+          <MetricCard
+            label="Active members"
+            value={total.toLocaleString()}
+            sub={statusSub || "No member has access right now."}
+            corner={
+              report.byStatus.past_due > 0 ? (
+                <span
+                  className="inline-flex h-5 w-5 shrink-0 cursor-help items-center justify-center rounded-full bg-rose-500/15 text-xs font-black leading-none text-rose-600 dark:text-rose-400"
+                  aria-label={`${report.byStatus.past_due.toLocaleString()} payment issues`}
+                >
+                  !
+                </span>
+              ) : undefined
+            }
+          />
           {report.byStatus.past_due > 0 && (
-            <>
-              <span className="pointer-events-none absolute top-3 right-3 rounded-full bg-rose-500/10 px-2 py-0.5 text-[10px] font-bold text-rose-600">
-                {report.byStatus.past_due.toLocaleString()} payment issues · hover
-              </span>
-              <div className="invisible absolute left-0 top-full z-20 mt-2 w-80 max-w-[90vw] rounded-2xl border border-line bg-surface p-4 text-xs opacity-0 shadow-lg transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
-                <Suspense fallback={<p className="text-muted">Asking Stripe why the renewals failed…</p>}>
-                  <PastDueBreakdown />
-                </Suspense>
-              </div>
-            </>
+            <div className="invisible absolute left-0 top-full z-20 mt-2 w-80 max-w-[90vw] rounded-2xl border border-line bg-surface p-4 text-xs opacity-0 shadow-lg transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+              <Suspense fallback={<p className="text-muted">Asking Stripe why the renewals failed…</p>}>
+                <PastDueBreakdown />
+              </Suspense>
+            </div>
           )}
         </div>
         <MetricCard label="Play games" value={pct(engagement.games, total)} sub={`${engagement.games.toLocaleString()} of ${total.toLocaleString()} active members`} />

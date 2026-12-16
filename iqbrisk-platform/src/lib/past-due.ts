@@ -2,7 +2,7 @@ import "server-only";
 import { db } from "@/db";
 import { subscriptions } from "@/db/schema";
 import { config } from "@/lib/config";
-import { stripe } from "@/lib/payments/stripe";
+import { latestPaymentFailure, stripe } from "@/lib/payments/stripe";
 import { summarizePastDue, type PastDueLookup, type PastDueSummary } from "@/lib/members-metrics";
 import { hasAccess } from "@/lib/queries";
 
@@ -32,13 +32,12 @@ async function lookupOne(sub: typeof subscriptions.$inferSelect): Promise<PastDu
     // Stripe no longer shows past_due: our row is stale, nothing more to look up.
     if (live.status !== "past_due") return { stripeStatus: live.status, code: null, noRetryLeft: false };
 
-    const [invoices, intents] = await Promise.all([
+    // The webhook stores the reason when a renewal fails. Rows that failed before that shipped have none: ask Stripe.
+    const [invoices, fetched] = await Promise.all([
       s.invoices.list({ subscription: sub.providerSubscriptionId, limit: 1 }),
-      sub.providerCustomerId ? s.paymentIntents.list({ customer: sub.providerCustomerId, limit: 5 }) : Promise.resolve(null),
+      sub.paymentFailCode ? Promise.resolve(null) : latestPaymentFailure(sub.providerCustomerId),
     ]);
-    const failedIntent = intents?.data.find((pi) => pi.status !== "succeeded" && pi.last_payment_error);
-    const err = failedIntent?.last_payment_error;
-    const code = err?.decline_code || err?.code || null;
+    const code = sub.paymentFailCode ?? fetched?.code ?? null;
     return { stripeStatus: live.status, code, noRetryLeft: invoices.data[0]?.next_payment_attempt == null };
   } catch (err) {
     console.error("[past-due] stripe lookup failed", sub.id, err);

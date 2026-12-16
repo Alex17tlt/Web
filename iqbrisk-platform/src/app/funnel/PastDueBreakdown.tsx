@@ -32,7 +32,9 @@ export async function PastDueBreakdown() {
           {result.noRetryLeft.toLocaleString()} have no further retry scheduled in Stripe.
         </p>
       )}
-      <p className="text-muted">Live from Stripe, refreshed every 10 minutes.</p>
+      <p className="text-muted">
+        Saved when each renewal failed; failures from before that was tracked are read from Stripe. Refreshed every 10 minutes.
+      </p>
     </div>
   );
 }

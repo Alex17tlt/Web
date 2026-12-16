@@ -155,6 +155,20 @@ function ensureMemberActivityStorage(sqlite: Database.Database) {
   `);
 }
 
+/** Failed-renewal reason columns on subscriptions. Safe to run on every start; db:push creates the same on fresh databases. */
+function ensureSubscriptionPaymentFailure(sqlite: Database.Database) {
+  const table = sqlite.prepare("SELECT 1 AS ok FROM sqlite_master WHERE type = 'table' AND name = 'subscriptions'").get();
+  if (!table) return;
+  const cols = (sqlite.prepare("PRAGMA table_info(subscriptions)").all() as { name: string }[]).map((c) => c.name);
+  const add = (name: string, type: string) => {
+    if (!cols.includes(name)) sqlite.exec(`ALTER TABLE subscriptions ADD COLUMN ${name} ${type}`);
+  };
+  add("payment_failed_at", "integer");
+  add("payment_fail_code", "text");
+  add("payment_fail_message", "text");
+  add("payment_fail_attempts", "integer");
+}
+
 function open() {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   const sqlite = new Database(file);
@@ -167,6 +181,7 @@ function open() {
   ensureAchievementStorage(sqlite);
   ensureDashboardSeen(sqlite);
   ensureMemberActivityStorage(sqlite);
+  ensureSubscriptionPaymentFailure(sqlite);
   return drizzle(sqlite, { schema });
 }
 
