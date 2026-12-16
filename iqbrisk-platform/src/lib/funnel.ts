@@ -936,19 +936,11 @@ const DYNAMICS_MIN_DAYS = 7;
 const DYNAMICS_MAX_DAYS = 31;
 const DAY_MS = 86_400_000;
 
-/**
- * Metrics for each calendar day (UTC+3), computed by the same reports as the headline numbers.
- * One selected day, or "all time", is widened to a window that still shows a trend.
- */
-export function dynamicsReport(params: {
-  from?: string | null;
-  to?: string | null;
-  flowId?: string | null;
-  country?: string | null;
-}): DynamicsReport {
+/** Calendar window for a sparkline. One selected day, or "all time", is widened so there is a trend to read. */
+export function dynamicsWindow(from?: string | null, to?: string | null): { start: Date; end: Date; note: string | null } {
   const today = utcToday();
-  let start = utcDay(params.from);
-  let end = utcDay(params.to);
+  let start = utcDay(from);
+  let end = utcDay(to);
   let note: string | null = null;
 
   if (!start || !end) {
@@ -966,6 +958,21 @@ export function dynamicsReport(params: {
       note = `Showing ${DYNAMICS_MIN_DAYS} days up to ${dayKey(end)} so there is a trend to read.`;
     }
   }
+
+  return { start, end, note };
+}
+
+/**
+ * Metrics for each calendar day (UTC+3), computed by the same reports as the headline numbers.
+ * One selected day, or "all time", is widened to a window that still shows a trend.
+ */
+export function dynamicsReport(params: {
+  from?: string | null;
+  to?: string | null;
+  flowId?: string | null;
+  country?: string | null;
+}): DynamicsReport {
+  const { start, end, note } = dynamicsWindow(params.from, params.to);
 
   const flowId = params.flowId && params.flowId !== "all" ? params.flowId : null;
   const country = params.country && params.country !== "all" ? params.country : null;

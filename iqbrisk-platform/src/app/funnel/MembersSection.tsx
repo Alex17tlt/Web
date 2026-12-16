@@ -1,8 +1,8 @@
 import "server-only";
 import { Suspense } from "react";
-import type { MembersReport } from "@/lib/members-report";
+import type { MembersDynamics, MembersReport } from "@/lib/members-report";
+import { DynamicsCards, type DynamicsCard } from "./dynamics/DynamicsCards";
 import { PastDueBreakdown } from "./PastDueBreakdown";
-import { MetricCard } from "./RevenueExtras";
 
 const STATUS_LABELS: Record<string, string> = {
   trialing: "on paid trial",
@@ -139,6 +139,11 @@ export function MembersSection({ report, rangeLabel }: { report: MembersReport; 
           <Bar label="Never started" count={dead.neverStarted} total={dead.pool} tone="rose" note={`dashboard seen over ${dead.graceDays} days ago, nothing done ever`} />
           <Bar label="Lapsed" count={dead.lapsed} total={dead.pool} tone="amber" note={`did something once, nothing in ${dead.lapseDays}+ days`} />
         </div>
+        {dead.neverEntered > 0 && (
+          <p className="text-xs text-muted">
+            {dead.neverEntered.toLocaleString()} more active {dead.neverEntered === 1 ? "member has" : "members have"} never opened the dashboard at all. They are not counted above, because dead means entered once and stopped.
+          </p>
+        )}
         {dead.newlyJoined > 0 && (
           <p className="text-xs text-muted">
             {dead.newlyJoined.toLocaleString()} more joined in the last {dead.graceDays} days and have not started yet. They are not counted as dead.

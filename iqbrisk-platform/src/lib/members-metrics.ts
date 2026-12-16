@@ -87,6 +87,20 @@ export type TimeSummary = {
   medianMinutesPerMember: number | null;
 };
 
+/**
+ * Whether a subscription covered the half-open interval [dayStart, dayEnd).
+ * Canceled rows end at canceledAt. Every other status keeps access until currentPeriodEnd,
+ * including "canceling", which has already set canceledAt but has not ended yet.
+ */
+export function subscriptionCoversDay(
+  sub: { status: string; createdAt: Date; canceledAt: Date | null; currentPeriodEnd: Date },
+  dayStart: Date,
+  dayEnd: Date,
+): boolean {
+  const end = sub.status === "canceled" ? (sub.canceledAt ?? sub.currentPeriodEnd) : sub.currentPeriodEnd;
+  return sub.createdAt < dayEnd && end > dayStart;
+}
+
 export function summarizeTime(rows: TimeRow[]): TimeSummary {
   const tracked = rows.filter((r) => r.seconds > 0 && r.days > 0);
   if (!tracked.length) {

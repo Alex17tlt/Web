@@ -1,7 +1,7 @@
 import type { DynamicsDay, DynamicsReport } from "@/lib/funnel";
 
 /** money = USD cents, currency = whole units in a given currency, ratio = a multiple such as ROAS. */
-export type MetricKind = "count" | "percent" | "money" | "currency" | "ratio";
+export type MetricKind = "count" | "percent" | "money" | "currency" | "ratio" | "minutes";
 
 export type MetricId =
   | "visitors"
@@ -46,6 +46,10 @@ export function formatMetric(kind: MetricKind, value: number | null, currency = 
   if (kind === "percent") {
     if (value > 0 && value < 0.005) return "<0.01%";
     return `${(Math.round(value * 100) / 100).toFixed(2)}%`;
+  }
+  if (kind === "minutes") {
+    if (value < 1) return `${Math.round(value * 60)} sec`;
+    return `${(Math.round(value * 10) / 10).toLocaleString("en")} min`;
   }
   return Math.round(value).toLocaleString("en");
 }

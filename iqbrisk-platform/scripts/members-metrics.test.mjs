@@ -6,6 +6,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { test } from "node:test";
+import Database from "better-sqlite3";
 
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), "iqb-members-"));
 process.env.DATABASE_PATH = path.join(dir, "app.db");
@@ -14,7 +15,7 @@ execFileSync(process.execPath, ["node_modules/drizzle-kit/bin.cjs", "push", "--f
   stdio: "ignore",
 });
 
-const { db } = await import("../src/db/index.ts");
+const { db, backfillDashboardSeen } = await import("../src/db/index.ts");
 const { users, subscriptions, gameResults, activityLog, xpEvents, memberActivity } = await import("../src/db/schema.ts");
 const { classifyDead, classifyEngagement, summarizeTime, summarizePastDue, levelDistribution, DEAD_GRACE_DAYS, LAPSE_DAYS } = await import("../src/lib/members-metrics.ts");
 const { LEVEL_THRESHOLDS, levelForXp } = await import("../src/lib/game-results.ts");
@@ -182,6 +183,7 @@ test("membersReport: active members, engagement, dead tiers, time and levels", (
   assert.equal(r.dead.neverStarted, 1); // b
   assert.equal(r.dead.lapsed, 1); // d, even though it is outside the 7-day range
   assert.equal(r.dead.newlyJoined, 1); // c
+  assert.equal(r.dead.neverEntered, 1); // f
 
   assert.equal(r.time.trackedMembers, 1);
   assert.equal(r.time.avgMinutesPerActiveDay, 2);
@@ -193,4 +195,33 @@ test("membersReport: active members, engagement, dead tiers, time and levels", (
   assert.equal(r.levels[2].count, 1);
   assert.equal(r.levels[2].reached, 1);
   assert.equal(r.levels.reduce((s, l) => s + l.count, 0), 5);
+});
+
+test("members from before dashboard_seen_at existed are backfilled once, so the dead tiers can see them", () => {
+  // Production shape: `db:push` already created the column, so every earlier member has NULL.
+  const created = ago(40);
+  db.insert(users).values({ id: "L1", email: "l1@x.y", username: "l1", createdAt: created }).run();
+  db.insert(subscriptions).values({ id: "s-L1", userId: "L1", provider: "fake", status: "active", currentPeriodEnd: new Date("2099-01-01") }).run();
+  assert.equal(db.select().from(users).all().find((u) => u.id === "L1").dashboardSeenAt, null);
+
+  const raw = new Database(process.env.DATABASE_PATH);
+  raw.pragma("user_version = 0"); // a database that has never run the backfill
+  backfillDashboardSeen(raw);
+  assert.equal(db.select().from(users).all().find((u) => u.id === "L1").dashboardSeenAt.getTime(), created.getTime());
+  assert.equal(raw.pragma("user_version", { simple: true }), 1);
+
+  // Runs once: a member who signs up later and never opens the dashboard must stay "never entered".
+  db.insert(users).values({ id: "L2", email: "l2@x.y", username: "l2", createdAt: ago(10) }).run();
+  db.insert(subscriptions).values({ id: "s-L2", userId: "L2", provider: "fake", status: "active", currentPeriodEnd: new Date("2099-01-01") }).run();
+  backfillDashboardSeen(raw);
+  assert.equal(db.select().from(users).all().find((u) => u.id === "L2").dashboardSeenAt, null);
+  raw.close();
+
+  const r = membersReport(null, null, now);
+  assert.equal(r.dead.neverStarted, 2); // b from the report test, plus the backfilled legacy member L1
+  assert.equal(r.dead.lapsed, 1);
+  // The first backfill also reached f (still NULL from the report test): now "seen at signup", so inside the grace period.
+  // Only L2, who signed up after the backfill and never opened the dashboard, stays "never entered": reported, not "dead".
+  assert.equal(r.dead.neverEntered, 1);
+  assert.equal(r.dead.newlyJoined, 2); // c and f
 });

@@ -128,14 +128,25 @@ function ensureAchievementStorage(sqlite: Database.Database) {
   `);
 }
 
-/** First dashboard visit. Existing members are marked seen once, when the column is added. */
-function ensureDashboardSeen(sqlite: Database.Database) {
+/** PRAGMA user_version once this backfill has run. */
+const DASHBOARD_SEEN_BACKFILLED = 1;
+
+/**
+ * First dashboard visit. Members who existed before the column are marked seen at signup, exactly once.
+ * This must not depend on the column being missing: `db:push` runs before the app starts and already adds
+ * the column, which used to make the old "column is new" check skip the backfill and leave every earlier
+ * member with no value (so analytics could not see them). Tracked by user_version instead.
+ */
+export function backfillDashboardSeen(sqlite: Database.Database) {
   const users = sqlite.prepare("SELECT 1 AS ok FROM sqlite_master WHERE type = 'table' AND name = 'users'").get();
   if (!users) return;
   const cols = sqlite.prepare("PRAGMA table_info(users)").all() as { name: string }[];
-  if (cols.some((col) => col.name === "dashboard_seen_at")) return;
-  sqlite.exec("ALTER TABLE users ADD COLUMN dashboard_seen_at integer");
-  sqlite.exec("UPDATE users SET dashboard_seen_at = created_at");
+  if (!cols.some((col) => col.name === "dashboard_seen_at")) {
+    sqlite.exec("ALTER TABLE users ADD COLUMN dashboard_seen_at integer");
+  }
+  if ((sqlite.pragma("user_version", { simple: true }) as number) >= DASHBOARD_SEEN_BACKFILLED) return;
+  sqlite.exec("UPDATE users SET dashboard_seen_at = created_at WHERE dashboard_seen_at IS NULL");
+  sqlite.pragma(`user_version = ${DASHBOARD_SEEN_BACKFILLED}`);
 }
 
 /** Time-on-platform heartbeats. Safe to run on every start; db:push creates the same on fresh databases. */
@@ -179,7 +190,7 @@ function open() {
   ensureSubscriptionRenewalsTable(sqlite);
   ensureActivityStorage(sqlite);
   ensureAchievementStorage(sqlite);
-  ensureDashboardSeen(sqlite);
+  backfillDashboardSeen(sqlite);
   ensureMemberActivityStorage(sqlite);
   ensureSubscriptionPaymentFailure(sqlite);
   return drizzle(sqlite, { schema });

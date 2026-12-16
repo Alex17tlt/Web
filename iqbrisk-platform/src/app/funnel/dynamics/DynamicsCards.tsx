@@ -9,6 +9,8 @@ import { deltaOf, METRICS, shortDay, viewFromReport, type DynamicsView, type Met
 export type DynamicsCard = {
   /** A site metric id (see METRICS), or any id that has a series in `view` together with `kind`. */
   id: string;
+  /** Series key when it differs from `id`, so two cards can share one line. */
+  seriesId?: string;
   /** Needed for ids that are not site metrics. */
   kind?: MetricKind;
   currency?: string;
@@ -21,6 +23,12 @@ export type DynamicsCard = {
   subClass?: string;
   /** Spans the whole row and uses the large hero style (ARPPU). */
   featured?: boolean;
+  /** Shown in the label row, beside the trend icon. */
+  corner?: ReactNode;
+  /** Replaces the default rate sentence under the day chart. */
+  detailNote?: string;
+  /** A headline with no daily series, kept in the same grid. */
+  plain?: boolean;
 };
 
 type Ctx = { from: string; to: string; flow: string; country: string };
@@ -108,7 +116,7 @@ function Status({ loading, error, retry }: { loading: boolean; error: string | n
 function TrendDetail({ card, data }: { card: DynamicsCard; data: DynamicsView }) {
   const { id, label, currency, good } = card;
   const kind = kindOf(card);
-  const values = data.series[id] ?? data.days.map(() => null);
+  const values = data.series[card.seriesId ?? id] ?? data.days.map(() => null);
   const days = data.days;
   return (
     <div className="space-y-3">
@@ -118,7 +126,7 @@ function TrendDetail({ card, data }: { card: DynamicsCard; data: DynamicsView })
       </div>
       <p className="text-[11px] text-muted">
         Daily {label.toLowerCase()}, {shortDay(days[0])} – {shortDay(days[days.length - 1])} ({data.timeZone}).{" "}
-        {kind === "percent" && "Each day's rate uses that day's own visitors. "}
+        {card.detailNote ? `${card.detailNote} ` : kind === "percent" ? "Each day's rate uses that day's own visitors. " : null}
         {id === "arppu" && "Each day counts only that day's paying users. "}
         {id === "payingUsers" && "A person who pays on two days is counted on both. "}
         {(id === "metaCpa" || id === "metaRoas") && "Each day divides that day's spend or revenue by that day's own totals; days with no trials or no spend show a gap. "}
@@ -160,12 +168,15 @@ export function DynamicsCards({
   view,
   gridClass,
   inset = false,
+  showNote = true,
 }: {
   cards: DynamicsCard[];
   ctx?: Ctx;
   view?: DynamicsView;
   gridClass: string;
   inset?: boolean;
+  /** The window note. Turn off when another group on the page already shows it. */
+  showNote?: boolean;
 }) {
   const [open, setOpen] = useState<string | null>(null);
   const loaded = useDynamics(ctx, Boolean(ctx) && !view);
@@ -178,34 +189,40 @@ export function DynamicsCards({
       <div className={`${gridClass} grid-flow-dense`}>
         {cards.map((card) => {
           const isOpen = open === card.id;
-          const kind = kindOf(card);
-          const values = data ? (data.series[card.id] ?? null) : null;
+          const kind = card.plain ? "count" : kindOf(card);
+          const values = data && !card.plain ? (data.series[card.seriesId ?? card.id] ?? null) : null;
           const real = values?.filter((v): v is number => v !== null) ?? [];
           const delta = values && real.length > 1 ? deltaOf(kind, real[real.length - 1], real[0]) : null;
           const shell = inset ? "rounded-xl border border-line bg-surface px-3 py-3 sm:px-4" : card.featured ? "card col-span-full p-6" : "card p-5";
+          const trendButton = hasDynamics && !card.plain && (
+            <button
+              type="button"
+              onClick={() => setOpen(isOpen ? null : card.id)}
+              aria-expanded={isOpen}
+              aria-label={`Show ${card.label} by day`}
+              title="Show by day"
+              className={`-m-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg transition hover:bg-brand/10 hover:text-brand focus-visible:opacity-100 pointer-coarse:opacity-100 ${
+                isOpen ? "bg-brand/10 text-brand opacity-100" : "text-muted opacity-0 group-hover:opacity-100"
+              }`}
+            >
+              <TrendIcon />
+            </button>
+          );
           return (
             <Fragment key={card.id}>
-              <div className={`${shell} group relative ${isOpen ? "ring-2 ring-brand/40" : ""}`}>
+              <div className={`${shell} group relative hover:z-20 focus-within:z-20 ${isOpen ? "ring-2 ring-brand/40" : ""}`}>
                 <CardBody
                   card={card}
                   trailing={
-                    hasDynamics && (
-                      <button
-                        type="button"
-                        onClick={() => setOpen(isOpen ? null : card.id)}
-                        aria-expanded={isOpen}
-                        aria-label={`Show ${card.label} by day`}
-                        title="Show by day"
-                        className={`-m-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg transition hover:bg-brand/10 hover:text-brand focus-visible:opacity-100 pointer-coarse:opacity-100 ${
-                          isOpen ? "bg-brand/10 text-brand opacity-100" : "text-muted opacity-0 group-hover:opacity-100"
-                        }`}
-                      >
-                        <TrendIcon />
-                      </button>
+                    (card.corner || trendButton) && (
+                      <span className="flex shrink-0 items-center gap-1">
+                        {card.corner}
+                        {trendButton}
+                      </span>
                     )
                   }
                 />
-                {hasDynamics && (
+                {hasDynamics && !card.plain && (
                   <button
                     type="button"
                     onClick={() => setOpen(isOpen ? null : card.id)}
@@ -237,7 +254,7 @@ export function DynamicsCards({
         })}
       </div>
       {error && !open && <Status loading={false} error={error} retry={retry} />}
-      {data?.note && !open && <p className="text-[11px] text-muted">Sparklines: {data.note}</p>}
+      {showNote && data?.note && !open && <p className="text-[11px] text-muted">Sparklines: {data.note}</p>}
     </div>
   );
 }
