@@ -418,7 +418,7 @@ let qT0=0, REOPEN=false;
 const getAttempt=()=>{try{return localStorage.getItem('iqb_attempt_id')||''}catch(e){return ''}};
 function funnelId(){try{let id=localStorage.getItem('iqb_sid');if(id)return id;id=(crypto.randomUUID?crypto.randomUUID():(Date.now().toString(36)+Math.random().toString(36).slice(2))).slice(0,80);localStorage.setItem('iqb_sid',id);return id}catch(e){return ''}}
 function reach(step){if(MOCK||!step)return;const sessionId=funnelId();if(!sessionId)return;try{fetch(API_BASE_URL+'/api/quiz/step',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sessionId,step}),keepalive:true}).catch(function(){})}catch(e){}}
-const META='2619855165180420';
+const META=window.META_PIXEL_ID||'';
 function fbclid(){try{const q=QS_.get('fbclid');if(q)sessionStorage.setItem('iqb_fbclid',q);return q||sessionStorage.getItem('iqb_fbclid')||''}catch(e){return ''}}
 function withFb(url){const fb=fbclid();if(!fb)return url;try{const u=new URL(url);if(!u.searchParams.has('fbclid'))u.searchParams.set('fbclid',fb);return u.toString()}catch(e){return url}}
 function fbMatch(email){if(typeof fbq==='function'&&email)fbq('init',META,{em:email})}

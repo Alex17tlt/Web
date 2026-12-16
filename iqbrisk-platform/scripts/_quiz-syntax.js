@@ -444,7 +444,7 @@ let qT0=0, REOPEN=false, memoryAttemptId='', memoryFunnelId='';
 const getAttempt=()=>{try{return memoryAttemptId||localStorage.getItem('iqb_attempt_id')||''}catch(e){return memoryAttemptId||''}};
 function funnelId(){try{let id=memoryFunnelId||localStorage.getItem('iqb_sid');if(id){memoryFunnelId=id;return id;}id=(crypto.randomUUID?crypto.randomUUID():(Date.now().toString(36)+Math.random().toString(36).slice(2))).slice(0,80);memoryFunnelId=id;localStorage.setItem('iqb_sid',id);return id}catch(e){return memoryFunnelId||''}}
 function reach(step,extra){try{if(window.posthog&&typeof window.posthog.capture==='function')window.posthog.capture('quiz_step',{step,sessionId:funnelId(),...(extra||{})});}catch(e){}if(MOCK||!step)return;const sessionId=funnelId();if(!sessionId)return;try{const body={sessionId,step,flow:st.flow||'default'};if(extra&&extra.seconds!=null)body.seconds=extra.seconds;fetch(API_BASE_URL+'/api/quiz/step',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),keepalive:true}).catch(function(){})}catch(e){}}
-const META='2619855165180420';
+const META=window.META_PIXEL_ID||'';
 function fbclid(){try{const q=QS_.get('fbclid');if(q)sessionStorage.setItem('iqb_fbclid',q);return q||sessionStorage.getItem('iqb_fbclid')||''}catch(e){return ''}}
 function withFb(url){const fb=fbclid();if(!fb)return url;try{const u=new URL(url);if(!u.searchParams.has('fbclid'))u.searchParams.set('fbclid',fb);return u.toString()}catch(e){return url}}
 function fbMatch(email){if(typeof fbq==='function'&&email)fbq('init',META,{em:email});try{if(email&&window.posthog&&typeof window.posthog.identify==='function')window.posthog.identify(email,{email});}catch(e){}}
@@ -1108,4 +1108,4 @@ async function loadPack(){QUIZ_LOCALE=pickLocale();const en=await fetch('i18n/en
   };
   window.addEventListener('hashchange',render);
   render();
-})();
+})();

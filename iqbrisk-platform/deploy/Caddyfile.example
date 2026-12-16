@@ -1,14 +1,19 @@
 # ── Landing + quiz (merge into your EXISTING iqbrisk.com block) ──
 iqbrisk.com, www.iqbrisk.com {
 	# Quiz: served by the quiz service (iqbrisk-quiz on 3002), shown on the brand domain
-	redir /test /test/ 308
+	# Pixel ID for the static quiz pages (read from META_PIXEL_ID by the quiz service)
+	handle /api/meta-pixel {
+		reverse_proxy 127.0.0.1:3002
+	}
+
+	redir /test /test/?{query} 308
 	handle /test/* {
 		rewrite /test/ /test/index.html?{query}
 		reverse_proxy 127.0.0.1:3002
 	}
 
 	# Quiz experiment: served by the quiz service (public/quiz)
-	redir /quiz /quiz/ 308
+	redir /quiz /quiz/?{query} 308
 	handle /quiz/* {
 		rewrite /quiz/ /quiz/index.html?{query}
 		reverse_proxy 127.0.0.1:3002
