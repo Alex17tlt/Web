@@ -12,7 +12,6 @@ export type Engagement = {
   games: boolean;
   tests: boolean;
   lessons: boolean;
-  gamesAndTests: boolean;
   none: boolean;
 };
 
@@ -21,9 +20,43 @@ export function classifyEngagement({ games, tests, lessons }: EngagementInput): 
     games: games > 0,
     tests: tests > 0,
     lessons: lessons > 0,
-    gamesAndTests: games > 0 && tests > 0,
     none: games + tests + lessons === 0,
   };
+}
+
+/** What Stripe says about one member we have marked past_due. */
+export type PastDueLookup = {
+  /** The subscription's status in Stripe right now. Null when Stripe could not be reached for this member. */
+  stripeStatus: string | null;
+  /** decline_code, else code, from the latest failed payment. Null when Stripe recorded none. */
+  code: string | null;
+  /** Stripe has no further retry scheduled. */
+  noRetryLeft: boolean;
+};
+
+export type PastDueGroup = { key: string; count: number };
+
+export type PastDueSummary = {
+  total: number;
+  /** Largest first. Keys: a Stripe decline/error code, "recovered", "unknown", "lookup_failed". */
+  groups: PastDueGroup[];
+  noRetryLeft: number;
+};
+
+/**
+ * Buckets past-due members by why the charge failed.
+ * "recovered" = Stripe no longer shows past_due, so our local status is stale and the member is not actually in trouble.
+ */
+export function summarizePastDue(rows: PastDueLookup[]): PastDueSummary {
+  const counts = new Map<string, number>();
+  let noRetryLeft = 0;
+  for (const row of rows) {
+    const key = row.stripeStatus === null ? "lookup_failed" : row.stripeStatus !== "past_due" ? "recovered" : (row.code ?? "unknown");
+    counts.set(key, (counts.get(key) ?? 0) + 1);
+    if (key !== "recovered" && key !== "lookup_failed" && row.noRetryLeft) noRetryLeft++;
+  }
+  const groups = [...counts.entries()].map(([key, count]) => ({ key, count })).sort((a, b) => b.count - a.count || a.key.localeCompare(b.key));
+  return { total: rows.length, groups, noRetryLeft };
 }
 
 /** null = not in scope (never entered the dashboard). */

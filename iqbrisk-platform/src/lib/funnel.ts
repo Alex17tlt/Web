@@ -1171,7 +1171,7 @@ const ERR_LABELS: Record<string, string> = {
 };
 
 /** Humanizes dec_/val_/err_ codes in one place. */
-function outcomeCodeLabel(code: string): string {
+export function outcomeCodeLabel(code: string): string {
   return ERR_LABELS[code] ?? DECLINE_LABELS[code] ?? VALIDATION_LABELS[code] ?? humanizeCode(code, "");
 }
 

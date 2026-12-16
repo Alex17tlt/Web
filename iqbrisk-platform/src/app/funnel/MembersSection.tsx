@@ -1,5 +1,7 @@
 import "server-only";
+import { Suspense } from "react";
 import type { MembersReport } from "@/lib/members-report";
+import { PastDueBreakdown } from "./PastDueBreakdown";
 import { MetricCard } from "./RevenueExtras";
 
 const STATUS_LABELS: Record<string, string> = {
@@ -50,7 +52,21 @@ export function MembersSection({ report, rangeLabel }: { report: MembersReport; 
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <MetricCard label="Active members" value={total.toLocaleString()} sub={statusSub || "No member has access right now."} />
+        <div className="group relative" tabIndex={report.byStatus.past_due ? 0 : undefined}>
+          <MetricCard label="Active members" value={total.toLocaleString()} sub={statusSub || "No member has access right now."} />
+          {report.byStatus.past_due > 0 && (
+            <>
+              <span className="pointer-events-none absolute top-3 right-3 rounded-full bg-rose-500/10 px-2 py-0.5 text-[10px] font-bold text-rose-600">
+                {report.byStatus.past_due.toLocaleString()} payment issues · hover
+              </span>
+              <div className="invisible absolute left-0 top-full z-20 mt-2 w-80 max-w-[90vw] rounded-2xl border border-line bg-surface p-4 text-xs opacity-0 shadow-lg transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                <Suspense fallback={<p className="text-muted">Asking Stripe why the renewals failed…</p>}>
+                  <PastDueBreakdown />
+                </Suspense>
+              </div>
+            </>
+          )}
+        </div>
         <MetricCard label="Play games" value={pct(engagement.games, total)} sub={`${engagement.games.toLocaleString()} of ${total.toLocaleString()} active members`} />
         <MetricCard label="Take tests" value={pct(engagement.tests, total)} sub={`${engagement.tests.toLocaleString()} of ${total.toLocaleString()} active members`} />
         <MetricCard
@@ -72,7 +88,6 @@ export function MembersSection({ report, rangeLabel }: { report: MembersReport; 
           <Bar label="Played a game" count={engagement.games} total={total} />
           <Bar label="Finished a test" count={engagement.tests} total={total} />
           <Bar label="Completed a lesson" count={engagement.lessons} total={total} />
-          <Bar label="Games and tests" count={engagement.gamesAndTests} total={total} />
           <Bar label="Did nothing in this range" count={engagement.none} total={total} tone="rose" />
         </div>
       </section>

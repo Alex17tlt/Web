@@ -24,7 +24,6 @@ export type MembersReport = {
     games: number;
     tests: number;
     lessons: number;
-    gamesAndTests: number;
     none: number;
   };
   time: TimeSummary & { trackingSince: string | null };
@@ -88,7 +87,7 @@ export function membersReport(since: Date | null, until: Date | null, now = new 
     activityInRange.set(r.userId, row);
   }
 
-  const engagement = { games: 0, tests: 0, lessons: 0, gamesAndTests: 0, none: 0 };
+  const engagement = { games: 0, tests: 0, lessons: 0, none: 0 };
   for (const userId of active) {
     const e = classifyEngagement({
       games: gamesInRange.get(userId) ?? 0,
@@ -98,7 +97,6 @@ export function membersReport(since: Date | null, until: Date | null, now = new 
     if (e.games) engagement.games++;
     if (e.tests) engagement.tests++;
     if (e.lessons) engagement.lessons++;
-    if (e.gamesAndTests) engagement.gamesAndTests++;
     if (e.none) engagement.none++;
   }
 

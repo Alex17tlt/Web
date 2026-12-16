@@ -16,7 +16,7 @@ execFileSync(process.execPath, ["node_modules/drizzle-kit/bin.cjs", "push", "--f
 
 const { db } = await import("../src/db/index.ts");
 const { users, subscriptions, gameResults, activityLog, xpEvents, memberActivity } = await import("../src/db/schema.ts");
-const { classifyDead, classifyEngagement, summarizeTime, levelDistribution, DEAD_GRACE_DAYS, LAPSE_DAYS } = await import("../src/lib/members-metrics.ts");
+const { classifyDead, classifyEngagement, summarizeTime, summarizePastDue, levelDistribution, DEAD_GRACE_DAYS, LAPSE_DAYS } = await import("../src/lib/members-metrics.ts");
 const { LEVEL_THRESHOLDS, levelForXp } = await import("../src/lib/game-results.ts");
 const { recordHeartbeat } = await import("../src/lib/heartbeat.ts");
 const { membersReport } = await import("../src/lib/members-report.ts");
@@ -47,7 +47,7 @@ test("classifyDead: grace period, never started, lapsed, alive", () => {
 });
 
 test("classifyEngagement and summarizeTime", () => {
-  assert.deepEqual(classifyEngagement({ games: 2, tests: 0, lessons: 0 }), { games: true, tests: false, lessons: false, gamesAndTests: false, none: false });
+  assert.deepEqual(classifyEngagement({ games: 2, tests: 0, lessons: 0 }), { games: true, tests: false, lessons: false, none: false });
   assert.equal(classifyEngagement({ games: 0, tests: 0, lessons: 0 }).none, true);
   assert.deepEqual(summarizeTime([]), { trackedMembers: 0, avgMinutesPerActiveDay: null, avgMinutesPerMember: null, medianMinutesPerMember: null });
   const t = summarizeTime([{ seconds: 600, days: 2 }, { seconds: 1800, days: 3 }, { seconds: 0, days: 0 }]);
@@ -55,6 +55,29 @@ test("classifyEngagement and summarizeTime", () => {
   assert.equal(t.avgMinutesPerActiveDay, 2400 / 60 / 5);
   assert.equal(t.avgMinutesPerMember, 20);
   assert.equal(t.medianMinutesPerMember, 20);
+});
+
+test("summarizePastDue buckets by decline reason and separates stale local status", () => {
+  const due = (code, noRetryLeft = false) => ({ stripeStatus: "past_due", code, noRetryLeft });
+  const s = summarizePastDue([
+    due("insufficient_funds"),
+    due("insufficient_funds", true),
+    due("authentication_required"),
+    due(null),
+    { stripeStatus: "active", code: null, noRetryLeft: false }, // Stripe says paid: our row is stale
+    { stripeStatus: "canceled", code: null, noRetryLeft: true },
+    { stripeStatus: null, code: null, noRetryLeft: false }, // Stripe unreachable for this one
+  ]);
+  assert.equal(s.total, 7);
+  assert.deepEqual(s.groups, [
+    { key: "insufficient_funds", count: 2 },
+    { key: "recovered", count: 2 },
+    { key: "authentication_required", count: 1 },
+    { key: "lookup_failed", count: 1 },
+    { key: "unknown", count: 1 },
+  ]);
+  assert.equal(s.noRetryLeft, 1); // stale and unreachable rows never count as "no retry left"
+  assert.deepEqual(summarizePastDue([]), { total: 0, groups: [], noRetryLeft: 0 });
 });
 
 test("levelDistribution counts exact levels and cumulative reach", () => {
@@ -130,7 +153,7 @@ test("membersReport: active members, engagement, dead tiers, time and levels", (
   assert.deepEqual(r.byStatus, { active: 5 });
 
   // Only a did anything in the last 7 days (d's game was 40 days ago)
-  assert.deepEqual(r.engagement, { games: 1, tests: 1, lessons: 0, gamesAndTests: 1, none: 4 });
+  assert.deepEqual(r.engagement, { games: 1, tests: 1, lessons: 0, none: 4 });
 
   // f never opened the dashboard, so it is outside the dead pool; e is churned
   assert.equal(r.dead.pool, 4);
