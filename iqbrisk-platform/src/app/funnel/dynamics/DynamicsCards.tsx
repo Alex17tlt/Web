@@ -201,8 +201,10 @@ export function DynamicsCards({
               aria-expanded={isOpen}
               aria-label={`Show ${card.label} by day`}
               title="Show by day"
-              className={`-m-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg transition hover:bg-brand/10 hover:text-brand focus-visible:opacity-100 pointer-coarse:opacity-100 ${
-                isOpen ? "bg-brand/10 text-brand opacity-100" : "text-muted opacity-0 group-hover:opacity-100"
+              className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border transition ${
+                isOpen
+                  ? "border-brand/30 bg-brand/10 text-brand"
+                  : "border-line bg-surface-2 text-muted hover:border-brand/40 hover:bg-brand/10 hover:text-brand"
               }`}
             >
               <TrendIcon />
