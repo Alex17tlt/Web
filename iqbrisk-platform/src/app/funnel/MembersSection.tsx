@@ -110,15 +110,6 @@ export function MembersSection({ report, dynamics, rangeLabel }: { report: Membe
       detailNote: MINUTES_NOTE,
     },
   ];
-  const lesson: DynamicsCard = {
-    id: "lessonRate",
-    kind: "percent",
-    label: "Completed a lesson",
-    value: pct(engagement.lessons, total),
-    sub: `${engagement.lessons.toLocaleString()} of ${total.toLocaleString()} active members`,
-    valueClass,
-    detailNote: RATE_NOTE,
-  };
   const timeCards: DynamicsCard[] = [
     {
       id: "perActiveDay",
@@ -161,7 +152,6 @@ export function MembersSection({ report, dynamics, rangeLabel }: { report: Membe
           <h2 className="text-lg font-extrabold text-ink">What active members do</h2>
           <p className="mt-0.5 text-xs text-muted">Share of active members with at least one completion in the range.</p>
         </div>
-        <DynamicsCards cards={[lesson]} view={dynamics} inset showNote={false} gridClass="grid grid-cols-2 gap-3 lg:grid-cols-4" />
         <div className="space-y-3.5">
           <Bar label="Played a game" count={engagement.games} total={total} />
           <Bar label="Finished a test" count={engagement.tests} total={total} />
