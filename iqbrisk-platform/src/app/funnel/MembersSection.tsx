@@ -2,6 +2,7 @@ import "server-only";
 import { Suspense } from "react";
 import type { MembersDynamics, MembersReport } from "@/lib/members-report";
 import { DynamicsCards, type DynamicsCard } from "./dynamics/DynamicsCards";
+import type { DynamicsView } from "./dynamics/metrics";
 import { PastDueBreakdown } from "./PastDueBreakdown";
 
 const STATUS_LABELS: Record<string, string> = {
@@ -64,7 +65,7 @@ function paymentIssues(count: number) {
   );
 }
 
-export function MembersSection({ report, dynamics, rangeLabel }: { report: MembersReport; dynamics: MembersDynamics; rangeLabel: string }) {
+export function MembersSection({ report, dynamics, preview, rangeLabel }: { report: MembersReport; dynamics: MembersDynamics; preview: DynamicsView; rangeLabel: string }) {
   const { activeMembers: total, engagement, time, dead, levels } = report;
   const statusSub = Object.entries(report.byStatus)
     .map(([status, n]) => `${n.toLocaleString()} ${STATUS_LABELS[status] ?? status}`)
@@ -142,7 +143,7 @@ export function MembersSection({ report, dynamics, rangeLabel }: { report: Membe
 
   return (
     <div className="space-y-6">
-      <DynamicsCards cards={headlines} view={dynamics} gridClass="grid grid-cols-2 gap-4 lg:grid-cols-4" />
+      <DynamicsCards cards={headlines} view={dynamics} preview={preview} gridClass="grid grid-cols-2 gap-4 lg:grid-cols-4" />
       <p className="text-xs text-muted">
         Activity is counted over {rangeLabel}. Flow and country filters do not apply to member metrics. Each day's rate uses that day's members.
       </p>
@@ -167,7 +168,7 @@ export function MembersSection({ report, dynamics, rangeLabel }: { report: Membe
             Active time only: the tab is visible and the member is clicking, tapping, typing or scrolling.
           </p>
         </div>
-        <DynamicsCards cards={timeCards} view={dynamics} showNote={false} gridClass="grid grid-cols-1 gap-3 sm:grid-cols-3" />
+        <DynamicsCards cards={timeCards} view={dynamics} preview={preview} showNote={false} gridClass="grid grid-cols-1 gap-3 sm:grid-cols-3" />
         <p className="text-xs text-muted">
           {time.trackingSince
             ? `Tracking since ${time.trackingSince}: ${time.trackedMembers.toLocaleString()} of ${total.toLocaleString()} active members have tracked time. Earlier visits were never recorded.`

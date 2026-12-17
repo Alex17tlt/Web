@@ -71,6 +71,37 @@ export function viewFromReport(report: DynamicsReport): DynamicsView {
 
 export type Delta = { label: string; dir: -1 | 0 | 1 };
 
+/** The tile preview always compares the first and last of these calendar days, ending today. */
+export const PREVIEW_DAYS = 7;
+
+/**
+ * Days and series between two inclusive keys, when the view already contains that exact span.
+ * Returns null when either day is missing or the days in between are not contiguous.
+ */
+export function sliceView<T extends { days: string[]; series: object; note: string | null; timeZone: string }>(
+  view: T,
+  from: string,
+  to: string,
+  span = PREVIEW_DAYS,
+): T | null {
+  const start = view.days.indexOf(from);
+  const end = view.days.indexOf(to);
+  if (start < 0 || end < start || end - start !== span - 1) return null;
+  const series: DynamicsView["series"] = {};
+  for (const [id, values] of Object.entries(view.series as Record<string, (number | null)[]>)) {
+    series[id] = values.slice(start, end + 1);
+  }
+  return { ...view, days: view.days.slice(start, end + 1), series: series as T["series"], note: null };
+}
+
+/** Change from the first reported day in a series to the last. Days with no value are skipped. */
+export function spanDelta(kind: MetricKind, values: (number | null)[] | null): Delta | null {
+  if (!values) return null;
+  const real = values.filter((value): value is number => value !== null);
+  if (real.length < 2) return null;
+  return deltaOf(kind, real[real.length - 1], real[0]);
+}
+
 /** Change from one day to another. Rates move in percentage points, everything else in percent. */
 export function deltaOf(kind: MetricKind, current: number | null, previous: number | null): Delta | null {
   if (current === null || previous === null) return null;

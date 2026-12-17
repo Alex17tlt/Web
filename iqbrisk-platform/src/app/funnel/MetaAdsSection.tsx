@@ -5,7 +5,7 @@ import { minorPerMajor } from "@/lib/format";
 import { resolveDateBounds, toUsdCents, type ResolvedDateBounds } from "@/lib/funnel";
 import { blendedAdRatios, readMetaCommerce, type PaymentTotals } from "@/lib/meta-commerce";
 import { DynamicsCards, type DynamicsCard } from "./dynamics/DynamicsCards";
-import type { DynamicsView } from "./dynamics/metrics";
+import { sliceView, type DynamicsView } from "./dynamics/metrics";
 import {
   isMetaDateRangeValid,
   loadSharedMetaReport,
@@ -32,6 +32,50 @@ const statusMessages = {
 };
 
 const flowFor = { "/test": "default", "/quiz": "quiz" } as const;
+
+function metaDynamicsView(
+  dayKeys: string[],
+  meta: { currency: string; timeZone: string; days: { day: string; spend: number }[] } | null,
+  daily: ReadonlyMap<string, PaymentTotals> | null,
+  note: string | null,
+): DynamicsView | undefined {
+  if (!dayKeys.length) return undefined;
+  const spendByDay = new Map(meta?.days.map((d) => [d.day, d.spend]));
+  const series: DynamicsView["series"] = {
+    metaSpend: [], metaTrials: [], metaCpa: [], metaReports: [], metaReportRevenue: [], metaRoas: [],
+  };
+  for (const day of dayKeys) {
+    const daySpend = meta ? spendByDay.get(day) ?? 0 : null;
+    const dayPayments = daily ? daily.get(day) ?? { paidTrials: 0, paidReports: 0, reportUsdCents: 0 } : null;
+    const daySpendUsd = meta && daySpend !== null ? toUsdCents(Math.round(daySpend * minorPerMajor(meta.currency)), meta.currency) : null;
+    const ratios = blendedAdRatios(daySpend, dayPayments, daySpendUsd);
+    series.metaSpend.push(daySpend);
+    series.metaTrials.push(dayPayments?.paidTrials ?? null);
+    series.metaCpa.push(ratios.trialCpa);
+    series.metaReports.push(dayPayments?.paidReports ?? null);
+    series.metaReportRevenue.push(dayPayments?.reportUsdCents ?? null);
+    series.metaRoas.push(ratios.reportRoas);
+  }
+  return { days: dayKeys, series, timeZone: meta?.timeZone ?? "UTC+3", note };
+}
+
+async function loadMetaDynamics(funnel: keyof typeof flowFor, range: MetaDateRange): Promise<DynamicsView | undefined> {
+  const report = await loadMetaReport(readMetaScopes(process.env)[funnel], range);
+  const meta = report.status === "ready" ? report : null;
+  let payments: ReturnType<typeof readMetaCommerce> | null = null;
+  try {
+    payments = readMetaCommerce(db.$client, {
+      range,
+      weeks: meta?.weeks ?? metaWeekRanges(range),
+      timeZone: meta?.timeZone ?? "Etc/GMT-3",
+      flow: flowFor[funnel],
+      toUsdCents,
+    });
+  } catch {
+    payments = null;
+  }
+  return metaDynamicsView(metaDayKeys(range), meta, payments?.daily ?? null, null);
+}
 
 async function MetaFunnelReport({ funnel, range, defaultRange }: {
   funnel: keyof typeof flowFor;
@@ -84,31 +128,15 @@ async function MetaFunnelReport({ funnel, range, defaultRange }: {
   } catch {
     dynPayments = null;
   }
-  const dayKeys = metaDayKeys(dynRange);
-  const dynSpend = new Map(dynMeta?.days.map((d) => [d.day, d.spend]));
-  const series: DynamicsView["series"] = {
-    metaSpend: [], metaTrials: [], metaCpa: [], metaReports: [], metaReportRevenue: [], metaRoas: [],
-  };
-  for (const day of dayKeys) {
-    const daySpend = dynMeta ? dynSpend.get(day) ?? 0 : null;
-    const dayPayments = dynPayments ? dynPayments.get(day) ?? { paidTrials: 0, paidReports: 0, reportUsdCents: 0 } : null;
-    const daySpendUsd = dynMeta && daySpend !== null ? toUsdCents(Math.round(daySpend * minorPerMajor(dynMeta.currency)), dynMeta.currency) : null;
-    const ratios = blendedAdRatios(daySpend, dayPayments, daySpendUsd);
-    series.metaSpend.push(daySpend);
-    series.metaTrials.push(dayPayments?.paidTrials ?? null);
-    series.metaCpa.push(ratios.trialCpa);
-    series.metaReports.push(dayPayments?.paidReports ?? null);
-    series.metaReportRevenue.push(dayPayments?.reportUsdCents ?? null);
-    series.metaRoas.push(ratios.reportRoas);
-  }
-  const view: DynamicsView | undefined = dayKeys.length
-    ? {
-        days: dayKeys,
-        series,
-        timeZone: dynMeta?.timeZone ?? meta?.timeZone ?? "UTC+3",
-        note: widened ? `Showing 7 days up to ${dynRange.to} so there is a trend to read. The cards above still show your selected dates.` : null,
-      }
-    : undefined;
+  const built = metaDynamicsView(
+    metaDayKeys(dynRange),
+    dynMeta,
+    dynPayments,
+    widened ? `Showing 7 days up to ${dynRange.to} so there is a trend to read. The cards above still show your selected dates.` : null,
+  );
+  const view = built && !dynMeta && meta ? { ...built, timeZone: meta.timeZone } : built;
+  const last7 = resolveDateBounds({ range: "7" });
+  const preview = (view ? sliceView(view, last7.fromKey, last7.toKey) : null) ?? await loadMetaDynamics(funnel, { from: last7.fromKey, to: last7.toKey });
   const hasActivity = (meta?.spend ?? 0) > 0 || (total?.paidTrials ?? 0) > 0 || (total?.paidReports ?? 0) > 0;
   const missingReportFx = total?.reportUsdCents === null || (meta != null && meta.spend > 0 && toUsdCents(0, meta.currency) === null);
 
@@ -122,7 +150,7 @@ async function MetaFunnelReport({ funnel, range, defaultRange }: {
       </div>
       {report.status !== "ready" && <p className="text-sm text-muted">{statusMessages[report.status]}</p>}
       {!payments && <p className="text-sm text-muted">Database payment totals are unavailable right now.</p>}
-      <DynamicsCards cards={cards} view={view} inset gridClass="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3" />
+      <DynamicsCards cards={cards} view={view} preview={preview} inset gridClass="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3" />
       {missingReportFx && (
         <p className="text-sm text-muted">USD conversion is unavailable for some amounts. Affected report revenue or ROAS is shown as —.</p>
       )}

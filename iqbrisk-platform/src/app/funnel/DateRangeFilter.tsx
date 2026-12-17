@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { FunnelRange } from "@/lib/funnel";
 
@@ -25,6 +25,8 @@ const PRESETS: { id: FunnelRange; label: string }[] = [
   { id: "all", label: "All time" },
 ];
 
+const WEEKDAYS = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"];
+
 function buildUrl(flow: string, country?: string, section: "funnel" | "revenue" | "members" = "funnel", range?: string, from?: string, to?: string) {
   const p = new URLSearchParams();
   if (flow && flow !== "all") p.set("flow", flow);
@@ -35,6 +37,50 @@ function buildUrl(flow: string, country?: string, section: "funnel" | "revenue" 
   if (to) p.set("to", to);
   const q = p.toString();
   return q ? `/funnel?${q}` : "/funnel";
+}
+
+function parseKey(key: string) {
+  const [year, month, day] = key.split("-").map(Number);
+  return new Date(Date.UTC(year, month - 1, day));
+}
+
+function toKey(date: Date) {
+  const month = String(date.getUTCMonth() + 1).padStart(2, "0");
+  const day = String(date.getUTCDate()).padStart(2, "0");
+  return `${date.getUTCFullYear()}-${month}-${day}`;
+}
+
+function shiftMonth(monthKey: string, delta: number) {
+  const date = parseKey(monthKey.slice(0, 7) + "-01");
+  date.setUTCMonth(date.getUTCMonth() + delta);
+  return toKey(date);
+}
+
+function monthTitle(monthKey: string) {
+  return parseKey(monthKey.slice(0, 7) + "-01").toLocaleDateString("en", { month: "long", year: "numeric", timeZone: "UTC" });
+}
+
+function dayLabel(key: string) {
+  return parseKey(key).toLocaleDateString("en", { month: "short", day: "numeric", timeZone: "UTC" });
+}
+
+function fullDayLabel(key: string) {
+  return parseKey(key).toLocaleDateString("en", { weekday: "long", month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
+}
+
+/** Monday-first cells for one month. Empty slots pad the first and last week. */
+function monthCells(monthKey: string) {
+  const first = parseKey(monthKey.slice(0, 7) + "-01");
+  const lead = (first.getUTCDay() + 6) % 7;
+  const count = new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth() + 1, 0)).getUTCDate();
+  const cells: (string | null)[] = Array.from({ length: lead }, () => null);
+  for (let day = 1; day <= count; day++) cells.push(toKey(new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth(), day))));
+  while (cells.length % 7 !== 0) cells.push(null);
+  return cells;
+}
+
+function ordered(a: string, b: string): [string, string] {
+  return a <= b ? [a, b] : [b, a];
 }
 
 export function DateRangeFilter({
@@ -53,23 +99,72 @@ export function DateRangeFilter({
   const [showCustom, setShowCustom] = useState(isCustom);
   const [fromInput, setFromInput] = useState(fromKey || todayKey);
   const [toInput, setToInput] = useState(toKey || todayKey);
+  const [anchor, setAnchor] = useState<string | null>(null);
+  const [hover, setHover] = useState<string | null>(null);
+  const [month, setMonth] = useState((fromKey || todayKey).slice(0, 7) + "-01");
+  const [wide, setWide] = useState(false);
 
-  function handleQuickSet(from: string, to: string) {
-    setFromInput(from);
-    setToInput(to);
-    router.push(buildUrl(activeFlow, activeCountry, section, undefined, from, to));
+  useEffect(() => {
+    const query = window.matchMedia("(min-width: 640px)");
+    const apply = () => setWide(query.matches);
+    apply();
+    query.addEventListener("change", apply);
+    return () => query.removeEventListener("change", apply);
+  }, []);
+
+  useEffect(() => {
+    const endMonth = (toKey || fromKey || todayKey).slice(0, 7) + "-01";
+    setFromInput(fromKey || todayKey);
+    setToInput(toKey || todayKey);
+    setAnchor(null);
+    setHover(null);
+    setMonth(wide ? shiftMonth(endMonth, -1) : endMonth);
+  }, [fromKey, toKey, todayKey, wide]);
+
+  const nextMonth = shiftMonth(month, 1);
+  const lastVisible = wide ? nextMonth : month;
+  const canNext = lastVisible.slice(0, 7) < todayKey.slice(0, 7);
+  const [committedStart, committedEnd] = ordered(fromInput, toInput);
+  const [start, end] = anchor && hover && hover <= todayKey ? ordered(anchor, hover) : [committedStart, committedEnd];
+  const pendingLabel = committedStart === committedEnd ? dayLabel(committedStart) : `${dayLabel(committedStart)} – ${dayLabel(committedEnd)}`;
+
+  function go(range?: string, from?: string, to?: string) {
+    router.push(buildUrl(activeFlow, activeCountry, section, range, from, to));
+  }
+
+  function handleQuickSet(day: string) {
+    setAnchor(null);
+    setHover(null);
+    setFromInput(day);
+    setToInput(day);
+    setMonth(day.slice(0, 7) + "-01");
+    go(undefined, day, day);
   }
 
   function handleCustomSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!fromInput || !toInput) return;
-    const [start, end] = fromInput <= toInput ? [fromInput, toInput] : [toInput, fromInput];
-    router.push(buildUrl(activeFlow, activeCountry, section, undefined, start, end));
+    const [from, to] = ordered(fromInput, toInput);
+    go(undefined, from, to);
+  }
+
+  function pick(day: string) {
+    if (day > todayKey) return;
+    if (!anchor) {
+      setAnchor(day);
+      setFromInput(day);
+      setToInput(day);
+      return;
+    }
+    const [from, to] = ordered(anchor, day);
+    setFromInput(from);
+    setToInput(to);
+    setAnchor(null);
+    setHover(null);
   }
 
   return (
     <div className="space-y-3">
-      {/* Preset Pills Row & Custom Toggle */}
       <div className="flex flex-wrap items-center justify-between gap-2.5">
         <div className="flex flex-wrap items-center gap-1 rounded-2xl border border-line bg-surface-2 p-1 text-xs">
           {PRESETS.map((p) => {
@@ -81,7 +176,7 @@ export function DateRangeFilter({
                 onClick={(e) => {
                   e.preventDefault();
                   setShowCustom(false);
-                  router.push(buildUrl(activeFlow, activeCountry, section, p.id));
+                  go(p.id);
                 }}
                 className={`rounded-xl px-3 py-1.5 font-bold transition-all ${
                   isActive
@@ -102,20 +197,15 @@ export function DateRangeFilter({
                 ? "bg-brand text-white shadow-sm"
                 : "text-muted hover:text-ink hover:bg-surface-3/60"
             }`}
+            aria-expanded={showCustom}
           >
             <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
-              />
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
             </svg>
             <span>Custom Dates</span>
           </button>
         </div>
 
-        {/* Current Active Date Range Badge */}
         <div className="flex items-center gap-2 rounded-xl border border-line/60 bg-surface-2/60 px-3 py-1.5 text-xs text-muted shadow-xs">
           <span className="h-2 w-2 rounded-full bg-emerald-500" />
           <span>
@@ -124,80 +214,130 @@ export function DateRangeFilter({
         </div>
       </div>
 
-      {/* Expandable Custom Date Picker Bar */}
       {showCustom && (
-        <form
-          onSubmit={handleCustomSubmit}
-          className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 rounded-2xl border border-line bg-surface p-3 sm:p-3.5 shadow-soft transition-all"
-        >
-          <div className="flex items-center gap-2 text-xs font-semibold text-muted">
-            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-brand/10 text-brand">
-              <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
-                />
-              </svg>
-            </span>
-            <span>Select Range (UTC+3):</span>
+        <form onSubmit={handleCustomSubmit} className="rounded-2xl border border-line bg-surface p-3 shadow-soft sm:p-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-2 text-xs font-semibold text-muted">
+              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-brand/10 text-brand">
+                <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+              </span>
+              <span>Select range (UTC+3)</span>
+            </div>
+            <div className="text-sm font-extrabold text-ink">{pendingLabel}</div>
+          </div>
+          <p className="mt-2 text-xs text-muted">{anchor ? "Now choose the end day." : "Click a start day, then an end day."}</p>
+
+          <div className="mt-3 flex items-start gap-1 sm:gap-2">
+            <MonthNav label="Previous month" onClick={() => setMonth((current) => shiftMonth(current, -1))} />
+            <div className="grid min-w-0 flex-1 gap-4 sm:grid-cols-2 sm:gap-6">
+              <MonthGrid month={month} start={start} end={end} todayKey={todayKey} onPick={pick} onHover={setHover} />
+              <div className="hidden sm:block">
+                <MonthGrid month={nextMonth} start={start} end={end} todayKey={todayKey} onPick={pick} onHover={setHover} />
+              </div>
+            </div>
+            <MonthNav label="Next month" disabled={!canNext} onClick={() => canNext && setMonth((current) => shiftMonth(current, 1))} />
           </div>
 
-          <div className="flex flex-col min-[440px]:flex-row min-[440px]:items-center gap-2 w-full sm:w-auto">
-            <div className="relative flex items-center min-w-0 w-full sm:w-auto">
-              <span className="pointer-events-none absolute left-3 text-muted text-xs font-medium">From</span>
-              <input
-                type="date"
-                value={fromInput}
-                onChange={(e) => setFromInput(e.target.value)}
-                required
-                className="w-full sm:w-auto min-w-0 rounded-xl border border-line bg-surface-2 pl-12 pr-2.5 py-1.5 text-xs font-semibold text-ink shadow-inner transition focus:border-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/20 cursor-pointer"
-                aria-label="Start date"
-              />
-            </div>
-
-            <span className="text-muted font-bold text-center hidden min-[440px]:inline sm:inline">→</span>
-
-            <div className="relative flex items-center min-w-0 w-full sm:w-auto">
-              <span className="pointer-events-none absolute left-3 text-muted text-xs font-medium">To</span>
-              <input
-                type="date"
-                value={toInput}
-                onChange={(e) => setToInput(e.target.value)}
-                required
-                className="w-full sm:w-auto min-w-0 rounded-xl border border-line bg-surface-2 pl-9 pr-2.5 py-1.5 text-xs font-semibold text-ink shadow-inner transition focus:border-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/20 cursor-pointer"
-                aria-label="End date"
-              />
-            </div>
-          </div>
-
-          <button type="submit" className="btn btn-primary btn-sm px-4 py-2 sm:py-1.5 text-xs font-bold w-full sm:w-auto">
-            Apply
-          </button>
-
-          {/* Quick inline shortcut chips */}
-          <div className="flex items-center gap-1.5 text-[11px] text-muted border-t sm:border-t-0 sm:border-l border-line pt-2.5 sm:pt-0 sm:pl-3 w-full sm:w-auto justify-between sm:justify-start">
-            <span className="text-muted-2">Quick:</span>
-            <div className="flex items-center gap-1.5">
-              <button
-                type="button"
-                onClick={() => handleQuickSet(todayKey, todayKey)}
-                className="rounded-lg px-2.5 py-1 bg-surface-2 hover:bg-surface-3 hover:text-ink transition font-medium"
-              >
+          <div className="mt-4 flex flex-col gap-3 border-t border-line pt-3 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-center gap-1.5 text-[11px] text-muted">
+              <span className="text-muted-2">Quick:</span>
+              <button type="button" onClick={() => handleQuickSet(todayKey)} className="rounded-lg bg-surface-2 px-2.5 py-1 font-medium transition hover:bg-surface-3 hover:text-ink">
                 Today
               </button>
-              <button
-                type="button"
-                onClick={() => handleQuickSet(yesterdayKey, yesterdayKey)}
-                className="rounded-lg px-2.5 py-1 bg-surface-2 hover:bg-surface-3 hover:text-ink transition font-medium"
-              >
+              <button type="button" onClick={() => handleQuickSet(yesterdayKey)} className="rounded-lg bg-surface-2 px-2.5 py-1 font-medium transition hover:bg-surface-3 hover:text-ink">
                 Yesterday
               </button>
             </div>
+            <button type="submit" className="btn btn-primary btn-sm w-full text-xs font-bold sm:w-auto">
+              Apply
+            </button>
           </div>
         </form>
       )}
+    </div>
+  );
+}
+
+function MonthNav({ label, disabled, onClick }: { label: string; disabled?: boolean; onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      disabled={disabled}
+      onClick={onClick}
+      className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-line bg-surface-2 text-ink transition hover:border-brand/40 hover:bg-brand/10 hover:text-brand disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-line disabled:hover:bg-surface-2 disabled:hover:text-ink"
+    >
+      <svg className={`h-4 w-4 ${label.startsWith("Next") ? "rotate-180" : ""}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M15 19l-7-7 7-7" />
+      </svg>
+    </button>
+  );
+}
+
+function MonthGrid({
+  month,
+  start,
+  end,
+  todayKey,
+  onPick,
+  onHover,
+}: {
+  month: string;
+  start: string;
+  end: string;
+  todayKey: string;
+  onPick: (day: string) => void;
+  onHover: (day: string | null) => void;
+}) {
+  return (
+    <div>
+      <div className="mb-2 text-center text-sm font-extrabold text-ink">{monthTitle(month)}</div>
+      <div className="grid grid-cols-7" onMouseLeave={() => onHover(null)}>
+        {WEEKDAYS.map((name) => (
+          <div key={name} className="pb-1 text-center text-[10px] font-bold uppercase tracking-wide text-muted-2">
+            {name}
+          </div>
+        ))}
+        {monthCells(month).map((day, index) => {
+          if (!day) return <span key={`empty-${index}`} className="h-9" />;
+          const future = day > todayKey;
+          const isStart = day === start;
+          const isEnd = day === end;
+          const inRange = day >= start && day <= end;
+          const single = start === end;
+          return (
+            <div key={day} className="relative h-9">
+              {inRange && !single && (
+                <span
+                  aria-hidden
+                  className={`absolute inset-y-1 bg-brand/15 ${isStart ? "left-1/2 right-0" : isEnd ? "left-0 right-1/2" : "inset-x-0"}`}
+                />
+              )}
+              <button
+                type="button"
+                disabled={future}
+                onClick={() => onPick(day)}
+                onMouseEnter={() => onHover(future ? null : day)}
+                aria-label={fullDayLabel(day)}
+                aria-pressed={isStart || isEnd}
+                className={`relative z-10 mx-auto flex h-9 w-9 items-center justify-center rounded-full text-sm font-semibold tabular-nums transition ${
+                  future
+                    ? "cursor-not-allowed text-muted-2/50"
+                    : isStart || isEnd
+                      ? "bg-brand text-white shadow-sm"
+                      : day === todayKey
+                        ? "text-brand ring-1 ring-brand/40 hover:bg-brand/10"
+                        : "text-ink hover:bg-brand/10"
+                }`}
+              >
+                {Number(day.slice(8))}
+              </button>
+            </div>
+          );
+        })}
+      </div>
     </div>
   );
 }

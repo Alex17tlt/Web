@@ -39,8 +39,9 @@ import { MembersSection } from "./MembersSection";
 import { membersDynamics, membersReport } from "@/lib/members-report";
 import { MetricCard, ProfitCard, ProfitFallback, StripeBalanceFallback, StripeBalanceSection } from "./RevenueExtras";
 import { DynamicsCards, type DynamicsCard } from "./dynamics/DynamicsCards";
+import { sliceView } from "./dynamics/metrics";
 
-type DynamicsCtx = { from: string; to: string; flow: string; country: string };
+type DynamicsCtx = { from: string; to: string; flow: string; country: string; previewFrom: string; previewTo: string };
 
 /** Share of the comparison step. Always shows two decimals (47.32%, 0.4%, 0.09%). */
 function continuedLabel(value: number | null | undefined) {
@@ -1289,7 +1290,15 @@ export default async function FunnelPage({
   const section = sp.section === "revenue" ? "revenue" : sp.section === "members" ? "members" : "funnel";
   const selectedFlowId = activeFlow === "all" ? null : activeFlow;
   const geoDiagnostics = countryDiagnosticsReport(since, until, selectedFlowId);
-  const dynamicsCtx: DynamicsCtx = { from: fromKey, to: toKey, flow: activeFlow, country: activeCountry };
+  const last7 = resolveDateBounds({ range: "7" });
+  const dynamicsCtx: DynamicsCtx = {
+    from: fromKey,
+    to: toKey,
+    flow: activeFlow,
+    country: activeCountry,
+    previewFrom: last7.fromKey,
+    previewTo: last7.toKey,
+  };
 
   const header = (
     <AnalyticsHeader
@@ -1312,10 +1321,12 @@ export default async function FunnelPage({
   );
 
   if (section === "members") {
+    const memberSeries = membersDynamics(fromKey, toKey);
+    const memberPreview = sliceView(memberSeries, last7.fromKey, last7.toKey) ?? membersDynamics(last7.fromKey, last7.toKey);
     return (
       <main className="mx-auto max-w-6xl px-3 sm:px-6 md:px-8 py-6 sm:py-8 space-y-6 sm:space-y-8 overflow-x-hidden">
         {header}
-        <MembersSection report={membersReport(since, until)} dynamics={membersDynamics(fromKey, toKey)} rangeLabel={displayLabel} />
+        <MembersSection report={membersReport(since, until)} dynamics={memberSeries} preview={memberPreview} rangeLabel={displayLabel} />
       </main>
     );
   }

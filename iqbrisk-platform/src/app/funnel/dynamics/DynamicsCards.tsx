@@ -4,7 +4,7 @@ import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 import type { DynamicsReport } from "@/lib/funnel";
 import { loadDynamics } from "../actions";
 import { DayTable, DeltaChip, Sparkline, TrendChart } from "./charts";
-import { deltaOf, METRICS, shortDay, viewFromReport, type DynamicsView, type MetricId, type MetricKind } from "./metrics";
+import { METRICS, sliceView, spanDelta, shortDay, viewFromReport, type DynamicsView, type MetricId, type MetricKind } from "./metrics";
 
 export type DynamicsCard = {
   /** A site metric id (see METRICS), or any id that has a series in `view` together with `kind`. */
@@ -31,7 +31,12 @@ export type DynamicsCard = {
   plain?: boolean;
 };
 
-type Ctx = { from: string; to: string; flow: string; country: string };
+type Ctx = { from: string; to: string; flow: string; country: string; previewFrom: string; previewTo: string };
+
+/** The selected window already ends today, so its daily series includes the fixed last-7 preview. */
+function rangeCoversPreview(ctx: Ctx) {
+  return ctx.to === "" || ctx.to === ctx.previewTo;
+}
 
 function kindOf(card: Pick<DynamicsCard, "id" | "kind">): MetricKind {
   return card.kind ?? METRICS[card.id as MetricId].kind;
@@ -160,12 +165,14 @@ function DetailShell({ title, onClose, children }: { title: string; onClose?: ()
 /**
  * KPI cards with a daily sparkline; the trend icon opens a drawer with the full chart and day table.
  * Pass `ctx` to load site metrics on demand, or `view` when the daily numbers are already on hand.
+ * The small change on each tile is always the last 7 days. The sparkline and the opened chart follow `view` or `ctx`.
  * `inset` styles the cards as tiles for use inside another card.
  */
 export function DynamicsCards({
   cards,
   ctx,
   view,
+  preview,
   gridClass,
   inset = false,
   showNote = true,
@@ -173,6 +180,8 @@ export function DynamicsCards({
   cards: DynamicsCard[];
   ctx?: Ctx;
   view?: DynamicsView;
+  /** Last 7 days, used only for the change chip. Site metrics load this from `ctx` when omitted. */
+  preview?: DynamicsView;
   gridClass: string;
   inset?: boolean;
   /** The window note. Turn off when another group on the page already shows it. */
@@ -180,7 +189,16 @@ export function DynamicsCards({
 }) {
   const [open, setOpen] = useState<string | null>(null);
   const loaded = useDynamics(ctx, Boolean(ctx) && !view);
+  const coversPreview = Boolean(ctx && rangeCoversPreview(ctx));
+  const previewLoaded = useDynamics(
+    ctx ? { ...ctx, from: ctx.previewFrom, to: ctx.previewTo } : undefined,
+    Boolean(ctx) && !view && !preview && !coversPreview,
+  );
   const data = view ?? loaded.data;
+  const previewData =
+    preview ??
+    (ctx && data && coversPreview ? sliceView(data, ctx.previewFrom, ctx.previewTo) : null) ??
+    previewLoaded.data;
   const { error, loading, retry } = loaded;
   const hasDynamics = Boolean(view || ctx);
 
@@ -191,8 +209,8 @@ export function DynamicsCards({
           const isOpen = open === card.id;
           const kind = card.plain ? "count" : kindOf(card);
           const values = data && !card.plain ? (data.series[card.seriesId ?? card.id] ?? null) : null;
-          const real = values?.filter((v): v is number => v !== null) ?? [];
-          const delta = values && real.length > 1 ? deltaOf(kind, real[real.length - 1], real[0]) : null;
+          const previewValues = previewData && !card.plain ? (previewData.series[card.seriesId ?? card.id] ?? null) : null;
+          const delta = spanDelta(kind, previewValues);
           const shell = inset ? "rounded-xl border border-line bg-surface px-3 py-3 sm:px-4" : card.featured ? "card col-span-full p-6" : "card p-5";
           const trendButton = hasDynamics && !card.plain && (
             <button
@@ -239,7 +257,7 @@ export function DynamicsCards({
                     )}
                     <div className="text-right text-[11px] leading-tight">
                       <DeltaChip delta={delta} good={card.good} />
-                      <div className="text-muted-2">first → last day</div>
+                      <div className="text-muted-2">last 7 days</div>
                     </div>
                   </button>
                 )}
