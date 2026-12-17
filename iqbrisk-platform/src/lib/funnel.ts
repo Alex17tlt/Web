@@ -533,11 +533,11 @@ export function macroFunnelReport(
   const rawStages = [
     { id: "visitors", label: "Посетители", people: visitors },
     { id: "completed", label: "Прошли квиз", people: completedQuiz },
-    { id: "email", label: "Лиды с email", people: emailLeads },
-    { id: "checkout", label: "Смотрели варианты", people: openedPayment },
-    { id: "pay_click", label: "Нажали способ", people: clickedPayment },
-    { id: "trial", label: "Купили пробный период", people: boughtTrial },
-    { id: "upsell", label: "Booster upsell", people: boughtUpsell },
+    { id: "email", label: "Указали свой email", people: emailLeads },
+    { id: "checkout", label: "Увидели чекаут", people: openedPayment },
+    { id: "pay_click", label: "Нажали на способ оплаты", people: clickedPayment },
+    { id: "trial", label: "Купили триал", people: boughtTrial },
+    { id: "upsell", label: "Купили апсел", people: boughtUpsell },
   ];
 
   let prev = visitors;

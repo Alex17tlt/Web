@@ -105,12 +105,12 @@ async function MetaFunnelReport({ funnel, range, defaultRange }: {
   const { trialCpa, reportRoas } = blendedAdRatios(spend, total, spendUsdCents);
   const valueClass = "text-xl sm:text-2xl text-ink";
   const cards: DynamicsCard[] = [
-    { id: "metaSpend", kind: "currency", currency: meta?.currency, good: "none", label: "Всего расход Meta", value: money(spend), valueClass },
-    { id: "metaTrials", kind: "count", label: "Оплаченные пробные периоды", value: count(total?.paidTrials), valueClass },
-    { id: "metaCpa", kind: "currency", currency: meta?.currency, good: "down", label: "Смешанный CPA пробного периода", value: money(trialCpa), valueClass },
-    { id: "metaReports", kind: "count", label: "Оплаченные отчёты", value: count(total?.paidReports), valueClass },
-    { id: "metaReportRevenue", kind: "money", label: "Выручка отчётов (USD)", value: reportRevenue(total?.reportUsdCents), valueClass },
-    { id: "metaRoas", kind: "ratio", label: "Смешанный ROAS отчётов", value: roas(reportRoas), valueClass },
+    { id: "metaSpend", kind: "currency", currency: meta?.currency, good: "none", label: "Общий спенд", value: money(spend), valueClass },
+    { id: "metaTrials", kind: "count", label: "Куплено триалов", value: count(total?.paidTrials), valueClass },
+    { id: "metaCpa", kind: "currency", currency: meta?.currency, good: "down", label: "Смешанный CPA триала", value: money(trialCpa), valueClass },
+    { id: "metaReports", kind: "count", label: "Куплено апселов", value: count(total?.paidReports), valueClass },
+    { id: "metaReportRevenue", kind: "money", label: "Выручка с апселов (USD)", value: reportRevenue(total?.reportUsdCents), valueClass },
+    { id: "metaRoas", kind: "ratio", label: "Смешанный ROAS апселов", value: roas(reportRoas), valueClass },
   ];
 
   // Daily numbers. A short range is stretched back to 7 days so there is a trend to read.

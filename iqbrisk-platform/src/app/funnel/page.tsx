@@ -746,7 +746,7 @@ function forecastSub(cohort: TrialRenewalCohort, forecast: RenewalForecast) {
       : "";
     return `Нужна доля продлений по созревшим пробным периодам в этом диапазоне.${waiting}`;
   }
-  const count = `Ожидаемых продлений: ${expectedRenewals(forecast.expectedCount ?? 0)} из ${forecast.activeTrials.toLocaleString()} пробных периодов, которые ещё должны продлиться, по месячной цене до налога.`;
+  const count = `Ожидаемых продлений: ${expectedRenewals(forecast.expectedCount ?? 0)} из ${forecast.activeTrials.toLocaleString()} пробных периодов, которые ещё должны продлиться, по месячной цене.`;
   if (forecast.usdCents == null && forecast.skippedCurrencies.length) {
     return `${count} Нет прайса для ${forecast.skippedCurrencies.join(", ")}.`;
   }
@@ -758,7 +758,7 @@ function RevenueSection({ report, ctx, children }: { report: RevenueReport; ctx:
   const skipped = report.skippedCurrencies.length
     ? ` Списания в ${report.skippedCurrencies.join(", ")} не вошли в итоги USD.`
     : "";
-  const note = `${rates} Включены списания пробного периода, upsell и продлений. Возвращённые upsell и продления исключены.${skipped}`;
+  const note = `${rates} Включены списания триалов, апселов и продлений. Возвращённые апселы и продления исключены.${skipped}`;
 
   const cards: DynamicsCard[] = ([
     {
@@ -777,8 +777,8 @@ function RevenueSection({ report, ctx, children }: { report: RevenueReport; ctx:
   const productCards: DynamicsCard[] = [
     { id: "trialCount", kind: "count", label: "Куплено триалов", value: report.trialCount.toLocaleString(), sub: chargedPriceLabel(report.trialPrices), valueClass: "text-2xl text-ink" },
     { id: "trialRevenue", label: "Выручка с триалов", value: usd(report.trialUsdCents), valueClass: "text-2xl text-ink" },
-    { id: "upsellCount", kind: "count", label: "Куплено upsell", value: report.upsellCount.toLocaleString(), sub: chargedPriceLabel(report.upsellPrices), valueClass: "text-2xl text-ink" },
-    { id: "reportRevenue", label: "Выручка с upsell", value: usd(report.reportUsdCents), valueClass: "text-2xl text-ink" },
+    { id: "upsellCount", kind: "count", label: "Куплено апселов", value: report.upsellCount.toLocaleString(), sub: chargedPriceLabel(report.upsellPrices), valueClass: "text-2xl text-ink" },
+    { id: "reportRevenue", label: "Выручка с апселов", value: usd(report.reportUsdCents), valueClass: "text-2xl text-ink" },
     { id: "renewalCount", kind: "count", label: "Оплачено продлений", value: report.renewalsCount.toLocaleString(), sub: chargedPriceLabel(report.renewalPrices), valueClass: "text-2xl text-ink" },
     { id: "renewalRevenue", label: "Выручка продлений", value: usd(report.renewalUsdCents), valueClass: "text-2xl text-ink" },
   ];
@@ -854,7 +854,7 @@ function GeoDiagnosticsSection({
               <h3 className="text-sm font-extrabold text-ink">Лучшие гео по конверсии</h3>
             </div>
             <span className="text-[11px] font-bold text-emerald-600 bg-emerald-500/10 px-2 py-0.5 rounded-full">
-              Конверсия в пробный период
+              Конверсия в триал
             </span>
           </div>
 
@@ -1131,17 +1131,17 @@ function AnalyticsHeader({
                 : `Воронка квиза: /quiz${activeCountry !== "all" ? ` (${activeCountry})` : ""}`
               : section === "revenue"
               ? `Выручка${activeCountry !== "all" ? ` (${activeCountry})` : ""}`
-              : `Воронка квиза и сплит-тесты${activeCountry !== "all" ? ` (${activeCountry})` : ""}`}
+              : `Воронка IQ квиза${activeCountry !== "all" ? ` (${activeCountry})` : ""}`}
           </h1>
-          <p className="mt-1 text-xs text-muted max-w-xl">
-            {membersView
-              ? "Как платящие юзеры пользуются платформой: активность, время, мёртвые аккаунты и уровни."
-              : activeFlow === "quiz"
-              ? "Все метрики воронки и выручки только для посетителей, которые зашли через /quiz."
-              : section === "revenue"
-              ? "Средняя выручка на платящего клиента, в долларах США."
-              : "Путь клиента от лендинга квиза до входа участника."}
-          </p>
+          {/*<p className="mt-1 text-xs text-muted max-w-xl">*/}
+          {/*  {membersView*/}
+          {/*    ? "Как платящие юзеры пользуются платформой: активность, время, мёртвые аккаунты и уровни."*/}
+          {/*    : activeFlow === "quiz"*/}
+          {/*    ? "Все метрики воронки и выручки только для посетителей, которые зашли через /quiz."*/}
+          {/*    : section === "revenue"*/}
+          {/*    ? "Средняя выручка на платящего клиента, в долларах США."*/}
+          {/*    : "Путь клиента от лендинга квиза до входа участника."}*/}
+          {/*</p>*/}
         </div>
 
         <div className="flex flex-wrap items-center gap-2 md:justify-end">
@@ -1415,19 +1415,19 @@ export default async function FunnelPage({
       id: "completionRate",
       label: "Прохождение квиза",
       value: continuedLabel(macro.completionRate),
-      sub: `закончили вопросы: ${macro.completedQuiz.toLocaleString()}`,
+      // sub: `закончили вопросы: ${macro.completedQuiz.toLocaleString()}`,
       valueClass: "text-3xl text-ink",
     },
     {
       id: "trialConversionRate",
-      label: "Конверсия в пробный период",
+      label: "Конверсия в триал",
       value: continuedLabel(macro.trialConversionRate),
       sub: `покупателей: ${macro.boughtTrial.toLocaleString()} (нажали оплату: ${continuedLabel(macro.paymentClickRate)})`,
       valueClass: "text-3xl text-brand",
     },
     {
       id: "upsellTakeRate",
-      label: "Доля Booster upsell",
+      label: "Конверсия в апсел",
       value: continuedLabel(macro.upsellTakeRate),
       sub: `купили из участников пробного периода: ${macro.boughtUpsell.toLocaleString()}`,
       valueClass: "text-3xl text-accent",
@@ -1520,7 +1520,7 @@ export default async function FunnelPage({
                 </div>
                 <div>
                   <span className="text-sm font-bold text-ink">
-                    Вопросы квиза и вставки ({questionRows.length} экранов)
+                    Этапы воронки ({questionRows.length} этапов)
                   </span>
                 </div>
               </div>
@@ -1537,7 +1537,7 @@ export default async function FunnelPage({
               <table className="w-full text-left text-sm">
                 <thead className="border-b border-line bg-surface-2/20 text-xs font-semibold uppercase tracking-wider text-muted">
                   <tr>
-                    <th className="w-[52%] px-4 py-3">Вопрос / вставка</th>
+                    <th className="w-[52%] px-4 py-3">Этап</th>
                     <th className="px-4 py-3 text-right">Дошли</th>
                     <th className="px-4 py-3 text-right">Удержание</th>
                     <th className="px-4 py-3 text-right">Отток шага</th>
