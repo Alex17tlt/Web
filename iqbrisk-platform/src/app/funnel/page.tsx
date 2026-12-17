@@ -97,13 +97,13 @@ function CheckoutForm({ report }: { report: CheckoutFormReport }) {
     <div className="card p-4 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-4">
         <div>
-          <h2 className="text-lg font-extrabold text-ink">Время на форме оплаты</h2>
+          <h2 className="text-lg font-extrabold text-ink">Сколько времени провели на чекауте</h2>
           <p className="mt-0.5 text-xs text-muted">
-            Сколько клиенты держат открытым окно оплаты Stripe, прежде чем закончить или уйти.
+            Сколько юзеры держат открытым окно оплаты Stripe, прежде чем закончить или уйти.
           </p>
         </div>
         <div className="flex items-center gap-3 rounded-2xl bg-brand/10 px-4 py-2 text-brand">
-          <div className="text-[11px] font-bold uppercase tracking-wider text-brand/80">Медиана</div>
+          <div className="text-[11px] font-bold uppercase tracking-wider text-brand/80">В среднем</div>
           <div className="text-xl font-black">{report.median}</div>
         </div>
       </div>
@@ -604,7 +604,7 @@ function PaymentMethodsSection({ groups }: { groups: PaymentMethodGroup[] }) {
   return (
     <div className="space-y-4">
       <div>
-        <h2 className="text-xl font-extrabold text-ink">Способы оплаты и трение</h2>
+        <h2 className="text-xl font-extrabold text-ink">Способы оплаты и проблемы</h2>
         <p className="mt-1 text-xs text-muted">
           Как выбирают способ, сколько списаний Stripe прошло и какова доля отказов.
         </p>
@@ -676,7 +676,7 @@ function FlowComparisonTable({ comparison, activeFlow }: { comparison: FlowCompa
               <th className="px-4 py-3 text-right">Лиды</th>
               <th className="px-4 py-3 text-right">Видели оплату</th>
               <th className="px-4 py-3 text-right">Нажали Pay</th>
-              <th className="px-4 py-3 text-right">Купили пробный</th>
+              <th className="px-4 py-3 text-right">Купили триал</th>
               <th className="px-4 py-3 text-right">Конверсия</th>
             </tr>
           </thead>
@@ -1446,7 +1446,7 @@ export default async function FunnelPage({
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-4">
           <div>
             <h2 className="text-base font-extrabold text-ink">Макроэтапы воронки</h2>
-            <p className="text-xs text-muted">Конверсия по ключевым этапам привлечения.</p>
+            <p className="text-xs text-muted">Конверсия по ключевым этапам.</p>
           </div>
         </div>
 

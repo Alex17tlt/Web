@@ -1064,8 +1064,8 @@ export function paymentMethodReport(since: Date | null, until: Date | null = nul
     },
     {
       id: "trial",
-      title: "Купили пробный период через",
-      note: "% покупателей пробного периода по каждому способу",
+      title: "Купили триал через",
+      note: "% покупателей триала по каждому способу",
       rows: methodRows("trial", byStep, trial),
     },
     {
