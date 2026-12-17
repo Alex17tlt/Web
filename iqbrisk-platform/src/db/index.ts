@@ -101,10 +101,14 @@ function ensureAchievementStorage(sqlite: Database.Database) {
   if (!users) return;
   const has = (table: string, column: string) =>
     (sqlite.prepare(`PRAGMA table_info(${table})`).all() as { name: string }[]).some((c) => c.name === column);
-  if (!has("users", "timezone")) sqlite.exec("ALTER TABLE users ADD COLUMN timezone text");
+  if (!has("users", "timezone")) {
+    try { sqlite.exec("ALTER TABLE users ADD COLUMN timezone text"); } catch {}
+  }
   for (const table of ["game_results", "activity_log"]) {
     const exists = sqlite.prepare("SELECT 1 AS ok FROM sqlite_master WHERE type = 'table' AND name = ?").get(table);
-    if (exists && !has(table, "tz_offset_min")) sqlite.exec(`ALTER TABLE ${table} ADD COLUMN tz_offset_min integer`);
+    if (exists && !has(table, "tz_offset_min")) {
+      try { sqlite.exec(`ALTER TABLE ${table} ADD COLUMN tz_offset_min integer`); } catch {}
+    }
   }
   sqlite.exec(`
     CREATE TABLE IF NOT EXISTS xp_events (

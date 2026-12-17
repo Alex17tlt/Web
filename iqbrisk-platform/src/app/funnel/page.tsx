@@ -1110,7 +1110,12 @@ function AnalyticsHeader({
                 /quiz
               </span>
             )}
-            {activeFlow !== "all" && activeFlow !== "quiz" && (
+            {activeFlow === "default" && (
+              <span className="rounded-full bg-purple-500/10 border border-purple-500/20 px-2.5 py-0.5 text-xs font-bold text-purple-600">
+                /test (Женя)
+              </span>
+            )}
+            {activeFlow !== "all" && activeFlow !== "quiz" && activeFlow !== "default" && (
               <span className="rounded-full bg-surface-3 px-2.5 py-0.5 text-xs font-bold text-muted">
                 {flows[activeFlow]?.name ?? activeFlow}
               </span>
@@ -1129,6 +1134,10 @@ function AnalyticsHeader({
               ? section === "revenue"
                 ? `Выручка: /quiz${activeCountry !== "all" ? ` (${activeCountry})` : ""}`
                 : `Воронка квиза: /quiz${activeCountry !== "all" ? ` (${activeCountry})` : ""}`
+              : activeFlow === "default"
+              ? section === "revenue"
+                ? `Выручка: /test (Женя)${activeCountry !== "all" ? ` (${activeCountry})` : ""}`
+                : `Воронка квиза: /test (Женя)${activeCountry !== "all" ? ` (${activeCountry})` : ""}`
               : section === "revenue"
               ? `Выручка${activeCountry !== "all" ? ` (${activeCountry})` : ""}`
               : `Воронка IQ квиза${activeCountry !== "all" ? ` (${activeCountry})` : ""}`}
@@ -1178,11 +1187,12 @@ function AnalyticsHeader({
             href={link("default", section)}
             className={`rounded-lg px-3 py-1.5 text-xs font-bold transition ${
               activeFlow === "default"
-                ? "bg-ink text-surface shadow-sm"
-                : "bg-surface-2 text-muted hover:text-ink hover:bg-surface-3"
+                ? "bg-purple-600 text-white font-extrabold shadow-sm ring-2 ring-purple-600/30"
+                : "bg-purple-500/10 text-purple-600 hover:bg-purple-500/20"
             }`}
           >
-            /test
+            <span className={`inline-block h-2 w-2 rounded-full mr-1.5 ${activeFlow === "default" ? "bg-white" : "bg-purple-600"}`} />
+            /test (Женя)
           </a>
           <a
             href={link("quiz", section)}

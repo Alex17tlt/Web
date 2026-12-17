@@ -27,6 +27,7 @@ export default async function ReadyPage({ searchParams }: Props) {
           currency={paidReport.currency.toUpperCase()}
           eventId={paidReport.id}
           contentName="Brain Booster Pack"
+          attemptId={paidReport.attemptId ?? undefined}
         />
       )}
       <div className={styles.appic}>

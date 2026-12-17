@@ -73,6 +73,7 @@ export default async function UpsellPage({ searchParams }: Props) {
           eventId={paidTrial.id}
           contentName="IQ trial"
           eventName="StartTrial"
+          attemptId={paidTrial.attemptId ?? undefined}
         />
       )}
       <div className={styles.ups}>

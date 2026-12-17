@@ -79,3 +79,13 @@ export function getLatestAttempt(userId: string) {
     .limit(1)
     .get();
 }
+
+/** Returns the flow name (quizVersion) recorded for an attempt. */
+export function getAttemptFlow(attemptId: string | null | undefined) {
+  if (!attemptId) return undefined;
+  return db
+    .select({ quizVersion: quizAttempts.quizVersion })
+    .from(quizAttempts)
+    .where(eq(quizAttempts.id, attemptId))
+    .get()?.quizVersion;
+}

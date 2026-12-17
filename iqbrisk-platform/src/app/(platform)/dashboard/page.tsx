@@ -159,6 +159,7 @@ export default async function DashboardPage({ searchParams }: Props) {
           currency={paidReport.currency.toUpperCase()}
           eventId={paidReport.id}
           contentName="Brain Booster Pack"
+          attemptId={paidReport.attemptId ?? undefined}
         />
       )}
 

@@ -61,7 +61,7 @@ type CommerceOptions = {
   range: MetaDateRange;
   weeks: MetaWeekRange[];
   timeZone: string;
-  flow: "default" | "quiz";
+  flow: string;
   toUsdCents: (amountMinor: number, currency: string) => number | null;
 };
 
