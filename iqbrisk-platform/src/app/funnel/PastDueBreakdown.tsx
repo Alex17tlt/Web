@@ -3,22 +3,22 @@ import { outcomeCodeLabel } from "@/lib/funnel";
 import { loadPastDueIssues } from "@/lib/past-due";
 
 const SPECIAL: Record<string, string> = {
-  recovered: "Already paid or canceled in Stripe (our status is out of date)",
-  unknown: "Stripe recorded no decline reason",
-  lookup_failed: "Could not reach Stripe for this member",
+  recovered: "Уже оплачено или отменено в Stripe (наш статус устарел)",
+  unknown: "Stripe не записал причину отказа",
+  lookup_failed: "Не удалось обратиться к Stripe по этому участнику",
 };
 
 /** Why the payment-issue members could not be charged. Rendered inside the Active members hover card. */
 export async function PastDueBreakdown() {
   const result = await loadPastDueIssues();
   if (result.status === "unavailable") {
-    return <p className="text-muted">Stripe is not configured here, so failure reasons are unavailable.</p>;
+    return <p className="text-muted">Stripe здесь не настроен, поэтому причины сбоев недоступны.</p>;
   }
-  if (result.total === 0) return <p className="text-muted">No payment issues right now.</p>;
+  if (result.total === 0) return <p className="text-muted">Сейчас проблем с оплатой нет.</p>;
 
   return (
     <div className="space-y-2">
-      <p className="font-bold text-ink">Why {result.total.toLocaleString()} renewals failed</p>
+      <p className="font-bold text-ink">Почему не прошли продления: {result.total.toLocaleString()}</p>
       <ul className="space-y-1.5">
         {result.groups.map((g) => (
           <li key={g.key} className="flex items-start justify-between gap-3">
@@ -29,11 +29,11 @@ export async function PastDueBreakdown() {
       </ul>
       {result.noRetryLeft > 0 && (
         <p className="border-t border-line pt-2 text-rose-600">
-          {result.noRetryLeft.toLocaleString()} have no further retry scheduled in Stripe.
+          У {result.noRetryLeft.toLocaleString()} в Stripe больше не запланирован повтор.
         </p>
       )}
       <p className="text-muted">
-        Saved when each renewal failed; failures from before that was tracked are read from Stripe. Refreshed every 10 minutes.
+        Сохраняется в момент сбоя продления; более ранние сбои читаются из Stripe. Обновляется каждые 10 минут.
       </p>
     </div>
   );

@@ -22,17 +22,17 @@ export const CHECKOUT_TIME_STEP = "checkout_time";
 export const MAX_CHECKOUT_SECONDS = 30 * 60;
 
 const TIME_BUCKETS: { id: string; label: string; from: number; to: number }[] = [
-  { id: "under10", label: "Under 10 seconds", from: 0, to: 10 },
-  { id: "s10", label: "10–30 seconds", from: 10, to: 30 },
-  { id: "s30", label: "30–60 seconds", from: 30, to: 60 },
-  { id: "m1", label: "1–3 minutes", from: 60, to: 181 },
-  { id: "over3", label: "Over 3 minutes", from: 181, to: MAX_CHECKOUT_SECONDS + 1 },
+  { id: "under10", label: "Меньше 10 секунд", from: 0, to: 10 },
+  { id: "s10", label: "10–30 секунд", from: 10, to: 30 },
+  { id: "s30", label: "30–60 секунд", from: 30, to: 60 },
+  { id: "m1", label: "1–3 минуты", from: 60, to: 181 },
+  { id: "over3", label: "Больше 3 минут", from: 181, to: MAX_CHECKOUT_SECONDS + 1 },
 ];
 
 const PAY_METHODS = [
   { id: "apple", label: "Apple Pay" },
   { id: "google", label: "Google Pay" },
-  { id: "card", label: "Card" },
+  { id: "card", label: "Карта" },
 ] as const;
 
 export type FunnelRange = "today" | "yesterday" | "7" | "30" | "all";
@@ -117,7 +117,7 @@ export function resolveDateBounds(params: {
     const eKey = dayKey(end);
     let label = `${sKey} → ${eKey} (UTC+3)`;
     if (sKey === eKey) {
-      label = sKey === todayStr ? `Today (${sKey}, UTC+3)` : sKey === yesterdayStr ? `Yesterday (${sKey}, UTC+3)` : `${sKey} (UTC+3)`;
+      label = sKey === todayStr ? `Сегодня (${sKey}, UTC+3)` : sKey === yesterdayStr ? `Вчера (${sKey}, UTC+3)` : `${sKey} (UTC+3)`;
     }
     return {
       since: start,
@@ -143,7 +143,7 @@ export function resolveDateBounds(params: {
       toKey: todayStr,
       todayKey: todayStr,
       yesterdayKey: yesterdayStr,
-      displayLabel: `Today (${todayStr}, UTC+3)`,
+      displayLabel: `Сегодня (${todayStr}, UTC+3)`,
       isCustom: false,
     };
   }
@@ -157,7 +157,7 @@ export function resolveDateBounds(params: {
       toKey: yesterdayStr,
       todayKey: todayStr,
       yesterdayKey: yesterdayStr,
-      displayLabel: `Yesterday (${yesterdayStr}, UTC+3)`,
+      displayLabel: `Вчера (${yesterdayStr}, UTC+3)`,
       isCustom: false,
     };
   }
@@ -173,7 +173,7 @@ export function resolveDateBounds(params: {
       toKey: todayStr,
       todayKey: todayStr,
       yesterdayKey: yesterdayStr,
-      displayLabel: `Last 7 days (${sevenKey} → ${todayStr}, UTC+3)`,
+      displayLabel: `Последние 7 дней (${sevenKey} → ${todayStr}, UTC+3)`,
       isCustom: false,
     };
   }
@@ -189,7 +189,7 @@ export function resolveDateBounds(params: {
       toKey: todayStr,
       todayKey: todayStr,
       yesterdayKey: yesterdayStr,
-      displayLabel: `Last 30 days (${thirtyKey} → ${todayStr}, UTC+3)`,
+      displayLabel: `Последние 30 дней (${thirtyKey} → ${todayStr}, UTC+3)`,
       isCustom: false,
     };
   }
@@ -203,7 +203,7 @@ export function resolveDateBounds(params: {
     toKey: "",
     todayKey: todayStr,
     yesterdayKey: yesterdayStr,
-    displayLabel: "All time (UTC+3)",
+    displayLabel: "Всё время (UTC+3)",
     isCustom: false,
   };
 }
@@ -531,13 +531,13 @@ export function macroFunnelReport(
   const boughtUpsell = byStep.get("upsell") ?? 0;
 
   const rawStages = [
-    { id: "visitors", label: "Visitors", people: visitors },
-    { id: "completed", label: "Completed Quiz", people: completedQuiz },
-    { id: "email", label: "Email Leads", people: emailLeads },
-    { id: "checkout", label: "Viewed Options", people: openedPayment },
-    { id: "pay_click", label: "Clicked Method", people: clickedPayment },
-    { id: "trial", label: "Trial Bought", people: boughtTrial },
-    { id: "upsell", label: "Booster Upsell", people: boughtUpsell },
+    { id: "visitors", label: "Посетители", people: visitors },
+    { id: "completed", label: "Прошли квиз", people: completedQuiz },
+    { id: "email", label: "Лиды с email", people: emailLeads },
+    { id: "checkout", label: "Смотрели варианты", people: openedPayment },
+    { id: "pay_click", label: "Нажали способ", people: clickedPayment },
+    { id: "trial", label: "Купили пробный период", people: boughtTrial },
+    { id: "upsell", label: "Booster upsell", people: boughtUpsell },
   ];
 
   let prev = visitors;
@@ -646,15 +646,23 @@ function dateBounds(since: Date | null, until: Date | null) {
   return [since ? gte(funnelEvents.createdAt, since) : null, until ? lt(funnelEvents.createdAt, until) : null].filter((bound) => bound !== null);
 }
 
+function ruUnit(n: number, one: string, few: string, many: string) {
+  const mod10 = n % 10;
+  const mod100 = n % 100;
+  if (mod10 === 1 && mod100 !== 11) return one;
+  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return few;
+  return many;
+}
+
 function formatDuration(seconds: number | null): string {
   if (seconds == null) return "—";
   const total = Math.round(seconds);
-  if (total < 60) return `${total} ${total === 1 ? "second" : "seconds"}`;
+  if (total < 60) return `${total} ${ruUnit(total, "секунда", "секунды", "секунд")}`;
   const minutes = Math.floor(total / 60);
   const rem = total % 60;
-  const minuteLabel = `${minutes} ${minutes === 1 ? "minute" : "minutes"}`;
+  const minuteLabel = `${minutes} ${ruUnit(minutes, "минута", "минуты", "минут")}`;
   if (!rem) return minuteLabel;
-  return `${minuteLabel} ${rem} ${rem === 1 ? "second" : "seconds"}`;
+  return `${minuteLabel} ${rem} ${ruUnit(rem, "секунда", "секунды", "секунд")}`;
 }
 
 function medianSeconds(values: number[]): number | null {
@@ -946,16 +954,16 @@ export function dynamicsWindow(from?: string | null, to?: string | null): { star
   if (!start || !end) {
     end = today;
     start = new Date(today.getTime() - (DYNAMICS_MAX_DAYS - 1) * DAY_MS);
-    note = `Showing the last ${DYNAMICS_MAX_DAYS} days.`;
+    note = `Показаны последние ${DYNAMICS_MAX_DAYS} дней.`;
   } else {
     if (start.getTime() > end.getTime()) [start, end] = [end, start];
     const span = Math.round((end.getTime() - start.getTime()) / DAY_MS) + 1;
     if (span > DYNAMICS_MAX_DAYS) {
       start = new Date(end.getTime() - (DYNAMICS_MAX_DAYS - 1) * DAY_MS);
-      note = `Showing the last ${DYNAMICS_MAX_DAYS} days of the selected range.`;
+      note = `Показаны последние ${DYNAMICS_MAX_DAYS} дней выбранного периода.`;
     } else if (span < DYNAMICS_MIN_DAYS) {
       start = new Date(end.getTime() - (DYNAMICS_MIN_DAYS - 1) * DAY_MS);
-      note = `Showing ${DYNAMICS_MIN_DAYS} days up to ${dayKey(end)} so there is a trend to read.`;
+      note = `Показаны ${DYNAMICS_MIN_DAYS} дней до ${dayKey(end)}, чтобы был виден тренд.`;
     }
   }
 
@@ -1045,8 +1053,8 @@ export function paymentMethodReport(since: Date | null, until: Date | null = nul
   return [
     {
       id: "clicks",
-      title: "Selected a payment method",
-      note: "% of checkout visitors who clicked or opened each payment option",
+      title: "Выбрали способ оплаты",
+      note: "% посетителей оплаты, которые нажали или открыли каждый вариант",
       rows: PAY_METHODS.map((method) => ({
         id: `pay_click_${method.id}`,
         label: method.label,
@@ -1056,27 +1064,27 @@ export function paymentMethodReport(since: Date | null, until: Date | null = nul
     },
     {
       id: "trial",
-      title: "Bought the trial with",
-      note: "% of trial buyers who paid with each method",
+      title: "Купили пробный период через",
+      note: "% покупателей пробного периода по каждому способу",
       rows: methodRows("trial", byStep, trial),
     },
     {
       id: "upsell",
-      title: "Bought the upsell with",
-      note: "% of trial buyers who also bought the upsell",
+      title: "Купили upsell через",
+      note: "% покупателей пробного периода, которые также купили upsell",
       rows: methodRows("upsell", byStep, trial),
     },
     {
       id: "trial-declined",
-      title: "Trial declined or blocked",
-      note: "% of checkout visitors whose payment attempt was declined or blocked (includes retries)",
-      rows: [countRow("pay_declined", "Any method", byStep, opened), ...methodRows("pay_declined", byStep, opened)],
+      title: "Пробный период отклонён или заблокирован",
+      note: "% посетителей оплаты, чья попытка была отклонена или заблокирована (включая повторы)",
+      rows: [countRow("pay_declined", "Любой способ", byStep, opened), ...methodRows("pay_declined", byStep, opened)],
     },
     {
       id: "upsell-declined",
-      title: "Upsell declined or blocked",
-      note: "% of trial buyers whose upsell attempt was declined or blocked",
-      rows: [countRow("upsell_declined", "Card", byStep, trial)],
+      title: "Upsell отклонён или заблокирован",
+      note: "% покупателей пробного периода, чей upsell был отклонён или заблокирован",
+      rows: [countRow("upsell_declined", "Карта", byStep, trial)],
     },
   ];
 }
@@ -1119,62 +1127,62 @@ export type CardCheckoutReport = {
 };
 
 const VALIDATION_LABELS: Record<string, string> = {
-  incomplete_number: "Incomplete card number",
-  invalid_number: "Invalid card number",
-  incomplete_cvc: "Incomplete CVC code",
-  invalid_cvc: "Invalid CVC code",
-  incomplete_expiry: "Incomplete expiration date",
-  invalid_expiry_year_past: "Card expired (year in past)",
-  invalid_expiry_month_past: "Card expired (month in past)",
-  incomplete_postal_code: "Incomplete ZIP / Postal code",
-  invalid_postal_code: "Invalid ZIP / Postal code",
-  invalid_email: "Invalid email address",
-  incomplete_card: "Incomplete card details",
+  incomplete_number: "Неполный номер карты",
+  invalid_number: "Неверный номер карты",
+  incomplete_cvc: "Неполный код CVC",
+  invalid_cvc: "Неверный код CVC",
+  incomplete_expiry: "Неполная дата окончания",
+  invalid_expiry_year_past: "Карта просрочена (год в прошлом)",
+  invalid_expiry_month_past: "Карта просрочена (месяц в прошлом)",
+  incomplete_postal_code: "Неполный ZIP / почтовый индекс",
+  invalid_postal_code: "Неверный ZIP / почтовый индекс",
+  invalid_email: "Неверный email",
+  incomplete_card: "Неполные данные карты",
 };
 
 const DECLINE_LABELS: Record<string, string> = {
-  insufficient_funds: "Insufficient funds in account",
-  card_declined: "Card declined by issuing bank",
-  do_not_honor: "Do not honor (card issuer blocked)",
-  expired_card: "Card expired",
-  incorrect_cvc: "Incorrect CVC security code",
-  incorrect_number: "Incorrect card number",
-  processing_error: "Temporary bank processing error",
-  authentication_required: "3D Secure / SCA verification failed",
-  payment_intent_authentication_failure: "3D Secure verification failed",
-  generic_decline: "Generic bank decline",
-  highest_risk_level: "Blocked by fraud prevention (Radar)",
-  stolen_card: "Stolen card report",
-  lost_card: "Lost card report",
-  test_mode_decline: "Test mode card decline",
+  insufficient_funds: "Недостаточно средств на счёте",
+  card_declined: "Карта отклонена банком-эмитентом",
+  do_not_honor: "Do not honor (банк-эмитент заблокировал)",
+  expired_card: "Срок карты истёк",
+  incorrect_cvc: "Неверный код CVC",
+  incorrect_number: "Неверный номер карты",
+  processing_error: "Временная ошибка обработки банка",
+  authentication_required: "Проверка 3D Secure / SCA не пройдена",
+  payment_intent_authentication_failure: "Проверка 3D Secure не пройдена",
+  generic_decline: "Общий отказ банка",
+  highest_risk_level: "Заблокировано антифродом (Radar)",
+  stolen_card: "Сообщение об украденной карте",
+  lost_card: "Сообщение об утерянной карте",
+  test_mode_decline: "Отказ тестовой карты",
 };
 
 /** Generic Stripe error codes that surface on the pay-confirm path (err_* steps). */
 const ERR_LABELS: Record<string, string> = {
-  api_connection_error: "Stripe network connection error",
-  api_error: "Stripe API error",
-  rate_limit_error: "Stripe rate limit hit",
-  invalid_request_error: "Invalid request to Stripe",
-  webhook_signature_verification_failed: "Webhook signature mismatch",
-  idempotency_error: "Duplicate payment request",
-  charge_already_captured: "Charge already captured",
-  card_declined: "Card declined by issuing bank",
-  expired_card: "Card expired",
-  incorrect_cvc: "Incorrect CVC security code",
-  incorrect_number: "Incorrect card number",
-  incorrect_zip: "Incorrect ZIP / postal code",
-  payment_intent_authentication_failure: "3D Secure verification failed",
-  processing_error: "Temporary bank processing error",
-  actions_missing: "Stripe actions unavailable",
-  confirm_unknown: "Unrecognized Stripe response",
-  confirm_exception: "Client payment exception",
-  card_load_error: "Stripe Element failed to load",
-  tab_closed_during_pay: "Tab closed during processing",
-  abandoned_open: "Abandoned (Stripe session open)",
-  session_expired: "Stripe checkout session expired",
-  no_checkout_row: "Abandoned before session created",
-  paid_unmarked: "Paid on Stripe (unmarked in funnel)",
-  checkout_failed: "Stripe checkout failed",
+  api_connection_error: "Ошибка сети при соединении со Stripe",
+  api_error: "Ошибка Stripe API",
+  rate_limit_error: "Достигнут лимит запросов Stripe",
+  invalid_request_error: "Некорректный запрос к Stripe",
+  webhook_signature_verification_failed: "Подпись webhook не совпала",
+  idempotency_error: "Повторный запрос оплаты",
+  charge_already_captured: "Списание уже проведено",
+  card_declined: "Карта отклонена банком-эмитентом",
+  expired_card: "Срок карты истёк",
+  incorrect_cvc: "Неверный код CVC",
+  incorrect_number: "Неверный номер карты",
+  incorrect_zip: "Неверный ZIP / почтовый индекс",
+  payment_intent_authentication_failure: "Проверка 3D Secure не пройдена",
+  processing_error: "Временная ошибка обработки банка",
+  actions_missing: "Действия Stripe недоступны",
+  confirm_unknown: "Нераспознанный ответ Stripe",
+  confirm_exception: "Исключение при оплате на клиенте",
+  card_load_error: "Stripe Element не загрузился",
+  tab_closed_during_pay: "Вкладка закрыта во время обработки",
+  abandoned_open: "Брошено (сессия Stripe открыта)",
+  session_expired: "Сессия оплаты Stripe истекла",
+  no_checkout_row: "Брошено до создания сессии",
+  paid_unmarked: "Оплачено в Stripe (не отмечено в воронке)",
+  checkout_failed: "Оплата Stripe не прошла",
 };
 
 /** Humanizes dec_/val_/err_ codes in one place. */
@@ -1277,50 +1285,50 @@ export function cardCheckoutReport(
     {
       id: "open",
       stepId: "pay_click_card",
-      label: "Opened Card",
-      sublabel: "Stripe card form actually opened",
+      label: "Открыли карту",
+      sublabel: "Форма карты Stripe действительно открылась",
       people: openedCard,
     },
     {
       id: "ready",
       stepId: "pay_card_ready",
-      label: "Form Loaded",
-      sublabel: "Stripe element ready & interactive",
+      label: "Форма загрузилась",
+      sublabel: "Элемент Stripe готов и доступен",
       people: cardReady,
     },
     {
       id: "focus",
       stepId: "pay_card_focus",
-      label: "Focused Input",
-      sublabel: "Tapped/clicked inside a card field",
+      label: "Фокус в поле",
+      sublabel: "Нажали внутри поля карты",
       people: cardFocus,
     },
     {
       id: "typing",
       stepId: "pay_card_typing",
-      label: "Started Typing",
-      sublabel: "Entered at least one card digit",
+      label: "Начали ввод",
+      sublabel: "Ввели хотя бы одну цифру карты",
       people: cardTyping,
     },
     {
       id: "complete",
       stepId: "pay_card_complete",
-      label: "Valid Card",
-      sublabel: "All fields valid and complete",
+      label: "Карта валидна",
+      sublabel: "Все поля верны и заполнены",
       people: cardComplete,
     },
     {
       id: "submit",
       stepId: "pay_card_submit",
-      label: "Clicked Pay",
-      sublabel: "Pay pressed after the card was valid",
+      label: "Нажали Pay",
+      sublabel: "Pay нажата после валидной карты",
       people: cardSubmit,
     },
     {
       id: "paid",
       stepId: "trial_card",
-      label: "Trial Paid",
-      sublabel: "Successfully authorized & bought trial",
+      label: "Пробный период оплачен",
+      sublabel: "Авторизация прошла, пробный период куплен",
       people: cardTrial,
     },
   ];
@@ -1344,18 +1352,18 @@ export function cardCheckoutReport(
         if (s.id === "ready") {
           insight =
             loadErrors > 0
-              ? `${loadErrors} Stripe Element load failure(s) recorded. Review client error logs below.`
-              : "The Stripe element was opened but never became ready, and no load error was recorded.";
+              ? `Записано ошибок загрузки Stripe Element: ${loadErrors}. Смотрите клиентские ошибки ниже.`
+              : "Элемент Stripe открыли, но он так и не стал готов, и ошибка загрузки не записана.";
         } else if (s.id === "focus") {
-          insight = "Users opened the card form but left without touching any input. This points to hesitation over the $39.99/mo rebill terms or not having their physical card handy.";
+          insight = "Открыли форму карты и ушли, не тронув ни одного поля. Похоже на сомнение из-за условий повторного списания $39.99/мес или карты не было под рукой.";
         } else if (s.id === "typing") {
-          insight = "Users tapped inside a card field but never typed. Likely checked for browser autofill or hesitated upon seeing the inputs.";
+          insight = "Нажали в поле карты, но ничего не ввели. Скорее проверяли автозаполнение браузера или остановились, увидев поля.";
         } else if (s.id === "complete") {
-          insight = "Users started typing but abandoned before completing all fields (number, expiry, CVC). Review the validation errors below.";
+          insight = "Начали ввод, но бросили до заполнения всех полей (номер, срок, CVC). Смотрите ошибки проверки ниже.";
         } else if (s.id === "submit") {
-          insight = "Users filled out valid card details, but never clicked 'Pay'. Check if the submit button was covered by a mobile virtual keyboard or cold feet before confirmation.";
+          insight = "Заполнили верные данные карты, но не нажали Pay. Проверьте, не перекрыла ли кнопка мобильная клавиатура, или человек передумал перед подтверждением.";
         } else if (s.id === "paid") {
-          insight = "Users clicked 'Pay', but the transaction was declined or failed. Review the bank decline reasons and submit validation errors below.";
+          insight = "Нажали Pay, но транзакция отклонена или не прошла. Смотрите причины отказа банка и ошибки проверки ниже.";
         }
 
         biggestDrop = {
@@ -1438,13 +1446,13 @@ export type PayOutcomeReport = {
 };
 
 const PAY_OUTCOME_LABELS: Record<string, string> = {
-  paid: "Paid the trial",
-  declined: "Declined by bank",
-  blocked: "Blocked by form",
-  unsettled: "Confirmed, never settled",
-  error: "Payment error",
-  threeds: "3DS challenge abandoned",
-  nosignal: "True no-signal",
+  paid: "Оплатили пробный период",
+  declined: "Отклонил банк",
+  blocked: "Заблокировала форма",
+  unsettled: "Подтвердили, списание не прошло",
+  error: "Ошибка оплаты",
+  threeds: "Бросили проверку 3DS",
+  nosignal: "Нет сигнала",
 };
 
 /** Display order of the outcome buckets, most desirable first. */
@@ -1637,27 +1645,27 @@ export function payFailuresReport(
 
     if (id === "nosignal") {
       if (!chk) {
-        code = "Abandoned before session created";
+        code = "Брошено до создания сессии";
       } else if (chk.status === "paid" || chk.status === "fulfilled") {
         id = "unsettled";
-        code = "Paid on Stripe (unmarked in funnel)";
+        code = "Оплачено в Stripe (не отмечено в воронке)";
       } else if (chk.status === "expired" || steps.has("checkout_expired")) {
-        code = "Stripe checkout session expired";
+        code = "Сессия оплаты Stripe истекла";
       } else if (chk.status === "open") {
         code = steps.has("pay_tab_closed")
-          ? "Tab closed during processing (Stripe session open)"
-          : "Abandoned in-flight (Stripe session open)";
+          ? "Вкладка закрыта во время обработки (сессия Stripe открыта)"
+          : "Брошено на лету (сессия Stripe открыта)";
       } else if (chk.status === "failed") {
-        code = "Stripe checkout failed";
+        code = "Оплата Stripe не прошла";
       } else if (steps.has("pay_tab_closed")) {
-        code = "Tab closed during processing";
+        code = "Вкладка закрыта во время обработки";
       }
     } else if (id === "error" && !code) {
-      if (steps.has("pay_confirm_loaderror")) code = "Stripe actions failed to load";
-      else if (steps.has("pay_card_loaderror")) code = "Stripe Element failed to load";
-      else if (steps.has("pay_confirm_unknown")) code = "Unrecognized Stripe response";
-      else if (steps.has("pay_confirm_exception")) code = "Client checkout exception";
-      else if (steps.has("pay_card_error")) code = "Card processing error";
+      if (steps.has("pay_confirm_loaderror")) code = "Действия Stripe не загрузились";
+      else if (steps.has("pay_card_loaderror")) code = "Stripe Element не загрузился";
+      else if (steps.has("pay_confirm_unknown")) code = "Нераспознанный ответ Stripe";
+      else if (steps.has("pay_confirm_exception")) code = "Исключение оплаты на клиенте";
+      else if (steps.has("pay_card_error")) code = "Ошибка обработки карты";
     }
 
     failures.push({
@@ -1719,7 +1727,7 @@ export function getAvailableCountries(): { code: string; name: string }[] {
       .where(isNotNull(subscriptionRenewals.country))
       .all();
 
-    const displayNames = new Intl.DisplayNames(["en"], { type: "region" });
+    const displayNames = new Intl.DisplayNames(["ru"], { type: "region" });
     const codeSet = new Set<string>();
     for (const r of rows) if (r.country) codeSet.add(r.country);
     for (const r of checkoutRows) if (r.country) codeSet.add(r.country);
@@ -1733,7 +1741,7 @@ export function getAvailableCountries(): { code: string; name: string }[] {
         } catch {}
         return { code, name };
       })
-      .sort((a, b) => a.name.localeCompare(b.name));
+      .sort((a, b) => a.name.localeCompare(b.name, "ru"));
   } catch {
     return [];
   }
@@ -1847,7 +1855,7 @@ export function countryDiagnosticsReport(
     }
   }
 
-  const displayNames = new Intl.DisplayNames(["en"], { type: "region" });
+  const displayNames = new Intl.DisplayNames(["ru"], { type: "region" });
   const countrySteps = new Map<string, Map<string, number>>();
   for (const r of rows) {
     if (!r.country) continue;

@@ -39,28 +39,28 @@ export const AFTER_QUIZ_STEPS = [
 ];
 
 export const SCREEN_LABELS: Record<string, string> = {
-  mword: "Remember a word",
-  mnum1: "Remember numbers",
-  lk1: "Agreement",
-  mnum2: "Remember numbers (2)",
-  half: "Halfway",
-  lk2: "Agreement (2)",
-  mshp: "Remember shapes",
-  form: "Profile taking shape",
-  mnum3: "Remember numbers (3)",
-  almost: "Almost there",
-  lk3: "Agreement (3)",
-  lk4: "Agreement (4)",
-  edu: "Education",
-  confirm: "Confirm answers",
+  mword: "Запомнить слово",
+  mnum1: "Запомнить числа",
+  lk1: "Согласие",
+  mnum2: "Запомнить числа (2)",
+  half: "Середина",
+  lk2: "Согласие (2)",
+  mshp: "Запомнить фигуры",
+  form: "Профиль складывается",
+  mnum3: "Запомнить числа (3)",
+  almost: "Почти готово",
+  lk3: "Согласие (3)",
+  lk4: "Согласие (4)",
+  edu: "Образование",
+  confirm: "Подтвердить ответы",
   email: "Email",
-  analyzing: "Analyzing",
-  offer: "Offer",
-  checkout: "Viewed payment options",
-  pay_click: "Clicked a payment method",
-  trial: "Bought the trial",
-  upsell: "Bought the upsell",
-  dashboard: "Logged into the dashboard",
+  analyzing: "Анализ",
+  offer: "Оффер",
+  checkout: "Смотрели варианты оплаты",
+  pay_click: "Нажали способ оплаты",
+  trial: "Купили пробный период",
+  upsell: "Купили upsell",
+  dashboard: "Вошли в кабинет",
 };
 
 /**
@@ -164,8 +164,8 @@ export function getQuizFlows(): Record<string, QuizFlow> {
   const defaultOrder = Array.isArray(QUIZ_DATA.order) ? QUIZ_DATA.order : [];
   flows.default = {
     id: "default",
-    name: "Default Funnel",
-    description: "Standard quiz flow",
+    name: "Основная воронка",
+    description: "Стандартный поток квиза",
     order: defaultOrder,
   };
 
@@ -217,7 +217,7 @@ export function getFlowSteps(flowId?: string | null): { id: string; label: strin
     seen.add(id);
     if (KNOWN_QUESTION_IDS.has(id)) {
       questionNumber++;
-      steps.push({ id, label: `Question ${questionNumber}` });
+      steps.push({ id, label: `Вопрос ${questionNumber}` });
     } else {
       steps.push({ id, label: SCREEN_LABELS[id] ?? id });
     }

@@ -2,7 +2,7 @@
   "note": "Define split test flows here. Each flow must have a unique key, a name, and an 'order' array of screen IDs.",
   "flows": {
     "default": {
-      "name": "Default Funnel (34Q)",
+      "name": "Основная воронка (34 вопроса)",
       "description": "Standard 34-question sequence with memory challenges and agreements",
       "order": [
         "q01",
@@ -55,7 +55,7 @@
       ]
     },
     "quiz": {
-      "name": "Quiz (/quiz Experiment)",
+      "name": "Квиз (эксперимент /quiz)",
       "description": "Traffic landing on /quiz (100% identical quiz funnel)",
       "order": [
         "q01",

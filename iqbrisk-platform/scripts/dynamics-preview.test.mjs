@@ -22,6 +22,6 @@ test("sliceView keeps only the last 7 calendar days", () => {
 test("spanDelta compares the first reported day in that window with the last", () => {
   const sliced = sliceView(view, "2026-12-04", "2026-12-10");
   assert.deepEqual(spanDelta("count", sliced.series.visitors), { label: "+100.0%", dir: 1 });
-  assert.deepEqual(spanDelta("percent", [1, null, 3]), { label: "+2.00 pp", dir: 1 });
+  assert.deepEqual(spanDelta("percent", [1, null, 3]), { label: "+2.00 п.п.", dir: 1 });
   assert.equal(spanDelta("count", [4]), null);
 });

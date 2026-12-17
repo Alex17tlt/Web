@@ -6,10 +6,19 @@ import type { DynamicsView } from "./dynamics/metrics";
 import { PastDueBreakdown } from "./PastDueBreakdown";
 
 const STATUS_LABELS: Record<string, string> = {
-  trialing: "on paid trial",
-  active: "renewed",
-  canceling: "canceling",
-  past_due: "payment issue",
+  trialing: "на платном пробном периоде",
+  active: "продлили",
+  canceling: "отменяют",
+  past_due: "проблема с оплатой",
+};
+
+const LEVEL_TITLES: Record<string, string> = {
+  Novice: "Новичок",
+  Explorer: "Исследователь",
+  Strategist: "Стратег",
+  "Focus Master": "Мастер фокуса",
+  "Agility Expert": "Эксперт ловкости",
+  Mastermind: "Гений",
 };
 
 function pct(part: number, whole: number) {
@@ -18,8 +27,8 @@ function pct(part: number, whole: number) {
 
 function minutes(value: number | null) {
   if (value === null) return "—";
-  if (value < 1) return `${Math.round(value * 60)} sec`;
-  return `${(Math.round(value * 10) / 10).toLocaleString("en")} min`;
+  if (value < 1) return `${Math.round(value * 60)} сек`;
+  return `${(Math.round(value * 10) / 10).toLocaleString("en")} мин`;
 }
 
 function Bar({ label, count, total, tone = "brand", note }: { label: string; count: number; total: number; tone?: "brand" | "rose" | "amber"; note?: string }) {
@@ -43,8 +52,8 @@ function Bar({ label, count, total, tone = "brand", note }: { label: string; cou
   );
 }
 
-const RATE_NOTE = "Each day's rate is the share of that day's members who did it that day.";
-const MINUTES_NOTE = "Each day averages members with tracked time that day.";
+const RATE_NOTE = "Доля за день — это доля участников этого дня, которые сделали это в тот же день.";
+const MINUTES_NOTE = "Каждый день усредняет участников, у которых в этот день есть учтённое время.";
 
 function paymentIssues(count: number) {
   return (
@@ -52,12 +61,12 @@ function paymentIssues(count: number) {
       <button
         type="button"
         className="inline-flex h-5 w-5 cursor-help items-center justify-center rounded-full bg-rose-500/15 text-xs font-black leading-none text-rose-600 dark:text-rose-400"
-        aria-label={`${count.toLocaleString()} payment issues`}
+        aria-label={`Проблем с оплатой: ${count.toLocaleString()}`}
       >
         !
       </button>
       <div className="invisible pointer-events-none absolute right-0 top-full z-30 mt-2 w-80 max-w-[90vw] rounded-2xl border border-line bg-surface p-4 text-left text-xs font-normal normal-case tracking-normal opacity-0 shadow-lg transition group-hover/pay:pointer-events-auto group-hover/pay:visible group-hover/pay:opacity-100 group-focus-within/pay:pointer-events-auto group-focus-within/pay:visible group-focus-within/pay:opacity-100">
-        <Suspense fallback={<p className="text-muted">Asking Stripe why the renewals failed…</p>}>
+        <Suspense fallback={<p className="text-muted">Спрашиваем Stripe, почему продления не прошли…</p>}>
           <PastDueBreakdown />
         </Suspense>
       </div>
@@ -76,9 +85,9 @@ export function MembersSection({ report, dynamics, preview, rangeLabel }: { repo
     {
       id: "activeMembers",
       kind: "count",
-      label: "Active members",
+      label: "Активные участники",
       value: total.toLocaleString(),
-      sub: statusSub || "No member has access right now.",
+      sub: statusSub || "Сейчас ни у кого нет доступа.",
       subClass: "mt-1 text-xs text-muted",
       valueClass,
       corner: report.byStatus.past_due > 0 ? paymentIssues(report.byStatus.past_due) : undefined,
@@ -86,27 +95,27 @@ export function MembersSection({ report, dynamics, preview, rangeLabel }: { repo
     {
       id: "gameRate",
       kind: "percent",
-      label: "Play games",
+      label: "Играют",
       value: pct(engagement.games, total),
-      sub: `${engagement.games.toLocaleString()} of ${total.toLocaleString()} active members`,
+      sub: `${engagement.games.toLocaleString()} из ${total.toLocaleString()} активных`,
       valueClass,
       detailNote: RATE_NOTE,
     },
     {
       id: "testRate",
       kind: "percent",
-      label: "Take tests",
+      label: "Проходят тесты",
       value: pct(engagement.tests, total),
-      sub: `${engagement.tests.toLocaleString()} of ${total.toLocaleString()} active members`,
+      sub: `${engagement.tests.toLocaleString()} из ${total.toLocaleString()} активных`,
       valueClass,
       detailNote: RATE_NOTE,
     },
     {
       id: "avgMinutes",
       kind: "minutes",
-      label: "Avg time per active day",
+      label: "Среднее время за активный день",
       value: minutes(time.avgMinutesPerActiveDay),
-      sub: time.trackedMembers ? `${time.trackedMembers.toLocaleString()} members tracked` : "No time tracked in this range yet.",
+      sub: time.trackedMembers ? `Учтено участников: ${time.trackedMembers.toLocaleString()}` : "В этом периоде время ещё не учтено.",
       valueClass,
       detailNote: MINUTES_NOTE,
     },
@@ -116,28 +125,28 @@ export function MembersSection({ report, dynamics, preview, rangeLabel }: { repo
       id: "perActiveDay",
       seriesId: "avgMinutes",
       kind: "minutes",
-      label: "Per active day",
+      label: "За активный день",
       value: minutes(time.avgMinutesPerActiveDay),
-      sub: "Average on days they were active",
+      sub: "Среднее в дни, когда они были активны",
       valueClass,
       detailNote: MINUTES_NOTE,
     },
     {
       id: "minutesPerMember",
       plain: true,
-      label: "Per member, in range",
+      label: "На участника за период",
       value: minutes(time.avgMinutesPerMember),
-      sub: "Average total per tracked member",
+      sub: "Средняя сумма на учтённого участника",
       valueClass,
     },
     {
       id: "medianMinutes",
       kind: "minutes",
-      label: "Median member",
+      label: "Медианный участник",
       value: minutes(time.medianMinutesPerMember),
-      sub: "Half spend more, half less",
+      sub: "Половина проводит больше, половина меньше",
       valueClass,
-      detailNote: "Each day is the median member with tracked time that day.",
+      detailNote: "Каждый день — медиана участников с учтённым временем в этот день.",
     },
   ];
 
@@ -145,76 +154,76 @@ export function MembersSection({ report, dynamics, preview, rangeLabel }: { repo
     <div className="space-y-6">
       <DynamicsCards cards={headlines} view={dynamics} preview={preview} gridClass="grid grid-cols-2 gap-4 lg:grid-cols-4" />
       <p className="text-xs text-muted">
-        Activity is counted over {rangeLabel}. Flow and country filters do not apply to member metrics. Each day's rate uses that day's members.
+        Активность считается за {rangeLabel}. Фильтры потока и страны к метрикам участников не применяются. Доля за день считается от участников этого дня.
       </p>
 
       <section className="card space-y-4 p-4 sm:p-6">
         <div>
-          <h2 className="text-lg font-extrabold text-ink">What active members do</h2>
-          <p className="mt-0.5 text-xs text-muted">Share of active members with at least one completion in the range.</p>
+          <h2 className="text-lg font-extrabold text-ink">Что делают активные участники</h2>
+          <p className="mt-0.5 text-xs text-muted">Доля активных, у кого в периоде есть хотя бы одно завершение.</p>
         </div>
         <div className="space-y-3.5">
-          <Bar label="Played a game" count={engagement.games} total={total} />
-          <Bar label="Finished a test" count={engagement.tests} total={total} />
-          <Bar label="Completed a lesson" count={engagement.lessons} total={total} />
-          <Bar label="Did nothing in this range" count={engagement.none} total={total} tone="rose" />
+          <Bar label="Играли" count={engagement.games} total={total} />
+          <Bar label="Закончили тест" count={engagement.tests} total={total} />
+          <Bar label="Прошли урок" count={engagement.lessons} total={total} />
+          <Bar label="Ничего не делали в этом периоде" count={engagement.none} total={total} tone="rose" />
         </div>
       </section>
 
       <section className="card space-y-4 p-4 sm:p-6">
         <div>
-          <h2 className="text-lg font-extrabold text-ink">Time on platform</h2>
+          <h2 className="text-lg font-extrabold text-ink">Время на платформе</h2>
           <p className="mt-0.5 text-xs text-muted">
-            Active time only: the tab is visible and the member is clicking, tapping, typing or scrolling.
+            Только активное время: вкладка видна, и участник кликает, нажимает, печатает или скроллит.
           </p>
         </div>
         <DynamicsCards cards={timeCards} view={dynamics} preview={preview} showNote={false} gridClass="grid grid-cols-1 gap-3 sm:grid-cols-3" />
         <p className="text-xs text-muted">
           {time.trackingSince
-            ? `Tracking since ${time.trackingSince}: ${time.trackedMembers.toLocaleString()} of ${total.toLocaleString()} active members have tracked time. Earlier visits were never recorded.`
-            : "Tracking has not recorded anything yet. Numbers appear after members use the platform."}
+            ? `Учёт с ${time.trackingSince}: время есть у ${time.trackedMembers.toLocaleString()} из ${total.toLocaleString()} активных. Более ранние визиты не записывались.`
+            : "Учёт ещё ничего не записал. Цифры появятся, когда участники начнут пользоваться платформой."}
         </p>
       </section>
 
       <section className="card space-y-4 p-4 sm:p-6">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h2 className="text-lg font-extrabold text-ink">Dead members</h2>
+            <h2 className="text-lg font-extrabold text-ink">Мёртвые участники</h2>
             <p className="mt-0.5 text-xs text-muted">
-              Entered the dashboard but are doing nothing. Only games, tests and lessons count as activity.
+              Заходили в кабинет, но ничего не делают. Активностью считаются только игры, тесты и уроки.
             </p>
           </div>
           <div className="text-right">
             <div className="text-3xl font-black tabular-nums text-rose-600">{deadTotal.toLocaleString()}</div>
             <div className="text-[10px] font-bold uppercase tracking-wider text-muted-2">
-              dead of {dead.pool.toLocaleString()} ({pct(deadTotal, dead.pool)})
+              мёртвых из {dead.pool.toLocaleString()} ({pct(deadTotal, dead.pool)})
             </div>
           </div>
         </div>
         <div className="space-y-3.5">
-          <Bar label="Never started" count={dead.neverStarted} total={dead.pool} tone="rose" note={`dashboard seen over ${dead.graceDays} days ago, nothing done ever`} />
-          <Bar label="Lapsed" count={dead.lapsed} total={dead.pool} tone="amber" note={`did something once, nothing in ${dead.lapseDays}+ days`} />
+          <Bar label="Никогда не начинали" count={dead.neverStarted} total={dead.pool} tone="rose" note={`кабинет видели больше ${dead.graceDays} дней назад, ничего не сделали`} />
+          <Bar label="Затихли" count={dead.lapsed} total={dead.pool} tone="amber" note={`что-то делали, но ничего уже ${dead.lapseDays}+ дней`} />
         </div>
         {dead.neverEntered > 0 && (
           <p className="text-xs text-muted">
-            {dead.neverEntered.toLocaleString()} more active {dead.neverEntered === 1 ? "member has" : "members have"} never opened the dashboard at all. They are not counted above, because dead means entered once and stopped.
+            Ещё {dead.neverEntered.toLocaleString()} активных так и не открыли кабинет. Они не входят в цифру выше: мёртвый — это тот, кто зашёл хотя бы раз и остановился.
           </p>
         )}
         {dead.newlyJoined > 0 && (
           <p className="text-xs text-muted">
-            {dead.newlyJoined.toLocaleString()} more joined in the last {dead.graceDays} days and have not started yet. They are not counted as dead.
+            Ещё {dead.newlyJoined.toLocaleString()} присоединились за последние {dead.graceDays} дней и ещё не начали. Они не считаются мёртвыми.
           </p>
         )}
       </section>
 
       <section className="card space-y-4 p-4 sm:p-6">
         <div>
-          <h2 className="text-lg font-extrabold text-ink">Levels</h2>
-          <p className="mt-0.5 text-xs text-muted">Active members by current level, and how many have reached each level or higher.</p>
+          <h2 className="text-lg font-extrabold text-ink">Уровни</h2>
+          <p className="mt-0.5 text-xs text-muted">Активные участники по текущему уровню и сколько дошли до этого уровня или выше.</p>
         </div>
         <div className="space-y-3.5">
           {levels.map((row) => (
-            <Bar key={row.level} label={`Level ${row.level} · ${row.title}`} count={row.count} total={total} note={`${row.reached.toLocaleString()} reached L${row.level}+`} />
+            <Bar key={row.level} label={`Уровень ${row.level} · ${LEVEL_TITLES[row.title] ?? row.title}`} count={row.count} total={total} note={`${row.reached.toLocaleString()} достигли L${row.level}+`} />
           ))}
         </div>
       </section>

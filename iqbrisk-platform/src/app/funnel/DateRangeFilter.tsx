@@ -18,14 +18,14 @@ type Props = {
 };
 
 const PRESETS: { id: FunnelRange; label: string }[] = [
-  { id: "today", label: "Today" },
-  { id: "yesterday", label: "Yesterday" },
-  { id: "7", label: "Last 7 days" },
-  { id: "30", label: "Last 30 days" },
-  { id: "all", label: "All time" },
+  { id: "today", label: "Сегодня" },
+  { id: "yesterday", label: "Вчера" },
+  { id: "7", label: "Последние 7 дней" },
+  { id: "30", label: "Последние 30 дней" },
+  { id: "all", label: "Всё время" },
 ];
 
-const WEEKDAYS = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"];
+const WEEKDAYS = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"];
 
 function buildUrl(flow: string, country?: string, section: "funnel" | "revenue" | "members" = "funnel", range?: string, from?: string, to?: string) {
   const p = new URLSearchParams();
@@ -57,15 +57,15 @@ function shiftMonth(monthKey: string, delta: number) {
 }
 
 function monthTitle(monthKey: string) {
-  return parseKey(monthKey.slice(0, 7) + "-01").toLocaleDateString("en", { month: "long", year: "numeric", timeZone: "UTC" });
+  return parseKey(monthKey.slice(0, 7) + "-01").toLocaleDateString("ru", { month: "long", year: "numeric", timeZone: "UTC" });
 }
 
 function dayLabel(key: string) {
-  return parseKey(key).toLocaleDateString("en", { month: "short", day: "numeric", timeZone: "UTC" });
+  return parseKey(key).toLocaleDateString("ru", { month: "short", day: "numeric", timeZone: "UTC" });
 }
 
 function fullDayLabel(key: string) {
-  return parseKey(key).toLocaleDateString("en", { weekday: "long", month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
+  return parseKey(key).toLocaleDateString("ru", { weekday: "long", month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
 }
 
 /** Monday-first cells for one month. Empty slots pad the first and last week. */
@@ -202,14 +202,14 @@ export function DateRangeFilter({
             <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
             </svg>
-            <span>Custom Dates</span>
+            <span>Свои даты</span>
           </button>
         </div>
 
         <div className="flex items-center gap-2 rounded-xl border border-line/60 bg-surface-2/60 px-3 py-1.5 text-xs text-muted shadow-xs">
           <span className="h-2 w-2 rounded-full bg-emerald-500" />
           <span>
-            Viewing: <strong className="font-semibold text-ink">{displayLabel}</strong>
+            Период: <strong className="font-semibold text-ink">{displayLabel}</strong>
           </span>
         </div>
       </div>
@@ -223,35 +223,35 @@ export function DateRangeFilter({
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                 </svg>
               </span>
-              <span>Select range (UTC+3)</span>
+              <span>Выберите период (UTC+3)</span>
             </div>
             <div className="text-sm font-extrabold text-ink">{pendingLabel}</div>
           </div>
-          <p className="mt-2 text-xs text-muted">{anchor ? "Now choose the end day." : "Click a start day, then an end day."}</p>
+          <p className="mt-2 text-xs text-muted">{anchor ? "Теперь выберите конечный день." : "Нажмите день начала, затем день конца."}</p>
 
           <div className="mt-3 flex items-start gap-1 sm:gap-2">
-            <MonthNav label="Previous month" onClick={() => setMonth((current) => shiftMonth(current, -1))} />
+            <MonthNav label="Предыдущий месяц" onClick={() => setMonth((current) => shiftMonth(current, -1))} />
             <div className="grid min-w-0 flex-1 gap-4 sm:grid-cols-2 sm:gap-6">
               <MonthGrid month={month} start={start} end={end} todayKey={todayKey} onPick={pick} onHover={setHover} />
               <div className="hidden sm:block">
                 <MonthGrid month={nextMonth} start={start} end={end} todayKey={todayKey} onPick={pick} onHover={setHover} />
               </div>
             </div>
-            <MonthNav label="Next month" disabled={!canNext} onClick={() => canNext && setMonth((current) => shiftMonth(current, 1))} />
+            <MonthNav label="Следующий месяц" forward disabled={!canNext} onClick={() => canNext && setMonth((current) => shiftMonth(current, 1))} />
           </div>
 
           <div className="mt-4 flex flex-col gap-3 border-t border-line pt-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-1.5 text-[11px] text-muted">
-              <span className="text-muted-2">Quick:</span>
+              <span className="text-muted-2">Быстро:</span>
               <button type="button" onClick={() => handleQuickSet(todayKey)} className="rounded-lg bg-surface-2 px-2.5 py-1 font-medium transition hover:bg-surface-3 hover:text-ink">
-                Today
+                Сегодня
               </button>
               <button type="button" onClick={() => handleQuickSet(yesterdayKey)} className="rounded-lg bg-surface-2 px-2.5 py-1 font-medium transition hover:bg-surface-3 hover:text-ink">
-                Yesterday
+                Вчера
               </button>
             </div>
             <button type="submit" className="btn btn-primary btn-sm w-full text-xs font-bold sm:w-auto">
-              Apply
+              Применить
             </button>
           </div>
         </form>
@@ -260,7 +260,7 @@ export function DateRangeFilter({
   );
 }
 
-function MonthNav({ label, disabled, onClick }: { label: string; disabled?: boolean; onClick: () => void }) {
+function MonthNav({ label, forward, disabled, onClick }: { label: string; forward?: boolean; disabled?: boolean; onClick: () => void }) {
   return (
     <button
       type="button"
@@ -269,7 +269,7 @@ function MonthNav({ label, disabled, onClick }: { label: string; disabled?: bool
       onClick={onClick}
       className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-line bg-surface-2 text-ink transition hover:border-brand/40 hover:bg-brand/10 hover:text-brand disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-line disabled:hover:bg-surface-2 disabled:hover:text-ink"
     >
-      <svg className={`h-4 w-4 ${label.startsWith("Next") ? "rotate-180" : ""}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <svg className={`h-4 w-4 ${forward ? "rotate-180" : ""}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M15 19l-7-7 7-7" />
       </svg>
     </button>

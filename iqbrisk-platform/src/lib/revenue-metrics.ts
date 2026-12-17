@@ -293,19 +293,19 @@ export function profitWindow(input: {
   isAllTime: boolean;
 }): ProfitWindow {
   if (input.country && input.country !== "all") {
-    return { ok: false, reason: "Profit needs All countries. Meta spend is not split by country." };
+    return { ok: false, reason: "Для прибыли нужны все страны. Расход Meta не делится по странам." };
   }
   if (input.isAllTime || !input.fromKey || !input.toKey) {
-    return { ok: false, reason: "Profit needs a date range of 90 days or less. All-time revenue is not matched to Meta spend." };
+    return { ok: false, reason: "Для прибыли нужен период не длиннее 90 дней. Выручка за всё время не сопоставляется с расходом Meta." };
   }
   const range: MetaDateRange = { from: input.fromKey, to: input.toKey };
   if (!isMetaDateRangeValid(range)) {
-    return { ok: false, reason: "Profit needs a date range of 90 days or less." };
+    return { ok: false, reason: "Для прибыли нужен период не длиннее 90 дней." };
   }
   if (input.flow === "all") return { ok: true, funnels: [...META_FUNNELS] };
   if (input.flow === "default") return { ok: true, funnels: ["/test"] };
   if (input.flow === "quiz") return { ok: true, funnels: ["/quiz"] };
-  return { ok: false, reason: "Profit is available for all flows, /test, and /quiz." };
+  return { ok: false, reason: "Прибыль доступна для всех потоков, /test и /quiz." };
 }
 
 export function profitUsdCents(revenueUsdCents: number, spendUsdCents: number) {

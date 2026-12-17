@@ -25,10 +25,10 @@ const currencyFormatter = (currency: string) => new Intl.NumberFormat("en", { st
 const usd = currencyFormatter("USD");
 
 const statusMessages = {
-  "not-configured": "Meta Ads is not configured for this funnel yet.",
-  "invalid-scope": "Check the Meta ad account and campaign scope for this funnel. Scopes must not overlap.",
-  "invalid-range": `Choose a date range of up to ${META_MAX_DAYS} days to see Meta Ads results.`,
-  unavailable: "Meta Ads data is unavailable right now. Check the account access and try again.",
+  "not-configured": "Meta Ads ещё не настроены для этой воронки.",
+  "invalid-scope": "Проверьте рекламный аккаунт Meta и область кампаний для этой воронки. Области не должны пересекаться.",
+  "invalid-range": `Выберите период до ${META_MAX_DAYS} дней, чтобы увидеть результаты Meta Ads.`,
+  unavailable: "Данные Meta Ads сейчас недоступны. Проверьте доступ к аккаунту и попробуйте снова.",
 };
 
 const flowFor = { "/test": "default", "/quiz": "quiz" } as const;
@@ -105,12 +105,12 @@ async function MetaFunnelReport({ funnel, range, defaultRange }: {
   const { trialCpa, reportRoas } = blendedAdRatios(spend, total, spendUsdCents);
   const valueClass = "text-xl sm:text-2xl text-ink";
   const cards: DynamicsCard[] = [
-    { id: "metaSpend", kind: "currency", currency: meta?.currency, good: "none", label: "Total Meta ad spend", value: money(spend), valueClass },
-    { id: "metaTrials", kind: "count", label: "Paid trials", value: count(total?.paidTrials), valueClass },
-    { id: "metaCpa", kind: "currency", currency: meta?.currency, good: "down", label: "Blended trial CPA", value: money(trialCpa), valueClass },
-    { id: "metaReports", kind: "count", label: "Paid reports", value: count(total?.paidReports), valueClass },
-    { id: "metaReportRevenue", kind: "money", label: "Report revenue (USD)", value: reportRevenue(total?.reportUsdCents), valueClass },
-    { id: "metaRoas", kind: "ratio", label: "Blended report ROAS", value: roas(reportRoas), valueClass },
+    { id: "metaSpend", kind: "currency", currency: meta?.currency, good: "none", label: "Всего расход Meta", value: money(spend), valueClass },
+    { id: "metaTrials", kind: "count", label: "Оплаченные пробные периоды", value: count(total?.paidTrials), valueClass },
+    { id: "metaCpa", kind: "currency", currency: meta?.currency, good: "down", label: "Смешанный CPA пробного периода", value: money(trialCpa), valueClass },
+    { id: "metaReports", kind: "count", label: "Оплаченные отчёты", value: count(total?.paidReports), valueClass },
+    { id: "metaReportRevenue", kind: "money", label: "Выручка отчётов (USD)", value: reportRevenue(total?.reportUsdCents), valueClass },
+    { id: "metaRoas", kind: "ratio", label: "Смешанный ROAS отчётов", value: roas(reportRoas), valueClass },
   ];
 
   // Daily numbers. A short range is stretched back to 7 days so there is a trend to read.
@@ -132,7 +132,7 @@ async function MetaFunnelReport({ funnel, range, defaultRange }: {
     metaDayKeys(dynRange),
     dynMeta,
     dynPayments,
-    widened ? `Showing 7 days up to ${dynRange.to} so there is a trend to read. The cards above still show your selected dates.` : null,
+    widened ? `Показаны 7 дней до ${dynRange.to}, чтобы был виден тренд. Карточки выше по-прежнему показывают выбранные даты.` : null,
   );
   const view = built && !dynMeta && meta ? { ...built, timeZone: meta.timeZone } : built;
   const last7 = resolveDateBounds({ range: "7" });
@@ -145,17 +145,17 @@ async function MetaFunnelReport({ funnel, range, defaultRange }: {
       <div className="space-y-1">
         <h3 className="text-base font-extrabold text-ink">{funnel}</h3>
         <p className="text-sm text-muted">
-          {defaultRange ? "Last 30 days: " : ""}{range.from === range.to ? range.from : `${range.from} to ${range.to}`} · {meta ? `${meta.timeZone} · Meta spend in ${meta.currency}` : "UTC+3 (database payments only)"}
+          {defaultRange ? "Последние 30 дней: " : ""}{range.from === range.to ? range.from : `${range.from} — ${range.to}`} · {meta ? `${meta.timeZone} · расход Meta в ${meta.currency}` : "UTC+3 (только платежи из базы)"}
         </p>
       </div>
       {report.status !== "ready" && <p className="text-sm text-muted">{statusMessages[report.status]}</p>}
-      {!payments && <p className="text-sm text-muted">Database payment totals are unavailable right now.</p>}
+      {!payments && <p className="text-sm text-muted">Итоги платежей из базы сейчас недоступны.</p>}
       <DynamicsCards cards={cards} view={view} preview={preview} inset gridClass="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3" />
       {missingReportFx && (
-        <p className="text-sm text-muted">USD conversion is unavailable for some amounts. Affected report revenue or ROAS is shown as —.</p>
+        <p className="text-sm text-muted">Конвертация в USD недоступна для части сумм. Затронутая выручка отчётов или ROAS показаны как —.</p>
       )}
       {!hasActivity && payments && (
-        <p className="text-sm text-muted">{meta ? "No ad spend or confirmed payments" : "No confirmed payments"} for these dates.</p>
+        <p className="text-sm text-muted">{meta ? "Нет расхода на рекламу и подтверждённых платежей" : "Нет подтверждённых платежей"} за эти даты.</p>
       )}
     </div>
   );
@@ -171,9 +171,9 @@ export function MetaAdsSection({ activeFlow, selectedCountry, dateBounds }: {
   const range = { from: dates.fromKey, to: dates.toKey };
   const funnels = META_FUNNELS.filter((funnel) => activeFlow === "all" || activeFlow === flowFor[funnel]);
   const status = selectedCountry
-    ? "Select All countries to see Meta Ads results. This section reports ad account and campaign totals."
+    ? "Выберите все страны, чтобы увидеть результаты Meta Ads. Здесь итоги рекламного аккаунта и кампаний."
     : !funnels.length
-      ? "Meta Ads reporting is only available for /test and /quiz."
+      ? "Отчёт Meta Ads доступен только для /test и /quiz."
       : !isMetaDateRangeValid(range)
         ? statusMessages["invalid-range"]
         : null;
@@ -183,16 +183,16 @@ export function MetaAdsSection({ activeFlow, selectedCountry, dateBounds }: {
       {status ? <p className="card p-4 text-sm text-muted">{status}</p> : (
         <>
           <p className="max-w-prose text-sm text-muted">
-            Blended trial CPA is Meta spend divided by database-confirmed paid trials. Blended report ROAS is report revenue divided by Meta spend.
-            Totals follow the selected date range. Payments are counted by fulfillment date and can come from any traffic source.
+            Смешанный CPA пробного периода — расход Meta, делённый на подтверждённые в базе оплаченные пробные периоды. Смешанный ROAS отчётов — выручка отчётов, делённая на расход Meta.
+            Итоги следуют выбранному периоду. Платежи считаются по дате исполнения и могут прийти из любого источника трафика.
           </p>
           <p className="max-w-prose text-xs text-muted">
-            Payments without a recognized funnel flow are excluded. Report revenue excludes recorded full refunds and disputes,
-            but not partial refunds or fees. Paid trials are counted before refunds; renewals are not counted.
+            Платежи без распознанного потока воронки исключены. Выручка отчётов не включает полные возвраты и споры,
+            но включает частичные возвраты и комиссии. Оплаченные пробные периоды считаются до возвратов; продления не считаются.
           </p>
           {funnels.map((funnel) => (
             <Suspense key={`${funnel}:${range.from}:${range.to}`} fallback={
-              <div className="card p-4 text-sm text-muted" role="status">Loading Meta Ads for {funnel}…</div>
+              <div className="card p-4 text-sm text-muted" role="status">Загрузка Meta Ads для {funnel}…</div>
             }>
               <MetaFunnelReport funnel={funnel} range={range} defaultRange={defaultRange} />
             </Suspense>

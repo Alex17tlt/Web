@@ -57,7 +57,7 @@ function useDynamics(ctx: Ctx | undefined, enabled: boolean) {
     inflight.current.add(key);
     loadDynamics({ from, to, flow, country })
       .then((report) => setResults((prev) => ({ ...prev, [key]: report })))
-      .catch(() => setErrors((prev) => ({ ...prev, [key]: "Could not load the daily numbers." })))
+      .catch(() => setErrors((prev) => ({ ...prev, [key]: "Не удалось загрузить цифры по дням." })))
       .finally(() => inflight.current.delete(key));
   }, [enabled, loaded, key, from, to, flow, country, attempt]);
 
@@ -109,12 +109,12 @@ function Status({ loading, error, retry }: { loading: boolean; error: string | n
       <p className="py-8 text-center text-sm text-muted">
         {error}{" "}
         <button type="button" onClick={retry} className="font-bold text-brand hover:underline">
-          Try again
+          Повторить
         </button>
       </p>
     );
   }
-  if (loading) return <p className="py-8 text-center text-sm text-muted">Loading daily numbers…</p>;
+  if (loading) return <p className="py-8 text-center text-sm text-muted">Загрузка цифр по дням…</p>;
   return null;
 }
 
@@ -130,11 +130,11 @@ function TrendDetail({ card, data }: { card: DynamicsCard; data: DynamicsView })
         <DayTable days={days} values={values} kind={kind} currency={currency} good={good} />
       </div>
       <p className="text-[11px] text-muted">
-        Daily {label.toLowerCase()}, {shortDay(days[0])} – {shortDay(days[days.length - 1])} ({data.timeZone}).{" "}
-        {card.detailNote ? `${card.detailNote} ` : kind === "percent" ? "Each day's rate uses that day's own visitors. " : null}
-        {id === "arppu" && "Each day counts only that day's paying users. "}
-        {id === "payingUsers" && "A person who pays on two days is counted on both. "}
-        {(id === "metaCpa" || id === "metaRoas") && "Each day divides that day's spend or revenue by that day's own totals; days with no trials or no spend show a gap. "}
+        По дням: {label}, {shortDay(days[0])} – {shortDay(days[days.length - 1])} ({data.timeZone}).{" "}
+        {card.detailNote ? `${card.detailNote} ` : kind === "percent" ? "Доля за день считается от посетителей этого дня. " : null}
+        {id === "arppu" && "Каждый день учитывает только платящих в этот день. "}
+        {id === "payingUsers" && "Кто заплатил в два разных дня, учтён в оба. "}
+        {(id === "metaCpa" || id === "metaRoas") && "Каждый день делит расход или выручку этого дня на его собственные итоги; дни без пробных периодов или без расхода показаны с разрывом. "}
         {data.note}
       </p>
     </div>
@@ -153,7 +153,7 @@ function DetailShell({ title, onClose, children }: { title: string; onClose?: ()
         </div>
         {onClose && (
           <button type="button" onClick={onClose} className="rounded-lg px-2 py-1 text-xs font-bold text-muted hover:bg-surface-2 hover:text-ink">
-            Close ✕
+            Закрыть ✕
           </button>
         )}
       </div>
@@ -217,8 +217,8 @@ export function DynamicsCards({
               type="button"
               onClick={() => setOpen(isOpen ? null : card.id)}
               aria-expanded={isOpen}
-              aria-label={`Show ${card.label} by day`}
-              title="Show by day"
+              aria-label={`${card.label} по дням`}
+              title="По дням"
               className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border transition ${
                 isOpen
                   ? "border-brand/30 bg-brand/10 text-brand"
@@ -257,14 +257,14 @@ export function DynamicsCards({
                     )}
                     <div className="text-right text-[11px] leading-tight">
                       <DeltaChip delta={delta} good={card.good} />
-                      <div className="text-muted-2">last 7 days</div>
+                      <div className="text-muted-2">последние 7 дней</div>
                     </div>
                   </button>
                 )}
               </div>
               {isOpen && (
                 <div className="col-span-full">
-                  <DetailShell title={`${card.label} by day`} onClose={() => setOpen(null)}>
+                  <DetailShell title={`${card.label} по дням`} onClose={() => setOpen(null)}>
                     {data ? <TrendDetail card={card} data={data} /> : <Status loading={loading} error={error} retry={retry} />}
                   </DetailShell>
                 </div>
@@ -274,7 +274,7 @@ export function DynamicsCards({
         })}
       </div>
       {error && !open && <Status loading={false} error={error} retry={retry} />}
-      {showNote && data?.note && !open && <p className="text-[11px] text-muted">Sparklines: {data.note}</p>}
+      {showNote && data?.note && !open && <p className="text-[11px] text-muted">Мини-графики: {data.note}</p>}
     </div>
   );
 }

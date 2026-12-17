@@ -107,8 +107,8 @@ export function deltaOf(kind: MetricKind, current: number | null, previous: numb
   if (current === null || previous === null) return null;
   if (kind === "percent") {
     const diff = current - previous;
-    if (Math.abs(diff) < 0.005) return { label: "0.00 pp", dir: 0 };
-    return { label: `${diff > 0 ? "+" : "−"}${Math.abs(diff).toFixed(2)} pp`, dir: diff > 0 ? 1 : -1 };
+    if (Math.abs(diff) < 0.005) return { label: "0.00 п.п.", dir: 0 };
+    return { label: `${diff > 0 ? "+" : "−"}${Math.abs(diff).toFixed(2)} п.п.`, dir: diff > 0 ? 1 : -1 };
   }
   if (previous === 0) return current === 0 ? { label: "0%", dir: 0 } : null;
   const pct = ((current - previous) / previous) * 100;
@@ -118,7 +118,7 @@ export function deltaOf(kind: MetricKind, current: number | null, previous: numb
 
 /** "Dec 14" for a YYYY-MM-DD key. Keys are already UTC+3 calendar days, so format them as-is. */
 export function shortDay(key: string, weekday = false): string {
-  return new Date(`${key}T00:00:00Z`).toLocaleDateString("en", {
+  return new Date(`${key}T00:00:00Z`).toLocaleDateString("ru", {
     month: "short",
     day: "numeric",
     timeZone: "UTC",

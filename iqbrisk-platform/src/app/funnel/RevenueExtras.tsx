@@ -54,12 +54,12 @@ export async function ProfitCard(input: {
   const profit = await loadAdProfit(input);
   const sub =
     profit.reason ??
-    `Revenue minus ${usd(profit.spendUsdCents ?? 0)} Meta ad spend. Stripe fees are not subtracted.`;
-  return <MetricCard label="Profit" value={profit.usdCents == null ? "—" : usd(profit.usdCents)} sub={sub} />;
+    `Выручка минус ${usd(profit.spendUsdCents ?? 0)} расхода Meta. Комиссии Stripe не вычтены.`;
+  return <MetricCard label="Прибыль" value={profit.usdCents == null ? "—" : usd(profit.usdCents)} sub={sub} />;
 }
 
 export function ProfitFallback() {
-  return <MetricCard label="Profit" value="…" sub="Loading Meta ad spend…" />;
+  return <MetricCard label="Прибыль" value="…" sub="Загрузка расхода Meta…" />;
 }
 
 export async function StripeBalanceSection() {
@@ -67,23 +67,23 @@ export async function StripeBalanceSection() {
   return (
     <section aria-labelledby="stripe-balance-heading" className="space-y-3">
       <div>
-        <h2 id="stripe-balance-heading" className="text-lg font-extrabold text-ink">Stripe balance</h2>
+        <h2 id="stripe-balance-heading" className="text-lg font-extrabold text-ink">Баланс Stripe</h2>
         <p className="mt-1 max-w-prose text-xs text-muted">
-          Live account balance. Date, flow, and country filters do not apply. Amounts use the same USD list rates as revenue.
+          Живой баланс аккаунта. Фильтры даты, потока и страны не действуют. Суммы используют те же курсы USD, что и выручка.
         </p>
       </div>
       {balance.status !== "ready" ? (
-        <p className="card p-4 text-sm text-muted">Stripe balance is unavailable right now.</p>
+        <p className="card p-4 text-sm text-muted">Баланс Stripe сейчас недоступен.</p>
       ) : (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <MetricCard label="Available" value={balanceValue(balance.available)} sub={balanceSub(balance.available, "Ready to pay out.")} />
-          <MetricCard label="Expected" value={balanceValue(balance.pending)} sub={balanceSub(balance.pending, "Pending, not yet available.")} />
+          <MetricCard label="Доступно" value={balanceValue(balance.available)} sub={balanceSub(balance.available, "Можно вывести.")} />
+          <MetricCard label="Ожидается" value={balanceValue(balance.pending)} sub={balanceSub(balance.pending, "В обработке, ещё недоступно.")} />
           <MetricCard
-            label="Reserve"
+            label="Резерв"
             value={balanceValue(balance.reserve)}
             sub={balanceSub(
               balance.reserve,
-              balance.reserve.missing ? "Reserve balance was not on the Stripe response." : "Held in reserve.",
+              balance.reserve.missing ? "Резерв не пришёл в ответе Stripe." : "Удержано в резерве.",
             )}
           />
         </div>
@@ -95,8 +95,8 @@ export async function StripeBalanceSection() {
 export function StripeBalanceFallback() {
   return (
     <section aria-labelledby="stripe-balance-heading" className="space-y-3">
-      <h2 id="stripe-balance-heading" className="text-lg font-extrabold text-ink">Stripe balance</h2>
-      <p className="card p-4 text-sm text-muted">Loading Stripe balance…</p>
+      <h2 id="stripe-balance-heading" className="text-lg font-extrabold text-ink">Баланс Stripe</h2>
+      <p className="card p-4 text-sm text-muted">Загрузка баланса Stripe…</p>
     </section>
   );
 }

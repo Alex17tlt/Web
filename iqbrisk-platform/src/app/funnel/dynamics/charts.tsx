@@ -204,9 +204,9 @@ export function DayTable({ days, values, kind, currency, good }: { days: string[
       <table className="w-full text-left text-xs">
         <thead className="sticky top-0 bg-surface-2 text-[10px] font-bold uppercase tracking-wider text-muted">
           <tr>
-            <th className="px-3 py-2">Day</th>
-            <th className="px-3 py-2 text-right">Value</th>
-            <th className="px-3 py-2 text-right">vs prev. day</th>
+            <th className="px-3 py-2">День</th>
+            <th className="px-3 py-2 text-right">Значение</th>
+            <th className="px-3 py-2 text-right">к пред. дню</th>
           </tr>
         </thead>
         <tbody>

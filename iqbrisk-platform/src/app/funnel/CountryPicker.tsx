@@ -37,14 +37,14 @@ export function CountryPicker({
 
   return (
     <div className="flex items-center gap-1.5 text-xs">
-      <span className="font-bold uppercase tracking-wider text-muted mr-1">Geo:</span>
+      <span className="font-bold uppercase tracking-wider text-muted mr-1">Гео:</span>
       <select
-        aria-label="Filter by country"
+        aria-label="Фильтр по стране"
         value={activeCountry}
         onChange={(e) => handleChange(e.target.value)}
         className="rounded-lg border border-line bg-surface-2 px-2.5 py-1.5 text-xs font-bold text-ink shadow-xs transition hover:bg-surface-3 focus:border-brand focus:outline-none cursor-pointer"
       >
-        <option value="all">🌍 All Countries</option>
+        <option value="all">🌍 Все страны</option>
         {availableCountries.map((c) => (
           <option key={c.code} value={c.code}>
             {c.code} — {c.name}
@@ -56,7 +56,7 @@ export function CountryPicker({
           type="button"
           onClick={() => handleChange("all")}
           className="rounded-lg bg-surface-2 px-2 py-1 text-xs text-muted hover:text-ink hover:bg-surface-3 transition"
-          title="Clear country filter"
+          title="Сбросить фильтр страны"
         >
           ✕
         </button>

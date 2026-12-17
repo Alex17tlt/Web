@@ -120,7 +120,7 @@ test("profit is revenue minus spend, and only when the Meta window matches", () 
   assert.equal(profitUsdCents(100, 250), -150);
 
   assert.equal(profitWindow({ country: "US", flow: "all", fromKey: "2026-01-01", toKey: "2026-01-07", isAllTime: false }).ok, false);
-  assert.match(profitWindow({ country: "all", flow: "all", fromKey: "", toKey: "", isAllTime: true }).reason, /All-time/);
+  assert.match(profitWindow({ country: "all", flow: "all", fromKey: "", toKey: "", isAllTime: true }).reason, /всё время/);
   assert.equal(profitWindow({ country: "all", flow: "all", fromKey: "2026-01-01", toKey: "2026-04-01", isAllTime: false }).ok, false);
   assert.deepEqual(profitWindow({ country: null, flow: "quiz", fromKey: "2026-01-01", toKey: "2026-01-07", isAllTime: false }), {
     ok: true,
