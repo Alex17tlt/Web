@@ -4,9 +4,10 @@ import type { MembersDynamics, MembersReport } from "@/lib/members-report";
 import { DynamicsCards, type DynamicsCard } from "./dynamics/DynamicsCards";
 import type { DynamicsView } from "./dynamics/metrics";
 import { PastDueBreakdown } from "./PastDueBreakdown";
+import { PaymentIssuesTip } from "./PaymentIssuesTip";
 
 const STATUS_LABELS: Record<string, string> = {
-  trialing: "на платном пробном периоде",
+  trialing: "на триале",
   active: "продлили",
   canceling: "отменяют",
   past_due: "проблема с оплатой",
@@ -57,20 +58,11 @@ const MINUTES_NOTE = "Каждый день усредняет участник�
 
 function paymentIssues(count: number) {
   return (
-    <span className="group/pay relative">
-      <button
-        type="button"
-        className="inline-flex h-5 w-5 cursor-help items-center justify-center rounded-full bg-rose-500/15 text-xs font-black leading-none text-rose-600 dark:text-rose-400"
-        aria-label={`Проблем с оплатой: ${count.toLocaleString()}`}
-      >
-        !
-      </button>
-      <div className="invisible pointer-events-none absolute right-0 top-full z-30 mt-2 w-80 max-w-[90vw] rounded-2xl border border-line bg-surface p-4 text-left text-xs font-normal normal-case tracking-normal opacity-0 shadow-lg transition group-hover/pay:pointer-events-auto group-hover/pay:visible group-hover/pay:opacity-100 group-focus-within/pay:pointer-events-auto group-focus-within/pay:visible group-focus-within/pay:opacity-100">
-        <Suspense fallback={<p className="text-muted">Спрашиваем Stripe, почему продления не прошли…</p>}>
-          <PastDueBreakdown />
-        </Suspense>
-      </div>
-    </span>
+    <PaymentIssuesTip label={`Проблем с оплатой: ${count.toLocaleString()}`}>
+      <Suspense fallback={<p className="text-muted">Спрашиваем Stripe, почему продления не прошли…</p>}>
+        <PastDueBreakdown />
+      </Suspense>
+    </PaymentIssuesTip>
   );
 }
 
@@ -95,7 +87,7 @@ export function MembersSection({ report, dynamics, preview, rangeLabel }: { repo
     {
       id: "gameRate",
       kind: "percent",
-      label: "Играют",
+      label: "Играют в игры",
       value: pct(engagement.games, total),
       sub: `${engagement.games.toLocaleString()} из ${total.toLocaleString()} активных`,
       valueClass,
