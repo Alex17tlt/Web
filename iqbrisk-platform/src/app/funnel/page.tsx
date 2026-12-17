@@ -771,14 +771,14 @@ function RevenueSection({ report, ctx, children }: { report: RevenueReport; ctx:
       featured: true,
     },
     { id: "revenue", label: "Вся выручка", value: usd(report.revenueUsdCents) },
-    { id: "payingUsers", label: "Платящие", value: report.payingUsers.toLocaleString() },
+    { id: "payingUsers", label: "Кол-во платящих юзеров", value: report.payingUsers.toLocaleString() },
   ] satisfies (Omit<DynamicsCard, "valueClass"> & { valueClass?: string })[]).map((c) => ({ valueClass: "text-2xl text-ink", ...c }));
 
   const productCards: DynamicsCard[] = [
-    { id: "trialCount", kind: "count", label: "Куплено пробных периодов", value: report.trialCount.toLocaleString(), sub: chargedPriceLabel(report.trialPrices), valueClass: "text-2xl text-ink" },
-    { id: "trialRevenue", label: "Выручка пробных периодов", value: usd(report.trialUsdCents), valueClass: "text-2xl text-ink" },
+    { id: "trialCount", kind: "count", label: "Куплено триалов", value: report.trialCount.toLocaleString(), sub: chargedPriceLabel(report.trialPrices), valueClass: "text-2xl text-ink" },
+    { id: "trialRevenue", label: "Выручка с триалов", value: usd(report.trialUsdCents), valueClass: "text-2xl text-ink" },
     { id: "upsellCount", kind: "count", label: "Куплено upsell", value: report.upsellCount.toLocaleString(), sub: chargedPriceLabel(report.upsellPrices), valueClass: "text-2xl text-ink" },
-    { id: "reportRevenue", label: "Выручка upsell", value: usd(report.reportUsdCents), valueClass: "text-2xl text-ink" },
+    { id: "reportRevenue", label: "Выручка с upsell", value: usd(report.reportUsdCents), valueClass: "text-2xl text-ink" },
     { id: "renewalCount", kind: "count", label: "Оплачено продлений", value: report.renewalsCount.toLocaleString(), sub: chargedPriceLabel(report.renewalPrices), valueClass: "text-2xl text-ink" },
     { id: "renewalRevenue", label: "Выручка продлений", value: usd(report.renewalUsdCents), valueClass: "text-2xl text-ink" },
   ];
@@ -1102,12 +1102,12 @@ function AnalyticsHeader({
                 Выручка
               </a>
               <a href={link(activeFlow, "members")} className={pill(section === "members")}>
-                Участники
+                Юзеры
               </a>
             </div>
             {activeFlow === "quiz" && (
               <span className="rounded-full bg-brand/10 border border-brand/20 px-2.5 py-0.5 text-xs font-bold text-brand">
-                Эксперимент /quiz
+                /quiz
               </span>
             )}
             {activeFlow !== "all" && activeFlow !== "quiz" && (
@@ -1124,18 +1124,18 @@ function AnalyticsHeader({
           </div>
           <h1 className="mt-2 text-2xl font-black text-ink md:text-3xl">
             {membersView
-              ? "Участники"
+              ? "Юзеры"
               : activeFlow === "quiz"
               ? section === "revenue"
-                ? `Выручка: эксперимент /quiz${activeCountry !== "all" ? ` (${activeCountry})` : ""}`
-                : `Воронка квиза: эксперимент /quiz${activeCountry !== "all" ? ` (${activeCountry})` : ""}`
+                ? `Выручка: /quiz${activeCountry !== "all" ? ` (${activeCountry})` : ""}`
+                : `Воронка квиза: /quiz${activeCountry !== "all" ? ` (${activeCountry})` : ""}`
               : section === "revenue"
               ? `Выручка${activeCountry !== "all" ? ` (${activeCountry})` : ""}`
               : `Воронка квиза и сплит-тесты${activeCountry !== "all" ? ` (${activeCountry})` : ""}`}
           </h1>
           <p className="mt-1 text-xs text-muted max-w-xl">
             {membersView
-              ? "Как платящие участники пользуются платформой: активность, время, мёртвые аккаунты и уровни."
+              ? "Как платящие юзеры пользуются платформой: активность, время, мёртвые аккаунты и уровни."
               : activeFlow === "quiz"
               ? "Все метрики воронки и выручки только для посетителей, которые зашли через /quiz."
               : section === "revenue"
@@ -1213,18 +1213,18 @@ function AnalyticsHeader({
         </div>
       </div>}
 
-      {!membersView && activeFlow === "quiz" && (
-        <div className="rounded-xl border border-brand/20 bg-brand/5 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
-          <div className="flex items-center gap-2">
-            <span className="flex h-2 w-2 rounded-full bg-brand animate-pulse" />
-            <span className="font-bold text-brand">Эксперимент /quiz включён:</span>
-            <span className="text-muted">Показана статистика только тех, кто вошёл через воронку /quiz.</span>
-          </div>
-          <a href={link("all", section)} className="font-semibold text-brand hover:underline">
-            Весь трафик &rarr;
-          </a>
-        </div>
-      )}
+      {/*{!membersView && activeFlow === "quiz" && (*/}
+      {/*  <div className="rounded-xl border border-brand/20 bg-brand/5 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">*/}
+      {/*    <div className="flex items-center gap-2">*/}
+      {/*      <span className="flex h-2 w-2 rounded-full bg-brand animate-pulse" />*/}
+      {/*      <span className="font-bold text-brand">/quiz включён:</span>*/}
+      {/*      <span className="text-muted">Показана статистика только тех, кто вошёл через воронку /quiz.</span>*/}
+      {/*    </div>*/}
+      {/*    <a href={link("all", section)} className="font-semibold text-brand hover:underline">*/}
+      {/*      Весь трафик &rarr;*/}
+      {/*    </a>*/}
+      {/*  </div>*/}
+      {/*)}*/}
 
       <div className="border-t border-line pt-4">
         <DateRangeFilter
@@ -1349,7 +1349,7 @@ export default async function FunnelPage({
         <RevenueSection report={revenue} ctx={dynamicsCtx}>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             <MetricCard
-              label="От пробного периода к первому продлению"
+              label="Конверсия из триала к первому реньювалу"
               value={continuedLabel(cohort.rate)}
               sub={
                 cohort.matured === 0
@@ -1358,7 +1358,7 @@ export default async function FunnelPage({
               }
             />
             <MetricCard
-              label="Прогноз продлений"
+              label="Прогноз реньювалов"
               value={forecast.usdCents == null ? "—" : usd(forecast.usdCents)}
               sub={forecastSub(cohort, forecast)}
             />

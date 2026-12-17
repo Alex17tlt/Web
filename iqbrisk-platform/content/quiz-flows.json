@@ -55,7 +55,7 @@
       ]
     },
     "quiz": {
-      "name": "Квиз (эксперимент /quiz)",
+      "name": "Квиз /quiz",
       "description": "Traffic landing on /quiz (100% identical quiz funnel)",
       "order": [
         "q01",

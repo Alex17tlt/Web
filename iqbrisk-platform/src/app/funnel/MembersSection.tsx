@@ -85,7 +85,7 @@ export function MembersSection({ report, dynamics, preview, rangeLabel }: { repo
     {
       id: "activeMembers",
       kind: "count",
-      label: "Активные участники",
+      label: "Активные юзеры",
       value: total.toLocaleString(),
       sub: statusSub || "Сейчас ни у кого нет доступа.",
       subClass: "mt-1 text-xs text-muted",
@@ -159,7 +159,7 @@ export function MembersSection({ report, dynamics, preview, rangeLabel }: { repo
 
       <section className="card space-y-4 p-4 sm:p-6">
         <div>
-          <h2 className="text-lg font-extrabold text-ink">Что делают активные участники</h2>
+          <h2 className="text-lg font-extrabold text-ink">Что делают активные юзеры</h2>
           <p className="mt-0.5 text-xs text-muted">Доля активных, у кого в периоде есть хотя бы одно завершение.</p>
         </div>
         <div className="space-y-3.5">
@@ -181,14 +181,14 @@ export function MembersSection({ report, dynamics, preview, rangeLabel }: { repo
         <p className="text-xs text-muted">
           {time.trackingSince
             ? `Учёт с ${time.trackingSince}: время есть у ${time.trackedMembers.toLocaleString()} из ${total.toLocaleString()} активных. Более ранние визиты не записывались.`
-            : "Учёт ещё ничего не записал. Цифры появятся, когда участники начнут пользоваться платформой."}
+            : "Учёт ещё ничего не записал. Цифры появятся, когда юзеры начнут пользоваться платформой."}
         </p>
       </section>
 
       <section className="card space-y-4 p-4 sm:p-6">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h2 className="text-lg font-extrabold text-ink">Мёртвые участники</h2>
+            <h2 className="text-lg font-extrabold text-ink">Мёртвые юзеры</h2>
             <p className="mt-0.5 text-xs text-muted">
               Заходили в кабинет, но ничего не делают. Активностью считаются только игры, тесты и уроки.
             </p>
@@ -219,7 +219,7 @@ export function MembersSection({ report, dynamics, preview, rangeLabel }: { repo
       <section className="card space-y-4 p-4 sm:p-6">
         <div>
           <h2 className="text-lg font-extrabold text-ink">Уровни</h2>
-          <p className="mt-0.5 text-xs text-muted">Активные участники по текущему уровню и сколько дошли до этого уровня или выше.</p>
+          <p className="mt-0.5 text-xs text-muted">Активные юзеры по текущему уровню и сколько дошли до этого уровня или выше.</p>
         </div>
         <div className="space-y-3.5">
           {levels.map((row) => (
