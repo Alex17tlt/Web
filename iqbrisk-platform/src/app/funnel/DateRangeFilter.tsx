@@ -96,7 +96,7 @@ export function DateRangeFilter({
   yesterdayKey,
 }: Props) {
   const router = useRouter();
-  const [showCustom, setShowCustom] = useState(isCustom);
+  const [showCustom, setShowCustom] = useState(false);
   const [fromInput, setFromInput] = useState(fromKey || todayKey);
   const [toInput, setToInput] = useState(toKey || todayKey);
   const [anchor, setAnchor] = useState<string | null>(null);
