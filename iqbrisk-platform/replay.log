@@ -1,0 +1,76 @@
+2026-12-18 14:54:57,313 INFO    Mode: DRY RUN | pixel 1167242186263492 | older events: offline
+2026-12-18 14:54:57,365 INFO    Loaded 4504 events from app_copy_from_vps.db
+2026-12-18 14:54:57,378 INFO    Plan:
+2026-12-18 14:54:57,378 INFO      InitiateCheckout [offline]         1373
+2026-12-18 14:54:57,378 INFO      InitiateCheckout [website]         846
+2026-12-18 14:54:57,378 INFO      Lead [offline]                     1426
+2026-12-18 14:54:57,379 INFO      Lead [website]                     767
+2026-12-18 14:54:57,379 INFO      Purchase [offline]                 16
+2026-12-18 14:54:57,380 INFO      Purchase [website]                 4
+2026-12-18 14:54:57,380 INFO      StartTrial [offline]               56
+2026-12-18 14:54:57,380 INFO      StartTrial [website]               16
+2026-12-18 14:54:57,381 INFO    Sample website payload:
+{
+  "event_name": "InitiateCheckout",
+  "event_time": 1797594061,
+  "event_id": "ic:9efc207f-903b-4bb0-959e-fac4b5b3b6e0",
+  "action_source": "website",
+  "user_data": {
+    "em": [
+      "094d375f3787e35489759bcb223755e53a1fff4554665f3a0d352c65dda7e78c"
+    ],
+    "country": [
+      "11aebd1febd43cd16fb56167002733aabcee6fa93977aaedf3848274061e0ab4"
+    ],
+    "client_user_agent": "Mozilla/5.0 (compatible; history-replay)"
+  },
+  "event_source_url": "https://iqbrisk.com/test",
+  "custom_data": {
+    "content_name": "IQ trial",
+    "value": 0.99,
+    "currency": "USD"
+  }
+}
+2026-12-18 14:54:57,381 INFO    Sample offline payload:
+{
+  "event_name": "InitiateCheckout",
+  "event_time": 1797032012,
+  "event_id": "ic:1da126da-275e-4b94-8155-0acc319a3c37",
+  "action_source": "physical_store",
+  "user_data": {
+    "em": [
+      "504ebf0d9d4fd726977fdfeb242e5bb452b4da0faa9e5fed28bf3887034df36b"
+    ],
+    "country": [
+      "343677762813eaeb65704cc8d9e96f7a444ba0cca92ff861af7f68648b3e6ef1"
+    ]
+  },
+  "custom_data": {
+    "content_name": "IQ trial",
+    "value": 0.99,
+    "currency": "USD"
+  }
+}
+2026-12-18 14:54:57,382 INFO    DRY RUN: nothing sent. Add --send to send (use --test-event-code first).
+2026-12-18 14:55:37,375 INFO    Mode: SEND | pixel 1167242186263492 | older events: offline
+2026-12-18 14:55:37,410 INFO    Loaded 4504 events from app_copy_from_vps.db
+2026-12-18 14:55:37,419 INFO    Plan:
+2026-12-18 14:55:37,419 INFO      InitiateCheckout [offline]         1374
+2026-12-18 14:55:37,419 INFO      InitiateCheckout [website]         845
+2026-12-18 14:55:37,420 INFO      Lead [offline]                     1427
+2026-12-18 14:55:37,420 INFO      Lead [website]                     766
+2026-12-18 14:55:37,420 INFO      Purchase [offline]                 16
+2026-12-18 14:55:37,421 INFO      Purchase [website]                 4
+2026-12-18 14:55:37,422 INFO      StartTrial [offline]               56
+2026-12-18 14:55:37,423 INFO      StartTrial [website]               16
+2026-12-18 14:55:41,246 INFO    [offline] batch 1/6 OK (500 events) | total sent 500/4504 | events_received=500 | ETA 30s
+2026-12-18 14:56:06,437 INFO    [offline] batch 2/6 OK (500 events) | total sent 1000/4504 | events_received=500 | ETA 101s
+2026-12-18 14:56:08,744 INFO    [offline] batch 3/6 OK (500 events) | total sent 1500/4504 | events_received=500 | ETA 62s
+2026-12-18 14:56:10,687 INFO    [offline] batch 4/6 OK (500 events) | total sent 2000/4504 | events_received=500 | ETA 41s
+2026-12-18 14:56:12,586 INFO    [offline] batch 5/6 OK (500 events) | total sent 2500/4504 | events_received=500 | ETA 28s
+2026-12-18 14:56:14,125 INFO    [offline] batch 6/6 OK (373 events) | total sent 2873/4504 | events_received=373 | ETA 20s
+2026-12-18 14:56:15,728 INFO    [website] batch 1/4 OK (500 events) | total sent 3373/4504 | events_received=500 | ETA 12s
+2026-12-18 14:56:16,606 INFO    [website] batch 2/4 OK (500 events) | total sent 3873/4504 | events_received=500 | ETA 6s
+2026-12-18 14:56:18,437 INFO    [website] batch 3/4 OK (500 events) | total sent 4373/4504 | events_received=500 | ETA 1s
+2026-12-18 14:56:19,995 INFO    [website] batch 4/4 OK (131 events) | total sent 4504/4504 | events_received=131 | ETA 0s
+2026-12-18 14:56:19,996 INFO    DONE. sent=4504 failed=0 already_sent_before=0 in 42s

@@ -672,9 +672,9 @@ function FlowComparisonTable({ comparison, activeFlow }: { comparison: FlowCompa
             <tr>
               <th className="px-4 py-3">Вариант</th>
               <th className="px-4 py-3 text-right">Посетители</th>
-              <th className="px-4 py-3 text-right">Прошли</th>
-              <th className="px-4 py-3 text-right">Лиды</th>
-              <th className="px-4 py-3 text-right">Видели оплату</th>
+              <th className="px-4 py-3 text-right">Прошли квиз</th>
+              <th className="px-4 py-3 text-right">Указали почту</th>
+              <th className="px-4 py-3 text-right">Увидели оплату</th>
               <th className="px-4 py-3 text-right">Нажали Pay</th>
               <th className="px-4 py-3 text-right">Купили триал</th>
               <th className="px-4 py-3 text-right">Конверсия</th>
@@ -985,11 +985,11 @@ function GeoDiagnosticsSection({
               <tr>
                 <th className="px-4 py-3">Страна</th>
                 <th className="px-4 py-3 text-right">Посетители</th>
-                <th className="px-4 py-3 text-right">Прошли</th>
-                <th className="px-4 py-3 text-right">Лиды</th>
-                <th className="px-4 py-3 text-right">Видели оплату</th>
-                <th className="px-4 py-3 text-right">Купили пробный</th>
-                <th className="px-4 py-3 text-right">Конверсия</th>
+                <th className="px-4 py-3 text-right">Прошли квиз</th>
+                <th className="px-4 py-3 text-right">Указали почту</th>
+                <th className="px-4 py-3 text-right">Увидели оплату</th>
+                <th className="px-4 py-3 text-right">Купили триал</th>
+                <th className="px-4 py-3 text-right">Конверсия в триал</th>
                 <th className="px-4 py-3 text-right">Выручка</th>
                 <th className="px-4 py-3 text-right">Действие</th>
               </tr>
