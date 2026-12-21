@@ -1800,39 +1800,101 @@ export function getAvailableCountries(): { code: string; name: string }[] {
   }
 }
 
+function normalizeCountry(code: string | null | undefined): string | null {
+  const value = code?.trim().toUpperCase();
+  return value && /^[A-Z]{2}$/.test(value) ? value : null;
+}
+
+function rememberSessionCountry(
+  map: Map<string, string>,
+  sessionId: string,
+  country: string | null | undefined,
+  prefer: boolean,
+) {
+  const code = normalizeCountry(country);
+  if (!code) return;
+  if (prefer || !map.has(sessionId)) map.set(sessionId, code);
+}
+
+/** One country per quiz session, preferring the first-step country, then any later event. */
+function fillSessionCountries(sessionIds: string[], firstStepId: string, map: Map<string, string>) {
+  const missing = sessionIds.filter((id) => id && !map.has(id));
+  for (let i = 0; i < missing.length; i += ID_CHUNK) {
+    const chunk = missing.slice(i, i + ID_CHUNK);
+    const rows = db
+      .select({
+        sessionId: funnelEvents.sessionId,
+        step: funnelEvents.step,
+        country: funnelEvents.country,
+      })
+      .from(funnelEvents)
+      .where(and(inArray(funnelEvents.sessionId, chunk), isNotNull(funnelEvents.country)))
+      .all();
+    for (const row of rows) {
+      rememberSessionCountry(map, row.sessionId, row.country, row.step === firstStepId || row.step === "q01");
+    }
+    for (const row of rows) rememberSessionCountry(map, row.sessionId, row.country, false);
+  }
+}
+
 export function countryDiagnosticsReport(
   since: Date | null,
   until: Date | null = null,
   flowId?: string | null,
 ): CountryDiagnostics {
-  const bounds = [
+  const steps = getFlowSteps(flowId);
+  const firstStepId = steps.length ? steps[0].id : "q01";
+
+  const eventBounds = [
     since ? gte(funnelEvents.createdAt, since) : null,
     until ? lt(funnelEvents.createdAt, until) : null,
     flowId && flowId !== "all" ? eq(funnelEvents.flow, flowId) : null,
-    isNotNull(funnelEvents.country),
   ].filter((b) => b !== null);
 
-  const rows = db
+  const eventQuery = db
     .select({
-      country: funnelEvents.country,
+      sessionId: funnelEvents.sessionId,
       step: funnelEvents.step,
-      sessions: countDistinct(funnelEvents.sessionId),
-    })
-    .from(funnelEvents)
-    .where(and(...bounds))
-    .groupBy(funnelEvents.country, funnelEvents.step)
-    .all();
-
-  const clickRows = db
-    .select({
       country: funnelEvents.country,
-      sessions: countDistinct(funnelEvents.sessionId),
     })
-    .from(funnelEvents)
-    .where(and(inArray(funnelEvents.step, PAYMENT_CLICK_STEPS), ...bounds))
-    .groupBy(funnelEvents.country)
-    .all();
-  const clickMap = new Map(clickRows.map((r) => [r.country, r.sessions]));
+    .from(funnelEvents);
+  const eventRows = (eventBounds.length ? eventQuery.where(and(...eventBounds)) : eventQuery).all();
+
+  const sessionCountry = new Map<string, string>();
+  for (const row of eventRows) {
+    rememberSessionCountry(sessionCountry, row.sessionId, row.country, row.step === firstStepId || row.step === "q01");
+  }
+  for (const row of eventRows) rememberSessionCountry(sessionCountry, row.sessionId, row.country, false);
+  fillSessionCountries(
+    [...new Set(eventRows.map((row) => row.sessionId))],
+    firstStepId,
+    sessionCountry,
+  );
+
+  const countryStepSessions = new Map<string, Map<string, Set<string>>>();
+  const clickSessions = new Map<string, Set<string>>();
+  for (const row of eventRows) {
+    const country = sessionCountry.get(row.sessionId);
+    if (!country) continue;
+    let stepsForCountry = countryStepSessions.get(country);
+    if (!stepsForCountry) countryStepSessions.set(country, (stepsForCountry = new Map()));
+    let sessions = stepsForCountry.get(row.step);
+    if (!sessions) stepsForCountry.set(row.step, (sessions = new Set()));
+    sessions.add(row.sessionId);
+    if (PAYMENT_CLICK_STEPS.includes(row.step)) {
+      let clickers = clickSessions.get(country);
+      if (!clickers) clickSessions.set(country, (clickers = new Set()));
+      clickers.add(row.sessionId);
+    }
+  }
+
+  const countrySteps = new Map<string, Map<string, number>>();
+  for (const [country, stepsForCountry] of countryStepSessions) {
+    const counts = new Map<string, number>();
+    for (const [step, sessions] of stepsForCountry) counts.set(step, sessions.size);
+    countrySteps.set(country, counts);
+  }
+  const clickMap = new Map([...clickSessions].map(([country, sessions]) => [country, sessions.size]));
 
   const revBounds = [
     inArray(checkouts.status, ["paid", "fulfilled"]),
@@ -1844,13 +1906,13 @@ export function countryDiagnosticsReport(
           db.select({ sessionId: funnelEvents.sessionId }).from(funnelEvents).where(eq(funnelEvents.flow, flowId)),
         )
       : null,
-    isNotNull(checkouts.country),
   ].filter((b) => b !== null);
 
   const revRows = db
     .select({
       id: checkouts.id,
       country: checkouts.country,
+      funnelSessionId: checkouts.funnelSessionId,
       kind: checkouts.kind,
       amountCents: checkouts.amountCents,
       currency: checkouts.currency,
@@ -1893,9 +1955,17 @@ export function countryDiagnosticsReport(
     if (!existing) uniqueCheckouts.set(r.id, r);
     else if (r.refundedAt != null) existing.refundedAt = r.refundedAt;
   }
+  fillSessionCountries(
+    [...uniqueCheckouts.values()].map((r) => r.funnelSessionId).filter((id): id is string => !!id),
+    firstStepId,
+    sessionCountry,
+  );
   for (const r of uniqueCheckouts.values()) {
     if (r.refundedAt != null) continue;
-    const b = bucketFor(r.country!);
+    const country =
+      (r.funnelSessionId ? sessionCountry.get(r.funnelSessionId) : undefined) ?? normalizeCountry(r.country);
+    if (!country) continue;
+    const b = bucketFor(country);
     const usdCents = toUsdCents(r.amountCents, r.currency);
     if (r.kind === "report") {
       b.upsellPaidCount += 1;
@@ -1911,7 +1981,6 @@ export function countryDiagnosticsReport(
     isNull(subscriptionRenewals.refundedAt),
     since ? gte(subscriptionRenewals.paidAt, since) : null,
     until ? lt(subscriptionRenewals.paidAt, until) : null,
-    isNotNull(subscriptionRenewals.country),
     flowId && flowId !== "all"
       ? inArray(
           subscriptionRenewals.checkoutId,
@@ -1931,38 +2000,41 @@ export function countryDiagnosticsReport(
   const renewalRevRows = db
     .select({
       country: subscriptionRenewals.country,
+      checkoutCountry: checkouts.country,
+      funnelSessionId: checkouts.funnelSessionId,
       subscriptionId: subscriptionRenewals.subscriptionId,
       amountCents: subscriptionRenewals.amountCents,
       currency: subscriptionRenewals.currency,
     })
     .from(subscriptionRenewals)
+    .leftJoin(checkouts, eq(subscriptionRenewals.checkoutId, checkouts.id))
     .where(and(...renewalRevBounds))
     .all();
 
+  fillSessionCountries(
+    renewalRevRows.map((r) => r.funnelSessionId).filter((id): id is string => !!id),
+    firstStepId,
+    sessionCountry,
+  );
+
   const renewedSubs = new Map<string, Set<string>>();
   for (const r of renewalRevRows) {
-    if (!r.country) continue;
-    const b = bucketFor(r.country);
+    const country =
+      (r.funnelSessionId ? sessionCountry.get(r.funnelSessionId) : undefined) ??
+      normalizeCountry(r.country) ??
+      normalizeCountry(r.checkoutCountry);
+    if (!country) continue;
+    const b = bucketFor(country);
     b.renewalPaidCount += 1;
-    let subs = renewedSubs.get(r.country);
-    if (!subs) renewedSubs.set(r.country, (subs = new Set()));
+    let subs = renewedSubs.get(country);
+    if (!subs) renewedSubs.set(country, (subs = new Set()));
     subs.add(r.subscriptionId);
     const usdCents = toUsdCents(r.amountCents, r.currency);
     if (usdCents != null) b.renewalUsdCents += usdCents;
   }
 
   const displayNames = new Intl.DisplayNames(["ru"], { type: "region" });
-  const countrySteps = new Map<string, Map<string, number>>();
-  for (const r of rows) {
-    if (!r.country) continue;
-    let sMap = countrySteps.get(r.country);
-    if (!sMap) countrySteps.set(r.country, (sMap = new Map()));
-    sMap.set(r.step, r.sessions);
-  }
-
   const allCountryCodes = new Set([...countrySteps.keys(), ...revMap.keys()]);
-  const steps = getFlowSteps(flowId);
-  const firstStepId = steps.length ? steps[0].id : "q01";
 
   const allCountries: CountryMetricRow[] = Array.from(allCountryCodes).map((code) => {
     const sMap = countrySteps.get(code) ?? new Map();
