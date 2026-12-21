@@ -82,12 +82,17 @@ function downloadCsv(rows: CountryMetricRow[]) {
   URL.revokeObjectURL(url);
 }
 
+function countLabel(value: number) {
+  return value === 0 ? "-" : value.toLocaleString();
+}
+
 function usd(cents: number) {
-  return formatMoney(cents, "USD", "en");
+  return cents === 0 ? "-" : formatMoney(cents, "USD", "en");
 }
 
 function percentLabel(value: number | null | undefined) {
   if (value === null || value === undefined) return "—";
+  if (value === 0) return "-";
   if (value > 0 && value < 0.005) return "<0.01%";
   return `${(Math.round(value * 100) / 100).toFixed(2)}%`;
 }
@@ -224,15 +229,15 @@ export function CountryTable({
                     {isActive && <span className="text-xs font-bold text-brand">✓</span>}
                   </a>
                 </td>
-                <td className="px-4 py-3 text-right tabular-nums border-l border-line">{row.visitors.toLocaleString()}</td>
+                <td className="px-4 py-3 text-right tabular-nums border-l border-line">{countLabel(row.visitors)}</td>
                 <td className="px-4 py-3 text-right tabular-nums text-muted">{percentLabel(row.completionRate)}</td>
-                <td className="px-4 py-3 text-right tabular-nums">{row.emailLeads.toLocaleString()}</td>
-                <td className="px-4 py-3 text-right tabular-nums">{row.openedPayment.toLocaleString()}</td>
-                <td className="px-4 py-3 text-right tabular-nums font-extrabold text-ink border-l border-line">{row.boughtTrial.toLocaleString()}</td>
+                <td className="px-4 py-3 text-right tabular-nums">{countLabel(row.emailLeads)}</td>
+                <td className="px-4 py-3 text-right tabular-nums">{countLabel(row.openedPayment)}</td>
+                <td className="px-4 py-3 text-right tabular-nums font-extrabold text-ink border-l border-line">{countLabel(row.boughtTrial)}</td>
                 <td className="px-4 py-3 text-right tabular-nums font-extrabold text-brand">{percentLabel(row.conversionRate)}</td>
-                <td className="px-4 py-3 text-right tabular-nums font-extrabold text-ink border-l border-line">{row.boughtUpsell.toLocaleString()}</td>
+                <td className="px-4 py-3 text-right tabular-nums font-extrabold text-ink border-l border-line">{countLabel(row.boughtUpsell)}</td>
                 <td className="px-4 py-3 text-right tabular-nums font-extrabold text-purple-600">{percentLabel(row.upsellRate)}</td>
-                <td className="px-4 py-3 text-right tabular-nums font-extrabold text-emerald-600 border-l border-line">{row.renewedSubscriptions.toLocaleString()}</td>
+                <td className="px-4 py-3 text-right tabular-nums font-extrabold text-emerald-600 border-l border-line">{countLabel(row.renewedSubscriptions)}</td>
                 <td className="px-4 py-3 text-right tabular-nums font-semibold text-ink border-l border-line">
                   {usd(row.revenueUsdCents)}
                   {row.revenueUsdCents > 0 || charges > 0 ? (
@@ -251,7 +256,7 @@ export function CountryTable({
                           ).map(([title, n, cents]) => (
                             <div key={title} className="flex items-baseline justify-between gap-3">
                               <dt className="text-muted">
-                                {title} <span className="tabular-nums">× {n}</span>
+                                {title} <span className="tabular-nums">× {countLabel(n)}</span>
                               </dt>
                               <dd className="font-bold tabular-nums text-ink">{usd(cents)}</dd>
                             </div>
@@ -271,15 +276,15 @@ export function CountryTable({
         <tfoot className="sticky bottom-0 z-10 border-t-2 border-line bg-surface text-sm font-extrabold">
           <tr>
             <td className={`px-4 py-3 ${stickyName}`}>Итого</td>
-            <td className="px-4 py-3 text-right tabular-nums border-l border-line">{totals.visitors.toLocaleString()}</td>
+            <td className="px-4 py-3 text-right tabular-nums border-l border-line">{countLabel(totals.visitors)}</td>
             <td className="px-4 py-3 text-right tabular-nums text-muted">{percentLabel(totals.completionRate)}</td>
-            <td className="px-4 py-3 text-right tabular-nums">{totals.emailLeads.toLocaleString()}</td>
-            <td className="px-4 py-3 text-right tabular-nums">{totals.openedPayment.toLocaleString()}</td>
-            <td className="px-4 py-3 text-right tabular-nums border-l border-line">{totals.boughtTrial.toLocaleString()}</td>
+            <td className="px-4 py-3 text-right tabular-nums">{countLabel(totals.emailLeads)}</td>
+            <td className="px-4 py-3 text-right tabular-nums">{countLabel(totals.openedPayment)}</td>
+            <td className="px-4 py-3 text-right tabular-nums border-l border-line">{countLabel(totals.boughtTrial)}</td>
             <td className="px-4 py-3 text-right tabular-nums text-brand">{percentLabel(totals.conversionRate)}</td>
-            <td className="px-4 py-3 text-right tabular-nums border-l border-line">{totals.boughtUpsell.toLocaleString()}</td>
+            <td className="px-4 py-3 text-right tabular-nums border-l border-line">{countLabel(totals.boughtUpsell)}</td>
             <td className="px-4 py-3 text-right tabular-nums text-purple-600">{percentLabel(totals.upsellRate)}</td>
-            <td className="px-4 py-3 text-right tabular-nums text-emerald-600 border-l border-line">{totals.renewedSubscriptions.toLocaleString()}</td>
+            <td className="px-4 py-3 text-right tabular-nums text-emerald-600 border-l border-line">{countLabel(totals.renewedSubscriptions)}</td>
             <td className="px-4 py-3 text-right tabular-nums border-l border-line">{usd(totals.revenueUsdCents)}</td>
           </tr>
         </tfoot>

@@ -1293,6 +1293,7 @@ export default async function FunnelPage({
         <Suspense fallback={<SectionFallback />}>
           <AsyncBody load={loadGeo} />
         </Suspense>
+        <MetaAdsSection activeFlow={activeFlow} selectedCountry={selectedCountry} dateBounds={dateBounds} />
         <RevenueSection report={revenue} ctx={dynamicsCtx} rangeLabel={displayLabel}>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <MetricCard
@@ -1314,7 +1315,6 @@ export default async function FunnelPage({
         <Suspense fallback={<StripeBalanceFallback />}>
           <StripeBalanceSection />
         </Suspense>
-        <MetaAdsSection activeFlow={activeFlow} selectedCountry={selectedCountry} dateBounds={dateBounds} />
         </>
       );
     };
