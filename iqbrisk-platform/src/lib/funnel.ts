@@ -665,10 +665,8 @@ export function funnelComparisonReport(since: Date | null, until: Date | null = 
       clickedPayment,
       boughtTrial,
       boughtUpsell,
-      renewedSubscriptions: renewedSubs.get(code)?.size ?? 0,
       completionRate: shareOf(completedQuiz, visitors),
       conversionRate: shareOf(boughtTrial, visitors),
-      upsellRate: shareOf(boughtUpsell, boughtTrial),
     };
   });
 }
@@ -1999,6 +1997,8 @@ export function countryDiagnosticsReport(
       boughtUpsell,
       completionRate: shareOf(completedQuiz, visitors),
       conversionRate: shareOf(boughtTrial, visitors),
+      upsellRate: shareOf(boughtUpsell, boughtTrial),
+      renewedSubscriptions: renewedSubs.get(code)?.size ?? 0,
       revenueUsdCents,
       trialUsdCents,
       trialPaidCount: rev?.trialPaidCount ?? 0,
