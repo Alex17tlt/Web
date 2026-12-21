@@ -37,6 +37,7 @@ import { CountryPicker } from "./CountryPicker";
 import { MetaAdsSection } from "./MetaAdsSection";
 import { MembersSection } from "./MembersSection";
 import { membersDynamics, membersReport } from "@/lib/members-report";
+import { RevenueBreakdownTip } from "./RevenueBreakdownTip";
 import { MetricCard, ProfitCard, ProfitFallback, StripeBalanceFallback, StripeBalanceSection } from "./RevenueExtras";
 import { DynamicsCards, type DynamicsCard } from "./dynamics/DynamicsCards";
 import { sliceView } from "./dynamics/metrics";
@@ -853,7 +854,7 @@ function GeoDiagnosticsSection({
             </div>
             <div>
               <h3 className="text-sm font-bold uppercase tracking-wider text-muted">Разбивка по всем странам</h3>
-              <p className="mt-0.5 text-xs text-muted">Полная воронка конверсии по стране посетителя. Выручка = триалы + апселы + продления за период; продления и апселы могут относиться к покупкам вне колонки «Купили триал».</p>
+              <p className="mt-0.5 text-xs text-muted">Полная воронка конверсии по стране посетителя. Нажмите «i» в колонке «Выручка», чтобы увидеть, из чего она складывается.</p>
             </div>
           </div>
           {activeCountry !== "all" && (
@@ -905,17 +906,34 @@ function GeoDiagnosticsSection({
                     </td>
                     <td className="px-4 py-3 text-right tabular-nums font-semibold text-ink">
                       {usd(row.revenueUsdCents)}
-                      <div className="mt-1 space-y-0.5 text-[11px] font-normal text-muted">
-                        {row.trialPaidCount > 0 && (
-                          <div>Триал: {row.trialPaidCount} × · {usd(row.trialUsdCents)}</div>
-                        )}
-                        {row.upsellPaidCount > 0 && (
-                          <div>Апсел: {row.upsellPaidCount} × · {usd(row.upsellUsdCents)}</div>
-                        )}
-                        {row.renewalPaidCount > 0 && (
-                          <div>Продления: {row.renewalPaidCount} × · {usd(row.renewalUsdCents)}</div>
-                        )}
-                      </div>
+                      {row.revenueUsdCents > 0 || row.trialPaidCount + row.upsellPaidCount + row.renewalPaidCount > 0 ? (
+                        <div className="mt-1 flex justify-end">
+                          <RevenueBreakdownTip label={`Из чего складывается выручка: ${row.name}`}>
+                            <div className="mb-2 text-sm font-extrabold text-ink">
+                              {row.name}: {usd(row.revenueUsdCents)}
+                            </div>
+                            <dl className="space-y-1.5">
+                              {(
+                                [
+                                  ["Триал", row.trialPaidCount, row.trialUsdCents],
+                                  ["Апсел", row.upsellPaidCount, row.upsellUsdCents],
+                                  ["Продления", row.renewalPaidCount, row.renewalUsdCents],
+                                ] as const
+                              ).map(([title, n, cents]) => (
+                                <div key={title} className="flex items-baseline justify-between gap-3">
+                                  <dt className="text-muted">
+                                    {title} <span className="tabular-nums">× {n}</span>
+                                  </dt>
+                                  <dd className="font-bold tabular-nums text-ink">{usd(cents)}</dd>
+                                </div>
+                              ))}
+                            </dl>
+                            <p className="mt-3 border-t border-line pt-2 text-muted">
+                              Выручка = триалы + апселы + продления за период. Продления и апселы могут относиться к покупкам вне колонки «Купили триал».
+                            </p>
+                          </RevenueBreakdownTip>
+                        </div>
+                      ) : null}
                     </td>
                     <td className="px-4 py-3 text-right">
                       <a
