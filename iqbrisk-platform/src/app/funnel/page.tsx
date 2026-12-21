@@ -35,8 +35,8 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 import { DateRangeFilter } from "./DateRangeFilter";
 import { CountryPicker } from "./CountryPicker";
 import { MetaAdsSection } from "./MetaAdsSection";
-import { MembersSection } from "./MembersSection";
-import { membersDynamics, membersReport } from "@/lib/members-report";
+import { MembersDeadSection, MembersLevelsSection, MembersOverviewSection } from "./MembersSection";
+import { membersDeadReport, membersDynamics, membersLevelsReport, membersOverview } from "@/lib/members-report";
 import { CountryTable } from "./CountryTable";
 import { MetricCard, ProfitCard, ProfitFallback, StripeBalanceFallback, StripeBalanceSection } from "./RevenueExtras";
 import { DynamicsCards, type DynamicsCard } from "./dynamics/DynamicsCards";
@@ -54,6 +54,14 @@ function TabBodyFallback() {
   return (
     <div className="card p-6 text-sm text-muted" role="status">
       Загрузка аналитики…
+    </div>
+  );
+}
+
+function SectionFallback() {
+  return (
+    <div className="card p-6 text-sm text-muted" role="status">
+      Загрузка раздела…
     </div>
   );
 }
@@ -1186,8 +1194,28 @@ export default async function FunnelPage({
       const memberPreview =
         sliceView(memberSeries, last7.fromKey, last7.toKey) ??
         cachedReport("membersDynamics", () => membersDynamics(last7.fromKey, last7.toKey), last7.fromKey, last7.toKey);
-      const members = cachedReport("membersReport", () => membersReport(since, until), since, until);
-      return <MembersSection report={members} dynamics={memberSeries} preview={memberPreview} rangeLabel={displayLabel} />;
+      const overview = cachedReport("membersOverview", () => membersOverview(since, until), since, until);
+      const loadDead = async () => {
+        await Promise.resolve();
+        const dead = cachedReport("membersDead", () => membersDeadReport());
+        return <MembersDeadSection dead={dead} />;
+      };
+      const loadLevels = async () => {
+        await Promise.resolve();
+        const levels = cachedReport("membersLevels", () => membersLevelsReport());
+        return <MembersLevelsSection levels={levels.levels} activeMembers={levels.activeMembers} />;
+      };
+      return (
+        <div className="space-y-6">
+          <MembersOverviewSection overview={overview} dynamics={memberSeries} preview={memberPreview} rangeLabel={displayLabel} />
+          <Suspense fallback={<SectionFallback />}>
+            <AsyncBody load={loadDead} />
+          </Suspense>
+          <Suspense fallback={<SectionFallback />}>
+            <AsyncBody load={loadLevels} />
+          </Suspense>
+        </div>
+      );
     };
     return (
       <main className="mx-auto max-w-6xl px-3 sm:px-6 md:px-8 py-6 sm:py-8 space-y-6 sm:space-y-8 overflow-x-hidden">
@@ -1202,13 +1230,27 @@ export default async function FunnelPage({
   if (section === "revenue") {
     const loadRevenueBody = async () => {
       await Promise.resolve();
-    const geoDiagnostics = cachedReport(
-      "geoDiagnostics",
-      () => countryDiagnosticsReport(since, until, selectedFlowId),
-      since,
-      until,
-      selectedFlowId,
-    );
+    const loadGeo = async () => {
+      await Promise.resolve();
+      const geoDiagnostics = cachedReport(
+        "geoDiagnostics",
+        () => countryDiagnosticsReport(since, until, selectedFlowId),
+        since,
+        until,
+        selectedFlowId,
+      );
+      return (
+        <GeoDiagnosticsSection
+          diagnostics={geoDiagnostics}
+          activeCountry={activeCountry}
+          activeFlow={activeFlow}
+          section="revenue"
+          range={range}
+          from={sp.from}
+          to={sp.to}
+        />
+      );
+    };
     const revenue = cachedReport(
       "revenueReport",
       () => revenueReport(since, until, selectedFlowId, selectedCountry),
@@ -1267,15 +1309,9 @@ export default async function FunnelPage({
           <StripeBalanceSection />
         </Suspense>
         <MetaAdsSection activeFlow={activeFlow} selectedCountry={selectedCountry} dateBounds={dateBounds} />
-        <GeoDiagnosticsSection
-          diagnostics={geoDiagnostics}
-          activeCountry={activeCountry}
-          activeFlow={activeFlow}
-          section={section}
-          range={range}
-          from={sp.from}
-          to={sp.to}
-        />
+        <Suspense fallback={<SectionFallback />}>
+          <AsyncBody load={loadGeo} />
+        </Suspense>
         </>
       );
     };
@@ -1291,74 +1327,21 @@ export default async function FunnelPage({
 
   const loadFunnelBody = async () => {
     await Promise.resolve();
-  const comparison = cachedReport(
-    "funnelComparisonReport",
-    () => funnelComparisonReport(since, until, selectedCountry),
-    since,
-    until,
-    selectedCountry,
-  );
-  const rows = cachedReport(
-    "funnelReport",
-    () => funnelReport(since, until, selectedFlowId, selectedCountry),
-    since,
-    until,
-    selectedFlowId,
-    selectedCountry,
-  );
-  const macro = cachedReport(
-    "macroFunnelReport",
-    () => macroFunnelReport(since, until, selectedFlowId, comparison, selectedCountry),
-    since,
-    until,
-    selectedFlowId,
-    selectedCountry,
-  );
-  const methods = cachedReport(
-    "paymentMethodReport",
-    () => paymentMethodReport(since, until, selectedFlowId, selectedCountry),
-    since,
-    until,
-    selectedFlowId,
-    selectedCountry,
-  );
-  const checkout = cachedReport(
-    "checkoutFormReport",
-    () => checkoutFormReport(since, until, selectedFlowId, selectedCountry),
-    since,
-    until,
-    selectedFlowId,
-    selectedCountry,
-  );
-  const cardReport = cachedReport(
-    "cardCheckoutReport",
-    () => cardCheckoutReport(since, until, selectedFlowId, selectedCountry),
-    since,
-    until,
-    selectedFlowId,
-    selectedCountry,
-  );
-  const outcomes = cachedReport(
-    "payOutcomeReport",
-    () => payOutcomeReport(since, until, selectedFlowId, selectedCountry),
-    since,
-    until,
-    selectedFlowId,
-    selectedCountry,
-  );
-  const failures = cachedReport(
-    "payFailuresReport",
-    () => payFailuresReport(since, until, selectedFlowId, selectedCountry),
-    since,
-    until,
-    selectedFlowId,
-    selectedCountry,
-  );
-
-  // Split steps into quiz questions and post-quiz lead/checkout steps
-  const quizEndIndex = rows.findIndex((r) => AFTER_QUIZ_STEPS.includes(r.id));
-  const questionRows = quizEndIndex === -1 ? rows : rows.slice(0, quizEndIndex);
-  const postQuizRows = quizEndIndex === -1 ? [] : rows.slice(quizEndIndex);
+    const comparison = cachedReport(
+      "funnelComparisonReport",
+      () => funnelComparisonReport(since, until, selectedCountry),
+      since,
+      until,
+      selectedCountry,
+    );
+    const macro = cachedReport(
+      "macroFunnelReport",
+      () => macroFunnelReport(since, until, selectedFlowId, comparison, selectedCountry),
+      since,
+      until,
+      selectedFlowId,
+      selectedCountry,
+    );
 
   const kpis: DynamicsCard[] = [
     {
@@ -1396,55 +1379,22 @@ export default async function FunnelPage({
     },
   ];
 
-    return (
-      <>
-
-      {/* Executive KPI Summary Cards */}
-      <DynamicsCards cards={kpis} ctx={dynamicsCtx} gridClass="grid grid-cols-2 gap-4 lg:grid-cols-4" />
-
-      {/* Visual Macro Milestone Funnel */}
-      <div className="card p-5">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-4">
-          <div>
-            <h2 className="text-base font-extrabold text-ink">Макроэтапы воронки</h2>
-            <p className="text-xs text-muted">Конверсия по ключевым этапам.</p>
-          </div>
-        </div>
-
-        <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-7">
-          {macro.stages.map((st, i) => {
-            const reach = st.overallRate === null ? 0 : Math.min(st.overallRate, 100);
-            return (
-              <div key={st.id} className="relative flex flex-col justify-between rounded-xl border border-line bg-surface-2/40 p-3.5">
-                <div>
-                  <div className="flex items-center justify-between text-xs text-muted">
-                    <span className="font-semibold">{i + 1}. {st.label}</span>
-                  </div>
-                  <div className="mt-2 text-xl font-black text-ink tabular-nums">{st.people.toLocaleString()}</div>
-                  <div className="mt-0.5 text-xs text-muted tabular-nums">
-                    охват {continuedLabel(st.overallRate)}
-                  </div>
-                </div>
-
-                <div className="mt-3">
-                  {i > 0 && st.conversionFromPrev !== null && (
-                    <div className="mb-1 text-[11px] font-semibold text-muted">
-                      <span className="text-brand font-bold">{st.conversionFromPrev}%</span> переход
-                    </div>
-                  )}
-                  <div className="h-1.5 w-full overflow-hidden rounded-full bg-surface-3">
-                    <div
-                      className="h-full rounded-full bg-gradient-to-r from-brand to-brand-2"
-                      style={{ width: `${reach}%` }}
-                    />
-                  </div>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </div>
-
+    const loadSteps = async () => {
+      await Promise.resolve();
+      const rows = cachedReport(
+        "funnelReport",
+        () => funnelReport(since, until, selectedFlowId, selectedCountry),
+        since,
+        until,
+        selectedFlowId,
+        selectedCountry,
+      );
+      // Split steps into quiz questions and post-quiz lead/checkout steps
+      const quizEndIndex = rows.findIndex((r) => AFTER_QUIZ_STEPS.includes(r.id));
+      const questionRows = quizEndIndex === -1 ? rows : rows.slice(0, quizEndIndex);
+      const postQuizRows = quizEndIndex === -1 ? [] : rows.slice(quizEndIndex);
+      return (
+        <>
       {/* Drop-Off Funnel: Quiz Questions first, then Results / Lead Capture / Monetization */}
       <div className="space-y-4">
         <div className="flex items-baseline justify-between">
@@ -1505,7 +1455,7 @@ export default async function FunnelPage({
         {postQuizRows.length > 0 && (
           <div className="card overflow-hidden">
             <div className="border-b border-line bg-surface-2/40 px-5 py-3">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-muted">Результаты, лиды и монетизация</h3>
+              <h3 className="text-xs font-bold uppercase tracking-wider text-muted">Финальные шаги</h3>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
@@ -1525,19 +1475,143 @@ export default async function FunnelPage({
           </div>
         )}
       </div>
+        </>
+      );
+    };
 
+    const loadCheckout = async () => {
+      await Promise.resolve();
+      const checkout = cachedReport(
+        "checkoutFormReport",
+        () => checkoutFormReport(since, until, selectedFlowId, selectedCountry),
+        since,
+        until,
+        selectedFlowId,
+        selectedCountry,
+      );
+      return (
+        <>
       {/* Checkout Form Dwell Time Distribution */}
       <CheckoutForm report={checkout} />
+        </>
+      );
+    };
 
+    const loadCard = async () => {
+      await Promise.resolve();
+      const cardReport = cachedReport(
+        "cardCheckoutReport",
+        () => cardCheckoutReport(since, until, selectedFlowId, selectedCountry),
+        since,
+        until,
+        selectedFlowId,
+        selectedCountry,
+      );
+      const outcomes = cachedReport(
+        "payOutcomeReport",
+        () => payOutcomeReport(since, until, selectedFlowId, selectedCountry),
+        since,
+        until,
+        selectedFlowId,
+        selectedCountry,
+      );
+      const failures = cachedReport(
+        "payFailuresReport",
+        () => payFailuresReport(since, until, selectedFlowId, selectedCountry),
+        since,
+        until,
+        selectedFlowId,
+        selectedCountry,
+      );
+      return (
+        <>
       {/* Card Checkout Diagnostics & Abandonment */}
       <CardCheckoutDiagnostics report={cardReport} outcomes={outcomes} failures={failures} />
+        </>
+      );
+    };
 
+    const loadMethods = async () => {
+      await Promise.resolve();
+      const methods = cachedReport(
+        "paymentMethodReport",
+        () => paymentMethodReport(since, until, selectedFlowId, selectedCountry),
+        since,
+        until,
+        selectedFlowId,
+        selectedCountry,
+      );
+      return (
+        <>
       {/* Payment Methods & Risk Analytics */}
       <PaymentMethodsSection groups={methods} />
+        </>
+      );
+    };
+
+    return (
+      <>
+
+      {/* Executive KPI Summary Cards */}
+      <DynamicsCards cards={kpis} ctx={dynamicsCtx} gridClass="grid grid-cols-2 gap-4 lg:grid-cols-4" />
+
+      {/* Visual Macro Milestone Funnel */}
+      <div className="card p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-4">
+          <div>
+            <h2 className="text-base font-extrabold text-ink">Макроэтапы воронки</h2>
+            <p className="text-xs text-muted">Конверсия по ключевым этапам.</p>
+          </div>
+        </div>
+
+        <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-7">
+          {macro.stages.map((st, i) => {
+            const reach = st.overallRate === null ? 0 : Math.min(st.overallRate, 100);
+            return (
+              <div key={st.id} className="relative flex flex-col justify-between rounded-xl border border-line bg-surface-2/40 p-3.5">
+                <div>
+                  <div className="flex items-center justify-between text-xs text-muted">
+                    <span className="font-semibold">{i + 1}. {st.label}</span>
+                  </div>
+                  <div className="mt-2 text-xl font-black text-ink tabular-nums">{st.people.toLocaleString()}</div>
+                  <div className="mt-0.5 text-xs text-muted tabular-nums">
+                    охват {continuedLabel(st.overallRate)}
+                  </div>
+                </div>
+
+                <div className="mt-3">
+                  {i > 0 && st.conversionFromPrev !== null && (
+                    <div className="mb-1 text-[11px] font-semibold text-muted">
+                      <span className="text-brand font-bold">{st.conversionFromPrev}%</span> переход
+                    </div>
+                  )}
+                  <div className="h-1.5 w-full overflow-hidden rounded-full bg-surface-3">
+                    <div
+                      className="h-full rounded-full bg-gradient-to-r from-brand to-brand-2"
+                      style={{ width: `${reach}%` }}
+                    />
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+        <Suspense fallback={<SectionFallback />}>
+          <AsyncBody load={loadSteps} />
+        </Suspense>
+        <Suspense fallback={<SectionFallback />}>
+          <AsyncBody load={loadCheckout} />
+        </Suspense>
+        <Suspense fallback={<SectionFallback />}>
+          <AsyncBody load={loadCard} />
+        </Suspense>
+        <Suspense fallback={<SectionFallback />}>
+          <AsyncBody load={loadMethods} />
+        </Suspense>
       </>
     );
   };
-
   return (
     <main className="mx-auto max-w-6xl px-3 sm:px-6 md:px-8 py-6 sm:py-8 space-y-6 sm:space-y-8 overflow-x-hidden">
       {header}

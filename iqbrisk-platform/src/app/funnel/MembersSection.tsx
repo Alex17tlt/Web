@@ -1,6 +1,6 @@
 import "server-only";
 import { Suspense } from "react";
-import type { MembersDynamics, MembersReport } from "@/lib/members-report";
+import type { MembersDead, MembersDynamics, MembersOverview, MembersReport } from "@/lib/members-report";
 import { DynamicsCards, type DynamicsCard } from "./dynamics/DynamicsCards";
 import type { DynamicsView } from "./dynamics/metrics";
 import { PastDueBreakdown } from "./PastDueBreakdown";
@@ -66,12 +66,16 @@ function paymentIssues(count: number) {
   );
 }
 
-export function MembersSection({ report, dynamics, preview, rangeLabel }: { report: MembersReport; dynamics: MembersDynamics; preview: DynamicsView; rangeLabel: string }) {
-  const { activeMembers: total, engagement, time, dead, levels } = report;
-  const statusSub = Object.entries(report.byStatus)
+export function MembersOverviewSection({ overview, dynamics, preview, rangeLabel }: {
+  overview: MembersOverview;
+  dynamics: MembersDynamics;
+  preview: DynamicsView;
+  rangeLabel: string;
+}) {
+  const { activeMembers: total, engagement, time, byStatus } = overview;
+  const statusSub = Object.entries(byStatus)
     .map(([status, n]) => `${n.toLocaleString()} ${STATUS_LABELS[status] ?? status}`)
     .join(" · ");
-  const deadTotal = dead.neverStarted + dead.lapsed;
   const valueClass = "text-2xl text-ink";
   const headlines: DynamicsCard[] = [
     {
@@ -82,7 +86,7 @@ export function MembersSection({ report, dynamics, preview, rangeLabel }: { repo
       sub: statusSub || "Сейчас ни у кого нет доступа.",
       subClass: "mt-1 text-xs text-muted",
       valueClass,
-      corner: report.byStatus.past_due > 0 ? paymentIssues(report.byStatus.past_due) : undefined,
+      corner: byStatus.past_due > 0 ? paymentIssues(byStatus.past_due) : undefined,
     },
     {
       id: "gameRate",
@@ -143,7 +147,7 @@ export function MembersSection({ report, dynamics, preview, rangeLabel }: { repo
   ];
 
   return (
-    <div className="space-y-6">
+    <>
       <DynamicsCards cards={headlines} view={dynamics} preview={preview} gridClass="grid grid-cols-2 gap-4 lg:grid-cols-4" />
       <p className="text-xs text-muted">
         Активность считается за {rangeLabel}. Фильтры потока и страны к метрикам участников не применяются. Доля за день считается от участников этого дня.
@@ -176,7 +180,13 @@ export function MembersSection({ report, dynamics, preview, rangeLabel }: { repo
             : "Учёт ещё ничего не записал. Цифры появятся, когда юзеры начнут пользоваться платформой."}
         </p>
       </section>
+    </>
+  );
+}
 
+export function MembersDeadSection({ dead }: { dead: MembersDead }) {
+  const deadTotal = dead.neverStarted + dead.lapsed;
+  return (
       <section className="card space-y-4 p-4 sm:p-6">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
@@ -207,7 +217,14 @@ export function MembersSection({ report, dynamics, preview, rangeLabel }: { repo
           </p>
         )}
       </section>
+  );
+}
 
+export function MembersLevelsSection({ levels, activeMembers }: {
+  levels: MembersReport["levels"];
+  activeMembers: number;
+}) {
+  return (
       <section className="card space-y-4 p-4 sm:p-6">
         <div>
           <h2 className="text-lg font-extrabold text-ink">Уровни</h2>
@@ -215,10 +232,19 @@ export function MembersSection({ report, dynamics, preview, rangeLabel }: { repo
         </div>
         <div className="space-y-3.5">
           {levels.map((row) => (
-            <Bar key={row.level} label={`Уровень ${row.level} · ${LEVEL_TITLES[row.title] ?? row.title}`} count={row.count} total={total} note={`${row.reached.toLocaleString()} достигли L${row.level}+`} />
+            <Bar key={row.level} label={`Уровень ${row.level} · ${LEVEL_TITLES[row.title] ?? row.title}`} count={row.count} total={activeMembers} note={`${row.reached.toLocaleString()} достигли L${row.level}+`} />
           ))}
         </div>
       </section>
+  );
+}
+
+export function MembersSection({ report, dynamics, preview, rangeLabel }: { report: MembersReport; dynamics: MembersDynamics; preview: DynamicsView; rangeLabel: string }) {
+  return (
+    <div className="space-y-6">
+      <MembersOverviewSection overview={report} dynamics={dynamics} preview={preview} rangeLabel={rangeLabel} />
+      <MembersDeadSection dead={report.dead} />
+      <MembersLevelsSection levels={report.levels} activeMembers={report.activeMembers} />
     </div>
   );
 }

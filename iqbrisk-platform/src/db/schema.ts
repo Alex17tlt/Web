@@ -210,6 +210,7 @@ export const gameResults = sqliteTable(
   },
   (t) => [
     index("game_results_user_game_idx").on(t.userId, t.game, t.level),
+    index("game_results_user_created_idx").on(t.userId, t.createdAt),
     index("game_results_created_idx").on(t.createdAt),
   ],
 );
