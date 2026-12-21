@@ -1291,13 +1291,6 @@ export default async function FunnelPage({
 
   const loadFunnelBody = async () => {
     await Promise.resolve();
-  const geoDiagnostics = cachedReport(
-    "geoDiagnostics",
-    () => countryDiagnosticsReport(since, until, selectedFlowId),
-    since,
-    until,
-    selectedFlowId,
-  );
   const comparison = cachedReport(
     "funnelComparisonReport",
     () => funnelComparisonReport(since, until, selectedCountry),
@@ -1451,17 +1444,6 @@ export default async function FunnelPage({
           })}
         </div>
       </div>
-
-      {/* Geo Performance Diagnostics */}
-      <GeoDiagnosticsSection
-        diagnostics={geoDiagnostics}
-        activeCountry={activeCountry}
-        activeFlow={activeFlow}
-        section={section}
-        range={range}
-        from={sp.from}
-        to={sp.to}
-      />
 
       {/* Drop-Off Funnel: Quiz Questions first, then Results / Lead Capture / Monetization */}
       <div className="space-y-4">
