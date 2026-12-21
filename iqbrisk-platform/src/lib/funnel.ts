@@ -1699,12 +1699,17 @@ export type CountryMetricRow = {
   boughtUpsell: number;
   completionRate: number | null;
   conversionRate: number | null;
+  /** Total of trial + upsell + renewal revenue. */
   revenueUsdCents: number;
+  trialUsdCents: number;
+  trialPaidCount: number;
+  upsellUsdCents: number;
+  upsellPaidCount: number;
+  renewalUsdCents: number;
+  renewalPaidCount: number;
 };
 
 export type CountryDiagnostics = {
-  bestConverting: CountryMetricRow[];
-  worstConverting: CountryMetricRow[];
   allCountries: CountryMetricRow[];
   totalCountriesWithTraffic: number;
 };
@@ -1796,7 +1801,9 @@ export function countryDiagnosticsReport(
 
   const revRows = db
     .select({
+      id: checkouts.id,
       country: checkouts.country,
+      kind: checkouts.kind,
       amountCents: checkouts.amountCents,
       currency: checkouts.currency,
       refundedAt: reportPurchases.refundedAt,
@@ -1806,12 +1813,48 @@ export function countryDiagnosticsReport(
     .where(and(...revBounds))
     .all();
 
-  const revMap = new Map<string, number>();
+  type RevBucket = {
+    trialUsdCents: number;
+    trialPaidCount: number;
+    upsellUsdCents: number;
+    upsellPaidCount: number;
+    renewalUsdCents: number;
+    renewalPaidCount: number;
+  };
+  const revMap = new Map<string, RevBucket>();
+  const bucketFor = (country: string): RevBucket => {
+    let b = revMap.get(country);
+    if (!b) {
+      b = {
+        trialUsdCents: 0,
+        trialPaidCount: 0,
+        upsellUsdCents: 0,
+        upsellPaidCount: 0,
+        renewalUsdCents: 0,
+        renewalPaidCount: 0,
+      };
+      revMap.set(country, b);
+    }
+    return b;
+  };
+
+  // The reportPurchases join can repeat a checkout; count each once and treat it as refunded if any row is.
+  const uniqueCheckouts = new Map<string, (typeof revRows)[number]>();
   for (const r of revRows) {
+    const existing = uniqueCheckouts.get(r.id);
+    if (!existing) uniqueCheckouts.set(r.id, r);
+    else if (r.refundedAt != null) existing.refundedAt = r.refundedAt;
+  }
+  for (const r of uniqueCheckouts.values()) {
     if (r.refundedAt != null) continue;
+    const b = bucketFor(r.country!);
     const usdCents = toUsdCents(r.amountCents, r.currency);
-    if (usdCents != null) {
-      revMap.set(r.country!, (revMap.get(r.country!) ?? 0) + usdCents);
+    if (r.kind === "report") {
+      b.upsellPaidCount += 1;
+      if (usdCents != null) b.upsellUsdCents += usdCents;
+    } else {
+      b.trialPaidCount += 1;
+      if (usdCents != null) b.trialUsdCents += usdCents;
     }
   }
 
@@ -1849,10 +1892,10 @@ export function countryDiagnosticsReport(
 
   for (const r of renewalRevRows) {
     if (!r.country) continue;
+    const b = bucketFor(r.country);
+    b.renewalPaidCount += 1;
     const usdCents = toUsdCents(r.amountCents, r.currency);
-    if (usdCents != null) {
-      revMap.set(r.country, (revMap.get(r.country) ?? 0) + usdCents);
-    }
+    if (usdCents != null) b.renewalUsdCents += usdCents;
   }
 
   const displayNames = new Intl.DisplayNames(["ru"], { type: "region" });
@@ -1877,7 +1920,11 @@ export function countryDiagnosticsReport(
     const clickedPayment = clickMap.get(code) ?? 0;
     const boughtTrial = sMap.get("trial") ?? 0;
     const boughtUpsell = sMap.get("upsell") ?? 0;
-    const revenueUsdCents = revMap.get(code) ?? 0;
+    const rev = revMap.get(code);
+    const trialUsdCents = rev?.trialUsdCents ?? 0;
+    const upsellUsdCents = rev?.upsellUsdCents ?? 0;
+    const renewalUsdCents = rev?.renewalUsdCents ?? 0;
+    const revenueUsdCents = trialUsdCents + upsellUsdCents + renewalUsdCents;
 
     let name = code;
     try {
@@ -1897,25 +1944,20 @@ export function countryDiagnosticsReport(
       completionRate: shareOf(completedQuiz, visitors),
       conversionRate: shareOf(boughtTrial, visitors),
       revenueUsdCents,
+      trialUsdCents,
+      trialPaidCount: rev?.trialPaidCount ?? 0,
+      upsellUsdCents,
+      upsellPaidCount: rev?.upsellPaidCount ?? 0,
+      renewalUsdCents,
+      renewalPaidCount: rev?.renewalPaidCount ?? 0,
     };
   });
 
   allCountries.sort((a, b) => b.visitors - a.visitors || b.boughtTrial - a.boughtTrial);
 
   const countriesWithVisitors = allCountries.filter((c) => c.visitors > 0);
-  const bestConverting = [...countriesWithVisitors]
-    .filter((c) => (c.conversionRate ?? 0) > 0)
-    .sort((a, b) => (b.conversionRate ?? 0) - (a.conversionRate ?? 0) || b.boughtTrial - a.boughtTrial)
-    .slice(0, 5);
-
-  const worstConverting = [...countriesWithVisitors]
-    .filter((c) => c.boughtTrial === 0 || (c.conversionRate ?? 0) < 5)
-    .sort((a, b) => b.visitors - a.visitors || (a.conversionRate ?? 0) - (b.conversionRate ?? 0))
-    .slice(0, 5);
 
   return {
-    bestConverting,
-    worstConverting,
     allCountries,
     totalCountriesWithTraffic: countriesWithVisitors.length,
   };

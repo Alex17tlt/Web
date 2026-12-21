@@ -842,125 +842,8 @@ function GeoDiagnosticsSection({
 
   return (
     <div className="space-y-4">
-      {/* 2 Quick Diagnostic Callout Cards: Best vs Worst Converting */}
-      <div className="grid gap-4 md:grid-cols-2">
-        {/* Best Converting Countries */}
-        <div className="card p-5 border-emerald-500/20 bg-emerald-500/[0.02]">
-          <div className="flex items-center justify-between border-b border-line pb-3">
-            <div className="flex items-center gap-2">
-              <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-600 font-bold text-xs">
-                🏆
-              </span>
-              <h3 className="text-sm font-extrabold text-ink">Лучшие гео по конверсии</h3>
-            </div>
-            <span className="text-[11px] font-bold text-emerald-600 bg-emerald-500/10 px-2 py-0.5 rounded-full">
-              Конверсия в триал
-            </span>
-          </div>
-
-          <div className="mt-3 divide-y divide-line/60">
-            {diagnostics.bestConverting.length === 0 ? (
-              <p className="py-4 text-xs text-muted">В этом периоде ещё нет оплаченных конверсий.</p>
-            ) : (
-              diagnostics.bestConverting.map((c) => {
-                const isSelected = activeCountry === c.country;
-                return (
-                  <div key={c.country} className="flex items-center justify-between py-2.5 text-xs">
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <span className="font-extrabold text-ink">{c.name}</span>
-                        <span className="rounded bg-surface-3 px-1.5 py-0.5 font-mono text-[10px] text-muted">
-                          {c.country}
-                        </span>
-                      </div>
-                      <div className="mt-0.5 text-muted text-[11px]">
-                        покупателей: {c.boughtTrial} из {c.visitors.toLocaleString()} посетителей
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-3">
-                      <div className="text-right">
-                        <span className="font-black text-emerald-600 text-sm">
-                          {continuedLabel(c.conversionRate)}
-                        </span>
-                      </div>
-                      <a
-                        href={link(isSelected ? "all" : c.country)}
-                        className={`rounded-lg px-2.5 py-1 text-[11px] font-bold transition ${
-                          isSelected
-                            ? "bg-brand text-white shadow-xs"
-                            : "bg-surface-2 text-muted hover:text-ink hover:bg-surface-3"
-                        }`}
-                      >
-                        {isSelected ? "Фильтр ✓" : "Фильтр"}
-                      </a>
-                    </div>
-                  </div>
-                );
-              })
-            )}
-          </div>
-        </div>
-
-        {/* Worst Converting Countries */}
-        <div className="card p-5 border-rose-500/20 bg-rose-500/[0.02]">
-          <div className="flex items-center justify-between border-b border-line pb-3">
-            <div className="flex items-center gap-2">
-              <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-rose-500/10 text-rose-600 font-bold text-xs">
-                ⚠️
-              </span>
-              <h3 className="text-sm font-extrabold text-ink">Худшие гео по конверсии</h3>
-            </div>
-            <span className="text-[11px] font-bold text-rose-600 bg-rose-500/10 px-2 py-0.5 rounded-full">
-              Слабые
-            </span>
-          </div>
-
-          <div className="mt-3 divide-y divide-line/60">
-            {diagnostics.worstConverting.length === 0 ? (
-              <p className="py-4 text-xs text-muted">Стран с большой утечкой не найдено.</p>
-            ) : (
-              diagnostics.worstConverting.map((c) => {
-                const isSelected = activeCountry === c.country;
-                return (
-                  <div key={c.country} className="flex items-center justify-between py-2.5 text-xs">
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <span className="font-extrabold text-ink">{c.name}</span>
-                        <span className="rounded bg-surface-3 px-1.5 py-0.5 font-mono text-[10px] text-muted">
-                          {c.country}
-                        </span>
-                      </div>
-                      <div className="mt-0.5 text-muted text-[11px]">
-                        посетителей: {c.visitors.toLocaleString()} · лидов: {c.emailLeads} · покупателей: {c.boughtTrial}
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-3">
-                      <div className="text-right">
-                        <span className={`font-black text-sm ${c.boughtTrial === 0 ? "text-rose-600 font-bold" : "text-ink"}`}>
-                          {continuedLabel(c.conversionRate)}
-                        </span>
-                      </div>
-                      <a
-                        href={link(isSelected ? "all" : c.country)}
-                        className={`rounded-lg px-2.5 py-1 text-[11px] font-bold transition ${
-                          isSelected
-                            ? "bg-brand text-white shadow-xs"
-                            : "bg-surface-2 text-muted hover:text-ink hover:bg-surface-3"
-                        }`}
-                      >
-                        {isSelected ? "Фильтр ✓" : "Фильтр"}
-                      </a>
-                    </div>
-                  </div>
-                );
-              })
-            )}
-          </div>
-        </div>
-      </div>
-
       {/* Comprehensive Country Performance Table */}
-      <details className="group card overflow-hidden">
+      <details open className="group card overflow-hidden">
         <summary className="flex cursor-pointer list-none items-center justify-between gap-2 border-b border-line bg-surface-2/30 px-5 py-3 select-none [&::-webkit-details-marker]:hidden">
           <div className="flex items-center gap-2.5">
             <div className="flex h-6 w-6 items-center justify-center rounded-lg bg-surface-2 text-muted transition-transform group-open:rotate-90">
@@ -970,7 +853,7 @@ function GeoDiagnosticsSection({
             </div>
             <div>
               <h3 className="text-sm font-bold uppercase tracking-wider text-muted">Разбивка по всем странам</h3>
-              <p className="mt-0.5 text-xs text-muted">Полная воронка конверсии по стране посетителя.</p>
+              <p className="mt-0.5 text-xs text-muted">Полная воронка конверсии по стране посетителя. Выручка = триалы + апселы + продления за период; продления и апселы могут относиться к покупкам вне колонки «Купили триал».</p>
             </div>
           </div>
           {activeCountry !== "all" && (
@@ -1022,6 +905,17 @@ function GeoDiagnosticsSection({
                     </td>
                     <td className="px-4 py-3 text-right tabular-nums font-semibold text-ink">
                       {usd(row.revenueUsdCents)}
+                      <div className="mt-1 space-y-0.5 text-[11px] font-normal text-muted">
+                        {row.trialPaidCount > 0 && (
+                          <div>Триал: {row.trialPaidCount} × · {usd(row.trialUsdCents)}</div>
+                        )}
+                        {row.upsellPaidCount > 0 && (
+                          <div>Апсел: {row.upsellPaidCount} × · {usd(row.upsellUsdCents)}</div>
+                        )}
+                        {row.renewalPaidCount > 0 && (
+                          <div>Продления: {row.renewalPaidCount} × · {usd(row.renewalUsdCents)}</div>
+                        )}
+                      </div>
                     </td>
                     <td className="px-4 py-3 text-right">
                       <a
