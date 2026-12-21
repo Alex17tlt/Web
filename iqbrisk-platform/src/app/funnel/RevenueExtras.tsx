@@ -1,5 +1,5 @@
 import "server-only";
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 import { formatMoney } from "@/lib/format";
 import { loadAdProfit } from "@/lib/ad-profit";
 import type { BalanceBucket } from "@/lib/revenue-metrics";
@@ -43,14 +43,58 @@ function balanceSub(bucket: BalanceBucket, caption: string) {
   return `${caption} ${bucket.byCurrency.map((row) => nativeMoney(row.amount, row.currency)).join(" · ")}.`;
 }
 
-export async function ProfitCard(input: {
+type ProfitInput = {
   revenueUsdCents: number;
   country: string;
   flow: string;
   fromKey: string;
   toKey: string;
   isAllTime: boolean;
-}) {
+};
+
+async function ProfitHalf(input: ProfitInput) {
+  const profit = await loadAdProfit(input);
+  const sub =
+    profit.reason ??
+    `Выручка минус ${usd(profit.spendUsdCents ?? 0)} расхода Meta. Комиссии Stripe не вычтены.`;
+  return (
+    <div className="md:border-l md:border-line md:pl-6">
+      <div className="text-xs font-bold uppercase tracking-wider text-muted">Прибыль</div>
+      <div className="mt-2 text-4xl font-black tracking-tight text-ink">{profit.usdCents == null ? "—" : usd(profit.usdCents)}</div>
+      <p className="mt-2 text-sm text-muted">{sub}</p>
+    </div>
+  );
+}
+
+function ProfitHalfFallback() {
+  return (
+    <div className="md:border-l md:border-line md:pl-6">
+      <div className="text-xs font-bold uppercase tracking-wider text-muted">Прибыль</div>
+      <div className="mt-2 text-4xl font-black tracking-tight text-ink">…</div>
+      <p className="mt-2 text-sm text-muted">Загрузка расхода Meta…</p>
+    </div>
+  );
+}
+
+/** Top revenue tile: revenue and profit are logically connected, so they share one card. */
+export function RevenueProfitCard({ revenueUsdCents, ...input }: ProfitInput) {
+  return (
+    <section className="card p-6" aria-label="Выручка и прибыль">
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+        <div>
+          <div className="text-xs font-bold uppercase tracking-wider text-muted">Вся выручка</div>
+          <div className="mt-2 text-4xl font-black tracking-tight text-brand">{usd(revenueUsdCents)}</div>
+          <p className="mt-2 text-sm text-muted">Подтверждённые списания за выбранный период.</p>
+        </div>
+        <Suspense fallback={<ProfitHalfFallback />}>
+          <ProfitHalf {...input} revenueUsdCents={revenueUsdCents} />
+        </Suspense>
+      </div>
+    </section>
+  );
+}
+
+export async function ProfitCard(input: ProfitInput) {
   const profit = await loadAdProfit(input);
   const sub =
     profit.reason ??

@@ -38,7 +38,7 @@ import { MetaAdsSection } from "./MetaAdsSection";
 import { MembersDeadSection, MembersLevelsSection, MembersOverviewSection } from "./MembersSection";
 import { membersDeadReport, membersDynamics, membersLevelsReport, membersOverview } from "@/lib/members-report";
 import { CountryTable } from "./CountryTable";
-import { MetricCard, ProfitCard, ProfitFallback, StripeBalanceFallback, StripeBalanceSection } from "./RevenueExtras";
+import { MetricCard, RevenueProfitCard, StripeBalanceFallback, StripeBalanceSection } from "./RevenueExtras";
 import { DynamicsCards, type DynamicsCard } from "./dynamics/DynamicsCards";
 import { sliceView } from "./dynamics/metrics";
 import { analyticsKey, cachedAnalytics } from "@/lib/analytics-cache";
@@ -783,26 +783,29 @@ function forecastSub(cohort: TrialRenewalCohort, forecast: RenewalForecast) {
   return count;
 }
 
-function RevenueSection({ report, ctx, children }: { report: RevenueReport; ctx: DynamicsCtx; children?: ReactNode }) {
+function RevenueSection({ report, ctx, rangeLabel, children }: { report: RevenueReport; ctx: DynamicsCtx; rangeLabel: string; children?: ReactNode }) {
   const rates = `Курс: ${report.usdPerEur} USD за EUR и ${report.usdPerJpy} USD за JPY.`;
   const skipped = report.skippedCurrencies.length
     ? ` Списания в ${report.skippedCurrencies.join(", ")} не вошли в итоги USD.`
     : "";
   const note = `${rates} Включены списания триалов, апселов и продлений. Возвращённые апселы и продления исключены.${skipped}`;
 
-  const cards: DynamicsCard[] = ([
+  const cards: DynamicsCard[] = [
     {
       id: "arppu",
       label: "ARPPU",
       value: report.arppuUsdCents == null ? "—" : usd(report.arppuUsdCents),
       sub: report.arppuUsdCents == null ? "Нет оплаченных списаний в известной валюте." : "Средняя выручка на платящего пользователя, в долларах США.",
-      valueClass: "text-4xl text-brand",
-      subClass: "mt-2 text-sm text-muted",
-      featured: true,
+      valueClass: "text-2xl text-ink",
     },
-    { id: "revenue", label: "Вся выручка", value: usd(report.revenueUsdCents) },
-    { id: "payingUsers", label: "Кол-во платящих юзеров", value: report.payingUsers.toLocaleString() },
-  ] satisfies (Omit<DynamicsCard, "valueClass"> & { valueClass?: string })[]).map((c) => ({ valueClass: "text-2xl text-ink", ...c }));
+    {
+      id: "payingUsers",
+      label: "Кол-во платящих юзеров",
+      value: report.payingUsers.toLocaleString(),
+      sub: `Уникальные плательщики за выбранный период (${rangeLabel}), а не текущие активные юзеры.`,
+      valueClass: "text-2xl text-ink",
+    },
+  ];
 
   const productCards: DynamicsCard[] = [
     { id: "trialCount", kind: "count", label: "Куплено триалов", value: report.trialCount.toLocaleString(), sub: chargedPriceLabel(report.trialPrices), valueClass: "text-2xl text-ink" },
@@ -815,7 +818,7 @@ function RevenueSection({ report, ctx, children }: { report: RevenueReport; ctx:
 
   return (
     <div className="space-y-4">
-      <DynamicsCards cards={cards} ctx={ctx} gridClass="grid grid-cols-2 gap-4" />
+      <DynamicsCards cards={cards} ctx={ctx} gridClass="grid grid-cols-1 gap-4 sm:grid-cols-2" />
       {children}
       <section aria-labelledby="trials-upsells-heading" className="card space-y-4 p-4 sm:p-5">
         <div>
@@ -1284,8 +1287,12 @@ export default async function FunnelPage({
     };
       return (
         <>
-        <RevenueSection report={revenue} ctx={dynamicsCtx}>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <RevenueProfitCard {...profitInput} />
+        <Suspense fallback={<SectionFallback />}>
+          <AsyncBody load={loadGeo} />
+        </Suspense>
+        <RevenueSection report={revenue} ctx={dynamicsCtx} rangeLabel={displayLabel}>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <MetricCard
               label="Конверсия из триала к первому реньювалу"
               value={continuedLabel(cohort.rate)}
@@ -1300,18 +1307,12 @@ export default async function FunnelPage({
               value={forecast.usdCents == null ? "—" : usd(forecast.usdCents)}
               sub={forecastSub(cohort, forecast)}
             />
-            <Suspense fallback={<ProfitFallback />}>
-              <ProfitCard {...profitInput} />
-            </Suspense>
           </div>
         </RevenueSection>
         <Suspense fallback={<StripeBalanceFallback />}>
           <StripeBalanceSection />
         </Suspense>
         <MetaAdsSection activeFlow={activeFlow} selectedCountry={selectedCountry} dateBounds={dateBounds} />
-        <Suspense fallback={<SectionFallback />}>
-          <AsyncBody load={loadGeo} />
-        </Suspense>
         </>
       );
     };
