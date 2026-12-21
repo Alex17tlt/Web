@@ -665,8 +665,10 @@ export function funnelComparisonReport(since: Date | null, until: Date | null = 
       clickedPayment,
       boughtTrial,
       boughtUpsell,
+      renewedSubscriptions: renewedSubs.get(code)?.size ?? 0,
       completionRate: shareOf(completedQuiz, visitors),
       conversionRate: shareOf(boughtTrial, visitors),
+      upsellRate: shareOf(boughtUpsell, boughtTrial),
     };
   });
 }
@@ -1741,8 +1743,12 @@ export type CountryMetricRow = {
   clickedPayment: number;
   boughtTrial: number;
   boughtUpsell: number;
+  /** Distinct subscriptions with a paid, non-refunded renewal in the period (trial -> paid subscription). */
+  renewedSubscriptions: number;
   completionRate: number | null;
   conversionRate: number | null;
+  /** Upsell buyers / trial buyers. */
+  upsellRate: number | null;
   /** Total of trial + upsell + renewal revenue. */
   revenueUsdCents: number;
   trialUsdCents: number;
@@ -1927,6 +1933,7 @@ export function countryDiagnosticsReport(
   const renewalRevRows = db
     .select({
       country: subscriptionRenewals.country,
+      subscriptionId: subscriptionRenewals.subscriptionId,
       amountCents: subscriptionRenewals.amountCents,
       currency: subscriptionRenewals.currency,
     })
@@ -1934,10 +1941,14 @@ export function countryDiagnosticsReport(
     .where(and(...renewalRevBounds))
     .all();
 
+  const renewedSubs = new Map<string, Set<string>>();
   for (const r of renewalRevRows) {
     if (!r.country) continue;
     const b = bucketFor(r.country);
     b.renewalPaidCount += 1;
+    let subs = renewedSubs.get(r.country);
+    if (!subs) renewedSubs.set(r.country, (subs = new Set()));
+    subs.add(r.subscriptionId);
     const usdCents = toUsdCents(r.amountCents, r.currency);
     if (usdCents != null) b.renewalUsdCents += usdCents;
   }

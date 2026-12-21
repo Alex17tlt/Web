@@ -876,8 +876,8 @@ function GeoDiagnosticsSection({
   return (
     <div className="space-y-4">
       {/* Comprehensive Country Performance Table */}
-      <details open className="group card overflow-hidden">
-        <summary className="flex cursor-pointer list-none items-center justify-between gap-2 border-b border-line bg-surface-2/30 px-5 py-3 select-none [&::-webkit-details-marker]:hidden">
+      <details open className="group card">
+        <summary className="sticky top-0 z-20 flex cursor-pointer list-none items-center justify-between gap-2 rounded-t-[28px] border-b border-line bg-surface-2/95 px-5 py-3 backdrop-blur-md select-none [&::-webkit-details-marker]:hidden">
           <div className="flex items-center gap-2.5">
             <div className="flex h-6 w-6 items-center justify-center rounded-lg bg-surface-2 text-muted transition-transform group-open:rotate-90">
               <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -886,7 +886,7 @@ function GeoDiagnosticsSection({
             </div>
             <div>
               <h3 className="text-sm font-bold uppercase tracking-wider text-muted">Разбивка по всем странам</h3>
-              <p className="mt-0.5 text-xs text-muted">Полная воронка конверсии по стране посетителя. Нажмите «Детали» в колонке «Выручка», чтобы увидеть, из чего она складывается.</p>
+              <p className="mt-0.5 text-xs text-muted">Воронка, апселы, продления и выручка по стране посетителя. Сортируйте по любой колонке, скачивайте CSV. «Детали» в колонке «Выручка» показывает её состав.</p>
             </div>
           </div>
           {activeCountry !== "all" && (
@@ -895,13 +895,15 @@ function GeoDiagnosticsSection({
             </a>
           )}
         </summary>
-        <CountryTable
-          rows={diagnostics.allCountries}
-          activeCountry={activeCountry}
-          filterHrefs={Object.fromEntries(
-            diagnostics.allCountries.map((r) => [r.country, link(r.country === activeCountry ? "all" : r.country)]),
-          )}
-        />
+        <div className="overflow-hidden rounded-b-[28px]">
+          <CountryTable
+            rows={diagnostics.allCountries}
+            activeCountry={activeCountry}
+            filterHrefs={Object.fromEntries(
+              diagnostics.allCountries.map((r) => [r.country, link(r.country === activeCountry ? "all" : r.country)]),
+            )}
+          />
+        </div>
       </details>
     </div>
   );
@@ -1221,7 +1223,7 @@ export default async function FunnelPage({
       );
     };
     return (
-      <main className="mx-auto max-w-6xl px-3 sm:px-6 md:px-8 py-6 sm:py-8 space-y-6 sm:space-y-8 overflow-x-hidden">
+      <main className="mx-auto max-w-6xl px-3 sm:px-6 md:px-8 py-6 sm:py-8 space-y-6 sm:space-y-8 overflow-x-clip">
         {header}
         <Suspense fallback={<TabBodyFallback />}>
           <AsyncBody load={loadMembersBody} />
@@ -1317,7 +1319,7 @@ export default async function FunnelPage({
       );
     };
     return (
-      <main className="mx-auto max-w-6xl px-3 sm:px-6 md:px-8 py-6 sm:py-8 space-y-6 sm:space-y-8 overflow-x-hidden">
+      <main className="mx-auto max-w-6xl px-3 sm:px-6 md:px-8 py-6 sm:py-8 space-y-6 sm:space-y-8 overflow-x-clip">
         {header}
         <Suspense fallback={<TabBodyFallback />}>
           <AsyncBody load={loadRevenueBody} />
@@ -1614,7 +1616,7 @@ export default async function FunnelPage({
     );
   };
   return (
-    <main className="mx-auto max-w-6xl px-3 sm:px-6 md:px-8 py-6 sm:py-8 space-y-6 sm:space-y-8 overflow-x-hidden">
+    <main className="mx-auto max-w-6xl px-3 sm:px-6 md:px-8 py-6 sm:py-8 space-y-6 sm:space-y-8 overflow-x-clip">
       {header}
       <Suspense fallback={<TabBodyFallback />}>
         <AsyncBody load={loadFunnelBody} />
