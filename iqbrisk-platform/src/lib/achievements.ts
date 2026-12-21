@@ -77,7 +77,7 @@ export const BADGES: readonly BadgeDef[] = [
   // Learning
   b("lesson_first", "learning", "📘", 20, 1, (m) => m.lessonsDone),
   b("course_first", "learning", "🎓", 100, 1, (m) => m.coursesFinished),
-  b("course_all", "learning", "📚", 300, 4, (m) => m.coursesFinished),
+  b("course_all", "learning", "📚", 300, 5, (m) => m.coursesFinished),
   b("test_first", "learning", "📝", 20, 1, (m) => m.testsTried),
   b("tests_all", "learning", "🗂️", 150, 10, (m) => m.testsTried),
   // Milestones

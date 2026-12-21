@@ -300,8 +300,15 @@ function shouldSkipJustice(p, val) {
   return false;
 }
 
+function shouldSkipEastern(p, val) {
+  if (shouldSkipJustice(p, val)) return true;
+  if (/\.zart$/.test(p)) return true;
+  return false;
+}
+
 const STYLE_NOTE = "Note: These are member tests about decisions and planning. Translate every sentence, including option descriptions. Keep placeholders such as {n}, {t}, {g}, {u} and {p}. Keep dollar amounts and the $ symbol.";
 const JUSTICE_NOTE = "Note: Keep answer positions and step types. Do not translate illustration ids (jart), exercise kinds, pair labels, risk codes (low, med, high), or item keys. Keep personal names. Keep placeholder tokens such as {n} and {m}, and keep dollar amounts.";
+const EASTERN_NOTE = "Note: Keep answer positions, step types, illustration ids (zart), exercise kinds, and save keys. Keep Japanese/Chinese terms such as zazen, mushin, wu wei, kaizen, gaman, wabi-sabi, kintsugi, shoshin, ensō. Keep placeholders such as {n}, {m}, {g}, {p}.";
 
 function collectStrings(obj, skipFn, prefix = "", list = []) {
   if (typeof obj === "string") {
@@ -664,6 +671,10 @@ const TARGETS = [
   {
     id: "justice", type: "course", skip: shouldSkipJustice, note: JUSTICE_NOTE,
     en: `${JUSTICE_DIR}/justice-en.js`, out: `${JUSTICE_DIR}/justice-{lang}.js`,
+  },
+  {
+    id: "eastern-mind", type: "course", skip: shouldSkipEastern, note: EASTERN_NOTE,
+    en: "content/courses/eastern-mind/zen-en.js", out: "content/courses/eastern-mind/zen-{lang}.js",
   },
 ];
 

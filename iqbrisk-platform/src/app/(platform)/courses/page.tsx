@@ -31,6 +31,12 @@ const ICONS: Record<(typeof COURSES)[number]["slug"], React.ReactNode> = {
       <path d="M18 7l-3 6a3 3 0 0 0 6 0z" />
     </>
   ),
+  "eastern-mind": (
+    <>
+      <circle cx="12" cy="12" r="8" />
+      <path d="M12 4c2.5 2.2 4 5 4 8s-1.5 5.8-4 8c-2.5-2.2-4-5-4-8s1.5-5.8 4-8z" />
+    </>
+  ),
 };
 
 export default async function CoursesPage() {

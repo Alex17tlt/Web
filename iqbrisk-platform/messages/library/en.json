@@ -138,6 +138,10 @@
     "hiddenJustice": {
       "name": "The Hidden Psychology of Justice",
       "description": "Ten lessons on what quietly steers judges and juries: hunger, numbers, moods, faces and stories. Then see your own map."
+    },
+    "easternMind": {
+      "name": "The Eastern Mind: Zen, Focus and Discipline",
+      "description": "Ten lessons on Zen, Taoism, Buddhism and Japanese practice, and what modern research says about them. Then see your map of the Eastern mind."
     }
   },
   "tests": {
@@ -401,7 +405,7 @@
       },
       "course_all": {
         "name": "Scholar",
-        "description": "Finish all 4 courses."
+        "description": "Finish all 5 courses."
       },
       "test_first": {
         "name": "Tested",
