@@ -59,11 +59,18 @@ export function RevenueBreakdownTip({ label, children }: { label: string; childr
         aria-expanded={open}
         aria-label={label}
         onClick={() => setOpen((value) => !value)}
-        className={`inline-flex h-5 w-5 items-center justify-center rounded-full text-[11px] font-bold italic leading-none transition-colors ${
-          open ? "bg-brand text-white" : "bg-surface-3 text-muted hover:bg-brand/15 hover:text-brand"
+        className={`inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-full border px-2.5 text-xs font-semibold leading-none transition-colors ${
+          open
+            ? "border-brand bg-brand text-white"
+            : "border-brand/30 bg-brand/10 text-brand hover:border-brand/60 hover:bg-brand/20"
         }`}
       >
-        i
+        <svg aria-hidden className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="12" cy="12" r="9.5" />
+          <path d="M12 11v6" />
+          <circle cx="12" cy="7.5" r="0.6" fill="currentColor" />
+        </svg>
+        Детали
       </button>
       {open &&
         createPortal(

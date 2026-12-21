@@ -1918,9 +1918,10 @@ export function countryDiagnosticsReport(
     const emailLeads = sMap.get("email") ?? 0;
     const openedPayment = sMap.get("checkout") ?? 0;
     const clickedPayment = clickMap.get(code) ?? 0;
-    const boughtTrial = sMap.get("trial") ?? 0;
-    const boughtUpsell = sMap.get("upsell") ?? 0;
     const rev = revMap.get(code);
+    // Count paid checkouts (not "trial" funnel sessions) so the number matches the revenue it adds up to.
+    const boughtTrial = rev?.trialPaidCount ?? 0;
+    const boughtUpsell = rev?.upsellPaidCount ?? 0;
     const trialUsdCents = rev?.trialUsdCents ?? 0;
     const upsellUsdCents = rev?.upsellUsdCents ?? 0;
     const renewalUsdCents = rev?.renewalUsdCents ?? 0;

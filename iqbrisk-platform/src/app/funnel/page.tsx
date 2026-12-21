@@ -37,7 +37,7 @@ import { CountryPicker } from "./CountryPicker";
 import { MetaAdsSection } from "./MetaAdsSection";
 import { MembersSection } from "./MembersSection";
 import { membersDynamics, membersReport } from "@/lib/members-report";
-import { RevenueBreakdownTip } from "./RevenueBreakdownTip";
+import { CountryTable } from "./CountryTable";
 import { MetricCard, ProfitCard, ProfitFallback, StripeBalanceFallback, StripeBalanceSection } from "./RevenueExtras";
 import { DynamicsCards, type DynamicsCard } from "./dynamics/DynamicsCards";
 import { sliceView } from "./dynamics/metrics";
@@ -854,7 +854,7 @@ function GeoDiagnosticsSection({
             </div>
             <div>
               <h3 className="text-sm font-bold uppercase tracking-wider text-muted">Разбивка по всем странам</h3>
-              <p className="mt-0.5 text-xs text-muted">Полная воронка конверсии по стране посетителя. Нажмите «i» в колонке «Выручка», чтобы увидеть, из чего она складывается.</p>
+              <p className="mt-0.5 text-xs text-muted">Полная воронка конверсии по стране посетителя. Нажмите «Детали» в колонке «Выручка», чтобы увидеть, из чего она складывается.</p>
             </div>
           </div>
           {activeCountry !== "all" && (
@@ -863,96 +863,13 @@ function GeoDiagnosticsSection({
             </a>
           )}
         </summary>
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-sm">
-            <thead className="border-b border-line bg-surface-2/20 text-xs font-semibold uppercase tracking-wider text-muted">
-              <tr>
-                <th className="px-4 py-3">Страна</th>
-                <th className="px-4 py-3 text-right">Посетители</th>
-                <th className="px-4 py-3 text-right">Прошли квиз</th>
-                <th className="px-4 py-3 text-right">Указали почту</th>
-                <th className="px-4 py-3 text-right">Увидели оплату</th>
-                <th className="px-4 py-3 text-right">Купили триал</th>
-                <th className="px-4 py-3 text-right">Конверсия в триал</th>
-                <th className="px-4 py-3 text-right">Выручка</th>
-                <th className="px-4 py-3 text-right">Действие</th>
-              </tr>
-            </thead>
-            <tbody>
-              {diagnostics.allCountries.map((row) => {
-                const isActive = row.country === activeCountry;
-                return (
-                  <tr
-                    key={row.country}
-                    className={`border-t border-line transition-colors ${
-                      isActive ? "bg-brand/5 font-semibold" : "hover:bg-surface-2/40"
-                    }`}
-                  >
-                    <td className="px-4 py-3">
-                      <div className="flex items-center gap-2">
-                        <span className="font-bold text-ink">{row.name}</span>
-                        <span className="rounded bg-surface-3 px-1.5 py-0.5 font-mono text-xs text-muted">
-                          {row.country}
-                        </span>
-                      </div>
-                    </td>
-                    <td className="px-4 py-3 text-right tabular-nums">{row.visitors.toLocaleString()}</td>
-                    <td className="px-4 py-3 text-right tabular-nums text-muted">{continuedLabel(row.completionRate)}</td>
-                    <td className="px-4 py-3 text-right tabular-nums">{row.emailLeads.toLocaleString()}</td>
-                    <td className="px-4 py-3 text-right tabular-nums">{row.openedPayment.toLocaleString()}</td>
-                    <td className="px-4 py-3 text-right tabular-nums font-extrabold text-ink">{row.boughtTrial.toLocaleString()}</td>
-                    <td className="px-4 py-3 text-right tabular-nums font-extrabold text-brand">
-                      {continuedLabel(row.conversionRate)}
-                    </td>
-                    <td className="px-4 py-3 text-right tabular-nums font-semibold text-ink">
-                      {usd(row.revenueUsdCents)}
-                      {row.revenueUsdCents > 0 || row.trialPaidCount + row.upsellPaidCount + row.renewalPaidCount > 0 ? (
-                        <div className="mt-1 flex justify-end">
-                          <RevenueBreakdownTip label={`Из чего складывается выручка: ${row.name}`}>
-                            <div className="mb-2 text-sm font-extrabold text-ink">
-                              {row.name}: {usd(row.revenueUsdCents)}
-                            </div>
-                            <dl className="space-y-1.5">
-                              {(
-                                [
-                                  ["Триал", row.trialPaidCount, row.trialUsdCents],
-                                  ["Апсел", row.upsellPaidCount, row.upsellUsdCents],
-                                  ["Продления", row.renewalPaidCount, row.renewalUsdCents],
-                                ] as const
-                              ).map(([title, n, cents]) => (
-                                <div key={title} className="flex items-baseline justify-between gap-3">
-                                  <dt className="text-muted">
-                                    {title} <span className="tabular-nums">× {n}</span>
-                                  </dt>
-                                  <dd className="font-bold tabular-nums text-ink">{usd(cents)}</dd>
-                                </div>
-                              ))}
-                            </dl>
-                            <p className="mt-3 border-t border-line pt-2 text-muted">
-                              Выручка = триалы + апселы + продления за период. Продления и апселы могут относиться к покупкам вне колонки «Купили триал».
-                            </p>
-                          </RevenueBreakdownTip>
-                        </div>
-                      ) : null}
-                    </td>
-                    <td className="px-4 py-3 text-right">
-                      <a
-                        href={link(isActive ? "all" : row.country)}
-                        className={`rounded-lg px-2.5 py-1 text-xs font-bold transition ${
-                          isActive
-                            ? "bg-brand text-white shadow-xs"
-                            : "bg-surface-2 text-muted hover:text-ink hover:bg-surface-3"
-                        }`}
-                      >
-                        {isActive ? "Фильтр ✓" : "Фильтр"}
-                      </a>
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
+        <CountryTable
+          rows={diagnostics.allCountries}
+          activeCountry={activeCountry}
+          filterHrefs={Object.fromEntries(
+            diagnostics.allCountries.map((r) => [r.country, link(r.country === activeCountry ? "all" : r.country)]),
+          )}
+        />
       </details>
     </div>
   );
