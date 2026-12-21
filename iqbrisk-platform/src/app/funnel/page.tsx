@@ -1381,15 +1381,15 @@ export default async function FunnelPage({
           <StripeBalanceSection />
         </Suspense>
         <MetaAdsSection activeFlow={activeFlow} selectedCountry={selectedCountry} dateBounds={dateBounds} />
-        {/*<GeoDiagnosticsSection*/}
-        {/*  diagnostics={geoDiagnostics}*/}
-        {/*  activeCountry={activeCountry}*/}
-        {/*  activeFlow={activeFlow}*/}
-        {/*  section={section}*/}
-        {/*  range={range}*/}
-        {/*  from={sp.from}*/}
-        {/*  to={sp.to}*/}
-        {/*/>*/}
+        <GeoDiagnosticsSection
+          diagnostics={geoDiagnostics}
+          activeCountry={activeCountry}
+          activeFlow={activeFlow}
+          section={section}
+          range={range}
+          from={sp.from}
+          to={sp.to}
+        />
       </main>
     );
   }
@@ -1494,16 +1494,16 @@ export default async function FunnelPage({
         </div>
       </div>
 
-      {/*/!* Geo Performance Diagnostics *!/*/}
-      {/*<GeoDiagnosticsSection*/}
-      {/*  diagnostics={geoDiagnostics}*/}
-      {/*  activeCountry={activeCountry}*/}
-      {/*  activeFlow={activeFlow}*/}
-      {/*  section={section}*/}
-      {/*  range={range}*/}
-      {/*  from={sp.from}*/}
-      {/*  to={sp.to}*/}
-      {/*/>*/}
+      {/* Geo Performance Diagnostics */}
+      <GeoDiagnosticsSection
+        diagnostics={geoDiagnostics}
+        activeCountry={activeCountry}
+        activeFlow={activeFlow}
+        section={section}
+        range={range}
+        from={sp.from}
+        to={sp.to}
+      />
 
       {/* Drop-Off Funnel: Quiz Questions first, then Results / Lead Capture / Monetization */}
       <div className="space-y-4">
