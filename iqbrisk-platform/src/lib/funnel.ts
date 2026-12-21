@@ -1,3 +1,4 @@
+import { cache as requestCache } from "react";
 import { and, count, countDistinct, eq, gt, gte, inArray, isNotNull, isNull, lt, lte } from "drizzle-orm";
 import { db } from "@/db";
 import { checkouts, funnelEvents, reportPurchases, subscriptionRenewals, subscriptions, users } from "@/db/schema";
@@ -229,53 +230,93 @@ const PAYMENT_CLICK_STEPS = [
   "trial_card",
 ];
 
+type EventRow = { sessionId: string; step: string; flow: string; createdAt: Date };
+
+const filterFlow = (flowId?: string | null) => (flowId && flowId !== "all" ? flowId : "");
+const filterCountry = (country?: string | null) => (country && country !== "all" ? country : "");
+
+/** One filtered event-row scan per render/filter, shared by every session-based report. */
+const loadEventRows = requestCache(
+  (sinceMs: number | null, untilMs: number | null, flow: string, country: string): EventRow[] => {
+    const bounds = [
+      sinceMs !== null ? gte(funnelEvents.createdAt, new Date(sinceMs)) : null,
+      untilMs !== null ? lt(funnelEvents.createdAt, new Date(untilMs)) : null,
+      flow ? eq(funnelEvents.flow, flow) : null,
+      country ? eq(funnelEvents.country, country) : null,
+    ].filter((bound) => bound !== null);
+    const query = db
+      .select({
+        sessionId: funnelEvents.sessionId,
+        step: funnelEvents.step,
+        flow: funnelEvents.flow,
+        createdAt: funnelEvents.createdAt,
+      })
+      .from(funnelEvents);
+    return (bounds.length ? query.where(and(...bounds)) : query).all();
+  },
+);
+
+function getEventRows(since: Date | null, until: Date | null, flowId?: string | null, country?: string | null) {
+  return loadEventRows(since?.getTime() ?? null, until?.getTime() ?? null, filterFlow(flowId), filterCountry(country));
+}
+
+/** Grouped step totals, cached per render/filter so every report shares one aggregation. */
+const loadStepCounts = requestCache(
+  (sinceMs: number | null, untilMs: number | null, flow: string, country: string): Map<string, number> => {
+    const query = db.select({ step: funnelEvents.step, people: count() }).from(funnelEvents);
+    const bounds = [
+      sinceMs !== null ? gte(funnelEvents.createdAt, new Date(sinceMs)) : null,
+      untilMs !== null ? lt(funnelEvents.createdAt, new Date(untilMs)) : null,
+      flow ? eq(funnelEvents.flow, flow) : null,
+      country ? eq(funnelEvents.country, country) : null,
+    ].filter((bound) => bound !== null);
+    const counts = (bounds.length ? query.where(and(...bounds)) : query).groupBy(funnelEvents.step).all();
+    const map = new Map(counts.map((row) => [row.step, row.people]));
+
+    // Distinct visitors who clicked ANY payment method (Apple Pay, Google Pay, or Card)
+    const clickBounds = [inArray(funnelEvents.step, PAYMENT_CLICK_STEPS), ...bounds];
+    const clickRow = db
+      .select({ people: countDistinct(funnelEvents.sessionId) })
+      .from(funnelEvents)
+      .where(and(...clickBounds))
+      .all();
+    map.set("pay_click", clickRow[0]?.people ?? 0);
+
+    return map;
+  },
+);
+
 function stepCounts(since: Date | null, until: Date | null, flowId?: string | null, country?: string | null) {
-  const query = db.select({ step: funnelEvents.step, people: count() }).from(funnelEvents);
-  const bounds = [
-    since ? gte(funnelEvents.createdAt, since) : null,
-    until ? lt(funnelEvents.createdAt, until) : null,
-    flowId && flowId !== "all" ? eq(funnelEvents.flow, flowId) : null,
-    country && country !== "all" ? eq(funnelEvents.country, country) : null,
-  ].filter((bound) => bound !== null);
-  const counts = (bounds.length ? query.where(and(...bounds)) : query).groupBy(funnelEvents.step).all();
-  const map = new Map(counts.map((row) => [row.step, row.people]));
-
-  // Distinct visitors who clicked ANY payment method (Apple Pay, Google Pay, or Card)
-  const clickBounds = [
-    inArray(funnelEvents.step, PAYMENT_CLICK_STEPS),
-    ...bounds,
-  ];
-  const clickRow = db
-    .select({ people: countDistinct(funnelEvents.sessionId) })
-    .from(funnelEvents)
-    .where(and(...clickBounds))
-    .all();
-  map.set("pay_click", clickRow[0]?.people ?? 0);
-
-  return map;
+  return loadStepCounts(
+    since?.getTime() ?? null,
+    until?.getTime() ?? null,
+    filterFlow(flowId),
+    filterCountry(country),
+  );
 }
 
 function shareOf(people: number, baseline: number): number | null {
   return baseline === 0 ? null : (people / baseline) * 100;
 }
 
-/** Steps a session reached, keyed by session id. One row per (session, step) so this is a set. */
-function stepsBySession(since: Date | null, until: Date | null, flowId?: string | null, country?: string | null) {
-  const bounds = [
-    since ? gte(funnelEvents.createdAt, since) : null,
-    until ? lt(funnelEvents.createdAt, until) : null,
-    flowId && flowId !== "all" ? eq(funnelEvents.flow, flowId) : null,
-    country && country !== "all" ? eq(funnelEvents.country, country) : null,
-  ].filter((bound) => bound !== null);
-  const query = db.select({ sessionId: funnelEvents.sessionId, step: funnelEvents.step }).from(funnelEvents);
-  const rows = (bounds.length ? query.where(and(...bounds)) : query).all();
+/** Steps a session reached, keyed by session id. Built once per render/filter from the shared rows. */
+const loadStepsBySession = requestCache((sinceMs: number | null, untilMs: number | null, flow: string, country: string) => {
   const map = new Map<string, Set<string>>();
-  for (const row of rows) {
+  for (const row of loadEventRows(sinceMs, untilMs, flow, country)) {
     let steps = map.get(row.sessionId);
     if (!steps) map.set(row.sessionId, (steps = new Set()));
     steps.add(row.step);
   }
   return map;
+});
+
+function stepsBySession(since: Date | null, until: Date | null, flowId?: string | null, country?: string | null) {
+  return loadStepsBySession(
+    since?.getTime() ?? null,
+    until?.getTime() ?? null,
+    filterFlow(flowId),
+    filterCountry(country),
+  );
 }
 
 const PAY_SUBMIT_STEPS = ["pay_card_submit", "pay_wallet_submit"];
@@ -590,20 +631,29 @@ export type FlowComparisonRow = {
   conversionRate: number | null;
 };
 
-/** Summary metrics comparison across all active test variants. */
+/** Summary metrics comparison across all active test variants. One pass over the shared event rows. */
 export function funnelComparisonReport(since: Date | null, until: Date | null = null, country?: string | null): FlowComparisonRow[] {
   const flows = getQuizFlows();
+  const byFlow = new Map<string, { steps: Map<string, number>; clickers: Set<string> }>();
+  for (const row of getEventRows(since, until, null, country)) {
+    let counts = byFlow.get(row.flow);
+    if (!counts) byFlow.set(row.flow, (counts = { steps: new Map(), clickers: new Set() }));
+    counts.steps.set(row.step, (counts.steps.get(row.step) ?? 0) + 1);
+    if (PAYMENT_CLICK_STEPS.includes(row.step)) counts.clickers.add(row.sessionId);
+  }
+
   return Object.values(flows).map((flow) => {
-    const byStep = stepCounts(since, until, flow.id, country);
+    const counts = byFlow.get(flow.id);
+    const people = (step: string) => counts?.steps.get(step) ?? 0;
     const steps = getFlowSteps(flow.id);
     const firstStepId = steps.length ? steps[0].id : "";
-    const visitors = firstStepId ? (byStep.get(firstStepId) ?? 0) : 0;
-    const completedQuiz = byStep.get("analyzing") ?? 0;
-    const emailLeads = byStep.get("email") ?? 0;
-    const openedPayment = byStep.get("checkout") ?? 0;
-    const clickedPayment = byStep.get("pay_click") ?? 0;
-    const boughtTrial = byStep.get("trial") ?? 0;
-    const boughtUpsell = byStep.get("upsell") ?? 0;
+    const visitors = firstStepId ? people(firstStepId) : 0;
+    const completedQuiz = people("analyzing");
+    const emailLeads = people("email");
+    const openedPayment = people("checkout");
+    const clickedPayment = counts?.clickers.size ?? 0;
+    const boughtTrial = people("trial");
+    const boughtUpsell = people("upsell");
 
     return {
       flowId: flow.id,
@@ -1213,7 +1263,7 @@ const TELEMETRY_STEPS = [
   "pay_confirm_exception",
 ];
 
-function getTelemetryEpoch(): Date | null {
+const getTelemetryEpoch = requestCache((): Date | null => {
   try {
     const row = db
       .select({ sessionId: funnelEvents.sessionId, createdAt: funnelEvents.createdAt })
@@ -1232,7 +1282,7 @@ function getTelemetryEpoch(): Date | null {
   } catch {
     return null;
   }
-}
+});
 
 export function cardCheckoutReport(
   since: Date | null,
@@ -1590,28 +1640,22 @@ export function payFailuresReport(
   country?: string | null,
   maxRows = 50,
 ): PayFailuresReport {
-  const bounds = [
-    since ? gte(funnelEvents.createdAt, since) : null,
-    until ? lt(funnelEvents.createdAt, until) : null,
-    flowId && flowId !== "all" ? eq(funnelEvents.flow, flowId) : null,
-    country && country !== "all" ? eq(funnelEvents.country, country) : null,
-  ].filter((bound) => bound !== null);
-  const query = db
-    .select({ sessionId: funnelEvents.sessionId, step: funnelEvents.step, createdAt: funnelEvents.createdAt })
-    .from(funnelEvents);
-  const rows = (bounds.length ? query.where(and(...bounds)) : query).all();
-
   // Session → time-ordered steps (createdAt kept: the table answers "when did what happen")
   const bySession = new Map<string, { step: string; at: Date }[]>();
-  for (const row of rows) {
+  for (const row of getEventRows(since, until, flowId, country)) {
     let trail = bySession.get(row.sessionId);
     if (!trail) bySession.set(row.sessionId, (trail = []));
     trail.push({ step: row.step, at: row.createdAt });
   }
 
-  const sessionIds = [...bySession.keys()];
+  // Only failed pay submitters need their checkout looked up.
+  const failureSessions: string[] = [];
+  for (const [sessionId, trail] of bySession) {
+    const steps = new Set(trail.map((t) => t.step));
+    if (PAY_SUBMIT_STEPS.some((step) => steps.has(step)) && !paidTrial(steps)) failureSessions.push(sessionId);
+  }
   const checkoutsBySession = new Map<string, { status: string; providerRef: string | null }>();
-  if (sessionIds.length > 0) {
+  for (let i = 0; i < failureSessions.length; i += ID_CHUNK) {
     const chkRows = db
       .select({
         funnelSessionId: checkouts.funnelSessionId,
@@ -1620,7 +1664,7 @@ export function payFailuresReport(
         createdAt: checkouts.createdAt,
       })
       .from(checkouts)
-      .where(inArray(checkouts.funnelSessionId, sessionIds))
+      .where(inArray(checkouts.funnelSessionId, failureSessions.slice(i, i + ID_CHUNK)))
       .all();
     for (const c of chkRows) {
       if (!c.funnelSessionId) continue;

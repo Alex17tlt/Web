@@ -82,7 +82,20 @@ async function MetaFunnelReport({ funnel, range, defaultRange }: {
   range: MetaDateRange;
   defaultRange: boolean;
 }) {
-  const report = await loadMetaReport(readMetaScopes(process.env)[funnel], range);
+  const scope = readMetaScopes(process.env)[funnel];
+  // Fetch the selected range, widened trend range, and last-7 preview together;
+  // the shared loader dedupes identical requests.
+  const primaryMeta = loadMetaReport(scope, range);
+  const dynRange = widenMetaRange(range);
+  const widened = dynRange.from !== range.from;
+  const last7 = resolveDateBounds({ range: "7" });
+  const previewRange = { from: last7.fromKey, to: last7.toKey };
+  const previewNeeded = !(dynRange.from <= previewRange.from && dynRange.to >= previewRange.to);
+  const [report, widenedReport, prefetchedPreview] = await Promise.all([
+    primaryMeta,
+    widened ? loadMetaReport(scope, dynRange) : Promise.resolve(null),
+    previewNeeded ? loadMetaDynamics(funnel, previewRange) : Promise.resolve(undefined),
+  ]);
   const meta = report.status === "ready" ? report : null;
   const weeks = meta?.weeks ?? metaWeekRanges(range);
   let payments: ReturnType<typeof readMetaCommerce> | null;
@@ -114,9 +127,7 @@ async function MetaFunnelReport({ funnel, range, defaultRange }: {
   ];
 
   // Daily numbers. A short range is stretched back to 7 days so there is a trend to read.
-  const dynRange = widenMetaRange(range);
-  const widened = dynRange.from !== range.from;
-  const dynReport = widened ? await loadMetaReport(readMetaScopes(process.env)[funnel], dynRange) : report;
+  const dynReport = widenedReport ?? report;
   const dynMeta = dynReport.status === "ready" ? dynReport : null;
   let dynPayments: ReadonlyMap<string, PaymentTotals> | null = null;
   try {
@@ -135,8 +146,10 @@ async function MetaFunnelReport({ funnel, range, defaultRange }: {
     widened ? `Показаны 7 дней до ${dynRange.to}, чтобы был виден тренд. Карточки выше по-прежнему показывают выбранные даты.` : null,
   );
   const view = built && !dynMeta && meta ? { ...built, timeZone: meta.timeZone } : built;
-  const last7 = resolveDateBounds({ range: "7" });
-  const preview = (view ? sliceView(view, last7.fromKey, last7.toKey) : null) ?? await loadMetaDynamics(funnel, { from: last7.fromKey, to: last7.toKey });
+  const preview =
+    (view ? sliceView(view, last7.fromKey, last7.toKey) : null) ??
+    prefetchedPreview ??
+    (await loadMetaDynamics(funnel, previewRange));
   const hasActivity = (meta?.spend ?? 0) > 0 || (total?.paidTrials ?? 0) > 0 || (total?.paidReports ?? 0) > 0;
   const missingReportFx = total?.reportUsdCents === null || (meta != null && meta.spend > 0 && toUsdCents(0, meta.currency) === null);
 

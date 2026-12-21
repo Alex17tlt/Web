@@ -41,6 +41,27 @@ import { CountryTable } from "./CountryTable";
 import { MetricCard, ProfitCard, ProfitFallback, StripeBalanceFallback, StripeBalanceSection } from "./RevenueExtras";
 import { DynamicsCards, type DynamicsCard } from "./dynamics/DynamicsCards";
 import { sliceView } from "./dynamics/metrics";
+import { analyticsKey, cachedAnalytics } from "@/lib/analytics-cache";
+
+type CachePart = string | number | null | undefined | Date;
+
+/** Cache a heavy analytics report for the short TTL, keyed by its filter inputs. */
+function cachedReport<T>(name: string, compute: () => T, ...parts: CachePart[]): T {
+  return cachedAnalytics(analyticsKey(name, ...parts), compute);
+}
+
+function TabBodyFallback() {
+  return (
+    <div className="card p-6 text-sm text-muted" role="status">
+      Загрузка аналитики…
+    </div>
+  );
+}
+
+/** Lets a tab body suspend without declaring a component inside the page render. */
+async function AsyncBody({ load }: { load: () => Promise<ReactNode> }) {
+  return <>{await load()}</>;
+}
 
 type DynamicsCtx = { from: string; to: string; flow: string; country: string; previewFrom: string; previewTo: string };
 
@@ -1117,7 +1138,7 @@ export default async function FunnelPage({
   const availableFlows = Object.values(flows);
   const activeFlow = sp.flow && (sp.flow === "all" || flows[sp.flow]) ? sp.flow : "all";
 
-  const availableCountries = getAvailableCountries();
+  const availableCountries = cachedReport("availableCountries", getAvailableCountries);
   const requestedCountry = sp.country?.toUpperCase();
   const activeCountry = requestedCountry && availableCountries.some((c) => c.code.toUpperCase() === requestedCountry)
     ? requestedCountry
@@ -1128,7 +1149,6 @@ export default async function FunnelPage({
   const { since, until, range, fromKey, toKey, todayKey, yesterdayKey, displayLabel, isCustom } = dateBounds;
   const section = sp.section === "revenue" ? "revenue" : sp.section === "members" ? "members" : "funnel";
   const selectedFlowId = activeFlow === "all" ? null : activeFlow;
-  const geoDiagnostics = countryDiagnosticsReport(since, until, selectedFlowId);
   const last7 = resolveDateBounds({ range: "7" });
   const dynamicsCtx: DynamicsCtx = {
     from: fromKey,
@@ -1160,20 +1180,58 @@ export default async function FunnelPage({
   );
 
   if (section === "members") {
-    const memberSeries = membersDynamics(fromKey, toKey);
-    const memberPreview = sliceView(memberSeries, last7.fromKey, last7.toKey) ?? membersDynamics(last7.fromKey, last7.toKey);
+    const loadMembersBody = async () => {
+      await Promise.resolve();
+      const memberSeries = cachedReport("membersDynamics", () => membersDynamics(fromKey, toKey), fromKey, toKey);
+      const memberPreview =
+        sliceView(memberSeries, last7.fromKey, last7.toKey) ??
+        cachedReport("membersDynamics", () => membersDynamics(last7.fromKey, last7.toKey), last7.fromKey, last7.toKey);
+      const members = cachedReport("membersReport", () => membersReport(since, until), since, until);
+      return <MembersSection report={members} dynamics={memberSeries} preview={memberPreview} rangeLabel={displayLabel} />;
+    };
     return (
       <main className="mx-auto max-w-6xl px-3 sm:px-6 md:px-8 py-6 sm:py-8 space-y-6 sm:space-y-8 overflow-x-hidden">
         {header}
-        <MembersSection report={membersReport(since, until)} dynamics={memberSeries} preview={memberPreview} rangeLabel={displayLabel} />
+        <Suspense fallback={<TabBodyFallback />}>
+          <AsyncBody load={loadMembersBody} />
+        </Suspense>
       </main>
     );
   }
 
   if (section === "revenue") {
-    const revenue = revenueReport(since, until, selectedFlowId, selectedCountry);
-    const cohort = trialRenewalReport(since, until, selectedFlowId, selectedCountry);
-    const forecast = renewalForecastReport(cohort.rate, selectedFlowId, selectedCountry);
+    const loadRevenueBody = async () => {
+      await Promise.resolve();
+    const geoDiagnostics = cachedReport(
+      "geoDiagnostics",
+      () => countryDiagnosticsReport(since, until, selectedFlowId),
+      since,
+      until,
+      selectedFlowId,
+    );
+    const revenue = cachedReport(
+      "revenueReport",
+      () => revenueReport(since, until, selectedFlowId, selectedCountry),
+      since,
+      until,
+      selectedFlowId,
+      selectedCountry,
+    );
+    const cohort = cachedReport(
+      "trialRenewalReport",
+      () => trialRenewalReport(since, until, selectedFlowId, selectedCountry),
+      since,
+      until,
+      selectedFlowId,
+      selectedCountry,
+    );
+    const forecast = cachedReport(
+      "renewalForecastReport",
+      () => renewalForecastReport(cohort.rate, selectedFlowId, selectedCountry),
+      cohort.rate,
+      selectedFlowId,
+      selectedCountry,
+    );
     const profitInput = {
       revenueUsdCents: revenue.revenueUsdCents,
       country: activeCountry,
@@ -1182,9 +1240,8 @@ export default async function FunnelPage({
       toKey,
       isAllTime: range === "all" && !isCustom,
     };
-    return (
-      <main className="mx-auto max-w-6xl px-3 sm:px-6 md:px-8 py-6 sm:py-8 space-y-6 sm:space-y-8 overflow-x-hidden">
-        {header}
+      return (
+        <>
         <RevenueSection report={revenue} ctx={dynamicsCtx}>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             <MetricCard
@@ -1219,18 +1276,91 @@ export default async function FunnelPage({
           from={sp.from}
           to={sp.to}
         />
+        </>
+      );
+    };
+    return (
+      <main className="mx-auto max-w-6xl px-3 sm:px-6 md:px-8 py-6 sm:py-8 space-y-6 sm:space-y-8 overflow-x-hidden">
+        {header}
+        <Suspense fallback={<TabBodyFallback />}>
+          <AsyncBody load={loadRevenueBody} />
+        </Suspense>
       </main>
     );
   }
 
-  const comparison = funnelComparisonReport(since, until, selectedCountry);
-  const rows = funnelReport(since, until, selectedFlowId, selectedCountry);
-  const macro = macroFunnelReport(since, until, selectedFlowId, comparison, selectedCountry);
-  const methods = paymentMethodReport(since, until, selectedFlowId, selectedCountry);
-  const checkout = checkoutFormReport(since, until, selectedFlowId, selectedCountry);
-  const cardReport = cardCheckoutReport(since, until, selectedFlowId, selectedCountry);
-  const outcomes = payOutcomeReport(since, until, selectedFlowId, selectedCountry);
-  const failures = payFailuresReport(since, until, selectedFlowId, selectedCountry);
+  const loadFunnelBody = async () => {
+    await Promise.resolve();
+  const geoDiagnostics = cachedReport(
+    "geoDiagnostics",
+    () => countryDiagnosticsReport(since, until, selectedFlowId),
+    since,
+    until,
+    selectedFlowId,
+  );
+  const comparison = cachedReport(
+    "funnelComparisonReport",
+    () => funnelComparisonReport(since, until, selectedCountry),
+    since,
+    until,
+    selectedCountry,
+  );
+  const rows = cachedReport(
+    "funnelReport",
+    () => funnelReport(since, until, selectedFlowId, selectedCountry),
+    since,
+    until,
+    selectedFlowId,
+    selectedCountry,
+  );
+  const macro = cachedReport(
+    "macroFunnelReport",
+    () => macroFunnelReport(since, until, selectedFlowId, comparison, selectedCountry),
+    since,
+    until,
+    selectedFlowId,
+    selectedCountry,
+  );
+  const methods = cachedReport(
+    "paymentMethodReport",
+    () => paymentMethodReport(since, until, selectedFlowId, selectedCountry),
+    since,
+    until,
+    selectedFlowId,
+    selectedCountry,
+  );
+  const checkout = cachedReport(
+    "checkoutFormReport",
+    () => checkoutFormReport(since, until, selectedFlowId, selectedCountry),
+    since,
+    until,
+    selectedFlowId,
+    selectedCountry,
+  );
+  const cardReport = cachedReport(
+    "cardCheckoutReport",
+    () => cardCheckoutReport(since, until, selectedFlowId, selectedCountry),
+    since,
+    until,
+    selectedFlowId,
+    selectedCountry,
+  );
+  const outcomes = cachedReport(
+    "payOutcomeReport",
+    () => payOutcomeReport(since, until, selectedFlowId, selectedCountry),
+    since,
+    until,
+    selectedFlowId,
+    selectedCountry,
+  );
+  const failures = cachedReport(
+    "payFailuresReport",
+    () => payFailuresReport(since, until, selectedFlowId, selectedCountry),
+    since,
+    until,
+    selectedFlowId,
+    selectedCountry,
+  );
 
   // Split steps into quiz questions and post-quiz lead/checkout steps
   const quizEndIndex = rows.findIndex((r) => AFTER_QUIZ_STEPS.includes(r.id));
@@ -1273,9 +1403,8 @@ export default async function FunnelPage({
     },
   ];
 
-  return (
-    <main className="mx-auto max-w-6xl px-3 sm:px-6 md:px-8 py-6 sm:py-8 space-y-6 sm:space-y-8 overflow-x-hidden">
-      {header}
+    return (
+      <>
 
       {/* Executive KPI Summary Cards */}
       <DynamicsCards cards={kpis} ctx={dynamicsCtx} gridClass="grid grid-cols-2 gap-4 lg:grid-cols-4" />
@@ -1423,6 +1552,16 @@ export default async function FunnelPage({
 
       {/* Payment Methods & Risk Analytics */}
       <PaymentMethodsSection groups={methods} />
+      </>
+    );
+  };
+
+  return (
+    <main className="mx-auto max-w-6xl px-3 sm:px-6 md:px-8 py-6 sm:py-8 space-y-6 sm:space-y-8 overflow-x-hidden">
+      {header}
+      <Suspense fallback={<TabBodyFallback />}>
+        <AsyncBody load={loadFunnelBody} />
+      </Suspense>
     </main>
   );
 }

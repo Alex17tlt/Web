@@ -17,6 +17,19 @@ export function addXp(userId: string, source: XpSource, ref: string, amount: num
 }
 
 const synced = new Set<string>();
+const INSERT_CHUNK = 200;
+
+function missingGameAmount(r: typeof gameResults.$inferSelect): number {
+  return r.detail?.xpEarned ?? 20 + evaluateTier(r.game, r.level, r.score).xpBonus;
+}
+
+function insertXp(
+  rows: (typeof xpEvents.$inferInsert)[],
+) {
+  for (let i = 0; i < rows.length; i += INSERT_CHUNK) {
+    db.insert(xpEvents).values(rows.slice(i, i + INSERT_CHUNK)).onConflictDoNothing().run();
+  }
+}
 
 /**
  * Brings the ledger up to date with games and tests/lessons that were saved before it existed.
@@ -40,10 +53,11 @@ export function syncXp(userId: string) {
       ),
     )
     .all();
-  for (const r of missingGames) {
-    const amount = r.detail?.xpEarned ?? 20 + evaluateTier(r.game, r.level, r.score).xpBonus;
-    addXp(userId, "game", r.id, amount, r.createdAt);
-  }
+  insertXp(
+    missingGames
+      .map((r) => ({ id: crypto.randomUUID(), userId, source: "game" as const, ref: r.id, amount: missingGameAmount(r), createdAt: r.createdAt }))
+      .filter((row) => row.amount > 0),
+  );
 
   const missingActivity = db
     .select({ id: activityLog.id, at: activityLog.createdAt })
@@ -60,9 +74,77 @@ export function syncXp(userId: string) {
       ),
     )
     .all();
-  for (const r of missingActivity) addXp(userId, "activity", r.id, ACTIVITY_XP, r.at);
+  insertXp(
+    missingActivity.map((r) => ({
+      id: crypto.randomUUID(),
+      userId,
+      source: "activity" as const,
+      ref: r.id,
+      amount: ACTIVITY_XP,
+      createdAt: r.at,
+    })),
+  );
 
   synced.add(userId);
+}
+
+/**
+ * Set-based version of syncXp for analytics: finds the whole missing backlog with
+ * two queries and inserts it in chunks, instead of two queries per member.
+ */
+export function syncXpAll(userIds: Iterable<string>) {
+  const pending = [...userIds].filter((userId) => !synced.has(userId));
+  if (!pending.length) return;
+
+  const missingGames = db
+    .select()
+    .from(gameResults)
+    .where(
+      notExists(
+        db
+          .select({ one: sql`1` })
+          .from(xpEvents)
+          .where(and(eq(xpEvents.userId, gameResults.userId), eq(xpEvents.source, "game"), eq(xpEvents.ref, gameResults.id))),
+      ),
+    )
+    .all();
+  insertXp(
+    missingGames
+      .map((r) => ({
+        id: crypto.randomUUID(),
+        userId: r.userId,
+        source: "game" as const,
+        ref: r.id,
+        amount: missingGameAmount(r),
+        createdAt: r.createdAt,
+      }))
+      .filter((row) => row.amount > 0),
+  );
+
+  const missingActivity = db
+    .select({ id: activityLog.id, userId: activityLog.userId, at: activityLog.createdAt })
+    .from(activityLog)
+    .where(
+      notExists(
+        db
+          .select({ one: sql`1` })
+          .from(xpEvents)
+          .where(and(eq(xpEvents.userId, activityLog.userId), eq(xpEvents.source, "activity"), eq(xpEvents.ref, activityLog.id))),
+      ),
+    )
+    .all();
+  insertXp(
+    missingActivity.map((r) => ({
+      id: crypto.randomUUID(),
+      userId: r.userId,
+      source: "activity" as const,
+      ref: r.id,
+      amount: ACTIVITY_XP,
+      createdAt: r.at,
+    })),
+  );
+
+  for (const userId of pending) synced.add(userId);
 }
 
 export function getTotalXp(userId: string): number {

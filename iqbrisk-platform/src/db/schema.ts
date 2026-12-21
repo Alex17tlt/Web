@@ -84,7 +84,7 @@ export const checkouts = sqliteTable("checkouts", {
   funnelSessionId: text("funnel_session_id"), // quiz browser session; null when the charge is outside the funnel
   cardFunding: text("card_funding"), // "credit" | "debit" | "prepaid" | "unknown"; null if unrecorded or non-card
   createdAt: createdAt(),
-});
+}, (t) => [index("checkouts_funnel_session_idx").on(t.funnelSessionId)]);
 
 export const subscriptions = sqliteTable(
   "subscriptions",
@@ -181,6 +181,9 @@ export const funnelEvents = sqliteTable(
     uniqueIndex("funnel_events_session_step_idx").on(t.sessionId, t.step),
     index("funnel_events_flow_step_idx").on(t.flow, t.step),
     index("funnel_events_country_step_idx").on(t.country, t.step),
+    index("funnel_events_created_idx").on(t.createdAt),
+    index("funnel_events_flow_created_idx").on(t.flow, t.createdAt),
+    index("funnel_events_country_created_idx").on(t.country, t.createdAt),
   ],
 );
 
@@ -205,7 +208,10 @@ export const gameResults = sqliteTable(
     tzOffsetMin: integer("tz_offset_min"), // user's UTC offset in minutes when played; null = unknown
     createdAt: createdAt(),
   },
-  (t) => [index("game_results_user_game_idx").on(t.userId, t.game, t.level)],
+  (t) => [
+    index("game_results_user_game_idx").on(t.userId, t.game, t.level),
+    index("game_results_created_idx").on(t.createdAt),
+  ],
 );
 
 /** Tests finished and course lessons completed. Games live in game_results. */
@@ -221,7 +227,10 @@ export const activityLog = sqliteTable(
     tzOffsetMin: integer("tz_offset_min"), // user's UTC offset in minutes when finished; null = unknown
     createdAt: createdAt(),
   },
-  (t) => [index("activity_log_user_idx").on(t.userId, t.createdAt)],
+  (t) => [
+    index("activity_log_user_idx").on(t.userId, t.createdAt),
+    index("activity_log_created_idx").on(t.createdAt),
+  ],
 );
 
 /** Small, capped skill gains earned by playing games and finishing tests. Never negative. */

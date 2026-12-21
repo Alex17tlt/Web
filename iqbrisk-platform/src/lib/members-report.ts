@@ -1,3 +1,4 @@
+import { cache as requestCache } from "react";
 import { and, count, gte, lt, lte, max, min, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { activityLog, gameResults, memberActivity, subscriptions, users, xpEvents } from "@/db/schema";
@@ -15,7 +16,7 @@ import {
   type TimeSummary,
 } from "@/lib/members-metrics";
 import { hasAccess } from "@/lib/queries";
-import { syncXp } from "@/lib/xp";
+import { syncXpAll } from "@/lib/xp";
 
 export type MembersReport = {
   activeMembers: number;
@@ -49,16 +50,22 @@ function rangeFilters(col: Parameters<typeof gte>[0], { since, until }: Range) {
   return [since ? gte(col, since) : undefined, until ? lt(col, until) : undefined].filter((f) => f !== undefined);
 }
 
-/** Members = users whose latest subscription still grants access. Engagement and time use the date range. */
-export function membersReport(since: Date | null, until: Date | null, now = new Date()): MembersReport {
-  const range = { since, until };
-
-  // Active members: latest subscription per user passes hasAccess (same rule as the member area).
+/** Latest subscription per user, loaded once per request and shared by report + dynamics. */
+const loadLatestSubscriptions = requestCache(() => {
   const latest = new Map<string, typeof subscriptions.$inferSelect>();
   for (const sub of db.select().from(subscriptions).all()) {
     const prev = latest.get(sub.userId);
     if (!prev || sub.createdAt.getTime() > prev.createdAt.getTime()) latest.set(sub.userId, sub);
   }
+  return latest;
+});
+
+/** Members = users whose latest subscription still grants access. Engagement and time use the date range. */
+export function membersReport(since: Date | null, until: Date | null, now = new Date()): MembersReport {
+  const range = { since, until };
+
+  // Active members: latest subscription per user passes hasAccess (same rule as the member area).
+  const latest = loadLatestSubscriptions();
   const byStatus: Record<string, number> = {};
   const active = new Set<string>();
   for (const [userId, sub] of latest) {
@@ -155,8 +162,8 @@ export function membersReport(since: Date | null, until: Date | null, now = new 
     else if (cls === "new") dead.newlyJoined++;
   }
 
-  // Levels: bring each member's XP ledger up to date first (it is backfilled lazily), then sum.
-  for (const userId of active) syncXp(userId);
+  // Levels: bring the XP ledger up to date in one batch first (it is backfilled lazily), then sum.
+  syncXpAll(active);
   const xpTotals = new Map(
     db
       .select({ userId: xpEvents.userId, total: sql<number>`coalesce(sum(${xpEvents.amount}), 0)` })
@@ -215,11 +222,7 @@ export function membersDynamics(from?: string | null, to?: string | null): Membe
   const { start, end, note } = dynamicsWindow(from, to);
   const until = nextUtcDay(end);
 
-  const latest = new Map<string, typeof subscriptions.$inferSelect>();
-  for (const sub of db.select().from(subscriptions).all()) {
-    const prev = latest.get(sub.userId);
-    if (!prev || sub.createdAt.getTime() > prev.createdAt.getTime()) latest.set(sub.userId, sub);
-  }
+  const latest = loadLatestSubscriptions();
 
   const gamesByDay = new Map<string, Set<string>>();
   const testsByDay = new Map<string, Set<string>>();
