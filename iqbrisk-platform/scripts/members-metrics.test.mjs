@@ -16,7 +16,7 @@ execFileSync(process.execPath, ["node_modules/drizzle-kit/bin.cjs", "push", "--f
 });
 
 const { db, backfillDashboardSeen } = await import("../src/db/index.ts");
-const { users, subscriptions, gameResults, activityLog, xpEvents, memberActivity } = await import("../src/db/schema.ts");
+const { users, subscriptions, gameResults, activityLog, xpEvents, memberActivity, checkouts, funnelEvents, quizAttempts } = await import("../src/db/schema.ts");
 const { classifyDead, classifyEngagement, summarizeTime, summarizePastDue, levelDistribution, subscriptionCoversDay, DEAD_GRACE_DAYS, LAPSE_DAYS } = await import("../src/lib/members-metrics.ts");
 const { LEVEL_THRESHOLDS, levelForXp } = await import("../src/lib/game-results.ts");
 const { recordHeartbeat } = await import("../src/lib/heartbeat.ts");
@@ -284,4 +284,79 @@ test("membersDynamics counts who was a member that day and the share who played"
   assert.equal(view.series.gameRate[on("2026-06-07")], 0);
   assert.equal(view.series.activeMembers[on("2026-06-08")], 2);
   assert.equal(view.series.avgMinutes[on("2026-06-08")], null);
+});
+
+test("membersReport and membersDynamics filter by flow via funnel_events with quiz_attempts fallback", () => {
+  const at = (iso) => new Date(iso);
+  const future = at("2099-01-01T00:00:00Z");
+  const makeAttempt = (id, quizVersion) => {
+    db.insert(quizAttempts).values({ id, quizVersion, answers: [], iqScore: 110, percentile: 75, domainScores: {} }).run();
+  };
+  const makeMember = (id, { checkoutId, funnelSessionId, quizVersion, seenDaysAgo = 30 }) => {
+    db.insert(users).values({ id, email: `${id}@x.y`, username: id, dashboardSeenAt: ago(seenDaysAgo) }).run();
+    if (checkoutId) {
+      const attemptId = `att-${id}`;
+      makeAttempt(attemptId, quizVersion);
+      db.insert(checkouts).values({
+        id: checkoutId,
+        attemptId,
+        email: `${id}@x.y`,
+        locale: "en",
+        provider: "fake",
+        amountCents: 100,
+        currency: "USD",
+        consentAt: at("2026-07-01T00:00:00Z"),
+        funnelSessionId: funnelSessionId ?? null,
+      }).run();
+    }
+    db.insert(subscriptions).values({
+      id: `s-${id}`,
+      userId: id,
+      checkoutId: checkoutId ?? null,
+      provider: "fake",
+      status: "active",
+      createdAt: at("2026-07-01T00:00:00Z"),
+      currentPeriodEnd: future,
+    }).run();
+  };
+
+  // fl-quiz: funnel_events says "quiz" (overrides quizVersion="default") and earliest event wins over a later stray event
+  makeMember("fl-quiz", { checkoutId: "c-fl-quiz", funnelSessionId: "sess-fl-quiz-1", quizVersion: "default" });
+  db.insert(funnelEvents).values({ id: "fe-1", sessionId: "sess-fl-quiz-1", step: "q01", flow: "quiz", createdAt: at("2026-07-01T00:00:00Z") }).run();
+  db.insert(funnelEvents).values({ id: "fe-2", sessionId: "sess-fl-quiz-1", step: "dashboard", flow: "default", createdAt: at("2026-07-01T01:00:00Z") }).run();
+
+  // fl-test: funnel_events says "default"
+  makeMember("fl-test", { checkoutId: "c-fl-test", funnelSessionId: "sess-fl-test-1", quizVersion: "v1" });
+  db.insert(funnelEvents).values({ id: "fe-3", sessionId: "sess-fl-test-1", step: "q01", flow: "default", createdAt: at("2026-07-01T00:00:00Z") }).run();
+
+  // fl-fb-quiz: no funnelSessionId, falls back to quizAttempts.quizVersion="quiz"
+  makeMember("fl-fb-quiz", { checkoutId: "c-fl-fb-quiz", funnelSessionId: null, quizVersion: "quiz" });
+
+  // fl-unatt: no checkoutId -> appears in "all" only
+  makeMember("fl-unatt", { checkoutId: null });
+
+  // fl-unknown: unknown quizVersion and no funnel events -> appears in "all" only
+  makeMember("fl-unknown", { checkoutId: "c-fl-unknown", funnelSessionId: null, quizVersion: "v1" });
+
+  db.insert(gameResults).values({ id: "g-fl-quiz", userId: "fl-quiz", game: "schulte", level: 5, score: 25000, createdAt: ago(1) }).run();
+  db.insert(activityLog).values({ id: "a-fl-test", userId: "fl-test", kind: "test", ref: "iq", createdAt: ago(1) }).run();
+
+  const quiz = membersReport(ago(7), null, now, "quiz");
+  assert.equal(quiz.activeMembers, 2); // fl-quiz + fl-fb-quiz
+  assert.deepEqual(quiz.engagement, { games: 1, tests: 0, lessons: 0, none: 1 });
+  assert.equal(quiz.dead.neverStarted, 1); // fl-fb-quiz
+  assert.equal(quiz.levels.reduce((s, l) => s + l.count, 0), 2);
+
+  const testFlow = membersReport(ago(7), null, now, "default");
+  assert.equal(testFlow.activeMembers, 1); // fl-test
+  assert.deepEqual(testFlow.engagement, { games: 0, tests: 1, lessons: 0, none: 0 });
+  assert.equal(testFlow.dead.neverStarted, 0);
+  assert.equal(testFlow.levels.reduce((s, l) => s + l.count, 0), 1);
+
+  const dynQuiz = membersDynamics("2026-07-05", "2026-07-05", "quiz");
+  assert.equal(dynQuiz.series.activeMembers[0], 2);
+  const dynDefault = membersDynamics("2026-07-05", "2026-07-05", "default");
+  assert.equal(dynDefault.series.activeMembers[0], 1);
+  const dynAll = membersDynamics("2026-07-05", "2026-07-05", null);
+  assert.ok(dynAll.series.activeMembers[0] >= 5);
 });

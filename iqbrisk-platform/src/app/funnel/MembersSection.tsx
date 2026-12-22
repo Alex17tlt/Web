@@ -56,21 +56,22 @@ function Bar({ label, count, total, tone = "brand", note }: { label: string; cou
 const RATE_NOTE = "Доля за день — это доля участников этого дня, которые сделали это в тот же день.";
 const MINUTES_NOTE = "Каждый день усредняет участников, у которых в этот день есть учтённое время.";
 
-function paymentIssues(count: number) {
+function paymentIssues(count: number, flowId?: string | null) {
   return (
     <PaymentIssuesTip label={`Проблем с оплатой: ${count.toLocaleString()}`}>
       <Suspense fallback={<p className="text-muted">Спрашиваем Stripe, почему продления не прошли…</p>}>
-        <PastDueBreakdown />
+        <PastDueBreakdown flowId={flowId} />
       </Suspense>
     </PaymentIssuesTip>
   );
 }
 
-export function MembersOverviewSection({ overview, dynamics, preview, rangeLabel }: {
+export function MembersOverviewSection({ overview, dynamics, preview, rangeLabel, flowId }: {
   overview: MembersOverview;
   dynamics: MembersDynamics;
   preview: DynamicsView;
   rangeLabel: string;
+  flowId?: string | null;
 }) {
   const { activeMembers: total, engagement, time, byStatus } = overview;
   const statusSub = Object.entries(byStatus)
@@ -86,7 +87,7 @@ export function MembersOverviewSection({ overview, dynamics, preview, rangeLabel
       sub: statusSub || "Сейчас ни у кого нет доступа.",
       subClass: "mt-1 text-xs text-muted",
       valueClass,
-      corner: byStatus.past_due > 0 ? paymentIssues(byStatus.past_due) : undefined,
+      corner: byStatus.past_due > 0 ? paymentIssues(byStatus.past_due, flowId) : undefined,
     },
     {
       id: "gameRate",
@@ -150,7 +151,7 @@ export function MembersOverviewSection({ overview, dynamics, preview, rangeLabel
     <>
       <DynamicsCards cards={headlines} view={dynamics} preview={preview} gridClass="grid grid-cols-2 gap-4 lg:grid-cols-4" />
       <p className="text-xs text-muted">
-        Активность считается за {rangeLabel}. Фильтры потока и страны к метрикам участников не применяются. Доля за день считается от участников этого дня.
+        Активность считается за {rangeLabel}. Фильтр страны к метрикам участников не применяется. Доля за день считается от участников этого дня.
       </p>
 
       <section className="card space-y-4 p-4 sm:p-6">
@@ -239,10 +240,10 @@ export function MembersLevelsSection({ levels, activeMembers }: {
   );
 }
 
-export function MembersSection({ report, dynamics, preview, rangeLabel }: { report: MembersReport; dynamics: MembersDynamics; preview: DynamicsView; rangeLabel: string }) {
+export function MembersSection({ report, dynamics, preview, rangeLabel, flowId }: { report: MembersReport; dynamics: MembersDynamics; preview: DynamicsView; rangeLabel: string; flowId?: string | null }) {
   return (
     <div className="space-y-6">
-      <MembersOverviewSection overview={report} dynamics={dynamics} preview={preview} rangeLabel={rangeLabel} />
+      <MembersOverviewSection overview={report} dynamics={dynamics} preview={preview} rangeLabel={rangeLabel} flowId={flowId} />
       <MembersDeadSection dead={report.dead} />
       <MembersLevelsSection levels={report.levels} activeMembers={report.activeMembers} />
     </div>

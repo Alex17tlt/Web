@@ -1,8 +1,9 @@
 import { cache as requestCache } from "react";
-import { and, count, gt, gte, inArray, lt, lte, max, min, sql } from "drizzle-orm";
+import { and, count, eq, gt, gte, inArray, lt, lte, max, min, sql } from "drizzle-orm";
 import { db } from "@/db";
-import { activityLog, gameResults, memberActivity, subscriptions, users, xpEvents } from "@/db/schema";
+import { activityLog, checkouts, funnelEvents, gameResults, memberActivity, quizAttempts, subscriptions, users, xpEvents } from "@/db/schema";
 import { ANALYTICS_TZ_OFFSET_MS, dayKey, dynamicsWindow, nextUtcDay } from "@/lib/funnel";
+import { getQuizFlows } from "@/lib/quiz-flows";
 import { LEVEL_THRESHOLDS, levelForXp } from "@/lib/game-results";
 import {
   DEAD_GRACE_DAYS,
@@ -58,6 +59,10 @@ function* chunks<T>(items: readonly T[], size = ID_CHUNK): Generator<T[]> {
   for (let i = 0; i < items.length; i += size) yield items.slice(i, i + size);
 }
 
+function normalizeFlowId(flowId?: string | null): string | null {
+  return flowId && flowId !== "all" ? flowId : null;
+}
+
 /** Latest subscription per user, loaded once per request and shared by report + dynamics. */
 const loadLatestSubscriptions = requestCache(() => {
   const latest = new Map<string, typeof subscriptions.$inferSelect>();
@@ -68,12 +73,80 @@ const loadLatestSubscriptions = requestCache(() => {
   return latest;
 });
 
+/**
+ * Attributes each user's latest subscription to a quiz flow ("default", "quiz", etc.), or null when unknown.
+ * Primary source: checkouts.funnelSessionId -> funnel_events.flow (earliest event wins).
+ * Fallback: checkouts.attemptId -> quiz_attempts.quizVersion (only if it matches a configured flow).
+ */
+export const loadMemberFlows = requestCache((): Map<string, string | null> => {
+  const latest = loadLatestSubscriptions();
+  const checkoutIds = [...new Set([...latest.values()].map((sub) => sub.checkoutId).filter((id): id is string => !!id))];
+
+  const checkoutInfo = new Map<string, { funnelSessionId: string | null; quizVersion: string | null }>();
+  for (const part of chunks(checkoutIds)) {
+    const rows = db
+      .select({
+        id: checkouts.id,
+        funnelSessionId: checkouts.funnelSessionId,
+        quizVersion: quizAttempts.quizVersion,
+      })
+      .from(checkouts)
+      .leftJoin(quizAttempts, eq(quizAttempts.id, checkouts.attemptId))
+      .where(inArray(checkouts.id, part))
+      .all();
+    for (const row of rows) {
+      checkoutInfo.set(row.id, { funnelSessionId: row.funnelSessionId, quizVersion: row.quizVersion });
+    }
+  }
+
+  const sessionIds = [...new Set([...checkoutInfo.values()].map((info) => info.funnelSessionId).filter((id): id is string => !!id))];
+  const sessionFlows = new Map<string, { flow: string; firstAt: number }>();
+  for (const part of chunks(sessionIds)) {
+    const rows = db
+      .select({
+        sessionId: funnelEvents.sessionId,
+        flow: funnelEvents.flow,
+        firstAt: min(funnelEvents.createdAt),
+      })
+      .from(funnelEvents)
+      .where(inArray(funnelEvents.sessionId, part))
+      .groupBy(funnelEvents.sessionId, funnelEvents.flow)
+      .all();
+    for (const row of rows) {
+      const at = row.firstAt instanceof Date ? row.firstAt.getTime() : Number(row.firstAt ?? Infinity);
+      const prev = sessionFlows.get(row.sessionId);
+      if (!prev || at < prev.firstAt) sessionFlows.set(row.sessionId, { flow: row.flow, firstAt: at });
+    }
+  }
+
+  const knownFlows = getQuizFlows();
+  const byUser = new Map<string, string | null>();
+  for (const [userId, sub] of latest) {
+    const info = sub.checkoutId ? checkoutInfo.get(sub.checkoutId) : undefined;
+    if (!info) {
+      byUser.set(userId, null);
+      continue;
+    }
+    const sessionFlow = info.funnelSessionId ? sessionFlows.get(info.funnelSessionId)?.flow : undefined;
+    if (sessionFlow) {
+      byUser.set(userId, sessionFlow);
+    } else if (info.quizVersion && info.quizVersion in knownFlows) {
+      byUser.set(userId, info.quizVersion);
+    } else {
+      byUser.set(userId, null);
+    }
+  }
+  return byUser;
+});
+
 /** Active members and their status counts, shared by the overview, dead and level sections. */
-const loadMembership = requestCache(() => {
+const loadMembership = requestCache((flowKey = "") => {
+  const flows = flowKey ? loadMemberFlows() : null;
   const byStatus: Record<string, number> = {};
   const active = new Set<string>();
   for (const [userId, sub] of loadLatestSubscriptions()) {
     if (!hasAccess(sub)) continue;
+    if (flows && flows.get(userId) !== flowKey) continue;
     active.add(userId);
     byStatus[sub.status] = (byStatus[sub.status] ?? 0) + 1;
   }
@@ -118,8 +191,8 @@ function activityInRange(ids: readonly string[], range: Range) {
 }
 
 /** Overview: active count, statuses, engagement and time on platform inside the range. */
-export function membersOverview(since: Date | null, until: Date | null): MembersOverview {
-  const { active, activeIds, byStatus } = loadMembership();
+export function membersOverview(since: Date | null, until: Date | null, flowId?: string | null): MembersOverview {
+  const { active, activeIds, byStatus } = loadMembership(normalizeFlowId(flowId) ?? "");
   const range = { since, until };
 
   const games = gamesInRange(activeIds, range);
@@ -171,8 +244,8 @@ export function membersOverview(since: Date | null, until: Date | null): Members
 }
 
 /** Dead tiers: last activity is ever, not limited to the range. */
-export function membersDeadReport(now = new Date()): MembersDead {
-  const { active, activeIds } = loadMembership();
+export function membersDeadReport(now = new Date(), flowId?: string | null): MembersDead {
+  const { active, activeIds } = loadMembership(normalizeFlowId(flowId) ?? "");
   const lastActivity = new Map<string, number>();
   const bump = (userId: string, at: Date | null) => {
     if (at && at.getTime() > (lastActivity.get(userId) ?? 0)) lastActivity.set(userId, at.getTime());
@@ -221,8 +294,8 @@ export function membersDeadReport(now = new Date()): MembersDead {
 }
 
 /** Levels: bring the XP ledger up to date in one batch first (it is backfilled lazily), then sum. */
-export function membersLevelsReport(): { activeMembers: number; levels: LevelRow[] } {
-  const { activeIds } = loadMembership();
+export function membersLevelsReport(flowId?: string | null): { activeMembers: number; levels: LevelRow[] } {
+  const { activeIds } = loadMembership(normalizeFlowId(flowId) ?? "");
   syncXpAll(activeIds);
   const xpTotals = new Map<string, number>();
   for (const part of chunks(activeIds)) {
@@ -242,12 +315,12 @@ export function membersLevelsReport(): { activeMembers: number; levels: LevelRow
 }
 
 /** Members = users whose latest subscription still grants access. */
-export function membersReport(since: Date | null, until: Date | null, now = new Date()): MembersReport {
-  const overview = membersOverview(since, until);
+export function membersReport(since: Date | null, until: Date | null, now = new Date(), flowId?: string | null): MembersReport {
+  const overview = membersOverview(since, until, flowId);
   return {
     ...overview,
-    dead: membersDeadReport(now),
-    levels: membersLevelsReport().levels,
+    dead: membersDeadReport(now, flowId),
+    levels: membersLevelsReport(flowId).levels,
   };
 }
 
@@ -290,10 +363,12 @@ function sqlDay(col: typeof gameResults.createdAt | typeof activityLog.createdAt
  * Per-day member series for the sparkline cards. Uses the latest subscription per user, so a member who
  * canceled and later subscribed again is absent from the earlier stretch. One pass, not one report per day.
  */
-export function membersDynamics(from?: string | null, to?: string | null): MembersDynamics {
+export function membersDynamics(from?: string | null, to?: string | null, flowId?: string | null): MembersDynamics {
+  const normalizedFlow = normalizeFlowId(flowId);
   const { start, end, note } = dynamicsWindow(from, to);
   const until = nextUtcDay(end);
   const latest = loadLatestSubscriptions();
+  const flows = normalizedFlow ? loadMemberFlows() : null;
 
   const dayMs = 86_400_000;
   const startMs = start.getTime();
@@ -305,6 +380,7 @@ export function membersDynamics(from?: string | null, to?: string | null): Membe
   // checking every subscription for every day.
   const membersByDay: Set<string>[] = days.map(() => new Set<string>());
   for (const sub of latest.values()) {
+    if (flows && flows.get(sub.userId) !== normalizedFlow) continue;
     const endAt = sub.status === "canceled" ? (sub.canceledAt ?? sub.currentPeriodEnd) : sub.currentPeriodEnd;
     const first = Math.max(0, Math.floor((sub.createdAt.getTime() - startMs) / dayMs));
     const lastExclusive = Math.min(numDays, Math.ceil((endAt.getTime() - startMs) / dayMs));

@@ -9,8 +9,8 @@ const SPECIAL: Record<string, string> = {
 };
 
 /** Why the payment-issue members could not be charged. Rendered inside the Active members hover card. */
-export async function PastDueBreakdown() {
-  const result = await loadPastDueIssues();
+export async function PastDueBreakdown({ flowId }: { flowId?: string | null }) {
+  const result = await loadPastDueIssues(flowId);
   if (result.status === "unavailable") {
     return <p className="text-muted">Stripe здесь не настроен, поэтому причины сбоев недоступны.</p>;
   }

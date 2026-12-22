@@ -992,7 +992,13 @@ function AnalyticsHeader({
           </div>
           <h1 className="mt-2 text-2xl font-black text-ink md:text-3xl">
             {membersView
-              ? "Юзеры"
+              ? activeFlow === "quiz"
+                ? "Юзеры: /quiz"
+                : activeFlow === "default"
+                ? "Юзеры: /test (Женя)"
+                : activeFlow !== "all"
+                ? `Юзеры: ${flows[activeFlow]?.name ?? activeFlow}`
+                : "Юзеры"
               : activeFlow === "quiz"
               ? section === "revenue"
                 ? `Выручка: /quiz${activeCountry !== "all" ? ` (${activeCountry})` : ""}`
@@ -1032,8 +1038,8 @@ function AnalyticsHeader({
         </div>
       </div>
 
-      {/* Traffic Source Segmentation Tabs (not applicable to member metrics) */}
-      {!membersView && <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
+      {/* Traffic Source Segmentation Tabs */}
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-xs font-bold uppercase tracking-wider text-muted mr-1">Трафик:</span>
           <a
@@ -1084,7 +1090,7 @@ function AnalyticsHeader({
               </a>
             ))}
         </div>
-      </div>}
+      </div>
 
       {/*{!membersView && activeFlow === "quiz" && (*/}
       {/*  <div className="rounded-xl border border-brand/20 bg-brand/5 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">*/}
@@ -1195,24 +1201,24 @@ export default async function FunnelPage({
   if (section === "members") {
     const loadMembersBody = async () => {
       await Promise.resolve();
-      const memberSeries = cachedReport("membersDynamics", () => membersDynamics(fromKey, toKey), fromKey, toKey);
+      const memberSeries = cachedReport("membersDynamics", () => membersDynamics(fromKey, toKey, selectedFlowId), fromKey, toKey, selectedFlowId);
       const memberPreview =
         sliceView(memberSeries, last7.fromKey, last7.toKey) ??
-        cachedReport("membersDynamics", () => membersDynamics(last7.fromKey, last7.toKey), last7.fromKey, last7.toKey);
-      const overview = cachedReport("membersOverview", () => membersOverview(since, until), since, until);
+        cachedReport("membersDynamics", () => membersDynamics(last7.fromKey, last7.toKey, selectedFlowId), last7.fromKey, last7.toKey, selectedFlowId);
+      const overview = cachedReport("membersOverview", () => membersOverview(since, until, selectedFlowId), since, until, selectedFlowId);
       const loadDead = async () => {
         await Promise.resolve();
-        const dead = cachedReport("membersDead", () => membersDeadReport());
+        const dead = cachedReport("membersDead", () => membersDeadReport(undefined, selectedFlowId), selectedFlowId);
         return <MembersDeadSection dead={dead} />;
       };
       const loadLevels = async () => {
         await Promise.resolve();
-        const levels = cachedReport("membersLevels", () => membersLevelsReport());
+        const levels = cachedReport("membersLevels", () => membersLevelsReport(selectedFlowId), selectedFlowId);
         return <MembersLevelsSection levels={levels.levels} activeMembers={levels.activeMembers} />;
       };
       return (
         <div className="space-y-6">
-          <MembersOverviewSection overview={overview} dynamics={memberSeries} preview={memberPreview} rangeLabel={displayLabel} />
+          <MembersOverviewSection overview={overview} dynamics={memberSeries} preview={memberPreview} rangeLabel={displayLabel} flowId={selectedFlowId} />
           <Suspense fallback={<SectionFallback />}>
             <AsyncBody load={loadDead} />
           </Suspense>
