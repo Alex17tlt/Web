@@ -138,6 +138,22 @@ export const cancellations = sqliteTable("cancellations", {
   createdAt: createdAt(),
 });
 
+/** Audit trail for every cancellation interaction (email request, failed attempt, completion, offer). */
+export const cancellationEvents = sqliteTable(
+  "cancellation_events",
+  {
+    id: text("id").primaryKey(),
+    userId: text("user_id").notNull().references(() => users.id),
+    subscriptionId: text("subscription_id").references(() => subscriptions.id),
+    event: text("event", {
+      enum: ["email_requested", "email_failed", "canceled", "confirm_failed", "offer_accepted", "offer_failed"],
+    }).notNull(),
+    detail: text("detail"),
+    createdAt: createdAt(),
+  },
+  (t) => [index("cancellation_events_user_idx").on(t.userId, t.createdAt)],
+);
+
 export const subscriptionRenewals = sqliteTable(
   "subscription_renewals",
   {

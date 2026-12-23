@@ -63,7 +63,7 @@ export function localStatus(sub: Stripe.Subscription): LocalStatus | null {
     case "active":
       return s.cancel_at_period_end || s.cancel_at ? "canceling" : "active";
     case "past_due":
-      return "past_due";
+      return s.cancel_at_period_end || s.cancel_at ? "canceling" : "past_due";
     case "canceled":
     case "unpaid":
     case "incomplete_expired":

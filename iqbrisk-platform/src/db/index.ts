@@ -184,6 +184,23 @@ function ensureSubscriptionPaymentFailure(sqlite: Database.Database) {
   add("payment_fail_attempts", "integer");
 }
 
+/** Audit trail for cancellation requests and failures. Safe to run on every start; db:push creates the same on fresh databases. */
+function ensureCancellationEventsTable(sqlite: Database.Database) {
+  const users = sqlite.prepare("SELECT 1 AS ok FROM sqlite_master WHERE type = 'table' AND name = 'users'").get();
+  if (!users) return;
+  sqlite.exec(`
+    CREATE TABLE IF NOT EXISTS cancellation_events (
+      id text PRIMARY KEY NOT NULL,
+      user_id text NOT NULL REFERENCES users(id),
+      subscription_id text REFERENCES subscriptions(id),
+      event text NOT NULL,
+      detail text,
+      created_at integer NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS cancellation_events_user_idx ON cancellation_events(user_id, created_at);
+  `);
+}
+
 function open() {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   const sqlite = new Database(file);
@@ -197,6 +214,7 @@ function open() {
   backfillDashboardSeen(sqlite);
   ensureMemberActivityStorage(sqlite);
   ensureSubscriptionPaymentFailure(sqlite);
+  ensureCancellationEventsTable(sqlite);
   return drizzle(sqlite, { schema });
 }
 
