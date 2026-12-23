@@ -3,7 +3,7 @@ import { and, count, eq, gt, gte, inArray, lt, lte, max, min, sql } from "drizzl
 import { db } from "@/db";
 import { activityLog, checkouts, funnelEvents, gameResults, memberActivity, quizAttempts, subscriptions, users, xpEvents } from "@/db/schema";
 import { ANALYTICS_TZ_OFFSET_MS, dayKey, dynamicsWindow, nextUtcDay } from "@/lib/funnel";
-import { getQuizFlows } from "@/lib/quiz-flows";
+import { getQuizFlows, storedFlowCacheKey } from "@/lib/quiz-flows";
 import { LEVEL_THRESHOLDS, levelForXp } from "@/lib/game-results";
 import {
   DEAD_GRACE_DAYS,
@@ -60,7 +60,13 @@ function* chunks<T>(items: readonly T[], size = ID_CHUNK): Generator<T[]> {
 }
 
 function normalizeFlowId(flowId?: string | null): string | null {
-  return flowId && flowId !== "all" ? flowId : null;
+  const key = storedFlowCacheKey(flowId);
+  return key || null;
+}
+
+function memberMatchesFlowKey(memberFlow: string | null | undefined, flowKey: string) {
+  if (!flowKey) return true;
+  return Boolean(memberFlow && flowKey.split(",").includes(memberFlow));
 }
 
 /** Latest subscription per user, loaded once per request and shared by report + dynamics. */
@@ -146,7 +152,7 @@ const loadMembership = requestCache((flowKey = "") => {
   const active = new Set<string>();
   for (const [userId, sub] of loadLatestSubscriptions()) {
     if (!hasAccess(sub)) continue;
-    if (flows && flows.get(userId) !== flowKey) continue;
+    if (flows && !memberMatchesFlowKey(flows.get(userId), flowKey)) continue;
     active.add(userId);
     byStatus[sub.status] = (byStatus[sub.status] ?? 0) + 1;
   }
@@ -380,7 +386,7 @@ export function membersDynamics(from?: string | null, to?: string | null, flowId
   // checking every subscription for every day.
   const membersByDay: Set<string>[] = days.map(() => new Set<string>());
   for (const sub of latest.values()) {
-    if (flows && flows.get(sub.userId) !== normalizedFlow) continue;
+    if (flows && !memberMatchesFlowKey(flows.get(sub.userId), normalizedFlow ?? "")) continue;
     const endAt = sub.status === "canceled" ? (sub.canceledAt ?? sub.currentPeriodEnd) : sub.currentPeriodEnd;
     const first = Math.max(0, Math.floor((sub.createdAt.getTime() - startMs) / dayMs));
     const lastExclusive = Math.min(numDays, Math.ceil((endAt.getTime() - startMs) / dayMs));

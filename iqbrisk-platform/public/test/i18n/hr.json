@@ -258,6 +258,15 @@
     "q34": {
       "title": "Koliki je <em>kut</em>?",
       "sub": "Između kazaljki na satu u 3:00"
+    },
+    "q02b": {
+      "title": "Koji je <em>ljubičasti</em> krug veći?",
+      "sub": "Dobro pogledaj prije nego odgovoriš",
+      "options": {
+        "a": "Lijevo",
+        "b": "Ista veličina",
+        "c": "Desno"
+      }
     }
   },
   "loaderQ": {

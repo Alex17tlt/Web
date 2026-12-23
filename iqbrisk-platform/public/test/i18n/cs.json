@@ -258,6 +258,15 @@
     "q34": {
       "title": "Jaký je to <em>úhel</em>?",
       "sub": "Mezi ručičkami hodin ve 3:00"
+    },
+    "q02b": {
+      "title": "Který <em>fialový</em> kruh je větší?",
+      "sub": "Dobře se podívej, než odpovíš",
+      "options": {
+        "a": "Vlevo",
+        "b": "Stejně velké",
+        "c": "Vpravo"
+      }
     }
   },
   "loaderQ": {

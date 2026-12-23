@@ -3,7 +3,7 @@
 import { redirect } from "next/navigation";
 import { analyticsSecretOk, grantFunnelAccess, hasFunnelAccess } from "@/lib/funnel-access";
 import { dynamicsReport, getAvailableCountries, type DynamicsReport } from "@/lib/funnel";
-import { getQuizFlows } from "@/lib/quiz-flows";
+import { isAnalyticsFlowParam } from "@/lib/quiz-flows";
 import { analyticsKey, cachedAnalytics } from "@/lib/analytics-cache";
 
 export async function unlockFunnel(formData: FormData) {
@@ -22,7 +22,7 @@ export async function loadDynamics(params: {
 }): Promise<DynamicsReport> {
   if (!(await hasFunnelAccess())) throw new Error("Not allowed");
 
-  const flowId = params.flow !== "all" && getQuizFlows()[params.flow] ? params.flow : null;
+  const flowId = params.flow !== "all" && isAnalyticsFlowParam(params.flow) ? params.flow : null;
   const country = params.country.toUpperCase();
   const validCountry = getAvailableCountries().some((c) => c.code.toUpperCase() === country) ? country : null;
 

@@ -258,6 +258,15 @@
     "q34": {
       "title": "Wie groß ist der <em>Winkel</em>?",
       "sub": "Zwischen den Zeigern der Uhr um 3:00"
+    },
+    "q02b": {
+      "title": "Welcher <em>lila</em> Kreis ist größer?",
+      "sub": "Schau genau hin, bevor du antwortest",
+      "options": {
+        "a": "Links",
+        "b": "Gleich groß",
+        "c": "Rechts"
+      }
     }
   },
   "loaderQ": {

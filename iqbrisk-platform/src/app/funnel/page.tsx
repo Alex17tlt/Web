@@ -30,7 +30,7 @@ import {
   type RevenueReport,
 } from "@/lib/funnel";
 import { formatChargedPrices, type RenewalForecast, type TrialRenewalCohort } from "@/lib/revenue-metrics";
-import { getQuizFlows, AFTER_QUIZ_STEPS } from "@/lib/quiz-flows";
+import { analyticsFlowLabel, getQuizFlows, isAnalyticsFlowParam, AFTER_QUIZ_STEPS, TEST_ANALYTICS_FLOW, TEST_SPLIT_VARIANT } from "@/lib/quiz-flows";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { DateRangeFilter } from "./DateRangeFilter";
 import { CountryPicker } from "./CountryPicker";
@@ -689,18 +689,31 @@ function PaymentMethodsSection({ groups }: { groups: PaymentMethodGroup[] }) {
 }
 
 function FlowComparisonTable({ comparison, activeFlow }: { comparison: FlowComparisonRow[]; activeFlow: string }) {
-  const bestRate = Math.max(...comparison.map((r) => r.conversionRate ?? 0));
+  const splitRows = comparison.filter((row) => row.flowId === "default" || row.flowId === TEST_SPLIT_VARIANT);
+  const rows = activeFlow === TEST_ANALYTICS_FLOW || activeFlow === "default" || activeFlow === TEST_SPLIT_VARIANT
+    ? splitRows
+    : comparison;
+  const bestRate = Math.max(...rows.map((r) => r.conversionRate ?? 0));
+  const visitorsTotal = rows.reduce((sum, row) => sum + row.visitors, 0);
 
   return (
     <div className="card overflow-hidden">
       <div className="border-b border-line bg-surface-2/30 px-5 py-3">
-        <h3 className="text-sm font-bold uppercase tracking-wider text-muted">Результаты вариантов теста</h3>
+        <h3 className="text-sm font-bold uppercase tracking-wider text-muted">
+          {rows.length === 2 && rows.every((row) => row.flowId === "default" || row.flowId === TEST_SPLIT_VARIANT)
+            ? "Сплит-тест /test: A против B"
+            : "Результаты вариантов теста"}
+        </h3>
+        <p className="mt-1 text-xs text-muted">
+          A — исходный вопрос 2 (треугольники). B — новый вопрос 2 (круги). Посетитель остаётся в своём варианте при повторных заходах.
+        </p>
       </div>
       <div className="overflow-x-auto">
         <table className="w-full text-left text-sm">
           <thead className="border-b border-line bg-surface-2/20 text-xs font-semibold uppercase tracking-wider text-muted">
             <tr>
               <th className="px-4 py-3">Вариант</th>
+              <th className="px-4 py-3 text-right">Доля трафика</th>
               <th className="px-4 py-3 text-right">Посетители</th>
               <th className="px-4 py-3 text-right">Прошли квиз</th>
               <th className="px-4 py-3 text-right">Указали почту</th>
@@ -711,9 +724,11 @@ function FlowComparisonTable({ comparison, activeFlow }: { comparison: FlowCompa
             </tr>
           </thead>
           <tbody>
-            {comparison.map((row) => {
-              const isBest = bestRate > 0 && row.conversionRate === bestRate && comparison.length > 1;
+            {rows.map((row) => {
+              const isBest = bestRate > 0 && row.conversionRate === bestRate && rows.length > 1;
               const isActive = row.flowId === activeFlow;
+              const trafficShare = visitorsTotal > 0 ? (row.visitors / visitorsTotal) * 100 : null;
+              const variantLabel = row.flowId === "default" ? "A · original" : row.flowId === TEST_SPLIT_VARIANT ? "B · new" : row.name;
               return (
                 <tr
                   key={row.flowId}
@@ -723,15 +738,16 @@ function FlowComparisonTable({ comparison, activeFlow }: { comparison: FlowCompa
                 >
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-2">
-                      <span className="font-bold text-ink">{row.name}</span>
+                      <span className="font-bold text-ink">{variantLabel}</span>
                       {isBest && (
                         <span className="rounded bg-emerald-500/10 px-1.5 py-0.5 text-[10px] font-bold text-emerald-600">
                           Лучший
                         </span>
                       )}
                     </div>
-                    <div className="text-xs text-muted font-mono">{row.flowId}</div>
+                    <div className="text-xs text-muted">{row.flowId === "default" ? "Вопрос 2: треугольники" : row.flowId === TEST_SPLIT_VARIANT ? "Вопрос 2: круги" : row.flowId}</div>
                   </td>
+                  <td className="px-4 py-3 text-right tabular-nums">{continuedLabel(trafficShare)}</td>
                   <td className="px-4 py-3 text-right tabular-nums">{row.visitors.toLocaleString()}</td>
                   <td className="px-4 py-3 text-right tabular-nums">{row.completedQuiz.toLocaleString()}</td>
                   <td className="px-4 py-3 text-right tabular-nums">{row.emailLeads.toLocaleString()}</td>
@@ -973,12 +989,12 @@ function AnalyticsHeader({
                 /quiz
               </span>
             )}
-            {activeFlow === "default" && (
+            {(activeFlow === TEST_ANALYTICS_FLOW || activeFlow === "default" || activeFlow === TEST_SPLIT_VARIANT) && (
               <span className="rounded-full bg-purple-500/10 border border-purple-500/20 px-2.5 py-0.5 text-xs font-bold text-purple-600">
-                /test (Женя)
+                {analyticsFlowLabel(activeFlow, flows)}
               </span>
             )}
-            {activeFlow !== "all" && activeFlow !== "quiz" && activeFlow !== "default" && (
+            {activeFlow !== "all" && activeFlow !== "quiz" && activeFlow !== "default" && activeFlow !== TEST_ANALYTICS_FLOW && activeFlow !== TEST_SPLIT_VARIANT && (
               <span className="rounded-full bg-surface-3 px-2.5 py-0.5 text-xs font-bold text-muted">
                 {flows[activeFlow]?.name ?? activeFlow}
               </span>
@@ -992,24 +1008,16 @@ function AnalyticsHeader({
           </div>
           <h1 className="mt-2 text-2xl font-black text-ink md:text-3xl">
             {membersView
-              ? activeFlow === "quiz"
-                ? "Юзеры: /quiz"
-                : activeFlow === "default"
-                ? "Юзеры: /test (Женя)"
-                : activeFlow !== "all"
-                ? `Юзеры: ${flows[activeFlow]?.name ?? activeFlow}`
-                : "Юзеры"
-              : activeFlow === "quiz"
+              ? activeFlow === "all"
+                ? "Юзеры"
+                : `Юзеры: ${analyticsFlowLabel(activeFlow, flows)}`
+              : activeFlow === "all"
               ? section === "revenue"
-                ? `Выручка: /quiz${activeCountry !== "all" ? ` (${activeCountry})` : ""}`
-                : `Воронка квиза: /quiz${activeCountry !== "all" ? ` (${activeCountry})` : ""}`
-              : activeFlow === "default"
-              ? section === "revenue"
-                ? `Выручка: /test (Женя)${activeCountry !== "all" ? ` (${activeCountry})` : ""}`
-                : `Воронка квиза: /test (Женя)${activeCountry !== "all" ? ` (${activeCountry})` : ""}`
+                ? `Выручка${activeCountry !== "all" ? ` (${activeCountry})` : ""}`
+                : `Воронка IQ квиза${activeCountry !== "all" ? ` (${activeCountry})` : ""}`
               : section === "revenue"
-              ? `Выручка${activeCountry !== "all" ? ` (${activeCountry})` : ""}`
-              : `Воронка IQ квиза${activeCountry !== "all" ? ` (${activeCountry})` : ""}`}
+              ? `Выручка: ${analyticsFlowLabel(activeFlow, flows)}${activeCountry !== "all" ? ` (${activeCountry})` : ""}`
+              : `Воронка квиза: ${analyticsFlowLabel(activeFlow, flows)}${activeCountry !== "all" ? ` (${activeCountry})` : ""}`}
           </h1>
           {/*<p className="mt-1 text-xs text-muted max-w-xl">*/}
           {/*  {membersView*/}
@@ -1053,6 +1061,17 @@ function AnalyticsHeader({
             Весь трафик
           </a>
           <a
+            href={link(TEST_ANALYTICS_FLOW, section)}
+            className={`rounded-lg px-3 py-1.5 text-xs font-bold transition ${
+              activeFlow === TEST_ANALYTICS_FLOW
+                ? "bg-purple-600 text-white font-extrabold shadow-sm ring-2 ring-purple-600/30"
+                : "bg-purple-500/10 text-purple-600 hover:bg-purple-500/20"
+            }`}
+          >
+            <span className={`inline-block h-2 w-2 rounded-full mr-1.5 ${activeFlow === TEST_ANALYTICS_FLOW ? "bg-white" : "bg-purple-600"}`} />
+            /test
+          </a>
+          <a
             href={link("default", section)}
             className={`rounded-lg px-3 py-1.5 text-xs font-bold transition ${
               activeFlow === "default"
@@ -1060,8 +1079,17 @@ function AnalyticsHeader({
                 : "bg-purple-500/10 text-purple-600 hover:bg-purple-500/20"
             }`}
           >
-            <span className={`inline-block h-2 w-2 rounded-full mr-1.5 ${activeFlow === "default" ? "bg-white" : "bg-purple-600"}`} />
-            /test (Женя)
+            /test original
+          </a>
+          <a
+            href={link(TEST_SPLIT_VARIANT, section)}
+            className={`rounded-lg px-3 py-1.5 text-xs font-bold transition ${
+              activeFlow === TEST_SPLIT_VARIANT
+                ? "bg-purple-600 text-white font-extrabold shadow-sm ring-2 ring-purple-600/30"
+                : "bg-purple-500/10 text-purple-600 hover:bg-purple-500/20"
+            }`}
+          >
+            /test new
           </a>
           <a
             href={link("quiz", section)}
@@ -1075,7 +1103,7 @@ function AnalyticsHeader({
             /quiz
           </a>
           {availableFlows
-            .filter((f) => f.id !== "default" && f.id !== "quiz")
+            .filter((f) => f.id !== "default" && f.id !== "quiz" && f.id !== TEST_SPLIT_VARIANT)
             .map((f) => (
               <a
                 key={f.id}
@@ -1155,7 +1183,7 @@ export default async function FunnelPage({
 
   const flows = getQuizFlows();
   const availableFlows = Object.values(flows);
-  const activeFlow = sp.flow && (sp.flow === "all" || flows[sp.flow]) ? sp.flow : "all";
+  const activeFlow = sp.flow && isAnalyticsFlowParam(sp.flow) ? sp.flow : "all";
 
   const availableCountries = cachedReport("availableCountries", getAvailableCountries);
   const requestedCountry = sp.country?.toUpperCase();
@@ -1359,10 +1387,10 @@ export default async function FunnelPage({
       value: macro.visitors.toLocaleString(),
       sub:
         activeCountry !== "all"
-          ? `Трафик ${activeCountry} (${activeFlow === "all" ? "все варианты" : flows[activeFlow]?.name ?? "выбранный вариант"})`
+          ? `Трафик ${activeCountry} (${activeFlow === "all" ? "все варианты" : analyticsFlowLabel(activeFlow, flows)})`
           : activeFlow === "all"
           ? "По всем вариантам квиза"
-          : flows[activeFlow]?.name ?? "Выбранный вариант",
+          : analyticsFlowLabel(activeFlow, flows),
       valueClass: "text-3xl text-ink",
     },
     {
@@ -1409,7 +1437,7 @@ export default async function FunnelPage({
         <div className="flex items-baseline justify-between">
           <div>
             <h2 className="text-xl font-extrabold text-ink">
-              {activeFlow === "all" ? "Подробный отток по шагам" : `Подробные шаги: ${flows[activeFlow]?.name ?? activeFlow}`}
+              {activeFlow === "all" ? "Подробный отток по шагам" : `Подробные шаги: ${analyticsFlowLabel(activeFlow, flows)}`}
             </h2>
             <p className="mt-1 text-xs text-muted">
               Удержание шага — доля от посетителей первого шага. Отток шага показывает потерю между соседними экранами.
@@ -1563,6 +1591,10 @@ export default async function FunnelPage({
 
       {/* Executive KPI Summary Cards */}
       <DynamicsCards cards={kpis} ctx={dynamicsCtx} gridClass="grid grid-cols-2 gap-4 lg:grid-cols-4" />
+
+      {(activeFlow === "all" || activeFlow === TEST_ANALYTICS_FLOW || activeFlow === "default" || activeFlow === TEST_SPLIT_VARIANT) && (
+        <FlowComparisonTable comparison={comparison} activeFlow={activeFlow} />
+      )}
 
       {/* Visual Macro Milestone Funnel */}
       <div className="card p-5">

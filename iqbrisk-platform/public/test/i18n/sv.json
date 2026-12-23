@@ -258,6 +258,15 @@
     "q34": {
       "title": "Vad är <em>vinkeln</em>?",
       "sub": "Mellan klockvisarna klockan 3:00"
+    },
+    "q02b": {
+      "title": "Vilken <em>lila</em> cirkel är större?",
+      "sub": "Titta noga innan du svarar",
+      "options": {
+        "a": "Vänster",
+        "b": "Samma storlek",
+        "c": "Höger"
+      }
     }
   },
   "loaderQ": {

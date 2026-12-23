@@ -117,6 +117,15 @@
       "title": "How many <em>triangles</em> can you find?",
       "sub": "Count triangles of every size"
     },
+    "q02b": {
+      "title": "Which <em>purple</em> circle is bigger?",
+      "sub": "Take a close look before you answer",
+      "options": {
+        "a": "Left",
+        "b": "Same size",
+        "c": "Right"
+      }
+    },
     "q03": {
       "title": "Read <em>carefully</em>",
       "sub": "Sophia has 12 balloons. All but 5 fly away. How many balloons remain?"

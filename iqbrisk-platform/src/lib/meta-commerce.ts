@@ -36,13 +36,19 @@ const PAYMENTS_SQL = `
   FROM checkouts c
   JOIN quiz_attempts a ON a.id = c.attempt_id
   WHERE c.kind = 'subscription' AND c.provider = 'stripe' AND c.status = 'fulfilled'
-    AND c.amount_cents > 0 AND a.quiz_version = @flow
+    AND c.amount_cents > 0 AND (
+      (@flow = 'test' AND a.quiz_version IN ('default', 'circles'))
+      OR (@flow <> 'test' AND a.quiz_version = @flow)
+    )
     AND c.fulfilled_at >= @fromMs AND c.fulfilled_at < @untilMs
   UNION ALL
   SELECT 'report' AS kind, p.payment_at, p.amount_cents AS amount_minor, p.currency
   FROM ranked_reports p
   JOIN quiz_attempts a ON a.id = p.attempt_id
-  WHERE p.row_number = 1 AND p.refunded_at IS NULL AND p.amount_cents > 0 AND a.quiz_version = @flow
+  WHERE p.row_number = 1 AND p.refunded_at IS NULL AND p.amount_cents > 0 AND (
+      (@flow = 'test' AND a.quiz_version IN ('default', 'circles'))
+      OR (@flow <> 'test' AND a.quiz_version = @flow)
+    )
     AND p.payment_at >= @fromMs AND p.payment_at < @untilMs
 `;
 

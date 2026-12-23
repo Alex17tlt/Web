@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Which purple circle is bigger? · IQBrisk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#17142B;--mut:#6E6A85;--line:#E8E5F3;--p:#6D3DF2;--g:#17C3A2;--grad:linear-gradient(115deg,#6D3DF2 0%,#5D49EE 55%,#17C3A2 100%)}
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff;color:var(--ink);font:16px/1.4 Manrope,system-ui,-apple-system,Segoe UI,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+.scr{max-width:390px;min-height:100vh;min-height:100dvh;margin:0 auto;padding:16px 20px 22px;display:flex;flex-direction:column}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:18px;letter-spacing:-.01em}.logo b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{align-self:flex-start;margin:14px 0 8px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--p);background:#F1ECFF;border-radius:999px;padding:6px 12px}
+h1{margin:0;font-size:36px;line-height:1.08;font-weight:800;letter-spacing:-.03em;position:relative}
+h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.spark{position:absolute;right:-4px;top:-14px}
+.stage{position:relative;flex:1;display:grid;place-items:center;margin:8px -8px 4px;min-height:260px}
+.stage svg{width:100%;height:auto;max-height:42vh;overflow:visible}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+.opt{min-height:54px;border:2px solid var(--line);background:#fff;border-radius:16px;font:inherit;font-weight:800;font-size:16px;color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s,transform .1s,opacity .2s;box-shadow:0 4px 12px rgba(23,20,43,.05)}
+.opt:active{transform:scale(.97)}
+.opt.sel{border-color:var(--p);background:#F1ECFF}
+.opt.ok{border-color:var(--g);background:#E8FAF5;color:#0E8C74}
+.opt.no{border-color:#F0506E;background:#FFF0F3;color:#C22F3A}
+.opt.dim{opacity:.45}
+.msg{min-height:44px;margin:10px 2px 0;font-size:14.5px;font-weight:700;line-height:1.35;text-align:center;color:var(--mut)}
+.msg b{color:var(--ink)}.msg.good b{color:#0E8C74}.msg.bad b{color:#C22F3A}
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:10px;min-height:60px;border-radius:18px;background:var(--grad);color:#fff;font-weight:800;font-size:19px;text-decoration:none;box-shadow:0 12px 26px rgba(109,61,242,.32);transition:transform .1s}
+.cta:active{transform:scale(.98)}
+.cta.pulse{animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.03);box-shadow:0 16px 34px rgba(109,61,242,.42)}}
+.ring{transition:opacity .6s,transform .8s cubic-bezier(.3,.7,.3,1);transform-box:view-box}
+.meas{opacity:0;transition:opacity .5s .5s}
+.done .meas{opacity:1}
+.done .ring{opacity:.12}
+@media (max-height:700px){h1{font-size:31px}.tag{margin:10px 0 6px}.stage{min-height:220px}.opt{min-height:48px}.cta{min-height:54px;font-size:17px}}
+@media (prefers-reduced-motion:reduce){.cta.pulse{animation:none}.ring,.meas{transition:none}}
+</style>
+</head>
+<body>
+<main class="scr" id="scr">
+  <div class="logo"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6D3DF2"/><stop offset="1" stop-color="#17C3A2"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#lg)"/><path d="M18 6l-8 11h6l-2 9 8-11h-6z" fill="#fff"/></svg><span>IQ<b>Brisk</b></span></div>
+  <span class="tag">Visual IQ · 5 seconds</span>
+  <h1>Which <em>purple</em> circle is bigger?<svg class="spark" width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M8 4 l4 10 M20 2 l-2 11 M30 12 l-10 5" stroke="#17C3A2" stroke-width="3.2" stroke-linecap="round"/></svg></h1>
+  <div class="stage"><svg viewBox="0 0 410 340" id="sv" role="img" aria-label="Two purple circles: one surrounded by small circles, one by large circles">
+    <g class="ring" id="r1"></g>
+    <g class="ring" id="r2"></g>
+    <circle id="c1" cx="72" cy="160" r="30" fill="#6D3DF2"/>
+    <circle id="c2" cx="274" cy="160" r="30" fill="#6D3DF2"/>
+    <g class="meas">
+      <path d="M42 212 v10 M102 212 v10 M42 217 H102" stroke="#17142B" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M244 212 v10 M304 212 v10 M244 217 H304" stroke="#17142B" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="72" cy="160" r="30" fill="none" stroke="#17142B" stroke-width="2" stroke-dasharray="5 5"/>
+      <circle cx="274" cy="160" r="30" fill="none" stroke="#17142B" stroke-width="2" stroke-dasharray="5 5"/>
+      <rect x="113" y="302" width="120" height="34" rx="17" fill="#E8FAF5"/>
+      <text x="173" y="324" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="800" font-size="16" fill="#0E8C74">same size</text>
+    </g>
+  </svg></div>
+  <div class="opts" role="group" aria-label="Your answer">
+    <button class="opt" data-a="left">Left</button>
+    <button class="opt" data-a="same">Same size</button>
+    <button class="opt" data-a="right">Right</button>
+  </div>
+  <p class="msg" id="msg" aria-live="polite">Trust your eyes. Tap your answer.</p>
+  <a class="cta" id="cta" href="#start">Take the Full IQ Test <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</main>
+<script>
+const NS = 'http://www.w3.org/2000/svg', reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ring = (g, cx, n, dist, r) => { for(let k = 0; k < n; k++){ const a = -Math.PI / 2 + k / n * Math.PI * 2, c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', cx + Math.cos(a) * dist); c.setAttribute('cy', 160 + Math.sin(a) * dist); c.setAttribute('r', r); c.setAttribute('fill', '#17C3A2'); g.appendChild(c); } };
+ring(document.getElementById('r1'), 72, 14, 39, 5.5);
+ring(document.getElementById('r2'), 274, 6, 92, 46);
+if(!reduced){
+  document.querySelectorAll('#r1 circle, #r2 circle').forEach((c, k) => c.animate([{opacity:0, transform:'scale(.4)'}, {opacity:1, transform:'none'}], {duration:420, delay:120 + k * 35, fill:'backwards', easing:'cubic-bezier(.3,1.4,.5,1)'}));
+  ['#c1', '#c2'].forEach((s, k) => { const c = document.querySelector(s); c.style.transformBox = 'fill-box'; c.style.transformOrigin = 'center'; c.animate([{transform:'scale(1)'}, {transform:'scale(1.06)'}, {transform:'scale(1)'}], {duration:2200, delay:k * 1100, iterations:Infinity, easing:'ease-in-out'}); });
+}
+const msg = document.getElementById('msg'), scr = document.getElementById('scr'), cta = document.getElementById('cta');
+let answered = false;
+document.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+  if(answered) return; answered = true;
+  const a = b.dataset.a, ok = a === 'same';
+  document.querySelectorAll('.opt').forEach(x => { x.disabled = true; x.classList.add(x.dataset.a === 'same' ? 'ok' : x === b ? 'no' : 'dim'); });
+  scr.classList.add('done');
+  msg.className = 'msg ' + (ok ? 'good' : 'bad');
+  msg.innerHTML = ok ? '<b>Correct!</b> The neighbours trick most brains. Yours saw through it.' : '<b>Not quite.</b> They are exactly the same size. Your brain judged them by their neighbours.';
+  cta.classList.add('pulse');
+  if(navigator.vibrate) try{ navigator.vibrate(ok ? 20 : [20, 60, 20]); }catch(e){}
+});
+cta.onclick = e => { if(cta.getAttribute('href') === '#start'){ e.preventDefault(); cta.animate([{transform:'scale(.97)'}, {transform:'none'}], {duration:200}); } };
+</script>
+</body>
+</html>

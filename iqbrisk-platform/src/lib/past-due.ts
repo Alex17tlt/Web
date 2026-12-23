@@ -5,6 +5,7 @@ import { config } from "@/lib/config";
 import { latestPaymentFailure, stripe } from "@/lib/payments/stripe";
 import { summarizePastDue, type PastDueLookup, type PastDueSummary } from "@/lib/members-metrics";
 import { loadMemberFlows } from "@/lib/members-report";
+import { flowMatchesFilter } from "@/lib/quiz-flows";
 import { hasAccess } from "@/lib/queries";
 
 const CACHE_MS = 10 * 60_000;
@@ -66,6 +67,6 @@ export async function loadPastDueIssues(flowId?: string | null): Promise<PastDue
 
   const normalized = flowId && flowId !== "all" ? flowId : null;
   const flows = normalized ? loadMemberFlows() : null;
-  const filtered = flows ? cached.rows.filter((r) => flows.get(r.userId) === normalized) : cached.rows;
+  const filtered = flows ? cached.rows.filter((r) => flowMatchesFilter(flows.get(r.userId), normalized)) : cached.rows;
   return { status: "ready" as const, ...summarizePastDue(filtered.map((r) => r.lookup)) };
 }

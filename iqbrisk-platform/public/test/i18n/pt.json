@@ -258,6 +258,15 @@
     "q34": {
       "title": "Qual é o <em>ângulo</em>?",
       "sub": "Entre os ponteiros do relógio às 3:00"
+    },
+    "q02b": {
+      "title": "Qual é o círculo <em>roxo</em> maior?",
+      "sub": "Observa bem antes de responder",
+      "options": {
+        "a": "Esquerda",
+        "b": "Mesmo tamanho",
+        "c": "Direita"
+      }
     }
   },
   "loaderQ": {

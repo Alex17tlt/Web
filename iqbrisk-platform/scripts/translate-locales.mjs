@@ -647,7 +647,8 @@ const TARGETS = [
 
   // --- Whole files, translated once when the locale file is missing ---
   { id: "quiz", type: "json", mode: "quiz", en: "public/test/i18n/en.json", out: "public/test/i18n/{lang}.json" },
-  // public/quiz is a mirror of public/test: copied, never translated twice
+  // public/quiz is a mirror of public/test: copied, never translated twice.
+  // New quiz strings (including split-test questions such as q02b) are picked up from public/test/i18n/en.json.
   { id: "quiz-mirror", type: "copy", en: "public/quiz/i18n/en.json", from: "public/test/i18n/{lang}.json", out: "public/quiz/i18n/{lang}.json" },
   { id: "quick-iq", type: "json", mode: "test", en: "content/tests/quick-iq/i18n/en.json", out: "content/tests/quick-iq/i18n/{lang}.json" },
   { id: "matrix-reasoning", type: "json", mode: "test", en: "content/tests/matrix-reasoning/i18n/en.json", out: "content/tests/matrix-reasoning/i18n/{lang}.json" },

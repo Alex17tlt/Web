@@ -131,6 +131,31 @@
    "compact": 1
   },
   {
+   "id": "q02b",
+   "correct": "b",
+   "domain": "attention",
+   "title": "Which <em>purple</em> circle is bigger?",
+   "sub": "Take a close look before you answer",
+   "v": {
+    "k": "ebbinghaus"
+   },
+   "options": [
+    {
+     "id": "a",
+     "label": "Left"
+    },
+    {
+     "id": "b",
+     "label": "Same size"
+    },
+    {
+     "id": "c",
+     "label": "Right"
+    }
+   ],
+   "c3": 1
+  },
+  {
    "id": "q03",
    "correct": "b",
    "domain": "reasoning",

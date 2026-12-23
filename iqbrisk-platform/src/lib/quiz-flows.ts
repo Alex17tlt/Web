@@ -38,6 +38,11 @@ export const AFTER_QUIZ_STEPS = [
   "dashboard",
 ];
 
+/** Combined /test analytics filter: original quiz plus the circles split variant. */
+export const TEST_ANALYTICS_FLOW = "test";
+export const TEST_SPLIT_VARIANT = "circles";
+export const TEST_SPLIT_FLOWS = ["default", TEST_SPLIT_VARIANT] as const;
+
 export const SCREEN_LABELS: Record<string, string> = {
   mword: "Запомнить слово",
   mnum1: "Запомнить числа",
@@ -205,9 +210,45 @@ export function getQuizFlow(flowId?: string | null): QuizFlow {
   return flows.default;
 }
 
+export function isAnalyticsFlowParam(flowId?: string | null): boolean {
+  if (!flowId || flowId === "all" || flowId === TEST_ANALYTICS_FLOW) return true;
+  return Boolean(getQuizFlows()[flowId]);
+}
+
+/** Concrete stored flow ids for an analytics filter. `null` means no flow filter. */
+export function resolveStoredFlows(flowId?: string | null): string[] | null {
+  if (!flowId || flowId === "all") return null;
+  if (flowId === TEST_ANALYTICS_FLOW) return [...TEST_SPLIT_FLOWS];
+  return [flowId];
+}
+
+export function storedFlowCacheKey(flowId?: string | null): string {
+  return resolveStoredFlows(flowId)?.slice().sort().join(",") ?? "";
+}
+
+export function flowMatchesFilter(storedFlow: string | null | undefined, flowId?: string | null): boolean {
+  const allowed = resolveStoredFlows(flowId);
+  if (!allowed) return true;
+  return Boolean(storedFlow && allowed.includes(storedFlow));
+}
+
+export function analyticsFlowLabel(flowId: string, flows = getQuizFlows()): string {
+  if (flowId === "all") return "Весь трафик";
+  if (flowId === TEST_ANALYTICS_FLOW) return "/test";
+  if (flowId === "default") return "/test original";
+  if (flowId === TEST_SPLIT_VARIANT) return "/test new";
+  if (flowId === "quiz") return "/quiz";
+  return flows[flowId]?.name ?? flowId;
+}
+
+function usesCombinedTestSteps(flowId?: string | null) {
+  return !flowId || flowId === "all" || flowId === TEST_ANALYTICS_FLOW;
+}
+
 /** Build the list of funnel steps for a specific flow. */
 export function getFlowSteps(flowId?: string | null): { id: string; label: string }[] {
-  const flow = getQuizFlow(flowId);
+  const combined = usesCombinedTestSteps(flowId);
+  const flow = combined ? getQuizFlow("default") : getQuizFlow(flowId);
   const steps: { id: string; label: string }[] = [];
   const seen = new Set<string>();
   let questionNumber = 0;
@@ -217,7 +258,15 @@ export function getFlowSteps(flowId?: string | null): { id: string; label: strin
     seen.add(id);
     if (KNOWN_QUESTION_IDS.has(id)) {
       questionNumber++;
-      steps.push({ id, label: `Вопрос ${questionNumber}` });
+      if (combined && id === "q02") {
+        steps.push({ id, label: "Вопрос 2 · A: треугольники" });
+        if (KNOWN_QUESTION_IDS.has("q02b") && !seen.has("q02b")) {
+          seen.add("q02b");
+          steps.push({ id: "q02b", label: "Вопрос 2 · B: круги" });
+        }
+      } else {
+        steps.push({ id, label: `Вопрос ${questionNumber}` });
+      }
     } else {
       steps.push({ id, label: SCREEN_LABELS[id] ?? id });
     }

@@ -11,7 +11,7 @@ import {
   type RenewalForecast,
   type TrialRenewalCohort,
 } from "./revenue-metrics";
-import { getFlowSteps, getQuizFlows } from "./quiz-flows";
+import { getFlowSteps, getQuizFlows, storedFlowCacheKey, TEST_ANALYTICS_FLOW } from "./quiz-flows";
 
 export const FUNNEL_STEPS = getFlowSteps("default");
 
@@ -232,8 +232,20 @@ const PAYMENT_CLICK_STEPS = [
 
 type EventRow = { sessionId: string; step: string; flow: string; createdAt: Date };
 
-const filterFlow = (flowId?: string | null) => (flowId && flowId !== "all" ? flowId : "");
+const filterFlow = (flowId?: string | null) => storedFlowCacheKey(flowId);
 const filterCountry = (country?: string | null) => (country && country !== "all" ? country : "");
+
+function flowCondition(flowKey: string) {
+  if (!flowKey) return null;
+  const flows = flowKey.split(",");
+  return flows.length === 1 ? eq(funnelEvents.flow, flows[0]!) : inArray(funnelEvents.flow, flows);
+}
+
+function sessionsForFlow(flowId?: string | null) {
+  const cond = flowCondition(filterFlow(flowId));
+  if (!cond) return null;
+  return db.select({ sessionId: funnelEvents.sessionId }).from(funnelEvents).where(cond);
+}
 
 /** One filtered event-row scan per render/filter, shared by every session-based report. */
 const loadEventRows = requestCache(
@@ -241,7 +253,7 @@ const loadEventRows = requestCache(
     const bounds = [
       sinceMs !== null ? gte(funnelEvents.createdAt, new Date(sinceMs)) : null,
       untilMs !== null ? lt(funnelEvents.createdAt, new Date(untilMs)) : null,
-      flow ? eq(funnelEvents.flow, flow) : null,
+      flowCondition(flow),
       country ? eq(funnelEvents.country, country) : null,
     ].filter((bound) => bound !== null);
     const query = db
@@ -267,7 +279,7 @@ const loadStepCounts = requestCache(
     const bounds = [
       sinceMs !== null ? gte(funnelEvents.createdAt, new Date(sinceMs)) : null,
       untilMs !== null ? lt(funnelEvents.createdAt, new Date(untilMs)) : null,
-      flow ? eq(funnelEvents.flow, flow) : null,
+      flowCondition(flow),
       country ? eq(funnelEvents.country, country) : null,
     ].filter((bound) => bound !== null);
     const counts = (bounds.length ? query.where(and(...bounds)) : query).groupBy(funnelEvents.step).all();
@@ -526,15 +538,23 @@ export function funnelReport(since: Date | null, until: Date | null = null, flow
   const byStep = stepCounts(since, until, flowId, country);
   const steps = getFlowSteps(flowId);
   const baseline = steps.length ? (byStep.get(steps[0].id) ?? 0) : 0;
+  const combinedSplit = !flowId || flowId === "all" || flowId === TEST_ANALYTICS_FLOW;
   let prevPeople: number | null = null;
   return steps.map((step, idx) => {
     const people = byStep.get(step.id) ?? 0;
     let dropFromPrev: number | null = null;
-    if (idx > 0 && prevPeople !== null && prevPeople > 0) {
+    const splitQuestion = combinedSplit && (step.id === "q02" || step.id === "q02b");
+    if (splitQuestion) {
+      dropFromPrev = null;
+    } else if (idx > 0 && prevPeople !== null && prevPeople > 0) {
       const drop = ((prevPeople - people) / prevPeople) * 100;
       dropFromPrev = Math.max(0, Math.min(100, Math.round(drop * 10) / 10));
     }
-    prevPeople = people;
+    if (combinedSplit && step.id === "q02b") {
+      prevPeople = (byStep.get("q02") ?? 0) + (byStep.get("q02b") ?? 0);
+    } else if (!splitQuestion) {
+      prevPeople = people;
+    }
     return {
       id: step.id,
       label: step.label,
@@ -727,7 +747,8 @@ export function checkoutFormReport(since: Date | null, until: Date | null = null
   const byStep = stepCounts(since, until, flowId, country);
   const opened = byStep.get("checkout") ?? 0;
   const bounds = dateBounds(since, until);
-  const flowFilter = flowId && flowId !== "all" ? [eq(funnelEvents.flow, flowId)] : [];
+  const flowCond = flowCondition(filterFlow(flowId));
+  const flowFilter = flowCond ? [flowCond] : [];
   const countryFilter = country && country !== "all" ? [eq(funnelEvents.country, country)] : [];
   const filters = [eq(funnelEvents.step, CHECKOUT_TIME_STEP), isNotNull(funnelEvents.value), ...bounds, ...flowFilter, ...countryFilter];
   const durations = db
@@ -789,12 +810,7 @@ export function revenueReport(since: Date | null, until: Date | null = null, flo
     inArray(checkouts.status, ["paid", "fulfilled"]),
     since ? gte(checkouts.createdAt, since) : null,
     until ? lt(checkouts.createdAt, until) : null,
-    flowId && flowId !== "all"
-      ? inArray(
-          checkouts.funnelSessionId,
-          db.select({ sessionId: funnelEvents.sessionId }).from(funnelEvents).where(eq(funnelEvents.flow, flowId)),
-        )
-      : null,
+    sessionsForFlow(flowId) ? inArray(checkouts.funnelSessionId, sessionsForFlow(flowId)!) : null,
     country && country !== "all" ? eq(checkouts.country, country) : null,
   ].filter((filter) => filter !== null);
 
@@ -834,18 +850,13 @@ export function revenueReport(since: Date | null, until: Date | null = null, flo
     since ? gte(subscriptionRenewals.paidAt, since) : null,
     until ? lt(subscriptionRenewals.paidAt, until) : null,
     country && country !== "all" ? eq(subscriptionRenewals.country, country) : null,
-    flowId && flowId !== "all"
+    sessionsForFlow(flowId)
       ? inArray(
           subscriptionRenewals.checkoutId,
           db
             .select({ id: checkouts.id })
             .from(checkouts)
-            .where(
-              inArray(
-                checkouts.funnelSessionId,
-                db.select({ sessionId: funnelEvents.sessionId }).from(funnelEvents).where(eq(funnelEvents.flow, flowId)),
-              ),
-            ),
+            .where(inArray(checkouts.funnelSessionId, sessionsForFlow(flowId)!)),
         )
       : null,
   ].filter((f) => f !== null);
@@ -873,11 +884,9 @@ export function revenueReport(since: Date | null, until: Date | null = null, flo
 const ID_CHUNK = 500;
 
 function checkoutFlowFilter(flowId?: string | null) {
-  if (!flowId || flowId === "all") return null;
-  return inArray(
-    checkouts.funnelSessionId,
-    db.select({ sessionId: funnelEvents.sessionId }).from(funnelEvents).where(eq(funnelEvents.flow, flowId)),
-  );
+  const sessions = sessionsForFlow(flowId);
+  if (!sessions) return null;
+  return inArray(checkouts.funnelSessionId, sessions);
 }
 
 /**
@@ -1848,7 +1857,7 @@ export function countryDiagnosticsReport(
   const eventBounds = [
     since ? gte(funnelEvents.createdAt, since) : null,
     until ? lt(funnelEvents.createdAt, until) : null,
-    flowId && flowId !== "all" ? eq(funnelEvents.flow, flowId) : null,
+    flowCondition(filterFlow(flowId)),
   ].filter((b) => b !== null);
 
   const eventQuery = db
@@ -1900,12 +1909,7 @@ export function countryDiagnosticsReport(
     inArray(checkouts.status, ["paid", "fulfilled"]),
     since ? gte(checkouts.createdAt, since) : null,
     until ? lt(checkouts.createdAt, until) : null,
-    flowId && flowId !== "all"
-      ? inArray(
-          checkouts.funnelSessionId,
-          db.select({ sessionId: funnelEvents.sessionId }).from(funnelEvents).where(eq(funnelEvents.flow, flowId)),
-        )
-      : null,
+    sessionsForFlow(flowId) ? inArray(checkouts.funnelSessionId, sessionsForFlow(flowId)!) : null,
   ].filter((b) => b !== null);
 
   const revRows = db
@@ -1981,18 +1985,13 @@ export function countryDiagnosticsReport(
     isNull(subscriptionRenewals.refundedAt),
     since ? gte(subscriptionRenewals.paidAt, since) : null,
     until ? lt(subscriptionRenewals.paidAt, until) : null,
-    flowId && flowId !== "all"
+    sessionsForFlow(flowId)
       ? inArray(
           subscriptionRenewals.checkoutId,
           db
             .select({ id: checkouts.id })
             .from(checkouts)
-            .where(
-              inArray(
-                checkouts.funnelSessionId,
-                db.select({ sessionId: funnelEvents.sessionId }).from(funnelEvents).where(eq(funnelEvents.flow, flowId)),
-              ),
-            ),
+            .where(inArray(checkouts.funnelSessionId, sessionsForFlow(flowId)!)),
         )
       : null,
   ].filter((b) => b !== null);

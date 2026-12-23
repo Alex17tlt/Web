@@ -258,6 +258,15 @@
     "q34": {
       "title": "Care este <em>unghiul</em>?",
       "sub": "Dintre limbile ceasului la ora 3:00"
+    },
+    "q02b": {
+      "title": "Care cerc <em>mov</em> este mai mare?",
+      "sub": "Privește cu atenție înainte să răspunzi",
+      "options": {
+        "a": "Stânga",
+        "b": "Aceeași mărime",
+        "c": "Dreapta"
+      }
     }
   },
   "loaderQ": {

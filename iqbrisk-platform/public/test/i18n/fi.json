@@ -258,6 +258,15 @@
     "q34": {
       "title": "Mikä on <em>kulma</em>?",
       "sub": "Kellon viisarien välillä klo 3:00"
+    },
+    "q02b": {
+      "title": "Kumpi <em>violetti</em> ympyrä on suurempi?",
+      "sub": "Katso tarkkaan ennen kuin vastaat",
+      "options": {
+        "a": "Vasen",
+        "b": "Sama koko",
+        "c": "Oikea"
+      }
     }
   },
   "loaderQ": {

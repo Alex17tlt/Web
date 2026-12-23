@@ -258,6 +258,15 @@
     "q34": {
       "title": "Hva er <em>vinkelen</em>?",
       "sub": "Mellom klokkeviserne kl. 03:00"
+    },
+    "q02b": {
+      "title": "Hvilken <em>lilla</em> sirkel er størst?",
+      "sub": "Se nøye etter før du svarer",
+      "options": {
+        "a": "Venstre",
+        "b": "Samme størrelse",
+        "c": "Høyre"
+      }
     }
   },
   "loaderQ": {

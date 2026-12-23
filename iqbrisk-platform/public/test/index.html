@@ -58,6 +58,7 @@ h1{font-size:clamp(24px,6.4vw,30px);line-height:1.12;letter-spacing:-.02em;text-
 h1 em{font-style:normal;color:var(--p)}
 .sub{text-align:center;color:var(--mut);margin:0 0 18px;text-wrap:balance}
 .vis{margin:0 auto 18px;display:grid;place-items:center}
+.vis .ebb{width:100%;max-width:410px;height:auto}
 .sqband{position:relative;width:min(358px,100%);aspect-ratio:358/210;border-radius:22px;background:linear-gradient(90deg,#1E1D26 0%,#5A5560 35%,#B9B2AA 70%,#F4EEE6 100%);box-shadow:0 12px 28px rgba(23,20,43,.16)}
 .sqband i{position:absolute;top:29%;width:24.6%;aspect-ratio:1;border-radius:12px;background:#8E8882}
 .sqband i:first-child{left:10%}.sqband i:last-child{right:10%}
@@ -606,6 +607,7 @@ function rnd(seed){let s=0;for(const c of String(seed))s=(s*31+c.charCodeAt(0))>
 function visual(v){
   if(!v)return '';
   if(v.k==='squares')return `<div class="vis"><div class="sqband" role="img" aria-label="A band fading from dark to light with a grey square on each end"><i></i><i></i></div></div>`;
+  if(v.k==='ebbinghaus'){const ring=(cx,n,dist,r)=>{let g='';for(let k=0;k<n;k++){const a=-Math.PI/2+k/n*Math.PI*2;g+=`<circle cx="${(cx+Math.cos(a)*dist).toFixed(1)}" cy="${(130+Math.sin(a)*dist).toFixed(1)}" r="${r}" fill="#17C3A2"/>`}return g};return `<div class="vis"><svg class="ebb" viewBox="0 0 410 260" role="img" aria-label="Two purple circles: one surrounded by small circles, one by large circles">${ring(110,14,39,5.5)}${ring(300,6,92,46)}<circle cx="110" cy="130" r="30" fill="#6D3DF2"/><circle cx="300" cy="130" r="30" fill="#6D3DF2"/></svg></div>`}
   if(v.k==='plate')return `<div class="vis"><canvas class="plate" data-val="${v.val}" data-anim="${v.anim?1:0}" data-easy="${v.easy?1:0}" role="img" aria-label="Dot plate with a hidden number"></canvas></div>`;
   if(v.k==='hidden'){const n=v.chars.length,r=rnd(v.chars.join('')),op=v.hard?.085:.14;
     // hard: fainter characters + faint distracting strokes
@@ -1576,11 +1578,18 @@ async function loadPack(){QUIZ_LOCALE=pickLocale();const en=await fetch('i18n/en
   const u={source:QS_.get('utm_source'),medium:QS_.get('utm_medium'),campaign:QS_.get('utm_campaign')};
   if(u.source||u.medium||u.campaign){st.utm=Object.fromEntries(Object.entries(u).filter(([,v])=>v));save()}
   const qFlow=QS_.get('flow')||QS_.get('test')||QS_.get('v');
-  if(qFlow){st.flow=qFlow;save()}
+  const splitKey='iqb_test_split';
+  const splitOk=f=>f==='default'||f==='circles';
+  const quizBusy=()=>{try{if(st.startedAt)return true;if(st.ans&&Object.keys(st.ans).length)return true;const h=(location.hash||'').replace(/^#/,'');if(h&&h!=='q01')return true}catch(e){}return false};
+  if(qFlow){st.flow=qFlow;if(splitOk(qFlow))try{localStorage.setItem(splitKey,qFlow)}catch(e){}save()}
+  else{let saved='';try{saved=localStorage.getItem(splitKey)||''}catch(e){}
+    if(splitOk(saved)){st.flow=saved;save()}
+    else if(quizBusy()){if(!st.flow)st.flow='default';save()}
+    else{st.flow=Math.random()<0.5?'default':'circles';try{localStorage.setItem(splitKey,st.flow)}catch(e){}save()}}
   try{await loadPack()}catch(e){app.innerHTML='<div class="errbox" role="alert"><p>Something went wrong. Please try again.</p><button class="btn" onclick="location.reload()">Try again</button></div>';return}
   const qUrl='questions'+(st.flow&&st.flow!=='default'?'?flow='+encodeURIComponent(st.flow):'');
   try{const data=await fetch(qUrl,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()});
-    if(data.flow){st.flow=data.flow;save()}
+    if(data.flow){st.flow=data.flow;if(splitOk(data.flow))try{localStorage.setItem(splitKey,data.flow)}catch(e){}save()}
     applyQuestions(data);const byId={};data.questions.forEach(q=>byId[q.id]=q);
     const seen={},built=[];
     (data.order||[]).forEach(function(id){if(seen[id])return;seen[id]=1;

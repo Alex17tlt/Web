@@ -38,7 +38,7 @@ function fixture(t) {
   const read = (flow = "default") => readMetaCommerce(sqlite, {
     range, weeks: metaWeekRanges(range), timeZone: "America/New_York", flow, toUsdCents,
   });
-  return { checkout, report, read };
+  return { sqlite, checkout, report, read };
 }
 
 test("counts real paid checkouts per flow, and reports use the purchase's own attempt", (t) => {
@@ -71,6 +71,16 @@ test("counts real paid checkouts per flow, and reports use the purchase's own at
 
   assert.deepEqual(read().total, { paidTrials: 2, paidReports: 1, reportUsdCents: 1800 });
   assert.deepEqual(read("quiz").total, { paidTrials: 1, paidReports: 1, reportUsdCents: 1400 });
+});
+
+test("counts both /test split variants when the landing flow is test", (t) => {
+  const { sqlite, checkout, read } = fixture(t);
+  sqlite.prepare("INSERT INTO quiz_attempts VALUES ('circles', 'circles')").run();
+  checkout("trial-original");
+  checkout("trial-circles", { attempt: "circles" });
+  assert.equal(read("default").total.paidTrials, 1);
+  assert.equal(read("circles").total.paidTrials, 1);
+  assert.equal(read("test").total.paidTrials, 2);
 });
 
 test("applies exact account-local bounds across the DST and Monday boundaries", (t) => {

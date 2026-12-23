@@ -258,6 +258,15 @@
     "q34": {
       "title": "Quel est l'<em>angle</em> ?",
       "sub": "Entre les aiguilles de l'horloge à 3:00"
+    },
+    "q02b": {
+      "title": "Quel cercle <em>violet</em> est le plus grand ?",
+      "sub": "Regarde bien avant de répondre",
+      "options": {
+        "a": "Gauche",
+        "b": "Même taille",
+        "c": "Droite"
+      }
     }
   },
   "loaderQ": {

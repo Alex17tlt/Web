@@ -31,7 +31,7 @@ const statusMessages = {
   unavailable: "Данные Meta Ads сейчас недоступны. Проверьте доступ к аккаунту и попробуйте снова.",
 };
 
-const flowFor = { "/test": "default", "/quiz": "quiz" } as const;
+const flowFor = { "/test": "test", "/quiz": "quiz" } as const;
 
 function metaDynamicsView(
   dayKeys: string[],
@@ -182,9 +182,15 @@ export function MetaAdsSection({ activeFlow, selectedCountry, dateBounds }: {
   const defaultRange = dateBounds.range === "all";
   const dates = defaultRange ? resolveDateBounds({ range: "30" }) : dateBounds;
   const range = { from: dates.fromKey, to: dates.toKey };
-  const funnels = META_FUNNELS.filter((funnel) => activeFlow === "all" || activeFlow === flowFor[funnel]);
+  const funnels = META_FUNNELS.filter((funnel) => {
+    if (activeFlow === "all") return true;
+    if (funnel === "/quiz") return activeFlow === "quiz";
+    return activeFlow === "test";
+  });
   const status = selectedCountry
     ? "Выберите все страны, чтобы увидеть результаты Meta Ads. Здесь итоги рекламного аккаунта и кампаний."
+    : activeFlow === "default" || activeFlow === "circles"
+      ? "Meta Ads считаются для всей посадки /test. Откройте вкладку /test, чтобы увидеть расход и прибыль."
     : !funnels.length
       ? "Отчёт Meta Ads доступен только для /test и /quiz."
       : !isMetaDateRangeValid(range)
