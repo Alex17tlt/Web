@@ -1,0 +1,353 @@
+{
+  "minutes": "10",
+  "ui": {
+    "tag": "Pułapki myślowe · 10 minut",
+    "title": "Odkryj swoje <em>ślepe punkty</em>",
+    "desc": "Szybkie szacunki, codzienne decyzje, łamigłówka liczbowa, szanse i sprawdzenie pewności siebie. Twój mózg ciągle idzie na skróty: ten test pokaże, na których się potykasz.",
+    "parts": "części",
+    "minutes": "minut",
+    "spotsN": "ślepe punkty",
+    "start": "Rozpocznij test",
+    "go": "Start",
+    "partOf": "Część {n} z {t}",
+    "next": "Dalej",
+    "confirm": "Potwierdź",
+    "rules": [
+      "Nie ma limitu czasu, ale kieruj się pierwszym odruchem.",
+      "Niektóre zadania nie są tym, czym się wydają. Wszystko wyjaśnimy na końcu.",
+      "Bez kalkulatora i bez szukania odpowiedzi.",
+      "Jeśli opuścisz aplikację, wszystko się zatrzyma."
+    ],
+    "disclaimer": "Test opiera się na klasycznych badaniach nad osądem i podejmowaniem decyzji Tversky'ego i Kahnemana, Wasona, Arkesa i Blumera oraz Fischhoffa i współpracowników. Każdy ma te skłonności w pewnym stopniu, a jeden krótki test może jedynie zasygnalizować Twoje tendencje. To nie jest badanie kliniczne ani znormalizowane.",
+    "sec": {
+      "est": {
+        "name": "Szybkie szacunki",
+        "title": "Zakręć, potem zgadnij",
+        "instr": "Zakręć generatorem liczb losowych, odpowiedz na szybkie pytanie, a potem podaj swój najlepszy szacunek."
+      },
+      "dec": {
+        "name": "Codzienne decyzje",
+        "title": "Co byś zrobił(a)?",
+        "instr": "Cztery krótkie sytuacje. Wybierz to, co naprawdę byś zrobił(a), a nie to, co tylko brzmi dobrze."
+      },
+      "rule": {
+        "name": "Łamigłówka liczbowa",
+        "title": "Rozszyfruj regułę",
+        "instr": "Mam regułę dla ciągów trzech liczb, a 2 · 4 · 6 jej odpowiada. Testuj własne ciągi, żeby odkryć regułę, a potem ją nazwij."
+      },
+      "odds": {
+        "name": "Szanse i prawdopodobieństwo",
+        "title": "Zaufaj swojemu osądowi",
+        "instr": "Trzy sytuacje z liczbami. Bez matematyki: podaj swoją najlepszą intuicyjną odpowiedź."
+      },
+      "sure": {
+        "name": "Jak bardzo jesteś pewny(a)?",
+        "title": "Odpowiedz, a potem oceń swoją pewność",
+        "instr": "Osiem pytań z dwiema opcjami odpowiedzi. Po każdym powiedz, jak bardzo jesteś pewny(a): 50% to czysty strzał, 100% to pełna pewność."
+      }
+    },
+    "rng": "Generator liczb losowych",
+    "spinB": "Zakręć",
+    "got": "Twoja liczba: {a}",
+    "spinQ": "Zakręć, aby wylosować liczbę.",
+    "seed": "Pasuje do reguły:",
+    "ruleH": "Ustaw trzy liczby strzałkami i naciśnij Test. Masz maksymalnie 10 prób.",
+    "testB": "Test",
+    "knowB": "Znam regułę",
+    "fits": "pasuje",
+    "nofit": "nie",
+    "testsLeft": "Pozostało prób: {n}",
+    "ruleQ": "Jaka jest reguła?",
+    "house10": "każdy dom = 10 domów",
+    "sureQ": "Jak bardzo jesteś pewny(a)?",
+    "clarity": "Jasność",
+    "yourType": "Twój typ myślenia",
+    "mapH": "Twoja mapa ślepych punktów",
+    "mapNote": "Ciemniejsze strefy to miejsca, w których Twoje myślenie robiło się mętne. Pułapki, które Cię złapały: {n} z 6.",
+    "caught": "Złapało Cię",
+    "clear": "Przejrzane na wylot",
+    "antiK": "Odtrutka:",
+    "tipH": "Twój jeden nawyk",
+    "again": "Zrób test jeszcze raz",
+    "pick": {
+      "sure": "bezpieczny",
+      "risk": "ryzykowny"
+    },
+    "y": {
+      "anchor": "Generator pokazał {a} tuż przed Twoim szacunkiem {n}. Podałeś {e}; prawdziwa odpowiedź to {t}.",
+      "sunk": "W {n} z 3 decyzji wybrałeś obronę już wydanych pieniędzy.",
+      "confirm": "Przeprowadziłeś {n} testów, a {x} z nich mogło obalić prosty wzorzec. Twoja reguła: „{r}”.",
+      "confirmOk": "Dobrze!",
+      "confirmNo": "Prawdziwa reguła była prosta: dowolne trzy liczby, które rosną.",
+      "frame": "W scenariuszu „uratowanych” wybrałeś plan {g}; w scenariuszu „straconych” wybrałeś plan {l}. W obu przypadkach plany były takie same.",
+      "base": "Taksówka: podałeś {a}%, a odpowiedź to 41%. Test: podałeś {b}%, a odpowiedź to około 9%.",
+      "over": "Twoja średnia pewność wynosiła {c}%, a rację miałeś w {a}% przypadków."
+    },
+    "backAria": "Powrót do testów",
+    "navLabel": "Testy",
+    "backTests": "Powrót do testów"
+  },
+  "anchors": [
+    {
+      "short": "liczba klawiszy pianina",
+      "q": "Czy standardowe pianino ma więcej czy mniej niż {a} klawiszy?",
+      "less": "Mniej",
+      "more": "Więcej",
+      "ask": "Ile klawiszy ma według Ciebie to pianino?",
+      "u": "klawisze",
+      "t": 88,
+      "lo": 24,
+      "hi": 220
+    },
+    {
+      "short": "liczba krajów w Afryce",
+      "q": "Czy w Afryce jest więcej czy mniej niż {a} krajów?",
+      "less": "Mniej",
+      "more": "Więcej",
+      "ask": "Ile krajów według Ciebie tam jest?",
+      "u": "",
+      "t": 54,
+      "lo": 12,
+      "hi": 140
+    },
+    {
+      "short": "rok patentu na telefon",
+      "q": "Czy telefon został po raz pierwszy opatentowany przed rokiem {a} czy po nim?",
+      "less": "Przed",
+      "more": "Po",
+      "ask": "W którym roku, według Ciebie?",
+      "u": "",
+      "t": 1876,
+      "lo": 1690,
+      "hi": 1960
+    }
+  ],
+  "sunk": {
+    "ski": {
+      "story": "Kupiłeś bilet za $100 na weekend narciarski w Pine Ridge. Później kupiłeś bilet za $50 do Snow Valley, który ma Ci się bardziej podobać. Potem zauważasz, że oba wyjazdy wypadają w ten sam weekend, a żadnego biletu nie można sprzedać ani zwrócić.",
+      "q": "Na który wyjazd się wybierasz?",
+      "t": [
+        [
+          "Pine Ridge",
+          "$100",
+          "Kupiony jako pierwszy"
+        ],
+        [
+          "Snow Valley",
+          "$50",
+          "Więcej frajdy dla Ciebie"
+        ]
+      ]
+    },
+    "movie": {
+      "story": "Zapłaciłeś $15 za film. Po trzydziestu minutach nudzisz się i w ogóle Ci się nie podoba. Zwrotów nie ma.",
+      "q": "Co robisz?",
+      "opts": [
+        "Zostaję do końca: przecież za to zapłacono",
+        "Wychodzę i robię coś, co lubię"
+      ]
+    },
+    "app": {
+      "story": "Twoja firma wydała już 9 mln $ z budżetu 10 mln $ na nową aplikację. Konkurent właśnie wypuścił lepszą i tańszą aplikację, która robi to samo.",
+      "q": "Czy wydajesz ostatni 1 mln $ na dokończenie swojej aplikacji?",
+      "opts": [
+        "Tak, dokańczam: mamy już zrobione 90%",
+        "Nie, przerywam i przeznaczam pieniądze na coś innego"
+      ]
+    }
+  },
+  "frame": {
+    "gain": {
+      "story": "Pożar lasu zbliża się do miasteczka liczącego 600 domów. Strażacy mogą zastosować jeden z dwóch planów. Który wybierasz?",
+      "opts": [
+        "Plan A: 200 domów zostanie uratowanych.",
+        "Plan B: 1/3 szans, że wszystkie 600 domów zostanie uratowanych, i 2/3 szans, że nie zostanie uratowany żaden."
+      ]
+    },
+    "loss": {
+      "story": "Powódź zaraz uderzy w miasteczko liczące 600 domów. Inżynierowie mogą zastosować jeden z dwóch planów. Który wybierasz?",
+      "opts": [
+        "Plan C: 400 domów zostanie utraconych.",
+        "Plan D: 1/3 szans, że żaden dom nie zostanie utracony, i 2/3 szans, że utracone zostaną wszystkie 600 domów."
+      ]
+    }
+  },
+  "ruleOpts": [
+    "Dowolne trzy liczby, które rosną",
+    "Liczby parzyste, które rosną o 2",
+    "Liczby, które rosną o 2",
+    "Liczby, które rosną w równych odstępach"
+  ],
+  "base": {
+    "taxi": {
+      "story": "Pewnej nocy taksówka uderzyła w samochód i uciekła z miejsca wypadku. W tym mieście:",
+      "facts": [
+        "85% taksówek jest zielonych",
+        "15% taksówek jest niebieskich",
+        "Świadek twierdzi, że taksówka była niebieska. W testach ten świadek podaje kolor poprawnie w 80% przypadków"
+      ],
+      "q": "Jakie jest prawdopodobieństwo, że taksówka naprawdę była niebieska?",
+      "t": 41,
+      "typ": 80
+    },
+    "test": {
+      "story": "Test przesiewowy stosuje się przy rzadkiej chorobie:",
+      "facts": [
+        "1 na 100 osób ma tę chorobę",
+        "Test wykrywa 90% osób, które ją mają",
+        "Ale u 9% zdrowych osób wynik też jest pozytywny"
+      ],
+      "q": "Ktoś ma pozytywny wynik. Jakie jest prawdopodobieństwo, że naprawdę ma tę chorobę?",
+      "t": 9,
+      "typ": 90
+    }
+  },
+  "calib": [
+    {
+      "q": "Które miasto leży bardziej na północ?",
+      "o": [
+        "Londyn",
+        "Calgary"
+      ],
+      "a": 0
+    },
+    {
+      "q": "Który kraj ma więcej mieszkańców?",
+      "o": [
+        "Kanada",
+        "Polska"
+      ],
+      "a": 0
+    },
+    {
+      "q": "Która planeta ma więcej znanych księżyców?",
+      "o": [
+        "Jowisz",
+        "Saturn"
+      ],
+      "a": 1
+    },
+    {
+      "q": "Która budowla powstała pierwsza?",
+      "o": [
+        "Stonehenge",
+        "Wielka Piramida w Gizie"
+      ],
+      "a": 0
+    },
+    {
+      "q": "Który obszar ma większą powierzchnię?",
+      "o": [
+        "Grenlandia",
+        "Australia"
+      ],
+      "a": 1
+    },
+    {
+      "q": "Które zwierzę śpi zwykle dłużej w ciągu doby?",
+      "o": [
+        "Kot domowy",
+        "Koala"
+      ],
+      "a": 1
+    },
+    {
+      "q": "Która planeta ma gorętszą powierzchnię?",
+      "o": [
+        "Merkury",
+        "Wenus"
+      ],
+      "a": 1
+    },
+    {
+      "q": "Kleopatra żyła bliżej w czasie…",
+      "o": [
+        "pierwszego lądowania na Księżycu",
+        "budowy Wielkiej Piramidy"
+      ],
+      "a": 0
+    }
+  ],
+  "types": {
+    "anchor": [
+      "Echo",
+      "Pierwsza liczba, którą usłyszysz, zostaje z tobą.",
+      "Twoje szacunki dryfują w stronę liczb, które widziałeś tuż przedtem, nawet przypadkowych. To sprawia, że ceny, oferty pensji i etykiety typu „było $199” działają silniej, niż powinny.",
+      "Zanim cokolwiek oszacujesz albo zaczniesz negocjować, najpierw zapisz swoją liczbę, a potem spójrz na cudzą."
+    ],
+    "sunk": [
+      "Lojalista",
+      "Trudno ci odejść od tego, co zacząłeś.",
+      "Już wydane pieniądze, czas i wysiłek pociągają cię do kontynuowania, nawet gdy zatrzymanie byłoby dla ciebie korzystniejsze. Lojalność to siła, ale nie wobec złych inwestycji.",
+      "Zadaj sobie pytanie: gdybym jeszcze nic nie wydał, zacząłbym to dziś?"
+    ],
+    "confirm": [
+      "Obrońca",
+      "Chronisz swój pierwszy pomysł.",
+      "Gdy jakieś wyjaśnienie ci zaskoczy, szukasz dowodów, które do niego pasują, i rzadko testujesz, co mogłoby je obalić. Szybko czujesz, że masz rację, a to czasem oznacza, że kończysz szukanie zbyt wcześnie.",
+      "Do każdego pomysłu znajdź jeden test, który mógłby go obalić, i wykonaj go najpierw."
+    ],
+    "frame": [
+      "Lustro",
+      "Sformułowanie kształtuje twój wybór.",
+      "Reagujesz na to, jak opisano wybór, równie mocno jak na to, czym on jest. „Uratowane” i „stracone” ciągnęły cię w różnych kierunkach, choć fakty były te same.",
+      "Przeformułuj każdy ważny wybór na oba sposoby. Jeśli twoja odpowiedź się odwróci, zwolnij."
+    ],
+    "base": [
+      "Reflektor",
+      "Wyrazisty trop przyćmiewa całościowy obraz.",
+      "Konkretny szczegół, jak świadek czy wynik testu, przyciąga twoją uwagę i spycha na dalszy plan to, jak częste lub rzadkie jest to zjawisko w ogóle.",
+      "Zacznij od pytania „jak często to się zdarza w ogóle?”, a dopiero potem skoryguj pod wpływem tropu."
+    ],
+    "over": [
+      "Kapitan",
+      "Pewny kursu, nawet we mgle.",
+      "Twoja pewność wyprzedza twoją trafność. Zdecydowanie pomaga ci działać, ale może zasłaniać momenty, w których warto się upewnić.",
+      "Oceń swoją pewność liczbą i zapisuj, jak często masz rację."
+    ],
+    "clear": [
+      "Czysty Umysł",
+      "Trudno cię oszukać.",
+      "Żadna z sześciu pułapek tym razem cię nie złapała. Zignorowałeś przypadkowe liczby, oceniałeś przyszłość zamiast przeszłości i nie zawyżałeś swojej pewności.",
+      "Zachowaj pokorę: błędy poznawcze rosną pod wpływem stresu, presji czasu i wtedy, gdy stawka wydaje się osobista."
+    ]
+  },
+  "bias": {
+    "anchor": [
+      "Kotwiczenie",
+      "Liczba, którą właśnie widziałeś, nawet przypadkowa, przyciąga twój szacunek w swoją stronę.",
+      "W badaniu Tversky’ego i Kahnemana z 1974 roku osoby, które widziały, jak koło fortuny zatrzymuje się na 10, szacowały, że 25% członków ONZ to kraje afrykańskie. Ci, którzy widzieli 65, szacowali 45%.",
+      "Najpierw zrób własny szacunek, a dopiero potem spójrz na czyjąś liczbę."
+    ],
+    "sunk": [
+      "Koszt utopiony",
+      "Już wydane pieniądze lub czas utrudniają rezygnację, nawet gdy rezygnacja jest lepszym wyborem.",
+      "W badaniu Arkesa i Blumera z 1985 roku 33 z 61 studentów wybrało wycieczkę narciarską za $100, z której spodziewało się mniejszej frajdy, tylko dlatego, że kosztowała więcej.",
+      "Oceniaj tylko przyszłość: to, co już wydałeś, i tak przepadło."
+    ],
+    "confirm": [
+      "Efekt potwierdzenia",
+      "Testujemy pomysły, szukając dowodów, które je potwierdzają, a nie takich, które mogłyby je obalić.",
+      "W badaniu Petera Wasona z 1960 roku z tą samą zagadką 2-4-6 około 80% osób przy pierwszej próbie podało złą regułę.",
+      "Spróbuj udowodnić, że się mylisz: przetestuj przypadek, który według twojej teorii powinien zawieść."
+    ],
+    "frame": [
+      "Efekt ramkowania",
+      "Te same fakty odbieramy inaczej, gdy opisze się je jako zyski albo jako straty.",
+      "W badaniu Tversky'ego i Kahnemana z 1981 roku 72% osób wybrało bezpieczny plan, gdy opisano go jako liczbę uratowanych żyć, ale 78% wybrało plan ryzykowny, gdy ten sam wynik opisano jako liczbę zgonów.",
+      "Przeformułuj opcje odwrotnie i sprawdź, czy twój wybór nadal się broni."
+    ],
+    "base": [
+      "Ignorowanie częstości bazowej",
+      "Konkretna wskazówka sprawia, że zapominamy, jak często (albo rzadko) coś w ogóle się zdarza.",
+      "W zagadce taksówek większość ludzi podaje około 80%, ale poprawna odpowiedź to 41%, ponieważ niebieskie taksówki są rzadkie. W przypadku testu przesiewowego tylko około 9% osób z pozytywnym wynikiem faktycznie jest chorych.",
+      "Zacznij od częstości bazowej, a potem ją skoryguj. Wyobraź sobie 100 prawdziwych osób albo samochodów."
+    ],
+    "over": [
+      "Nadmierna pewność siebie",
+      "Czujemy się pewniej, niż uzasadnia nasza trafność.",
+      "W klasycznych badaniach kalibracji Fischhoffa, Slovica i Lichtensteina (1977) odpowiedzi, w których ludzie byli „w 100% pewni”, okazywały się błędne w około 20% przypadków.",
+      "Przypisz swojej pewności liczbę, a później sprawdź, jak często okazywała się trafna."
+    ]
+  }
+}

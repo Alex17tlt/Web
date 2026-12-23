@@ -1,0 +1,569 @@
+{
+  "minutes": "12",
+  "maps": [
+    {
+      "g": [
+        "K....",
+        "TTW..",
+        "W...H",
+        "...T.",
+        "..WT."
+      ],
+      "c": [
+        [
+          "dir",
+          "H",
+          "W"
+        ],
+        [
+          "adj",
+          "T"
+        ],
+        [
+          "nadj",
+          "W"
+        ],
+        [
+          "row",
+          "W"
+        ]
+      ],
+      "a": [
+        2,
+        3
+      ]
+    },
+    {
+      "g": [
+        ".T...",
+        "WT...",
+        "KT.T.",
+        "..W..",
+        "...WH"
+      ],
+      "c": [
+        [
+          "dir",
+          "H",
+          "N"
+        ],
+        [
+          "row",
+          "W"
+        ],
+        [
+          "nadj",
+          "T"
+        ],
+        [
+          "col",
+          "W"
+        ]
+      ],
+      "a": [
+        3,
+        0
+      ]
+    },
+    {
+      "g": [
+        "...T.",
+        "T..KW",
+        "....W",
+        "..WHT",
+        "..T.."
+      ],
+      "c": [
+        [
+          "nadj",
+          "K"
+        ],
+        [
+          "col",
+          "W"
+        ],
+        [
+          "nadj",
+          "W"
+        ],
+        [
+          "dir",
+          "K",
+          "W"
+        ]
+      ],
+      "a": [
+        0,
+        2
+      ]
+    },
+    {
+      "g": [
+        "W..TW",
+        "...T.",
+        ".W.H.",
+        "....T",
+        ".T.K."
+      ],
+      "c": [
+        [
+          "nadj",
+          "W"
+        ],
+        [
+          "dir",
+          "K",
+          "N"
+        ],
+        [
+          "dir",
+          "H",
+          "W"
+        ],
+        [
+          "col",
+          "W"
+        ]
+      ],
+      "a": [
+        3,
+        0
+      ]
+    },
+    {
+      "g": [
+        "HW...",
+        "T....",
+        ".TT..",
+        "W.T..",
+        ".W..K"
+      ],
+      "c": [
+        [
+          "dist",
+          "K",
+          4
+        ],
+        [
+          "dir",
+          "K",
+          "W"
+        ],
+        [
+          "nadj",
+          "T"
+        ],
+        [
+          "dir",
+          "H",
+          "E"
+        ]
+      ],
+      "a": [
+        1,
+        3
+      ]
+    },
+    {
+      "g": [
+        "T....",
+        "W.TT.",
+        "H..W.",
+        "...TW",
+        "....K"
+      ],
+      "c": [
+        [
+          "dir",
+          "K",
+          "W"
+        ],
+        [
+          "nadj",
+          "H"
+        ],
+        [
+          "col",
+          "W"
+        ],
+        [
+          "nadj",
+          "T"
+        ]
+      ],
+      "a": [
+        4,
+        0
+      ]
+    }
+  ],
+  "tunnels": [
+    {
+      "at": 0.35,
+      "near": 20,
+      "risk": 40,
+      "far": 60
+    },
+    {
+      "at": 0.45,
+      "near": 40,
+      "risk": 30,
+      "far": 70
+    },
+    {
+      "at": 0.3,
+      "near": 30,
+      "risk": 50,
+      "far": 60
+    }
+  ],
+  "lasers": [
+    {
+      "row": 1,
+      "targets": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "walls": [
+        [
+          1,
+          4
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "max": 2,
+      "min": 3
+    },
+    {
+      "row": 2,
+      "targets": [
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "walls": [
+        [
+          2,
+          4
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "min": 4
+    },
+    {
+      "row": 0,
+      "targets": [
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "walls": [
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "min": 5
+    }
+  ],
+  "ui": {
+    "tag": "Mente estratégica · 12 minutos",
+    "title": "Pensas como um <em>estratega</em>?",
+    "desc": "Cava um túnel, desvia a luz com espelhos, apanha as pessoas em contradições, mantém a calma sob provocação e encontra um tesouro escondido. Cinco competências, um perfil.",
+    "parts": "partes",
+    "minutes": "minutos",
+    "typesN": "tipos",
+    "start": "Iniciar o teste",
+    "go": "Iniciar",
+    "partOf": "Parte {n} de {t}",
+    "next": "Seguinte",
+    "rules": [
+      "Todas as tarefas são práticas: nas perguntas de personalidade não há respostas certas nem erradas.",
+      "Umas tarefas testam a paciência, outras a velocidade e a precisão.",
+      "Lê a instrução breve antes de cada tarefa.",
+      "Tudo fica em pausa se saíres da app."
+    ],
+    "disclaimer": "Este teste mede cinco competências práticas com tarefas curtas: paciência com recompensas, planeamento antecipado, deteção de incoerências, inibição sob provocação e lógica dedutiva. É uma autoavaliação lúdica, não um teste clínico nem padronizado.",
+    "sec": {
+      "pat": {
+        "name": "Paciência",
+        "title": "O túnel",
+        "instr": "Mantém o botão premido para cavar em direção à saída. A meio do caminho aparece um atalho arriscado: usa-o ou continua a cavar. Três túneis."
+      },
+      "str": {
+        "name": "Estratégia",
+        "title": "O robot laser",
+        "instr": "Ajuda o robot a acordar todos os cristais sonolentos com o laser. Coloca espelhos para desviar o feixe. O feixe move-se à medida que avanças, mas quanto menos jogadas usares, maior a tua pontuação. Três puzzles."
+      },
+      "ppl": {
+        "name": "Ler as pessoas",
+        "title": "Algo não bate certo",
+        "instr": "Cinco pessoas contam-te quem são. Em cada história, toca na frase que contradiz outra."
+      },
+      "cmp": {
+        "name": "Sangue-frio",
+        "title": "Mantém a calma",
+        "instr": "Durante 40 segundos, toca nas caras calmas e nunca nas zangadas, não importa o que o ecrã te disser."
+      },
+      "lgc": {
+        "name": "Lógica",
+        "title": "O tesouro escondido",
+        "instr": "Usa as pistas para descobrir o único quadrado onde o tesouro está enterrado. Elimina quadrados e depois cava uma só vez."
+      }
+    },
+    "patQ": "Cava em direção à saída",
+    "patH": "Mantém o botão premido para cavar, solta para pausar.",
+    "tunnelN": "Túnel {n} de {t}",
+    "points": "Pontos",
+    "riskW": "risco",
+    "safeW": "seguro",
+    "hold": "Mantém premido para cavar",
+    "climb": "Sai por aqui",
+    "keep": "Continua a cavar",
+    "caught": "Apanharam-te no atalho! Sem pontos desta vez.",
+    "gotP": "+{p} pontos",
+    "strQ": "Acorda todos os cristais",
+    "strH": "Pensa primeiro: cada toque conta como uma jogada.",
+    "strTip": "Toca numa peça: coloca um espelho, roda-o, remove-o",
+    "moves": "Jogadas: {n}",
+    "mirrorsW": "Espelhos:",
+    "skipB": "Saltar o puzzle",
+    "mirrors": "Espelhos: {n} de 3",
+    "shots": "Tiros restantes: {n}",
+    "fire": "Disparar o raio",
+    "lzOk": "Brilhante! Resolvido em {n} jogadas.",
+    "lzNo": "Ficaste sem tiros. A avançar.",
+    "pplQ": "Descobre o que não bate certo",
+    "pplH": "Toca numa frase que contradiga outra.",
+    "pplOk": "Bem visto!",
+    "pplNo": "Quase. As frases realçadas contradizem-se entre si.",
+    "cmpQ": "Toca apenas nas caras calmas",
+    "cmpH": "Ignora as caras zangadas e tudo o que o ecrã te disser.",
+    "startB": "Começar",
+    "tapIt": "Toca",
+    "dontTap": "Nunca toques",
+    "taunts": [
+      "Demasiado lento!",
+      "É tudo o que tens?",
+      "Todos os outros são mais rápidos.",
+      "Vamos, despacha-te!",
+      "Faltou-te uma!",
+      "A sério?"
+    ],
+    "cmpRes": "Feito! Caras zangadas tocadas: {c}. Caras calmas que não tocaste: {m}.",
+    "lgcQ": "Encontra o tesouro",
+    "lgcH": "\"Ao lado\" e \"passos\" contam apenas para cima, para baixo, para a esquerda e para a direita.",
+    "markB": "Eliminar",
+    "digB": "Cava aqui",
+    "lgcOk": "Tesouro encontrado!",
+    "lgcNo": "Não era aqui. O baú estava no quadrado indicado.",
+    "noun": {
+      "T": "uma árvore",
+      "W": "a água",
+      "H": "a casa",
+      "K": "a rocha"
+    },
+    "noun2": {
+      "T": "uma árvore",
+      "W": "a água",
+      "H": "a casa",
+      "K": "a rocha"
+    },
+    "cl": {
+      "adj": "Está ao lado de: {a}.",
+      "nadj": "Não está ao lado de: {a}.",
+      "row": "Está na mesma linha que {a}.",
+      "col": "Está na mesma coluna que {a}.",
+      "dist": "Está a exatamente {k} passos de: {a}.",
+      "dir": "Está {d}: {a}."
+    },
+    "dirs": {
+      "N": "numa linha acima de",
+      "S": "numa linha abaixo de",
+      "E": "na coluna à direita de",
+      "W": "na coluna à esquerda de"
+    },
+    "index": "Índice mental",
+    "yourType": "O teu tipo",
+    "trainK": "Treina-o:",
+    "tipH": "O teu próximo passo",
+    "again": "Repetir o teste",
+    "y": {
+      "pat": "Continuaste a cavar em {n} de 3 túneis e marcaste {p} pontos.",
+      "strOk": "Puzzle {k}: resolvido em {n} movimentos.",
+      "strNo": "Puzzle {k}: não resolvido.",
+      "ppl": "Detetaste {n} de 5 contradições.",
+      "cmp": "Tocaste em {c} de {p} caras zangadas e falhaste {m} calmas.",
+      "lgc": "Encontraste {n} de 2 tesouros."
+    },
+    "backAria": "Voltar aos testes",
+    "navLabel": "Testes",
+    "backTests": "Voltar aos testes"
+  },
+  "people": [
+    {
+      "name": "Daniel",
+      "s": [
+        "Há dez anos que sou vegetariano.",
+        "No fim de semana passado experimentei um restaurante novo.",
+        "O bife deles foi o melhor que já comi.",
+        "Com certeza que vou voltar."
+      ],
+      "pair": [
+        0,
+        2
+      ]
+    },
+    {
+      "name": "Sophie",
+      "s": [
+        "As festas cá em casa são sempre tranquilas.",
+        "Normalmente levo a sobremesa.",
+        "Sou filho único, por isso somos só os meus pais e eu.",
+        "Todos os anos brigo com o meu irmão pela última fatia de tarte."
+      ],
+      "pair": [
+        2,
+        3
+      ]
+    },
+    {
+      "name": "Marcus",
+      "s": [
+        "Cresci numa quinta com muitos animais.",
+        "Sou gravemente alérgico a gatos.",
+        "Agora vivo na cidade com o meu cão.",
+        "Os meus dois gatos dormem na minha almofada todas as noites."
+      ],
+      "pair": [
+        1,
+        3
+      ]
+    },
+    {
+      "name": "Olivia",
+      "s": [
+        "Adoro viajar de comboio.",
+        "Nunca estive num avião na minha vida.",
+        "O Japão é o meu país preferido.",
+        "No meu voo para Tóquio vi três filmes."
+      ],
+      "pair": [
+        1,
+        3
+      ]
+    },
+    {
+      "name": "Ethan",
+      "s": [
+        "Odeio levantar-me cedo.",
+        "Trabalho turnos noturnos num hospital.",
+        "Normalmente já estou a dormir às 22h.",
+        "Os fins de semana são para longos passeios."
+      ],
+      "pair": [
+        1,
+        2
+      ]
+    }
+  ],
+  "types": {
+    "pat": [
+      "O Jogador de Longo Prazo",
+      "Esperas pelo momento certo.",
+      "Sabes resistir a vitórias rápidas e arriscadas e continuar a trabalhar para o prémio maior. O tempo está do teu lado, porque és tu que o usas.",
+      "Escolhe um objetivo que leve um ano e planeia o primeiro pequeno passo esta semana."
+    ],
+    "str": [
+      "O Jogador de Xadrez",
+      "Vês várias jogadas à frente.",
+      "Pensas em cadeias de causa e efeito e preparas tudo de modo a que uma jogada faça o trabalho de três.",
+      "Antes da tua próxima decisão, esboça três jogadas possíveis e como cada uma poderia desenrolar-se."
+    ],
+    "ppl": [
+      "O Leitor",
+      "Reparas no que não bate certo.",
+      "As incoerências nas histórias saltam-te à vista. As pessoas têm dificuldade em enganar-te e sentes quando vale a pena fazer mais uma pergunta.",
+      "Em vez de acusar, pratica fazer perguntas abertas de seguimento: a verdade costuma aparecer sozinha."
+    ],
+    "cmp": [
+      "A Cara de Pedra",
+      "Nada te tira do sério.",
+      "A pressão e a provocação não te fazem errar. Manténs-te preciso enquanto os outros reagem.",
+      "Usa a tua calma para liderar: nos momentos de tensão, abranda o ritmo para todos à tua volta."
+    ],
+    "lgc": [
+      "O Decifrador de Códigos",
+      "Dão-te pistas e tu encontras a resposta.",
+      "Combinas factos dispersos numa só conclusão clara e gostas de eliminar o impossível.",
+      "Experimenta puzzles de lógica mais difíceis com um limite de tempo leve, para afiar tanto a velocidade como a precisão."
+    ],
+    "master": [
+      "O Estratega",
+      "Paciente, estratégico e difícil de enganar.",
+      "Combinas paciência, planeamento, leitura das pessoas, calma e lógica. Essa mistura rara permite-te jogar a longo prazo e ganhar.",
+      "Ensina uma das tuas capacidades a outra pessoa: explicá-la vai torná-la ainda mais forte."
+    ]
+  },
+  "traits": {
+    "pat": [
+      "Paciência",
+      "A capacidade de abdicar de uma vitória rápida e arriscada para conquistar, mais tarde, uma maior e mais segura.",
+      "Quando sentires o impulso de agarrar uma vitória rápida, espera mais um passo e compara os dois resultados."
+    ],
+    "str": [
+      "Estratégia",
+      "Planear várias jogadas à frente e perceber como uma ação leva à seguinte.",
+      "Antes de agir, antecipa as próximas três jogadas na tua cabeça, incluindo o que pode correr mal."
+    ],
+    "ppl": [
+      "Ler as pessoas",
+      "Reparar quando o que alguém diz não bate certo.",
+      "Está atento a detalhes que contrariam o que foi dito antes e faz uma pergunta de seguimento com calma."
+    ],
+    "cmp": [
+      "Compostura",
+      "Manter a calma e a precisão quando alguém tenta apressar-te ou provocar-te.",
+      "Se te provocarem, faz uma respiração lenta antes de responder. A velocidade raramente vale um erro."
+    ],
+    "lgc": [
+      "Lógica",
+      "Combinar várias pistas para encontrar a única resposta que se encaixa em todas.",
+      "Elimina primeiro o que é impossível: a resposta é muitas vezes o que sobra."
+    ]
+  }
+}

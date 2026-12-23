@@ -1,0 +1,569 @@
+{
+  "minutes": "12",
+  "maps": [
+    {
+      "g": [
+        "K....",
+        "TTW..",
+        "W...H",
+        "...T.",
+        "..WT."
+      ],
+      "c": [
+        [
+          "dir",
+          "H",
+          "W"
+        ],
+        [
+          "adj",
+          "T"
+        ],
+        [
+          "nadj",
+          "W"
+        ],
+        [
+          "row",
+          "W"
+        ]
+      ],
+      "a": [
+        2,
+        3
+      ]
+    },
+    {
+      "g": [
+        ".T...",
+        "WT...",
+        "KT.T.",
+        "..W..",
+        "...WH"
+      ],
+      "c": [
+        [
+          "dir",
+          "H",
+          "N"
+        ],
+        [
+          "row",
+          "W"
+        ],
+        [
+          "nadj",
+          "T"
+        ],
+        [
+          "col",
+          "W"
+        ]
+      ],
+      "a": [
+        3,
+        0
+      ]
+    },
+    {
+      "g": [
+        "...T.",
+        "T..KW",
+        "....W",
+        "..WHT",
+        "..T.."
+      ],
+      "c": [
+        [
+          "nadj",
+          "K"
+        ],
+        [
+          "col",
+          "W"
+        ],
+        [
+          "nadj",
+          "W"
+        ],
+        [
+          "dir",
+          "K",
+          "W"
+        ]
+      ],
+      "a": [
+        0,
+        2
+      ]
+    },
+    {
+      "g": [
+        "W..TW",
+        "...T.",
+        ".W.H.",
+        "....T",
+        ".T.K."
+      ],
+      "c": [
+        [
+          "nadj",
+          "W"
+        ],
+        [
+          "dir",
+          "K",
+          "N"
+        ],
+        [
+          "dir",
+          "H",
+          "W"
+        ],
+        [
+          "col",
+          "W"
+        ]
+      ],
+      "a": [
+        3,
+        0
+      ]
+    },
+    {
+      "g": [
+        "HW...",
+        "T....",
+        ".TT..",
+        "W.T..",
+        ".W..K"
+      ],
+      "c": [
+        [
+          "dist",
+          "K",
+          4
+        ],
+        [
+          "dir",
+          "K",
+          "W"
+        ],
+        [
+          "nadj",
+          "T"
+        ],
+        [
+          "dir",
+          "H",
+          "E"
+        ]
+      ],
+      "a": [
+        1,
+        3
+      ]
+    },
+    {
+      "g": [
+        "T....",
+        "W.TT.",
+        "H..W.",
+        "...TW",
+        "....K"
+      ],
+      "c": [
+        [
+          "dir",
+          "K",
+          "W"
+        ],
+        [
+          "nadj",
+          "H"
+        ],
+        [
+          "col",
+          "W"
+        ],
+        [
+          "nadj",
+          "T"
+        ]
+      ],
+      "a": [
+        4,
+        0
+      ]
+    }
+  ],
+  "tunnels": [
+    {
+      "at": 0.35,
+      "near": 20,
+      "risk": 40,
+      "far": 60
+    },
+    {
+      "at": 0.45,
+      "near": 40,
+      "risk": 30,
+      "far": 70
+    },
+    {
+      "at": 0.3,
+      "near": 30,
+      "risk": 50,
+      "far": 60
+    }
+  ],
+  "lasers": [
+    {
+      "row": 1,
+      "targets": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "walls": [
+        [
+          1,
+          4
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "max": 2,
+      "min": 3
+    },
+    {
+      "row": 2,
+      "targets": [
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "walls": [
+        [
+          2,
+          4
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "min": 4
+    },
+    {
+      "row": 0,
+      "targets": [
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "walls": [
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "min": 5
+    }
+  ],
+  "ui": {
+    "tag": "Strategisk sind · 12 minutter",
+    "title": "Tænker du som en <em>mastermind</em>?",
+    "desc": "Grav en tunnel, bøj lys med spejle, tag folk i modstrid, bevar roen under provokation og find en skjult skat. Fem færdigheder, én profil.",
+    "parts": "dele",
+    "minutes": "minutter",
+    "typesN": "typer",
+    "start": "Start testen",
+    "go": "Start",
+    "partOf": "Del {n} af {t}",
+    "next": "Næste",
+    "rules": [
+      "Hver opgave er praktisk: ingen rigtige eller forkerte personlighedssvar.",
+      "Nogle opgaver tester tålmodighed, andre hastighed og præcision.",
+      "Læs den korte instruktion før hver opgave.",
+      "Alt sættes på pause, hvis du forlader appen."
+    ],
+    "disclaimer": "Denne test måler fem praktiske færdigheder med korte opgaver: tålmodighed med belønninger, planlægning, at spotte uoverensstemmelser, impulskontrol under provokation og deduktiv logik. Det er en legende selvvurdering, ikke en klinisk eller standardiseret test.",
+    "sec": {
+      "pat": {
+        "name": "Tålmodighed",
+        "title": "Tunnelen",
+        "instr": "Hold knappen nede for at grave mod udgangen. Halvvejes finder du en risikabel genvej: tag den eller grav videre. Tre tunneler."
+      },
+      "str": {
+        "name": "Strategi",
+        "title": "Laserrobotten",
+        "instr": "Hjælp robotten med at vække alle de søvnige krystaller med sin laser. Placér spejle for at bøje strålen. Strålen flytter sig, efterhånden som du kommer videre, men jo færre træk du bruger, jo højere bliver din score. Tre puslespil."
+      },
+      "ppl": {
+        "name": "Læse folk",
+        "title": "Noget passer ikke sammen",
+        "instr": "Fem personer fortæller om sig selv. I hver historie skal du trykke på en sætning, der modsiger en anden."
+      },
+      "cmp": {
+        "name": "Ro",
+        "title": "Bevar roen",
+        "instr": "I 40 sekunder skal du trykke på de rolige ansigter og aldrig de vrede – uanset hvad skærmen siger til dig."
+      },
+      "lgc": {
+        "name": "Logik",
+        "title": "Den skjulte skat",
+        "instr": "Brug ledetrådene til at finde det ene felt, hvor skatten er begravet. Udeluk felter, og grav én gang."
+      }
+    },
+    "patQ": "Grav mod udgangen",
+    "patH": "Hold knappen nede for at grave, slip for at pause.",
+    "tunnelN": "Tunnel {n} af {t}",
+    "points": "Point",
+    "riskW": "risiko",
+    "safeW": "sikker",
+    "hold": "Hold nede for at grave",
+    "climb": "Klatr op her",
+    "keep": "Grav videre",
+    "caught": "Opdaget ved genvejen! Ingen point denne gang.",
+    "gotP": "+{p} point",
+    "strQ": "Væk alle krystallerne",
+    "strH": "Tænk først: hvert tryk tæller som et træk.",
+    "strTip": "Tryk på en flise: placér et spejl, drej det, fjern det",
+    "moves": "Træk: {n}",
+    "mirrorsW": "Spejle:",
+    "skipB": "Spring opgaven over",
+    "mirrors": "Spejle: {n} af 3",
+    "shots": "Skud tilbage: {n}",
+    "fire": "Affyr strålen",
+    "lzOk": "Brillant! Løst på {n} træk.",
+    "lzNo": "Ikke flere skud. Videre.",
+    "pplQ": "Find det, der ikke stemmer",
+    "pplH": "Tryk på en sætning, der modsiger en anden.",
+    "pplOk": "Godt opdaget!",
+    "pplNo": "Ikke helt. De fremhævede sætninger modsiger hinanden.",
+    "cmpQ": "Tryk kun på de rolige ansigter",
+    "cmpH": "Ignorér de vrede og alt, hvad skærmen siger til dig.",
+    "startB": "Start",
+    "tapIt": "Tryk",
+    "dontTap": "Tryk aldrig",
+    "taunts": [
+      "For langsom!",
+      "Er det alt, du har?",
+      "Alle andre er hurtigere.",
+      "Kom nu, skynd dig!",
+      "Du missede en!",
+      "Virkelig?"
+    ],
+    "cmpRes": "Færdig! Trykkede vrede ansigter: {c}. Missede rolige ansigter: {m}.",
+    "lgcQ": "Find skatten",
+    "lgcH": "\"Ved siden af\" og \"trin\" tæller kun op, ned, til venstre og til højre.",
+    "markB": "Udeluk",
+    "digB": "Grav her",
+    "lgcOk": "Skat fundet!",
+    "lgcNo": "Ikke her. Kisten var i det viste felt.",
+    "noun": {
+      "T": "et træ",
+      "W": "vand",
+      "H": "huset",
+      "K": "klippen"
+    },
+    "noun2": {
+      "T": "et træ",
+      "W": "vand",
+      "H": "huset",
+      "K": "klippen"
+    },
+    "cl": {
+      "adj": "Den er ved siden af {a}.",
+      "nadj": "Den er ikke ved siden af {a}.",
+      "row": "Den er i samme række som {a}.",
+      "col": "Den er i samme kolonne som {a}.",
+      "dist": "Den er præcis {k} trin fra {a}.",
+      "dir": "Den er {d} {a}."
+    },
+    "dirs": {
+      "N": "en række over",
+      "S": "en række under",
+      "E": "i en kolonne til højre for",
+      "W": "i en kolonne til venstre for"
+    },
+    "index": "Hjerneindeks",
+    "yourType": "Din type",
+    "trainK": "Træn det:",
+    "tipH": "Dit næste skridt",
+    "again": "Tag testen igen",
+    "y": {
+      "pat": "Du gravede videre i {n} af 3 tunneler og scorede {p} point.",
+      "strOk": "Puslespil {k}: løst på {n} træk.",
+      "strNo": "Puslespil {k}: ikke løst.",
+      "ppl": "Du fandt {n} af 5 modsigelser.",
+      "cmp": "Du trykkede på {c} af {p} vrede ansigter og missede {m} rolige.",
+      "lgc": "Du fandt {n} af 2 skatte."
+    },
+    "backAria": "Tilbage til testene",
+    "navLabel": "Tests",
+    "backTests": "Tilbage til testene"
+  },
+  "people": [
+    {
+      "name": "Daniel",
+      "s": [
+        "Jeg har været vegetar i ti år.",
+        "Sidste weekend prøvede jeg en ny restaurant.",
+        "Deres bøf var den bedste, jeg nogensinde har fået.",
+        "Jeg kommer helt sikkert igen."
+      ],
+      "pair": [
+        0,
+        2
+      ]
+    },
+    {
+      "name": "Sophie",
+      "s": [
+        "Højtiderne hos os er altid stille.",
+        "Jeg plejer at tage dessert med.",
+        "Jeg er enebarn, så det er kun mine forældre og mig.",
+        "Hvert år skændes jeg med min bror om det sidste stykke tærte."
+      ],
+      "pair": [
+        2,
+        3
+      ]
+    },
+    {
+      "name": "Marcus",
+      "s": [
+        "Jeg voksede op på en farm med masser af dyr.",
+        "Jeg er svært allergisk over for katte.",
+        "Nu bor jeg i byen med min hund.",
+        "Mine to katte sover på min pude hver nat."
+      ],
+      "pair": [
+        1,
+        3
+      ]
+    },
+    {
+      "name": "Olivia",
+      "s": [
+        "Jeg elsker at rejse med tog.",
+        "Jeg har aldrig i mit liv været ombord på et fly.",
+        "Japan er mit yndlingsland.",
+        "På min flyvetur til Tokyo så jeg tre film."
+      ],
+      "pair": [
+        1,
+        3
+      ]
+    },
+    {
+      "name": "Ethan",
+      "s": [
+        "Jeg hader at stå tidligt op.",
+        "Jeg arbejder nathold på et hospital.",
+        "Jeg er normalt faldet i søvn inden kl. 22.",
+        "Weekender er til lange gåture."
+      ],
+      "pair": [
+        1,
+        2
+      ]
+    }
+  ],
+  "types": {
+    "pat": [
+      "Den tålmodige spiller",
+      "Du venter på det rigtige øjeblik.",
+      "Du kan afholde dig fra hurtige, risikable gevinster og blive ved at arbejde hen mod den større præmie. Tiden er på din side, fordi du udnytter den.",
+      "Vælg ét mål, der tager et år, og planlæg det første lille skridt i denne uge."
+    ],
+    "str": [
+      "Skakspilleren",
+      "Du ser flere træk frem.",
+      "Du tænker i kæder af årsag og virkning og lægger tingene an, så ét træk gør arbejdet for tre.",
+      "Skitser tre mulige træk, og hvordan hvert af dem kan udspille sig, inden du træffer din næste beslutning."
+    ],
+    "ppl": [
+      "Læseren",
+      "Du lægger mærke til, hvad der ikke hænger sammen.",
+      "Uoverensstemmelser i historier springer i øjnene på dig. Folk har svært ved at narre dig, og du mærker, hvornår du skal stille ét spørgsmål mere.",
+      "Øv dig i at stille åbne opfølgningsspørgsmål i stedet for at anklage: Sandheden kommer som regel frem af sig selv."
+    ],
+    "cmp": [
+      "Stenansigtet",
+      "Intet kommer under huden på dig.",
+      "Pres og provokationer får dig ikke til at begå fejl. Du forbliver præcis, mens andre reagerer.",
+      "Brug din ro til at lede: Når det bliver spændt, så sænk tempoet for alle omkring dig."
+    ],
+    "lgc": [
+      "Kodeknækkeren",
+      "Giv dig nogle ledetråde, så finder du svaret.",
+      "Du kombinerer spredte fakta til én klar konklusion og nyder at udelukke det umulige.",
+      "Prøv sværere logiske puslespil med en let tidsgrænse for at skærpe både tempo og præcision."
+    ],
+    "master": [
+      "Masterminden",
+      "Tålmodig, strategisk og svær at narre.",
+      "Du kombinerer tålmodighed, planlægning, indsigt i mennesker, ro og logik. Den sjældne blanding gør det muligt for dig at spille lange spil og vinde dem.",
+      "Lær en af dine færdigheder videre til en anden: At forklare den gør den endnu stærkere."
+    ]
+  },
+  "traits": {
+    "pat": [
+      "Tålmodighed",
+      "Evnen til at opgive en hurtig, risikabel gevinst til fordel for en større, sikrere senere.",
+      "Når du føler trangen til at snuppe en hurtig gevinst, så vent ét træk mere og sammenlign de to udfald."
+    ],
+    "str": [
+      "Strategi",
+      "At planlægge flere træk frem og se, hvordan én handling fører til den næste.",
+      "Inden du handler, så gennemgå de næste tre træk i hovedet, inklusive hvad der kan gå galt."
+    ],
+    "ppl": [
+      "At læse folk",
+      "At lægge mærke til, hvornår det, en person siger, ikke hænger sammen.",
+      "Lyt efter detaljer, der strider imod, hvad der blev sagt tidligere, og stil et roligt opfølgningsspørgsmål."
+    ],
+    "cmp": [
+      "Koldblodighed",
+      "At holde sig rolig og præcis, når nogen prøver at stresse eller provokere dig.",
+      "Når du bliver provokeret, så tag ét langsomt åndedrag, inden du svarer. Hastighed er sjældent en fejl værd."
+    ],
+    "lgc": [
+      "Logik",
+      "At kombinere flere ledetråde for at finde det ene svar, der passer til dem alle.",
+      "Streg det umulige ud først: Svaret er ofte det, der er tilbage."
+    ]
+  }
+}

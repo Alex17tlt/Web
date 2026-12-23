@@ -1,0 +1,569 @@
+{
+  "minutes": "12",
+  "maps": [
+    {
+      "g": [
+        "K....",
+        "TTW..",
+        "W...H",
+        "...T.",
+        "..WT."
+      ],
+      "c": [
+        [
+          "dir",
+          "H",
+          "W"
+        ],
+        [
+          "adj",
+          "T"
+        ],
+        [
+          "nadj",
+          "W"
+        ],
+        [
+          "row",
+          "W"
+        ]
+      ],
+      "a": [
+        2,
+        3
+      ]
+    },
+    {
+      "g": [
+        ".T...",
+        "WT...",
+        "KT.T.",
+        "..W..",
+        "...WH"
+      ],
+      "c": [
+        [
+          "dir",
+          "H",
+          "N"
+        ],
+        [
+          "row",
+          "W"
+        ],
+        [
+          "nadj",
+          "T"
+        ],
+        [
+          "col",
+          "W"
+        ]
+      ],
+      "a": [
+        3,
+        0
+      ]
+    },
+    {
+      "g": [
+        "...T.",
+        "T..KW",
+        "....W",
+        "..WHT",
+        "..T.."
+      ],
+      "c": [
+        [
+          "nadj",
+          "K"
+        ],
+        [
+          "col",
+          "W"
+        ],
+        [
+          "nadj",
+          "W"
+        ],
+        [
+          "dir",
+          "K",
+          "W"
+        ]
+      ],
+      "a": [
+        0,
+        2
+      ]
+    },
+    {
+      "g": [
+        "W..TW",
+        "...T.",
+        ".W.H.",
+        "....T",
+        ".T.K."
+      ],
+      "c": [
+        [
+          "nadj",
+          "W"
+        ],
+        [
+          "dir",
+          "K",
+          "N"
+        ],
+        [
+          "dir",
+          "H",
+          "W"
+        ],
+        [
+          "col",
+          "W"
+        ]
+      ],
+      "a": [
+        3,
+        0
+      ]
+    },
+    {
+      "g": [
+        "HW...",
+        "T....",
+        ".TT..",
+        "W.T..",
+        ".W..K"
+      ],
+      "c": [
+        [
+          "dist",
+          "K",
+          4
+        ],
+        [
+          "dir",
+          "K",
+          "W"
+        ],
+        [
+          "nadj",
+          "T"
+        ],
+        [
+          "dir",
+          "H",
+          "E"
+        ]
+      ],
+      "a": [
+        1,
+        3
+      ]
+    },
+    {
+      "g": [
+        "T....",
+        "W.TT.",
+        "H..W.",
+        "...TW",
+        "....K"
+      ],
+      "c": [
+        [
+          "dir",
+          "K",
+          "W"
+        ],
+        [
+          "nadj",
+          "H"
+        ],
+        [
+          "col",
+          "W"
+        ],
+        [
+          "nadj",
+          "T"
+        ]
+      ],
+      "a": [
+        4,
+        0
+      ]
+    }
+  ],
+  "tunnels": [
+    {
+      "at": 0.35,
+      "near": 20,
+      "risk": 40,
+      "far": 60
+    },
+    {
+      "at": 0.45,
+      "near": 40,
+      "risk": 30,
+      "far": 70
+    },
+    {
+      "at": 0.3,
+      "near": 30,
+      "risk": 50,
+      "far": 60
+    }
+  ],
+  "lasers": [
+    {
+      "row": 1,
+      "targets": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "walls": [
+        [
+          1,
+          4
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "max": 2,
+      "min": 3
+    },
+    {
+      "row": 2,
+      "targets": [
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "walls": [
+        [
+          2,
+          4
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "min": 4
+    },
+    {
+      "row": 0,
+      "targets": [
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "walls": [
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "min": 5
+    }
+  ],
+  "ui": {
+    "tag": "Stratēģisks prāts · 12 minūtes",
+    "title": "Vai domā kā <em>stratēģis</em>?",
+    "desc": "Rac tuneli, novirzi gaismu ar spoguļiem, atklāj pretrunas cilvēku stāstos, saglabā mieru, kad tevi kairina, un atrodi paslēptu dārgumu. Piecas prasmes, viens profils.",
+    "parts": "daļas",
+    "minutes": "minūtes",
+    "typesN": "tipi",
+    "start": "Sākt testu",
+    "go": "Sākt",
+    "partOf": "{n}. daļa no {t}",
+    "next": "Tālāk",
+    "rules": [
+      "Katrs uzdevums ir praktisks: nekādu pareizu vai nepareizu atbilžu par personību.",
+      "Daži uzdevumi pārbauda pacietību, citi — ātrumu un precizitāti.",
+      "Pirms katra uzdevuma izlasi īso pamācību.",
+      "Ja izies no lietotnes, viss apstājas."
+    ],
+    "disclaimer": "Šis tests ar īsiem uzdevumiem mēra piecas praktiskās prasmes: pacietību atlīdzības iegūšanai, plānošanu uz priekšu, pretrunu pamanīšanu, savaldīšanos kairinājumā un deduktīvo loģiku. Tas ir rotaļīgs pašvērtējums, nevis klīnisks vai standartizēts tests.",
+    "sec": {
+      "pat": {
+        "name": "Pacietība",
+        "title": "Tunelis",
+        "instr": "Turi pogu, lai raktu pret izeju. Pa ceļam atradīsi riskantu īsceļu: izmanto to vai turpini rakt. Trīs tuneļi."
+      },
+      "str": {
+        "name": "Stratēģija",
+        "title": "Lāzera robots",
+        "instr": "Palīdzi robotam ar tā lāzeru pamodināt katru aizmigušo kristālu. Novieto spoguļus, lai novirzītu staru. Stars pārvietojas līdz ar tevi, bet, jo mazāk gājienu iztērē, jo augstāks rezultāts. Trīs mīklas."
+      },
+      "ppl": {
+        "name": "Cilvēku izpratne",
+        "title": "Kaut kas nesakrīt",
+        "instr": "Pieci cilvēki pastāsta par sevi. Katrā stāstā uzspied uz teikuma, kas pretrunā ar citu teikumu."
+      },
+      "cmp": {
+        "name": "Savaldīšanās",
+        "title": "Saglabā mieru",
+        "instr": "40 sekunžu laikā spied uz mierīgajām sejām un nekad uz dusmīgajām, neatkarīgi no tā, ko ekrāns tev saka."
+      },
+      "lgc": {
+        "name": "Loģika",
+        "title": "Paslēptais dārgums",
+        "instr": "Izmanto norādes, lai atrastu vienīgo laukumu, kurā dārgums ir aprakts. Izslēdz laukumus un tad rac vienreiz."
+      }
+    },
+    "patQ": "Rac pret izeju",
+    "patH": "Turi pogu, lai rac, un atlaid, lai pauzētu.",
+    "tunnelN": "{n}. tunelis no {t}",
+    "points": "Punkti",
+    "riskW": "risks",
+    "safeW": "droši",
+    "hold": "Turi, lai rac",
+    "climb": "Izrāpies šeit",
+    "keep": "Turpini rakt",
+    "caught": "Pamanīts īsceļā! Šoreiz bez punktiem.",
+    "gotP": "+{p} punkti",
+    "strQ": "Pamodini katru kristālu",
+    "strH": "Vispirms padomā: katrs piesitiens skaitās kā gājiens.",
+    "strTip": "Uzspied uz lauciņa: novieto spoguli, pagriez to vai noņem",
+    "moves": "Gājieni: {n}",
+    "mirrorsW": "Spoguļi:",
+    "skipB": "Izlaist mīklu",
+    "mirrors": "Spoguļi: {n} no 3",
+    "shots": "Šāviņi palikuši: {n}",
+    "fire": "Išaut staru",
+    "lzOk": "Lieliski! Atrisināts {n} gājienos.",
+    "lzNo": "Šāviņi beigušies. Turpinām.",
+    "pplQ": "Atrodi, kas nesakrīt",
+    "pplH": "Uzklikšķini teikumu, kas pretrunā ar citu.",
+    "pplOk": "Labi pamanīts!",
+    "pplNo": "Nekā. Izceltie teikumi ir pretrunā viens ar otru.",
+    "cmpQ": "Uzklikšķini tikai mierīgajām sejām",
+    "cmpH": "Ignorē dusmīgās un visu, ko ekrāns saka.",
+    "startB": "Sākt",
+    "tapIt": "Uzklikšķini",
+    "dontTap": "Nekad neuzklikšķini",
+    "taunts": [
+      "Pārāk lēni!",
+      "Vai tas ir viss, ko vari?",
+      "Visi pārējie ir ātrāki.",
+      "Nu, steidzies!",
+      "Izlaidi vienu!",
+      "Tiešām?"
+    ],
+    "cmpRes": "Pabeigts! Uzklikšķinātas dusmīgas sejas: {c}. Izlaistas mierīgas sejas: {m}.",
+    "lgcQ": "Atrodi dārgumu",
+    "lgcH": "\"Blakus\" un \"soļi\" skaitās tikai uz augšu, uz leju, pa kreisi un pa labi.",
+    "markB": "Izslēgt",
+    "digB": "Rak šeit",
+    "lgcOk": "Dārgums atrasts!",
+    "lgcNo": "Šeit nav. Lāde bija redzamajā kvadrātā.",
+    "noun": {
+      "T": "koks",
+      "W": "ūdens",
+      "H": "māja",
+      "K": "akmens"
+    },
+    "noun2": {
+      "T": "koks",
+      "W": "ūdens",
+      "H": "māja",
+      "K": "akmens"
+    },
+    "cl": {
+      "adj": "Tas ir blakus {a}.",
+      "nadj": "Tas nav blakus {a}.",
+      "row": "Tas ir tajā pašā rindā kā {a}.",
+      "col": "Tas ir tajā pašā kolonnā kā {a}.",
+      "dist": "Tas ir tieši {k} soļus no {a}.",
+      "dir": "Tas ir {d} {a}."
+    },
+    "dirs": {
+      "N": "rindā augstāk",
+      "S": "rindā zemāk",
+      "E": "kolonnā pa labi no",
+      "W": "kolonnā pa kreisi no"
+    },
+    "index": "Prāta indekss",
+    "yourType": "Tavs tips",
+    "trainK": "Trenē to:",
+    "tipH": "Tavs nākamais solis",
+    "again": "Veic testu vēlreiz",
+    "y": {
+      "pat": "Tu turpināji rakt {n} no 3 tuneļiem un ieguvi {p} punktus.",
+      "strOk": "Mīkla {k}: atrisināta {n} gājienos.",
+      "strNo": "Mīkla {k}: neatrisināta.",
+      "ppl": "Tu pamanīji {n} no 5 pretrunām.",
+      "cmp": "Tu uzklikšķināji uz {c} no {p} dusmīgajām sejām un palaidi garām {m} mierīgās sejas.",
+      "lgc": "Tu atradi {n} no 2 dārgumiem."
+    },
+    "backAria": "Uz testiem",
+    "navLabel": "Testi",
+    "backTests": "Uz testiem"
+  },
+  "people": [
+    {
+      "name": "Daniel",
+      "s": [
+        "Esmu veģetārietis jau desmit gadus.",
+        "Pagājušajā nedēļas nogalē es izmēģināju jaunu restorānu.",
+        "Viņu steiks bija labākais, ko jkad esmu ēdis.",
+        "Es tur noteikti atgriezīšos."
+      ],
+      "pair": [
+        0,
+        2
+      ]
+    },
+    {
+      "name": "Sophie",
+      "s": [
+        "Svētki mūsu mājā vienmēr ir mierīgi.",
+        "Es parasti atnesu desertu.",
+        "Esmu vienīgais bērns ģimenē, tāpēc mēs esam tikai mani vecāki un es.",
+        "Katru gadu es strīdos ar brāli par pēdējo pīrāga šķēli."
+      ],
+      "pair": [
+        2,
+        3
+      ]
+    },
+    {
+      "name": "Marcus",
+      "s": [
+        "Es uzaugu fermā ar daudziem dzīvniekiem.",
+        "Man ir smaga alerģija pret kaķiem.",
+        "Tagad es dzīvoju pilsētā ar savu suni.",
+        "Mani divi kaķi katru nakti guļ uz mana spilvena."
+      ],
+      "pair": [
+        1,
+        3
+      ]
+    },
+    {
+      "name": "Olivia",
+      "s": [
+        "Es mīlu ceļot ar vilcienu.",
+        "Es mūžā neesmu bijis lidmašīnā.",
+        "Japāna ir mana mīļākā valsts.",
+        "Lidojumā uz Tokiju es noskatījos trīs filmas."
+      ],
+      "pair": [
+        1,
+        3
+      ]
+    },
+    {
+      "name": "Ethan",
+      "s": [
+        "Es ienīstu agru celšanos.",
+        "Es strādāju nakts maiņas slimnīcā.",
+        "Parasti pulksten 22 es jau guļu.",
+        "Nedēļas nogales ir domātas garām pastaigām."
+      ],
+      "pair": [
+        1,
+        2
+      ]
+    }
+  ],
+  "types": {
+    "pat": [
+      "Ilgspēlētājs",
+      "Tu gaidi īsto brīdi.",
+      "Tu vari atturēties no ātriem, riskantiem ieguvumiem un turpināt strādāt pie lielākās balvas. Laiks ir tavā pusē, jo tu to izmanto.",
+      "Izvēlies vienu mērķi, kura sasniegšanai būs vajadzīgs gads, un jau šonedēļ ieplāno pirmo mazo soli."
+    ],
+    "str": [
+      "Šahists",
+      "Tu redzi vairākus gājienus uz priekšu.",
+      "Tu domā cēloņu un seku ķēdēs un izkārto lietas tā, lai viens gājiens paveiktu trīs gājienu darbu.",
+      "Pirms nākamā lēmuma uzzīmē trīs iespējamos gājienus un to, kā katrs varētu beigties."
+    ],
+    "ppl": [
+      "Lasītājs",
+      "Tu pamani to, kas nesakrīt.",
+      "Nesakritības stāstos uzreiz iekrīt acīs. Cilvēkiem ir grūti tevi apmānīt, un tu jūti, kad ir vērts uzdot vēl vienu jautājumu.",
+      "Trenējies uzdot atklātus papildjautājumus, nevis apsūdzēt: patiesība parasti atklājas pati."
+    ],
+    "cmp": [
+      "Akmens seja",
+      "Nekas tevi neizsit no ritma.",
+      "Spiediens un provokācijas tevi neizraisa kļūdīties. Tu saglabā precizitāti, kamēr citi tikai reaģē.",
+      "Izmanto savu mieru, lai vadītu: saspringtos brīžos palēnini tempu visiem apkārtējiem."
+    ],
+    "lgc": [
+      "Šifru laužējs",
+      "Iedod tev norādes, un tu atrodi atbildi.",
+      "Tu savieno izkaisītus faktus vienā skaidrā secinājumā un ar prieku izslēdz neiespējamo.",
+      "Mēģini sarežģītākas loģikas mīklas ar nelielu laika ierobežojumu, lai asinātu gan ātrumu, gan precizitāti."
+    ],
+    "master": [
+      "Meistarsaprāts",
+      "Pacietīgs, stratēģisks un grūti apmānāms.",
+      "Tu apvieno pacietību, plānošanu, izpratni par cilvēkiem, mieru un loģiku. Šī retā kombinācija ļauj tev spēlēt garas spēles un tās uzvarēt.",
+      "Iemāci kādu no savām prasmēm kādam citam: izskaidrojot to, tā kļūs vēl spēcīgāka."
+    ]
+  },
+  "traits": {
+    "pat": [
+      "Pacietība",
+      "Spēja atteikties no ātras, riskantas uzvaras par labu lielākai un drošākai uzvarai vēlāk.",
+      "Kad jūti kārdinājumu paķert ātru uzvaru, pagaidi vēl vienu soli un salīdzini abus iznākumus."
+    ],
+    "str": [
+      "Stratēģija",
+      "Plānošana vairākus gājienus uz priekšu un izpratne, kā viena darbība noved pie nākamās.",
+      "Pirms rīkoties, galvā izspēlē nākamos trīs gājienus, tostarp to, kas varētu aiziet greizi."
+    ],
+    "ppl": [
+      "Cilvēku lasīšana",
+      "Pamanīt, kad kāda teiktais nesakrīt.",
+      "Klausies detaļas, kas ir pretrunā ar iepriekš teikto, un uzdod mierīgu papildjautājumu."
+    ],
+    "cmp": [
+      "Mierīgums",
+      "Saglabāt mieru un precizitāti, kad kāds mēģina tevi steidzināt vai provocēt.",
+      "Kad tevi provocē, pirms atbildēt paņem vienu lēnu elpu. Ātrums reti kad ir tā vērts, lai riskētu ar kļūdu."
+    ],
+    "lgc": [
+      "Loģika",
+      "Vairāku norāžu savienošana, lai atrastu vienīgo atbildi, kas der visām.",
+      "Vispirms izsvītro neiespējamo: atbilde bieži vien ir tas, kas paliek pāri."
+    ]
+  }
+}

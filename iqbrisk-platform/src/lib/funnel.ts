@@ -546,8 +546,6 @@ export type FunnelRow = {
   continued: number | null;
   /** Drop-off rate from immediately preceding step (0–100%). Null on the first step or when previous had 0 people. */
   dropFromPrev?: number | null;
-  /** Combined /test Q2 rows: share of this variant who also reached Вопрос 3. */
-  q3Conversion?: number | null;
 };
 
 export type Q2SplitConversionRow = {
@@ -638,18 +636,13 @@ export function funnelReport(since: Date | null, until: Date | null = null, flow
   const steps = getFlowSteps(flowId);
   const baseline = steps.length ? (byStep.get(steps[0].id) ?? 0) : 0;
   const combinedSplit = !flowId || flowId === "all" || flowId === TEST_ANALYTICS_FLOW;
-  const splitByStep = flowId === TEST_ANALYTICS_FLOW
-    ? new Map(q2SplitConversionReport(since, until, country).map((row) => [row.q2Step, row]))
-    : null;
   let prevPeople: number | null = null;
   return steps.map((step, idx) => {
     const people = byStep.get(step.id) ?? 0;
     let dropFromPrev: number | null = null;
-    let q3Conversion: number | null | undefined;
     const splitQuestion = combinedSplit && (step.id === "q02" || step.id === "q02b");
     if (splitQuestion) {
       dropFromPrev = null;
-      if (splitByStep) q3Conversion = splitByStep.get(step.id as "q02" | "q02b")?.conversion ?? null;
     } else if (idx > 0 && prevPeople !== null && prevPeople > 0) {
       const drop = ((prevPeople - people) / prevPeople) * 100;
       dropFromPrev = Math.max(0, Math.min(100, Math.round(drop * 10) / 10));
@@ -665,7 +658,6 @@ export function funnelReport(since: Date | null, until: Date | null = null, flow
       people,
       continued: shareOf(people, baseline),
       dropFromPrev,
-      q3Conversion,
     };
   });
 }

@@ -82,11 +82,27 @@ function continuedLabel(value: number | null | undefined) {
   return `${(Math.round(value * 100) / 100).toFixed(2)}%`;
 }
 
-function StepRows({ rows, showDrop = true }: { rows: FunnelRow[]; showDrop?: boolean }) {
-  return rows.map((row) => {
+function q2SplitWinner(rows: Q2SplitConversionRow[]) {
+  const withTraffic = rows.filter((row) => row.reachedQ2 > 0 && row.conversion !== null);
+  if (withTraffic.length !== 2) return null;
+  if (withTraffic[0]!.conversion === withTraffic[1]!.conversion) return null;
+  return withTraffic.reduce((winner, row) => ((row.conversion ?? 0) > (winner.conversion ?? 0) ? row : winner)).flowId;
+}
+
+function StepRows({
+  rows,
+  showDrop = true,
+  q2Split,
+}: {
+  rows: FunnelRow[];
+  showDrop?: boolean;
+  q2Split?: Q2SplitConversionRow[] | null;
+}) {
+  const winner = q2Split ? q2SplitWinner(q2Split) : null;
+  return rows.flatMap((row) => {
     const reach = row.continued === null ? 0 : Math.min(row.continued, 100);
     const hasLeak = showDrop && row.dropFromPrev !== null && row.dropFromPrev !== undefined && row.dropFromPrev >= 15;
-    return (
+    const main = (
       <tr key={row.id} className="border-t border-line transition-colors hover:bg-surface-2/40">
         <td className="px-3 py-1.5">
           <div className="relative min-h-8 overflow-hidden rounded-lg bg-surface-2">
@@ -109,11 +125,7 @@ function StepRows({ rows, showDrop = true }: { rows: FunnelRow[]; showDrop?: boo
         <td className="px-4 py-2.5 text-right tabular-nums font-medium text-muted">{continuedLabel(row.continued)}</td>
         {showDrop && (
           <td className="px-4 py-2.5 text-right tabular-nums">
-            {row.q3Conversion !== undefined ? (
-              <span className="font-medium text-ink" title="Конверсия в Вопрос 3">
-                в Q3 {continuedLabel(row.q3Conversion)}
-              </span>
-            ) : row.dropFromPrev !== null && row.dropFromPrev !== undefined ? (
+            {row.dropFromPrev !== null && row.dropFromPrev !== undefined ? (
               <span className={row.dropFromPrev >= 15 ? "font-bold text-rose-600" : row.dropFromPrev > 0 ? "text-muted" : "text-emerald-600"}>
                 {row.dropFromPrev > 0 ? `-${row.dropFromPrev}%` : "0%"}
               </span>
@@ -124,6 +136,32 @@ function StepRows({ rows, showDrop = true }: { rows: FunnelRow[]; showDrop?: boo
         )}
       </tr>
     );
+    if (row.id !== "q18" || !q2Split) return [main];
+    const sources = q2Split.map((split) => {
+      const highlight = winner === split.flowId;
+      const sourceLabel = split.flowId === "default" ? "из A · треугольники" : "из B · круги";
+      return (
+        <tr key={`${row.id}-${split.flowId}`} className={`border-t border-line/70 ${highlight ? "bg-emerald-500/10" : "bg-surface-2/20"}`}>
+          <td className="px-3 py-1.5">
+            <div className="flex min-h-8 items-center gap-2 pl-6 pr-3">
+              <span className="text-muted">↳</span>
+              <span className={`text-sm ${highlight ? "font-semibold text-emerald-800" : "font-medium text-ink"}`}>{sourceLabel}</span>
+              {highlight && <span className="text-[10px] font-bold uppercase tracking-wide text-emerald-700">выше</span>}
+            </div>
+          </td>
+          <td className="px-4 py-2 text-right tabular-nums font-semibold text-ink">{split.reachedQ3.toLocaleString()}</td>
+          <td className={`px-4 py-2 text-right tabular-nums font-medium ${highlight ? "text-emerald-700" : "text-muted"}`} title="Конверсия из Вопроса 2 этого варианта">
+            {continuedLabel(split.conversion)}
+          </td>
+          {showDrop && (
+            <td className="px-4 py-2 text-right tabular-nums text-muted" title="Дошли до этого Вопроса 2">
+              Q2 {split.reachedQ2.toLocaleString()}
+            </td>
+          )}
+        </tr>
+      );
+    });
+    return [main, ...sources];
   });
 }
 
@@ -886,54 +924,6 @@ function buildNavUrl(params: {
   return q ? `/funnel?${q}` : "/funnel";
 }
 
-function Q2SplitComparison({ rows }: { rows: Q2SplitConversionRow[] }) {
-  const withTraffic = rows.filter((row) => row.reachedQ2 > 0 && row.conversion !== null);
-  const best = withTraffic.length === 2
-    ? withTraffic.reduce((winner, row) => ((row.conversion ?? 0) > (winner.conversion ?? 0) ? row : winner))
-    : null;
-  const tied = withTraffic.length === 2 && withTraffic[0]!.conversion === withTraffic[1]!.conversion;
-  return (
-    <div className="card overflow-hidden">
-      <div className="border-b border-line bg-surface-2/40 px-5 py-3">
-        <h3 className="text-sm font-extrabold text-ink">Вопрос 2 → Вопрос 3: original vs new</h3>
-        <p className="mt-1 text-xs text-muted">
-          Из сессий, которые дошли до своего экрана Вопроса 2, сколько дошли до Вопроса 3. Считаются оба варианта, даже если открыта вкладка original или new.
-        </p>
-      </div>
-      <div className="overflow-x-auto">
-        <table className="w-full text-left text-sm">
-          <thead className="border-b border-line bg-surface-2/20 text-xs font-semibold uppercase tracking-wider text-muted">
-            <tr>
-              <th className="px-4 py-3">Вариант</th>
-              <th className="px-4 py-3 text-right">Дошли до Q2</th>
-              <th className="px-4 py-3 text-right">Дошли до Q3</th>
-              <th className="px-4 py-3 text-right">Q2 → Q3</th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((row) => {
-              const highlight = Boolean(best && !tied && row.flowId === best.flowId);
-              return (
-                <tr key={row.flowId} className={`border-t border-line ${highlight ? "bg-emerald-500/10" : ""}`}>
-                  <td className="px-4 py-2.5 font-medium text-ink">
-                    {row.label}
-                    {highlight && <span className="ml-2 text-[10px] font-bold uppercase tracking-wide text-emerald-700">выше</span>}
-                  </td>
-                  <td className="px-4 py-2.5 text-right tabular-nums font-semibold text-ink">{row.reachedQ2.toLocaleString()}</td>
-                  <td className="px-4 py-2.5 text-right tabular-nums font-semibold text-ink">{row.reachedQ3.toLocaleString()}</td>
-                  <td className={`px-4 py-2.5 text-right tabular-nums font-bold ${highlight ? "text-emerald-700" : "text-ink"}`}>
-                    {continuedLabel(row.conversion)}
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </div>
-    </div>
-  );
-}
-
 function GeoDiagnosticsSection({
   diagnostics,
   activeCountry,
@@ -1549,8 +1539,6 @@ export default async function FunnelPage({
           </div>
         </div>
 
-        {q2Split && <Q2SplitComparison rows={q2Split} />}
-
         {/* Quiz Questions & Screens (Collapsible Accordion to avoid 50-row visual clutter) */}
         {questionRows.length > 0 && (
           <details className="group card overflow-hidden" open>
@@ -1587,7 +1575,7 @@ export default async function FunnelPage({
                   </tr>
                 </thead>
                 <tbody>
-                  <StepRows rows={questionRows} />
+                  <StepRows rows={questionRows} q2Split={q2Split} />
                 </tbody>
               </table>
             </div>

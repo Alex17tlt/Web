@@ -1,0 +1,569 @@
+{
+  "minutes": "12",
+  "maps": [
+    {
+      "g": [
+        "K....",
+        "TTW..",
+        "W...H",
+        "...T.",
+        "..WT."
+      ],
+      "c": [
+        [
+          "dir",
+          "H",
+          "W"
+        ],
+        [
+          "adj",
+          "T"
+        ],
+        [
+          "nadj",
+          "W"
+        ],
+        [
+          "row",
+          "W"
+        ]
+      ],
+      "a": [
+        2,
+        3
+      ]
+    },
+    {
+      "g": [
+        ".T...",
+        "WT...",
+        "KT.T.",
+        "..W..",
+        "...WH"
+      ],
+      "c": [
+        [
+          "dir",
+          "H",
+          "N"
+        ],
+        [
+          "row",
+          "W"
+        ],
+        [
+          "nadj",
+          "T"
+        ],
+        [
+          "col",
+          "W"
+        ]
+      ],
+      "a": [
+        3,
+        0
+      ]
+    },
+    {
+      "g": [
+        "...T.",
+        "T..KW",
+        "....W",
+        "..WHT",
+        "..T.."
+      ],
+      "c": [
+        [
+          "nadj",
+          "K"
+        ],
+        [
+          "col",
+          "W"
+        ],
+        [
+          "nadj",
+          "W"
+        ],
+        [
+          "dir",
+          "K",
+          "W"
+        ]
+      ],
+      "a": [
+        0,
+        2
+      ]
+    },
+    {
+      "g": [
+        "W..TW",
+        "...T.",
+        ".W.H.",
+        "....T",
+        ".T.K."
+      ],
+      "c": [
+        [
+          "nadj",
+          "W"
+        ],
+        [
+          "dir",
+          "K",
+          "N"
+        ],
+        [
+          "dir",
+          "H",
+          "W"
+        ],
+        [
+          "col",
+          "W"
+        ]
+      ],
+      "a": [
+        3,
+        0
+      ]
+    },
+    {
+      "g": [
+        "HW...",
+        "T....",
+        ".TT..",
+        "W.T..",
+        ".W..K"
+      ],
+      "c": [
+        [
+          "dist",
+          "K",
+          4
+        ],
+        [
+          "dir",
+          "K",
+          "W"
+        ],
+        [
+          "nadj",
+          "T"
+        ],
+        [
+          "dir",
+          "H",
+          "E"
+        ]
+      ],
+      "a": [
+        1,
+        3
+      ]
+    },
+    {
+      "g": [
+        "T....",
+        "W.TT.",
+        "H..W.",
+        "...TW",
+        "....K"
+      ],
+      "c": [
+        [
+          "dir",
+          "K",
+          "W"
+        ],
+        [
+          "nadj",
+          "H"
+        ],
+        [
+          "col",
+          "W"
+        ],
+        [
+          "nadj",
+          "T"
+        ]
+      ],
+      "a": [
+        4,
+        0
+      ]
+    }
+  ],
+  "tunnels": [
+    {
+      "at": 0.35,
+      "near": 20,
+      "risk": 40,
+      "far": 60
+    },
+    {
+      "at": 0.45,
+      "near": 40,
+      "risk": 30,
+      "far": 70
+    },
+    {
+      "at": 0.3,
+      "near": 30,
+      "risk": 50,
+      "far": 60
+    }
+  ],
+  "lasers": [
+    {
+      "row": 1,
+      "targets": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "walls": [
+        [
+          1,
+          4
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "max": 2,
+      "min": 3
+    },
+    {
+      "row": 2,
+      "targets": [
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "walls": [
+        [
+          2,
+          4
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "min": 4
+    },
+    {
+      "row": 0,
+      "targets": [
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "walls": [
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "min": 5
+    }
+  ],
+  "ui": {
+    "tag": "Strategischer Kopf · 12 Minuten",
+    "title": "Denkst du wie ein <em>Mastermind</em>?",
+    "desc": "Grabe einen Tunnel, lenke Licht mit Spiegeln, ertappe Menschen in Widersprüchen, bleib unter Provokation gelassen und finde einen versteckten Schatz. Fünf Fähigkeiten, ein Profil.",
+    "parts": "Teile",
+    "minutes": "Minuten",
+    "typesN": "Typen",
+    "start": "Test starten",
+    "go": "Start",
+    "partOf": "Teil {n} von {t}",
+    "next": "Weiter",
+    "rules": [
+      "Jede Aufgabe ist praktisch: keine richtigen oder falschen Persönlichkeitsantworten.",
+      "Manche Aufgaben testen Geduld, andere Tempo und Präzision.",
+      "Lies vor jeder Aufgabe die kurze Anleitung.",
+      "Alles pausiert, wenn du die App verlässt."
+    ],
+    "disclaimer": "Dieser Test misst fünf praktische Fähigkeiten mit kurzen Aufgaben: Geduld bei Belohnungen, vorausschauende Planung, Widersprüche erkennen, Impulskontrolle unter Provokation und deduktive Logik. Es ist eine spielerische Selbsteinschätzung, kein klinischer oder standardisierter Test.",
+    "sec": {
+      "pat": {
+        "name": "Geduld",
+        "title": "Der Tunnel",
+        "instr": "Halte den Button gedrückt, um zum Ausgang zu graben. Auf halbem Weg findest du eine riskante Abkürzung: Nimm sie oder grab weiter. Drei Tunnel."
+      },
+      "str": {
+        "name": "Strategie",
+        "title": "Der Laserroboter",
+        "instr": "Hilf dem Roboter, alle schlafenden Kristalle mit seinem Laser zu wecken. Platziere Spiegel, um den Strahl umzulenken. Der Strahl rückt mit jedem Zug weiter, aber je weniger Züge du brauchst, desto höher dein Punktestand. Drei Rätsel."
+      },
+      "ppl": {
+        "name": "Menschen lesen",
+        "title": "Hier stimmt etwas nicht",
+        "instr": "Fünf Menschen erzählen etwas über sich. Tippe in jeder Geschichte auf einen Satz, der einem anderen widerspricht."
+      },
+      "cmp": {
+        "name": "Gelassenheit",
+        "title": "Bleib ruhig",
+        "instr": "Tippe 40 Sekunden lang auf die ruhigen Gesichter und nie auf die wütenden, egal was dir der Bildschirm sagt."
+      },
+      "lgc": {
+        "name": "Logik",
+        "title": "Der versteckte Schatz",
+        "instr": "Nutze die Hinweise, um das eine Feld zu finden, in dem der Schatz vergraben ist. Schließe Felder aus und grabe dann einmal."
+      }
+    },
+    "patQ": "Grabe Richtung Ausgang",
+    "patH": "Halte den Button gedrückt, um zu graben, lass los, um zu pausieren.",
+    "tunnelN": "Tunnel {n} von {t}",
+    "points": "Punkte",
+    "riskW": "Risiko",
+    "safeW": "Sicher",
+    "hold": "Halten zum Graben",
+    "climb": "Hier ausklettern",
+    "keep": "Weiter graben",
+    "caught": "An der Abkürzung erwischt! Diesmal keine Punkte.",
+    "gotP": "+{p} Punkte",
+    "strQ": "Wecke jeden Kristall",
+    "strH": "Denk zuerst nach: Jeder Tap zählt als Zug.",
+    "strTip": "Tippe auf ein Feld: Spiegel platzieren, drehen, entfernen",
+    "moves": "Züge: {n}",
+    "mirrorsW": "Spiegel:",
+    "skipB": "Rätsel überspringen",
+    "mirrors": "Spiegel: {n} von 3",
+    "shots": "Schüsse übrig: {n}",
+    "fire": "Strahl abfeuern",
+    "lzOk": "Brillant! In {n} Zügen gelöst.",
+    "lzNo": "Keine Schüsse mehr. Weiter geht's.",
+    "pplQ": "Finde, was nicht zusammenpasst",
+    "pplH": "Tippe auf einen Satz, der einem anderen widerspricht.",
+    "pplOk": "Gut aufgepasst!",
+    "pplNo": "Nicht ganz. Die markierten Sätze widersprechen sich.",
+    "cmpQ": "Tippe nur auf die ruhigen Gesichter",
+    "cmpH": "Ignoriere die wütenden Gesichter und alles, was dir der Bildschirm sagt.",
+    "startB": "Start",
+    "tapIt": "Tippen",
+    "dontTap": "Nie tippen",
+    "taunts": [
+      "Zu langsam!",
+      "Ist das alles, was du drauf hast?",
+      "Alle anderen sind schneller.",
+      "Komm schon, beeil dich!",
+      "Du hast einen verpasst!",
+      "Wirklich?"
+    ],
+    "cmpRes": "Fertig! Wütende Gesichter getippt: {c}. Ruhige Gesichter verpasst: {m}.",
+    "lgcQ": "Finde den Schatz",
+    "lgcH": "\"Neben\" und \"Schritte\" zählen nur nach oben, unten, links und rechts.",
+    "markB": "Ausschließen",
+    "digB": "Hier graben",
+    "lgcOk": "Schatz gefunden!",
+    "lgcNo": "Nicht hier. Die Truhe war im angezeigten Feld.",
+    "noun": {
+      "T": "einem Baum",
+      "W": "Wasser",
+      "H": "dem Haus",
+      "K": "dem Fels"
+    },
+    "noun2": {
+      "T": "einem Baum",
+      "W": "Wasser",
+      "H": "dem Haus",
+      "K": "dem Fels"
+    },
+    "cl": {
+      "adj": "Es ist neben {a}.",
+      "nadj": "Es ist nicht neben {a}.",
+      "row": "Es ist in einer Reihe mit {a}.",
+      "col": "Es ist in einer Spalte mit {a}.",
+      "dist": "Es ist genau {k} Schritte von {a} entfernt.",
+      "dir": "Es ist {d} {a}."
+    },
+    "dirs": {
+      "N": "eine Reihe über",
+      "S": "eine Reihe unter",
+      "E": "in einer Spalte rechts von",
+      "W": "in einer Spalte links von"
+    },
+    "index": "Denk-Index",
+    "yourType": "Dein Typ",
+    "trainK": "Trainiere es:",
+    "tipH": "Dein nächster Schritt",
+    "again": "Test wiederholen",
+    "y": {
+      "pat": "Du hast in {n} von 3 Tunneln weitergegraben und {p} Punkte erzielt.",
+      "strOk": "Puzzle {k}: in {n} Zügen gelöst.",
+      "strNo": "Puzzle {k}: nicht gelöst.",
+      "ppl": "Du hast {n} von 5 Widersprüchen erwischt.",
+      "cmp": "Du hast {c} von {p} wütenden Gesichtern angetippt und {m} ruhige verpasst.",
+      "lgc": "Du hast {n} von 2 Schätzen gefunden."
+    },
+    "backAria": "Zurück zu den Tests",
+    "navLabel": "Tests",
+    "backTests": "Zurück zu den Tests"
+  },
+  "people": [
+    {
+      "name": "Daniel",
+      "s": [
+        "Ich bin seit zehn Jahren Vegetarier.",
+        "Letztes Wochenende habe ich ein neues Restaurant ausprobiert.",
+        "Ihr Steak war das beste, das ich je hatte.",
+        "Ich gehe auf jeden Fall wieder hin."
+      ],
+      "pair": [
+        0,
+        2
+      ]
+    },
+    {
+      "name": "Sophie",
+      "s": [
+        "Feiertage bei uns zu Hause sind immer ruhig.",
+        "Ich bringe meistens den Nachtisch mit.",
+        "Ich bin Einzelkind, also sind es nur meine Eltern und ich.",
+        "Jedes Jahr streite ich mit meinem Bruder um das letzte Stück Kuchen."
+      ],
+      "pair": [
+        2,
+        3
+      ]
+    },
+    {
+      "name": "Marcus",
+      "s": [
+        "Ich bin auf einem Bauernhof mit vielen Tieren aufgewachsen.",
+        "Ich bin stark allergisch gegen Katzen.",
+        "Jetzt wohne ich in der Stadt mit meinem Hund.",
+        "Meine zwei Katzen schlafen jede Nacht auf meinem Kissen."
+      ],
+      "pair": [
+        1,
+        3
+      ]
+    },
+    {
+      "name": "Olivia",
+      "s": [
+        "Ich liebe es, mit dem Zug zu reisen.",
+        "Ich war in meinem Leben noch nie in einem Flugzeug.",
+        "Japan ist mein Lieblingsland.",
+        "Auf meinem Flug nach Tokio habe ich drei Filme gesehen."
+      ],
+      "pair": [
+        1,
+        3
+      ]
+    },
+    {
+      "name": "Ethan",
+      "s": [
+        "Ich hasse es, früh aufzustehen.",
+        "Ich arbeite in Nachtschichten in einem Krankenhaus.",
+        "Ich schlafe normalerweise schon um 22 Uhr.",
+        "Wochenenden sind für lange Spaziergänge da."
+      ],
+      "pair": [
+        1,
+        2
+      ]
+    }
+  ],
+  "types": {
+    "pat": [
+      "Der Langzeit-Spieler",
+      "Du wartest auf den richtigen Moment.",
+      "Du kannst auf schnelle, riskante Gewinne verzichten und weiter am größeren Preis arbeiten. Die Zeit ist auf deiner Seite, weil du sie nutzt.",
+      "Wähle ein Ziel, das ein Jahr dauern wird, und plane diese Woche den ersten kleinen Schritt."
+    ],
+    "str": [
+      "Der Schachspieler",
+      "Du siehst mehrere Züge voraus.",
+      "Du denkst in Ursache-Wirkungs-Ketten und legst alles so an, dass ein Zug die Arbeit von dreien erledigt.",
+      "Skizziere vor deiner nächsten Entscheidung drei mögliche Züge und wie jeder davon ausgehen könnte."
+    ],
+    "ppl": [
+      "Der Leser",
+      "Dir fällt auf, was nicht zusammenpasst.",
+      "Widersprüche in Geschichten springen dir sofort ins Auge. Andere können dich kaum übers Ohr hauen, und du spürst, wann du noch eine Frage stellen solltest.",
+      "Übe, offene Nachfragen zu stellen, statt Vorwürfe zu machen: Die Wahrheit kommt meist von ganz allein heraus."
+    ],
+    "cmp": [
+      "Die Steinmaske",
+      "Nichts bringt dich aus der Ruhe.",
+      "Druck und Provokationen verleiten dich nicht zu Fehlern. Du bleibst präzise, während andere nur reagieren.",
+      "Nutze deine Ruhe, um zu führen: In angespannten Momenten nimm das Tempo für alle um dich herum etwas heraus."
+    ],
+    "lgc": [
+      "Der Codeknacker",
+      "Gibt man dir Hinweise, findest du die Antwort.",
+      "Du verbindest verstreute Fakten zu einer klaren Schlussfolgerung und genießt es, das Unmögliche auszuschließen.",
+      "Probiere anspruchsvollere Logikrätsel mit großzügigem Zeitlimit, um Tempo und Genauigkeit gleichermaßen zu schärfen."
+    ],
+    "master": [
+      "Der Mastermind",
+      "Geduldig, strategisch und schwer zu überlisten.",
+      "Du kombinierst Geduld, Planung, Menschenkenntnis, Ruhe und Logik. Diese seltene Mischung lässt dich lange Spiele spielen – und gewinnen.",
+      "Bring jemandem eine deiner Fähigkeiten bei: Schon das Erklären macht sie noch stärker."
+    ]
+  },
+  "traits": {
+    "pat": [
+      "Geduld",
+      "Die Fähigkeit, auf einen schnellen, riskanten Sieg zu verzichten, um später einen größeren, sichereren zu bekommen.",
+      "Wenn du den Impuls spürst, dir einen schnellen Sieg zu sichern, warte noch einen Schritt ab und vergleiche die beiden möglichen Ergebnisse."
+    ],
+    "str": [
+      "Strategie",
+      "Mehrere Züge im Voraus planen und erkennen, wie eine Aktion zur nächsten führt.",
+      "Spiel vor dem Handeln die nächsten drei Züge im Kopf durch – auch das, was schiefgehen könnte."
+    ],
+    "ppl": [
+      "Menschenkenntnis",
+      "Bemerken, wenn das, was jemand sagt, nicht zusammenpasst.",
+      "Achte auf Details, die dem früher Gesagten widersprechen, und stelle eine ruhige Nachfrage."
+    ],
+    "cmp": [
+      "Gelassenheit",
+      "Ruhig und präzise bleiben, wenn dich jemand zur Eile drängen oder provozieren will.",
+      "Wenn dich jemand provoziert, atme erst einmal langsam durch, bevor du antwortest. Schnelligkeit ist selten einen Fehler wert."
+    ],
+    "lgc": [
+      "Logik",
+      "Mehrere Hinweise kombinieren, um die eine Antwort zu finden, die zu allen passt.",
+      "Streiche zuerst das Unmögliche durch: Die Antwort ist oft das, was übrig bleibt."
+    ]
+  }
+}
