@@ -27,6 +27,7 @@ import {
   type FunnelRange,
   type FlowComparisonRow,
   type FunnelRow,
+  type Q2SplitConversionReport,
   type Q2SplitConversionRow,
   type PaymentMethodGroup,
   type PayOutcomeReport,
@@ -174,14 +175,15 @@ function FairStartButton({ toggle }: { toggle: FairToggle }) {
 }
 
 function Q2SplitInlineCard({
-  rows,
+  report,
   fairToggle,
   showScopeNote = false,
 }: {
-  rows: Q2SplitConversionRow[];
+  report: Q2SplitConversionReport;
   fairToggle?: FairToggle | null;
   showScopeNote?: boolean;
 }) {
+  const { rows, excludedCrossovers } = report;
   const analysis = analyzeQ2Split(rows);
   const confText = analysis.confidence !== null ? `${Math.round(analysis.confidence)}%` : null;
 
@@ -251,6 +253,12 @@ function Q2SplitInlineCard({
       {showScopeNote && (
         <p className="mt-2.5 text-[11px] text-muted">
           Считаются только визиты /test (A и B), без трафика /quiz.
+        </p>
+      )}
+      {excludedCrossovers > 0 && (
+        <p className="mt-1.5 text-[11px] text-muted">
+          Исключено смешанных сессий (видели и A, и B):{" "}
+          <strong className="font-semibold text-ink tabular-nums">{excludedCrossovers.toLocaleString()}</strong>
         </p>
       )}
 
@@ -376,7 +384,7 @@ function StepRows({
 }: {
   rows: FunnelRow[];
   showDrop?: boolean;
-  q2Split?: Q2SplitConversionRow[] | null;
+  q2Split?: Q2SplitConversionReport | null;
   fairToggle?: FairToggle | null;
   showQ2ScopeNote?: boolean;
 }) {
@@ -430,7 +438,7 @@ function StepRows({
       main,
       <tr key={`${row.id}-split`} className="border-t border-line/70 bg-surface-2/20">
         <td className="p-3 sm:p-4" colSpan={showDrop ? 4 : 3}>
-          <Q2SplitInlineCard rows={q2Split} fairToggle={fairToggle} showScopeNote={showQ2ScopeNote} />
+          <Q2SplitInlineCard report={q2Split} fairToggle={fairToggle} showScopeNote={showQ2ScopeNote} />
         </td>
       </tr>,
     ];

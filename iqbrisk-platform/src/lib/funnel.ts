@@ -557,6 +557,12 @@ export type Q2SplitConversionRow = {
   conversion: number | null;
 };
 
+export type Q2SplitConversionReport = {
+  rows: Q2SplitConversionRow[];
+  /** Sessions that recorded both q02 and q02b (excluded from the A/B comparison). */
+  excludedCrossovers: number;
+};
+
 export type MacroStage = {
   id: string;
   label: string;
@@ -613,15 +619,16 @@ export function firstSplitVisitStart(): SplitVisitStart | null {
 
 /**
  * Session-level Q2 → Q3 conversion for the /test split.
- * Always counts both stored flows, even when a later tab filter is original or new.
+ * Always counts both stored flows, excluding sessions that saw both q02 and q02b.
  */
 export function q2SplitConversionReport(
   since: Date | null,
   until: Date | null = null,
   country?: string | null,
-): Q2SplitConversionRow[] {
+): Q2SplitConversionReport {
   const original = { reachedQ2: 0, reachedQ3: 0 };
   const circles = { reachedQ2: 0, reachedQ3: 0 };
+  let excludedCrossovers = 0;
   const bySession = new Map<string, Set<string>>();
   for (const row of getEventRows(since, until, TEST_ANALYTICS_FLOW, country)) {
     let steps = bySession.get(row.sessionId);
@@ -629,33 +636,41 @@ export function q2SplitConversionReport(
     steps.add(row.step);
   }
   for (const steps of bySession.values()) {
-    if (steps.has("q02")) {
+    const hasA = steps.has("q02");
+    const hasB = steps.has("q02b");
+    if (hasA && hasB) {
+      excludedCrossovers++;
+      continue;
+    }
+    if (hasA) {
       original.reachedQ2++;
       if (steps.has("q18")) original.reachedQ3++;
-    }
-    if (steps.has("q02b")) {
+    } else if (hasB) {
       circles.reachedQ2++;
       if (steps.has("q18")) circles.reachedQ3++;
     }
   }
-  return [
-    {
-      flowId: "default",
-      label: "A · треугольники",
-      q2Step: "q02",
-      reachedQ2: original.reachedQ2,
-      reachedQ3: original.reachedQ3,
-      conversion: shareOf(original.reachedQ3, original.reachedQ2),
-    },
-    {
-      flowId: TEST_SPLIT_VARIANT,
-      label: "B · круги",
-      q2Step: "q02b",
-      reachedQ2: circles.reachedQ2,
-      reachedQ3: circles.reachedQ3,
-      conversion: shareOf(circles.reachedQ3, circles.reachedQ2),
-    },
-  ];
+  return {
+    rows: [
+      {
+        flowId: "default",
+        label: "A · треугольники",
+        q2Step: "q02",
+        reachedQ2: original.reachedQ2,
+        reachedQ3: original.reachedQ3,
+        conversion: shareOf(original.reachedQ3, original.reachedQ2),
+      },
+      {
+        flowId: TEST_SPLIT_VARIANT,
+        label: "B · круги",
+        q2Step: "q02b",
+        reachedQ2: circles.reachedQ2,
+        reachedQ3: circles.reachedQ3,
+        conversion: shareOf(circles.reachedQ3, circles.reachedQ2),
+      },
+    ],
+    excludedCrossovers,
+  };
 }
 
 function combinedQ2People(since: Date | null, until: Date | null, flowId?: string | null, country?: string | null): number {
