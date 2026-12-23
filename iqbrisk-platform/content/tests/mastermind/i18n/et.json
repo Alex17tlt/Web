@@ -1,0 +1,569 @@
+{
+  "minutes": "12",
+  "maps": [
+    {
+      "g": [
+        "K....",
+        "TTW..",
+        "W...H",
+        "...T.",
+        "..WT."
+      ],
+      "c": [
+        [
+          "dir",
+          "H",
+          "W"
+        ],
+        [
+          "adj",
+          "T"
+        ],
+        [
+          "nadj",
+          "W"
+        ],
+        [
+          "row",
+          "W"
+        ]
+      ],
+      "a": [
+        2,
+        3
+      ]
+    },
+    {
+      "g": [
+        ".T...",
+        "WT...",
+        "KT.T.",
+        "..W..",
+        "...WH"
+      ],
+      "c": [
+        [
+          "dir",
+          "H",
+          "N"
+        ],
+        [
+          "row",
+          "W"
+        ],
+        [
+          "nadj",
+          "T"
+        ],
+        [
+          "col",
+          "W"
+        ]
+      ],
+      "a": [
+        3,
+        0
+      ]
+    },
+    {
+      "g": [
+        "...T.",
+        "T..KW",
+        "....W",
+        "..WHT",
+        "..T.."
+      ],
+      "c": [
+        [
+          "nadj",
+          "K"
+        ],
+        [
+          "col",
+          "W"
+        ],
+        [
+          "nadj",
+          "W"
+        ],
+        [
+          "dir",
+          "K",
+          "W"
+        ]
+      ],
+      "a": [
+        0,
+        2
+      ]
+    },
+    {
+      "g": [
+        "W..TW",
+        "...T.",
+        ".W.H.",
+        "....T",
+        ".T.K."
+      ],
+      "c": [
+        [
+          "nadj",
+          "W"
+        ],
+        [
+          "dir",
+          "K",
+          "N"
+        ],
+        [
+          "dir",
+          "H",
+          "W"
+        ],
+        [
+          "col",
+          "W"
+        ]
+      ],
+      "a": [
+        3,
+        0
+      ]
+    },
+    {
+      "g": [
+        "HW...",
+        "T....",
+        ".TT..",
+        "W.T..",
+        ".W..K"
+      ],
+      "c": [
+        [
+          "dist",
+          "K",
+          4
+        ],
+        [
+          "dir",
+          "K",
+          "W"
+        ],
+        [
+          "nadj",
+          "T"
+        ],
+        [
+          "dir",
+          "H",
+          "E"
+        ]
+      ],
+      "a": [
+        1,
+        3
+      ]
+    },
+    {
+      "g": [
+        "T....",
+        "W.TT.",
+        "H..W.",
+        "...TW",
+        "....K"
+      ],
+      "c": [
+        [
+          "dir",
+          "K",
+          "W"
+        ],
+        [
+          "nadj",
+          "H"
+        ],
+        [
+          "col",
+          "W"
+        ],
+        [
+          "nadj",
+          "T"
+        ]
+      ],
+      "a": [
+        4,
+        0
+      ]
+    }
+  ],
+  "tunnels": [
+    {
+      "at": 0.35,
+      "near": 20,
+      "risk": 40,
+      "far": 60
+    },
+    {
+      "at": 0.45,
+      "near": 40,
+      "risk": 30,
+      "far": 70
+    },
+    {
+      "at": 0.3,
+      "near": 30,
+      "risk": 50,
+      "far": 60
+    }
+  ],
+  "lasers": [
+    {
+      "row": 1,
+      "targets": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "walls": [
+        [
+          1,
+          4
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "max": 2,
+      "min": 3
+    },
+    {
+      "row": 2,
+      "targets": [
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "walls": [
+        [
+          2,
+          4
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "min": 4
+    },
+    {
+      "row": 0,
+      "targets": [
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "walls": [
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "min": 5
+    }
+  ],
+  "ui": {
+    "tag": "Strateegiline mõistus · 12 minutit",
+    "title": "Kas mõtled nagu <em>suurstrateeg</em>?",
+    "desc": "Kaeva tunnel, painuta valgust peeglitega, paljasta inimeste vastuolud, jää provokatsiooni ajal rahulikuks ja leia peidetud aare. Viis oskust, üks profiil.",
+    "parts": "osa",
+    "minutes": "minutit",
+    "typesN": "tüüpi",
+    "start": "Alusta testi",
+    "go": "Alusta",
+    "partOf": "Osa {n} / {t}",
+    "next": "Edasi",
+    "rules": [
+      "Iga ülesanne on praktiline: isiksuseküsimustel pole õigeid ega valesid vastuseid.",
+      "Mõned ülesanded testivad kannatlikkust, teised kiirust ja täpsust.",
+      "Enne iga ülesannet loe läbi lühike juhend.",
+      "Kõik peatub, kui lahkud rakendusest."
+    ],
+    "disclaimer": "See test mõõdab lühikeste ülesannetega viit praktilist oskust: kannatlikkust tasu ootamisel, plaanimist, vastuolude märkamist, enesekontrolli provokatsiooni ajal ja deduktiivset loogikat. See on mänguline enesehinnang, mitte kliiniline ega standardiseeritud test.",
+    "sec": {
+      "pat": {
+        "name": "Kannatlikkus",
+        "title": "Tunnel",
+        "instr": "Hoia nuppu all, et kaevata väljapääsu poole. Poolel teel leiad riskantse otsetee: kas võta seda või jätka kaevamist. Kolm tunnelit."
+      },
+      "str": {
+        "name": "Strateegia",
+        "title": "Laserrobot",
+        "instr": "Aita robotil laseriga äratada kõik uinunud kristallid. Aseta peegleid, et kiirt painutada. Kiir liigub sinuga kaasa, kuid mida vähem käike kasutad, seda kõrgem on skoor. Kolm ülesannet."
+      },
+      "ppl": {
+        "name": "Inimeste lugemine",
+        "title": "Midagi ei klapi",
+        "instr": "Viis inimest räägivad endast. Igas loos vajuta lausele, mis on vastuolus mõne teisega."
+      },
+      "cmp": {
+        "name": "Rahulikkus",
+        "title": "Jää rahulikuks",
+        "instr": "Vajuta 40 sekundi jooksul rahulikke nägusid ja mitte kunagi vihaseid, ükskõik, mida ekraan sulle ütleb."
+      },
+      "lgc": {
+        "name": "Loogika",
+        "title": "Peidetud aare",
+        "instr": "Kasuta vihjeid, et leida ainus ruut, kuhu aare on maetud. Välista ruudud ja kaeva siis ühe korra."
+      }
+    },
+    "patQ": "Kaeva väljapääsu poole",
+    "patH": "Hoia nuppu all, et kaevata, ja vabasta, et teha paus.",
+    "tunnelN": "Tunnel {n} / {t}",
+    "points": "Punktid",
+    "riskW": "risk",
+    "safeW": "ohutu",
+    "hold": "Hoia, et kaevata",
+    "climb": "Tõuse siit välja",
+    "keep": "Jätka kaevamist",
+    "caught": "Sind märgati otseteel! Seekord punkte ei tule.",
+    "gotP": "+{p} punkti",
+    "strQ": "Ärata kõik kristallid",
+    "strH": "Mõtle enne: iga vajutus loeb käiguna.",
+    "strTip": "Vajuta ruudule: aseta peegel, pööra seda, eemalda see",
+    "moves": "Käike: {n}",
+    "mirrorsW": "Mirrors:",
+    "skipB": "Skip puzzle",
+    "mirrors": "Mirrors: {n} of 3",
+    "shots": "Shots left: {n}",
+    "fire": "Fire the beam",
+    "lzOk": "Brilliant! Solved in {n} moves.",
+    "lzNo": "Out of shots. Moving on.",
+    "pplQ": "Find what does not add up",
+    "pplH": "Tap a sentence that contradicts another one.",
+    "pplOk": "Well spotted!",
+    "pplNo": "Not quite. The highlighted sentences contradict each other.",
+    "cmpQ": "Tap only the calm faces",
+    "cmpH": "Ignore the angry ones and anything the screen says to you.",
+    "startB": "Start",
+    "tapIt": "Tap",
+    "dontTap": "Never tap",
+    "taunts": [
+      "Too slow!",
+      "Is that all you've got?",
+      "Everyone else is faster.",
+      "Come on, hurry up!",
+      "You missed one!",
+      "Really?"
+    ],
+    "cmpRes": "Done! Angry faces tapped: {c}. Calm faces missed: {m}.",
+    "lgcQ": "Find the treasure",
+    "lgcH": "\"Next to\" and \"steps\" count only up, down, left and right.",
+    "markB": "Rule out",
+    "digB": "Dig here",
+    "lgcOk": "Treasure found!",
+    "lgcNo": "Not here. The chest was in the square shown.",
+    "noun": {
+      "T": "a tree",
+      "W": "water",
+      "H": "the house",
+      "K": "the rock"
+    },
+    "noun2": {
+      "T": "a tree",
+      "W": "water",
+      "H": "the house",
+      "K": "the rock"
+    },
+    "cl": {
+      "adj": "It is next to {a}.",
+      "nadj": "It is not next to {a}.",
+      "row": "It is in the same row as {a}.",
+      "col": "It is in the same column as {a}.",
+      "dist": "It is exactly {k} steps from {a}.",
+      "dir": "It is {d} {a}."
+    },
+    "dirs": {
+      "N": "in a row above",
+      "S": "in a row below",
+      "E": "veerus, mis asub paremal pool",
+      "W": "veerus, mis asub vasakul pool"
+    },
+    "index": "Mõistuse indeks",
+    "yourType": "Sinu tüüp",
+    "trainK": "Treeni seda:",
+    "tipH": "Sinu järgmine samm",
+    "again": "Tee test uuesti",
+    "y": {
+      "pat": "Kaevutasid {n} 3 tunnelist edasi ja kogusid {p} punkti.",
+      "strOk": "Mõistatane {k}: lahendatud {n} käiguga.",
+      "strNo": "Mõistatane {k}: lahendamata.",
+      "ppl": "Leidsid {n} 5 vastuolust.",
+      "cmp": "Klõpsasid {c} {p} vihastest näost ja ei märganud {m} rahulikku.",
+      "lgc": "Leidsid {n} 2 aardest."
+    },
+    "backAria": "Tagasi testide juurde",
+    "navLabel": "Testid",
+    "backTests": "Tagasi testide juurde"
+  },
+  "people": [
+    {
+      "name": "Daniel",
+      "s": [
+        "Olen juba kümme aastat taimetoitlane.",
+        "Eelmisel nädalavahetusel proovisin uut restorani.",
+        "Nende bifsteak oli parim, mida olen kunagi söönud.",
+        "Kindlasti lähen sinna uuesti."
+      ],
+      "pair": [
+        0,
+        2
+      ]
+    },
+    {
+      "name": "Sophie",
+      "s": [
+        "Pühad meie kodus on alati rahulikud.",
+        "Tavaliselt toon ma magustoidu.",
+        "Olen ainus laps, nii et meid on ainult vanemad ja mina.",
+        "Igal aastal tülitseme vennaga viimase pirukaviilu pärast."
+      ],
+      "pair": [
+        2,
+        3
+      ]
+    },
+    {
+      "name": "Marcus",
+      "s": [
+        "Kasvasin üles talus, kus oli palju loomi.",
+        "Olen kasside suhtes tõsiselt allergiline.",
+        "Nüüd elan linnas oma koeraga.",
+        "Mu kaks kassi magavad iga öö minu padjal."
+      ],
+      "pair": [
+        1,
+        3
+      ]
+    },
+    {
+      "name": "Olivia",
+      "s": [
+        "Armastan rongiga reisida.",
+        "Pole kogu elu jooksul üheski lennukis käinud.",
+        "Jaapan on mu lemmikriik.",
+        "Lennul Tokyosse vaatasin kolm filmi."
+      ],
+      "pair": [
+        1,
+        3
+      ]
+    },
+    {
+      "name": "Ethan",
+      "s": [
+        "Viikan varakult üles tõusmast.",
+        "Töötan haiglas öövahetustes.",
+        "Kella 22-ks olen tavaliselt juba unes.",
+        "Nädalavahetused on mõeldud pikiks jalutuskäikideks."
+      ],
+      "pair": [
+        1,
+        2
+      ]
+    }
+  ],
+  "types": {
+    "pat": [
+      "Pikamängija",
+      "Sa ootad õiget hetke.",
+      "Sa suudad hoiduda kiiretest, riskantsetest võitudest ja töötad edasi suurema auhinna suunas. Aeg on sinu poolel, sest sa kasutad seda.",
+      "Vali üks eesmärk, mis võtab aasta aega, ja planeeri juba sel nädalal esimene väike samm."
+    ],
+    "str": [
+      "Maletaja",
+      "Sa nähed mitu käiku ette.",
+      "Mõtled põhjuse ja tagajärje ahelates ning sead asjad nii üles, et üks käik teeb kolme töö ära.",
+      "Enne järgmist otsust visanda üles kolm võimalikku käiku ja mõtle, kuidas igaüks võiks välja kujuneda."
+    ],
+    "ppl": [
+      "Lugeja",
+      "Märkad, mis ei klapi.",
+      "Vastuolud lugudes hüppavad sulle silma. Inimestel on raske sind petta, sina aga tajud, millal tasub veel üks küsimus esitada.",
+      "Harjuta süüdistamise asemel avatud järelküsimuste esitamist: tõde tuleb tavaliselt iseenesest välja."
+    ],
+    "cmp": [
+      "Kivinägu",
+      "Mitte midagi ei saa su nahakõdi.",
+      "Surve ja provokatsioon ei vii sind eksima. Sina jääad täpseks, samal ajal kui teised reageerivad.",
+      "Kasuta oma rahu juhtimiseks: pingelistes hetkides aeglusta temposid kõigi jaoks sinu ümber."
+    ],
+    "lgc": [
+      "Koodimurdja",
+      "Anna vihjeid ja sina leiad vastuse.",
+      "Sina koondad hajutatud faktid üheks selgeks järelduseks ja naudid võimatute variantide välistamist.",
+      "Proovi raskemaid loogikaülesandeid kerge ajapiiranguga, et teravdada nii kiirust kui ka täpsust."
+    ],
+    "master": [
+      "Suurmeister",
+      "Kannatlik, strateegiline ja sind on raske petta.",
+      "Sina ühendad kannatlikkuse, plaanimise, inimeste tundmise, rahulikkuse ja loogika. See haruldane kombinatsioon laseb sul mängida pikki mänge ja neid võita.",
+      "Õpeta kellelegi teisele üks oma oskustest: selle selgitamine teeb oskuse veelgi tugevamaks."
+    ]
+  },
+  "traits": {
+    "pat": [
+      "Kannatlikkus",
+      "Võime loobuda kiirest ja riskantsest võidust, et hiljem saavutada suurem ja turvalisem võit.",
+      "Kui tunned tunglust kiiret võitu haarata, oota veel üks samm ja võrdle kahte tulemust."
+    ],
+    "str": [
+      "Strateegia",
+      "Mitme käigu ette plaanimine ja nägemine, kuidas üks käik viib järgmiseni.",
+      "Enne tegutsemist mängi peas läbi kolm järgmist käiku, sealhulgas see, mis võib valesti minna."
+    ],
+    "ppl": [
+      "Inimeste lugemine",
+      "Märkamine, millal keegi ütleb midagi, mis ei klapi.",
+      "Kuula välja üksikasjad, mis varasemaga vastuollu lähevad, ja esita rahulik järelküsimus."
+    ],
+    "cmp": [
+      "Rahulikkus",
+      "Rahu ja täpsuse säilitamine, kui keegi üritab sind kiirustada või provotseerida.",
+      "Kui sind provotseeritakse, tee enne vastamist üks aeglane hingetõmme. Kiirus on harva eksimust väärt."
+    ],
+    "lgc": [
+      "Loogika",
+      "Mitme vihje ühendamine, et leida üksainus vastus, mis sobib kõigiga.",
+      "Välista kõigepealt võimatu: vastuseks on sageli see, mis järele jääb."
+    ]
+  }
+}

@@ -1,0 +1,475 @@
+{
+  "minutes": "12",
+  "team": [
+    {
+      "name": "Maya",
+      "skill": "design",
+      "learn": "client",
+      "look": [
+        "#F3D2B8",
+        "#C2652F",
+        "#F0506E"
+      ]
+    },
+    {
+      "name": "Leo",
+      "skill": "data",
+      "learn": null,
+      "look": [
+        "#B98563",
+        "#17142B",
+        "#3E63DD"
+      ]
+    },
+    {
+      "name": "Priya",
+      "skill": "client",
+      "learn": "data",
+      "look": [
+        "#8A5A3A",
+        "#17142B",
+        "#17C3A2"
+      ]
+    },
+    {
+      "name": "Tom",
+      "skill": "docs",
+      "learn": "design",
+      "look": [
+        "#F7C9A0",
+        "#E8C26A",
+        "#F2A13D"
+      ]
+    }
+  ],
+  "ui": {
+    "tag": "Estilo de liderazgo · 12 minutos",
+    "title": "¿Qué tipo de <em>líder</em> eres?",
+    "desc": "Planifica tu semana, delega bajo presión, afronta momentos difíciles, da un discurso a tu equipo y establece tus prioridades. Basado en los seis estilos de liderazgo de la investigación de Daniel Goleman.",
+    "parts": "partes",
+    "minutes": "minutos",
+    "typesN": "estilos",
+    "start": "Empezar el test",
+    "go": "Empezar",
+    "partOf": "Parte {n} de {t}",
+    "next": "Siguiente",
+    "done": "Listo",
+    "rules": [
+      "En cada tarea lideras un equipo de cuatro personas.",
+      "Actúa como realmente lo harías, no como crees que deberías.",
+      "Una tarea tiene tiempo límite. Todo se pausa si sales de la app.",
+      "No hay un estilo mejor: cada uno encaja en situaciones distintas."
+    ],
+    "disclaimer": "Basado en los seis estilos de liderazgo de Daniel Goleman (Harvard Business Review, 2000), extraídos de la investigación de Hay/McBer sobre más de 3.000 ejecutivos. Las cifras de clima laboral son correlaciones registradas en dicha investigación. Se trata de una autoevaluación, no de un test estandarizado.",
+    "sec": {
+      "week": {
+        "name": "Tu semana",
+        "title": "Planifica tus 40 horas",
+        "instr": "Lideras un equipo de cuatro personas. Reparte tu semana laboral entre seis tipos de trabajo de liderazgo."
+      },
+      "rush": {
+        "name": "Delegación contrarreloj",
+        "title": "Las tareas se acumulan",
+        "instr": "Durante 40 segundos, las tareas llegan a tu bandeja de entrada. Arrastra cada tarea a quien deba hacerla: un miembro del equipo, a ti mismo o \"El equipo elige\". Vigila la carga de trabajo de todos."
+      },
+      "sit": {
+        "name": "Momentos difíciles",
+        "title": "¿Qué haces?",
+        "instr": "Seis situaciones reales de la vida en equipo. Elige lo que harías de verdad."
+      },
+      "speech": {
+        "name": "El arranque",
+        "title": "Habla con tu equipo",
+        "instr": "Tras un trimestre difícil, abres la reunión del lunes. Prepara tu discurso en tres partes."
+      },
+      "rank": {
+        "name": "Tus prioridades",
+        "title": "¿Qué es lo más importante?",
+        "instr": "Arrastra seis prioridades de liderazgo para ordenarlas a tu manera, de la más a la menos importante."
+      }
+    },
+    "weekQ": "¿Cómo distribuyes tus 40 horas?",
+    "weekH": "Mueve los deslizadores hasta que el total sea exactamente 40 horas.",
+    "weekTot": "Tu semana",
+    "hrs": "h",
+    "hrsLeft": "Te quedan {n} h por planificar",
+    "tooMany": "{n} h de más",
+    "rushQ": "Delega antes de que expiren las tareas",
+    "rushH": "Arrastra una tarea sobre una persona (o tócala y luego elige a la persona).",
+    "inbox": "Bandeja de entrada",
+    "learns": "aprende",
+    "me": "Yo",
+    "fastAll": "rápido en todo",
+    "pool": "El equipo elige",
+    "poolD": "un voluntario",
+    "doneW": "Hechas",
+    "missedW": "Falladas",
+    "startB": "Empezar",
+    "types": {
+      "design": "Diseño",
+      "data": "Datos",
+      "client": "Clientes",
+      "docs": "Documentos"
+    },
+    "tasks": {
+      "design": [
+        "Ajuste del logo",
+        "Banner",
+        "Icono de la app",
+        "Aspecto de la diapositiva"
+      ],
+      "data": [
+        "Informe de ventas",
+        "Estadísticas de la encuesta",
+        "Panel de control",
+        "Previsión"
+      ],
+      "client": [
+        "Email furioso",
+        "Llamada con el cliente",
+        "Demo",
+        "Propuesta"
+      ],
+      "docs": [
+        "Contrato",
+        "Notas de la reunión",
+        "Factura",
+        "Política"
+      ]
+    },
+    "rushRes": "¡Tiempo! {d} de {t} tareas completadas.",
+    "sitQ": "¿Qué haces?",
+    "speechQ": "Prepara tu discurso de arranque",
+    "speechH": "Elige una frase para cada parte.",
+    "speechDone": "¡Discurso listo! Tu equipo te escucha.",
+    "rankQ": "Ordena tus prioridades",
+    "rankH": "Arrastra las tarjetas arriba o abajo.",
+    "most": "Más importante",
+    "least": "Menos importante",
+    "yourStyle": "Tu estilo de liderazgo principal",
+    "flexHi": "Usas activamente {n} estilos. Goleman descubrió que los líderes que dominan cuatro o más, especialmente Visionario, Afiliativo, Democrático y Coach, logran el mejor clima y los mejores resultados en su equipo.",
+    "flexLo": "Dependes sobre todo de {n} estilos. Goleman descubrió que los líderes más eficaces alternan entre cuatro o más según la situación.",
+    "mixH": "Tu combinación de estilos",
+    "climH": "Previsión del clima del equipo",
+    "climT": "En la investigación de Goleman, cada estilo afectaba de forma distinta al clima del equipo. Esto es lo que predice tu combinación.",
+    "climLo": "Tenso",
+    "climHi": "Próspero",
+    "climGood": "Tu combinación apunta a un clima motivador: {p}/100.",
+    "climMid": "Tu combinación apunta a un clima mixto: {p}/100.",
+    "climBad": "Tu combinación corre riesgo de un clima tenso: {p}/100.",
+    "climSrc": "Correlación de cada estilo con el clima general del equipo (Goleman, 2000).",
+    "rushRH": "Tu contrarreloj de delegación",
+    "rDone": "Tareas completadas",
+    "rSelf": "Hechas por ti",
+    "rStretch": "Tareas desafiantes asignadas a los aprendices",
+    "rPool": "Dejadas para que las elija el equipo",
+    "rMax": "Mayor carga de trabajo en una sola persona",
+    "worksK": "Funciona mejor:",
+    "failsK": "Se vuelve en tu contra:",
+    "tipH": "Tu siguiente paso",
+    "growT": "Desarrolla tu lado {s}.",
+    "q1": "“",
+    "q2": "”",
+    "again": "Repetir el test",
+    "backAria": "Volver a los tests",
+    "navLabel": "Tests",
+    "backTests": "Volver a los tests"
+  },
+  "week": {
+    "vis": "Explicar el objetivo y por qué importa",
+    "coa": "Coaching y feedback uno a uno",
+    "aff": "Espíritu de equipo, seguimiento y celebraciones",
+    "dem": "Reuniones para escuchar las ideas del equipo",
+    "pac": "Hacer yo mismo el trabajo más difícil",
+    "com": "Dar instrucciones y comprobar los resultados"
+  },
+  "sits": [
+    {
+      "who": "Rachel",
+      "role": "Responsable de cuentas",
+      "say": "\"El cliente está furioso. No cumplimos el plazo y amenaza con irse. El equipo está en pánico.\"",
+      "o": [
+        [
+          "com",
+          "Toma el control: asigna una solución a cada persona y revisa cómo va cada hora."
+        ],
+        [
+          "vis",
+          "Recuerda a todos por qué importa este cliente y cómo sería \"volver a buen puerto\", y luego déjalos trabajar."
+        ],
+        [
+          "aff",
+          "Tranquiliza primero al equipo: nadie tiene la culpa y saldremos adelante juntos."
+        ],
+        [
+          "pac",
+          "Hazte cargo tú mismo del trabajo del cliente esta noche para que quede bien hecho."
+        ]
+      ]
+    },
+    {
+      "who": "Leo",
+      "role": "Analista sénior",
+      "say": "\"Perdona, mis dos últimos informes tenían errores. Últimamente he tenido mucho trabajo.\"",
+      "o": [
+        [
+          "coa",
+          "Pregúntale qué le está frenando y acordad un cambio para probar juntos."
+        ],
+        [
+          "aff",
+          "Dile que no se preocupe, que todos tenemos semanas malas, y aligera su carga de trabajo."
+        ],
+        [
+          "com",
+          "Deja claro que no puede haber más errores y revisa todo su trabajo durante un mes."
+        ],
+        [
+          "dem",
+          "Pregunta al equipo cómo repartir la carga de trabajo de forma más justa."
+        ]
+      ]
+    },
+    {
+      "who": "Maya",
+      "role": "Diseñador/a",
+      "say": "\"La empresa ha cambiado de estrategia otra vez. Sinceramente, nadie sabe qué se supone que debemos hacer ahora.\"",
+      "o": [
+        [
+          "vis",
+          "Pinta el nuevo panorama: hacia dónde vamos, por qué y cómo encaja nuestro trabajo."
+        ],
+        [
+          "dem",
+          "Organiza un taller en el que el equipo decida cómo adaptarse."
+        ],
+        [
+          "com",
+          "Reparte las nuevas prioridades y espera que todos las sigan desde hoy."
+        ],
+        [
+          "coa",
+          "Reúnete con cada persona para ver cómo afecta el cambio a sus objetivos y a su crecimiento."
+        ]
+      ]
+    },
+    {
+      "who": "Priya",
+      "role": "Responsable de clientes",
+      "say": "\"Tom no deja de cambiar mis documentos sin preguntar. Ya no puedo trabajar con él.\"",
+      "o": [
+        [
+          "aff",
+          "Reúnelos, escucha a ambos y ayúdalos a reparar la relación."
+        ],
+        [
+          "dem",
+          "Deja que todo el equipo acuerde nuevas normas para los documentos compartidos."
+        ],
+        [
+          "coa",
+          "Orienta a cada uno para que plantee los problemas de forma directa y tranquila."
+        ],
+        [
+          "pac",
+          "Hazte cargo tú de los documentos compartidos, así no habrá nada por lo que discutir."
+        ]
+      ]
+    },
+    {
+      "who": "Tom",
+      "role": "Especialista junior",
+      "say": "\"Me he atascado con este informe. ¿Podrías hacerlo tú? Tú lo haces mucho más rápido que yo.\"",
+      "o": [
+        [
+          "coa",
+          "Pregúntale qué ha probado hasta ahora y guíalo para que encuentre él mismo el siguiente paso."
+        ],
+        [
+          "pac",
+          "Hazlo tú mismo y rápido: el plazo importa más."
+        ],
+        [
+          "vis",
+          "Explica para qué sirve el informe y cómo es uno excelente, y luego deja que lo intente."
+        ],
+        [
+          "aff",
+          "Tranquilízale: atascarse es normal, y quédate con él mientras trabaja."
+        ]
+      ]
+    },
+    {
+      "who": "Daniel",
+      "role": "Tu manager",
+      "say": "\"Los presupuestos están ajustados. Tu equipo tiene que abandonar uno de sus tres proyectos para el viernes.\"",
+      "o": [
+        [
+          "dem",
+          "Comparte los números con el equipo y decidid juntos cuál abandonar."
+        ],
+        [
+          "vis",
+          "Elige según el objetivo a largo plazo y explica a todos la decisión y el motivo."
+        ],
+        [
+          "pac",
+          "Abandona el proyecto más débil y empuja al equipo a terminar los otros dos más rápido."
+        ],
+        [
+          "com",
+          "Decide tú solo hoy y anúncialo. No hace falta discutirlo."
+        ]
+      ]
+    }
+  ],
+  "speech": [
+    {
+      "slot": "1 · Apertura",
+      "o": [
+        [
+          "vis",
+          "Estamos construyendo algo que a nuestros clientes les encantará, y este trimestre nos acerca más."
+        ],
+        [
+          "aff",
+          "Primero, gracias. El trimestre pasado fue duro, y vi cuánto os apoyasteis unos a otros."
+        ],
+        [
+          "com",
+          "El trimestre pasado no fue lo bastante bueno. Eso cambia hoy."
+        ],
+        [
+          "pac",
+          "Me he marcado un listón muy alto este trimestre, y espero el mismo ritmo de vuestra parte."
+        ]
+      ]
+    },
+    {
+      "slot": "2 · El plan",
+      "o": [
+        [
+          "dem",
+          "Quiero vuestras ideas. Construyamos el plan juntos esta tarde."
+        ],
+        [
+          "coa",
+          "Cada uno de vosotros tendrá un objetivo ambicioso, y me reuniré con vosotros cada semana para ayudaros a crecer."
+        ],
+        [
+          "com",
+          "Aquí están los objetivos y quién es responsable de cada uno. Sin excepciones."
+        ],
+        [
+          "vis",
+          "Nuestro objetivo: ser el equipo en el que más confían los clientes. Cómo llegar hasta ahí depende de vosotros."
+        ]
+      ]
+    },
+    {
+      "slot": "3 · Cierre",
+      "o": [
+        [
+          "aff",
+          "Pase lo que pase, seguimos unidos. Mi puerta siempre está abierta."
+        ],
+        [
+          "dem",
+          "Decidme con sinceridad qué os parece este plan. Os escucho."
+        ],
+        [
+          "coa",
+          "Creo que cada uno de vosotros puede dar más de lo que creéis. Demostrémoslo."
+        ],
+        [
+          "pac",
+          "Vamos a movernos rápido. Lideraré con el ejemplo."
+        ]
+      ]
+    }
+  ],
+  "rank": {
+    "vis": "Todo el mundo sabe hacia dónde vamos y por qué",
+    "coa": "La gente crece y aprende nuevas habilidades",
+    "aff": "El equipo se siente bien trabajando juntos",
+    "dem": "Todo el mundo tiene voz en las decisiones",
+    "pac": "Entregamos la máxima calidad, y rápido",
+    "com": "Instrucciones claras, sin confusiones"
+  },
+  "types": {
+    "vis": [
+      "El Visionario",
+      "Venid conmigo",
+      "Das a la gente una visión clara de hacia dónde vas y por qué importa, y luego confías en que cada uno encuentre su propio camino. La gente siente que su trabajo tiene sentido.",
+      "Visionario"
+    ],
+    "coa": [
+      "El Coach",
+      "Prueba esto",
+      "Inviertes en el crecimiento de la gente. Preguntas, guías y das feedback, para que cada persona mejore con el tiempo.",
+      "Coaching"
+    ],
+    "aff": [
+      "El Armonizador",
+      "La gente primero",
+      "Generas confianza, cercanía y lealtad. Tu equipo sabe que puede contar contigo, sobre todo cuando las cosas salen mal.",
+      "Afiliativo"
+    ],
+    "dem": [
+      "El Colaborador",
+      "¿Qué te parece?",
+      "Involucras a la gente en las decisiones y valoras sus ideas. El equipo hace suyo el plan porque ayudó a crearlo.",
+      "Democrático"
+    ],
+    "pac": [
+      "El Marcador del ritmo",
+      "Haz lo que yo hago, ahora",
+      "Exiges estándares muy altos y lideras con el ejemplo. Las cosas se hacen rápido, a menudo porque tú mismo haces las partes más difíciles.",
+      "Marcando el ritmo"
+    ],
+    "com": [
+      "El Comandante",
+      "Haz lo que te digo",
+      "Tomas el mando, das órdenes claras y esperas que se cumplan. En una crisis, restableces el orden con rapidez.",
+      "Autoritario"
+    ]
+  },
+  "styles": {
+    "vis": [
+      "Genera compromiso al conectar el trabajo del día a día con un objetivo más grande.",
+      "cuando se necesita un cambio o la dirección no está clara.",
+      "con expertos que saben más que tú, donde puede sonar a palabras vacías.",
+      "Empieza tu próxima reunión con un minuto sobre hacia dónde va el equipo y por qué."
+    ],
+    "coa": [
+      "Desarrolla a las personas a largo plazo mediante preguntas y feedback.",
+      "cuando la gente quiere crecer y está abierta al feedback.",
+      "cuando alguien se resiste al cambio, o cuando no hay tiempo.",
+      "Una vez a la semana, pregunta a un miembro del equipo «¿Qué probarías tú?» antes de dar tu respuesta."
+    ],
+    "aff": [
+      "Crea armonía, confianza y seguridad emocional.",
+      "cuando la confianza está rota o el equipo está bajo estrés.",
+      "por sí solo, puede dejar que el bajo rendimiento pase sin corregirse.",
+      "Empieza tus reuniones uno a uno preguntando cómo está la persona, no solo cómo va el trabajo."
+    ],
+    "dem": [
+      "Genera consenso y nuevas ideas dando voz a todos.",
+      "cuando necesitas que todos se impliquen, o cuando el equipo sabe más que tú.",
+      "en una crisis, o cuando se convierte en reuniones interminables.",
+      "Antes de tu próxima decisión, pide al equipo dos ideas y usa una de ellas."
+    ],
+    "pac": [
+      "Impulsa resultados rápidos y de gran calidad fijando el listón muy alto.",
+      "con un equipo cualificado y motivado que necesita poca supervisión.",
+      "si se prolonga, agota a la gente y mata su iniciativa.",
+      "Delega una tarea que normalmente harías tú mismo y, en su lugar, haz de coach."
+    ],
+    "com": [
+      "Aporta orden y rapidez asumiendo el control total.",
+      "en una crisis real, o con alguien que incumple una y otra vez las normas acordadas.",
+      "si se usa a menudo, mata la motivación, la implicación y la creatividad.",
+      "Reserva las órdenes directas para las emergencias; en tiempos normales, explica el porqué."
+    ]
+  }
+}

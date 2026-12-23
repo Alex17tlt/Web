@@ -1,0 +1,569 @@
+{
+  "minutes": "12",
+  "maps": [
+    {
+      "g": [
+        "K....",
+        "TTW..",
+        "W...H",
+        "...T.",
+        "..WT."
+      ],
+      "c": [
+        [
+          "dir",
+          "H",
+          "W"
+        ],
+        [
+          "adj",
+          "T"
+        ],
+        [
+          "nadj",
+          "W"
+        ],
+        [
+          "row",
+          "W"
+        ]
+      ],
+      "a": [
+        2,
+        3
+      ]
+    },
+    {
+      "g": [
+        ".T...",
+        "WT...",
+        "KT.T.",
+        "..W..",
+        "...WH"
+      ],
+      "c": [
+        [
+          "dir",
+          "H",
+          "N"
+        ],
+        [
+          "row",
+          "W"
+        ],
+        [
+          "nadj",
+          "T"
+        ],
+        [
+          "col",
+          "W"
+        ]
+      ],
+      "a": [
+        3,
+        0
+      ]
+    },
+    {
+      "g": [
+        "...T.",
+        "T..KW",
+        "....W",
+        "..WHT",
+        "..T.."
+      ],
+      "c": [
+        [
+          "nadj",
+          "K"
+        ],
+        [
+          "col",
+          "W"
+        ],
+        [
+          "nadj",
+          "W"
+        ],
+        [
+          "dir",
+          "K",
+          "W"
+        ]
+      ],
+      "a": [
+        0,
+        2
+      ]
+    },
+    {
+      "g": [
+        "W..TW",
+        "...T.",
+        ".W.H.",
+        "....T",
+        ".T.K."
+      ],
+      "c": [
+        [
+          "nadj",
+          "W"
+        ],
+        [
+          "dir",
+          "K",
+          "N"
+        ],
+        [
+          "dir",
+          "H",
+          "W"
+        ],
+        [
+          "col",
+          "W"
+        ]
+      ],
+      "a": [
+        3,
+        0
+      ]
+    },
+    {
+      "g": [
+        "HW...",
+        "T....",
+        ".TT..",
+        "W.T..",
+        ".W..K"
+      ],
+      "c": [
+        [
+          "dist",
+          "K",
+          4
+        ],
+        [
+          "dir",
+          "K",
+          "W"
+        ],
+        [
+          "nadj",
+          "T"
+        ],
+        [
+          "dir",
+          "H",
+          "E"
+        ]
+      ],
+      "a": [
+        1,
+        3
+      ]
+    },
+    {
+      "g": [
+        "T....",
+        "W.TT.",
+        "H..W.",
+        "...TW",
+        "....K"
+      ],
+      "c": [
+        [
+          "dir",
+          "K",
+          "W"
+        ],
+        [
+          "nadj",
+          "H"
+        ],
+        [
+          "col",
+          "W"
+        ],
+        [
+          "nadj",
+          "T"
+        ]
+      ],
+      "a": [
+        4,
+        0
+      ]
+    }
+  ],
+  "tunnels": [
+    {
+      "at": 0.35,
+      "near": 20,
+      "risk": 40,
+      "far": 60
+    },
+    {
+      "at": 0.45,
+      "near": 40,
+      "risk": 30,
+      "far": 70
+    },
+    {
+      "at": 0.3,
+      "near": 30,
+      "risk": 50,
+      "far": 60
+    }
+  ],
+  "lasers": [
+    {
+      "row": 1,
+      "targets": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "walls": [
+        [
+          1,
+          4
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "max": 2,
+      "min": 3
+    },
+    {
+      "row": 2,
+      "targets": [
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "walls": [
+        [
+          2,
+          4
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "min": 4
+    },
+    {
+      "row": 0,
+      "targets": [
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "walls": [
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "min": 5
+    }
+  ],
+  "ui": {
+    "tag": "Strategic mind · 12 minutes",
+    "title": "Do you think like a <em>mastermind</em>?",
+    "desc": "Dig a tunnel, bend light with mirrors, catch people in contradictions, stay calm under provocation and find a hidden treasure. Five skills, one profile.",
+    "parts": "parts",
+    "minutes": "minutes",
+    "typesN": "types",
+    "start": "Start the test",
+    "go": "Start",
+    "partOf": "Part {n} of {t}",
+    "next": "Next",
+    "rules": [
+      "Every task is hands-on: no right or wrong personality answers.",
+      "Some tasks test patience, others speed and precision.",
+      "Read the short instruction before each task.",
+      "Everything pauses if you leave the app."
+    ],
+    "disclaimer": "This test measures five practical skills with short tasks: patience with rewards, planning ahead, spotting inconsistencies, inhibition under provocation and deductive logic. It is a playful self-assessment, not a clinical or standardised test.",
+    "sec": {
+      "pat": {
+        "name": "Patience",
+        "title": "The tunnel",
+        "instr": "Hold the button to dig toward the exit. Partway along you will find a risky shortcut: take it or keep digging. Three tunnels."
+      },
+      "str": {
+        "name": "Strategy",
+        "title": "The laser robot",
+        "instr": "Help the robot wake up every sleepy crystal with its laser. Place mirrors to bend the beam. The beam moves as you go, but the fewer moves you use, the higher your score. Three puzzles."
+      },
+      "ppl": {
+        "name": "Reading people",
+        "title": "Something does not add up",
+        "instr": "Five people tell you about themselves. In each story, tap a sentence that contradicts another one."
+      },
+      "cmp": {
+        "name": "Composure",
+        "title": "Stay calm",
+        "instr": "For 40 seconds, tap the calm faces and never the angry ones, whatever the screen says to you."
+      },
+      "lgc": {
+        "name": "Logic",
+        "title": "The hidden treasure",
+        "instr": "Use the clues to find the one square where the treasure is buried. Rule out squares, then dig once."
+      }
+    },
+    "patQ": "Dig toward the exit",
+    "patH": "Hold the button to dig, let go to pause.",
+    "tunnelN": "Tunnel {n} of {t}",
+    "points": "Points",
+    "riskW": "risk",
+    "safeW": "safe",
+    "hold": "Hold to dig",
+    "climb": "Climb out here",
+    "keep": "Keep digging",
+    "caught": "Spotted at the shortcut! No points this time.",
+    "gotP": "+{p} points",
+    "strQ": "Wake up every crystal",
+    "strH": "Think first: every tap counts as a move.",
+    "strTip": "Tap a tile: place a mirror, turn it, remove it",
+    "moves": "Moves: {n}",
+    "mirrorsW": "Veidrodžiai:",
+    "skipB": "Praleisti galvosūkį",
+    "mirrors": "Veidrodžiai: {n} iš 3",
+    "shots": "Liko spindulių: {n}",
+    "fire": "Paleisti spindulį",
+    "lzOk": "Puiku! Išspręsta per {n} ėjimus.",
+    "lzNo": "Spinduliai baigėsi. Toliau.",
+    "pplQ": "Rask prieštaravimą",
+    "pplH": "Paliesk sakinį, kuris prieštarauja kitam.",
+    "pplOk": "Puikiai pastebėta!",
+    "pplNo": "Ne visai. Paryškinti sakiniai prieštarauja vienas kitam.",
+    "cmpQ": "Paliesk tik ramus veidus",
+    "cmpH": "Nepaisyk piktų veidų ir visko, ką ekranas tau sako.",
+    "startB": "Pradėti",
+    "tapIt": "Paliesk",
+    "dontTap": "Niekada nepaliesk",
+    "taunts": [
+      "Per lėtai!",
+      "Ar tai viskas, ką sugebi?",
+      "Visi kiti greitesni.",
+      "Nu, greitauk!",
+      "Praleidai vieną!",
+      "Tikrai?"
+    ],
+    "cmpRes": "Baigta! Paliesta piktų veidų: {c}. Praleista ramų veidų: {m}.",
+    "lgcQ": "Rask lobį",
+    "lgcH": "„Šalia“ ir „žingsniai“ skaičiuojami tik aukštyn, žemyn, kairėn ir dešinėn.",
+    "markB": "Atmesti",
+    "digB": "Kasti čia",
+    "lgcOk": "Lobis rastas!",
+    "lgcNo": "Ne čia. Skrynia buvo parodytame langelyje.",
+    "noun": {
+      "T": "medžio",
+      "W": "vandens",
+      "H": "namo",
+      "K": "akmens"
+    },
+    "noun2": {
+      "T": "medžio",
+      "W": "vandens",
+      "H": "namo",
+      "K": "akmens"
+    },
+    "cl": {
+      "adj": "Jis yra šalia {a}.",
+      "nadj": "Jis nėra šalia {a}.",
+      "row": "Jis yra {a} eilutėje.",
+      "col": "Jis yra {a} stulpelyje.",
+      "dist": "Jis yra tiksliai {k} žingsnių nuo {a}.",
+      "dir": "Jis yra {d} {a}."
+    },
+    "dirs": {
+      "N": "eile aukščiau",
+      "S": "eile žemiau",
+      "E": "stulpelyje dešinėje nuo",
+      "W": "stulpelyje kairėje nuo"
+    },
+    "index": "Proto indeksas",
+    "yourType": "Tavo tipas",
+    "trainK": "Treniruok tai:",
+    "tipH": "Tavo kitas žingsnis",
+    "again": "Atlik testą dar kartą",
+    "y": {
+      "pat": "Tęsei kasimą {n} iš 3 tunelių ir surinkai {p} taškų.",
+      "strOk": "Galvosūkis {k}: išspręstas per {n} ėjimus.",
+      "strNo": "Galvosūkis {k}: neišspręstas.",
+      "ppl": "Pastebėjai {n} iš 5 prieštaravimų.",
+      "cmp": "Bakstelėjai {c} iš {p} piktų veidų ir pataikei į {m} ramius.",
+      "lgc": "Radai {n} iš 2 lobių."
+    },
+    "backAria": "Atgal į testus",
+    "navLabel": "Testai",
+    "backTests": "Atgal į testus"
+  },
+  "people": [
+    {
+      "name": "Daniel",
+      "s": [
+        "Aš dešimt metų esu vegetaras.",
+        "Praėjusį savaitgalį išbandžiau naują restoraną.",
+        "Jų stekas buvo geriausias, kokį kada nors esu valgęs.",
+        "Būtinai ten dar apsilankysiu."
+      ],
+      "pair": [
+        0,
+        2
+      ]
+    },
+    {
+      "name": "Sophie",
+      "s": [
+        "Mūsų namuose šventės visada būna ramios.",
+        "Paprastai atsinešu desertą.",
+        "Esu vienintelis vaikas, tad šeimoje tik tėvai ir aš.",
+        "Kasmet su broliu pešamės dėl paskutinio pyrago gabalėlio."
+      ],
+      "pair": [
+        2,
+        3
+      ]
+    },
+    {
+      "name": "Marcus",
+      "s": [
+        "Užaugau ūkyje su daugybe gyvūnų.",
+        "Man labai sunki alergija katėms.",
+        "Dabar gyvenu mieste su savo šunimi.",
+        "Mano dvi katės kiekvieną naktį miega ant mano pagalvės."
+      ],
+      "pair": [
+        1,
+        3
+      ]
+    },
+    {
+      "name": "Olivia",
+      "s": [
+        "Labai mėgstu keliauti traukiniu.",
+        "Niekada gyvenime nesu skridęs lėktuvu.",
+        "Japonija yra mano mėgstamiausia šalis.",
+        "Skrisdamas į Tokiją peržiūrėjau tris filmus."
+      ],
+      "pair": [
+        1,
+        3
+      ]
+    },
+    {
+      "name": "Ethan",
+      "s": [
+        "Nekenčiu anksti keltis.",
+        "Ligoninėje dirbu naktinėmis pamainomis.",
+        "Paprastai iki 10 val. vakaro jau miegu.",
+        "Savaitgaliai skirti ilgiems pasivaikščiojimams."
+      ],
+      "pair": [
+        1,
+        2
+      ]
+    }
+  ],
+  "types": {
+    "pat": [
+      "Ilgų partijų žaidėjas",
+      "Tu lauki tinkamos akimirkos.",
+      "Tu gali susilaikyti nuo greitų, rizikingų laimėjimų ir toliau siekti didesnio prizo. Laikas yra tavo pusėje, nes tu juo naudojiesi.",
+      "Išsirink vieną tikslą, kurio įgyvendinimas užims metus, ir šią savaitę suplanuok pirmąjį mažą žingsnį."
+    ],
+    "str": [
+      "Šachmatininkas",
+      "Tu matai kelis ėjimus į priekį.",
+      "Tu galvoji priežasčių ir pasekmių grandinėmis ir taip susidėlioji viską, kad vienas ėjimas atliktų trijų darbą.",
+      "Prieš kitą sprendimą užsirašyk tris galimus ėjimus ir kaip kiekvienas iš jų galėtų baigtis."
+    ],
+    "ppl": [
+      "Skaitytojas",
+      "Pastebi tai, kas nesiderina.",
+      "Pasakojimų prieštaravimai iškart krenta į akis. Žmonėms sunku tave apgauti, o tu jauti, kada užduoti dar vieną klausimą.",
+      "Praktikuokis užduoti atvirus papildomus klausimus, užuot kaltinęs: tiesa paprastai išryškėja savaime."
+    ],
+    "cmp": [
+      "Akmeninis veidas",
+      "Tave niekas nepajudina.",
+      "Spaudimas ir provokacijos nepriverčia tave klysti. Tu lieki tikslus, kol kiti reaguoja.",
+      "Leisk savo ramumui vadovauti: įtemptomis akimirkais sulėtink tempą visiems aplink save."
+    ],
+    "lgc": [
+      "Kodų laužytojas",
+      "Duok užuominų, ir tu ras atsakymą.",
+      "Sujungi išsibarsčiusius faktus į vieną aiškią išvadą ir mėgaujaisi, kai atmesti neįmanomus variantus.",
+      "Išbandyk sudėtingesnius logikos galvosūkius su nedideliu laiko limitu, kad pagaląstum ir greitį, ir tikslumą."
+    ],
+    "master": [
+      "Strategas",
+      "Kantrus, strategiškas ir sunkiai apgaunamas.",
+      "Sujungi kantrybę, planavimą, įžvalgą apie žmones, ramumą ir logiką. Šis retas derinys leidžia žaisti ilgas partijas ir jas laimėti.",
+      "Išmokyk kitą žmogų vieno savo įgūdžio: paaiškinimas dar labiau jį sustiprins."
+    ]
+  },
+  "traits": {
+    "pat": [
+      "Kantrybė",
+      "Gebėjimas atsisakyti greitos, rizikingos pergalės dėl didesnės ir saugesnės vėliau.",
+      "Kai junti norą pagriebti greitą pergalę, palauk dar vieną žingsnį ir palygink abu galimus rezultatus."
+    ],
+    "str": [
+      "Strategija",
+      "Planuoti kelis ėjimus į priekį ir matyti, kaip vienas veiksmas veda prie kito.",
+      "Prieš veikdamas, mintyse peržiūrėk kitus tris ėjimus, įskaitant tai, kas galėtų nueiti ne taip."
+    ],
+    "ppl": [
+      "Įžvalga",
+      "Pastebėti, kai tai, ką žmogus sako, nesiderina.",
+      "Klausykis detalių, kurios prieštarauja tam, kas buvo pasakyta anksčiau, ir ramiai užduok papildomą klausimą."
+    ],
+    "cmp": [
+      "Ramumas",
+      "Išlikti ramus ir tikslus, kai kas nors bando tave skubinti ar provokuoti.",
+      "Kai tave provokuoja, prieš atsakydamas padaryk vieną lėtą įkvėpimą. Greitis retai vertas klaidos."
+    ],
+    "lgc": [
+      "Logika",
+      "Sujungti kelias užuominas ir rasti vienintelį atsakymą, kuris tinka visoms.",
+      "Pirmiausia išbrauk tai, kas neįmanoma: atsakymas dažnai būna tai, kas lieka."
+    ]
+  }
+}

@@ -8,6 +8,7 @@ import {
   countryDiagnosticsReport,
   funnelComparisonReport,
   funnelReport,
+  firstSplitVisitStart,
   getAvailableCountries,
   q2SplitConversionReport,
   macroFunnelReport,
@@ -89,14 +90,38 @@ function q2SplitWinner(rows: Q2SplitConversionRow[]) {
   return withTraffic.reduce((winner, row) => ((row.conversion ?? 0) > (winner.conversion ?? 0) ? row : winner)).flowId;
 }
 
+function FairStartButton({ toggle }: { toggle: FairToggle }) {
+  const label = toggle.active ? "Вернуть прежний период" : "С запуска B";
+  const detail = toggle.startLabel ? ` · ${toggle.startLabel}` : "";
+  if (toggle.disabled) {
+    return (
+      <span className="inline-flex rounded-lg bg-surface-2 px-3 py-1.5 text-xs font-bold text-muted" title="Пока нет визитов потока B">
+        {label}{detail}
+      </span>
+    );
+  }
+  return (
+    <a
+      href={toggle.href}
+      className={`inline-flex rounded-lg px-3 py-1.5 text-xs font-bold transition ${
+        toggle.active ? "bg-brand text-white hover:bg-brand/90" : "bg-purple-600 text-white hover:bg-purple-700"
+      }`}
+    >
+      {label}{toggle.active ? "" : detail}
+    </a>
+  );
+}
+
 function StepRows({
   rows,
   showDrop = true,
   q2Split,
+  fairToggle,
 }: {
   rows: FunnelRow[];
   showDrop?: boolean;
   q2Split?: Q2SplitConversionRow[] | null;
+  fairToggle?: FairToggle | null;
 }) {
   const winner = q2Split ? q2SplitWinner(q2Split) : null;
   return rows.flatMap((row) => {
@@ -161,7 +186,21 @@ function StepRows({
         </tr>
       );
     });
-    return [main, ...sources];
+    const toggleRow = fairToggle ? (
+      <tr key={`${row.id}-fair`} className="border-t border-line/70 bg-surface-2/10">
+        <td className="px-4 py-2.5" colSpan={showDrop ? 4 : 3}>
+          <div className="flex flex-wrap items-center gap-2 pl-6">
+            <FairStartButton toggle={fairToggle} />
+            <span className="text-[11px] text-muted">
+              {fairToggle.active
+                ? "Период начинается с первого визита B, чтобы сравнить A и B с одной точки."
+                : "Поставить начало периода на первый визит потока B для всей страницы."}
+            </span>
+          </div>
+        </td>
+      </tr>
+    ) : null;
+    return toggleRow ? [main, ...sources, toggleRow] : [main, ...sources];
   });
 }
 
@@ -898,6 +937,25 @@ function hourQuery(fromHour?: number, toHour?: number) {
   return { fromHour, toHour };
 }
 
+type FairNav = {
+  fair?: boolean;
+  prevRange?: string;
+  prevFrom?: string;
+  prevTo?: string;
+  prevFromHour?: number;
+  prevToHour?: number;
+};
+
+function appendFairParams(p: URLSearchParams, fair?: FairNav) {
+  if (!fair?.fair) return;
+  p.set("fair", "b");
+  if (fair.prevRange) p.set("prevRange", fair.prevRange);
+  if (fair.prevFrom) p.set("prevFrom", fair.prevFrom);
+  if (fair.prevTo) p.set("prevTo", fair.prevTo);
+  if (fair.prevFromHour != null) p.set("prevFromHour", String(fair.prevFromHour));
+  if (fair.prevToHour != null) p.set("prevToHour", String(fair.prevToHour));
+}
+
 function buildNavUrl(params: {
   range?: string;
   flow?: string;
@@ -907,7 +965,7 @@ function buildNavUrl(params: {
   toHour?: number;
   section?: "funnel" | "revenue" | "members";
   country?: string;
-}) {
+} & FairNav) {
   const p = new URLSearchParams();
   if (params.range && params.range !== "all") p.set("range", params.range);
   if (params.flow && params.flow !== "all") p.set("flow", params.flow);
@@ -920,9 +978,17 @@ function buildNavUrl(params: {
     p.set("fromHour", String(hours.fromHour));
     p.set("toHour", String(hours.toHour));
   }
+  appendFairParams(p, params);
   const q = p.toString();
   return q ? `/funnel?${q}` : "/funnel";
 }
+
+type FairToggle = {
+  href: string;
+  active: boolean;
+  startLabel: string | null;
+  disabled: boolean;
+};
 
 function GeoDiagnosticsSection({
   diagnostics,
@@ -934,6 +1000,7 @@ function GeoDiagnosticsSection({
   to,
   fromHour,
   toHour,
+  fairNav,
 }: {
   diagnostics: CountryDiagnostics;
   activeCountry: string;
@@ -944,9 +1011,10 @@ function GeoDiagnosticsSection({
   to?: string;
   fromHour?: number;
   toHour?: number;
+  fairNav?: FairNav;
 }) {
   const link = (country: string) =>
-    buildNavUrl({ range: range ?? undefined, flow: activeFlow, from, to, fromHour, toHour, section, country });
+    buildNavUrl({ range: range ?? undefined, flow: activeFlow, from, to, fromHour, toHour, section, country, ...fairNav });
 
   if (diagnostics.allCountries.length === 0) {
     return (
@@ -1005,6 +1073,7 @@ function AnalyticsHeader({
   to,
   fromHour,
   toHour,
+  fairNav,
   fromKey,
   toKey,
   displayLabel,
@@ -1023,6 +1092,7 @@ function AnalyticsHeader({
   to?: string;
   fromHour?: number;
   toHour?: number;
+  fairNav?: FairNav;
   fromKey: string;
   toKey: string;
   displayLabel: string;
@@ -1031,7 +1101,7 @@ function AnalyticsHeader({
   yesterdayKey: string;
 }) {
   const link = (flow: string, next: "funnel" | "revenue" | "members", country = activeCountry) =>
-    buildNavUrl({ range: range ?? undefined, flow, from, to, fromHour, toHour, section: next, country });
+    buildNavUrl({ range: range ?? undefined, flow, from, to, fromHour, toHour, section: next, country, ...fairNav });
   const membersView = section === "members";
   const pill = (active: boolean) =>
     `rounded-lg px-3 py-1.5 text-xs font-bold transition ${active ? "bg-brand text-white font-extrabold shadow-sm" : "bg-surface-2 text-muted hover:text-ink"}`;
@@ -1113,6 +1183,7 @@ function AnalyticsHeader({
               to={to}
               fromHour={fromHour}
               toHour={toHour}
+              fairNav={fairNav}
               availableCountries={availableCountries}
             />
           )}
@@ -1230,7 +1301,23 @@ function AnalyticsHeader({
 export default async function FunnelPage({
   searchParams,
 }: {
-  searchParams: Promise<{ range?: string; error?: string; from?: string; to?: string; fromHour?: string; toHour?: string; flow?: string; section?: string; country?: string }>;
+  searchParams: Promise<{
+    range?: string;
+    error?: string;
+    from?: string;
+    to?: string;
+    fromHour?: string;
+    toHour?: string;
+    flow?: string;
+    section?: string;
+    country?: string;
+    fair?: string;
+    prevRange?: string;
+    prevFrom?: string;
+    prevTo?: string;
+    prevFromHour?: string;
+    prevToHour?: string;
+  }>;
 }) {
   const sp = await searchParams;
   if (!(await hasFunnelAccess())) {
@@ -1268,12 +1355,70 @@ export default async function FunnelPage({
     : "all";
   const selectedCountry = activeCountry === "all" ? null : activeCountry;
 
-  const dateBounds = resolveDateBounds({ range: sp.range, from: sp.from, to: sp.to, fromHour: sp.fromHour, toHour: sp.toHour });
+  const requestedBounds = resolveDateBounds({ range: sp.range, from: sp.from, to: sp.to, fromHour: sp.fromHour, toHour: sp.toHour });
+  const bStart = firstSplitVisitStart();
+  const fairActive = sp.fair === "b" && Boolean(bStart);
+  const fairEndKey = requestedBounds.toKey && bStart && bStart.fromKey > requestedBounds.toKey
+    ? requestedBounds.todayKey
+    : (requestedBounds.toKey || requestedBounds.todayKey);
+  const fairEndHour = requestedBounds.range === "all" || !requestedBounds.toKey || (bStart && requestedBounds.toKey && bStart.fromKey > requestedBounds.toKey)
+    ? 24
+    : requestedBounds.toHour;
+  const dateBounds = fairActive && bStart
+    ? resolveDateBounds({
+        from: bStart.fromKey,
+        to: fairEndKey,
+        fromHour: String(bStart.fromHour),
+        toHour: String(fairEndHour),
+      })
+    : requestedBounds;
   const { since, until, range, fromKey, toKey, todayKey, yesterdayKey, displayLabel, isCustom, fromHour, toHour } = dateBounds;
   const navFrom = isCustom ? fromKey : undefined;
   const navTo = isCustom ? toKey : undefined;
   const navFromHour = isCustom ? fromHour : undefined;
   const navToHour = isCustom ? toHour : undefined;
+  const parsePrevHour = (value: string | undefined, fallback: number) => {
+    const hour = Number(value);
+    return Number.isInteger(hour) ? hour : fallback;
+  };
+  const fairNav: FairNav | undefined = fairActive
+    ? {
+        fair: true,
+        prevRange: sp.prevRange,
+        prevFrom: sp.prevFrom,
+        prevTo: sp.prevTo,
+        prevFromHour: sp.prevFromHour != null ? parsePrevHour(sp.prevFromHour, 0) : undefined,
+        prevToHour: sp.prevToHour != null ? parsePrevHour(sp.prevToHour, 24) : undefined,
+      }
+    : undefined;
+  const fairToggleHref = fairActive
+    ? buildNavUrl({
+        range: sp.prevRange,
+        flow: activeFlow,
+        from: sp.prevFrom,
+        to: sp.prevTo,
+        fromHour: fairNav?.prevFromHour,
+        toHour: fairNav?.prevToHour,
+        section: sp.section === "revenue" ? "revenue" : sp.section === "members" ? "members" : "funnel",
+        country: activeCountry,
+      })
+    : bStart
+      ? buildNavUrl({
+          flow: activeFlow,
+          from: bStart.fromKey,
+          to: fairEndKey,
+          fromHour: bStart.fromHour,
+          toHour: fairEndHour,
+          section: sp.section === "revenue" ? "revenue" : sp.section === "members" ? "members" : "funnel",
+          country: activeCountry,
+          fair: true,
+          prevRange: requestedBounds.isCustom ? undefined : (requestedBounds.range ?? "all"),
+          prevFrom: requestedBounds.isCustom ? requestedBounds.fromKey : undefined,
+          prevTo: requestedBounds.isCustom ? requestedBounds.toKey : undefined,
+          prevFromHour: requestedBounds.isCustom ? requestedBounds.fromHour : undefined,
+          prevToHour: requestedBounds.isCustom ? requestedBounds.toHour : undefined,
+        })
+      : "";
   const section = sp.section === "revenue" ? "revenue" : sp.section === "members" ? "members" : "funnel";
   const selectedFlowId = activeFlow === "all" ? null : activeFlow;
   const last7 = resolveDateBounds({ range: "7" });
@@ -1299,6 +1444,7 @@ export default async function FunnelPage({
       to={navTo}
       fromHour={navFromHour}
       toHour={navToHour}
+      fairNav={fairNav}
       fromKey={fromKey}
       toKey={toKey}
       displayLabel={displayLabel}
@@ -1371,6 +1517,7 @@ export default async function FunnelPage({
           to={navTo}
           fromHour={navFromHour}
           toHour={navToHour}
+          fairNav={fairNav}
         />
       );
     };
@@ -1575,7 +1722,20 @@ export default async function FunnelPage({
                   </tr>
                 </thead>
                 <tbody>
-                  <StepRows rows={questionRows} q2Split={q2Split} />
+                  <StepRows
+                    rows={questionRows}
+                    q2Split={q2Split}
+                    fairToggle={
+                      q2Split
+                        ? {
+                            href: fairToggleHref,
+                            active: fairActive,
+                            startLabel: bStart?.label ?? null,
+                            disabled: !bStart,
+                          }
+                        : null
+                    }
+                  />
                 </tbody>
               </table>
             </div>

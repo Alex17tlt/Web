@@ -1,5 +1,5 @@
 import { cache as requestCache } from "react";
-import { and, count, countDistinct, eq, gt, gte, inArray, isNotNull, isNull, lt, lte } from "drizzle-orm";
+import { and, count, countDistinct, eq, gt, gte, inArray, isNotNull, isNull, lt, lte, min } from "drizzle-orm";
 import { db } from "@/db";
 import { checkouts, funnelEvents, reportPurchases, subscriptionRenewals, subscriptions, users } from "@/db/schema";
 import { config } from "./config";
@@ -582,6 +582,34 @@ export type MacroFunnelSummary = {
   upsellTakeRate: number | null;
   stages: MacroStage[];
 };
+
+export type SplitVisitStart = {
+  at: Date;
+  fromKey: string;
+  fromHour: number;
+  label: string;
+};
+
+/** First circles-flow event, snapped down to the UTC+3 hour so that visit stays in range. */
+export function firstSplitVisitStart(): SplitVisitStart | null {
+  const row = db
+    .select({ at: min(funnelEvents.createdAt) })
+    .from(funnelEvents)
+    .where(eq(funnelEvents.flow, TEST_SPLIT_VARIANT))
+    .all()[0];
+  if (!row?.at) return null;
+  const at = row.at instanceof Date ? row.at : new Date(row.at);
+  if (Number.isNaN(at.getTime())) return null;
+  const shifted = new Date(at.getTime() + ANALYTICS_TZ_OFFSET_MS);
+  const fromHour = shifted.getUTCHours();
+  const fromKey = dayKey(at);
+  return {
+    at,
+    fromKey,
+    fromHour,
+    label: `${fromKey} ${hourClock(fromHour)} UTC+3`,
+  };
+}
 
 /**
  * Session-level Q2 → Q3 conversion for the /test split.

@@ -1,0 +1,569 @@
+{
+  "minutes": "12",
+  "maps": [
+    {
+      "g": [
+        "K....",
+        "TTW..",
+        "W...H",
+        "...T.",
+        "..WT."
+      ],
+      "c": [
+        [
+          "dir",
+          "H",
+          "W"
+        ],
+        [
+          "adj",
+          "T"
+        ],
+        [
+          "nadj",
+          "W"
+        ],
+        [
+          "row",
+          "W"
+        ]
+      ],
+      "a": [
+        2,
+        3
+      ]
+    },
+    {
+      "g": [
+        ".T...",
+        "WT...",
+        "KT.T.",
+        "..W..",
+        "...WH"
+      ],
+      "c": [
+        [
+          "dir",
+          "H",
+          "N"
+        ],
+        [
+          "row",
+          "W"
+        ],
+        [
+          "nadj",
+          "T"
+        ],
+        [
+          "col",
+          "W"
+        ]
+      ],
+      "a": [
+        3,
+        0
+      ]
+    },
+    {
+      "g": [
+        "...T.",
+        "T..KW",
+        "....W",
+        "..WHT",
+        "..T.."
+      ],
+      "c": [
+        [
+          "nadj",
+          "K"
+        ],
+        [
+          "col",
+          "W"
+        ],
+        [
+          "nadj",
+          "W"
+        ],
+        [
+          "dir",
+          "K",
+          "W"
+        ]
+      ],
+      "a": [
+        0,
+        2
+      ]
+    },
+    {
+      "g": [
+        "W..TW",
+        "...T.",
+        ".W.H.",
+        "....T",
+        ".T.K."
+      ],
+      "c": [
+        [
+          "nadj",
+          "W"
+        ],
+        [
+          "dir",
+          "K",
+          "N"
+        ],
+        [
+          "dir",
+          "H",
+          "W"
+        ],
+        [
+          "col",
+          "W"
+        ]
+      ],
+      "a": [
+        3,
+        0
+      ]
+    },
+    {
+      "g": [
+        "HW...",
+        "T....",
+        ".TT..",
+        "W.T..",
+        ".W..K"
+      ],
+      "c": [
+        [
+          "dist",
+          "K",
+          4
+        ],
+        [
+          "dir",
+          "K",
+          "W"
+        ],
+        [
+          "nadj",
+          "T"
+        ],
+        [
+          "dir",
+          "H",
+          "E"
+        ]
+      ],
+      "a": [
+        1,
+        3
+      ]
+    },
+    {
+      "g": [
+        "T....",
+        "W.TT.",
+        "H..W.",
+        "...TW",
+        "....K"
+      ],
+      "c": [
+        [
+          "dir",
+          "K",
+          "W"
+        ],
+        [
+          "nadj",
+          "H"
+        ],
+        [
+          "col",
+          "W"
+        ],
+        [
+          "nadj",
+          "T"
+        ]
+      ],
+      "a": [
+        4,
+        0
+      ]
+    }
+  ],
+  "tunnels": [
+    {
+      "at": 0.35,
+      "near": 20,
+      "risk": 40,
+      "far": 60
+    },
+    {
+      "at": 0.45,
+      "near": 40,
+      "risk": 30,
+      "far": 70
+    },
+    {
+      "at": 0.3,
+      "near": 30,
+      "risk": 50,
+      "far": 60
+    }
+  ],
+  "lasers": [
+    {
+      "row": 1,
+      "targets": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "walls": [
+        [
+          1,
+          4
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "max": 2,
+      "min": 3
+    },
+    {
+      "row": 2,
+      "targets": [
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "walls": [
+        [
+          2,
+          4
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "min": 4
+    },
+    {
+      "row": 0,
+      "targets": [
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "walls": [
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "min": 5
+    }
+  ],
+  "ui": {
+    "tag": "Stratégiai elme · 12 perc",
+    "title": "Úgy gondolkodsz, mint egy <em>stratégiai zseni</em>?",
+    "desc": "Áss alagutat, hajlítsd meg a fényt tükrökkel, leplezd le az emberek ellentmondásait, maradj nyugodt a provokációk közepette, és keress meg egy rejtett kincset. Öt képesség, egy profil.",
+    "parts": "rész",
+    "minutes": "perc",
+    "typesN": "típus",
+    "start": "Teszt indítása",
+    "go": "Indítás",
+    "partOf": "{n}. rész / {t}",
+    "next": "Tovább",
+    "rules": [
+      "Minden feladat gyakorlati: a személyiségválaszokra nincs jó vagy rossz megoldás.",
+      "Néhány feladat a türelmet méri, mások a gyorsaságot és a pontosságot.",
+      "Minden feladat előtt olvasd el a rövid utasítást.",
+      "Ha elhagyod az alkalmazást, minden szünetel."
+    ],
+    "disclaimer": "Ez a teszt öt gyakorlati készséget mér rövid feladatokkal: türelmet a jutalmaknál, előretervezést, ellentmondások észrevételét, gátláskontrollt provokáció alatt és deduktív logikát. Ez egy játékos önértékelés, nem klinikai vagy szabványosított teszt.",
+    "sec": {
+      "pat": {
+        "name": "Türelem",
+        "title": "Az alagút",
+        "instr": "Tartsd nyomva a gombot, hogy a kijárat felé áss. Félúton egy kockázatos rövidebb utat találsz: válaszd vagy áss tovább. Három alagút."
+      },
+      "str": {
+        "name": "Stratégia",
+        "title": "A lézeres robot",
+        "instr": "Segíts a robotnak lézerével felébreszteni az összes szundikáló kristályt. Tükrök elhelyezésével tereld a sugarat. A sugár veled halad, de minél kevesebb lépést használsz, annál magasabb lesz a pontszámod. Három fejtörő."
+      },
+      "ppl": {
+        "name": "Emberismeret",
+        "title": "Valami nem stimmel",
+        "instr": "Öt ember mesél magáról. Minden történetben koppints egy olyan mondatra, amely ellentmond egy másiknak."
+      },
+      "cmp": {
+        "name": "Nyugalom",
+        "title": "Maradj nyugodt",
+        "instr": "40 másodpercen át koppints a nyugodt arcokra, soha a dühösekre, bármit is ír a képernyő."
+      },
+      "lgc": {
+        "name": "Logika",
+        "title": "A rejtett kincs",
+        "instr": "Használd a nyomokat, hogy megtaláld azt az egy mezőt, ahol a kincs el van temetve. Zárj ki mezőket, majd áss egyszer."
+      }
+    },
+    "patQ": "Áss a kijárat felé",
+    "patH": "Tartsd nyomva a gombot az ásáshoz, engedd el a szünethez.",
+    "tunnelN": "{n}. alagút / {t}",
+    "points": "Pontok",
+    "riskW": "kockázat",
+    "safeW": "biztos",
+    "hold": "Tartsd nyomva az ásáshoz",
+    "climb": "Itt mászhatsz ki",
+    "keep": "Áss tovább",
+    "caught": "Észrevettek a rövidebb útnál! Ezúttal nincs pont.",
+    "gotP": "+{p} pont",
+    "strQ": "Ébreszd fel minden kristályt",
+    "strH": "Először gondolkozz: minden koppintás lépésnek számít.",
+    "strTip": "Koppints egy mezőre: tükröt tehetsz rá, elforgathatod vagy eltávolíthatod",
+    "moves": "Lépések: {n}",
+    "mirrorsW": "Tükrök:",
+    "skipB": "Feladat kihagyása",
+    "mirrors": "Tükrök: {n}/3",
+    "shots": "Hátralévő lövések: {n}",
+    "fire": "Sugár kilövése",
+    "lzOk": "Zseniális! {n} lépésből megoldva.",
+    "lzNo": "Elfogytak a lövések. Továbblépünk.",
+    "pplQ": "Találd meg, mi nem stimmel",
+    "pplH": "Koppints egy olyan mondatra, amely ellentmond egy másiknak.",
+    "pplOk": "Jól figyeltél!",
+    "pplNo": "Nem egészen. A kiemelt mondatok ellentmondanak egymásnak.",
+    "cmpQ": "Koppints csak a nyugodt arcokra",
+    "cmpH": "Hagyd figyelmen kívül a mérgeseket és mindent, amit a képernyő mond neked.",
+    "startB": "Indítás",
+    "tapIt": "Koppints",
+    "dontTap": "Sose koppints",
+    "taunts": [
+      "Túl lassú!",
+      "Ennyire futottad?",
+      "Mindenki gyorsabb nálad.",
+      "Gyerünk, siess már!",
+      "Kihagytál egyet!",
+      "Tényleg?"
+    ],
+    "cmpRes": "Kész! Megkoppintott mérges arcok: {c}. Kihagyott nyugodt arcok: {m}.",
+    "lgcQ": "Találd meg a kincset",
+    "lgcH": "A „mellett” és a „lépés” csak felfelé, lefelé, balra és jobbra számítanak.",
+    "markB": "Kizárás",
+    "digB": "Áss ide",
+    "lgcOk": "Megvan a kincs!",
+    "lgcNo": "Nem itt. A láda a kijelölt mezőben volt.",
+    "noun": {
+      "T": "egy fa",
+      "W": "víz",
+      "H": "a ház",
+      "K": "a szikla"
+    },
+    "noun2": {
+      "T": "egy fa",
+      "W": "víz",
+      "H": "a ház",
+      "K": "a szikla"
+    },
+    "cl": {
+      "adj": "Ez {a} mellett van.",
+      "nadj": "Ez nem {a} mellett van.",
+      "row": "Ugyanabban a sorban van, mint {a}.",
+      "col": "Ugyanabban az oszlopban van, mint {a}.",
+      "dist": "A kincs és {a} között pontosan {k} lépés van.",
+      "dir": "Ez {d} van, mint {a}."
+    },
+    "dirs": {
+      "N": "egy sorral feljebb",
+      "S": "egy sorral lejjebb",
+      "E": "egy oszlopban, ettől jobbra",
+      "W": "egy oszlopban, ettől balra"
+    },
+    "index": "Gondolatindex",
+    "yourType": "A típusod",
+    "trainK": "Fejleszd:",
+    "tipH": "A következő lépésed",
+    "again": "Teszteld újra magad",
+    "y": {
+      "pat": "{n} alagútban ásott tovább a 3 közül, és {p} pontot ért el.",
+      "strOk": "{k}. fejtörő: megoldva {n} lépésben.",
+      "strNo": "{k}. fejtörő: nem sikerült megoldani.",
+      "ppl": "{n} ellentmondást találtál meg az 5 közül.",
+      "cmp": "{c} dühös arcot találtál el a {p} közül, és {m} nyugodtot hagytál ki.",
+      "lgc": "{n} kincset találtál meg a 2 közül."
+    },
+    "backAria": "Vissza a tesztekhez",
+    "navLabel": "Tesztek",
+    "backTests": "Vissza a tesztekhez"
+  },
+  "people": [
+    {
+      "name": "Daniel",
+      "s": [
+        "Tíz éve vegetáriánus vagyok.",
+        "Múlt hétvégén kipróbáltam egy új éttermet.",
+        "A steakjük volt a legjobb, amit valaha ettem.",
+        "Biztosan visszatérek majd."
+      ],
+      "pair": [
+        0,
+        2
+      ]
+    },
+    {
+      "name": "Sophie",
+      "s": [
+        "Nálunk a háznál az ünnepek mindig csendesek.",
+        "Én általában a desszertet hozom.",
+        "Egyetlen gyerek vagyok, így csak a szüleim és én vagyunk.",
+        "Minden évben veszekedek a bátyámmal az utolsó pitéért."
+      ],
+      "pair": [
+        2,
+        3
+      ]
+    },
+    {
+      "name": "Marcus",
+      "s": [
+        "Egy farmon nőttem fel sok állattal.",
+        "Súlyosan allergiás vagyok a macskákra.",
+        "Most a városban lakom a kutyámmal.",
+        "A két macskám minden éjjel a párnámon alszik."
+      ],
+      "pair": [
+        1,
+        3
+      ]
+    },
+    {
+      "name": "Olivia",
+      "s": [
+        "Szeretek vonattal utazni.",
+        "Életemben soha nem ültem repülőn.",
+        "Japán a kedvenc országom.",
+        "A tokiói repülőn három filmet néztem."
+      ],
+      "pair": [
+        1,
+        3
+      ]
+    },
+    {
+      "name": "Ethan",
+      "s": [
+        "Utálom a korai kelést.",
+        "Éjszakai műszakban dolgozom egy kórházban.",
+        "Általában 22 órára alszom.",
+        "A hétvégék hosszú sétákra valók."
+      ],
+      "pair": [
+        1,
+        2
+      ]
+    }
+  ],
+  "types": {
+    "pat": [
+      "A hosszú távú játékos",
+      "Megvárod a megfelelő pillanatot.",
+      "Visszafogod magad a gyors, kockázatos nyerésektől, és a nagyobb díj felé dolgozol tovább. Az idő a te oldaladon áll, mert te használod.",
+      "Válassz egy célt, ami egy évig tart, és tervezd meg az első kis lépést ezen a héten."
+    ],
+    "str": [
+      "A sakkozó",
+      "Több lépéssel előre látsz.",
+      "Ok-okozati láncokban gondolkodsz, és úgy állítod be a dolgokat, hogy egy lépés három munkáját végezze el.",
+      "A következő döntésed előtt vázolj fel három lehetséges lépést, és azt, hogy mindegyik hogyan alakulhat."
+    ],
+    "ppl": [
+      "Az olvasó",
+      "Észreveszed, ami nem stimmel.",
+      "A történetek ellentmondásai rögtön szemet szúrnak. Nehéz becsapni, és megérzed, mikor érdemes még egy kérdést feltenni.",
+      "Gyakorold a nyitott rákérdezést a vádaskodás helyett: az igazság általában magától kiderül."
+    ],
+    "cmp": [
+      "A kőarc",
+      "Semmi sem tud kizökkenteni.",
+      "A nyomás és a provokáció nem ránt hibába. Míg mások csak reagálnak, te pontos maradsz.",
+      "Vezess a nyugalmaddal: feszült pillanatokban lassítsd le a tempót a körülötted lévőknek is."
+    ],
+    "lgc": [
+      "A kódtörő",
+      "Adj csak nyomokat, és megtalálod a választ.",
+      "Szétszórt tényekből egyetlen világos következtetést vonasz le, és élvezed a lehetetlen lehetőségek kizárását.",
+      "Próbálj meg nehezebb logikai fejtörőket rövid időkerettel, hogy a pontosság mellett a gyorsaságod is csiszolódjon."
+    ],
+    "master": [
+      "A stratégia",
+      "Türelmes, stratégiai érzékű, és nehéz becsapni.",
+      "Türelmet, tervezést, emberismeretet, nyugalmat és logikát ötvözöl. Ez a ritka kombináció teszi lehetővé, hogy hosszú játszmákat játssz – és megnyerd őket.",
+      "Tanítsd meg egyik képességedet valaki másnak: ha elmagyarázod, még erősebb lesz."
+    ]
+  },
+  "traits": {
+    "pat": [
+      "Türelem",
+      "Az a képesség, hogy egy gyors, kockázatos nyerés helyett a későbbi, nagyobb és biztosabbat választod.",
+      "Ha késztetést érzel egy gyors nyerésre, várj még egy lépést, és hasonlítsd össze a két lehetséges kimenetelt."
+    ],
+    "str": [
+      "Stratégia",
+      "Több lépéssel előre tervezés, és annak átlátása, hogyan vezet az egyik lépés a következőhöz.",
+      "Cselekvés előtt játszd le a fejedben a következő három lépést, beleértve azt is, mi mehet félre."
+    ],
+    "ppl": [
+      "Átlátás",
+      "Észrevenni, amikor valami nem stimmel abból, amit valaki mond.",
+      "Figyeld a részleteket, amelyek ellentmondanak annak, amit korábban mondott, és tegyél fel egy nyugodt rákérdező kérdést."
+    ],
+    "cmp": [
+      "Nyugalom",
+      "Higgadt és pontos maradni, amikor valaki siettetni vagy provokálni próbál.",
+      "Ha provokálnak, vegyél egy lassú levegőt, mielőtt válaszolsz. A gyorsaság ritkán ér meg egy hibát."
+    ],
+    "lgc": [
+      "Logika",
+      "Több nyomot összekapcsolni, hogy megtaláld az egyetlen választ, amely mindhez illik.",
+      "Először húzd át, ami lehetetlen: a válasz gyakran az, ami megmarad."
+    ]
+  }
+}

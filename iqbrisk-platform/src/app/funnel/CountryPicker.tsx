@@ -2,6 +2,15 @@
 
 import { useRouter } from "next/navigation";
 
+type FairNav = {
+  fair?: boolean;
+  prevRange?: string;
+  prevFrom?: string;
+  prevTo?: string;
+  prevFromHour?: number;
+  prevToHour?: number;
+};
+
 type Props = {
   activeCountry: string;
   activeFlow: string;
@@ -11,6 +20,7 @@ type Props = {
   to?: string;
   fromHour?: number;
   toHour?: number;
+  fairNav?: FairNav;
   availableCountries: { code: string; name: string }[];
 };
 
@@ -23,6 +33,7 @@ export function CountryPicker({
   to,
   fromHour,
   toHour,
+  fairNav,
   availableCountries,
 }: Props) {
   const router = useRouter();
@@ -38,6 +49,14 @@ export function CountryPicker({
     if (fromHour != null && toHour != null && !(fromHour === 0 && toHour === 24)) {
       p.set("fromHour", String(fromHour));
       p.set("toHour", String(toHour));
+    }
+    if (fairNav?.fair) {
+      p.set("fair", "b");
+      if (fairNav.prevRange) p.set("prevRange", fairNav.prevRange);
+      if (fairNav.prevFrom) p.set("prevFrom", fairNav.prevFrom);
+      if (fairNav.prevTo) p.set("prevTo", fairNav.prevTo);
+      if (fairNav.prevFromHour != null) p.set("prevFromHour", String(fairNav.prevFromHour));
+      if (fairNav.prevToHour != null) p.set("prevToHour", String(fairNav.prevToHour));
     }
     const q = p.toString();
     router.push(q ? `/funnel?${q}` : "/funnel");

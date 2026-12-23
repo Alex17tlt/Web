@@ -1,0 +1,475 @@
+{
+  "minutes": "12",
+  "team": [
+    {
+      "name": "Maya",
+      "skill": "design",
+      "learn": "client",
+      "look": [
+        "#F3D2B8",
+        "#C2652F",
+        "#F0506E"
+      ]
+    },
+    {
+      "name": "Leo",
+      "skill": "data",
+      "learn": null,
+      "look": [
+        "#B98563",
+        "#17142B",
+        "#3E63DD"
+      ]
+    },
+    {
+      "name": "Priya",
+      "skill": "client",
+      "learn": "data",
+      "look": [
+        "#8A5A3A",
+        "#17142B",
+        "#17C3A2"
+      ]
+    },
+    {
+      "name": "Tom",
+      "skill": "docs",
+      "learn": "design",
+      "look": [
+        "#F7C9A0",
+        "#E8C26A",
+        "#F2A13D"
+      ]
+    }
+  ],
+  "ui": {
+    "tag": "Liderlik stili · 12 dakika",
+    "title": "Nasıl bir <em>lider</em>sin?",
+    "desc": "Haftanı planla, baskı altında görev devret, zor anlarla başa çık, ekibe bir konuşma yap ve önceliklerini belirle. Daniel Goleman'ın araştırmasındaki altı liderlik stiline dayanır.",
+    "parts": "bölüm",
+    "minutes": "dakika",
+    "typesN": "stil",
+    "start": "Teste başla",
+    "go": "Başla",
+    "partOf": "Bölüm {n}/{t}",
+    "next": "İleri",
+    "done": "Tamam",
+    "rules": [
+      "Her görevde dört kişilik bir ekibe liderlik edersin.",
+      "Ne yapman gerektiğini düşündüğün şekilde değil, gerçekten yapacağın şekilde davran.",
+      "Görevlerden biri süreli. Uygulamadan ayrılırsan her şey duraklar.",
+      "En iyi bir stil yok: her biri farklı durumlara uyar."
+    ],
+    "disclaimer": "Daniel Goleman'ın altı liderlik stiline dayanır (Harvard Business Review, 2000); 3.000'den fazla yönetici üzerinde yapılan Hay/McBer araştırmasından derlenmiştir. İklim verileri, o araştırmada bildirilen korelasyonlardır. Bu standartlaştırılmış bir test değil, bir öz değerlendirmedir.",
+    "sec": {
+      "week": {
+        "name": "Haftan",
+        "title": "40 saatini planla",
+        "instr": "Dört kişilik bir ekibe liderlik ediyorsun. Çalışma haftanı altı tür liderlik işi arasında bölüştür."
+      },
+      "rush": {
+        "name": "Görev devri telaşı",
+        "title": "Görevler birikiyor",
+        "instr": "40 saniye boyunca görevler gelen kutuna düşecek. Her görevi, yapması gerekenin üzerine sürükle: bir ekip üyesi, kendin ya da \"Ekip seçsin\". Herkesin iş yükünü izle."
+      },
+      "sit": {
+        "name": "Zor anlar",
+        "title": "Ne yaparsın?",
+        "instr": "Ekip hayatından altı gerçek durum. Gerçekten ne yapardın, onu seç."
+      },
+      "speech": {
+        "name": "Açılış",
+        "title": "Ekibinle konuş",
+        "instr": "Zor bir çeyreğin ardından pazartesi toplantısını sen açıyorsun. Konuşmanı üç bölüm hâlinde oluştur."
+      },
+      "rank": {
+        "name": "Önceliklerin",
+        "title": "En önemli olan ne?",
+        "instr": "Altı liderlik önceliğini, en önemliden en az önemliye doğru kendi sırana göre sürükle."
+      }
+    },
+    "weekQ": "40 saatini nasıl harcıyorsun?",
+    "weekH": "Toplam tam 40 saat olana kadar kaydırıcıları hareket ettir.",
+    "weekTot": "Haftan",
+    "hrs": "sa",
+    "hrsLeft": "Planlamak için {n} sa kaldı",
+    "tooMany": "{n} sa fazla",
+    "rushQ": "Görevlerin süresi dolmadan devret",
+    "rushH": "Bir görevi bir kişinin üzerine sürükle (ya da önce göreve, sonra kişiye dokun).",
+    "inbox": "Gelen kutusu",
+    "learns": "öğrenir",
+    "me": "Ben",
+    "fastAll": "her şeyde hızlı",
+    "pool": "Ekip seçsin",
+    "poolD": "gönüllü biri",
+    "doneW": "Tamamlandı",
+    "missedW": "Kaçırıldı",
+    "startB": "Başla",
+    "types": {
+      "design": "Tasarım",
+      "data": "Veri",
+      "client": "Müşteriler",
+      "docs": "Belgeler"
+    },
+    "tasks": {
+      "design": [
+        "Logo düzeltmesi",
+        "Banner",
+        "Uygulama ikonu",
+        "Slayt görünümü"
+      ],
+      "data": [
+        "Satış raporu",
+        "Anket istatistikleri",
+        "Kontrol paneli",
+        "Tahmin"
+      ],
+      "client": [
+        "Öfkeli e-posta",
+        "Müşteri görüşmesi",
+        "Demo",
+        "Teklif"
+      ],
+      "docs": [
+        "Sözleşme",
+        "Toplantı notları",
+        "Fatura",
+        "Politika"
+      ]
+    },
+    "rushRes": "Süre doldu! {t} görevin {d} tanesi tamamlandı.",
+    "sitQ": "Ne yaparsın?",
+    "speechQ": "Açılış konuşmanı hazırla",
+    "speechH": "Her bölüm için bir ifade seç.",
+    "speechDone": "Konuşma tamam! Ekibin seni dinliyor.",
+    "rankQ": "Önceliklerini sırala",
+    "rankH": "Kartları yukarı ya da aşağı sürükle.",
+    "most": "En önemli",
+    "least": "En az önemli",
+    "yourStyle": "Temel liderlik stilin",
+    "flexHi": "Aktif olarak {n} stil kullanıyorsun. Goleman, özellikle Vizyoner, Yakınlık Kurucu, Demokratik ve Koç olmak üzere dört ya da daha fazla stilde ustalaşan liderlerin en iyi ekip iklimine ve sonuçlara sahip olduğunu ortaya koydu.",
+    "flexLo": "Ağırlıklı olarak {n} stile dayanıyorsun. Goleman, en etkili liderlerin duruma göre dört ya da daha fazla stil arasında geçiş yaptığını buldu.",
+    "mixH": "Stil karması",
+    "climH": "Ekip iklimi tahmini",
+    "climT": "Goleman'ın araştırmasında her stil ekip iklimini farklı şekilde etkiliyordu. İşte karmasının öngörüsü:",
+    "climLo": "Gergin",
+    "climHi": "Gelişen",
+    "climGood": "Stil karması motive edici bir iklim işaret ediyor: {p}/100.",
+    "climMid": "Stil karması karışık bir iklim işaret ediyor: {p}/100.",
+    "climBad": "Stil karması gergin bir iklim işaret ediyor: {p}/100.",
+    "climSrc": "Her stilin genel ekip iklimiyle korelasyonu (Goleman, 2000).",
+    "rushRH": "Görev devri yarışın",
+    "rDone": "Yapılan görevler",
+    "rSelf": "Senin yaptıkların",
+    "rStretch": "Öğrenenlere verilen gelişim görevleri",
+    "rPool": "Ekibin alması için bırakılanlar",
+    "rMax": "Bir kişide en yüksek iş yükü",
+    "worksK": "En iyi işe yarar:",
+    "failsK": "Ters teper:",
+    "tipH": "Sıradaki adımın",
+    "growT": "{s} tarafını geliştir.",
+    "q1": "“",
+    "q2": "”",
+    "again": "Testi tekrar çöz",
+    "backAria": "Testlere dön",
+    "navLabel": "Testler",
+    "backTests": "Testlere dön"
+  },
+  "week": {
+    "vis": "Hedefi ve neden önemli olduğunu açıklamak",
+    "coa": "Birebir koçluk ve geri bildirim",
+    "aff": "Ekip ruhu, durum görüşmeleri ve kutlamalar",
+    "dem": "Ekibin fikirlerini dinlemek için toplantılar",
+    "pac": "En zor işi kendim yapmak",
+    "com": "Talimat vermek ve sonuçları kontrol etmek"
+  },
+  "sits": [
+    {
+      "who": "Rachel",
+      "role": "Müşteri ilişkileri yöneticisi",
+      "say": "\"Müşteri çok kızgın. Teslim tarihini kaçırdık ve ayrılmakla tehdit ediyorlar. Ekip panik içinde.\"",
+      "o": [
+        [
+          "com",
+          "Kontrolü ele al: her kişiye bir düzeltme işi ver ve her saat başı kontrol et."
+        ],
+        [
+          "vis",
+          "Herkese bu müşterinin neden önemli olduğunu ve \"tekrar rayına oturmak\"ın ne anlama geldiğini hatırlat, sonra işlerini yapmalarına izin ver."
+        ],
+        [
+          "aff",
+          "Önce ekibi sakinleştir: kimsenin suçu yok ve bunu birlikte atlatacağız."
+        ],
+        [
+          "pac",
+          "Müşteri işini bu akşam kendin üstlen ki doğru yapılsın."
+        ]
+      ]
+    },
+    {
+      "who": "Leo",
+      "role": "Kıdemli analist",
+      "say": "\"Üzgünüm, son iki raporumda hata vardı. Son zamanlarda çok yoğundum.\"",
+      "o": [
+        [
+          "coa",
+          "Ona neyin engel olduğunu sor ve birlikte deneyeceğiniz tek bir değişiklik üzerinde anlaşın."
+        ],
+        [
+          "aff",
+          "Ona dert etmemesini söyle, herkesin kötü geçen haftaları olur; iş yükünü de hafiflet."
+        ],
+        [
+          "com",
+          "Artık hata olamayacağını açıkça belirt ve bir ay boyunca tüm işlerini gözden geçir."
+        ],
+        [
+          "dem",
+          "Ekibe iş yükünü nasıl daha adil paylaşabileceklerini sor."
+        ]
+      ]
+    },
+    {
+      "who": "Maya",
+      "role": "Tasarımcı",
+      "say": "\"Şirket yine strateji değiştirdi. Açıkçası şu an ne yapmamız gerektiğini kimse bilmiyor.\"",
+      "o": [
+        [
+          "vis",
+          "Yeni tabloyu çiz: nereye gittiğimizi, nedenini ve işimizin buna nasıl uyduğunu anlat."
+        ],
+        [
+          "dem",
+          "Ekibin nasıl uyum sağlayacağına karar vereceği bir atölye düzenle."
+        ],
+        [
+          "com",
+          "Yeni öncelikleri dağıt ve herkesin bugünden itibaren uymasını bekle."
+        ],
+        [
+          "coa",
+          "Değişikliğin herkesin hedeflerini ve gelişimini nasıl etkilediğini görmek için herkesle tek tek görüş."
+        ]
+      ]
+    },
+    {
+      "who": "Priya",
+      "role": "Müşteri sorumlusu",
+      "say": "\"Tom belgelerimi sürekli sormadan değiştiriyor. Artık onunla çalışamıyorum.\"",
+      "o": [
+        [
+          "aff",
+          "Onları bir araya getir, ikisini de dinle ve ilişkilerini onarmalarına yardım et."
+        ],
+        [
+          "dem",
+          "Tüm ekibin paylaşılan belgeler için yeni kurallar üzerinde anlaşmasını sağla."
+        ],
+        [
+          "coa",
+          "Her birine sorunları doğrudan ve sakin biçimde dile getirme konusunda koçluk yap."
+        ],
+        [
+          "pac",
+          "Paylaşılan belgeleri kendin üstlen ki tartışılacak bir şey kalmasın."
+        ]
+      ]
+    },
+    {
+      "who": "Tom",
+      "role": "Uzman yardımcısı",
+      "say": "\"Bu raporda tıkandım. Sen yapar mısın? Benden çok daha hızlısın.\"",
+      "o": [
+        [
+          "coa",
+          "Şu ana kadar ne denediğini sor ve bir sonraki adımı kendisinin bulmasına rehberlik et."
+        ],
+        [
+          "pac",
+          "Kendin hızlıca yap: teslim tarihi daha önemli."
+        ],
+        [
+          "vis",
+          "Raporun ne işe yaradığını ve harika bir raporun nasıl göründüğünü açıkla, sonra denemesine izin ver."
+        ],
+        [
+          "aff",
+          "Takılmak normaldir diye onu rahatlat ve çalışırken yanında kal."
+        ]
+      ]
+    },
+    {
+      "who": "Daniel",
+      "role": "Yöneticin",
+      "say": "\"Bütçeler kısıtlı. Ekibin Cuma'ya kadar üç projeden birini bırakmak zorunda.\"",
+      "o": [
+        [
+          "dem",
+          "Rakamları ekiple paylaş ve hangisinin bırakılacağına birlikte karar ver."
+        ],
+        [
+          "vis",
+          "Uzun vadeli hedefe göre seçim yap ve seçimini gerekçesiyle birlikte herkese açıkla."
+        ],
+        [
+          "pac",
+          "En zayıf projeyi bırak ve ekibi diğer ikisini daha hızlı bitirmeye motive et."
+        ],
+        [
+          "com",
+          "Bugün tek başına karar ver ve duyur. Tartışmaya gerek yok."
+        ]
+      ]
+    }
+  ],
+  "speech": [
+    {
+      "slot": "1 · Açılış",
+      "o": [
+        [
+          "vis",
+          "Müşterilerimizin seveceği bir şey inşa ediyoruz ve bu çeyrek bizi hedefe biraz daha yaklaştırıyor."
+        ],
+        [
+          "aff",
+          "Öncelikle teşekkürler. Geçen çeyrek zordu ve birbirinize ne kadar destek olduğunuzu gördüm."
+        ],
+        [
+          "com",
+          "Geçen çeyrek yeterince iyi değildi. Bu, bugünden itibaren değişiyor."
+        ],
+        [
+          "pac",
+          "Bu çeyrek için kendime çok yüksek bir standart belirledim ve sizden de aynı tempoyu bekliyorum."
+        ]
+      ]
+    },
+    {
+      "slot": "2 · Plan",
+      "o": [
+        [
+          "dem",
+          "Fikirlerinizi duymak istiyorum. Bu öğleden sonra planı birlikte oluşturalım."
+        ],
+        [
+          "coa",
+          "Her birinize bir zorlayıcı hedef veriyorum ve gelişiminize destek olmak için haftalık görüşeceğiz."
+        ],
+        [
+          "com",
+          "İşte hedefler ve her birinden kim sorumlu. Hiçbir istisna yok."
+        ],
+        [
+          "vis",
+          "Hedefimiz: müşterilerin en çok güvendiği ekip olmak. Oraya nasıl varacağımız size kalmış."
+        ]
+      ]
+    },
+    {
+      "slot": "3 · Kapanış",
+      "o": [
+        [
+          "aff",
+          "Ne olursa olsun, birlikte duruyoruz. Kapım her zaman açık."
+        ],
+        [
+          "dem",
+          "Bu plan hakkında ne düşündüğünüzü bana dürüstçe söyleyin. Dinliyorum."
+        ],
+        [
+          "coa",
+          "Her birinizin düşündüğünüzden fazlasını başarabileceğine inanıyorum. Hadi kanıtlayalım."
+        ],
+        [
+          "pac",
+          "Hızlı ilerleyelim. Örnek olarak liderlik edeceğim."
+        ]
+      ]
+    }
+  ],
+  "rank": {
+    "vis": "Herkes nereye gittiğimizi ve nedenini bilir",
+    "coa": "İnsanlar gelişir ve yeni beceriler öğrenir",
+    "aff": "Ekip birlikte çalışmaktan keyif alır",
+    "dem": "Kararlarda herkesin söz hakkı vardır",
+    "pac": "En üstün kaliteyi hızlı teslim ederiz",
+    "com": "Net talimatlar, karışıklık yok"
+  },
+  "types": {
+    "vis": [
+      "Vizyoner",
+      "Benimle gelin",
+      "İnsanlara nereye gittiğini ve bunun neden önemli olduğunu net bir tablo çizer, ardından kendi yollarını kendilerinin bulmasına güvenirsin. İnsanlar işlerinin bir anlamı olduğunu hisseder.",
+      "Vizyoner"
+    ],
+    "coa": [
+      "Koç",
+      "Şunu dene",
+      "İnsanların gelişimine yatırım yaparsın. Sorar, yol gösterir ve geri bildirim verirsin; böylece herkes zamanla daha iyi hale gelir.",
+      "Koçluk"
+    ],
+    "aff": [
+      "Uyumcu",
+      "Önce insanlar",
+      "Güven, sıcaklık ve bağlılık inşa edersin. Ekibin, özellikle işler ters gittiğinde arkasında olduğunu bilir.",
+      "İlişkisel"
+    ],
+    "dem": [
+      "İşbirlikçi",
+      "Sen ne düşünüyorsun?",
+      "Kararlarda insanları sürece katar ve fikirlerine değer verirsin. Ekip planı sahiplenir çünkü planı birlikte oluşturdular.",
+      "Demokratik"
+    ],
+    "pac": [
+      "Tempo Belirleyici",
+      "Benim yaptığım gibi yap, hemen",
+      "Çok yüksek standartlar koyar ve örnek göstererek liderlik edersin. İşler hızlı bitar; çoğu zaman en zor kısımlarını kendin üstlendiğin için.",
+      "Tempo Belirleme"
+    ],
+    "com": [
+      "Komutan",
+      "Sana söylediğimi yap",
+      "Kontrolü ele alır, net emirler verir ve bunlara uyulmasını beklersin. Kriz anında hızla düzen kurarsın.",
+      "Emredici"
+    ]
+  },
+  "styles": {
+    "vis": [
+      "Günlük işi daha büyük bir hedefe bağlayarak bağlılık oluşturur.",
+      "değişim gerektiğinde veya yön belirsizken.",
+      "senden daha bilgili uzmanlarla; o zaman boş laf gibi duyulabilir.",
+      "Bir sonraki toplantına, ekibin nereye gittiğini ve nedenini anlatan bir dakikayla başla."
+    ],
+    "coa": [
+      "Sorular ve geri bildirimlerle insanları uzun vadede geliştirir.",
+      "insanlar gelişmek istediğinde ve geri bildirime açık olduğunda.",
+      "biri değişime direnç gösterdiğinde veya zaman dar olduğunda.",
+      "Haftada bir kez, kendi cevabını vermeden önce bir ekip üyesine \"Sen ne denerdin?\" diye sor."
+    ],
+    "aff": [
+      "Uyum, güven ve duygusal güvenlik yaratır.",
+      "güven zedelendiğinde veya ekip stres altındayken.",
+      "tek başına kullanıldığında zayıf performansın düzeltilmeden kalmasına yol açabilir.",
+      "Bire bir görüşmelere, işin nasıl gittiğini değil, kişinin nasıl olduğunu sorarak başla."
+    ],
+    "dem": [
+      "Herkesin sesinin duyulmasını sağlayarak uzlaşı ve taze fikirler oluşturur.",
+      "insanların desteğini kazanman gerektiğinde veya ekip senden daha bilgili olduğunda.",
+      "kriz anında veya sonsuz toplantılara dönüştüğünde.",
+      "Bir sonraki kararından önce ekipten iki fikir iste ve birini uygula."
+    ],
+    "pac": [
+      "Barı yüksek tutarak hızlı ve yüksek kaliteli sonuçlar elde eder.",
+      "az yönlendirmeye ihtiyaç duyan yetenekli ve motive bir ekiple çalışırken.",
+      "uzun süre kullanıldığında insanları tüketir ve inisiyatiflerini öldürür.",
+      "Normalde kendin yapacağın bir işi başkasına devret ve bunun yerine koçluk yap."
+    ],
+    "com": [
+      "Tam kontrolü ele alarak düzen ve hız sağlar.",
+      "gerçek bir krizde veya üzerinde anlaşılan kuralları sürekli çiğneyen biriyle çalışırken.",
+      "sık kullanıldığında motivasyonu, sahiplenmeyi ve yaratıcılığı öldürür.",
+      "Doğrudan emirleri acil durumlar için sakla; normal zamanlarda nedenini açıkla."
+    ]
+  }
+}
