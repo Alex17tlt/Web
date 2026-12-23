@@ -58,7 +58,8 @@ h1{font-size:clamp(24px,6.4vw,30px);line-height:1.12;letter-spacing:-.02em;text-
 h1 em{font-style:normal;color:var(--p)}
 .sub{text-align:center;color:var(--mut);margin:0 0 18px;text-wrap:balance}
 .vis{margin:0 auto 18px;display:grid;place-items:center}
-.vis .ebb{width:100%;max-width:410px;height:auto}
+.vis .ebb{width:100%;max-width:410px;height:auto;overflow:visible}
+.vis .ebb circle{transform-box:fill-box;transform-origin:center}
 .sqband{position:relative;width:min(358px,100%);aspect-ratio:358/210;border-radius:22px;background:linear-gradient(90deg,#1E1D26 0%,#5A5560 35%,#B9B2AA 70%,#F4EEE6 100%);box-shadow:0 12px 28px rgba(23,20,43,.16)}
 .sqband i{position:absolute;top:29%;width:24.6%;aspect-ratio:1;border-radius:12px;background:#8E8882}
 .sqband i:first-child{left:10%}.sqband i:last-child{right:10%}
@@ -607,7 +608,7 @@ function rnd(seed){let s=0;for(const c of String(seed))s=(s*31+c.charCodeAt(0))>
 function visual(v){
   if(!v)return '';
   if(v.k==='squares')return `<div class="vis"><div class="sqband" role="img" aria-label="A band fading from dark to light with a grey square on each end"><i></i><i></i></div></div>`;
-  if(v.k==='ebbinghaus'){const ring=(cx,n,dist,r)=>{let g='';for(let k=0;k<n;k++){const a=-Math.PI/2+k/n*Math.PI*2;g+=`<circle cx="${(cx+Math.cos(a)*dist).toFixed(1)}" cy="${(130+Math.sin(a)*dist).toFixed(1)}" r="${r}" fill="#17C3A2"/>`}return g};return `<div class="vis"><svg class="ebb" viewBox="0 0 410 260" role="img" aria-label="Two purple circles: one surrounded by small circles, one by large circles">${ring(110,14,39,5.5)}${ring(300,6,92,46)}<circle cx="110" cy="130" r="30" fill="#6D3DF2"/><circle cx="300" cy="130" r="30" fill="#6D3DF2"/></svg></div>`}
+  if(v.k==='ebbinghaus'){const ring=(cx,n,dist,r)=>{let g='';for(let k=0;k<n;k++){const a=-Math.PI/2+k/n*Math.PI*2;g+=`<circle class="ebbr" cx="${(cx+Math.cos(a)*dist).toFixed(1)}" cy="${(130+Math.sin(a)*dist).toFixed(1)}" r="${r}" fill="#17C3A2"/>`}return g};return `<div class="vis"><svg class="ebb" viewBox="0 0 410 260" role="img" aria-label="Two purple circles: one surrounded by small circles, one by large circles">${ring(110,14,39,5.5)}${ring(300,6,92,46)}<circle class="ebbc" cx="110" cy="130" r="30" fill="#6D3DF2"/><circle class="ebbc" cx="300" cy="130" r="30" fill="#6D3DF2"/></svg></div>`}
   if(v.k==='plate')return `<div class="vis"><canvas class="plate" data-val="${v.val}" data-anim="${v.anim?1:0}" data-easy="${v.easy?1:0}" role="img" aria-label="Dot plate with a hidden number"></canvas></div>`;
   if(v.k==='hidden'){const n=v.chars.length,r=rnd(v.chars.join('')),op=v.hard?.085:.14;
     // hard: fainter characters + faint distracting strokes
@@ -655,6 +656,11 @@ function visual(v){
   if(v.k==='matrix')return `<div class="vis"><div class="mx">${v.cells.map(c=>c===null?'<div class="qm">?</div>':`<div>${c[0]==='@'?tok(c.slice(1),40,'#6D3DF2'):c}</div>`).join('')}</div></div>`;
   if(v.k==='clock')return `<div class="vis"><svg width="170" height="170" viewBox="0 0 100 100" role="img" aria-label="Clock showing 3:00"><circle cx="50" cy="50" r="46" fill="#F6F4FD" stroke="#6D3DF2" stroke-width="3"/>${Array.from({length:12},(_,i)=>{const a=i*30*Math.PI/180;return `<line x1="${50+38*Math.sin(a)}" y1="${50-38*Math.cos(a)}" x2="${50+42*Math.sin(a)}" y2="${50-42*Math.cos(a)}" stroke="#17142B" stroke-width="${i%3?1:2.5}"/>`}).join('')}<line x1="50" y1="50" x2="50" y2="16" stroke="#17142B" stroke-width="3" stroke-linecap="round"/><line x1="50" y1="50" x2="75" y2="50" stroke="#17C3A2" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="50" r="3.5" fill="#17142B"/></svg></div>`;
   return '';
+}
+function animateEbb(svg){
+  if(!svg||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  svg.querySelectorAll('.ebbr').forEach((c,k)=>c.animate([{opacity:0,transform:'scale(.4)'},{opacity:1,transform:'none'}],{duration:420,delay:120+k*35,fill:'backwards',easing:'cubic-bezier(.3,1.4,.5,1)'}));
+  svg.querySelectorAll('.ebbc').forEach((c,k)=>c.animate([{transform:'scale(1)'},{transform:'scale(1.06)'},{transform:'scale(1)'}],{duration:2200,delay:k*1100,iterations:Infinity,easing:'ease-in-out'}));
 }
 function drawPlate(cv){
   const val=cv.dataset.val, anim=cv.dataset.anim==='1', easy=cv.dataset.easy==='1', D=520, c=cv.getContext('2d'); cv.width=cv.height=D;
@@ -1410,6 +1416,7 @@ function bind(s){
   // no <form>: sandboxed frames block form submission, so the button and Enter key call the handler directly
   const onSubmit=fn=>{const g=app.querySelector('#go'),inp=app.querySelector('.field');if(g)g.onclick=fn;if(inp)inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();fn()}}};
   app.querySelectorAll('canvas.plate').forEach(cv=>(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>drawPlate(cv)));
+  app.querySelectorAll('svg.ebb').forEach(animateEbb);
   app.querySelectorAll('[data-next]').forEach(b=>b.onclick=next);
   if(s.type==='quiz')app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{app.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');st.ans[s.id]=+b.dataset.i;st.times[s.id]=Math.round(performance.now()-qT0);save();timers.push(setTimeout(next,320))});
   if(s.type==='single')app.querySelectorAll('.row').forEach(b=>b.onclick=()=>{app.querySelectorAll('.row').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');st.prof[s.id]=b.dataset.o;save();timers.push(setTimeout(next,320))});
