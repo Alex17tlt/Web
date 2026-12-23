@@ -258,6 +258,15 @@
     "q34": {
       "title": "Koks yra <em>kampas</em>?",
       "sub": "Tarp laikrodžio rodyklių 3:00 val."
+    },
+    "q02b": {
+      "title": "Kuris <em>violetinis</em> ratas didesnis?",
+      "sub": "Prieš atsakydamas, atidžiai apsižiūrėk",
+      "options": {
+        "a": "Kairysis",
+        "b": "Vienodo dydžio",
+        "c": "Dešinysis"
+      }
     }
   },
   "loaderQ": {

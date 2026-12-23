@@ -1,0 +1,353 @@
+{
+  "minutes": "10",
+  "ui": {
+    "tag": "Mõtlemiskallutused · 10 minutit",
+    "title": "Leia oma <em>pimedad laigud</em>",
+    "desc": "Kiired hinnangud, igapäevased otsused, numbripusle, tõenäosused ja enesekindluse kontroll. Sinu aju kasutab pidevalt otseteid: see test näitab, millised neist sind eksitavad.",
+    "parts": "osa",
+    "minutes": "minutit",
+    "spotsN": "pimedad laigud",
+    "start": "Alusta testi",
+    "go": "Alusta",
+    "partOf": "Osa {n}/{t}",
+    "next": "Edasi",
+    "confirm": "Kinnita",
+    "rules": [
+      "Ajalimiiti pole, aga usalda oma esimest impulssi.",
+      "Mõned ülesanded ei ole päris see, mis nad paistavad. Kõike selgitatakse lõpus.",
+      "Kalkulaator ja otsing on keelatud.",
+      "Kõik peatub, kui lahkud rakendusest."
+    ],
+    "disclaimer": "Põhineb Tversky ja Kahnemani, Wasoni, Arkesi ja Blumeri ning Fischhoffi ja kolleegide klassikalistel uuringutel hinnangute ja otsuste langetamise kohta. Kõigil on need kallutused mingil määral olemas ja üks lühike test annab sinu kalduvustest vaid viite. See ei ole kliiniline ega standardiseeritud hindamine.",
+    "sec": {
+      "est": {
+        "name": "Kiired hinnangud",
+        "title": "Keera, siis arva",
+        "instr": "Keera juhuslike arvude generaatorit, vasta kiirele küsimusele ja anna seejärel oma parim hinnang."
+      },
+      "dec": {
+        "name": "Igapäevased otsused",
+        "title": "Mida sa teeksid?",
+        "instr": "Neli lühikest olukorda. Vali see, mida sa tegelikult teeksid, mitte see, mis kõlab õigesti."
+      },
+      "rule": {
+        "name": "Numbripusle",
+        "title": "Leia reegel välja",
+        "instr": "Mul on reegel kolmest arvust koosnevate jadade kohta, ja 2 · 4 · 6 järgib seda. Testi oma jadasid, et reegel välja selgitada, ja anna sellele seejärel nimetus."
+      },
+      "odds": {
+        "name": "Tõenäosused ja võimalused",
+        "title": "Usalda oma hinnangut",
+        "instr": "Kolm olukorda arvudega. Matemaatikat pole vaja: anna oma parim intuitiivne vastus."
+      },
+      "sure": {
+        "name": "Kui kindel sa oled?",
+        "title": "Vasta ja hinda siis, kui kindel sa oled.",
+        "instr": "Kaheksa küsimust kahe vastusevalikuga. Ütle iga järel, kui kindel sa oled: 50% tähendab puhast pakkumist, 100% täielikku kindlust."
+      }
+    },
+    "rng": "Juhuslike arvude generaator",
+    "spinB": "Keera",
+    "got": "Sinu number: {a}",
+    "spinQ": "Keera, et saada juhuslik number.",
+    "seed": "Vastab reeglile:",
+    "ruleH": "Määra kolm numbrit nooltega ja vajuta nuppu Test. Sul on kuni 10 testi.",
+    "testB": "Test",
+    "knowB": "Ma tean reeglit",
+    "fits": "sobib",
+    "nofit": "ei",
+    "testsLeft": "Jäänud teste: {n}",
+    "ruleQ": "Mis on reegel?",
+    "house10": "iga maja = 10 kodu",
+    "sureQ": "Kui kindel sa oled?",
+    "clarity": "Selgus",
+    "yourType": "Sinu mõtlemistüüp",
+    "mapH": "Sinu pimedate laikude kaart",
+    "mapNote": "Tumedamad alad on kohad, kus sinu mõtlemine hägunes. Lõksud, kuhu sa sattusid: {n} 6-st.",
+    "caught": "Sattusid lõksu",
+    "clear": "Nägid sellest läbi",
+    "antiK": "Vastumürk:",
+    "tipH": "Sinu üks harjumus",
+    "again": "Tee test uuesti",
+    "pick": {
+      "sure": "ohutu",
+      "risk": "riskantne"
+    },
+    "y": {
+      "anchor": "Generaator näitas {a} vahetult enne, kui sa hindasid {n}. Sa ütlesid {e}; tegelik vastus on {t}.",
+      "sunk": "Sa otsustasid kaitsta juba kulutatud raha {n} 3-st otsusest.",
+      "confirm": "Sa tegid {n} testi ja {x} neist oleks võinud lihtsat mustrit ümber lükata. Sinu reegel: \"{r}\".",
+      "confirmOk": "Õige!",
+      "confirmNo": "Tegelik reegel oli lihtsalt: mis tahes kolm arvu, mis lähevad üles.",
+      "frame": "„Päästetud” loos valisid sa plaani {g}, „kaotatud” loos aga plaani {l}. Plaanid olid mõlemas ühesugused.",
+      "base": "Taksi: sa ütlesid {a}%, õige vastus on 41%. Test: sa ütlesid {b}%, õige vastus on umbes 9%.",
+      "over": "Sinu keskmine enesekindlus oli {c}% ja sul oli õigus {a}% juhtudest."
+    },
+    "backAria": "Tagasi testide juurde",
+    "navLabel": "Testid",
+    "backTests": "Tagasi testide juurde"
+  },
+  "anchors": [
+    {
+      "short": "klaveriklahvide arv",
+      "q": "Kas tavalisel klaveril on rohkem või vähem kui {a} klahvi?",
+      "less": "Vähem",
+      "more": "Rohkem",
+      "ask": "Mitu klahvi arvad sellel olevat?",
+      "u": "klahvi",
+      "t": 88,
+      "lo": 24,
+      "hi": 220
+    },
+    {
+      "short": "Aafrika riikide arv",
+      "q": "Kas Aafrikas on rohkem või vähem kui {a} riiki?",
+      "less": "Vähem",
+      "more": "Rohkem",
+      "ask": "Mitu riiki arvad seal olevat?",
+      "u": "",
+      "t": 54,
+      "lo": 12,
+      "hi": 140
+    },
+    {
+      "short": "telefonipatendi aasta",
+      "q": "Kas telefon patenteeriti esmakordselt enne või pärast aastat {a}?",
+      "less": "Enne",
+      "more": "Pärast",
+      "ask": "Millise aasta sina arvad?",
+      "u": "",
+      "t": 1876,
+      "lo": 1690,
+      "hi": 1960
+    }
+  ],
+  "sunk": {
+    "ski": {
+      "story": "Sa ostsid $100 pileti suusanädalavahetuseks Pine Ridge'is. Hiljem ostsid sa $50 pileti Snow Valleysse, mis peaks sulle rohkem meeldima. Siis märkad, et mõlemad retked on samal nädalavahetusel, ja kumbagi piletit ei saa müüa ega tagastada.",
+      "q": "Millisele retkele sa lähed?",
+      "t": [
+        [
+          "Pine Ridge",
+          "$100",
+          "Ostsid esimesena"
+        ],
+        [
+          "Snow Valley",
+          "$50",
+          "Sulle rohkem lõbu"
+        ]
+      ]
+    },
+    "movie": {
+      "story": "Sa maksid filmi eest $15. Kolmkümmend minutit hiljem on sul igav ja film ei paku sulle üldse rõõmu. Raha ei tagastata.",
+      "q": "Mida sa teed?",
+      "opts": [
+        "Jään lõpuni: ma maksin selle eest",
+        "Lahkun ja teen midagi, mis mulle meeldib"
+      ]
+    },
+    "app": {
+      "story": "Sinu ettevõte on kulutanud uue rakenduse jaoks 9 mln $ 10 mln $ suurusest eelarvest. Konkurent on just turule toonud parema ja odavama rakenduse, mis teeb sama asja.",
+      "q": "Kas kulutad viimase 1 mln $, et oma rakendus lõpuni viia?",
+      "opts": [
+        "Jah, viin lõpuni: 90% on juba tehtud",
+        "Ei, katkestan ja kasutan raha mujal"
+      ]
+    }
+  },
+  "frame": {
+    "gain": {
+      "story": "Metsatulekahju läheneb linnale, kus on 600 maja. Tuletõrjujad saavad järgida ühte kahest plaanist. Kumb on sinu valik?",
+      "opts": [
+        "Plaan A: 200 maja päästetakse.",
+        "Plaan B: 1/3 võimalus, et kõik 600 maja pääsevad, ja 2/3 võimalus, et ükski ei pääse."
+      ]
+    },
+    "loss": {
+      "story": "Jõeuputus on varsti tabamas linna, kus on 600 maja. Insenerid saavad järgida ühte kahest plaanist. Kumb on sinu valik?",
+      "opts": [
+        "Plaan C: 400 maja läheb kaotsi.",
+        "Plaan D: 1/3 võimalus, et ükski maja ei lähe kaotsi, ja 2/3 võimalus, et kõik 600 lähevad kaotsi."
+      ]
+    }
+  },
+  "ruleOpts": [
+    "Mis tahes kolm arvu, mis kasvavad",
+    "Paarisarvud, mis kasvavad kahe võrra",
+    "Arvud, mis kasvavad kahe võrra",
+    "Arvud, mis kasvavad võrdsete sammudega"
+  ],
+  "base": {
+    "taxi": {
+      "story": "Ühel õhtul tabab takso auto ja sõidab minema. Selles linnas:",
+      "facts": [
+        "85% taksodest on rohelised",
+        "15% taksodest on sinised",
+        "Tunnistaja ütleb, et see oli sinine. Testides nimetab see tunnistaja värvi õigesti 80% juhtudest"
+      ],
+      "q": "Kui suur on tõenäosus, et takso tõepoolest oli sinine?",
+      "t": 41,
+      "typ": 80
+    },
+    "test": {
+      "story": "Harvaesineva haiguse jaoks kasutatakse sõeluuringut:",
+      "facts": [
+        "100 inimesest 1-l on see haigus",
+        "Test tuvastab 90% neist, kellel haigus on.",
+        "Kuid 9% tervetest saab samuti positiivse tulemuse"
+      ],
+      "q": "Kellelgi on testi tulemus positiivne. Kui suur on tõenäosus, et ta tõepoolest on haige?",
+      "t": 9,
+      "typ": 90
+    }
+  },
+  "calib": [
+    {
+      "q": "Kumb linn asub põhja poolam?",
+      "o": [
+        "London",
+        "Calgary"
+      ],
+      "a": 0
+    },
+    {
+      "q": "Kummas riigis on rohkem inimesi?",
+      "o": [
+        "Kanada",
+        "Poola"
+      ],
+      "a": 0
+    },
+    {
+      "q": "Kummal planeedil on rohkem teadaolevaid kuusid?",
+      "o": [
+        "Jupiter",
+        "Saturn"
+      ],
+      "a": 1
+    },
+    {
+      "q": "Kumb ehitati esimesena?",
+      "o": [
+        "Stonehenge",
+        "Giza suur püramiid"
+      ],
+      "a": 0
+    },
+    {
+      "q": "Kumb on pindalalt suurem?",
+      "o": [
+        "Gröönimaa",
+        "Austraalia"
+      ],
+      "a": 1
+    },
+    {
+      "q": "Kumb loom magab päevas tavaliselt rohkem?",
+      "o": [
+        "Kodukass",
+        "Koala"
+      ],
+      "a": 1
+    },
+    {
+      "q": "Millel planeedil on kuumem pind?",
+      "o": [
+        "Merkuur",
+        "Veenus"
+      ],
+      "a": 1
+    },
+    {
+      "q": "Kleopatra elas ajaliselt lähemal…",
+      "o": [
+        "esimesele kuumaismaandumisele",
+        "Suure püramiidi ehitamisele"
+      ],
+      "a": 0
+    }
+  ],
+  "types": {
+    "anchor": [
+      "Kaja",
+      "Esimene number, mida kuuled, jääb külge.",
+      "Sinu hinnangud liiguvad just enne nähtud numbrite suunas, isegi kui need on juhuslikud. Seepärast mõjutavad hinnad, palgapakkumised ja sildid nagu „oli $199“ sind rohkem, kui nad peaksid.",
+      "Enne igat hinnangut või läbirääkimist kirjuta kõigepealt oma number üles ja alles siis vaata nende oma."
+    ],
+    "sunk": [
+      "Truu",
+      "Sulle on raske lahkuda sellest, mille sa ise alustasid.",
+      "Juba kulutatud raha, aeg ja vaev tõmbavad sind edasi tegema, isegi kui peatumine oleks sulle kasulikum. Truudus on tugevus, aga mitte halbade investeeringute suhtes.",
+      "Küsi endalt: kui ma poleks veel midagi kulutanud, kas alustaksin seda täna?"
+    ],
+    "confirm": [
+      "Kaitsja",
+      "Sa kaitsed oma esimest mõtet.",
+      "Kui mõni seletus kord klapib, otsid sa tõendeid, mis seda toetavad, ja kontrollid harva, mis selle ümber võiks lükata. Õigusetunne tuleb kiiresti, mistõttu lõpetad mõnikord otsimise liiga vara.",
+      "Iga mõtte jaoks leia üks test, mis võiks selle ümber lükata, ja tee just see test kõigepealt."
+    ],
+    "frame": [
+      "Peegel",
+      "Sõnastus kujundab sinu valikut.",
+      "Sa reageerid sellele, kuidas valikut kirjeldatakse, sama palju kui sellele, mis ta on. „Päästetud“ ja „kaotatud“ tõmbasid sind erinevates suundades, kuigi faktid olid samad.",
+      "Sõnasta iga oluline valik mõlemal viisil ümber. Kui sinu vastus muutub vastupidiseks, peatu hetkeks."
+    ],
+    "base": [
+      "Fookus",
+      "Värvikas viit varjutab suurt pilti.",
+      "Konkreetne detail, näiteks tunnistaja või testi tulemus, haarab tähelepanu ja tõrjub kõrvale selle, kui levinud või haruldane asi üldiselt on.",
+      "Alusta küsimusest „kui levinud see üldiselt on?“ ja korrigeeri alles siis viidi järgi."
+    ],
+    "over": [
+      "Kapten",
+      "Kindel kursusel, isegi udus.",
+      "Sinu enesekindlus jookseb täpsusele ette. Otsusekindlus aitab tegutseda, aga see võib varjata hetki, mil peaksid veel kord üle vaatama.",
+      "Pane oma enesekindlusele number ja pea arvet, kui sageli sul õigus on."
+    ],
+    "clear": [
+      "Selge pea",
+      "Raske petta.",
+      "Ükski kuuest lõksust ei püüdnud sind seekord. Jätsid juhuslikud numbrid arvestamata, hinnasid tulevikku, mitte minevikku, ja hoidsid enesekindluse ausana.",
+      "Jää alandlikuks: kallutused kasvavad stressi ja ajapressi all ning siis, kui panused tunduvad isiklikud."
+    ]
+  },
+  "bias": {
+    "anchor": [
+      "Ankurdus",
+      "Isegi juhuslik number, mida sa just nägid, tõmbab sinu hinnangu enda poole.",
+      "Tversky ja Kahnemani 1974. aasta uuringus hinnasid need, kelle õnneratas peatus numbril 10, et 25% ÜRO liikmesriikidest on Aafrika riigid. Need, kes nägid numbrit 65, hinnasid 45%.",
+      "Tee oma hinnang enne, kui vaatad kellegi teise numbrit."
+    ],
+    "sunk": [
+      "Upunud kulud",
+      "Juba kulutatud raha või aeg muudab loobumise raskemaks, isegi kui loobumine on parem valik.",
+      "Arkesi ja Blumeri 1985. aasta uuringus valis 61 üliõpilasest 33 $100 suuruse suusareisi, mida nad pidasid vähem nauditavaks, üksnes sellepärast, et see maksis rohkem.",
+      "Hinda ainult tulevikku: see, mida kulutasid, on niikuinii kadunud."
+    ],
+    "confirm": [
+      "Kinnituskallutus",
+      "Testime ideid, otsides tõendeid, mis neile sobivad, mitte tõendeid, mis neid ümber lükata võiks.",
+      "Peter Wasoni 1960. aasta uuringus sellesama 2-4-6 ülesandega esitas umbes 80% inimestest esimesel katsel vale reegli.",
+      "Proovi end ümber lükata: testi seda juhtu, mille su idee järgi peaks läbi kukkuma."
+    ],
+    "frame": [
+      "Raamimisefekt",
+      "Samad faktid tunduvad erinevad, sõltuvalt sellest, kas neid kirjeldatakse kasu või kahjuna.",
+      "Tversky ja Kahnemani 1981. aasta uuringus valis 72% inimestest ohutu plaani, kui see oli kirjeldatud päästetud eludena, kuid 78% valis riskantse plaani, kui sama tulemust kirjeldati surmadena.",
+      "Sõnasta valikud ümberpöördult ja kontrolli, kas su valik ikka kehtib."
+    ],
+    "base": [
+      "Baasmäära eiramine",
+      "Konkreetne vihje paneb meid unustama, kui tavaline või haruldane midagi üldse on.",
+      "Taksiülesandes vastab enamik inimesi umbes 80%, kuid õige vastus on 41%, sest siniseid taksoid on vähe. Sõeluuringu puhul on tegelikult haigeid vaid umbes 9% neist, kelle testi tulemus on positiivne.",
+      "Alusta baasmäärast ja seejärel kohanda. Kujutle ette 100 päris inimest või autot."
+    ],
+    "over": [
+      "Ülekindlus",
+      "Tunneme end kindlamana, kui meie täpsus seda õigustaks.",
+      "Fischhoffi, Slovici ja Lichtensteini klassikalistes kalibreerimisuuringutes (1977) osutusid vastused, milles inimesed olid „100% kindlad“, umbes 20% juhtudest valeks.",
+      "Pane oma kindlusele number ja kontrolli hiljem, kui tihti sul õigus oli."
+    ]
+  }
+}

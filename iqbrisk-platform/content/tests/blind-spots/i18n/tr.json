@@ -1,0 +1,353 @@
+{
+  "minutes": "10",
+  "ui": {
+    "tag": "Düşünme önyargıları · 10 dakika",
+    "title": "<em>Kör noktalarını</em> keşfet",
+    "desc": "Hızlı tahminler, gündelik kararlar, bir sayı bulmacası, olasılıklar ve bir güven kontrolü. Beynin sürekli kısayollar kullanır: bu test hangilerinin seni yanılttığını gösterir.",
+    "parts": "bölüm",
+    "minutes": "dakika",
+    "spotsN": "kör nokta",
+    "start": "Teste başla",
+    "go": "Başla",
+    "partOf": "Bölüm {n}/{t}",
+    "next": "İleri",
+    "confirm": "Onayla",
+    "rules": [
+      "Süre sınırı yok, ama ilk sezgine güven.",
+      "Bazı görevler göründüğü gibi olmayabilir. Her şey en sonda açıklanıyor.",
+      "Hesap makinesi ve arama yok.",
+      "Uygulamadan ayrılırsan her şey duraklar."
+    ],
+    "disclaimer": "Tversky ve Kahneman, Wason, Arkes ve Blumer ile Fischhoff ve arkadaşlarının yargı ve karar verme üzerine klasik araştırmalarına dayanır. Bu önyargılar herkeste az ya da çok bulunur; kısa bir test yalnızca eğilimleriniz hakkında fikir verebilir. Bu, klinik veya standartlaştırılmış bir değerlendirme değildir.",
+    "sec": {
+      "est": {
+        "name": "Hızlı tahminler",
+        "title": "Çevir, sonra tahmin et",
+        "instr": "Rastgele sayı üreteciyi çevir, hızlı bir soruyu yanıtla ve en iyi tahminini ver."
+      },
+      "dec": {
+        "name": "Gündelik kararlar",
+        "title": "Sen ne yapardın?",
+        "instr": "Dört kısa durum. Doğru görüneni değil, gerçekten yapacağını seç."
+      },
+      "rule": {
+        "name": "Sayı bulmacası",
+        "title": "Kuralı çöz",
+        "instr": "Üç sayılık diziler için bir kuralım var ve 2 · 4 · 6 bu kurala uyuyor. Kuralı keşfetmek için kendi dizilerini dene, sonra adlandır."
+      },
+      "odds": {
+        "name": "Olasılık ve şans",
+        "title": "Yargına güven",
+        "instr": "Sayı içeren üç durum. Matematik gerekmiyor: en iyi sezgisel yanıtını ver."
+      },
+      "sure": {
+        "name": "Ne kadar eminsin?",
+        "title": "Yanıtla, sonra güvenini puanla",
+        "instr": "İki seçenekli sekiz soru. Her birinden sonra ne kadar emin olduğunu söyle: %50 saf tahmin, %100 kesinlik demektir."
+      }
+    },
+    "rng": "Rastgele sayı üreteci",
+    "spinB": "Çevir",
+    "got": "Numaran: {a}",
+    "spinQ": "Rastgele bir sayı almak için çevir.",
+    "seed": "Kurala uyuyor mu:",
+    "ruleH": "Oklarla üç sayı ayarla ve Test'e bas. En fazla 10 deneme hakkın var.",
+    "testB": "Test",
+    "knowB": "Kuralı biliyorum",
+    "fits": "uyuyor",
+    "nofit": "hayır",
+    "testsLeft": "Kalan deneme: {n}",
+    "ruleQ": "Kural ne?",
+    "house10": "her ev = 10 konut",
+    "sureQ": "Ne kadar eminsin?",
+    "clarity": "Netlik",
+    "yourType": "Düşünme tipin",
+    "mapH": "Kör nokta haritan",
+    "mapNote": "Koyu bölgeler, düşünceünün bulanıklaştığı yerler. Seni yakalayan tuzaklar: 6 üzerinden {n}.",
+    "caught": "Seni yakaladı",
+    "clear": "Fark ettin",
+    "antiK": "Panzehir:",
+    "tipH": "Tek alışkanlığın",
+    "again": "Testi tekrar çöz",
+    "pick": {
+      "sure": "güvenli",
+      "risk": "riskli"
+    },
+    "y": {
+      "anchor": "Makine, {n} tahminini yapmadan hemen önce {a} gösterdi. Sen {e} dedin; gerçek cevap {t}.",
+      "sunk": "3 karardan {n} tanesinde, çoktan harcanmış parayı korumayı tercih ettin.",
+      "confirm": "{n} deneme yaptın ve bunlardan {x} tanesi basit bir kuralın yanlış olduğunu kanıtlayabilirdi. Kuralın: \"{r}\".",
+      "confirmOk": "Doğru!",
+      "confirmNo": "Gerçek kural basitçe şuydu: yükselen herhangi üç sayı.",
+      "frame": "\"Kurtarılanlar\" senaryosunda {g} planını seçtin; \"kaybedilenler\" senaryosunda {l} planını seçtin. İki senaryoda da planlar aynıydı.",
+      "base": "Taksi: %{a} dedin, cevap %41. Test: %{b} dedin, cevap yaklaşık %9.",
+      "over": "Ortalama güvenin %{c} idi ve tahminlerin %{a} oranında doğruydu."
+    },
+    "backAria": "Testlere dön",
+    "navLabel": "Testler",
+    "backTests": "Testlere dön"
+  },
+  "anchors": [
+    {
+      "short": "piyano tuşlarının sayısı",
+      "q": "Standart bir piyanoda {a} taneden fazla mı, yoksa daha az mı tuş var?",
+      "less": "Daha az",
+      "more": "Daha fazla",
+      "ask": "Sence kaç tuşu var?",
+      "u": "tuş",
+      "t": 88,
+      "lo": 24,
+      "hi": 220
+    },
+    {
+      "short": "Afrika'daki ülke sayısı",
+      "q": "Afrika'da {a} taneden fazla mı, yoksa daha az mı ülke var?",
+      "less": "Daha az",
+      "more": "Daha fazla",
+      "ask": "Sence kaç ülke var?",
+      "u": "",
+      "t": 54,
+      "lo": 12,
+      "hi": 140
+    },
+    {
+      "short": "telefon patentinin yılı",
+      "q": "Telefon ilk kez {a} yılından önce mi, sonra mı patentlendi?",
+      "less": "Önce",
+      "more": "Sonra",
+      "ask": "Sence hangi yılda?",
+      "u": "",
+      "t": 1876,
+      "lo": 1690,
+      "hi": 1960
+    }
+  ],
+  "sunk": {
+    "ski": {
+      "story": "Pine Ridge'deki kayak hafta sonu için $100'lük bilet aldın. Sonrasında, daha çok keyif alacağını düşündüğün Snow Valley için $50'lik bilet aldın. Sonra her iki gezinin de aynı hafta sonuna geldiğini ve biletlerin hiçbirinin satılamayacağını ya da iade edilemeyeceğini fark ettin.",
+      "q": "Hangi geziye gidersin?",
+      "t": [
+        [
+          "Pine Ridge",
+          "$100",
+          "İlk alınan"
+        ],
+        [
+          "Snow Valley",
+          "$50",
+          "Senin için daha eğlenceli"
+        ]
+      ]
+    },
+    "movie": {
+      "story": "Bir film için $15 ödedin. Yarım saat sonra sıkıldın ve hiç keyif almıyorsun. İade yok.",
+      "q": "Ne yaparsın?",
+      "opts": [
+        "Sonuna kadar kalırım: paramı verdim",
+        "Ayrılır ve keyif aldığım bir şey yaparım"
+      ]
+    },
+    "app": {
+      "story": "Şirketin $10 milyonluk bütçenin $9 milyonunu yeni bir uygulamaya harcadı. Bir rakip az önce aynı işi yapan daha iyi ve daha ucuz bir uygulama piyasaya sürdü.",
+      "q": "Kalan son $1 milyonu kendi uygulamanı bitirmek için harcar mısın?",
+      "opts": [
+        "Evet, bitiririm: %90'ını tamamladık",
+        "Hayır, durdurur ve parayı başka yerde kullanırım"
+      ]
+    }
+  },
+  "frame": {
+    "gain": {
+      "story": "Orman yangını, 600 evi olan bir kasabaya doğru ilerliyor. İtfaiyeciler iki plandan birini uygulayabilir. Hangisini seçersin?",
+      "opts": [
+        "Plan A: 200 ev kurtarılacak.",
+        "Plan B: 600 evin tamamının kurtulma ihtimali 1/3, hiçbirinin kurtulmama ihtimali 2/3."
+      ]
+    },
+    "loss": {
+      "story": "Nehir taşkını, 600 evi olan bir kasabayı vurmak üzere. Mühendisler iki plandan birini uygulayabilir. Hangisini seçersin?",
+      "opts": [
+        "Plan C: 400 ev kaybedilecek.",
+        "Plan D: hiçbir evin kaybolmama ihtimali 1/3, 600 evin tamamının kaybolma ihtimali 2/3."
+      ]
+    }
+  },
+  "ruleOpts": [
+    "Artan herhangi üç sayı",
+    "2'şer artan çift sayılar",
+    "2'şer artan sayılar",
+    "Eşit aralıklarla artan sayılar"
+  ],
+  "base": {
+    "taxi": {
+      "story": "Bir gece bir taksi bir arabaya çarpıp kaçıyor. Bu şehirde:",
+      "facts": [
+        "Taksilerin %85'i yeşil",
+        "Taksilerin %15'i mavi",
+        "Bir tanık rengin mavi olduğunu söylüyor. Testlerde bu tanık rengi %80 oranında doğru söylüyor"
+      ],
+      "q": "Taksinin gerçekten mavi olma ihtimali nedir?",
+      "t": 41,
+      "typ": 80
+    },
+    "test": {
+      "story": "Nadir görülen bir rahatsızlık için tarama testi kullanılıyor:",
+      "facts": [
+        "Her 100 kişiden 1'inde bu rahatsızlık var",
+        "Test, rahatsızlığı olan kişilerin %90'ını yakalar",
+        "Ama sağlıklı kişilerin de %9'u pozitif sonuç alıyor"
+      ],
+      "q": "Birinin testi pozitif çıktı. Gerçekten rahatsızlığı olma ihtimali nedir?",
+      "t": 9,
+      "typ": 90
+    }
+  },
+  "calib": [
+    {
+      "q": "Hangi şehir daha kuzeyde?",
+      "o": [
+        "Londra",
+        "Calgary"
+      ],
+      "a": 0
+    },
+    {
+      "q": "Hangi ülkenin nüfusu daha fazla?",
+      "o": [
+        "Kanada",
+        "Polonya"
+      ],
+      "a": 0
+    },
+    {
+      "q": "Hangi gezegenin bilinen uydusu daha fazla?",
+      "o": [
+        "Jüpiter",
+        "Satürn"
+      ],
+      "a": 1
+    },
+    {
+      "q": "Hangisi daha önce inşa edildi?",
+      "o": [
+        "Stonehenge",
+        "Giza'daki Keops Piramidi"
+      ],
+      "a": 0
+    },
+    {
+      "q": "Hangisinin yüzölçümü daha büyük?",
+      "o": [
+        "Grönland",
+        "Avustralya"
+      ],
+      "a": 1
+    },
+    {
+      "q": "Hangi hayvan günde genellikle daha çok uyur?",
+      "o": [
+        "Ev kedisi",
+        "Koala"
+      ],
+      "a": 1
+    },
+    {
+      "q": "Hangi gezegenin yüzeyi daha sıcaktır?",
+      "o": [
+        "Merkür",
+        "Venüs"
+      ],
+      "a": 1
+    },
+    {
+      "q": "Kleopatra, zaman olarak hangisine daha yakındı…",
+      "o": [
+        "Ay'a ilk inişe",
+        "Büyük Piramit'in yapımına"
+      ],
+      "a": 0
+    }
+  ],
+  "types": {
+    "anchor": [
+      "Yankı",
+      "Duyduğun ilk sayı aklında kalır.",
+      "Tahminlerin, az önce gördüğün sayılara doğru kayar; rastgele olanlara bile. Bu da fiyatları, maaş tekliflerini ve \"$199 idi\" etiketlerini olması gerekenden daha güçlü kılar.",
+      "Bir tahmin yapmadan ya da pazarlığa girmeden önce kendi sayını yaz, sonra onlarınkine bak."
+    ],
+    "sunk": [
+      "Sadık",
+      "Başladığın şeyden vazgeçmek senin için zordur.",
+      "Harcanmış para, zaman ve emek seni devam ettirir; durmak senin için daha iyi olsa bile. Sadakat bir güçtür, ama kötü yatırımlara değil.",
+      "Kendine şunu sor: Henüz hiçbir şey harcamamış olsaydım, bugün buna başlar mıydım?"
+    ],
+    "confirm": [
+      "Savunucu",
+      "İlk fikrini savunursun.",
+      "Bir açıklama kafana oturur oturmaz, ona uyan kanıtları arar ve onu çürütebilecek şeyleri nadiren sınarsın. Kendini çabucak haklı hissedersin; bu da bazen aramayı çok erken bıraktığın anlamına gelir.",
+      "Her fikir için, onu çürütebilecek bir test bul ve önce o testi uygula."
+    ],
+    "frame": [
+      "Ayna",
+      "Anlatım biçimi, seçimini şekillendirir.",
+      "Bir seçeneğe tepkin, ne olduğuna olduğu kadar nasıl anlatıldığına da bağlıdır. Olgular aynı olduğu hâlde \"kurtarıldı\" ve \"kaybedildi\" ifadeleri seni farklı yönlere çekti.",
+      "Önemli her seçimi iki biçimde de yeniden ifade et. Cevabın değişiyorsa, yavaşla."
+    ],
+    "base": [
+      "Sahne Işığı",
+      "Çarpıcı bir ipucu, büyük resmi gölgede bırakır.",
+      "Tanık ifadesi ya da test sonucu gibi somut bir ayrıntı dikkatini çeker ve bir şeyin genel olarak ne kadar yaygın ya da nadir olduğunu bir kenara iter.",
+      "Önce \"bu genel olarak ne kadar yaygın?\" diye sor; ipucunu ancak ondan sonra hesaba kat."
+    ],
+    "over": [
+      "Kaptan",
+      "Sis içinde bile rotasından emin.",
+      "Öz güvenin, isabetinin önünde koşar. Kararlılık harekete geçmene yardım eder ama iki kez kontrol etmen gereken anları gizleyebilir.",
+      "Öz güvenine bir sayı ver ve ne kadar sık haklı çıktığının kaydını tut."
+    ],
+    "clear": [
+      "Berrak Zihin",
+      "Aldatması zor.",
+      "Bu kez altı tuzaktan hiçbiri seni yakalayamadı. Rastgele sayıları görmezden geldin, geçmişe değil geleceğe bakarak yargı verdin ve öz güveninde dürüst kaldın.",
+      "Mütevazı kal: Önyargılar stres altında, zaman baskısında ve sonuçlar kişisel hissedildiğinde büyür."
+    ]
+  },
+  "bias": {
+    "anchor": [
+      "Çapa etkisi",
+      "Az önce gördüğün bir sayı — rastgele bile olsa — tahminini kendine doğru çeker.",
+      "Tversky ve Kahneman'ın 1974 çalışmasında, şans çarkının 10'da durduğunu görenler, BM üyelerinin %25'inin Afrika ülkeleri olduğunu tahmin etti. 65'i görenler ise %45 tahmin etti.",
+      "Kimseye ait bir sayıya bakmadan önce kendi tahminini yap."
+    ],
+    "sunk": [
+      "Batık maliyet",
+      "Harcanmış para ya da zaman, vazgeçmeyi zorlaştırır; vazgeçmek daha iyi seçim olsa bile.",
+      "Arkes ve Blumer'ın 1985 çalışmasında, 61 öğrenciden 33'ü, daha az keyif alacağını bekledikleri $100'lük kayak turunu yalnızca daha pahalı olduğu için seçti.",
+      "Yalnızca geleceği değerlendir: Harcadıkların her iki durumda da zaten gitti."
+    ],
+    "confirm": [
+      "Doğrulama yanlılığı",
+      "Fikirleri, onlara uyan kanıtları arayarak sınarız; onları çürütebilecek kanıtları değil.",
+      "Peter Wason'ın 1960 tarihli çalışmasında, tam da bu 2-4-6 bulmacasıyla, insanların yaklaşık %80'i ilk denemede yanlış kuralı öne sürdü.",
+      "Kendini yanlışlamaya çalış: fikrine göre başarısız olması gereken durumu test et."
+    ],
+    "frame": [
+      "Çerçeveleme etkisi",
+      "Aynı gerçekler, kazanç ya da kayıp olarak anlatıldığında farklı hissettirir.",
+      "Tversky ve Kahneman'ın 1981 çalışmasında, plan \"kurtarılan canlar\" cinsinden anlatıldığında katılımcıların %72'si güvenli planı seçti; aynı sonuç \"ölenler\" cinsinden anlatıldığında ise %78'i riskli planı seçti.",
+      "Seçenekleri tersinden yeniden ifade et ve seçiminin hâlâ geçerli olup olmadığına bak."
+    ],
+    "base": [
+      "Temel oran ihmali",
+      "Somut bir ipucu, bir şeyin aslında ne kadar yaygın ya da nadir olduğunu unutturur.",
+      "Taksi probleminde çoğu insan yaklaşık %80 cevabını verir, ama doğru cevap %41'dir çünkü mavi taksiler nadirdir. Tarama testinde ise pozitif çıkanların yalnızca yaklaşık %9'u gerçekten hastadır.",
+      "Temel oranla başla, sonra düzelt. 100 gerçek insan ya da araba hayal et."
+    ],
+    "over": [
+      "Aşırı özgüven",
+      "Kendimizi, isabet oranımızın hak ettiğinden daha emin hissederiz.",
+      "Fischhoff, Slovic ve Lichtenstein'ın (1977) klasik kalibrasyon çalışmalarında, insanların \"%100 emin\" olduğu cevaplar yaklaşık %20 oranında yanlış çıktı.",
+      "Güvenine bir sayı ver ve sonra ne kadar sık haklı çıktığını kontrol et."
+    ]
+  }
+}

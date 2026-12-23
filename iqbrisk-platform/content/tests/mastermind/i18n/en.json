@@ -1,0 +1,569 @@
+{
+  "minutes": "12",
+  "maps": [
+    {
+      "g": [
+        "K....",
+        "TTW..",
+        "W...H",
+        "...T.",
+        "..WT."
+      ],
+      "c": [
+        [
+          "dir",
+          "H",
+          "W"
+        ],
+        [
+          "adj",
+          "T"
+        ],
+        [
+          "nadj",
+          "W"
+        ],
+        [
+          "row",
+          "W"
+        ]
+      ],
+      "a": [
+        2,
+        3
+      ]
+    },
+    {
+      "g": [
+        ".T...",
+        "WT...",
+        "KT.T.",
+        "..W..",
+        "...WH"
+      ],
+      "c": [
+        [
+          "dir",
+          "H",
+          "N"
+        ],
+        [
+          "row",
+          "W"
+        ],
+        [
+          "nadj",
+          "T"
+        ],
+        [
+          "col",
+          "W"
+        ]
+      ],
+      "a": [
+        3,
+        0
+      ]
+    },
+    {
+      "g": [
+        "...T.",
+        "T..KW",
+        "....W",
+        "..WHT",
+        "..T.."
+      ],
+      "c": [
+        [
+          "nadj",
+          "K"
+        ],
+        [
+          "col",
+          "W"
+        ],
+        [
+          "nadj",
+          "W"
+        ],
+        [
+          "dir",
+          "K",
+          "W"
+        ]
+      ],
+      "a": [
+        0,
+        2
+      ]
+    },
+    {
+      "g": [
+        "W..TW",
+        "...T.",
+        ".W.H.",
+        "....T",
+        ".T.K."
+      ],
+      "c": [
+        [
+          "nadj",
+          "W"
+        ],
+        [
+          "dir",
+          "K",
+          "N"
+        ],
+        [
+          "dir",
+          "H",
+          "W"
+        ],
+        [
+          "col",
+          "W"
+        ]
+      ],
+      "a": [
+        3,
+        0
+      ]
+    },
+    {
+      "g": [
+        "HW...",
+        "T....",
+        ".TT..",
+        "W.T..",
+        ".W..K"
+      ],
+      "c": [
+        [
+          "dist",
+          "K",
+          4
+        ],
+        [
+          "dir",
+          "K",
+          "W"
+        ],
+        [
+          "nadj",
+          "T"
+        ],
+        [
+          "dir",
+          "H",
+          "E"
+        ]
+      ],
+      "a": [
+        1,
+        3
+      ]
+    },
+    {
+      "g": [
+        "T....",
+        "W.TT.",
+        "H..W.",
+        "...TW",
+        "....K"
+      ],
+      "c": [
+        [
+          "dir",
+          "K",
+          "W"
+        ],
+        [
+          "nadj",
+          "H"
+        ],
+        [
+          "col",
+          "W"
+        ],
+        [
+          "nadj",
+          "T"
+        ]
+      ],
+      "a": [
+        4,
+        0
+      ]
+    }
+  ],
+  "tunnels": [
+    {
+      "at": 0.35,
+      "near": 20,
+      "risk": 40,
+      "far": 60
+    },
+    {
+      "at": 0.45,
+      "near": 40,
+      "risk": 30,
+      "far": 70
+    },
+    {
+      "at": 0.3,
+      "near": 30,
+      "risk": 50,
+      "far": 60
+    }
+  ],
+  "lasers": [
+    {
+      "row": 1,
+      "targets": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "walls": [
+        [
+          1,
+          4
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "max": 2,
+      "min": 3
+    },
+    {
+      "row": 2,
+      "targets": [
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "walls": [
+        [
+          2,
+          4
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "min": 4
+    },
+    {
+      "row": 0,
+      "targets": [
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "walls": [
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "min": 5
+    }
+  ],
+  "ui": {
+    "tag": "Strategic mind · 12 minutes",
+    "title": "Do you think like a <em>mastermind</em>?",
+    "desc": "Dig a tunnel, bend light with mirrors, catch people in contradictions, stay calm under provocation and find a hidden treasure. Five skills, one profile.",
+    "parts": "parts",
+    "minutes": "minutes",
+    "typesN": "types",
+    "start": "Start the test",
+    "go": "Start",
+    "partOf": "Part {n} of {t}",
+    "next": "Next",
+    "rules": [
+      "Every task is hands-on: no right or wrong personality answers.",
+      "Some tasks test patience, others speed and precision.",
+      "Read the short instruction before each task.",
+      "Everything pauses if you leave the app."
+    ],
+    "disclaimer": "This test measures five practical skills with short tasks: patience with rewards, planning ahead, spotting inconsistencies, inhibition under provocation and deductive logic. It is a playful self-assessment, not a clinical or standardised test.",
+    "sec": {
+      "pat": {
+        "name": "Patience",
+        "title": "The tunnel",
+        "instr": "Hold the button to dig toward the exit. Partway along you will find a risky shortcut: take it or keep digging. Three tunnels."
+      },
+      "str": {
+        "name": "Strategy",
+        "title": "The laser robot",
+        "instr": "Help the robot wake up every sleepy crystal with its laser. Place mirrors to bend the beam. The beam moves as you go, but the fewer moves you use, the higher your score. Three puzzles."
+      },
+      "ppl": {
+        "name": "Reading people",
+        "title": "Something does not add up",
+        "instr": "Five people tell you about themselves. In each story, tap a sentence that contradicts another one."
+      },
+      "cmp": {
+        "name": "Composure",
+        "title": "Stay calm",
+        "instr": "For 40 seconds, tap the calm faces and never the angry ones, whatever the screen says to you."
+      },
+      "lgc": {
+        "name": "Logic",
+        "title": "The hidden treasure",
+        "instr": "Use the clues to find the one square where the treasure is buried. Rule out squares, then dig once."
+      }
+    },
+    "patQ": "Dig toward the exit",
+    "patH": "Hold the button to dig, let go to pause.",
+    "tunnelN": "Tunnel {n} of {t}",
+    "points": "Points",
+    "riskW": "risk",
+    "safeW": "safe",
+    "hold": "Hold to dig",
+    "climb": "Climb out here",
+    "keep": "Keep digging",
+    "caught": "Spotted at the shortcut! No points this time.",
+    "gotP": "+{p} points",
+    "strQ": "Wake up every crystal",
+    "strH": "Think first: every tap counts as a move.",
+    "strTip": "Tap a tile: place a mirror, turn it, remove it",
+    "moves": "Moves: {n}",
+    "mirrorsW": "Mirrors:",
+    "skipB": "Skip puzzle",
+    "mirrors": "Mirrors: {n} of 3",
+    "shots": "Shots left: {n}",
+    "fire": "Fire the beam",
+    "lzOk": "Brilliant! Solved in {n} moves.",
+    "lzNo": "Out of shots. Moving on.",
+    "pplQ": "Find what does not add up",
+    "pplH": "Tap a sentence that contradicts another one.",
+    "pplOk": "Well spotted!",
+    "pplNo": "Not quite. The highlighted sentences contradict each other.",
+    "cmpQ": "Tap only the calm faces",
+    "cmpH": "Ignore the angry ones and anything the screen says to you.",
+    "startB": "Start",
+    "tapIt": "Tap",
+    "dontTap": "Never tap",
+    "taunts": [
+      "Too slow!",
+      "Is that all you've got?",
+      "Everyone else is faster.",
+      "Come on, hurry up!",
+      "You missed one!",
+      "Really?"
+    ],
+    "cmpRes": "Done! Angry faces tapped: {c}. Calm faces missed: {m}.",
+    "lgcQ": "Find the treasure",
+    "lgcH": "\"Next to\" and \"steps\" count only up, down, left and right.",
+    "markB": "Rule out",
+    "digB": "Dig here",
+    "lgcOk": "Treasure found!",
+    "lgcNo": "Not here. The chest was in the square shown.",
+    "noun": {
+      "T": "a tree",
+      "W": "water",
+      "H": "the house",
+      "K": "the rock"
+    },
+    "noun2": {
+      "T": "a tree",
+      "W": "water",
+      "H": "the house",
+      "K": "the rock"
+    },
+    "cl": {
+      "adj": "It is next to {a}.",
+      "nadj": "It is not next to {a}.",
+      "row": "It is in the same row as {a}.",
+      "col": "It is in the same column as {a}.",
+      "dist": "It is exactly {k} steps from {a}.",
+      "dir": "It is {d} {a}."
+    },
+    "dirs": {
+      "N": "in a row above",
+      "S": "in a row below",
+      "E": "in a column to the right of",
+      "W": "in a column to the left of"
+    },
+    "index": "Mind index",
+    "yourType": "Your type",
+    "trainK": "Train it:",
+    "tipH": "Your next step",
+    "again": "Take the test again",
+    "y": {
+      "pat": "You kept digging in {n} of 3 tunnels and scored {p} points.",
+      "strOk": "Puzzle {k}: solved in {n} moves.",
+      "strNo": "Puzzle {k}: not solved.",
+      "ppl": "You caught {n} of 5 contradictions.",
+      "cmp": "You tapped {c} of {p} angry faces and missed {m} calm ones.",
+      "lgc": "You found {n} of 2 treasures."
+    },
+    "backAria": "Back to tests",
+    "navLabel": "Tests",
+    "backTests": "Back to tests"
+  },
+  "people": [
+    {
+      "name": "Daniel",
+      "s": [
+        "I've been a vegetarian for ten years.",
+        "Last weekend I tried a new restaurant.",
+        "Their steak was the best I've ever had.",
+        "I'll definitely go back."
+      ],
+      "pair": [
+        0,
+        2
+      ]
+    },
+    {
+      "name": "Sophie",
+      "s": [
+        "Holidays at our house are always quiet.",
+        "I usually bring dessert.",
+        "I'm an only child, so it's just my parents and me.",
+        "Every year I fight with my brother over the last slice of pie."
+      ],
+      "pair": [
+        2,
+        3
+      ]
+    },
+    {
+      "name": "Marcus",
+      "s": [
+        "I grew up on a farm with lots of animals.",
+        "I'm badly allergic to cats.",
+        "Now I live in the city with my dog.",
+        "My two cats sleep on my pillow every night."
+      ],
+      "pair": [
+        1,
+        3
+      ]
+    },
+    {
+      "name": "Olivia",
+      "s": [
+        "I love travelling by train.",
+        "I've never been on a plane in my life.",
+        "Japan is my favourite country.",
+        "On my flight to Tokyo I watched three movies."
+      ],
+      "pair": [
+        1,
+        3
+      ]
+    },
+    {
+      "name": "Ethan",
+      "s": [
+        "I hate getting up early.",
+        "I work night shifts at a hospital.",
+        "I'm usually asleep by 10 pm.",
+        "Weekends are for long walks."
+      ],
+      "pair": [
+        1,
+        2
+      ]
+    }
+  ],
+  "types": {
+    "pat": [
+      "The Long Player",
+      "You wait for the right moment.",
+      "You can hold back from quick, risky wins and keep working toward the bigger prize. Time is on your side, because you use it.",
+      "Pick one goal that will take a year and plan the first small step this week."
+    ],
+    "str": [
+      "The Chess Player",
+      "You see several moves ahead.",
+      "You think in chains of cause and effect and set things up so that one move does the work of three.",
+      "Before your next decision, sketch three possible moves and how each could play out."
+    ],
+    "ppl": [
+      "The Reader",
+      "You notice what does not add up.",
+      "Inconsistencies in stories jump out at you. People find it hard to fool you, and you sense when to ask one more question.",
+      "Practise asking open follow-up questions instead of accusing: the truth usually comes out by itself."
+    ],
+    "cmp": [
+      "The Stone Face",
+      "Nothing gets under your skin.",
+      "Pressure and provocation do not push you into mistakes. You stay precise while others react.",
+      "Use your calm to lead: in tense moments, slow the pace for everyone around you."
+    ],
+    "lgc": [
+      "The Codebreaker",
+      "Give you clues, and you find the answer.",
+      "You combine scattered facts into one clear conclusion and enjoy ruling out the impossible.",
+      "Try harder logic puzzles under a light time limit to sharpen speed as well as accuracy."
+    ],
+    "master": [
+      "The Mastermind",
+      "Patient, strategic and hard to fool.",
+      "You combine patience, planning, insight into people, calm and logic. That rare mix lets you play long games and win them.",
+      "Teach one of your skills to someone else: explaining it will make it even stronger."
+    ]
+  },
+  "traits": {
+    "pat": [
+      "Patience",
+      "The ability to give up a quick, risky win for a bigger, safer one later.",
+      "When you feel the urge to grab a quick win, wait one more step and compare the two outcomes."
+    ],
+    "str": [
+      "Strategy",
+      "Planning several moves ahead and seeing how one action leads to the next.",
+      "Before acting, play out the next three moves in your head, including what could go wrong."
+    ],
+    "ppl": [
+      "Reading people",
+      "Noticing when what someone says does not add up.",
+      "Listen for details that clash with what was said earlier, and ask a calm follow-up question."
+    ],
+    "cmp": [
+      "Composure",
+      "Staying calm and precise when someone tries to rush or provoke you.",
+      "When provoked, take one slow breath before you respond. Speed is rarely worth a mistake."
+    ],
+    "lgc": [
+      "Logic",
+      "Combining several clues to find the one answer that fits all of them.",
+      "Cross out what is impossible first: the answer is often what is left."
+    ]
+  }
+}

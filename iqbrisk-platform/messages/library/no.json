@@ -188,6 +188,22 @@
     "planningStrategy": {
       "name": "Test av planlegging og strategi",
       "description": "Tårn, fargede baller, leveringsruter og vannkanner. Se om du planlegger først eller lærer ved å gjøre."
+    },
+    "mastermind": {
+      "name": "Mastermind-test",
+      "description": "Grav en tunnel, bøy lys med speil, oppdag motsetninger, hold roen under provokasjon og finn en skjult skatt."
+    },
+    "blindSpots": {
+      "name": "Blinde flekker-test",
+      "description": "Raske estimater, hverdagsvalg, et tallpuslespill, odds og en selvtillitssjekk. Se hvilke mentale snarveier som lurer deg."
+    },
+    "leadershipStyle": {
+      "name": "Lederstil-test",
+      "description": "Planlegg uken din, deleger under press, håndter tøffe øyeblikk, hold en tale for teamet og sett prioriteringene dine."
+    },
+    "negotiationStyle": {
+      "name": "Forhandlingsstil-test",
+      "description": "Prut om en sykkel, splitt en bonus, del kontoret med et annet team, svar på anspente meldinger og sett prioriteringene dine."
     }
   },
   "legal": {
@@ -413,7 +429,7 @@
       },
       "tests_all": {
         "name": "Testsamler",
-        "description": "Prøv alle 10 testene."
+        "description": "Prøv alle 14 testene."
       },
       "day_triple": {
         "name": "Hattrick",

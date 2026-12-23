@@ -188,6 +188,22 @@
     "planningStrategy": {
       "name": "Test di pianificazione e strategia",
       "description": "Torri, palline colorate, percorsi di consegna e brocche d'acqua. Scopri se pianifichi prima o impari facendo."
+    },
+    "mastermind": {
+      "name": "Test Mastermind",
+      "description": "Scava un tunnel, devia la luce con gli specchi, becca le contraddizioni, mantieni la calma sotto provocazione e trova un tesoro nascosto."
+    },
+    "blindSpots": {
+      "name": "Test punti ciechi",
+      "description": "Stime rapide, decisioni di tutti i giorni, un rompicapo di numeri, probabilità e una verifica della tua sicurezza. Scopri quali scorciatoie mentali ti fanno inciampare."
+    },
+    "leadershipStyle": {
+      "name": "Test stile di leadership",
+      "description": "Pianifica la tua settimana, delega sotto pressione, gestisci i momenti difficili, tieni un discorso al team e stabilisci le tue priorità."
+    },
+    "negotiationStyle": {
+      "name": "Test stile di negoziazione",
+      "description": "Tratta il prezzo di una bici, dividi un bonus, spartisci un ufficio con un altro team, rispondi a messaggi tesi e stabilisci le tue priorità."
     }
   },
   "legal": {
@@ -413,7 +429,7 @@
       },
       "tests_all": {
         "name": "Collezionista di test",
-        "description": "Prova tutti e 10 i test."
+        "description": "Prova tutti e 14 i test."
       },
       "day_triple": {
         "name": "Tripletta",

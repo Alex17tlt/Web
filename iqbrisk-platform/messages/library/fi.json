@@ -188,6 +188,22 @@
     "planningStrategy": {
       "name": "Planning and strategy test",
       "description": "Towers, coloured balls, delivery routes and water jugs. See whether you plan first or learn by doing."
+    },
+    "mastermind": {
+      "name": "Mastermind-testi",
+      "description": "Kaiva tunneli, ohjaa valoa peileillä, nappaa ristiriidat, pysy rauhallisena provosoitaessa ja löydä kätketty aarre."
+    },
+    "blindSpots": {
+      "name": "Sokeat pisteet -testi",
+      "description": "Nopeat arviot, arjen päätökset, numeropulma, todennäköisyydet ja itsevarmuustesti. Katso, mitkä ajattelun oikotiet saavat sinut kompaamaan."
+    },
+    "leadershipStyle": {
+      "name": "Johtamistyyli-testi",
+      "description": "Suunnittele viikkosi, delegoi paineen alla, selviydy vaikeista hetkistä, pidä tiimipuhe ja laita asiat tärkeysjärjestykseen."
+    },
+    "negotiationStyle": {
+      "name": "Neuvottelutyyli-testi",
+      "description": "Tinkaa pyörän hinnasta, jaa bonus, sovi toimiston jaosta toisen tiimin kanssa, vastaa jännittyneisiin viesteihin ja laita asiat tärkeysjärjestykseen."
     }
   },
   "legal": {
@@ -413,7 +429,7 @@
       },
       "tests_all": {
         "name": "Testikeräilijä",
-        "description": "Kokeile kaikkia 10 testiä."
+        "description": "Kokeile kaikkia 14 testiä."
       },
       "day_triple": {
         "name": "Kolmoisvoitto",

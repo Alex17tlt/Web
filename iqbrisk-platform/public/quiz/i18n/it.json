@@ -258,6 +258,15 @@
     "q34": {
       "title": "Qual è l'<em>angolo</em>?",
       "sub": "Tra le lancette dell'orologio alle 3:00"
+    },
+    "q02b": {
+      "title": "Which <em>purple</em> circle is bigger?",
+      "sub": "Take a good look before answering",
+      "options": {
+        "a": "Left",
+        "b": "Same size",
+        "c": "Right"
+      }
     }
   },
   "loaderQ": {

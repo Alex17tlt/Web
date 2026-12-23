@@ -1,0 +1,353 @@
+{
+  "minutes": "10",
+  "ui": {
+    "tag": "Denkfehler · 10 Minuten",
+    "title": "Finde deine <em>blinden Flecken</em>",
+    "desc": "Schnelle Schätzungen, Alltagsentscheidungen, ein Zahlenrätsel, Wahrscheinlichkeiten und ein Check deiner Selbstsicherheit. Dein Gehirn nimmt ständig Abkürzungen: Dieser Test zeigt, bei welchen du stolperst.",
+    "parts": "Teile",
+    "minutes": "Minuten",
+    "spotsN": "Blindspots",
+    "start": "Test starten",
+    "go": "Start",
+    "partOf": "Teil {n} von {t}",
+    "next": "Weiter",
+    "confirm": "Bestätigen",
+    "rules": [
+      "Es gibt kein Zeitlimit, aber folge deinem ersten Bauchgefühl.",
+      "Manche Aufgaben sind nicht ganz das, was sie scheinen. Am Ende wird alles erklärt.",
+      "Kein Taschenrechner und keine Internetsuche.",
+      "Alles pausiert, wenn du die App verlässt."
+    ],
+    "disclaimer": "Basiert auf klassischer Forschung zu Urteilen und Entscheidungen von Tversky und Kahneman, Wason, Arkes und Blumer sowie Fischhoff und Kollegen. Jeder Mensch hat diese Denkfehler in gewissem Maße, und ein kurzer Test kann deine Tendenzen nur andeuten. Dies ist keine klinische oder standardisierte Diagnostik.",
+    "sec": {
+      "est": {
+        "name": "Schnelle Schätzungen",
+        "title": "Drehen, dann schätzen",
+        "instr": "Drehe den Zufallszahlengenerator, beantworte eine kurze Frage und gib dann deine beste Schätzung ab."
+      },
+      "dec": {
+        "name": "Alltagsentscheidungen",
+        "title": "Was würdest du tun?",
+        "instr": "Vier kurze Situationen. Wähle das, was du wirklich tun würdest – nicht das, was sich richtig anhört."
+      },
+      "rule": {
+        "name": "Zahlenrätsel",
+        "title": "Knacke die Regel",
+        "instr": "Ich habe eine Regel für Folgen aus drei Zahlen, und 2 · 4 · 6 folgt ihr. Teste eigene Folgen, um die Regel zu entdecken, und benenne sie dann."
+      },
+      "odds": {
+        "name": "Wahrscheinlichkeiten",
+        "title": "Vertrau deinem Urteil",
+        "instr": "Drei Situationen mit Zahlen. Kein Mathe nötig: Gib deine beste intuitive Antwort."
+      },
+      "sure": {
+        "name": "Wie sicher bist du?",
+        "title": "Antworte, dann bewerte deine Sicherheit",
+        "instr": "Acht Fragen mit je zwei Antwortmöglichkeiten. Sage nach jeder Frage, wie sicher du bist: 50 % heißt reines Raten, 100 % heißt völlig sicher."
+      }
+    },
+    "rng": "Zufallszahlengenerator",
+    "spinB": "Drehen",
+    "got": "Deine Zahl: {a}",
+    "spinQ": "Drehe, um eine Zufallszahl zu bekommen.",
+    "seed": "Passt zur Regel:",
+    "ruleH": "Stelle mit den Pfeilen drei Zahlen ein und drücke auf Test. Du hast bis zu 10 Tests.",
+    "testB": "Test",
+    "knowB": "Ich kenne die Regel",
+    "fits": "passt",
+    "nofit": "nein",
+    "testsLeft": "Tests übrig: {n}",
+    "ruleQ": "Was ist die Regel?",
+    "house10": "jedes Haus = 10 Wohnungen",
+    "sureQ": "Wie sicher bist du?",
+    "clarity": "Klarheit",
+    "yourType": "Dein Denktyp",
+    "mapH": "Deine Karte der blinden Flecken",
+    "mapNote": "Dunklere Zonen zeigen, wo dein Denken sich getrübt hat. Fallen, in die du getappt bist: {n} von 6.",
+    "caught": "Erwischt",
+    "clear": "Durchschaut",
+    "antiK": "Gegenmittel:",
+    "tipH": "Deine eine Gewohnheit",
+    "again": "Test wiederholen",
+    "pick": {
+      "sure": "sicher",
+      "risk": "riskant"
+    },
+    "y": {
+      "anchor": "Der Generator hat {a} gezeigt, direkt bevor du {n} geschätzt hast. Du hast {e} gesagt; die richtige Antwort ist {t}.",
+      "sunk": "Du hast in {n} von 3 Entscheidungen versucht, bereits ausgegebenes Geld zu schützen.",
+      "confirm": "Du hast {n} Tests durchgeführt, und {x} davon hätten ein einfaches Muster widerlegen können. Deine Regel: \"{r}\".",
+      "confirmOk": "Richtig!",
+      "confirmNo": "Die echte Regel war einfach: drei beliebige Zahlen, die steigen.",
+      "frame": "In der \"Gerettet\"-Geschichte hast du den {g}-Plan gewählt; in der \"Verloren\"-Geschichte den {l}-Plan. Die Pläne waren in beiden identisch.",
+      "base": "Taxi: Du hast {a}% gesagt, die Antwort ist 41%. Test: Du hast {b}% gesagt, die Antwort liegt bei etwa 9%.",
+      "over": "Deine durchschnittliche Sicherheit lag bei {c}%, und du hattest in {a}% der Fälle recht."
+    },
+    "backAria": "Zurück zu den Tests",
+    "navLabel": "Tests",
+    "backTests": "Zurück zu den Tests"
+  },
+  "anchors": [
+    {
+      "short": "die Anzahl der Klaviertasten",
+      "q": "Hat ein Standard-Klavier mehr oder weniger als {a} Tasten?",
+      "less": "Weniger",
+      "more": "Mehr",
+      "ask": "Wie viele Tasten hat es deiner Meinung nach?",
+      "u": "Tasten",
+      "t": 88,
+      "lo": 24,
+      "hi": 220
+    },
+    {
+      "short": "die Anzahl der Länder in Afrika",
+      "q": "Gibt es mehr oder weniger als {a} Länder in Afrika?",
+      "less": "Weniger",
+      "more": "Mehr",
+      "ask": "Wie viele Länder sind es deiner Meinung nach?",
+      "u": "",
+      "t": 54,
+      "lo": 12,
+      "hi": 140
+    },
+    {
+      "short": "das Jahr des Telefonpatents",
+      "q": "Wurde das Telefon erstmals vor oder nach {a} patentiert?",
+      "less": "Davor",
+      "more": "Danach",
+      "ask": "In welchem Jahr, glaubst du?",
+      "u": "",
+      "t": 1876,
+      "lo": 1690,
+      "hi": 1960
+    }
+  ],
+  "sunk": {
+    "ski": {
+      "story": "Du hast ein $100-Ticket für ein Skiwochenende in Pine Ridge gekauft. Später hast du ein $50-Ticket für Snow Valley gekauft, auf das du dich mehr freust. Dann merkst du, dass beide Ausflüge am selben Wochenende liegen und sich keines der Tickets verkaufen oder zurückgeben lässt.",
+      "q": "Für welchen Ausflug entscheidest du dich?",
+      "t": [
+        [
+          "Pine Ridge",
+          "$100",
+          "Zuerst gekauft"
+        ],
+        [
+          "Snow Valley",
+          "$50",
+          "Mehr Spaß für dich"
+        ]
+      ]
+    },
+    "movie": {
+      "story": "Du hast $15 für einen Film bezahlt. Nach 30 Minuten langweilst du dich und der Film macht dir überhaupt keinen Spaß. Eine Rückerstattung gibt es nicht.",
+      "q": "Was machst du?",
+      "opts": [
+        "Bleiben bis zum Schluss: Ich habe dafür bezahlt",
+        "Gehen und etwas tun, das mir Spaß macht"
+      ]
+    },
+    "app": {
+      "story": "Deine Firma hat $9 Millionen von einem $10-Millionen-Budget für eine neue App ausgegeben. Ein Wettbewerber hat gerade eine bessere, günstigere App auf den Markt gebracht, die dasselbe kann.",
+      "q": "Gibst du die letzten $1 Millionen aus, um deine eigene App fertigzustellen?",
+      "opts": [
+        "Ja, fertigstellen: Wir sind zu 90 % fertig",
+        "Nein, stoppen und das Geld anders einsetzen"
+      ]
+    }
+  },
+  "frame": {
+    "gain": {
+      "story": "Ein Waldbrand bewegt sich auf eine Stadt mit 600 Häusern zu. Die Feuerwehr kann einen von zwei Plänen umsetzen. Welchen wählst du?",
+      "opts": [
+        "Plan A: 200 Häuser werden gerettet.",
+        "Plan B: eine 1/3-Chance, dass alle 600 Häuser gerettet werden, und eine 2/3-Chance, dass keines gerettet wird."
+      ]
+    },
+    "loss": {
+      "story": "Ein Hochwasser trifft in Kürze eine Stadt mit 600 Häusern. Die Ingenieure können einen von zwei Plänen umsetzen. Welchen wählst du?",
+      "opts": [
+        "Plan C: 400 Häuser gehen verloren.",
+        "Plan D: eine 1/3-Chance, dass kein Haus verloren geht, und eine 2/3-Chance, dass alle 600 verloren gehen."
+      ]
+    }
+  },
+  "ruleOpts": [
+    "Drei beliebige Zahlen, die aufsteigen",
+    "Gerade Zahlen, die um 2 aufsteigen",
+    "Zahlen, die um 2 aufsteigen",
+    "Zahlen, die in gleichen Schritten aufsteigen"
+  ],
+  "base": {
+    "taxi": {
+      "story": "Nachts kracht ein Taxi in ein Auto und fährt davon. In dieser Stadt:",
+      "facts": [
+        "85 % der Taxis sind grün",
+        "15 % der Taxis sind blau",
+        "Ein Zeuge sagt, es war blau. In Tests nennt dieser Zeuge die Farbe zu 80 % richtig"
+      ],
+      "q": "Wie hoch ist die Wahrscheinlichkeit, dass das Taxi wirklich blau war?",
+      "t": 41,
+      "typ": 80
+    },
+    "test": {
+      "story": "Ein Screening-Test wird für eine seltene Erkrankung eingesetzt:",
+      "facts": [
+        "1 von 100 Menschen haben die Erkrankung",
+        "Der Test erkennt 90 % der Erkrankten",
+        "Aber 9 % der gesunden Menschen testen ebenfalls positiv"
+      ],
+      "q": "Jemand testet positiv. Wie hoch ist die Wahrscheinlichkeit, dass die Person die Erkrankung wirklich hat?",
+      "t": 9,
+      "typ": 90
+    }
+  },
+  "calib": [
+    {
+      "q": "Welche Stadt liegt weiter nördlich?",
+      "o": [
+        "London",
+        "Calgary"
+      ],
+      "a": 0
+    },
+    {
+      "q": "Welches Land hat mehr Einwohner?",
+      "o": [
+        "Kanada",
+        "Polen"
+      ],
+      "a": 0
+    },
+    {
+      "q": "Welcher Planet hat mehr bekannte Monde?",
+      "o": [
+        "Jupiter",
+        "Saturn"
+      ],
+      "a": 1
+    },
+    {
+      "q": "Was wurde zuerst gebaut?",
+      "o": [
+        "Stonehenge",
+        "Die Große Pyramide von Gizeh"
+      ],
+      "a": 0
+    },
+    {
+      "q": "Welches hat die größere Fläche?",
+      "o": [
+        "Grönland",
+        "Australien"
+      ],
+      "a": 1
+    },
+    {
+      "q": "Welches Tier schläft pro Tag normalerweise länger?",
+      "o": [
+        "Eine Hauskatze",
+        "Ein Koala"
+      ],
+      "a": 1
+    },
+    {
+      "q": "Auf welchem Planeten ist die Oberfläche heißer?",
+      "o": [
+        "Merkur",
+        "Venus"
+      ],
+      "a": 1
+    },
+    {
+      "q": "Kleopatra lebte zeitlich näher an…",
+      "o": [
+        "der ersten Mondlandung",
+        "dem Bau der Großen Pyramide"
+      ],
+      "a": 0
+    }
+  ],
+  "types": {
+    "anchor": [
+      "Das Echo",
+      "Die erste Zahl, die du hörst, bleibt hängen.",
+      "Deine Schätzungen verschieben sich in Richtung der Zahlen, die du kurz zuvor gesehen hast – selbst wenn sie zufällig sind. Das macht Preise, Gehaltsangebote und Schilder wie „früher $199“ stärker, als sie sein sollten.",
+      "Schreibe vor jeder Schätzung oder Verhandlung zuerst deine eigene Zahl auf – und schau erst dann auf die der anderen."
+    ],
+    "sunk": [
+      "Der Loyalist",
+      "Es fällt dir schwer, von etwas loszulassen, das du angefangen hast.",
+      "Bereits ausgegebenes Geld, Zeit und Mühe treiben dich an, weiterzumachen – selbst wenn Aufhören besser für dich wäre. Loyalität ist eine Stärke, aber nicht gegenüber schlechten Investitionen.",
+      "Frag dich: Würde ich heute damit anfangen, wenn ich noch nichts ausgegeben hätte?"
+    ],
+    "confirm": [
+      "Der Verteidiger",
+      "Du verteidigst deine erste Idee.",
+      "Sobald eine Erklärung für dich Sinn ergibt, suchst du nach Belegen, die dazu passen, und prüfst selten, was sie widerlegen könnte. Du fühlst dich schnell im Recht – und hörst deshalb manchmal zu früh auf, weiterzusuchen.",
+      "Suche für jede Idee einen Test, der sie widerlegen könnte – und führe diesen Test zuerst aus."
+    ],
+    "frame": [
+      "Der Spiegel",
+      "Die Formulierung beeinflusst deine Wahl.",
+      "Du reagierst auf die Beschreibung einer Wahl genauso stark wie auf das, was sie ist. „Gerettet“ und „verloren“ haben dich in unterschiedliche Richtungen gezogen, obwohl die Fakten dieselben waren.",
+      "Formuliere jede wichtige Entscheidung einmal in beide Richtungen. Wenn deine Antwort kippt, nimm dir Zeit."
+    ],
+    "base": [
+      "Der Scheinwerfer",
+      "Ein konkreter Hinweis überstrahlt das Gesamtbild.",
+      "Ein konkretes Detail – etwa ein Zeuge oder ein Testergebnis – fesselt deine Aufmerksamkeit und verdrängt, wie häufig oder selten etwas insgesamt ist.",
+      "Frag zuerst „Wie häufig ist das überhaupt?“ und passe erst danach anhand des Hinweises an."
+    ],
+    "over": [
+      "Der Kapitän",
+      "Sicher im Kurs – selbst im Nebel.",
+      "Dein Selbstvertrauen läuft deiner Genauigkeit voraus. Entschlossenheit hilft dir, zu handeln – aber sie kann verdecken, wann du noch einmal prüfen solltest.",
+      "Gib deinem Selbstvertrauen eine Zahl und notiere, wie oft du damit recht hast."
+    ],
+    "clear": [
+      "Der klare Kopf",
+      "Schwer zu täuschen.",
+      "Keine der sechs Fallen hat dich diesmal erwischt. Du hast zufällige Zahlen ignoriert, die Zukunft statt der Vergangenheit bewertet und dein Selbstvertrauen ehrlich gehalten.",
+      "Bleib bescheiden: Verzerrungen wachsen unter Stress, Zeitdruck und wenn die Sache persönlich wird."
+    ]
+  },
+  "bias": {
+    "anchor": [
+      "Ankereffekt",
+      "Eine Zahl, die du gerade gesehen hast – selbst eine zufällige – zieht deine Schätzung in ihre Richtung.",
+      "In der Studie von Tversky und Kahneman aus dem Jahr 1974 schätzten Personen, deren Glücksrad bei 10 stehen blieb, dass 25 % der UN-Mitglieder afrikanische Länder seien. Wer 65 gesehen hatte, schätzte 45 %.",
+      "Bilde zuerst deine eigene Schätzung, bevor du dir die Zahl von jemand anderem ansiehst."
+    ],
+    "sunk": [
+      "Versunkene Kosten",
+      "Schon ausgegebenes Geld oder investierte Zeit machen es schwerer, aufzuhören – selbst wenn Aufhören die bessere Wahl wäre.",
+      "In der Studie von Arkes und Blumer aus dem Jahr 1985 wählten 33 von 61 Studierenden die $100-Skitour, auf die sie sich weniger freuten – nur weil sie mehr kostete.",
+      "Bewerte nur die Zukunft: Was du ausgegeben hast, ist so oder so weg."
+    ],
+    "confirm": [
+      "Bestätigungsfehler",
+      "Wir prüfen Ideen, indem wir nach Belegen suchen, die dazu passen – nicht nach Belegen, die sie widerlegen könnten.",
+      "In Peter Wasons Studie von 1960 mit genau diesem 2-4-6-Rätsel nannten etwa 80 % der Teilnehmer beim ersten Versuch die falsche Regel.",
+      "Versuche, dich selbst zu widerlegen: Teste den Fall, der deiner Idee zufolge scheitern müsste."
+    ],
+    "frame": [
+      "Framing-Effekt",
+      "Dieselben Fakten fühlen sich unterschiedlich an, je nachdem, ob man sie als Gewinn oder Verlust beschreibt.",
+      "In der Studie von Tversky und Kahneman aus dem Jahr 1981 wählten 72% den sicheren Plan, wenn er über gerettete Leben beschrieben wurde, doch 78% wählten den riskanten Plan, wenn dasselbe Ergebnis über Todesfälle beschrieben wurde.",
+      "Formuliere die Optionen umgekehrt und prüfe, ob du bei deiner Wahl bleibst."
+    ],
+    "base": [
+      "Basisraten-Neglect",
+      "Ein konkreter Hinweis lässt uns vergessen, wie häufig oder selten etwas überhaupt ist.",
+      "Beim Taxi-Problem antworten die meisten Menschen mit etwa 80%, doch die richtige Antwort ist 41%, weil blaue Taxis selten sind. Beim Screening-Test sind nur etwa 9% der Menschen mit positivem Testergebnis tatsächlich krank.",
+      "Beginne mit der Basisrate und passe dann an. Stell dir 100 echte Menschen oder Autos vor."
+    ],
+    "over": [
+      "Selbstüberschätzung",
+      "Wir fühlen uns sicherer, als es unsere Treffsicherheit rechtfertigt.",
+      "In klassischen Kalibrierungsstudien von Fischhoff, Slovic und Lichtenstein (1977) waren Antworten, bei denen die Leute „100% sicher“ waren, in etwa 20% der Fälle falsch.",
+      "Gib deiner Sicherheit eine Zahl und prüfe später, wie oft du recht hattest."
+    ]
+  }
+}

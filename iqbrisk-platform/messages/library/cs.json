@@ -188,6 +188,22 @@
     "planningStrategy": {
       "name": "Test plánování a strategie",
       "description": "Věže, barevné kuličky, doručovací trasy a džbány s vodou. Zjisti, jestli nejdřív plánuješ, nebo se učíš za chodu."
+    },
+    "mastermind": {
+      "name": "Test Mastermind",
+      "description": "Vyklej tunel, ohni světlo zrcátky, odhal rozpory, zachovej klid i pod provokacemi a najdi ukrytý poklad."
+    },
+    "blindSpots": {
+      "name": "Test slepých míst",
+      "description": "Rychlé odhady, každodenní rozhodnutí, číselná hádanka, pravděpodobnosti a prověrka sebejistoty. Zjisti, které myšlenkové zkratky tě zaskočí."
+    },
+    "leadershipStyle": {
+      "name": "Test stylu vedení",
+      "description": "Naplánuj si týden, deleguj pod tlakem, zvládni těžké chvíle, prones projev svému týmu a stanov si priority."
+    },
+    "negotiationStyle": {
+      "name": "Test stylu vyjednávání",
+      "description": "Smlouvej cenu kola, rozděl bonus, poděl se o kancelář s jiným týmem, odpověz na napjaté zprávy a stanov si priorities."
     }
   },
   "legal": {
@@ -413,7 +429,7 @@
       },
       "tests_all": {
         "name": "Sběratel testů",
-        "description": "Vyzkoušej všech 10 testů."
+        "description": "Vyzkoušej všech 14 testů."
       },
       "day_triple": {
         "name": "Trojboj",

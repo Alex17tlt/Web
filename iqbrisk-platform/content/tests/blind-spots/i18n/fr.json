@@ -1,0 +1,353 @@
+{
+  "minutes": "10",
+  "ui": {
+    "tag": "Biais de pensée · 10 minutes",
+    "title": "Trouve tes <em>angles morts</em>",
+    "desc": "Estimations rapides, décisions du quotidien, une énigme de nombres, des probabilités et un test de confiance. Ton cerveau prend des raccourcis en permanence : ce test montre lesquels te piègent.",
+    "parts": "parties",
+    "minutes": "minutes",
+    "spotsN": "angles morts",
+    "start": "Commencer le test",
+    "go": "Commencer",
+    "partOf": "Partie {n} sur {t}",
+    "next": "Suivant",
+    "confirm": "Valider",
+    "rules": [
+      "Il n'y a pas de limite de temps, mais suis ta première intuition.",
+      "Certaines tâches ne sont pas ce qu'elles paraissent. Tout est expliqué à la fin.",
+      "Pas de calculatrice ni de recherches.",
+      "Tout est mis en pause si tu quittes l'application."
+    ],
+    "disclaimer": "D'après les recherches classiques sur le jugement et la prise de décision menées par Tversky et Kahneman, Wason, Arkes et Blumer, et Fischhoff et ses collègues. Tout le monde présente ces biais à des degrés divers, et un test court ne peut donner qu'un aperçu de tes tendances. Ce n'est pas une évaluation clinique ou standardisée.",
+    "sec": {
+      "est": {
+        "name": "Estimations rapides",
+        "title": "Lance, puis devine",
+        "instr": "Lance le générateur de nombres aléatoires, réponds à une question rapide, puis donne ta meilleure estimation."
+      },
+      "dec": {
+        "name": "Décisions du quotidien",
+        "title": "Que ferais-tu ?",
+        "instr": "Quatre courtes situations. Choisis ce que tu ferais vraiment, pas ce qui semble être la bonne réponse."
+      },
+      "rule": {
+        "name": "Énigme de nombres",
+        "title": "Décode la règle",
+        "instr": "J'ai une règle pour les suites de trois nombres, et 2 · 4 · 6 la respecte. Teste tes propres suites pour découvrir la règle, puis nomme-la."
+      },
+      "odds": {
+        "name": "Probabilités et chances",
+        "title": "Fais confiance à ton jugement",
+        "instr": "Trois situations avec des nombres. Pas besoin de maths : donne ta meilleure réponse intuitive."
+      },
+      "sure": {
+        "name": "Es-tu sûr(e) ?",
+        "title": "Réponds, puis évalue ta confiance",
+        "instr": "Huit questions à deux choix. Après chacune, dis à quel point tu es sûr : 50 % signifie un pur hasard, 100 % une certitude totale."
+      }
+    },
+    "rng": "Générateur de nombres aléatoires",
+    "spinB": "Lancer",
+    "got": "Ton nombre : {a}",
+    "spinQ": "Lance pour obtenir un nombre aléatoire.",
+    "seed": "Correspond à la règle :",
+    "ruleH": "Règle trois nombres avec les flèches et appuie sur Tester. Tu as jusqu'à 10 tests.",
+    "testB": "Tester",
+    "knowB": "Je connais la règle",
+    "fits": "correspond",
+    "nofit": "non",
+    "testsLeft": "Tests restants : {n}",
+    "ruleQ": "Quelle est la règle ?",
+    "house10": "chaque maison = 10 logements",
+    "sureQ": "Es-tu sûr(e) ?",
+    "clarity": "Clarté",
+    "yourType": "Ton type de pensée",
+    "mapH": "Ta carte des angles morts",
+    "mapNote": "Les zones plus sombres sont celles où ta pensée s'est embrouillée. Pièges dans lesquels tu es tombé : {n} sur 6.",
+    "caught": "T'a piégé",
+    "clear": "Piège déjoué",
+    "antiK": "Antidote :",
+    "tipH": "Ton unique habitude",
+    "again": "Refaire le test",
+    "pick": {
+      "sure": "prudent",
+      "risk": "risqué"
+    },
+    "y": {
+      "anchor": "Le générateur a affiché {a} juste avant que tu estimes {n}. Tu as dit {e} ; la vraie réponse est {t}.",
+      "sunk": "Tu as choisi de protéger l'argent déjà dépensé dans {n} de tes 3 décisions.",
+      "confirm": "Tu as fait {n} tests, et {x} d'entre eux auraient pu prouver qu'une règle simple était fausse. Ta règle : « {r} ».",
+      "confirmOk": "Exact !",
+      "confirmNo": "La vraie règle était tout simplement : n'importe quels trois nombres qui montent.",
+      "frame": "Dans le scénario « sauvetage », tu as choisi le plan {g} ; dans le scénario « pertes », tu as choisi le plan {l}. Les plans étaient identiques dans les deux cas.",
+      "base": "Taxi : tu as dit {a} %, la réponse est 41 %. Test : tu as dit {b} %, la réponse est environ 9 %.",
+      "over": "Ta confiance moyenne était de {c} %, et tu avais raison {a} % du temps."
+    },
+    "backAria": "Retour aux tests",
+    "navLabel": "Tests",
+    "backTests": "Retour aux tests"
+  },
+  "anchors": [
+    {
+      "short": "le nombre de touches d'un piano",
+      "q": "Un piano standard a-t-il plus ou moins de {a} touches ?",
+      "less": "Moins",
+      "more": "Plus",
+      "ask": "Selon toi, combien de touches a-t-il ?",
+      "u": "touches",
+      "t": 88,
+      "lo": 24,
+      "hi": 220
+    },
+    {
+      "short": "le nombre de pays en Afrique",
+      "q": "Y a-t-il plus ou moins de {a} pays en Afrique ?",
+      "less": "Moins",
+      "more": "Plus",
+      "ask": "Selon toi, combien y a-t-il de pays ?",
+      "u": "",
+      "t": 54,
+      "lo": 12,
+      "hi": 140
+    },
+    {
+      "short": "l'année du brevet du téléphone",
+      "q": "Le téléphone a-t-il été breveté pour la première fois avant ou après {a} ?",
+      "less": "Avant",
+      "more": "Après",
+      "ask": "Selon toi, en quelle année ?",
+      "u": "",
+      "t": 1876,
+      "lo": 1690,
+      "hi": 1960
+    }
+  ],
+  "sunk": {
+    "ski": {
+      "story": "Tu as acheté un billet à $100 pour un week-end de ski à Pine Ridge. Plus tard, tu as acheté un billet à $50 pour Snow Valley, que tu penses apprécier davantage. Puis tu remarques que les deux sorties tombent le même week-end, et qu'aucun billet ne peut être revendu ni remboursé.",
+      "q": "Quelle sortie choisis-tu ?",
+      "t": [
+        [
+          "Pine Ridge",
+          "$100",
+          "Acheté en premier"
+        ],
+        [
+          "Snow Valley",
+          "$50",
+          "Plus amusant pour toi"
+        ]
+      ]
+    },
+    "movie": {
+      "story": "Tu as payé $15 pour un film. Au bout de trente minutes, tu t'ennuies et tu ne prends vraiment aucun plaisir. Aucun remboursement possible.",
+      "q": "Que fais-tu ?",
+      "opts": [
+        "Rester jusqu'au bout : je l'ai payé",
+        "Partir faire quelque chose que j'aime"
+      ]
+    },
+    "app": {
+      "story": "Ton entreprise a dépensé $9 millions d'un budget de $10 millions pour une nouvelle appli. Un concurrent vient de lancer une appli meilleure et moins chère qui fait la même chose.",
+      "q": "Dépenses-tu le dernier $1 million pour finir la tienne ?",
+      "opts": [
+        "Oui, la finir : on est à 90 % du chemin",
+        "Non, arrêter et utiliser l'argent ailleurs"
+      ]
+    }
+  },
+  "frame": {
+    "gain": {
+      "story": "Un incendie de forêt se dirige vers une ville de 600 maisons. Les pompiers peuvent suivre l'un des deux plans. Lequel choisis-tu ?",
+      "opts": [
+        "Plan A : 200 maisons seront sauvées.",
+        "Plan B : 1 chance sur 3 que les 600 maisons soient sauvées, et 2 chances sur 3 qu'aucune ne le soit."
+      ]
+    },
+    "loss": {
+      "story": "Une inondation est sur le point de frapper une ville de 600 maisons. Les ingénieurs peuvent suivre l'un des deux plans. Lequel choisis-tu ?",
+      "opts": [
+        "Plan C : 400 maisons seront perdues.",
+        "Plan D : 1 chance sur 3 qu'aucune maison ne soit perdue, et 2 chances sur 3 que les 600 le soient."
+      ]
+    }
+  },
+  "ruleOpts": [
+    "Trois nombres quelconques qui montent",
+    "Des nombres pairs qui montent de 2 en 2",
+    "Des nombres qui montent de 2 en 2",
+    "Des nombres qui montent par pas égaux"
+  ],
+  "base": {
+    "taxi": {
+      "story": "Une nuit, un taxi percute une voiture et prend la fuite. Dans cette ville :",
+      "facts": [
+        "85 % des taxis sont verts",
+        "15 % des taxis sont bleus",
+        "Un témoin dit qu'il était bleu. Lors de tests, ce témoin identifie correctement la couleur 80 % du temps"
+      ],
+      "q": "Quelle est la probabilité que le taxi soit vraiment bleu ?",
+      "t": 41,
+      "typ": 80
+    },
+    "test": {
+      "story": "Un test de dépistage est utilisé pour une maladie rare :",
+      "facts": [
+        "1 personne sur 100 est atteinte de cette maladie",
+        "Le test détecte 90 % des personnes atteintes",
+        "Mais 9 % des personnes en bonne santé ont aussi un résultat positif"
+      ],
+      "q": "Une personne obtient un résultat positif. Quelle est la probabilité qu'elle soit vraiment atteinte ?",
+      "t": 9,
+      "typ": 90
+    }
+  },
+  "calib": [
+    {
+      "q": "Quelle ville est la plus au nord ?",
+      "o": [
+        "Londres",
+        "Calgary"
+      ],
+      "a": 0
+    },
+    {
+      "q": "Quel pays compte le plus d'habitants ?",
+      "o": [
+        "Canada",
+        "Pologne"
+      ],
+      "a": 0
+    },
+    {
+      "q": "Quelle planète a le plus de lunes connues ?",
+      "o": [
+        "Jupiter",
+        "Saturne"
+      ],
+      "a": 1
+    },
+    {
+      "q": "Lequel a été construit en premier ?",
+      "o": [
+        "Stonehenge",
+        "La Grande Pyramide de Gizeh"
+      ],
+      "a": 0
+    },
+    {
+      "q": "Lequel a la plus grande superficie ?",
+      "o": [
+        "Groenland",
+        "Australie"
+      ],
+      "a": 1
+    },
+    {
+      "q": "Quel animal dort généralement le plus chaque jour ?",
+      "o": [
+        "Un chat domestique",
+        "Un koala"
+      ],
+      "a": 1
+    },
+    {
+      "q": "Quelle planète a la surface la plus chaude ?",
+      "o": [
+        "Mercure",
+        "Vénus"
+      ],
+      "a": 1
+    },
+    {
+      "q": "Cléopâtre a vécu plus près dans le temps…",
+      "o": [
+        "du premier alunissage",
+        "de la construction de la Grande Pyramide"
+      ],
+      "a": 0
+    }
+  ],
+  "types": {
+    "anchor": [
+      "L'Écho",
+      "Le premier nombre que tu entends reste avec toi.",
+      "Tes estimations dérivent vers les nombres que tu viens de voir, même quand ils sont aléatoires. Cela rend les prix, les offres de salaire et les étiquettes « était $199 » plus puissants qu'ils ne devraient l'être.",
+      "Avant toute estimation ou négociation, note d'abord ton propre nombre, puis regarde le leur."
+    ],
+    "sunk": [
+      "Le Loyaliste",
+      "Tu as du mal à abandonner ce que tu as commencé.",
+      "L'argent, le temps et l'effort déjà dépensés te poussent à continuer, même quand s'arrêter serait mieux pour toi. La loyauté est une force, mais pas envers les mauvais investissements.",
+      "Demande-toi : si je n'avais encore rien dépensé, est-ce que je commencerais ça aujourd'hui ?"
+    ],
+    "confirm": [
+      "Le Défenseur",
+      "Tu protèges ta première idée.",
+      "Une fois qu'une explication te semble claire, tu cherches des preuves qui la confirment et tu testes rarement ce qui pourrait la contredire. Tu te sens vite dans le vrai, ce qui veut parfois dire que tu arrêtes de chercher trop tôt.",
+      "Pour chaque idée, trouve un test qui pourrait la réfuter, et fais ce test en premier."
+    ],
+    "frame": [
+      "Le Miroir",
+      "La formulation oriente ton choix.",
+      "Tu réagis à la façon dont un choix est présenté autant qu'à ce qu'il est. Les mots « sauvées » et « perdues » t'ont tiré dans des directions différentes, alors que les faits étaient identiques.",
+      "Reformule chaque choix important des deux façons. Si ta réponse bascule, ralentis."
+    ],
+    "base": [
+      "Le Projecteur",
+      "Un indice marquant éclipse la vue d'ensemble.",
+      "Un détail précis, comme un témoin ou un résultat de test, capte ton attention et fait oublier à quel point la chose est fréquente ou rare dans l'ensemble.",
+      "Pars de « à quel point c'est fréquent en général ? » et ajuste seulement ensuite en fonction de l'indice."
+    ],
+    "over": [
+      "Le Capitaine",
+      "Sûr de la route, même dans le brouillard.",
+      "Ta confiance devance ta précision. Être décidé t'aide à agir, mais cela peut masquer les moments où tu devrais revérifier.",
+      "Donne un chiffre à ta confiance et note la fréquence à laquelle tu as raison."
+    ],
+    "clear": [
+      "L'Esprit Clair",
+      "Difficile à duper.",
+      "Aucun des six pièges ne t'a attrapé cette fois. Tu as ignoré les nombres aléatoires, jugé l'avenir plutôt que le passé et gardé une confiance honnête.",
+      "Reste humble : les biais grandissent sous le stress, la pression du temps et quand l'enjeu devient personnel."
+    ]
+  },
+  "bias": {
+    "anchor": [
+      "Ancrage",
+      "Un nombre que tu viens de voir, même aléatoire, tire ton estimation vers lui.",
+      "Dans l'étude de Tversky et Kahneman de 1974, les personnes qui voyaient une roue de la fortune s'arrêter sur 10 estimaient que 25 % des membres de l'ONU étaient des pays africains. Celles qui voyaient 65 estimaient 45 %.",
+      "Fais ta propre estimation avant de regarder le nombre de quelqu'un d'autre."
+    ],
+    "sunk": [
+      "Coût irrécupérable",
+      "L'argent ou le temps déjà dépensés rendent l'abandon plus difficile, même quand abandonner est le meilleur choix.",
+      "Dans l'étude d'Arkes et Blumer de 1985, 33 étudiants sur 61 ont choisi le séjour au ski à $100 qu'ils s'attendaient à apprécier moins, uniquement parce qu'il coûtait plus cher.",
+      "Ne juge que l'avenir : ce que tu as dépensé est perdu de toute façon."
+    ],
+    "confirm": [
+      "Biais de confirmation",
+      "Nous testons nos idées en cherchant des preuves qui les confirment, pas des preuves qui pourraient les réfuter.",
+      "Dans l'étude de Peter Wason de 1960 sur ce même casse-tête 2-4-6, environ 80 % des participants ont énoncé la mauvaise règle dès leur premier essai.",
+      "Essaie de prouver que tu as tort : teste le cas qui, selon ton idée, devrait échouer."
+    ],
+    "frame": [
+      "Effet de cadrage",
+      "Les mêmes faits semblent différents selon qu'on les présente comme des gains ou comme des pertes.",
+      "Dans l'étude de Tversky et Kahneman de 1981, 72 % ont choisi le plan sûr quand il était présenté en vies sauvées, mais 78 % ont choisi le plan risqué quand le même résultat était présenté en décès.",
+      "Reformule les options dans l'autre sens et vérifie que ton choix tient toujours."
+    ],
+    "base": [
+      "Négligence de la fréquence de base",
+      "Un indice précis nous fait oublier à quel point quelque chose est courant ou rare au départ.",
+      "Dans le problème des taxis, la plupart des gens répondent environ 80 %, mais la bonne réponse est 41 % car les taxis bleus sont rares. Avec le test de dépistage, seuls environ 9 % des personnes qui obtiennent un résultat positif sont réellement malades.",
+      "Commence par la fréquence de base, puis ajuste. Imagine 100 personnes ou voitures réelles."
+    ],
+    "over": [
+      "Excès de confiance",
+      "Nous nous sentons plus sûrs de nous que notre précision ne le justifie.",
+      "Dans les études classiques de calibration de Fischhoff, Slovic et Lichtenstein (1977), les réponses dont les gens étaient « sûrs à 100 % » étaient fausses environ 20 % du temps.",
+      "Mets un chiffre sur ta confiance et vérifie plus tard à quelle fréquence tu avais raison."
+    ]
+  }
+}

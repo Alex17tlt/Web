@@ -15,6 +15,8 @@ type Props = {
   isCustom: boolean;
   todayKey: string;
   yesterdayKey: string;
+  fromHour: number;
+  toHour: number;
 };
 
 const PRESETS: { id: FunnelRange; label: string }[] = [
@@ -27,7 +29,23 @@ const PRESETS: { id: FunnelRange; label: string }[] = [
 
 const WEEKDAYS = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"];
 
-function buildUrl(flow: string, country?: string, section: "funnel" | "revenue" | "members" = "funnel", range?: string, from?: string, to?: string) {
+const START_HOURS = Array.from({ length: 24 }, (_, hour) => hour);
+const END_HOURS = Array.from({ length: 24 }, (_, hour) => hour + 1);
+
+function hourClock(hour: number) {
+  return `${String(hour).padStart(2, "0")}:00`;
+}
+
+function buildUrl(
+  flow: string,
+  country?: string,
+  section: "funnel" | "revenue" | "members" = "funnel",
+  range?: string,
+  from?: string,
+  to?: string,
+  fromHour?: number,
+  toHour?: number,
+) {
   const p = new URLSearchParams();
   if (flow && flow !== "all") p.set("flow", flow);
   if (country && country !== "all") p.set("country", country);
@@ -35,6 +53,10 @@ function buildUrl(flow: string, country?: string, section: "funnel" | "revenue" 
   if (range && range !== "all") p.set("range", range);
   if (from) p.set("from", from);
   if (to) p.set("to", to);
+  if (fromHour != null && toHour != null && !(fromHour === 0 && toHour === 24)) {
+    p.set("fromHour", String(fromHour));
+    p.set("toHour", String(toHour));
+  }
   const q = p.toString();
   return q ? `/funnel?${q}` : "/funnel";
 }
@@ -94,11 +116,15 @@ export function DateRangeFilter({
   isCustom,
   todayKey,
   yesterdayKey,
+  fromHour,
+  toHour,
 }: Props) {
   const router = useRouter();
   const [showCustom, setShowCustom] = useState(false);
   const [fromInput, setFromInput] = useState(fromKey || todayKey);
   const [toInput, setToInput] = useState(toKey || todayKey);
+  const [fromHourInput, setFromHourInput] = useState(fromHour);
+  const [toHourInput, setToHourInput] = useState(toHour);
   const [anchor, setAnchor] = useState<string | null>(null);
   const [hover, setHover] = useState<string | null>(null);
   const [month, setMonth] = useState((fromKey || todayKey).slice(0, 7) + "-01");
@@ -116,20 +142,29 @@ export function DateRangeFilter({
     const endMonth = (toKey || fromKey || todayKey).slice(0, 7) + "-01";
     setFromInput(fromKey || todayKey);
     setToInput(toKey || todayKey);
+    setFromHourInput(fromHour);
+    setToHourInput(toHour);
     setAnchor(null);
     setHover(null);
     setMonth(wide ? shiftMonth(endMonth, -1) : endMonth);
-  }, [fromKey, toKey, todayKey, wide]);
+  }, [fromKey, toKey, fromHour, toHour, todayKey, wide]);
 
   const nextMonth = shiftMonth(month, 1);
   const lastVisible = wide ? nextMonth : month;
   const canNext = lastVisible.slice(0, 7) < todayKey.slice(0, 7);
   const [committedStart, committedEnd] = ordered(fromInput, toInput);
   const [start, end] = anchor && hover && hover <= todayKey ? ordered(anchor, hover) : [committedStart, committedEnd];
-  const pendingLabel = committedStart === committedEnd ? dayLabel(committedStart) : `${dayLabel(committedStart)} – ${dayLabel(committedEnd)}`;
+  const pendingHours = !(fromHourInput === 0 && toHourInput === 24);
+  const pendingLabel = committedStart === committedEnd
+    ? pendingHours
+      ? `${dayLabel(committedStart)} ${hourClock(fromHourInput)} – ${hourClock(toHourInput)}`
+      : dayLabel(committedStart)
+    : pendingHours
+      ? `${dayLabel(committedStart)} ${hourClock(fromHourInput)} – ${dayLabel(committedEnd)} ${hourClock(toHourInput)}`
+      : `${dayLabel(committedStart)} – ${dayLabel(committedEnd)}`;
 
-  function go(range?: string, from?: string, to?: string) {
-    router.push(buildUrl(activeFlow, activeCountry, section, range, from, to));
+  function go(range?: string, from?: string, to?: string, nextFromHour?: number, nextToHour?: number) {
+    router.push(buildUrl(activeFlow, activeCountry, section, range, from, to, nextFromHour, nextToHour));
   }
 
   function handleQuickSet(day: string) {
@@ -137,6 +172,8 @@ export function DateRangeFilter({
     setHover(null);
     setFromInput(day);
     setToInput(day);
+    setFromHourInput(0);
+    setToHourInput(24);
     setMonth(day.slice(0, 7) + "-01");
     go(undefined, day, day);
   }
@@ -145,7 +182,7 @@ export function DateRangeFilter({
     e.preventDefault();
     if (!fromInput || !toInput) return;
     const [from, to] = ordered(fromInput, toInput);
-    go(undefined, from, to);
+    go(undefined, from, to, fromHourInput, toHourInput);
   }
 
   function pick(day: string) {
@@ -223,7 +260,7 @@ export function DateRangeFilter({
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                 </svg>
               </span>
-              <span>Выберите период (UTC+3)</span>
+              <span>Выберите период и часы (UTC+3)</span>
             </div>
             <div className="text-sm font-extrabold text-ink">{pendingLabel}</div>
           </div>
@@ -239,6 +276,34 @@ export function DateRangeFilter({
             </div>
             <MonthNav label="Следующий месяц" forward disabled={!canNext} onClick={() => canNext && setMonth((current) => shiftMonth(current, 1))} />
           </div>
+
+          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            <label className="flex flex-col gap-1 text-xs font-semibold text-muted">
+              С часа
+              <select
+                value={fromHourInput}
+                onChange={(e) => setFromHourInput(Number(e.target.value))}
+                className="rounded-lg border border-line bg-surface-2 px-2.5 py-1.5 text-sm font-bold text-ink"
+              >
+                {START_HOURS.map((hour) => (
+                  <option key={hour} value={hour}>{hourClock(hour)}</option>
+                ))}
+              </select>
+            </label>
+            <label className="flex flex-col gap-1 text-xs font-semibold text-muted">
+              До часа
+              <select
+                value={toHourInput}
+                onChange={(e) => setToHourInput(Number(e.target.value))}
+                className="rounded-lg border border-line bg-surface-2 px-2.5 py-1.5 text-sm font-bold text-ink"
+              >
+                {END_HOURS.map((hour) => (
+                  <option key={hour} value={hour}>{hourClock(hour)}</option>
+                ))}
+              </select>
+            </label>
+          </div>
+          <p className="mt-2 text-[11px] text-muted">До 24:00 — конец выбранного дня. Часы считаются в UTC+3.</p>
 
           <div className="mt-4 flex flex-col gap-3 border-t border-line pt-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-1.5 text-[11px] text-muted">

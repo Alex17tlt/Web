@@ -1,0 +1,353 @@
+{
+  "minutes": "10",
+  "ui": {
+    "tag": "Ajattelun vinoumat · 10 minuuttia",
+    "title": "Löydä <em>sokeat kohtasi</em>",
+    "desc": "Nopeat arviot, arjen valinnat, lukupulma, todennäköisyydet ja varmuustarkistus. Aivosi oikaisevat koko ajan: tämä testi näyttää, mitkä oikotiet saavat sinut kompastumaan.",
+    "parts": "osaa",
+    "minutes": "minuuttia",
+    "spotsN": "sokeat kohdat",
+    "start": "Aloita testi",
+    "go": "Aloita",
+    "partOf": "Osa {n}/{t}",
+    "next": "Seuraava",
+    "confirm": "Vahvista",
+    "rules": [
+      "Aikarajaa ei ole, mutta toimi ensimmäisen vaistosi mukaan.",
+      "Osa tehtävistä ei ole aivan sitä, miltä ne näyttävät. Kaikki selitetään lopussa.",
+      "Ei laskinta eikä hakukoneita.",
+      "Kaikki pysähtyy, jos poistut sovelluksesta."
+    ],
+    "disclaimer": "Perustuu Tverskyn ja Kahnemanin, Wasonin, Arkesin ja Blumerin sekä Fischhoffin ja kollegojen klassiseen tutkimukseen arvioinnista ja päätöksenteosta. Näitä vinoumia on jokaisella jossain määrin, ja yksi lyhyt testi voi ainoastaan antaa vihjeen taipumuksistasi. Kyseessä ei ole kliininen tai standardoitu arviointi.",
+    "sec": {
+      "est": {
+        "name": "Nopeat arviot",
+        "title": "Pyöräytä ja arvaa",
+        "instr": "Pyöräytä satunnaislukugeneraattoria, vastaa nopeaan kysymykseen ja anna sitten paras arviosi."
+      },
+      "dec": {
+        "name": "Arjen valinnat",
+        "title": "Mitä tekisit?",
+        "instr": "Neljä lyhyttä tilannetta. Valitse se, mitä tekisit oikeasti, äläkä sitä, mikä kuulostaa oikealta."
+      },
+      "rule": {
+        "name": "Lukupulma",
+        "title": "Selvitä sääntö",
+        "instr": "Minulla on sääntö kolmen luvun lukujonoille, ja 2 · 4 · 6 noudattaa sitä. Testaa omia lukujonojasi selvittääksesi säännön, ja nimeä se sitten."
+      },
+      "odds": {
+        "name": "Todennäköisyydet",
+        "title": "Luota arvioosi",
+        "instr": "Kolme tilannetta, joissa on lukuja. Matematiikkaa ei tarvita: anna paras intuitiivinen vastauksesi."
+      },
+      "sure": {
+        "name": "Kuinka varma olet?",
+        "title": "Vastaa ja arvioi sitten varmuutesi",
+        "instr": "Kahdeksan kaksivaihtoehtoista kysymystä. Kerro jokaisen jälkeen, kuinka varma olet: 50 % tarkoittaa puhdasta arvausta, 100 % täyttä varmuutta."
+      }
+    },
+    "rng": "Satunnaislukugeneraattori",
+    "spinB": "Pyöräytä",
+    "got": "Numerosi: {a}",
+    "spinQ": "Pyöräytä saadaksesi satunnaisluvun.",
+    "seed": "Sopii sääntöön:",
+    "ruleH": "Aseta kolme lukua nuolilla ja paina Testaa. Sinulla on käytössä enintään 10 testiä.",
+    "testB": "Testaa",
+    "knowB": "Tiedän säännön",
+    "fits": "sopii",
+    "nofit": "ei",
+    "testsLeft": "Testejä jäljellä: {n}",
+    "ruleQ": "Mikä on sääntö?",
+    "house10": "jokainen talo = 10 kotia",
+    "sureQ": "Kuinka varma olet?",
+    "clarity": "Selkeys",
+    "yourType": "Ajattelutyyppisi",
+    "mapH": "Sokean pisteen karttasi",
+    "mapNote": "Tummemmat alueet ovat kohtia, joissa ajattelusi sumeni. Ansoja, joihin jäit: {n}/6.",
+    "caught": "Jäit ansaan",
+    "clear": "Näit ansan läpi",
+    "antiK": "Antidotti:",
+    "tipH": "Yksi tapasi",
+    "again": "Tee testi uudelleen",
+    "pick": {
+      "sure": "turvallinen",
+      "risk": "riskialtis"
+    },
+    "y": {
+      "anchor": "Generaattori näytti luvun {a} juuri ennen kuin arvioit {n}. Arviosi oli {e}; oikea vastaus on {t}.",
+      "sunk": "Valitsit suojata jo käyttämääsi rahaa {n}/3 valinnasta.",
+      "confirm": "Teit {n} testiä, ja {x} niistä olisi voinut osoittaa yksinkertaisen kaavan vääräksi. Sääntösi: \"{r}\"",
+      "confirmOk": "Oikein!",
+      "confirmNo": "Oikea sääntö oli yksinkertaisesti mikä tahansa kolme lukua, jotka nousevat.",
+      "frame": "\"Pelastetaan\"-tarinassa valitsit {g}-suunnitelman; \"Menetetään\"-tarinassa valitsit {l}-suunnitelman. Suunnitelmat olivat molemmissa samat.",
+      "base": "Taksi: arvioit {a}%, oikea vastaus on 41%. Testi: arvioit {b}%, oikea vastaus on noin 9%.",
+      "over": "Keskimääräinen varmuutesi oli {c}%, ja oikeita vastauksia tuli {a}%."
+    },
+    "backAria": "Takaisin testeihin",
+    "navLabel": "Testit",
+    "backTests": "Takaisin testeihin"
+  },
+  "anchors": [
+    {
+      "short": "pianon näppäinten määrä",
+      "q": "Onko tavallisessa pianossa enemmän vai vähemmän kuin {a} näppäintä?",
+      "less": "Vähemmän",
+      "more": "Enemmän",
+      "ask": "Montako näppäintä arvelet siinä olevan?",
+      "u": "näppäintä",
+      "t": 88,
+      "lo": 24,
+      "hi": 220
+    },
+    {
+      "short": "Afrikan maiden määrä",
+      "q": "Onko Afrikassa enemmän vai vähemmän kuin {a} maata?",
+      "less": "Vähemmän",
+      "more": "Enemmän",
+      "ask": "Montako maata arvelet olevan?",
+      "u": "",
+      "t": 54,
+      "lo": 12,
+      "hi": 140
+    },
+    {
+      "short": "puhelimen patentin vuosi",
+      "q": "Patentoitiinko puhelin ensimmäisen kerran ennen vai jälkeen vuoden {a}?",
+      "less": "Ennen",
+      "more": "Jälkeen",
+      "ask": "Mikä vuosi on mielestäsi?",
+      "u": "",
+      "t": 1876,
+      "lo": 1690,
+      "hi": 1960
+    }
+  ],
+  "sunk": {
+    "ski": {
+      "story": "Ostit lipun hiihtoviikonloppuun Pine Ridgeen hintaan $100. Myöhemmin ostit lipun Snow Valleyyn hintaan $50, josta odotat enemmän iloa. Sitten huomaat, että molemmat reissut osuvat samalle viikonlopulle, eikä kumpaakaan lippua voi myydä tai palauttaa.",
+      "q": "Mille reissulle lähdet?",
+      "t": [
+        [
+          "Pine Ridge",
+          "$100",
+          "Ostit ensin"
+        ],
+        [
+          "Snow Valley",
+          "$50",
+          "Hauskempi sinulle"
+        ]
+      ]
+    },
+    "movie": {
+      "story": "Maksoit elokuvasta $15. Puolen tunnin kohdalla tylsistyt, eikä elokuva huvita yhtään. Palautusoikeutta ei ole.",
+      "q": "Mitä teet?",
+      "opts": [
+        "Jään loppuun asti: maksoin siitä",
+        "Lähden tekemään jotain, mistä nautin"
+      ]
+    },
+    "app": {
+      "story": "Yrityksesi on käyttänyt $9 miljoonaa $10 miljoonan budjetista uuteen sovellukseen. Kilpailija on juuri julkaissut paremman ja halvemman sovelluksen, joka tekee saman asian.",
+      "q": "Käytätkö viimeiset $1 miljoonaa oman sovelluksesi viimeistelyyn?",
+      "opts": [
+        "Kyllä, viimeistellään: ollaan jo 90 % valmiita",
+        "Ei, lopetetaan ja käytetään rahat johonkin muuhun"
+      ]
+    }
+  },
+  "frame": {
+    "gain": {
+      "story": "Metsäpalo etenee kohti kaupunkia, jossa on 600 taloa. Palomiehet voivat noudattaa jompaa kumpaa kahdesta suunnitelmasta. Kumman valitset?",
+      "opts": [
+        "Suunnitelma A: 200 taloa pelastuu.",
+        "Suunnitelma B: 1/3 mahdollisuus, että kaikki 600 taloa pelastuu, ja 2/3 mahdollisuus, ettei yksikään pelastu."
+      ]
+    },
+    "loss": {
+      "story": "Tulva on iskemässä kohta kaupunkiin, jossa on 600 taloa. Insinöörit voivat noudattaa jompaa kumpaa kahdesta suunnitelmasta. Kumman valitset?",
+      "opts": [
+        "Suunnitelma C: 400 taloa menetetään.",
+        "Suunnitelma D: 1/3 mahdollisuus, ettei yhtään taloa menetetä, ja 2/3 mahdollisuus, että kaikki 600 menetetään."
+      ]
+    }
+  },
+  "ruleOpts": [
+    "Mikä tahansa kolme lukua, jotka nousevat",
+    "Parilliset luvut, jotka nousevat kahden välein",
+    "Luvut, jotka nousevat kahden välein",
+    "Luvut, jotka nousevat tasavälein"
+  ],
+  "base": {
+    "taxi": {
+      "story": "Eräänä yönä taksi törmää autoon ja ajaa pakosalle. Tässä kaupungissa:",
+      "facts": [
+        "85 % takseista on vihreitä",
+        "15 % takseista on sinisiä",
+        "Silminnäkijä sanoo, että se oli sininen. Testeissä tämä silminnäkijä nimeää värin oikein 80 %:ssa tapauksista"
+      ],
+      "q": "Mikä on todennäköisyys, että taksi todella oli sininen?",
+      "t": 41,
+      "typ": 80
+    },
+    "test": {
+      "story": "Harvinaisen sairauden seulontaan käytetään testiä:",
+      "facts": [
+        "Yhdellä sadasta ihmisestä on sairaus",
+        "Testi tunnistaa 90 % sairastavista",
+        "Mutta 9 % terveistä saa myös positiivisen tuloksen"
+      ],
+      "q": "Joku saa positiivisen tuloksen. Mikä on todennäköisyys, että hänellä oikeasti on sairaus?",
+      "t": 9,
+      "typ": 90
+    }
+  },
+  "calib": [
+    {
+      "q": "Kumpi kaupunki on pohjoisempana?",
+      "o": [
+        "Lontoo",
+        "Calgary"
+      ],
+      "a": 0
+    },
+    {
+      "q": "Kummassa maassa on enemmän asukkaita?",
+      "o": [
+        "Kanada",
+        "Puola"
+      ],
+      "a": 0
+    },
+    {
+      "q": "Kummalla planeetalla on enemmän tunnettuja kuituja?",
+      "o": [
+        "Jupiter",
+        "Saturnus"
+      ],
+      "a": 1
+    },
+    {
+      "q": "Kumpi rakennettiin ensin?",
+      "o": [
+        "Stonehenge",
+        "Gizan suuri pyramidi"
+      ],
+      "a": 0
+    },
+    {
+      "q": "Kumpi on pinta-alaltaan suurempi?",
+      "o": [
+        "Grönlanti",
+        "Australia"
+      ],
+      "a": 1
+    },
+    {
+      "q": "Kumpi eläin nukkuu yleensä enemmän päivässä?",
+      "o": [
+        "Kotikissa",
+        "Koala"
+      ],
+      "a": 1
+    },
+    {
+      "q": "Kummalla planeetalla on kuumempi pinta?",
+      "o": [
+        "Merkurius",
+        "Venus"
+      ],
+      "a": 1
+    },
+    {
+      "q": "Kleopatra eli ajallisesti lähempänä…",
+      "o": [
+        "ensimmäistä laskeutumista Kuuhun",
+        "Suuren pyramidin rakentamista"
+      ],
+      "a": 0
+    }
+  ],
+  "types": {
+    "anchor": [
+      "Kaiku",
+      "Ensimmäinen kuulemasi numero jää mieleesi.",
+      "Arviosi ajautuvat kohti lukuja, joita näit juuri ennen, myös satunnaisia. Se tekee hinnoista, palkkatarjouksista ja ”oli $199” -tarroista vaikuttavampia kuin niiden kuuluisi olla.",
+      "Ennen arviota tai neuvottelua kirjoita ensin oma numerosi ylös ja katso vasta sitten toisen lukua."
+    ],
+    "sunk": [
+      "Uskollinen",
+      "Sinun on vaikea luopua siitä, minkä olet aloittanut.",
+      "Jo käyttämäsi raha, aika ja vaiva vetävät sinua jatkamaan, vaikka lopettaminen olisi sinulle parempi. Uskollisuus on vahvuus, mutta ei huonoja sijoituksia kohtaan.",
+      "Kysy itseltäsi: jos en olisi vielä käyttänyt mitään, aloittaisinko tämän tänään?"
+    ],
+    "confirm": [
+      "Puolustaja",
+      "Suojelet ensimmäistä ideaasi.",
+      "Kun selitys alkaa tuntua oikealta, etsit siihen sopivia todisteita ja testaat harvoin, mikä voisi kumota sen. Tunnet olosi nopeasti oikeassa, mikä joskus tarkoittaa, että lopetat etsimisen liian aikaisin.",
+      "Etsi jokaiselle idealle yksi testi, joka voisi osoittaa sen vääräksi, ja tee se ensin."
+    ],
+    "frame": [
+      "Peili",
+      "Sanamuoto muokkaa valintaasi.",
+      "Reagoit siihen, miten valinta esitetään, yhtä paljon kuin siihen, mitä se on. ”Pelastettu” ja ”menetetty” vetivät sinua eri suuntiin, vaikka tosiasiat olivat samat.",
+      "Muotoile jokainen tärkeä valinta molemmilla tavoilla. Jos vastauksesi kääntyy, hidasta tahtia."
+    ],
+    "base": [
+      "Kohdevalo",
+      "Silmiinpistävä vihje peittää alleen kokonaiskuvan.",
+      "Yksityiskohtainen tieto, kuten silminnäkijä tai testitulos, kiinnittää huomiosi ja syrjäyttää sen, kuinka yleinen tai harvinainen jokin on kokonaisuudessaan.",
+      "Aloita kysymyksestä ”kuinka yleinen tämä on yleensä?” ja ota vihje huomioon vasta sen jälkeen."
+    ],
+    "over": [
+      "Kapteeni",
+      "Varma kurssista, jopa sumussa.",
+      "Itsevarmuutesi kulkee tarkkuuttasi edellä. Päättäväisyys auttaa toimimaan, mutta se voi peittää hetket, jolloin sinun kannattaisi tarkistaa asiat vielä kerran.",
+      "Anna itsevarmuudellesi numero ja pidä kirjaa siitä, kuinka usein olet oikeassa."
+    ],
+    "clear": [
+      "Selkeä mieli",
+      "Vaikea huijata.",
+      "Yksikään kuudesta ansasta ei napannut sinua tällä kertaa. Ohitit satunnaiset luvut, arvioit tulevaisuutta menneisyyden sijaan ja pidit itsevarmuutesi rehellisenä.",
+      "Pysy nöyränä: vinoumat kasvavat stressissä, aikapaineessa ja silloin, kun panokset tuntuvat henkilökohtaisilta."
+    ]
+  },
+  "bias": {
+    "anchor": [
+      "Ankkurointi",
+      "Juuri näkemäsi luku, myös satunnainen, vetää arviotasi puoleensa.",
+      "Tverskyn ja Kahnemanin vuoden 1974 tutkimuksessa henkilöt, jotka näkivät onnenpyörän pysähtyvän lukuun 10, arvioivat, että 25 % YK:n jäsenmaista oli afrikkalaisia. Ne, jotka näkivät luvun 65, arvioivat 45 %.",
+      "Tee oma arviosi ennen kuin katsot kenenkään muun lukua."
+    ],
+    "sunk": [
+      "Upotettu kustannus",
+      "Jo käyttämäsi raha tai aika tekee lopettamisesta vaikeampaa, vaikka lopettaminen olisi parempi valinta.",
+      "Arkesin ja Blumerin vuoden 1985 tutkimuksessa 61 opiskelijasta 33 valitsi $100 hiihtoreissun, josta he odottivat nauttivansa vähemmän, pelkästään siksi, että se maksoi enemmän.",
+      "Arvioi vain tulevaisuutta: käyttämäsi raha on menetetty joka tapauksessa."
+    ],
+    "confirm": [
+      "Vahvistusharha",
+      "Testaamme ideoita etsimällä niitä tukevia todisteita, emme todisteita, jotka voisivat kumota ne.",
+      "Peter Wasonin vuoden 1960 tutkimuksessa, jossa käytettiin tätä samaa 2-4-6-pulmaa, noin 80 % ihmisistä nimesi väärän säännön ensimmäisellä yrityksellä.",
+      "Yritä osoittaa itsesi vääräksi: testaa tapaus, jonka ideasi mukaan pitäisi epäonnistua."
+    ],
+    "frame": [
+      "Framing-efekti",
+      "Samat faktat tuntuvat erilaisilta, kun ne esitetään voittoina tai tappioina.",
+      "Tverskyn ja Kahnemanin vuoden 1981 tutkimuksessa 72 % valitsi turvallisen suunnitelman, kun se esitettiin pelastettuina ihmishenkinä, mutta 78 % valitsi riskialttiin suunnitelman, kun sama lopputulos esitettiin kuolemina.",
+      "Muotoile vaihtoehdot toisin päin ja tarkista, että valintasi pitää yhä paikkansa."
+    ],
+    "base": [
+      "Perusprosentin laiminlyönti",
+      "Yksittäinen vihje saa meidät unohtamaan, kuinka yleinen tai harvinainen jokin alun perinkään on.",
+      "Taksitehtävässä useimmat vastaavat noin 80 %, mutta oikea vastaus on 41 %, koska siniset taksit ovat harvinaisia. Seulontatesteissä vain noin 9 % positiivisen tuloksen saaneista on oikeasti sairaita.",
+      "Aloita perusprosentista ja tee sitten korjauksia. Kuvittele 100 oikeaa ihmistä tai autoa."
+    ],
+    "over": [
+      "Ylioptimismi",
+      "Olemme varmempia kuin tarkkuutemme oikeuttaisi.",
+      "Fischhoffin, Slovicin ja Lichtensteinin klassisissa kalibrointitutkimuksissa (1977) vastaukset, joista ihmiset olivat ”100 % varmoja”, olivat väärin noin 20 %:ssa tapauksista.",
+      "Anna varmuudellesi numero ja tarkista myöhemmin, kuinka usein olit oikeassa."
+    ]
+  }
+}

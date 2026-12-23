@@ -1,0 +1,353 @@
+{
+  "minutes": "10",
+  "ui": {
+    "tag": "Domāšanas kļūdas · 10 minūtes",
+    "title": "Atrodi savus <em>aklos punktus</em>",
+    "desc": "Ātri aprēķini, ikdienas lēmumi, skaitļu mīkla, varbūtības un pašpaļāvības pārbaude. Tavs smadzenes pastāvīgi izmanto saīsnes: šis tests parādīs, kuras no tām tevi pieviļ.",
+    "parts": "daļas",
+    "minutes": "minūtes",
+    "spotsN": "aklie punkti",
+    "start": "Sākt testu",
+    "go": "Sākt",
+    "partOf": "{n}. daļa no {t}",
+    "next": "Tālāk",
+    "confirm": "Apstiprināt",
+    "rules": [
+      "Laika limits nav, bet paļaujies uz savu pirmo iespaidu.",
+      "Daži uzdevumi nav tieši tādi, kā šķiet. Viss tiks izskaidrots beigās.",
+      "Bez kalkulatora un bez meklēšanas internetā.",
+      "Viss apstājas, ja pamet lietotni."
+    ],
+    "disclaimer": "Balstīts klasiskajos Tversky un Kahneman, Wason, Arkes un Blumer, kā arī Fischhoff un kolēģu pētījumos par spriedumu un lēmumu pieņemšanu. Šīs kļūdas vienā vai otrā pakāpē piemīt ikvienam, un viens īss tests var tikai iezīmēt tavu tieksmi. Tas nav klīniska vai standartizēta novērtēšana.",
+    "sec": {
+      "est": {
+        "name": "Ātrie aprēķini",
+        "title": "Griez, tad minē",
+        "instr": "Iegriez gadījuma skaitļu ģeneratoru, atbildi uz jautājumu un tad dod savu labāko aplēsi."
+      },
+      "dec": {
+        "name": "Ikdienas lēmumi",
+        "title": "Ko tu darītu?",
+        "instr": "Četras īsas situācijas. Izvēlies to, ko tu tiešām darītu, nevis to, kas skan labi."
+      },
+      "rule": {
+        "name": "Skaitļu mīkla",
+        "title": "Atšifrē likumu",
+        "instr": "Man ir likums skaitļu trijām, un 2 · 4 · 6 tam atbilst. Pārbaudi savas skaitļu kombinācijas, lai atklātu likumu, un tad to nosauc."
+      },
+      "odds": {
+        "name": "Varbūtības un izredzes",
+        "title": "Paļaujies uz savu spriedumu",
+        "instr": "Trīs situācijas ar skaitļiem. Matemātika nav vajadzīga: dod savu labāko intuitīvo atbildi."
+      },
+      "sure": {
+        "name": "Cik pārliecināts tu esi?",
+        "title": "Atbildi, tad novērtē savu pārliecību",
+        "instr": "Astoņi jautājumi ar divām izvēlēm. Pēc katra pasaki, cik pārliecināts esi: 50% nozīmē tīru minējumu, 100% nozīmē pilnīgu pārliecību."
+      }
+    },
+    "rng": "Gadījuma skaitļu ģenerators",
+    "spinB": "Griezt",
+    "got": "Tavs skaitlis: {a}",
+    "spinQ": "Iegriez, lai iegūtu gadījuma skaitli.",
+    "seed": "Atbilst likumam:",
+    "ruleH": "Iestati trīs skaitļus ar bultām un nospied Testēt. Tev ir līdz 10 testiem.",
+    "testB": "Testēt",
+    "knowB": "Es zinu likumu",
+    "fits": "atbilst",
+    "nofit": "nē",
+    "testsLeft": "Atlikušie testi: {n}",
+    "ruleQ": "Kāds ir likums?",
+    "house10": "katra māja = 10 mājokļi",
+    "sureQ": "Cik pārliecināts tu esi?",
+    "clarity": "Skaidrība",
+    "yourType": "Tavs domāšanas tips",
+    "mapH": "Tavu aklo zonu karte",
+    "mapNote": "Tumšākās zonas ir tur, kur tava domāšana aizmiglojās. Lamatas, kurās iekriti: {n} no 6.",
+    "caught": "Iekriti",
+    "clear": "Pamanīji",
+    "antiK": "Pretinde:",
+    "tipH": "Tavs vienīgais ieradums",
+    "again": "Veic testu vēlreiz",
+    "pick": {
+      "sure": "droši",
+      "risk": "riskanti"
+    },
+    "y": {
+      "anchor": "Ģenerators parādīja {a} tieši pirms tu minēji {n}. Tu teici {e}; pareizā atbilde ir {t}.",
+      "sunk": "Tu izvēlējies pasargāt jau iztērēto naudu {n} no 3 lēmumiem.",
+      "confirm": "Tu veici {n} pārbaudes, un {x} no tām varēja atspēkot vienkāršu likumsakarību. Tavs noteikums: \"{r}\".",
+      "confirmOk": "Pareizi!",
+      "confirmNo": "Īstais noteikums bija vienkārši jebkuri trīs skaitļi, kas aug.",
+      "frame": "Stāstā par \"glābšanu\" tu izvēlējies {g} plānu; stāstā par \"zaudējumu\" tu izvēlējies {l} plānu. Abos gadījumos plāni bija vienādi.",
+      "base": "Taksometrs: tu teici {a}%, atbilde ir 41%. Tests: tu teici {b}%, atbilde ir apmēram 9%.",
+      "over": "Tava vidējā pārliecība bija {c}%, un tu pareizi minēji {a}% gadījumu."
+    },
+    "backAria": "Atpakaļ pie testiem",
+    "navLabel": "Testi",
+    "backTests": "Atpakaļ pie testiem"
+  },
+  "anchors": [
+    {
+      "short": "klavieru taustiņu skaits",
+      "q": "Vai standarta klavierēm ir vairāk vai mazāk par {a} taustiņiem?",
+      "less": "Mazāk",
+      "more": "Vairāk",
+      "ask": "Cik taustiņu, tavuprāt, tām ir?",
+      "u": "taustiņi",
+      "t": 88,
+      "lo": 24,
+      "hi": 220
+    },
+    {
+      "short": "Āfrikas valstu skaits",
+      "q": "Vai Āfrikā ir vairāk vai mazāk par {a} valstīm?",
+      "less": "Mazāk",
+      "more": "Vairāk",
+      "ask": "Cik valstu, tavuprāt, ir?",
+      "u": "",
+      "t": 54,
+      "lo": 12,
+      "hi": 140
+    },
+    {
+      "short": "telefona patenta gads",
+      "q": "Vai telefons pirmo reizi tika patentēts pirms vai pēc {a}?",
+      "less": "Pirms",
+      "more": "Pēc",
+      "ask": "Kurā gadā, tavuprāt?",
+      "u": "",
+      "t": 1876,
+      "lo": 1690,
+      "hi": 1960
+    }
+  ],
+  "sunk": {
+    "ski": {
+      "story": "Tu nopirci $100 biļeti uz slēpošanas nedēļas nogali Pine Ridge. Vēlāk nopirci $50 biļeti uz Snow Valley, kuru, kā tu sagaidi, izbaudīsi vairāk. Tad pamanīji, ka abi braucieni ir vienā nedēļas nogalē, un nevienu no biļetēm nevar ne pārdot, ne atdot atpakaļ.",
+      "q": "Uz kuru braucienu tu dosies?",
+      "t": [
+        [
+          "Pine Ridge",
+          "$100",
+          "Pirkta pirmā"
+        ],
+        [
+          "Snow Valley",
+          "$50",
+          "Tev vairāk prieka"
+        ]
+      ]
+    },
+    "movie": {
+      "story": "Tu samaksāji $15 par filmu. Pēc trīsdesmit minūtēm tev ir garlaicīgi, un tu to vispār nebaudi. Atgriezt naudu nevar.",
+      "q": "Kā tu rīkojies?",
+      "opts": [
+        "Palieku līdz galam: es par to samaksāju",
+        "Aizeju un daru to, kas man patīk"
+      ]
+    },
+    "app": {
+      "story": "Tavs uzņēmums jaunai lietotnei no 10 miljonu dolāru budžeta jau iztērējis 9 miljonus. Konkurents tikko izlaidis labāku un lētāku lietotni, kas dara to pašu.",
+      "q": "Vai iztērēsi pēdējo 1 miljonu dolāru, lai pabeigtu savējo?",
+      "opts": [
+        "Jā, pabeidzu: esam jau 90% ceļā",
+        "Nē, pārtraucu un izmantoju naudu citur"
+      ]
+    }
+  },
+  "frame": {
+    "gain": {
+      "story": "Uz pilsētu ar 600 mājām virzās meža ugunsgrēks. Ugunsdzēsēji var rīkoties pēc viena no diviem plāniem. Kuru izvēlies?",
+      "opts": [
+        "A plāns: tiks glābtas 200 mājas.",
+        "B plāns: 1/3 iespēja, ka tiks glābtas visas 600 mājas, un 2/3 iespēja, ka netiks glābtas nevienas."
+      ]
+    },
+    "loss": {
+      "story": "Drīz pilsētu ar 600 mājām skars upes plūdi. Inženieri var rīkoties pēc viena no diviem plāniem. Kuru izvēlies?",
+      "opts": [
+        "C plāns: tiks zaudētas 400 mājas.",
+        "D plāns: 1/3 iespēja, ka netiks zaudēta neviena māja, un 2/3 iespēja, ka tiks zaudētas visas 600."
+      ]
+    }
+  },
+  "ruleOpts": [
+    "Jebkuri trīs skaitļi, kas aug",
+    "Pāra skaitļi, kas pieaug par 2",
+    "Skaitļi, kas pieaug par 2",
+    "Skaitļi, kas pieaug vienādos soļos"
+  ],
+  "base": {
+    "taxi": {
+      "story": "Vienā naktī takšs ietriecas automašīnā un aizbrauc projām. Šajā pilsētā:",
+      "facts": [
+        "85% takšu ir zaļi",
+        "15% takšu ir zili",
+        "Aculiecinieks saka, ka tas bijis zils. Testos šis aculiecinieks krāsu nosauc pareizi 80% gadījumu"
+      ],
+      "q": "Kāda ir iespēja, ka takšis tiešām bija zils?",
+      "t": 41,
+      "typ": 80
+    },
+    "test": {
+      "story": "Retas slimības atklāšanai izmanto skrīninga testu:",
+      "facts": [
+        "1 no 100 cilvēkiem ir šī slimība",
+        "Tests atklāj 90% cilvēku, kuriem ir šī slimība",
+        "Bet arī 9% veselo cilvēku iegūst pozitīvu rezultātu"
+      ],
+      "q": "Kādam izrādās pozitīvs rezultāts. Kāda ir iespēja, ka slimība viņam tiešām ir?",
+      "t": 9,
+      "typ": 90
+    }
+  },
+  "calib": [
+    {
+      "q": "Kura pilsēta atrodas tālāk ziemeļos?",
+      "o": [
+        "Londona",
+        "Kalgari"
+      ],
+      "a": 0
+    },
+    {
+      "q": "Kurā valstī ir vairāk iedzīvotāju?",
+      "o": [
+        "Kanāda",
+        "Polija"
+      ],
+      "a": 0
+    },
+    {
+      "q": "Kurai planētai ir vairāk zināmu pavadoņu?",
+      "o": [
+        "Jupiters",
+        "Saturns"
+      ],
+      "a": 1
+    },
+    {
+      "q": "Kas tika uzbūvēts pirmais?",
+      "o": [
+        "Stounhendža",
+        "Lielā Gīzas piramīda"
+      ],
+      "a": 0
+    },
+    {
+      "q": "Kura ir lielāka pēc platības?",
+      "o": [
+        "Grenlande",
+        "Austrālija"
+      ],
+      "a": 1
+    },
+    {
+      "q": "Kurš dzīvnieks dienā parasti guļ vairāk?",
+      "o": [
+        "Mājas kaķis",
+        "Koala"
+      ],
+      "a": 1
+    },
+    {
+      "q": "Kurai planētai ir karstāka virsma?",
+      "o": [
+        "Merkurs",
+        "Venera"
+      ],
+      "a": 1
+    },
+    {
+      "q": "Kleopatra dzīvoja laikā tuvāk…",
+      "o": [
+        "pirmajai nolaišanās reizei uz Mēnesi",
+        "Lielās piramīdas celtniecībai"
+      ],
+      "a": 0
+    }
+  ],
+  "types": {
+    "anchor": [
+      "Atbalss",
+      "Pirmais skaitlis, ko sadzirdi, tev paliek prātā.",
+      "Tavas aplēses pavirzās uz skaitļiem, ko redzēji tikko pirms tam, pat ja tie ir nejauši. Tā dēļ cenas, algu piedāvājumi un \"bijis $199\" etiķetes iedarbojas spēcīgāk, nekā vajadzētu.",
+      "Pirms jebkuras aplēses vai sarunām vispirms pieraksti savu skaitli un tikai tad apskati viņu piedāvāto."
+    ],
+    "sunk": [
+      "Uzticīgais",
+      "Tev ir grūti atteikties no iesāktā.",
+      "Jau iztērētā nauda, laiks un pūles mudina tevi turpināt, lai gan apstāšanās tev nāktu par labu. Uzticība ir spēks, bet ne pret sliktiem ieguldījumiem.",
+      "Pajautā sev: ja nekas vēl nebūtu iztērēts, vai es to sāktu jau šodien?"
+    ],
+    "confirm": [
+      "Aizstāvis",
+      "Tu aizsargā savu pirmo ideju.",
+      "Tiklīdz kāds skaidrojums tev šķiet pareizs, tu meklē pierādījumus, kas to apstiprina, un reti pārbaudi, kas to varētu atspēkot. Pareizības sajūta nāk ātri, un tāpēc dažreiz pārāk agri beidz meklēt.",
+      "Katrai idejai atrodi vienu pārbaudi, kas to varētu atspēkot, un tieši to veic vispirms."
+    ],
+    "frame": [
+      "Spogulis",
+      "Formulējums veido tavu izvēli.",
+      "Tu reaģē uz izvēles aprakstu tikpat spēcīgi kā uz pašu izvēli. \"Izglābtie\" un \"zaudētie\" tevi vilka dažādos virzienos, lai gan fakti bija vienādi.",
+      "Katru svarīgu izvēli pārformulē abos veidos. Ja atbilde mainās, paņem pauzi."
+    ],
+    "base": [
+      "Prožektors",
+      "Spilgta norāde aizēno kopainu.",
+      "Konkrēta detaļa, piemēram, liecinieks vai testa rezultāts, piesaista tavu uzmanību un atstumj to, cik izplatīts vai rets kaut kas ir kopumā.",
+      "Sāc ar jautājumu \"cik izplatīts tas ir kopumā?\" un tikai tad koriģē atbilstoši norādei."
+    ],
+    "over": [
+      "Kapteinis",
+      "Pārliecināts par kursu, pat miglā.",
+      "Tava pārliecība steidzas priekšā tavai precizitātei. Lēmība palīdz rīkoties, bet tā var paslēpt mirkļus, kad vajadzētu vēlreiz pārbaudīt.",
+      "Piešķir savai pārliecībai skaitli un seko līdzi, cik bieži esi taisnībā."
+    ],
+    "clear": [
+      "Skaidrais prāts",
+      "Grūti apmānīt.",
+      "Šoreiz neviens no sešiem lamatiem tevi nepiekrāpa. Tu ignorēji nejaušus skaitļus, vērtēji nākotni, nevis pagātni, un pārliecību turēji godīgu.",
+      "Saglabā pazemību: aizspriedumi aug stresā, laika spiedienā un tad, kad likmes šķiet personīgas."
+    ]
+  },
+  "bias": {
+    "anchor": [
+      "Enkura efekts",
+      "Skaitlis, ko tikko redzēji, pat ja tas ir nejaušs, pavirza tavu aplēsi pret sevi.",
+      "Tverska un Kānemana 1974. gada pētījumā cilvēki, kuri redzēja, kā laimes rats apstājas pie 10, aplēsa, ka 25% ANO dalībnieku ir Āfrikas valstis. Tie, kuri redzēja 65, aplēsa 45%.",
+      "Izveido savu aplēsi, pirms apskati kāda cita skaitli."
+    ],
+    "sunk": [
+      "Iegremdētās izmaksas",
+      "Jau iztērētā nauda vai laiks padara atteikšanos grūtāku, pat ja atteikšanās būtu labākā izvēle.",
+      "Arkesa un Blūmera 1985. gada pētījumā 33 no 61 studenta izvēlējās $100 vērtu slēpošanas ceļojumu, no kura sagaidīja mazāk prieka, tikai tāpēc, ka tas maksāja vairāk.",
+      "Vērtē tikai nākotni: iztērētais ir zudis jebkurā gadījumā."
+    ],
+    "confirm": [
+      "Apstiprinājuma aizspriedums",
+      "Mēs pārbaudām idejas, meklējot pierādījumus, kas tām atbilst, nevis tos, kas tās varētu atspēkot.",
+      "Pītera Vasona 1960. gada pētījumā ar tieši šo pašu 2-4-6 uzdevumu aptuveni 80% cilvēku pirmajā mēģinājumā nosauca nepareizo likumu.",
+      "Mēģini sevi apgāzt: pārbaudi to gadījumu, kas pēc tavas idejas vajadzētu neizdoties."
+    ],
+    "frame": [
+      "Formulējuma efekts",
+      "Vieni un tie paši fakti šķiet atšķirīgi, ja tos apraksta kā ieguvumus vai kā zaudējumus.",
+      "Tversky un Kahneman 1981. gada pētījumā 72% izvēlējās drošo plānu, kad tas bija aprakstīts kā izglābtas dzīvības, bet 78% izvēlējās riskanto plānu, kad tas pats rezultāts tika aprakstīts kā nāves gadījumi.",
+      "Formulē iespējas otrādi un pārbaudi, vai tava izvēle joprojām noturās."
+    ],
+    "base": [
+      "Bāzes likmes ignorēšana",
+      "Konkrēta norāde liek mums aizmirst, cik izplatīts vai rets kaut kas ir jau pašā sākumā.",
+      "Taksometu uzdevumā lielākā daļa cilvēku atbild ap 80%, bet pareizā atbilde ir 41%, jo zilie taksometi ir reti. Skrīninga testa gadījumā tikai ap 9% no cilvēkiem ar pozitīvu rezultātu patiesībā ir slimi.",
+      "Sāc ar bāzes likmi, tad pielāgo. Iedomājies 100 īstus cilvēkus vai auto."
+    ],
+    "over": [
+      "Pārmērīga pašpaļāvība",
+      "Mēs jūtamies drošāki, nekā to atļauj mūsu precizitāte.",
+      "Klasiskajos Fischhoff, Slovic un Lichtenstein (1977) kalibrēšanas pētījumos atbildes, par kurām cilvēki bija \"100% pārliecināti\", ap 20% gadījumu bija nepareizas.",
+      "Norādi savai pārliecībai skaitli un vēlāk pārbaudi, cik bieži minēji pareizi."
+    ]
+  }
+}

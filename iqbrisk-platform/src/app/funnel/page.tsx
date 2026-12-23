@@ -9,6 +9,7 @@ import {
   funnelComparisonReport,
   funnelReport,
   getAvailableCountries,
+  q2SplitConversionReport,
   macroFunnelReport,
   paymentMethodReport,
   payFailuresReport,
@@ -25,6 +26,7 @@ import {
   type FunnelRange,
   type FlowComparisonRow,
   type FunnelRow,
+  type Q2SplitConversionRow,
   type PaymentMethodGroup,
   type PayOutcomeReport,
   type RevenueReport,
@@ -107,7 +109,11 @@ function StepRows({ rows, showDrop = true }: { rows: FunnelRow[]; showDrop?: boo
         <td className="px-4 py-2.5 text-right tabular-nums font-medium text-muted">{continuedLabel(row.continued)}</td>
         {showDrop && (
           <td className="px-4 py-2.5 text-right tabular-nums">
-            {row.dropFromPrev !== null && row.dropFromPrev !== undefined ? (
+            {row.q3Conversion !== undefined ? (
+              <span className="font-medium text-ink" title="Конверсия в Вопрос 3">
+                в Q3 {continuedLabel(row.q3Conversion)}
+              </span>
+            ) : row.dropFromPrev !== null && row.dropFromPrev !== undefined ? (
               <span className={row.dropFromPrev >= 15 ? "font-bold text-rose-600" : row.dropFromPrev > 0 ? "text-muted" : "text-emerald-600"}>
                 {row.dropFromPrev > 0 ? `-${row.dropFromPrev}%` : "0%"}
               </span>
@@ -848,7 +854,22 @@ function RevenueSection({ report, ctx, rangeLabel, children }: { report: Revenue
   );
 }
 
-function buildNavUrl(params: { range?: string; flow?: string; from?: string; to?: string; section?: "funnel" | "revenue" | "members"; country?: string }) {
+function hourQuery(fromHour?: number, toHour?: number) {
+  if (fromHour == null || toHour == null) return null;
+  if (fromHour === 0 && toHour === 24) return null;
+  return { fromHour, toHour };
+}
+
+function buildNavUrl(params: {
+  range?: string;
+  flow?: string;
+  from?: string;
+  to?: string;
+  fromHour?: number;
+  toHour?: number;
+  section?: "funnel" | "revenue" | "members";
+  country?: string;
+}) {
   const p = new URLSearchParams();
   if (params.range && params.range !== "all") p.set("range", params.range);
   if (params.flow && params.flow !== "all") p.set("flow", params.flow);
@@ -856,8 +877,61 @@ function buildNavUrl(params: { range?: string; flow?: string; from?: string; to?
   if (params.section && params.section !== "funnel") p.set("section", params.section);
   if (params.from) p.set("from", params.from);
   if (params.to) p.set("to", params.to);
+  const hours = hourQuery(params.fromHour, params.toHour);
+  if (hours) {
+    p.set("fromHour", String(hours.fromHour));
+    p.set("toHour", String(hours.toHour));
+  }
   const q = p.toString();
   return q ? `/funnel?${q}` : "/funnel";
+}
+
+function Q2SplitComparison({ rows }: { rows: Q2SplitConversionRow[] }) {
+  const withTraffic = rows.filter((row) => row.reachedQ2 > 0 && row.conversion !== null);
+  const best = withTraffic.length === 2
+    ? withTraffic.reduce((winner, row) => ((row.conversion ?? 0) > (winner.conversion ?? 0) ? row : winner))
+    : null;
+  const tied = withTraffic.length === 2 && withTraffic[0]!.conversion === withTraffic[1]!.conversion;
+  return (
+    <div className="card overflow-hidden">
+      <div className="border-b border-line bg-surface-2/40 px-5 py-3">
+        <h3 className="text-sm font-extrabold text-ink">Вопрос 2 → Вопрос 3: original vs new</h3>
+        <p className="mt-1 text-xs text-muted">
+          Из сессий, которые дошли до своего экрана Вопроса 2, сколько дошли до Вопроса 3. Считаются оба варианта, даже если открыта вкладка original или new.
+        </p>
+      </div>
+      <div className="overflow-x-auto">
+        <table className="w-full text-left text-sm">
+          <thead className="border-b border-line bg-surface-2/20 text-xs font-semibold uppercase tracking-wider text-muted">
+            <tr>
+              <th className="px-4 py-3">Вариант</th>
+              <th className="px-4 py-3 text-right">Дошли до Q2</th>
+              <th className="px-4 py-3 text-right">Дошли до Q3</th>
+              <th className="px-4 py-3 text-right">Q2 → Q3</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row) => {
+              const highlight = Boolean(best && !tied && row.flowId === best.flowId);
+              return (
+                <tr key={row.flowId} className={`border-t border-line ${highlight ? "bg-emerald-500/10" : ""}`}>
+                  <td className="px-4 py-2.5 font-medium text-ink">
+                    {row.label}
+                    {highlight && <span className="ml-2 text-[10px] font-bold uppercase tracking-wide text-emerald-700">выше</span>}
+                  </td>
+                  <td className="px-4 py-2.5 text-right tabular-nums font-semibold text-ink">{row.reachedQ2.toLocaleString()}</td>
+                  <td className="px-4 py-2.5 text-right tabular-nums font-semibold text-ink">{row.reachedQ3.toLocaleString()}</td>
+                  <td className={`px-4 py-2.5 text-right tabular-nums font-bold ${highlight ? "text-emerald-700" : "text-ink"}`}>
+                    {continuedLabel(row.conversion)}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
 }
 
 function GeoDiagnosticsSection({
@@ -868,6 +942,8 @@ function GeoDiagnosticsSection({
   range,
   from,
   to,
+  fromHour,
+  toHour,
 }: {
   diagnostics: CountryDiagnostics;
   activeCountry: string;
@@ -876,9 +952,11 @@ function GeoDiagnosticsSection({
   range?: string | null;
   from?: string;
   to?: string;
+  fromHour?: number;
+  toHour?: number;
 }) {
   const link = (country: string) =>
-    buildNavUrl({ range: range ?? undefined, flow: activeFlow, from, to, section, country });
+    buildNavUrl({ range: range ?? undefined, flow: activeFlow, from, to, fromHour, toHour, section, country });
 
   if (diagnostics.allCountries.length === 0) {
     return (
@@ -935,6 +1013,8 @@ function AnalyticsHeader({
   range,
   from,
   to,
+  fromHour,
+  toHour,
   fromKey,
   toKey,
   displayLabel,
@@ -951,6 +1031,8 @@ function AnalyticsHeader({
   range: FunnelRange | null;
   from?: string;
   to?: string;
+  fromHour?: number;
+  toHour?: number;
   fromKey: string;
   toKey: string;
   displayLabel: string;
@@ -959,7 +1041,7 @@ function AnalyticsHeader({
   yesterdayKey: string;
 }) {
   const link = (flow: string, next: "funnel" | "revenue" | "members", country = activeCountry) =>
-    buildNavUrl({ range: range ?? undefined, flow, from, to, section: next, country });
+    buildNavUrl({ range: range ?? undefined, flow, from, to, fromHour, toHour, section: next, country });
   const membersView = section === "members";
   const pill = (active: boolean) =>
     `rounded-lg px-3 py-1.5 text-xs font-bold transition ${active ? "bg-brand text-white font-extrabold shadow-sm" : "bg-surface-2 text-muted hover:text-ink"}`;
@@ -1039,6 +1121,8 @@ function AnalyticsHeader({
               range={range}
               from={from}
               to={to}
+              fromHour={fromHour}
+              toHour={toHour}
               availableCountries={availableCountries}
             />
           )}
@@ -1145,6 +1229,8 @@ function AnalyticsHeader({
           isCustom={isCustom}
           todayKey={todayKey}
           yesterdayKey={yesterdayKey}
+          fromHour={fromHour ?? 0}
+          toHour={toHour ?? 24}
         />
       </div>
     </div>
@@ -1154,7 +1240,7 @@ function AnalyticsHeader({
 export default async function FunnelPage({
   searchParams,
 }: {
-  searchParams: Promise<{ range?: string; error?: string; from?: string; to?: string; flow?: string; section?: string; country?: string }>;
+  searchParams: Promise<{ range?: string; error?: string; from?: string; to?: string; fromHour?: string; toHour?: string; flow?: string; section?: string; country?: string }>;
 }) {
   const sp = await searchParams;
   if (!(await hasFunnelAccess())) {
@@ -1192,8 +1278,12 @@ export default async function FunnelPage({
     : "all";
   const selectedCountry = activeCountry === "all" ? null : activeCountry;
 
-  const dateBounds = resolveDateBounds({ range: sp.range, from: sp.from, to: sp.to });
-  const { since, until, range, fromKey, toKey, todayKey, yesterdayKey, displayLabel, isCustom } = dateBounds;
+  const dateBounds = resolveDateBounds({ range: sp.range, from: sp.from, to: sp.to, fromHour: sp.fromHour, toHour: sp.toHour });
+  const { since, until, range, fromKey, toKey, todayKey, yesterdayKey, displayLabel, isCustom, fromHour, toHour } = dateBounds;
+  const navFrom = isCustom ? fromKey : undefined;
+  const navTo = isCustom ? toKey : undefined;
+  const navFromHour = isCustom ? fromHour : undefined;
+  const navToHour = isCustom ? toHour : undefined;
   const section = sp.section === "revenue" ? "revenue" : sp.section === "members" ? "members" : "funnel";
   const selectedFlowId = activeFlow === "all" ? null : activeFlow;
   const last7 = resolveDateBounds({ range: "7" });
@@ -1215,8 +1305,10 @@ export default async function FunnelPage({
       flows={flows}
       availableFlows={availableFlows}
       range={range}
-      from={sp.from}
-      to={sp.to}
+      from={navFrom}
+      to={navTo}
+      fromHour={navFromHour}
+      toHour={navToHour}
       fromKey={fromKey}
       toKey={toKey}
       displayLabel={displayLabel}
@@ -1285,8 +1377,10 @@ export default async function FunnelPage({
           activeFlow={activeFlow}
           section="revenue"
           range={range}
-          from={sp.from}
-          to={sp.to}
+          from={navFrom}
+          to={navTo}
+          fromHour={navFromHour}
+          toHour={navToHour}
         />
       );
     };
@@ -1426,6 +1520,16 @@ export default async function FunnelPage({
         selectedFlowId,
         selectedCountry,
       );
+      const showQ2Split = activeFlow === TEST_ANALYTICS_FLOW || activeFlow === "default" || activeFlow === TEST_SPLIT_VARIANT;
+      const q2Split = showQ2Split
+        ? cachedReport(
+            "q2SplitConversionReport",
+            () => q2SplitConversionReport(since, until, selectedCountry),
+            since,
+            until,
+            selectedCountry,
+          )
+        : null;
       // Split steps into quiz questions and post-quiz lead/checkout steps
       const quizEndIndex = rows.findIndex((r) => AFTER_QUIZ_STEPS.includes(r.id));
       const questionRows = quizEndIndex === -1 ? rows : rows.slice(0, quizEndIndex);
@@ -1444,6 +1548,8 @@ export default async function FunnelPage({
             </p>
           </div>
         </div>
+
+        {q2Split && <Q2SplitComparison rows={q2Split} />}
 
         {/* Quiz Questions & Screens (Collapsible Accordion to avoid 50-row visual clutter) */}
         {questionRows.length > 0 && (

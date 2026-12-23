@@ -188,6 +188,22 @@
     "planningStrategy": {
       "name": "Test de planification et de stratégie",
       "description": "Tours, billes colorées, tournées de livraison et cruches d'eau. Découvre si tu planifies d'abord ou si tu apprends en faisant."
+    },
+    "mastermind": {
+      "name": "Test Mastermind",
+      "description": "Creuse un tunnel, dévie la lumière avec des miroirs, repère les contradictions, garde ton calme sous provocation et trouve un trésor caché."
+    },
+    "blindSpots": {
+      "name": "Test des angles morts",
+      "description": "Estimations rapides, décisions du quotidien, une énigme de chiffres, des probabilités et un test de confiance. Découvre quels raccourcis mentaux te piègent."
+    },
+    "leadershipStyle": {
+      "name": "Test de style de leadership",
+      "description": "Planifie ta semaine, délègue sous pression, gère les moments difficiles, fais un discours à ton équipe et définis tes priorités."
+    },
+    "negotiationStyle": {
+      "name": "Test de style de négociation",
+      "description": "Marchande un vélo, répartis une prime, partage un bureau avec une autre équipe, réponds à des messages tendus et définis tes priorités."
     }
   },
   "legal": {
@@ -413,7 +429,7 @@
       },
       "tests_all": {
         "name": "Test collector",
-        "description": "Try all 10 tests."
+        "description": "Try all 14 tests."
       },
       "day_triple": {
         "name": "Triple play",

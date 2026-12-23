@@ -1,0 +1,470 @@
+{
+  "minutes": "12",
+  "seller": {
+    "name": "Chris",
+    "look": [
+      "#E8B48A",
+      "#6B3E26",
+      "#3E63DD",
+      0
+    ]
+  },
+  "partners": [
+    {
+      "name": "Alex",
+      "look": [
+        "#B98563",
+        "#17142B",
+        "#17C3A2",
+        2
+      ],
+      "need": 30
+    },
+    {
+      "name": "Sam",
+      "look": [
+        "#F3D2B8",
+        "#E8C26A",
+        "#F2A13D",
+        0
+      ],
+      "need": 20
+    }
+  ],
+  "offerers": [
+    {
+      "name": "Ruby",
+      "look": [
+        "#F7C9A0",
+        "#C2652F",
+        "#F0506E",
+        1
+      ]
+    },
+    {
+      "name": "Marco",
+      "look": [
+        "#8A5A3A",
+        "#17142B",
+        "#3E63DD",
+        0
+      ]
+    },
+    {
+      "name": "Hana",
+      "look": [
+        "#F3D2B8",
+        "#2B1D1A",
+        "#17C3A2",
+        1
+      ]
+    }
+  ],
+  "jordan": {
+    "name": "Jordan",
+    "look": [
+      "#B98563",
+      "#2B1D1A",
+      "#6D3DF2",
+      2
+    ]
+  },
+  "ui": {
+    "tag": "Negotiation style · 12 minutes",
+    "title": "How do you <em>negotiate</em>?",
+    "desc": "Haggle over a bike, split a bonus, divide an office with another team, answer tense messages and set your priorities. Based on the Thomas-Kilmann model of five conflict styles.",
+    "parts": "parts",
+    "minutes": "minutes",
+    "typesN": "styles",
+    "start": "Start the test",
+    "go": "Start",
+    "partOf": "Part {n} of {t}",
+    "next": "Next",
+    "done": "Done",
+    "rules": [
+      "You will deal with more than ten different people.",
+      "Act as you really would, not as you think you should.",
+      "There are no right answers: every style has its place.",
+      "No real money is involved, but play as if it were yours."
+    ],
+    "disclaimer": "Based on the Thomas-Kilmann model of conflict styles (Kenneth Thomas and Ralph Kilmann, 1974), which describes behaviour on two dimensions: assertiveness and cooperativeness. The games draw on classic negotiation experiments. This is a self-assessment, not a standardised test.",
+    "sec": {
+      "haggle": {
+        "name": "The bike deal",
+        "title": "Buy a used bike",
+        "instr": "A seller asks $900 for a road bike. Make offers with the slider, talk to the seller or walk away. The seller has a secret lowest price."
+      },
+      "split": {
+        "name": "The bonus split",
+        "title": "Share $100",
+        "instr": "First you split a $100 bonus with two people by moving coins. If they refuse, nobody gets anything. Then three people make offers to you."
+      },
+      "trade": {
+        "name": "The office move",
+        "title": "Divide the new floor",
+        "instr": "Your team and Jordan's team are moving to a shared floor. Decide who gets what. The teams value things differently, and Jordan has to agree."
+      },
+      "chat": {
+        "name": "Tense messages",
+        "title": "Conflicts in your chat",
+        "instr": "Six messages from people who want something different from you. Choose how you reply."
+      },
+      "rank": {
+        "name": "What you protect",
+        "title": "In a dispute, what matters most?",
+        "instr": "Drag five priorities into your order: from what you protect first to what you give up first."
+      }
+    },
+    "hagQ": "Buy the bike",
+    "seller": "Seller",
+    "asking": "Asking",
+    "yourOffer": "Your offer",
+    "moveS": "Move the slider",
+    "offerB": "Offer {p}",
+    "splitB": "Meet in the middle",
+    "askB": "Ask what they need",
+    "acceptB": "Accept {p}",
+    "walkB": "Walk away",
+    "bundle": "Pick up today, pay cash",
+    "round": "Round {n} of {t}",
+    "sold": "SOLD",
+    "hm": {
+      "open": "It's $900. Barely ridden, new tyres.",
+      "counter": [
+        "I can go down to {p}.",
+        "Hmm. {p}, and that's generous.",
+        "Let's say {p}.",
+        "Best I can do is {p}."
+      ],
+      "low": "Come on, that's far too low.",
+      "left": "Sorry, I'm not wasting more time. I'll sell it to someone else.",
+      "deal": "Deal! {p} it is.",
+      "why": "To be honest, I'm moving abroad on Friday. I just need it gone fast.",
+      "bundle": "Today, with cash? That really helps me. Make me an offer.",
+      "mid": "Meet at {p}? Fair enough. Deal!",
+      "midNo": "The middle is still too low for me. {p}.",
+      "final": "My last offer: {p}. Take it or leave it.",
+      "callback": "Wait! OK... {p}, final price.",
+      "bye": "No deal. You walked away."
+    },
+    "splitQ": "Split the $100 bonus",
+    "splitH": "Tap coins to give them away. If {n} refuses, nobody gets anything.",
+    "youL": "You",
+    "offerC": "Offer {p} to {n}",
+    "pOk": "{n} accepts! You keep {k}, {n} gets {g}.",
+    "pNo": "{n} refuses. Nobody gets anything.",
+    "pRoles": [
+      "your teammate for the next year",
+      "from another company, a one-off deal"
+    ],
+    "respQ": "Someone splits $100 with you",
+    "respH": "Accept, and you both get your share. Refuse, and you both get nothing.",
+    "respT": "{n} keeps {k} and offers you {g}.",
+    "acceptS": "Accept {g}",
+    "rejectS": "Refuse",
+    "rOk": "You get {g}, {n} gets {k}.",
+    "rNo": "You refused. You both get $0.",
+    "nm": {
+      "Chris": "Chris",
+      "Alex": "Alex",
+      "Sam": "Sam",
+      "Ruby": "Ruby",
+      "Marco": "Marco",
+      "Hana": "Hana",
+      "Jordan": "Jordan"
+    },
+    "tradeQ": "Divide the new floor",
+    "tradeH": "Each slider is a divider: units left of it go to Jordan, units right of it go to your team.",
+    "forYou": "value for you",
+    "youT": "Your team",
+    "themT": "Jordan's team",
+    "propose": "Propose this deal",
+    "postpone": "Postpone the talk",
+    "items": {
+      "budget": "Furniture budget",
+      "room": "Meeting room hours",
+      "desks": "Window desks",
+      "parking": "Parking spots"
+    },
+    "tYes": "\"Deal. That works for my team.\"",
+    "tNo": [
+      "\"That's not enough for my team.\"",
+      "\"My team won't accept this.\"",
+      "\"Still no. We need more.\""
+    ],
+    "tEsc": "\"We're stuck. Let's ask the boss to decide.\"",
+    "tPost": "You postponed the talk. The boss will decide for both teams.",
+    "chatQ": "How do you reply?",
+    "sent": "Sent",
+    "rankQ": "Put your priorities in order",
+    "rankH": "Drag the cards up or down.",
+    "most": "Protect first",
+    "least": "Give up first",
+    "yourStyle": "Your main negotiation style",
+    "mapH": "Your conflict map",
+    "mapT": "Thomas and Kilmann place every style on two axes: how hard you push for your own interests and how much you care about the other side's.",
+    "axX": "Care for their interests",
+    "axY": "Push for your interests",
+    "flexHi": "You actively use {n} of the 5 styles. Skilled negotiators switch styles to fit the situation, and you already do.",
+    "flexLo": "You rely mainly on {n} of the 5 styles. Skilled negotiators switch styles to fit the situation.",
+    "mixH": "Your style mix",
+    "dealsH": "Your deals in numbers",
+    "bikeL": "Bike price",
+    "bikeT": "The seller's lowest price was {r}. You left {d} on the table.",
+    "bikeBest": "You reached the seller's lowest price. Nothing left on the table.",
+    "bikeNo": "No deal. The seller would have gone down to {r}.",
+    "bikeNoP": "no deal",
+    "bikeAsk": "Asking what the seller needed would have unlocked $50 more.",
+    "bonusL": "Your offers: Alex / Sam",
+    "bonusF": "In ultimatum game studies, people in industrial countries offer about 44% on average, and offers under 20% are often refused.",
+    "respL": "Earned from offers to you",
+    "officeL": "Value found for both teams",
+    "officeT": "The best deal gives each team the things it values most. Many negotiators miss it because they assume the pie is fixed.",
+    "officeNo": "no deal",
+    "worksK": "Works best:",
+    "failsK": "Backfires:",
+    "tipH": "Your next step",
+    "growT": "Practise your {s} side.",
+    "q1": "“",
+    "q2": "”",
+    "again": "Take the test again",
+    "backAria": "Back to tests",
+    "navLabel": "Tests",
+    "backTests": "Back to tests"
+  },
+  "chat": [
+    {
+      "who": "Nina",
+      "role": "Project manager",
+      "say": "The client wants the launch a week earlier. I told them your part will be ready. Okay?",
+      "o": [
+        [
+          "com",
+          "No. My part needs the full time. Tell the client the date stays."
+        ],
+        [
+          "col",
+          "Let's call the client and see what they really need by then. Maybe a first version is enough."
+        ],
+        [
+          "cmp",
+          "I can do three days earlier, not a week. Let's meet halfway."
+        ],
+        [
+          "acc",
+          "Okay, I'll make it work somehow. I'll stay late."
+        ],
+        [
+          "avo",
+          "Let me think about it. I'll get back to you later."
+        ]
+      ]
+    },
+    {
+      "who": "Mark",
+      "role": "Your landlord",
+      "say": "I'm raising your rent by 15% from next month.",
+      "o": [
+        [
+          "com",
+          "That's well above the market. I'll pay the current rent, or I'll start looking elsewhere."
+        ],
+        [
+          "col",
+          "What's behind the increase? Maybe a longer lease would work better for both of us."
+        ],
+        [
+          "cmp",
+          "How about 7% now, and we review it next year?"
+        ],
+        [
+          "acc",
+          "Fine, I understand. Costs are going up for everyone."
+        ],
+        [
+          "avo",
+          "Busy week. Can we talk about it some other time?"
+        ]
+      ]
+    },
+    {
+      "who": "Ben",
+      "role": "Colleague",
+      "say": "I'll present our project to the director tomorrow. I can handle it on my own.",
+      "o": [
+        [
+          "com",
+          "No. Half of it is my work, so I'll present my part myself."
+        ],
+        [
+          "col",
+          "Let's present together: you open, I show the results. Then the director sees what we built as a team."
+        ],
+        [
+          "cmp",
+          "You present, but my name goes on the slides next to yours."
+        ],
+        [
+          "acc",
+          "Sure, go ahead. You're better at presenting anyway."
+        ],
+        [
+          "avo",
+          "I'd rather not get into this now. We'll see tomorrow."
+        ]
+      ]
+    },
+    {
+      "who": "Leah",
+      "role": "Friend",
+      "say": "Could you lend me $500 again? I'll pay you back next month, I promise.",
+      "o": [
+        [
+          "com",
+          "Not until you return the $300 from last time."
+        ],
+        [
+          "col",
+          "Tell me what it's for. Maybe I can help another way, and we agree on a clear plan to pay it back."
+        ],
+        [
+          "cmp",
+          "I can lend you $250, not $500."
+        ],
+        [
+          "acc",
+          "Of course. I'll send it today."
+        ],
+        [
+          "avo",
+          "Can't talk right now, I'll get back to you."
+        ]
+      ]
+    },
+    {
+      "who": "Oscar",
+      "role": "Neighbour",
+      "say": "Your car is blocking my driveway AGAIN. Move it now.",
+      "o": [
+        [
+          "com",
+          "I'm parked legally. And please don't shout at me."
+        ],
+        [
+          "col",
+          "Sorry! Let's look at where we both park and agree on spots that work for both of us."
+        ],
+        [
+          "cmp",
+          "I'll move it now. Next time, please just call me instead of shouting."
+        ],
+        [
+          "acc",
+          "I'm so sorry! Moving it right away."
+        ],
+        [
+          "avo",
+          "I'll move it later when I'm free."
+        ]
+      ]
+    },
+    {
+      "who": "Ivy",
+      "role": "Partner",
+      "say": "I booked a beach trip for our holiday! I know you wanted the mountains, but the price was amazing.",
+      "o": [
+        [
+          "com",
+          "You should have asked me first. Please cancel it, we agreed on the mountains."
+        ],
+        [
+          "col",
+          "Let's look at it together. Maybe there's a coast with mountains nearby, or we split the week."
+        ],
+        [
+          "cmp",
+          "Fine: the beach this time, the mountains next time."
+        ],
+        [
+          "acc",
+          "Sounds great, the beach it is!"
+        ],
+        [
+          "avo",
+          "Let's not argue about it now."
+        ]
+      ]
+    }
+  ],
+  "rank": {
+    "com": "Getting the result I came for",
+    "col": "Finding a solution that fully works for both of us",
+    "cmp": "Reaching a fair deal quickly",
+    "acc": "Keeping a good relationship",
+    "avo": "Avoiding stress and tension"
+  },
+  "types": {
+    "com": [
+      "The Competitor",
+      "I play to win",
+      "You stand firm, push for your goals and don't mind some tension. You rarely leave value on the table, but the other side may leave the table unhappy.",
+      "Competing"
+    ],
+    "col": [
+      "The Collaborator",
+      "Let's find what works for both of us",
+      "You dig into what both sides really need and look for deals where everyone gets more. You turn a conflict into a shared problem to solve.",
+      "Collaborating"
+    ],
+    "cmp": [
+      "The Dealmaker",
+      "Let's meet in the middle",
+      "You value quick, fair deals. You split differences, trade concessions and keep things moving, even if nobody gets everything.",
+      "Compromising"
+    ],
+    "acc": [
+      "The Peacekeeper",
+      "Your needs first",
+      "You care about the relationship and are ready to give way to keep the peace. People like dealing with you, but sometimes you pay for it.",
+      "Accommodating"
+    ],
+    "avo": [
+      "The Cool Head",
+      "Not now",
+      "You stay out of fights that aren't worth it and wait for a better moment. You avoid needless drama, but important issues can stay unsolved.",
+      "Avoiding"
+    ]
+  },
+  "styles": {
+    "com": [
+      "Assertive and not very cooperative: you firmly pursue your own interests.",
+      "in an emergency, in one-off deals, or when you must defend something important.",
+      "in long relationships, where today's win can cost tomorrow's trust.",
+      "Before your next negotiation, ask one question about what the other side needs."
+    ],
+    "col": [
+      "Assertive and cooperative: you look for a solution that fully satisfies both sides.",
+      "when both sides matter and there is time to explore options.",
+      "with small issues or under time pressure, where it turns into endless talk.",
+      "Save deep problem-solving for issues that matter, and settle small ones quickly."
+    ],
+    "cmp": [
+      "The middle ground: each side gives something to reach a quick, acceptable deal.",
+      "when time is short or both sides have equal power.",
+      "when splitting the difference hides a better deal for both.",
+      "Before you offer to meet in the middle, check whether a trade could give both sides more."
+    ],
+    "acc": [
+      "Cooperative but not assertive: you put the other side's needs before your own.",
+      "when the issue matters more to them, or when you want to build goodwill.",
+      "when it becomes a habit and people start to expect you to give in.",
+      "Next time, name one thing you need before you agree."
+    ],
+    "avo": [
+      "Neither assertive nor cooperative: you postpone or sidestep the conflict.",
+      "with trivial issues, or when emotions are too high to talk calmly.",
+      "with important issues, which tend to grow when left alone.",
+      "Pick one issue you have been putting off and set a time to talk about it."
+    ]
+  }
+}

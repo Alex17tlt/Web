@@ -1,0 +1,569 @@
+{
+  "minutes": "12",
+  "maps": [
+    {
+      "g": [
+        "K....",
+        "TTW..",
+        "W...H",
+        "...T.",
+        "..WT."
+      ],
+      "c": [
+        [
+          "dir",
+          "H",
+          "W"
+        ],
+        [
+          "adj",
+          "T"
+        ],
+        [
+          "nadj",
+          "W"
+        ],
+        [
+          "row",
+          "W"
+        ]
+      ],
+      "a": [
+        2,
+        3
+      ]
+    },
+    {
+      "g": [
+        ".T...",
+        "WT...",
+        "KT.T.",
+        "..W..",
+        "...WH"
+      ],
+      "c": [
+        [
+          "dir",
+          "H",
+          "N"
+        ],
+        [
+          "row",
+          "W"
+        ],
+        [
+          "nadj",
+          "T"
+        ],
+        [
+          "col",
+          "W"
+        ]
+      ],
+      "a": [
+        3,
+        0
+      ]
+    },
+    {
+      "g": [
+        "...T.",
+        "T..KW",
+        "....W",
+        "..WHT",
+        "..T.."
+      ],
+      "c": [
+        [
+          "nadj",
+          "K"
+        ],
+        [
+          "col",
+          "W"
+        ],
+        [
+          "nadj",
+          "W"
+        ],
+        [
+          "dir",
+          "K",
+          "W"
+        ]
+      ],
+      "a": [
+        0,
+        2
+      ]
+    },
+    {
+      "g": [
+        "W..TW",
+        "...T.",
+        ".W.H.",
+        "....T",
+        ".T.K."
+      ],
+      "c": [
+        [
+          "nadj",
+          "W"
+        ],
+        [
+          "dir",
+          "K",
+          "N"
+        ],
+        [
+          "dir",
+          "H",
+          "W"
+        ],
+        [
+          "col",
+          "W"
+        ]
+      ],
+      "a": [
+        3,
+        0
+      ]
+    },
+    {
+      "g": [
+        "HW...",
+        "T....",
+        ".TT..",
+        "W.T..",
+        ".W..K"
+      ],
+      "c": [
+        [
+          "dist",
+          "K",
+          4
+        ],
+        [
+          "dir",
+          "K",
+          "W"
+        ],
+        [
+          "nadj",
+          "T"
+        ],
+        [
+          "dir",
+          "H",
+          "E"
+        ]
+      ],
+      "a": [
+        1,
+        3
+      ]
+    },
+    {
+      "g": [
+        "T....",
+        "W.TT.",
+        "H..W.",
+        "...TW",
+        "....K"
+      ],
+      "c": [
+        [
+          "dir",
+          "K",
+          "W"
+        ],
+        [
+          "nadj",
+          "H"
+        ],
+        [
+          "col",
+          "W"
+        ],
+        [
+          "nadj",
+          "T"
+        ]
+      ],
+      "a": [
+        4,
+        0
+      ]
+    }
+  ],
+  "tunnels": [
+    {
+      "at": 0.35,
+      "near": 20,
+      "risk": 40,
+      "far": 60
+    },
+    {
+      "at": 0.45,
+      "near": 40,
+      "risk": 30,
+      "far": 70
+    },
+    {
+      "at": 0.3,
+      "near": 30,
+      "risk": 50,
+      "far": 60
+    }
+  ],
+  "lasers": [
+    {
+      "row": 1,
+      "targets": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "walls": [
+        [
+          1,
+          4
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "max": 2,
+      "min": 3
+    },
+    {
+      "row": 2,
+      "targets": [
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "walls": [
+        [
+          2,
+          4
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "min": 4
+    },
+    {
+      "row": 0,
+      "targets": [
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "walls": [
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "min": 5
+    }
+  ],
+  "ui": {
+    "tag": "Esprit stratégique · 12 minutes",
+    "title": "Penses-tu comme un <em>stratège</em> ?",
+    "desc": "Creuse un tunnel, dévie la lumière avec des miroirs, démasque les contradictions, garde ton calme sous provocation et déniche un trésor caché. Cinq compétences, un profil.",
+    "parts": "parties",
+    "minutes": "minutes",
+    "typesN": "types",
+    "start": "Commencer le test",
+    "go": "Commencer",
+    "partOf": "Partie {n} sur {t}",
+    "next": "Suivant",
+    "rules": [
+      "Chaque tâche est concrète : aucune réponse de personnalité n'est bonne ou mauvaise.",
+      "Certaines tâches testent la patience, d'autres la vitesse et la précision.",
+      "Lis la courte consigne avant chaque tâche.",
+      "Tout se met en pause si tu quittes l'application."
+    ],
+    "disclaimer": "Ce test mesure cinq compétences pratiques à travers de courtes tâches : la patience face aux récompenses, l'anticipation, la détection d'incohérences, le contrôle de soi sous provocation et la logique déductive. Il s'agit d'une auto-évaluation ludique, pas d'un test clinique ou standardisé.",
+    "sec": {
+      "pat": {
+        "name": "Patience",
+        "title": "Le tunnel",
+        "instr": "Maintiens le bouton pour creuser vers la sortie. À mi-chemin, un raccourci risqué s'offre à toi : le prendre ou continuer à creuser. Trois tunnels."
+      },
+      "str": {
+        "name": "Stratégie",
+        "title": "Le robot laser",
+        "instr": "Aide le robot à réveiller chaque cristal endormi avec son laser. Place des miroirs pour dévier le faisceau. Le faisceau avance au fil de tes coups, mais moins tu en utilises, plus ton score est élevé. Trois énigmes."
+      },
+      "ppl": {
+        "name": "Lire les gens",
+        "title": "Quelque chose cloche",
+        "instr": "Cinq personnes se présentent. Dans chaque histoire, touche la phrase qui contredit une autre."
+      },
+      "cmp": {
+        "name": "Sang-froid",
+        "title": "Reste calme",
+        "instr": "Pendant 40 secondes, touche les visages calmes et jamais les énervés, quoi que l'écran te dise."
+      },
+      "lgc": {
+        "name": "Logique",
+        "title": "Le trésor caché",
+        "instr": "Utilise les indices pour trouver l'unique case où le trésor est enterré. Élimine des cases, puis creuse une seule fois."
+      }
+    },
+    "patQ": "Creuse vers la sortie",
+    "patH": "Maintiens le bouton pour creuser, relâche pour mettre en pause.",
+    "tunnelN": "Tunnel {n} sur {t}",
+    "points": "Points",
+    "riskW": "risque",
+    "safeW": "sûr",
+    "hold": "Maintiens pour creuser",
+    "climb": "Remonte ici",
+    "keep": "Continue de creuser",
+    "caught": "Repéré au raccourci ! Aucun point cette fois.",
+    "gotP": "+{p} points",
+    "strQ": "Réveille chaque cristal",
+    "strH": "Réfléchis bien : chaque appui compte comme un coup.",
+    "strTip": "Touche une case : place un miroir, tourne-le, retire-le",
+    "moves": "Coups : {n}",
+    "mirrorsW": "Miroirs :",
+    "skipB": "Passer l'énigme",
+    "mirrors": "Miroirs : {n} sur 3",
+    "shots": "Tirs restants : {n}",
+    "fire": "Tirer le rayon",
+    "lzOk": "Brillant ! Résolu en {n} coups.",
+    "lzNo": "Plus de tirs. On continue.",
+    "pplQ": "Trouve ce qui cloche",
+    "pplH": "Touche une phrase qui en contredit une autre.",
+    "pplOk": "Bien vu !",
+    "pplNo": "Pas tout à fait. Les phrases surlignées se contredisent.",
+    "cmpQ": "Touche uniquement les visages calmes",
+    "cmpH": "Ignore les visages en colère et tout ce que l'écran te dit.",
+    "startB": "Commencer",
+    "tapIt": "Touche",
+    "dontTap": "Ne touche jamais",
+    "taunts": [
+      "Trop lent !",
+      "C'est tout ce que tu as ?",
+      "Tout le monde est plus rapide que toi.",
+      "Allez, dépêche-toi !",
+      "Tu en as raté un !",
+      "Sérieux ?"
+    ],
+    "cmpRes": "Terminé ! Visages en colère touchés : {c}. Visages calmes manqués : {m}.",
+    "lgcQ": "Trouve le trésor",
+    "lgcH": "« À côté » et « pas » comptent uniquement en haut, en bas, à gauche et à droite.",
+    "markB": "Éliminer",
+    "digB": "Creuse ici",
+    "lgcOk": "Trésor trouvé !",
+    "lgcNo": "Pas ici. Le coffre était dans la case indiquée.",
+    "noun": {
+      "T": "l'arbre",
+      "W": "l'eau",
+      "H": "la maison",
+      "K": "la pierre"
+    },
+    "noun2": {
+      "T": "l'arbre",
+      "W": "l'eau",
+      "H": "la maison",
+      "K": "la pierre"
+    },
+    "cl": {
+      "adj": "Il est à côté de {a}.",
+      "nadj": "Il n'est pas à côté de {a}.",
+      "row": "Il est dans la même ligne que {a}.",
+      "col": "Il est dans la même colonne que {a}.",
+      "dist": "Il est à exactement {k} pas de {a}.",
+      "dir": "Il est {d} {a}."
+    },
+    "dirs": {
+      "N": "dans une ligne au-dessus de",
+      "S": "dans une ligne en dessous de",
+      "E": "dans une colonne à droite de",
+      "W": "dans une colonne à gauche de"
+    },
+    "index": "Indice mental",
+    "yourType": "Ton type",
+    "trainK": "Entraîne-le :",
+    "tipH": "Ta prochaine étape",
+    "again": "Refaire le test",
+    "y": {
+      "pat": "Tu as continué à creuser dans {n} des 3 tunnels et marqué {p} points.",
+      "strOk": "Puzzle {k} : résolu en {n} coups.",
+      "strNo": "Puzzle {k} : non résolu.",
+      "ppl": "Tu as repéré {n} des 5 contradictions.",
+      "cmp": "Tu as tapé sur {c} des {p} visages en colère et raté {m} visages calmes.",
+      "lgc": "Tu as trouvé {n} des 2 trésors."
+    },
+    "backAria": "Retour aux tests",
+    "navLabel": "Tests",
+    "backTests": "Retour aux tests"
+  },
+  "people": [
+    {
+      "name": "Daniel",
+      "s": [
+        "Je suis végétarien depuis dix ans.",
+        "Le week-end dernier, j'ai essayé un nouveau restaurant.",
+        "Leur steak était le meilleur que j'aie jamais mangé.",
+        "J'y retournerai certainement."
+      ],
+      "pair": [
+        0,
+        2
+      ]
+    },
+    {
+      "name": "Sophie",
+      "s": [
+        "Les fêtes chez nous sont toujours calmes.",
+        "D'habitude, j'apporte le dessert.",
+        "Je suis enfant unique, donc il n'y a que mes parents et moi.",
+        "Chaque année, je me dispute avec mon frère pour la dernière part de tarte."
+      ],
+      "pair": [
+        2,
+        3
+      ]
+    },
+    {
+      "name": "Marcus",
+      "s": [
+        "J'ai grandi dans une ferme avec plein d'animaux.",
+        "Je suis sévèrement allergique aux chats.",
+        "Maintenant, j'habite en ville avec mon chien.",
+        "Mes deux chats dorment sur mon oreiller chaque nuit."
+      ],
+      "pair": [
+        1,
+        3
+      ]
+    },
+    {
+      "name": "Olivia",
+      "s": [
+        "J'adore voyager en train.",
+        "Je n'ai jamais pris l'avion de ma vie.",
+        "Le Japon est mon pays préféré.",
+        "Pendant mon vol pour Tokyo, j'ai regardé trois films."
+      ],
+      "pair": [
+        1,
+        3
+      ]
+    },
+    {
+      "name": "Ethan",
+      "s": [
+        "Je déteste me lever tôt.",
+        "Je travaille de nuit dans un hôpital.",
+        "En général, je suis endormi avant 22 h.",
+        "Les week-ends sont faits pour les longues promenades."
+      ],
+      "pair": [
+        1,
+        2
+      ]
+    }
+  ],
+  "types": {
+    "pat": [
+      "Le Joueur de long terme",
+      "Tu attends le bon moment.",
+      "Tu sais résister aux gains rapides et risqués et continuer à viser la plus belle récompense. Le temps est de ton côté, parce que tu le mets à profit.",
+      "Choisis un objectif qui prendra un an et planifie la première petite étape cette semaine."
+    ],
+    "str": [
+      "Le Joueur d'échecs",
+      "Tu vois plusieurs coups à l'avance.",
+      "Tu réfléchis en chaînes de cause à effet et tu prépares le terrain pour qu'un coup fasse le travail de trois.",
+      "Avant ta prochaine décision, esquisse trois coups possibles et la façon dont chacun pourrait se jouer."
+    ],
+    "ppl": [
+      "Le Lecteur",
+      "Tu repères ce qui ne colle pas.",
+      "Les incohérences dans les récits te sautent aux yeux. On a du mal à te berner, et tu sens quand poser une question de plus.",
+      "Entraîne-toi à rebondir avec des questions ouvertes plutôt que d'accuser : la vérité finit souvent par éclater d'elle-même."
+    ],
+    "cmp": [
+      "Le Visage de Pierre",
+      "Rien ne t'atteint.",
+      "La pression et la provocation ne te poussent pas à la faute. Tu restes précis tandis que les autres réagissent.",
+      "Sers-toi de ton calme pour mener : dans les moments tendus, ralentis le rythme pour tout le monde autour de toi."
+    ],
+    "lgc": [
+      "Le Décrypteur",
+      "Des indices, et tu trouves la réponse.",
+      "Tu combines des faits épars en une seule conclusion claire et tu prends plaisir à éliminer l'impossible.",
+      "Essaie des énigmes de logique plus corsées avec une limite de temps légère pour aiguiser ta vitesse autant que ta précision."
+    ],
+    "master": [
+      "Le Stratège",
+      "Patient, stratégique et difficile à duper.",
+      "Tu combines patience, planification, lecture des gens, calme et logique. Ce mélange rare te permet de mener des parties longues et de les gagner.",
+      "Enseigne l'une de tes compétences à quelqu'un d'autre : l'expliquer la rendra encore plus solide."
+    ]
+  },
+  "traits": {
+    "pat": [
+      "Patience",
+      "La capacité à renoncer à un gain rapide et risqué pour un gain plus important et plus sûr par la suite.",
+      "Quand tu sens l'envie de saisir un gain rapide, attends encore une étape et compare les deux résultats."
+    ],
+    "str": [
+      "Stratégie",
+      "Planifier plusieurs coups à l'avance et voir comment une action mène à la suivante.",
+      "Avant d'agir, déroule les trois prochains coups dans ta tête, y compris ce qui pourrait mal tourner."
+    ],
+    "ppl": [
+      "Sagacité",
+      "Repérer quand ce que quelqu'un dit ne colle pas.",
+      "Écoute les détails qui contredisent ce qui a été dit plus tôt, et pose calmement une question de relance."
+    ],
+    "cmp": [
+      "Sang-froid",
+      "Rester calme et précis quand quelqu'un essaie de te bousculer ou de te provoquer.",
+      "Quand on te provoque, prends une respiration lente avant de répondre. La vitesse ne justifie que rarement une erreur."
+    ],
+    "lgc": [
+      "Logique",
+      "Combiner plusieurs indices pour trouver la seule réponse qui correspond à tous.",
+      "Élimine d'abord ce qui est impossible : la réponse, c'est souvent ce qui reste."
+    ]
+  }
+}

@@ -188,6 +188,22 @@
     "planningStrategy": {
       "name": "Planlama ve strateji testi",
       "description": "Kuleler, renkli toplar, teslimat rotaları ve su bidonları. Önce plan mı yapıyorsun, yoksa yaparak mı öğreniyorsun, gör."
+    },
+    "mastermind": {
+      "name": "Mastermind testi",
+      "description": "Tünel kaz, aynalarla ışığı kır, çelişkileri yakala, provokasyon karşısında sakin kal ve gizli bir hazine bul."
+    },
+    "blindSpots": {
+      "name": "Kör noktalar testi",
+      "description": "Hızlı tahminler, günlük kararlar, bir sayı bulmacası, olasılıklar ve bir özgüven kontrolü. Hangi düşünce kısayollarının seni yanılttığını gör."
+    },
+    "leadershipStyle": {
+      "name": "Liderlik tarzı testi",
+      "description": "Haftanı planla, baskı altında iş devret, zor anlarla başa çık, takıma bir konuşma yap ve önceliklerini belirle."
+    },
+    "negotiationStyle": {
+      "name": "Pazarlık tarzı testi",
+      "description": "Bir bisiklet için pazarlık yap, ikramiyeyi bölüş, ofisi başka bir takımla paylaş, gergin mesajlara yanıt ver ve önceliklerini belirle."
     }
   },
   "legal": {
@@ -413,7 +429,7 @@
       },
       "tests_all": {
         "name": "Test koleksiyoncusu",
-        "description": "10 testin tümünü dene."
+        "description": "14 testin tümünü dene."
       },
       "day_triple": {
         "name": "Üçlü seri",

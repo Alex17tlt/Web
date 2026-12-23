@@ -1,0 +1,353 @@
+{
+  "minutes": "10",
+  "ui": {
+    "tag": "Kognitivní zkreslení · 10 minut",
+    "title": "Objev svá <em>slepá místa</em>",
+    "desc": "Rychlé odhady, každodenní rozhodování, číselná hádanka, pravděpodobnosti a kontrola sebedůvěry. Tvůj mozek si neustále bere zkratky: tenhle test ukáže, přes které klopýtáš.",
+    "parts": "části",
+    "minutes": "minuty",
+    "spotsN": "slepá místa",
+    "start": "Spustit test",
+    "go": "Start",
+    "partOf": "Část {n} z {t}",
+    "next": "Další",
+    "confirm": "Potvrdit",
+    "rules": [
+      "Časový limit tu není, ale řiď se svým prvním instinktem.",
+      "Některé úkoly nejsou přesně to, čím se zdají. Všechno se vysvětlí na konci.",
+      "Bez kalkulačky a bez hledání.",
+      "Když aplikaci opustíš, všechno se pozastaví."
+    ],
+    "disclaimer": "Vychází z klasického výzkumu úsudku a rozhodování (Tversky a Kahneman, Wason, Arkes a Blumer, Fischhoff a kolegové). Tato zkreslení má do určité míry každý a jeden krátký test dokáže jen naznačit tvé sklony. Nejde o klinické ani standardizované posouzení.",
+    "sec": {
+      "est": {
+        "name": "Rychlé odhady",
+        "title": "Toč, pak tipuj",
+        "instr": "Roztoč generátor náhodných čísel, odpověz na rychlou otázku a pak dej svůj nejlepší odhad."
+      },
+      "dec": {
+        "name": "Každodenní rozhodování",
+        "title": "Co bys udělal/a?",
+        "instr": "Čtyři krátké situace. Vyber, co bys opravdu udělal/a, ne to, co zní správně."
+      },
+      "rule": {
+        "name": "Číselná hádanka",
+        "title": "Rozlouskej pravidlo",
+        "instr": "Mám pravidlo pro trojice čísel a 2 · 4 · 6 mu odpovídá. Vyzkoušej vlastní trojice, odhal pravidlo a pak ho pojmenuj."
+      },
+      "odds": {
+        "name": "Pravděpodobnosti a šance",
+        "title": "Spolehni se na svůj úsudek",
+        "instr": "Tři situace s čísly. Počítat nemusíš: dej svou nejlepší intuitivní odpověď."
+      },
+      "sure": {
+        "name": "Jak si jistý/á?",
+        "title": "Odpověz a ohodnoť svou jistotu",
+        "instr": "Osm otázek se dvěma možnostmi. Po každé řekni, jak si jistý/á: 50 % znamená čistý tip, 100 % naprostou jistotu."
+      }
+    },
+    "rng": "Generátor náhodných čísel",
+    "spinB": "Toč",
+    "got": "Tvé číslo: {a}",
+    "spinQ": "Toč a získej náhodné číslo.",
+    "seed": "Splňuje pravidlo:",
+    "ruleH": "Nastav šipkami tři čísla a stiskni Test. Máš až 10 pokusů.",
+    "testB": "Test",
+    "knowB": "Znám pravidlo",
+    "fits": "splňuje",
+    "nofit": "ne",
+    "testsLeft": "Zbývající pokusy: {n}",
+    "ruleQ": "Jaké je pravidlo?",
+    "house10": "každý dům = 10 domů",
+    "sureQ": "Jak si jistý/á?",
+    "clarity": "Jasnost",
+    "yourType": "Tvůj typ myšlení",
+    "mapH": "Mapa tvých slepých míst",
+    "mapNote": "Tmavší zóny ukazují, kde se tvé myšlení zamlžilo. Pasti, které tě chytly: {n} z 6.",
+    "caught": "Chytila tě",
+    "clear": "Prohlédl jsi to",
+    "antiK": "Protilátka:",
+    "tipH": "Tvůj jediný zvyk",
+    "again": "Udělat test znovu",
+    "pick": {
+      "sure": "bezpečné",
+      "risk": "riskantní"
+    },
+    "y": {
+      "anchor": "Generátor ukázal {a} těsně před tím, než jsi odhadl {n}. Řekl jsi {e}; skutečná odpověď je {t}.",
+      "sunk": "V {n} ze 3 rozhodnutí jsi zvolil ochranu už utracených peněz.",
+      "confirm": "Provedl jsi {n} testů a pomocí {x} z nich jsi mohl vyvrátit jednoduchý vzorec. Tvé pravidlo: \"{r}\".",
+      "confirmOk": "Správně!",
+      "confirmNo": "Skutečné pravidlo bylo jednoduché: jakákoli tři čísla, která rostou.",
+      "frame": "V příběhu o \"záchraně\" jsi zvolil plán {g}; v příběhu o \"ztrátě\" jsi zvolil plán {l}. Plány byly v obou případech stejné.",
+      "base": "Taxík: řekl jsi {a}%, správná odpověď je 41%. Test: řekl jsi {b}%, odpověď je zhruba 9%.",
+      "over": "Tvá průměrná jistota byla {c}% a {a}% tvých odpovědí bylo správných."
+    },
+    "backAria": "Zpět na testy",
+    "navLabel": "Testy",
+    "backTests": "Zpět na testy"
+  },
+  "anchors": [
+    {
+      "short": "počet kláves na klavíru",
+      "q": "Má standardní klavír více nebo méně než {a} kláves?",
+      "less": "Méně",
+      "more": "Více",
+      "ask": "Kolik kláves má podle tebe?",
+      "u": "kláves",
+      "t": 88,
+      "lo": 24,
+      "hi": 220
+    },
+    {
+      "short": "počet zemí v Africe",
+      "q": "Je v Africe více nebo méně zemí než {a}?",
+      "less": "Méně",
+      "more": "Více",
+      "ask": "Kolik zemí tam podle tebe je?",
+      "u": "",
+      "t": 54,
+      "lo": 12,
+      "hi": 140
+    },
+    {
+      "short": "rok patentu na telefon",
+      "q": "Byl telefon poprvé patentován před nebo po roce {a}?",
+      "less": "Před",
+      "more": "Po",
+      "ask": "Ve kterém roce podle tebe?",
+      "u": "",
+      "t": 1876,
+      "lo": 1690,
+      "hi": 1960
+    }
+  ],
+  "sunk": {
+    "ski": {
+      "story": "Koupil jsi lístek za $100 na lyžařský víkend v Pine Ridge. Později jsi koupil lístek za $50 do Snow Valley, od kterého čekáš větší zábavu. Pak zjistíš, že oba výjezdy jsou ve stejný víkend a ani jeden z lístků nelze prodat ani vrátit.",
+      "q": "Na který výjezd pojedeš?",
+      "t": [
+        [
+          "Pine Ridge",
+          "$100",
+          "Koupený jako první"
+        ],
+        [
+          "Snow Valley",
+          "$50",
+          "Víc zábavy pro tebe"
+        ]
+      ]
+    },
+    "movie": {
+      "story": "Zaplatil jsi $15 za film. Po třiceti minutách se nudíš a vůbec tě nebaví. Peníze se nevracejí.",
+      "q": "Co uděláš?",
+      "opts": [
+        "Zůstanu do konce: je to zaplacené",
+        "Odejdu a udělám, co mě baví"
+      ]
+    },
+    "app": {
+      "story": "Tvoje firma utratila na novou aplikaci $9 milionů z rozpočtu $10 milionů. Konkurent právě uvedl na trh lepší a levnější aplikaci, která dělá totéž.",
+      "q": "Utratíš poslední $1 milion na dokončení své aplikace?",
+      "opts": [
+        "Ano, dokončím to: jsme u 90 %",
+        "Ne, zastavím to a peníze využiju jinde"
+      ]
+    }
+  },
+  "frame": {
+    "gain": {
+      "story": "Lesní požár míří k městu se 600 domy. Hasiči mohou zvolit jeden ze dvou plánů. Který si vybereš?",
+      "opts": [
+        "Plán A: 200 domů bude zachráněno.",
+        "Plán B: 1/3 šance, že se zachrání všech 600 domů, a 2/3 šance, že se nezachrání žádný."
+      ]
+    },
+    "loss": {
+      "story": "Povodeň za chvíli zasáhne město se 600 domy. Inženýři mohou zvolit jeden ze dvou plánů. Který si vybereš?",
+      "opts": [
+        "Plán C: 400 domů bude ztraceno.",
+        "Plán D: 1/3 šance, že se neztratí žádné domy, a 2/3 šance, že se ztratí všech 600."
+      ]
+    }
+  },
+  "ruleOpts": [
+    "Jakákoli tři čísla, která rostou",
+    "Sudá čísla, která rostou po dvou",
+    "Čísla, která rostou po dvou",
+    "Čísla, která rostou ve stejných krocích"
+  ],
+  "base": {
+    "taxi": {
+      "story": "Jedné noci taxi srazí auto a ujede. V tomto městě:",
+      "facts": [
+        "85 % taxíků je zelených",
+        "15 % taxíků je modrých",
+        "Svědek tvrdí, že to bylo modré. V testech určí tento svědek barvu správně v 80 % případů"
+      ],
+      "q": "Jaká je šance, že taxi opravdu bylo modré?",
+      "t": 41,
+      "typ": 80
+    },
+    "test": {
+      "story": "U vzácného onemocnění se používá screeningový test:",
+      "facts": [
+        "1 ze 100 lidí má toto onemocnění",
+        "Test odhalí 90 % lidí, kteří onemocnění mají",
+        "Ale 9 % zdravých lidí má také pozitivní výsledek"
+      ],
+      "q": "Někdo má pozitivní výsledek. Jaká je pravděpodobnost, že onemocnění opravdu má?",
+      "t": 9,
+      "typ": 90
+    }
+  },
+  "calib": [
+    {
+      "q": "Které město leží severněji?",
+      "o": [
+        "Londýn",
+        "Calgary"
+      ],
+      "a": 0
+    },
+    {
+      "q": "Která země má více obyvatel?",
+      "o": [
+        "Kanada",
+        "Polsko"
+      ],
+      "a": 0
+    },
+    {
+      "q": "Která planeta má více známých měsíců?",
+      "o": [
+        "Jupiter",
+        "Saturn"
+      ],
+      "a": 1
+    },
+    {
+      "q": "Co bylo postaveno dřív?",
+      "o": [
+        "Stonehenge",
+        "Velká pyramida v Gízé"
+      ],
+      "a": 0
+    },
+    {
+      "q": "Který z nich má větší rozlohu?",
+      "o": [
+        "Grónsko",
+        "Austrálie"
+      ],
+      "a": 1
+    },
+    {
+      "q": "Které zvíře obvykle spí za den víc?",
+      "o": [
+        "Domácí kočka",
+        "Koala"
+      ],
+      "a": 1
+    },
+    {
+      "q": "Která planeta má teplejší povrch?",
+      "o": [
+        "Merkur",
+        "Venuše"
+      ],
+      "a": 1
+    },
+    {
+      "q": "Kleopatra žila časově blíž k…",
+      "o": [
+        "prvnímu přistání na Měsíci",
+        "výstavbě Velké pyramidy"
+      ],
+      "a": 0
+    }
+  ],
+  "types": {
+    "anchor": [
+      "Ozvěna",
+      "První číslo, které uslyšíš, ti zůstane v hlavě.",
+      "Tvé odhady se přiklánějí k číslům, která jsi právě viděl, i když jsou náhodná. To dává cenám, nabídkám platu a štítkům „dříve $199“ větší moc, než by měly mít.",
+      "Než začneš něco odhadovat nebo vyjednávat, napiš si nejdřív vlastní číslo a teprve potom se podívej na jejich číslo."
+    ],
+    "sunk": [
+      "Věrný",
+      "Těžko odcházíš od toho, co jsi začal.",
+      "Peníze, čas a úsilí, které jsi už vložil, tě táhnou dál, i když by ti lépe posloužilo přestat. Věrnost je síla, ale ne vůči špatným investicím.",
+      "Zeptej se sám sebe: kdybych do toho ještě nic nevložil, pustil bych se do toho dnes?"
+    ],
+    "confirm": [
+      "Obránce",
+      "Chráníš svůj první nápad.",
+      "Jakmile ti nějaké vysvětlení sedne, hledáš důkazy, které se k němu hodí, a málokdy testuješ, co by ho mohlo vyvrátit. Rychle máš pocit, že máš pravdu, což někdy znamená, že přestaneš hledat příliš brzy.",
+      "Ke každému nápadu najdi jeden test, který by ho mohl vyvrátit, a udělej ho jako první."
+    ],
+    "frame": [
+      "Zrcadlo",
+      "Formulace utváří tvoji volbu.",
+      "Reaguješ na to, jak je volba popsána, stejně jako na to, co doopravdy je. „Zachráněno“ a „ztraceno“ tě táhly různými směry, i když fakta byla stejná.",
+      "Přeformuluj každou důležitou volbu oběma způsoby. Pokud se tvá odpověď obrátí, zpomal."
+    ],
+    "base": [
+      "Reflektor",
+      "Výrazná indicie přebije celkový obraz.",
+      "Konkrétní detail, jako je svědek nebo výsledek testu, přitáhne tvou pozornost a odsune stranou, jak je něco celkově běžné nebo vzácné.",
+      "Začni otázkou „jak běžné je to celkově?“ a teprve potom to uprav podle ní."
+    ],
+    "over": [
+      "Kapitán",
+      "Skýs kurzu i v mlze.",
+      "Tvé sebevědomí běží napřed před tvou přesností. Rozhodnost ti pomáhá jednat, ale může skrýt chvíle, kdy bys měl věci znovu prověřit.",
+      "Vyjádři svou jistotu číslem a zapisuj si, jak často máš pravdu."
+    ],
+    "clear": [
+      "Čistá hlava",
+      "Těžko se tě dá napálit.",
+      "Ani jedna ze šesti pastí tě tentokrát nepolapila. Ignoroval jsi náhodná čísla, posuzoval jsi budoucnost místo minulosti a udržel si poctivou míru sebevědomí.",
+      "Zůstaň skromný: zkreslení sílní ve stresu, při časovém tlaku a když je v sázce něco osobního."
+    ]
+  },
+  "bias": {
+    "anchor": [
+      "Kotvení",
+      "Číslo, které jsi právě viděl, i když je úplně náhodné, přitahuje tvůj odhad k sobě.",
+      "Ve studii Tverského a Kahnemana z roku 1974 odhadli lidé, kteří viděli kolo štěstí zastavit se na 10, že 25 % členů OSN tvoří africké země. Ti, kteří viděli 65, odhadli 45 %.",
+      "Nejdřív si udělej vlastní odhad a teprve potom se dívej na čísla ostatních."
+    ],
+    "sunk": [
+      "Utopné náklady",
+      "Peníze nebo čas, které jsi už vložil, tě drží u toho, i když by bylo lepší přestat.",
+      "Ve studii Arkesa a Blumera z roku 1985 si 33 z 61 studentů vybralo lyžařský výlet za $100, od kterého očekávali méně radosti, jen proto, že stál víc.",
+      "Posuzuj jen budoucnost: co jsi utratil, je ztraceno tak jako tak."
+    ],
+    "confirm": [
+      "Potvrzovací zkreslení",
+      "Nápady ověřujeme hledáním důkazů, které se k nim hodí, ne důkazů, které by je mohly vyvrátit.",
+      "Ve studii Petera Wasona z roku 1960 se stejnou úlohou 2-4-6 uvedlo asi 80 % lidí při prvním pokusu špatné pravidlo.",
+      "Zkus dokázat, že se mýlíš: otestuj případ, který by podle tvé myšlenky měl selhat."
+    ],
+    "frame": [
+      "Efekt rámování",
+      "Stejná fakta působí jinak, když je popíšeš jako zisky, nebo jako ztráty.",
+      "Ve studii Tverského a Kahnemana z roku 1981 zvolilo 72 % lidí bezpečný plán, když byl popsán pomocí zachráněných životů, ale 78 % zvolilo rizikový plán, když byl tentýž výsledek popsán pomocí úmrtí.",
+      "Přeformuluj možnosti opačně a ověř, že tvá volba stále platí."
+    ],
+    "base": [
+      "Zanedbání základní míry",
+      "Konkrétní vodítko nás přiměje zapomenout, jak je něco vůbec běžné nebo vzácné.",
+      "V úloze s taxíky většina lidí odpoví zhruba 80 %, ale správná odpověď je 41 %, protože modré taxíky jsou vzácné. U screeningového testu je ve skutečnosti nemocných jen asi 9 % lidí s pozitivním výsledkem.",
+      "Začni u základní míry a pak ji uprav. Představ si 100 skutečných lidí nebo aut."
+    ],
+    "over": [
+      "Nadměrná sebedůvěra",
+      "Jsme si jistější, než odpovídá naší skutečné přesnosti.",
+      "V klasických studiích kalibrace Fischhoffa, Slovice a Lichtensteina (1977) byly odpovědi, kterými si lidé byli „100 % jistí“, špatně asi ve 20 % případů.",
+      "Vyjádři svou jistotu číslem a později si zkontroluj, jak často byla tvoje odpověď správná."
+    ]
+  }
+}

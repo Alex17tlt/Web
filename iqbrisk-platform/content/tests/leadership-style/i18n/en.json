@@ -1,0 +1,475 @@
+{
+  "minutes": "12",
+  "team": [
+    {
+      "name": "Maya",
+      "skill": "design",
+      "learn": "client",
+      "look": [
+        "#F3D2B8",
+        "#C2652F",
+        "#F0506E"
+      ]
+    },
+    {
+      "name": "Leo",
+      "skill": "data",
+      "learn": null,
+      "look": [
+        "#B98563",
+        "#17142B",
+        "#3E63DD"
+      ]
+    },
+    {
+      "name": "Priya",
+      "skill": "client",
+      "learn": "data",
+      "look": [
+        "#8A5A3A",
+        "#17142B",
+        "#17C3A2"
+      ]
+    },
+    {
+      "name": "Tom",
+      "skill": "docs",
+      "learn": "design",
+      "look": [
+        "#F7C9A0",
+        "#E8C26A",
+        "#F2A13D"
+      ]
+    }
+  ],
+  "ui": {
+    "tag": "Leadership style · 12 minutes",
+    "title": "What kind of <em>leader</em> are you?",
+    "desc": "Plan your week, delegate under pressure, handle tough moments, give a team speech and set your priorities. Based on the six leadership styles from Daniel Goleman's research.",
+    "parts": "parts",
+    "minutes": "minutes",
+    "typesN": "styles",
+    "start": "Start the test",
+    "go": "Start",
+    "partOf": "Part {n} of {t}",
+    "next": "Next",
+    "done": "Done",
+    "rules": [
+      "In every task you lead a team of four.",
+      "Act as you really would, not as you think you should.",
+      "One task is timed. Everything pauses if you leave the app.",
+      "There is no best style: each one fits different situations."
+    ],
+    "disclaimer": "Based on Daniel Goleman's six leadership styles (Harvard Business Review, 2000), drawn from Hay/McBer research on more than 3,000 executives. Climate figures are correlations reported in that research. This is a self-assessment, not a standardised test.",
+    "sec": {
+      "week": {
+        "name": "Your week",
+        "title": "Plan your 40 hours",
+        "instr": "You lead a team of four. Split your working week between six kinds of leadership work."
+      },
+      "rush": {
+        "name": "Delegation rush",
+        "title": "Tasks are piling up",
+        "instr": "For 40 seconds, tasks land in your inbox. Drag each task onto who should do it: a team member, yourself or \"Team picks\". Watch everyone's workload."
+      },
+      "sit": {
+        "name": "Tough moments",
+        "title": "What do you do?",
+        "instr": "Six real situations from team life. Choose what you would actually do."
+      },
+      "speech": {
+        "name": "The kick-off",
+        "title": "Talk to your team",
+        "instr": "After a tough quarter, you open the Monday meeting. Build your speech in three parts."
+      },
+      "rank": {
+        "name": "Your priorities",
+        "title": "What matters most?",
+        "instr": "Drag six leadership priorities into your own order, from most to least important."
+      }
+    },
+    "weekQ": "How do you spend your 40 hours?",
+    "weekH": "Move the sliders until the total is exactly 40 hours.",
+    "weekTot": "Your week",
+    "hrs": "h",
+    "hrsLeft": "{n} h left to plan",
+    "tooMany": "{n} h too many",
+    "rushQ": "Delegate before tasks expire",
+    "rushH": "Drag a task onto a person (or tap it, then the person).",
+    "inbox": "Inbox",
+    "learns": "learns",
+    "me": "Me",
+    "fastAll": "fast at everything",
+    "pool": "Team picks",
+    "poolD": "a volunteer",
+    "doneW": "Done",
+    "missedW": "Missed",
+    "startB": "Start",
+    "types": {
+      "design": "Design",
+      "data": "Data",
+      "client": "Clients",
+      "docs": "Docs"
+    },
+    "tasks": {
+      "design": [
+        "Logo tweak",
+        "Banner",
+        "App icon",
+        "Slide look"
+      ],
+      "data": [
+        "Sales report",
+        "Survey stats",
+        "Dashboard",
+        "Forecast"
+      ],
+      "client": [
+        "Angry email",
+        "Client call",
+        "Demo",
+        "Proposal"
+      ],
+      "docs": [
+        "Contract",
+        "Meeting notes",
+        "Invoice",
+        "Policy"
+      ]
+    },
+    "rushRes": "Time! {d} of {t} tasks done.",
+    "sitQ": "What do you do?",
+    "speechQ": "Build your kick-off speech",
+    "speechH": "Choose one phrase for each part.",
+    "speechDone": "Speech done! Your team is listening.",
+    "rankQ": "Put your priorities in order",
+    "rankH": "Drag the cards up or down.",
+    "most": "Most important",
+    "least": "Least important",
+    "yourStyle": "Your main leadership style",
+    "flexHi": "You actively use {n} styles. Goleman found that leaders who master four or more, especially Visionary, Affiliative, Democratic and Coaching, have the best team climate and results.",
+    "flexLo": "You rely mainly on {n} styles. Goleman found that the most effective leaders switch between four or more, depending on the situation.",
+    "mixH": "Your style mix",
+    "climH": "Team climate forecast",
+    "climT": "In Goleman's research, each style affected team climate differently. This is what your mix predicts.",
+    "climLo": "Tense",
+    "climHi": "Thriving",
+    "climGood": "Your mix points to a motivating climate: {p}/100.",
+    "climMid": "Your mix points to a mixed climate: {p}/100.",
+    "climBad": "Your mix risks a tense climate: {p}/100.",
+    "climSrc": "Correlation of each style with overall team climate (Goleman, 2000).",
+    "rushRH": "Your delegation rush",
+    "rDone": "Tasks done",
+    "rSelf": "Done by you",
+    "rStretch": "Stretch tasks given to learners",
+    "rPool": "Left for the team to pick",
+    "rMax": "Highest workload on one person",
+    "worksK": "Works best:",
+    "failsK": "Backfires:",
+    "tipH": "Your next step",
+    "growT": "Develop your {s} side.",
+    "q1": "“",
+    "q2": "”",
+    "again": "Take the test again",
+    "backAria": "Back to tests",
+    "navLabel": "Tests",
+    "backTests": "Back to tests"
+  },
+  "week": {
+    "vis": "Explaining the goal and why it matters",
+    "coa": "One-to-one coaching and feedback",
+    "aff": "Team spirit, check-ins and celebrations",
+    "dem": "Meetings to hear the team's ideas",
+    "pac": "Doing the hardest work myself",
+    "com": "Giving instructions and checking results"
+  },
+  "sits": [
+    {
+      "who": "Rachel",
+      "role": "Account manager",
+      "say": "\"The client is furious. We missed the deadline and they're threatening to leave. The team is panicking.\"",
+      "o": [
+        [
+          "com",
+          "Take control: give each person a fix to do and check in every hour."
+        ],
+        [
+          "vis",
+          "Remind everyone why this client matters and what \"back on track\" looks like, then let them work."
+        ],
+        [
+          "aff",
+          "Calm the team first: nobody is to blame, and we'll get through this together."
+        ],
+        [
+          "pac",
+          "Take over the client work yourself tonight so it's done right."
+        ]
+      ]
+    },
+    {
+      "who": "Leo",
+      "role": "Senior analyst",
+      "say": "\"Sorry, my last two reports had mistakes. I've had a lot on my plate lately.\"",
+      "o": [
+        [
+          "coa",
+          "Ask what's getting in the way and agree on one change to try together."
+        ],
+        [
+          "aff",
+          "Tell him not to worry, everyone has off weeks, and ease his workload."
+        ],
+        [
+          "com",
+          "Make it clear there can be no more mistakes, and review all his work for a month."
+        ],
+        [
+          "dem",
+          "Ask the team how to share the workload more fairly."
+        ]
+      ]
+    },
+    {
+      "who": "Maya",
+      "role": "Designer",
+      "say": "\"The company changed strategy again. Honestly, nobody knows what we're supposed to do now.\"",
+      "o": [
+        [
+          "vis",
+          "Paint the new picture: where we're heading, why, and how our work fits in."
+        ],
+        [
+          "dem",
+          "Run a workshop where the team decides how to adapt."
+        ],
+        [
+          "com",
+          "Hand out new priorities and expect everyone to follow them from today."
+        ],
+        [
+          "coa",
+          "Meet each person to see how the change affects their goals and growth."
+        ]
+      ]
+    },
+    {
+      "who": "Priya",
+      "role": "Client lead",
+      "say": "\"Tom keeps changing my documents without asking. I can't work with him anymore.\"",
+      "o": [
+        [
+          "aff",
+          "Bring them together, listen to both and help them repair the relationship."
+        ],
+        [
+          "dem",
+          "Let the whole team agree on new rules for shared documents."
+        ],
+        [
+          "coa",
+          "Coach each of them on raising problems directly and calmly."
+        ],
+        [
+          "pac",
+          "Take over the shared documents yourself, so there's nothing to fight about."
+        ]
+      ]
+    },
+    {
+      "who": "Tom",
+      "role": "Junior specialist",
+      "say": "\"I'm stuck on this report. Could you just do it? You're much faster than me.\"",
+      "o": [
+        [
+          "coa",
+          "Ask what he has tried so far and guide him to find the next step himself."
+        ],
+        [
+          "pac",
+          "Do it quickly yourself: the deadline matters more."
+        ],
+        [
+          "vis",
+          "Explain what the report is for and what a great one looks like, then let him try."
+        ],
+        [
+          "aff",
+          "Reassure him that getting stuck is normal and stay with him while he works."
+        ]
+      ]
+    },
+    {
+      "who": "Daniel",
+      "role": "Your manager",
+      "say": "\"Budgets are tight. Your team has to drop one of its three projects by Friday.\"",
+      "o": [
+        [
+          "dem",
+          "Share the numbers with the team and decide together which one to drop."
+        ],
+        [
+          "vis",
+          "Choose based on the long-term goal, and explain the choice and the reason to everyone."
+        ],
+        [
+          "pac",
+          "Drop the weakest project and push the team to finish the other two faster."
+        ],
+        [
+          "com",
+          "Decide alone today and announce it. No discussion needed."
+        ]
+      ]
+    }
+  ],
+  "speech": [
+    {
+      "slot": "1 · Opening",
+      "o": [
+        [
+          "vis",
+          "We're building something our customers will love, and this quarter takes us closer."
+        ],
+        [
+          "aff",
+          "First, thank you. Last quarter was hard, and I saw how much you supported each other."
+        ],
+        [
+          "com",
+          "Last quarter wasn't good enough. That changes today."
+        ],
+        [
+          "pac",
+          "I've set a very high bar for myself this quarter, and I expect the same pace from you."
+        ]
+      ]
+    },
+    {
+      "slot": "2 · The plan",
+      "o": [
+        [
+          "dem",
+          "I want your ideas. Let's build the plan together this afternoon."
+        ],
+        [
+          "coa",
+          "Each of you gets one stretch goal, and I'll meet you weekly to help you grow."
+        ],
+        [
+          "com",
+          "Here are the targets and who owns each one. No exceptions."
+        ],
+        [
+          "vis",
+          "Our goal: be the team clients trust most. How we get there is up to you."
+        ]
+      ]
+    },
+    {
+      "slot": "3 · Closing",
+      "o": [
+        [
+          "aff",
+          "Whatever happens, we stick together. My door is always open."
+        ],
+        [
+          "dem",
+          "Tell me honestly what you think of this plan. I'm listening."
+        ],
+        [
+          "coa",
+          "I believe each of you can do more than you think. Let's prove it."
+        ],
+        [
+          "pac",
+          "Let's move fast. I'll lead by example."
+        ]
+      ]
+    }
+  ],
+  "rank": {
+    "vis": "Everyone knows where we're going and why",
+    "coa": "People grow and learn new skills",
+    "aff": "The team feels good working together",
+    "dem": "Everyone has a say in decisions",
+    "pac": "We deliver top quality, fast",
+    "com": "Clear instructions, no confusion"
+  },
+  "types": {
+    "vis": [
+      "The Visionary",
+      "Come with me",
+      "You give people a clear picture of where you're heading and why it matters, then trust them to find their own way there. People feel their work has meaning.",
+      "Visionary"
+    ],
+    "coa": [
+      "The Coach",
+      "Try this",
+      "You invest in people's growth. You ask, guide and give feedback, so that each person gets better over time.",
+      "Coaching"
+    ],
+    "aff": [
+      "The Harmonizer",
+      "People come first",
+      "You build trust, warmth and loyalty. Your team knows you have their back, especially when things go wrong.",
+      "Affiliative"
+    ],
+    "dem": [
+      "The Collaborator",
+      "What do you think?",
+      "You involve people in decisions and value their ideas. The team owns the plan because they helped create it.",
+      "Democratic"
+    ],
+    "pac": [
+      "The Pacesetter",
+      "Do as I do, now",
+      "You set very high standards and lead by example. Things get done fast, often because you do the hardest parts yourself.",
+      "Pacesetting"
+    ],
+    "com": [
+      "The Commander",
+      "Do what I tell you",
+      "You take charge, give clear orders and expect them to be followed. In a crisis, you bring order quickly.",
+      "Commanding"
+    ]
+  },
+  "styles": {
+    "vis": [
+      "Builds commitment by linking everyday work to a bigger goal.",
+      "when change is needed or the direction is unclear.",
+      "with experts who know more than you, where it can sound like empty talk.",
+      "Start your next meeting with one minute on where the team is going and why."
+    ],
+    "coa": [
+      "Develops people for the long term through questions and feedback.",
+      "when people want to grow and are open to feedback.",
+      "when someone resists change, or when there is no time.",
+      "Once a week, ask a team member \"What would you try?\" before you give your answer."
+    ],
+    "aff": [
+      "Creates harmony, trust and emotional safety.",
+      "when trust is broken or the team is under stress.",
+      "on its own, it can let poor performance go uncorrected.",
+      "Start one-to-ones by asking how the person is doing, not just how the work is going."
+    ],
+    "dem": [
+      "Builds agreement and fresh ideas by giving everyone a voice.",
+      "when you need buy-in, or the team knows more than you.",
+      "in a crisis, or when it turns into endless meetings.",
+      "Before your next decision, ask the team for two ideas and use one of them."
+    ],
+    "pac": [
+      "Drives fast, high-quality results by setting the bar high.",
+      "with a skilled, motivated team that needs little guidance.",
+      "used for long, it burns people out and kills their initiative.",
+      "Hand off one task you would normally do yourself, and coach instead."
+    ],
+    "com": [
+      "Brings order and speed by taking full control.",
+      "in a real crisis, or with someone who keeps breaking agreed rules.",
+      "used often, it kills motivation, ownership and creativity.",
+      "Save direct orders for emergencies; in normal times, explain the why."
+    ]
+  }
+}

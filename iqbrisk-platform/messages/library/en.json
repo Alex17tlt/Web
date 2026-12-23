@@ -188,6 +188,22 @@
     "planningStrategy": {
       "name": "Planning and strategy test",
       "description": "Towers, coloured balls, delivery routes and water jugs. See whether you plan first or learn by doing."
+    },
+    "mastermind": {
+      "name": "Mastermind test",
+      "description": "Dig a tunnel, bend light with mirrors, catch contradictions, stay calm under provocation and find a hidden treasure."
+    },
+    "blindSpots": {
+      "name": "Blind spots test",
+      "description": "Quick estimates, everyday decisions, a number puzzle, odds and a confidence check. See which thinking shortcuts trip you up."
+    },
+    "leadershipStyle": {
+      "name": "Leadership style test",
+      "description": "Plan your week, delegate under pressure, handle tough moments, give a team speech and set your priorities."
+    },
+    "negotiationStyle": {
+      "name": "Negotiation style test",
+      "description": "Haggle over a bike, split a bonus, divide an office with another team, answer tense messages and set your priorities."
     }
   },
   "legal": {
@@ -413,7 +429,7 @@
       },
       "tests_all": {
         "name": "Test collector",
-        "description": "Try all 10 tests."
+        "description": "Try all 14 tests."
       },
       "day_triple": {
         "name": "Triple play",

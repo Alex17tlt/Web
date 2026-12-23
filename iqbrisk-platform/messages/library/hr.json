@@ -188,6 +188,22 @@
     "planningStrategy": {
       "name": "Test planiranja i strategije",
       "description": "Tornjevi, obojene kuglice, dostavne rute i vrčevi s vodom. Vidi planiraš li prvo ili učiš radeći."
+    },
+    "mastermind": {
+      "name": "Test Mastermind",
+      "description": "Iskopaj tunel, preusmjeri svjetlost zrcalima, ulovi proturječja, zadrži smirenost pod provokacijama i pronađi skriveno blago."
+    },
+    "blindSpots": {
+      "name": "Test slijepih točaka",
+      "description": "Brze procjene, svakodnevne odluke, zagonetka s brojevima, vjerojatnosti i provjera samopouzdanja. Otkrij koje te misaone kratice koče."
+    },
+    "leadershipStyle": {
+      "name": "Test stila vodstva",
+      "description": "Isplaniraj svoj tjedan, delegiraj pod pritiskom, nosi se s zahtjevnim trenucima, održi govor svom timu i postavi prioritete."
+    },
+    "negotiationStyle": {
+      "name": "Test stila pregovaranja",
+      "description": "Cjenkaj se oko bicikla, razdijeli bonus, podijeli ured s drugim timom, odgovori na napete poruke i postavi prioritete."
     }
   },
   "legal": {
@@ -413,7 +429,7 @@
       },
       "tests_all": {
         "name": "Kolekcionar testova",
-        "description": "Isprobaj svih 10 testova."
+        "description": "Isprobaj svih 14 testova."
       },
       "day_triple": {
         "name": "Trostruka igra",

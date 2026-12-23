@@ -188,6 +188,22 @@
     "planningStrategy": {
       "name": "Test de planificación y estrategia",
       "description": "Torres, bolas de colores, rutas de reparto y jarras de agua. Descubre si planificas primero o aprendes haciendo."
+    },
+    "mastermind": {
+      "name": "Test de mente maestra",
+      "description": "Cava un túnel, desvía la luz con espejos, detecta contradicciones, mantén la calma bajo provocación y encuentra un tesoro escondido."
+    },
+    "blindSpots": {
+      "name": "Test de puntos ciegos",
+      "description": "Estimaciones rápidas, decisiones cotidianas, un puzle numérico, probabilidades y una prueba de confianza. Descubre qué atajos mentales te hacen tropezar."
+    },
+    "leadershipStyle": {
+      "name": "Test de estilo de liderazgo",
+      "description": "Planifica tu semana, delega bajo presión, gestiona momentos difíciles, da un discurso al equipo y define tus prioridades."
+    },
+    "negotiationStyle": {
+      "name": "Test de estilo de negociación",
+      "description": "Regatea una bici, reparte un bonus, comparte una oficina con otro equipo, responde mensajes tensos y define tus prioridades."
     }
   },
   "legal": {
@@ -413,7 +429,7 @@
       },
       "tests_all": {
         "name": "Coleccionista de tests",
-        "description": "Prueba los 10 tests."
+        "description": "Prueba los 14 tests."
       },
       "day_triple": {
         "name": "Triple jugada",

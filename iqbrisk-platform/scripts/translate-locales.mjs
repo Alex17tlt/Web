@@ -274,6 +274,9 @@ function shouldSkipMemberTest(p, val) {
   if (shouldSkipGeneric(p, val)) return true;
   if (/\.(type|k|hex|id|d)$/.test(p)) return true;
   if (/^q\[\d+\]\.items\[\d+\]\.t$/.test(p)) return true;
+  if (/^maps\[\d+\]\.g\[\d+\]$/.test(p)) return true;
+  if (/^maps\[\d+\]\.c\[\d+\]\[\d+\]$/.test(p)) return true;
+  if (/^people\[\d+\]\.name$/.test(p)) return true;
   if (/^#[0-9A-Fa-f]{3,8}$/.test(String(val).trim())) return true;
   if (/gradient\(/.test(val)) return true;
   return false;
@@ -289,6 +292,15 @@ function shouldSkipIndependent(p, val) {
 
 function shouldSkipStyleTest(p, val) {
   if (shouldSkipGeneric(p, val)) return true;
+  if (/^team\[\d+\]\.(name|skill|learn)$/.test(p)) return true;
+  if (/^sits\[\d+\]\.who$/.test(p)) return true;
+  if (/^sits\[\d+\]\.o\[\d+\]\[0\]$/.test(p)) return true;
+  if (/^speech\[\d+\]\.o\[\d+\]\[0\]$/.test(p)) return true;
+  if (/^(seller|jordan)\.name$/.test(p)) return true;
+  if (/^(partners|offerers)\[\d+\]\.name$/.test(p)) return true;
+  if (/^chat\[\d+\]\.who$/.test(p)) return true;
+  if (/^chat\[\d+\]\.o\[\d+\]\[0\]$/.test(p)) return true;
+  if (/^ui\.nm\./.test(p)) return true;
   if (/^#[0-9A-Fa-f]{3,8}$/.test(String(val).trim())) return true;
   if (/gradient\(/.test(val)) return true;
   return false;
@@ -306,7 +318,7 @@ function shouldSkipEastern(p, val) {
   return false;
 }
 
-const STYLE_NOTE = "Note: These are member tests about decisions and planning. Translate every sentence, including option descriptions. Keep placeholders such as {n}, {t}, {g}, {u} and {p}. Keep dollar amounts and the $ symbol.";
+const STYLE_NOTE = "Note: These are member tests about decisions, planning, leadership and negotiation. Translate every sentence, including option descriptions. Keep placeholders such as {n}, {t}, {g}, {u}, {p} and {s}. Keep dollar amounts and the $ symbol. Keep personal names. Do not translate skill ids such as design, data, client, docs, or style codes such as vis, coa, aff, dem, pac, com, col, cmp, acc, avo.";
 const JUSTICE_NOTE = "Note: Keep answer positions and step types. Do not translate illustration ids (jart), exercise kinds, pair labels, risk codes (low, med, high), or item keys. Keep personal names. Keep placeholder tokens such as {n} and {m}, and keep dollar amounts.";
 const EASTERN_NOTE = "Note: Keep answer positions, step types, illustration ids (zart), exercise kinds, and save keys. Keep Japanese/Chinese terms such as zazen, mushin, wu wei, kaizen, gaman, wabi-sabi, kintsugi, shoshin, ensō. Keep placeholders such as {n}, {m}, {g}, {p}.";
 
@@ -473,7 +485,7 @@ function modeConfig(mode) {
     case "member-test":
       return {
         skip: shouldSkipMemberTest,
-        note: `Note: These are scored member tests. Translate each option on its own and leave the correct option in the same position. In the verbal test, leave the English words being judged in English, including words inside HTML such as CANDID.`,
+        note: `Note: These are scored member tests. Translate each option on its own and leave the correct option in the same position. In the verbal test, leave the English words being judged in English, including words inside HTML such as CANDID. In the mastermind test, keep map grids, clue codes, and personal names unchanged, and keep each contradiction pair intact.`,
       };
     case "style-test":
       return { skip: shouldSkipStyleTest, note: STYLE_NOTE };
@@ -654,10 +666,10 @@ const TARGETS = [
   { id: "matrix-reasoning", type: "json", mode: "test", en: "content/tests/matrix-reasoning/i18n/en.json", out: "content/tests/matrix-reasoning/i18n/{lang}.json" },
   { id: "memory-capacity", type: "json", mode: "test", en: "content/tests/memory-capacity/i18n/en.json", out: "content/tests/memory-capacity/i18n/{lang}.json" },
   { id: "spatial-thinking", type: "json", mode: "test", en: "content/tests/spatial-thinking/i18n/en.json", out: "content/tests/spatial-thinking/i18n/{lang}.json" },
-  ...["verbal-intelligence", "visual-memory", "focus-concentration", "emotional-intelligence"].map((slug) => ({
+  ...["verbal-intelligence", "visual-memory", "focus-concentration", "emotional-intelligence", "blind-spots", "mastermind"].map((slug) => ({
     id: slug, type: "json", mode: "member-test", en: `content/tests/${slug}/i18n/en.json`, out: `content/tests/${slug}/i18n/{lang}.json`,
   })),
-  ...["decision-style", "planning-strategy"].map((slug) => ({
+  ...["decision-style", "planning-strategy", "leadership-style", "negotiation-style"].map((slug) => ({
     id: slug, type: "json", mode: "style-test", en: `content/tests/${slug}/i18n/en.json`, out: `content/tests/${slug}/i18n/{lang}.json`,
   })),
 

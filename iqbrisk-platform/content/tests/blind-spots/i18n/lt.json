@@ -1,0 +1,353 @@
+{
+  "minutes": "10",
+  "ui": {
+    "tag": "Mąstymo šališkumai · 10 minučių",
+    "title": "Atrask savo <em>akląsias zonas</em>",
+    "desc": "Greiti įvertinimai, kasdieniai sprendimai, skaičių galvosūkis, tikimybės ir pasitikėjimo savimi patikra. Tavo smegenys nuolat naudojasi trumpiaisiais keliais: šis testas parodo, kurie iš jų priverčia suklysti.",
+    "parts": "dalys",
+    "minutes": "minutės",
+    "spotsN": "aklosios zonos",
+    "start": "Pradėti testą",
+    "go": "Pradėti",
+    "partOf": "Dalis {n} iš {t}",
+    "next": "Toliau",
+    "confirm": "Patvirtinti",
+    "rules": [
+      "Laiko limito nėra, bet pasitikėk pirmuoju įspūdžiu.",
+      "Kai kurios užduotys yra ne visai tokios, kokios atrodo. Viskas bus paaiškinta pabaigoje.",
+      "Jokio skaičiuoklio ir jokios paieškos.",
+      "Jei išeisi iš programėlės, viskas pristabdoma."
+    ],
+    "disclaimer": "Remiasi klasikiniais Tverskio ir Kahnemano, Wasono, Arkeso ir Blumerio bei Fischhoffo ir kolegų tyrimais apie vertinimą ir sprendimų priėmimą. Tokie šališkumai tam tikru laipsniu būdingi kiekvienam, o vienas trumpas testas gali tik užuomazgomis parodyti tavo polinkius. Tai nėra klinikinis ar standartizuotas vertinimas.",
+    "sec": {
+      "est": {
+        "name": "Greiti įvertinimai",
+        "title": "Pasuk, tada spėk",
+        "instr": "Pasuk atsitiktinių skaičių generatorių, atsakyk į greitą klausimą ir pateik savo geriausią vertinimą."
+      },
+      "dec": {
+        "name": "Kasdieniai sprendimai",
+        "title": "Ką darytum?",
+        "instr": "Keturios trumpos situacijos. Rinkis tai, ką iš tikrųjų darytum, o ne tai, kas tik skamba gerai."
+      },
+      "rule": {
+        "name": "Skaičių galvosūkis",
+        "title": "Atskleisk taisyklę",
+        "instr": "Turiu taisyklę trijų skaičių sekoms, ir 2 · 4 · 6 ją atitinka. Išbandyk savo sekas, kad atrastum taisyklę, o paskui ją įvardyk."
+      },
+      "odds": {
+        "name": "Tikimybės ir šansai",
+        "title": "Pasitikėk savo vertinimu",
+        "instr": "Trys situacijos su skaičiais. Matematikos nereikia: pateik geriausią intuityvų atsakymą."
+      },
+      "sure": {
+        "name": "Kiek tuo tikri?",
+        "title": "Atsakyk, tada įvertink savo pasitikėjimą",
+        "instr": "Aštuoni klausimai su dviem atsakymo variantais. Po kiekvieno pasakyk, kiek tuo tikri: 50% reiškia gryną spėjimą, 100% – visišką tikrumą."
+      }
+    },
+    "rng": "Atsitiktinių skaičių generatorius",
+    "spinB": "Sukti",
+    "got": "Tavo skaičius: {a}",
+    "spinQ": "Pasuk, kad gautum atsitiktinį skaičių.",
+    "seed": "Atitinka taisyklę:",
+    "ruleH": "Nustatyk tris skaičius su rodyklėmis ir paspausk „Testuoti“. Turi iki 10 bandymų.",
+    "testB": "Testuoti",
+    "knowB": "Žinau taisyklę",
+    "fits": "atitinka",
+    "nofit": "ne",
+    "testsLeft": "Liko bandymų: {n}",
+    "ruleQ": "Kokia taisyklė?",
+    "house10": "kiekvienas namas = 10 namų",
+    "sureQ": "Kiek tuo tikri?",
+    "clarity": "Aiškumas",
+    "yourType": "Tavo mąstymo tipas",
+    "mapH": "Tavo aklųjų dėmių žemėlapis",
+    "mapNote": "Tamsesnės zonos – tai vietos, kur tavo mąstymą apėmė migla. Spąstai, į kuriuos patekai: {n} iš 6.",
+    "caught": "Patekai",
+    "clear": "Perpratai",
+    "antiK": "Priešnuodis:",
+    "tipH": "Tavo vienas įprotis",
+    "again": "Atlik testą dar kartą",
+    "pick": {
+      "sure": "saugu",
+      "risk": "rizikinga"
+    },
+    "y": {
+      "anchor": "Generatorius parodė {a} iškart prieš tavo įvertinimą {n}. Pasakei {e}; teisingas atsakymas – {t}.",
+      "sunk": "Pasirinkai ginti jau išleistus pinigus {n} iš 3 sprendimų.",
+      "confirm": "Išbandei {n} testus, ir {x} iš jų galėjo paneigti paprastą dėsningumą. Tavo taisyklė: „{r}“.",
+      "confirmOk": "Teisingai!",
+      "confirmNo": "Tikroji taisyklė buvo paprasta: bet kokie trys didėjantys skaičiai.",
+      "frame": "Istorijoje „išgelbėta“ pasirinkai {g} planą; istorijoje „pamesta“ pasirinkai {l} planą. Abiejose istorijose planai buvo tie patys.",
+      "base": "Taksi: pasakei {a}%, atsakymas – 41%. Testas: pasakei {b}%, atsakymas – apie 9%.",
+      "over": "Tavo vidutinis pasitikėjimas buvo {c}%, o teisus buvai {a}% atvejų."
+    },
+    "backAria": "Atgal į testus",
+    "navLabel": "Testai",
+    "backTests": "Atgal į testus"
+  },
+  "anchors": [
+    {
+      "short": "fortepijono klavišų skaičius",
+      "q": "Ar standartinis fortepijonas turi daugiau ar mažiau nei {a} klavišų?",
+      "less": "Mažiau",
+      "more": "Daugiau",
+      "ask": "Kiek klavišų, manai, jis turi?",
+      "u": "klavišų",
+      "t": 88,
+      "lo": 24,
+      "hi": 220
+    },
+    {
+      "short": "Afrikos šalių skaičius",
+      "q": "Ar Afrikoje yra daugiau ar mažiau nei {a} šalių?",
+      "less": "Mažiau",
+      "more": "Daugiau",
+      "ask": "Kiek, manai, jų yra?",
+      "u": "",
+      "t": 54,
+      "lo": 12,
+      "hi": 140
+    },
+    {
+      "short": "telefono patento metai",
+      "q": "Ar telefonas pirmą kartą buvo patentuotas anksčiau ar vėliau nei {a}?",
+      "less": "Anksčiau",
+      "more": "Vėliau",
+      "ask": "Kuriais metais, manai?",
+      "u": "",
+      "t": 1876,
+      "lo": 1690,
+      "hi": 1960
+    }
+  ],
+  "sunk": {
+    "ski": {
+      "story": "Nusipirkai $100 bilietį į slidinėjimo savaitgalį kurorte Pine Ridge. Vėliau nusipirkai $50 bilietį į Snow Valley, kur, kaip tikiesi, smagiau praleisi laiką. Tada pastebėjai, kad abi kelionės vyksta tą patį savaitgalį, ir nė vieno bilieto negalima nei parduoti, nei grąžinti.",
+      "q": "Į kurią kelionę vyksi?",
+      "t": [
+        [
+          "Pine Ridge",
+          "$100",
+          "Nupirktas pirmas"
+        ],
+        [
+          "Snow Valley",
+          "$50",
+          "Tau smagiau"
+        ]
+      ]
+    },
+    "movie": {
+      "story": "Sumokėjai $15 už filmą. Po trisdešimties minučių tau nuobodu ir visai nesimėgauji. Pinigai negrąžinami.",
+      "q": "Ką tu darai?",
+      "opts": [
+        "Liksiu iki galo: sumokėjau už tai",
+        "Išeisiu ir užsiimsiu tuo, kas man patinka"
+      ]
+    },
+    "app": {
+      "story": "Tavo įmonė naujai programėlei jau išleido $9 mln. iš $10 mln. biudžeto. Konkurentas ką tik paleido geresnę ir pigesnę programėlę, atliekančią tą patį.",
+      "q": "Ar išleisi paskutinius $1 mln., kad užbaigtum savo programėlę?",
+      "opts": [
+        "Taip, užbaigti: jau 90% padaryta",
+        "Ne, sustabdyti ir pinigus panaudoti kitur"
+      ]
+    }
+  },
+  "frame": {
+    "gain": {
+      "story": "Miško gaisras artėja link miesto, kuriame yra 600 namų. Gaisrininkai gali vykdyti vieną iš dviejų planų. Kurį pasirinksi?",
+      "opts": [
+        "A planas: 200 namų bus išgelbėta.",
+        "B planas: 1/3 tikimybė, kad bus išgelbėti visi 600 namų, ir 2/3 tikimybė, kad neišgelbėjama nė vieno."
+      ]
+    },
+    "loss": {
+      "story": "Upės potvynis netrukus pasieks miestą, kuriame yra 600 namų. Inžinieriai gali vykdyti vieną iš dviejų planų. Kurį pasirinksi?",
+      "opts": [
+        "C planas: 400 namų bus prarasta.",
+        "D planas: 1/3 tikimybė, kad nebus prarasta nė vieno namo, ir 2/3 tikimybė, kad bus prarasti visi 600."
+      ]
+    }
+  },
+  "ruleOpts": [
+    "Bet kurie trys didėjantys skaičiai",
+    "Lyginiai skaičiai, didėjantys po 2",
+    "Skaičiai, didėjantys po 2",
+    "Skaičiai, didėjantys vienodais žingsniais"
+  ],
+  "base": {
+    "taxi": {
+      "story": "Vieną naktį taksi atsitrenkė į automobilį ir pabėgo. Šiame mieste:",
+      "facts": [
+        "85% taksi yra žali",
+        "15% taksi yra mėlyni",
+        "Liudininkas teigia, kad taksi buvo mėlynas. Tyrimuose šis liudininkas spalvą nurodo teisingai 80% atvejų"
+      ],
+      "q": "Kokia tikimybė, kad taksi iš tiesų buvo mėlynas?",
+      "t": 41,
+      "typ": 80
+    },
+    "test": {
+      "story": "Retos ligos nustatymui naudojamas patikros testas:",
+      "facts": [
+        "1 iš 100 žmonių serga šia liga",
+        "Testas aptinka 90% žmonių, sergančių šia liga",
+        "Tačiau 9% sveikų žmonių taip pat gauna teigiamą rezultatą"
+      ],
+      "q": "Žmogus gauna teigiamą rezultatą. Kokia tikimybė, kad jis iš tiesų serga?",
+      "t": 9,
+      "typ": 90
+    }
+  },
+  "calib": [
+    {
+      "q": "Kuris miestas yra šiauriau?",
+      "o": [
+        "Londonas",
+        "Kalgary"
+      ],
+      "a": 0
+    },
+    {
+      "q": "Kurioje šalyje gyvena daugiau žmonių?",
+      "o": [
+        "Kanada",
+        "Lenkija"
+      ],
+      "a": 0
+    },
+    {
+      "q": "Kuri planeta turi daugiau žinomų palydovų?",
+      "o": [
+        "Jupiteris",
+        "Saturnas"
+      ],
+      "a": 1
+    },
+    {
+      "q": "Kas buvo pastatyta anksčiau?",
+      "o": [
+        "Stounhendžas",
+        "Didžioji Gizos piramidė"
+      ],
+      "a": 0
+    },
+    {
+      "q": "Kuris didesnis pagal plotą?",
+      "o": [
+        "Grenlandija",
+        "Australija"
+      ],
+      "a": 1
+    },
+    {
+      "q": "Kuris gyvūnas paprastai per parą miega ilgiau?",
+      "o": [
+        "Naminė katė",
+        "Koala"
+      ],
+      "a": 1
+    },
+    {
+      "q": "Kurios planetos paviršius karštesnis?",
+      "o": [
+        "Merkurijus",
+        "Venera"
+      ],
+      "a": 1
+    },
+    {
+      "q": "Kleopatra gyveno laike arčiau…",
+      "o": [
+        "pirmojo nusileidimo Mėnulyje",
+        "Didžiosios piramidės pastatymo"
+      ],
+      "a": 0
+    }
+  ],
+  "types": {
+    "anchor": [
+      "Aidas",
+      "Pirmas skaičius, kurį išgirsti, lieka su tavimi.",
+      "Tavo įvertinimai pasislenka link skaičių, kuriuos ką tik matei, net jei jie atsitiktiniai. Dėl to kainos, atlyginimo pasiūlymai ir užrašai „buvo $199“ veikia stipriau, nei turėtų.",
+      "Prieš bet kokį įvertinimą ar derybas, pirmiausia užsirašyk savo skaičių ir tik tada žiūrėk kitų."
+    ],
+    "sunk": [
+      "Ištikimasis",
+      "Tau sunku atsitraukti nuo to, ką pradėjai.",
+      "Jau išleisti pinigai, laikas ir pastangos traukia tave tęsti, net kai sustoti atneštų daugiau naudos. Ištikimybė – stiprybė, bet ne tada, kai ji skiriama prastoms investicijoms.",
+      "Paklausk savęs: jei būčiau dar nieko neišleidęs (-usi), ar pradėčiau tai šiandien?"
+    ],
+    "confirm": [
+      "Gynėjas",
+      "Gini savo pirmą idėją.",
+      "Kai paaiškinimas tampa įtikinamas, ieškai įrodymų, kurie jį patvirtina, ir retai patikrini, kas jį galėtų sugriauti. Greitai jautiesi teisus (-ė), o tai kartais reiškia, kad nustoji ieškoti per anksti.",
+      "Kiekvienai idėjai rask po testą, kuris galėtų ją paneigti, ir pirmiausia atlik būtent jį."
+    ],
+    "frame": [
+      "Veidrodis",
+      "Formuluotė nulemia tavo pasirinkimą.",
+      "Į pasirinkimą reaguoji tiek pagal tai, kaip jis aprašytas, kiek pagal tai, kas jis yra. „Išgelbėta“ ir „prarasta“ tave traukė skirtingomis kryptimis, nors faktai buvo tie patys.",
+      "Kiekvieną svarbų pasirinkimą suformuluok abiem variantais. Jei atsakymas pasikeičia, neskubėk."
+    ],
+    "base": [
+      "Prožektorius",
+      "Ryški užuomina užtemdo visumą.",
+      "Konkreti detalė, pavyzdžiui, liudininkas ar tyrimo rezultatas, patraukia tavo dėmesį ir nustumia į šoną, kiek iš tikrųjų tai dažna ar reta.",
+      "Pradėk nuo klausimo „kiek tai dažna apskritai?“ ir tik tada koreguok pagal užuominą."
+    ],
+    "over": [
+      "Kapitonas",
+      "Užtikrintas dėl kurso, net ir rūke.",
+      "Tavo užtikrintumas lenkia tavo tikslumą. Ryžtingumas padeda veikti, bet gali paslėpti momentus, kada verta dar kartą pasitikrinti.",
+      "Užtikrintumą išreikšk skaičiumi ir vesk sąskaitą, kaip dažnai būni teisus (-ė)."
+    ],
+    "clear": [
+      "Aiški galva",
+      "Sunku apgauti.",
+      "Šį kartą tave nepagavo nė vienas iš šešių spąstų. Nepaisei atsitiktinių skaičių, vertinai ateitį, o ne praeitį, ir su savo užtikrintumu buvai sąžiningas (-a).",
+      "Išlikyk nuolankus (-i): šališkumai stiprėja streso ir laiko spaudimo metu bei kai tai liečia tave asmeniškai."
+    ]
+  },
+  "bias": {
+    "anchor": [
+      "Inkaro efektas",
+      "Ką tik matytas skaičius, net ir atsitiktinis, traukia tavo įvertinimą link savęs.",
+      "Tversky ir Kahneman 1974 m. tyrime žmonės, matę, kaip laimės ratas sustoja ties 10, įvertino, kad 25 % JT narių – Afrikos šalys. Matę 65 – įvertino 45 %.",
+      "Prieš žiūrėdamas (-a) į kitų skaičius, padaryk savo įvertinimą."
+    ],
+    "sunk": [
+      "Paskendusios sąnaudos",
+      "Jau išleisti pinigai arba praleistas laikas apsunkina pasitraukimą, net kai pasitraukti būtų geriausias pasirinkimas.",
+      "Arkes ir Blumer 1985 m. tyrime 33 iš 61 studento pasirinko $100 slidinėjimo kelionę, kurią, jų manymu, mėgaus mažiau, vien todėl, kad ji kainavo daugiau.",
+      "Vertink tik ateitį: tai, ką jau išlei, prarasta bet kokiu atveju."
+    ],
+    "confirm": [
+      "Patvirtinimo šališkumas",
+      "Idėjas tikriname ieškodami įrodymų, kurie jas patvirtina, o ne tokių, kurie jas galėtų paneigti.",
+      "Peterio Wasono 1960 m. tyrime su šiuo pačiu 2-4-6 galvosūkiu apie 80 % žmonių pirmuoju bandymu įvardijo neteisingą taisyklę.",
+      "Pabandyk įrodyti, kad klysti: išbandyk atvejį, kuris, tavo idėjos teigimu, turėtų žlugti."
+    ],
+    "frame": [
+      "Rėmimo efektas",
+      "Tie patys faktai suvokiami skirtingai, kai jie pateikiami kaip laimėjimai arba kaip nuostoliai.",
+      "Tverskio ir Kahnemano 1981 m. tyrime 72% pasirinko saugų planą, kai jis buvo aprašytas per išgelbėtas gyvybes, bet 78% pasirinko rizikingą planą, kai tas pats rezultatas buvo aprašytas per mirtis.",
+      "Suformuluok variantus atvirkščiai ir patikrink, ar tavo pasirinkimas vis dar galioja."
+    ],
+    "base": [
+      "Bazinio dažnio ignoravimas",
+      "Konkreti užuomina priverčia mus pamiršti, kaip dažnas ar retas tas dalykas yra iš pradžių.",
+      "Taksi uždavinyje dauguma atsako apie 80%, bet teisingas atsakymas – 41%, nes mėlyni taksi yra reti. Atrankinio testo atveju tik apie 9% žmonių, kurių testo rezultatas teigiamas, iš tiesų serga.",
+      "Pradėk nuo bazinio dažnio, o paskui koreguok. Įsivaizduok 100 realių žmonių ar automobilių."
+    ],
+    "over": [
+      "Perdėtas pasitikėjimas savimi",
+      "Jaučiamės užtikrintiau, nei leidžia mūsų tikslumas.",
+      "Klasikiniuose Fischhoffo, Slovico ir Lichtensteino (1977 m.) kalibravimo tyrimuose atsakymai, kuriais žmonės buvo „100% tikri“, apie 20% atvejų pasirodė klaidingi.",
+      "Įvertink savo užtikrintumą skaičiumi ir vėliau pasitikrink, kaip dažnai buvai teisus."
+    ]
+  }
+}

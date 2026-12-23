@@ -258,6 +258,15 @@
     "q34": {
       "title": "Mekkora a <em>szög</em>?",
       "sub": "Az óramutatók között 3:00-kor"
+    },
+    "q02b": {
+      "title": "Melyik <em>lila</em> kör a nagyobb?",
+      "sub": "Nézd meg alaposan, mielőtt válaszolsz",
+      "options": {
+        "a": "Bal",
+        "b": "Azonos méret",
+        "c": "Jobb"
+      }
     }
   },
   "loaderQ": {

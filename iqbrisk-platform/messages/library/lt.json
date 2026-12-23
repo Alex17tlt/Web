@@ -188,6 +188,22 @@
     "planningStrategy": {
       "name": "Planavimo ir strategijos testas",
       "description": "Bokštai, spalvoti kamuoliukai, pristatymo maršrutai ir vandens ąsočiai. Pamatysi, ar pirmiausia planuoji, ar mokaisi darant."
+    },
+    "mastermind": {
+      "name": "Protmeistrio testas",
+      "description": "Išsikas tunelį, palenk šviesą veidrodžiais, pagauk prieštaravimus, išlik ramus, kai provokuoja, ir rask paslėptą lobį."
+    },
+    "blindSpots": {
+      "name": "Aklųjų dėmių testas",
+      "description": "Greiti įvertinimai, kasdieniai sprendimai, skaičių galvosūkis, tikimybės ir pasitikėjimo savimi patikra. Sužinok, kurie mąstymo trumpesiai tave suklaidina."
+    },
+    "leadershipStyle": {
+      "name": "Lyderio stiliaus testas",
+      "description": "Planuok savaitę, deleguok esant spaudimui, įveik sudėtingas akimirkas, pasakyk kalbą komandai ir nustatyk prioritetus."
+    },
+    "negotiationStyle": {
+      "name": "Derybų stiliaus testas",
+      "description": "Derėkis dėl dviračio, pasidalink premija, padalink biurą su kita komanda, atsakyk į įtemptas žinutes ir nustatyk prioritetus."
     }
   },
   "legal": {
@@ -413,7 +429,7 @@
       },
       "tests_all": {
         "name": "Testų kolekcionierius",
-        "description": "Išbandyk visus 10 testų."
+        "description": "Išbandyk visus 14 testų."
       },
       "day_triple": {
         "name": "Trigubas žaidimas",

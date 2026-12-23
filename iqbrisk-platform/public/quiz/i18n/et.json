@@ -258,6 +258,15 @@
     "q34": {
       "title": "Kui suur on <em>nurk</em>?",
       "sub": "Kellaseierite vahel kell 3:00"
+    },
+    "q02b": {
+      "title": "Kumb <em>lilla</em> ring on suurem?",
+      "sub": "Vaata enne vastamist hoolikalt",
+      "options": {
+        "a": "Vasak",
+        "b": "Sama suured",
+        "c": "Parem"
+      }
     }
   },
   "loaderQ": {

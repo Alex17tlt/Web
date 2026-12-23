@@ -11,7 +11,7 @@ import {
   type RenewalForecast,
   type TrialRenewalCohort,
 } from "./revenue-metrics";
-import { getFlowSteps, getQuizFlows, storedFlowCacheKey, TEST_ANALYTICS_FLOW } from "./quiz-flows";
+import { getFlowSteps, getQuizFlows, storedFlowCacheKey, TEST_ANALYTICS_FLOW, TEST_SPLIT_VARIANT } from "./quiz-flows";
 
 export const FUNNEL_STEPS = getFlowSteps("default");
 
@@ -86,6 +86,8 @@ export function nextUtcDay(date: Date): Date {
   return new Date(date.getTime() + 24 * 60 * 60 * 1000);
 }
 
+const HOUR_MS = 60 * 60 * 1000;
+
 export type ResolvedDateBounds = {
   since: Date | null;
   until: Date | null;
@@ -96,12 +98,33 @@ export type ResolvedDateBounds = {
   yesterdayKey: string;
   displayLabel: string;
   isCustom: boolean;
+  /** UTC+3 start hour, 0–23. Full-day ranges use 0. */
+  fromHour: number;
+  /** UTC+3 exclusive end hour, 1–24. 24 means the end of the last selected day. */
+  toHour: number;
 };
+
+function parseHour(value: string | null | undefined, fallback: number, min: number, max: number): number {
+  if (value == null || value === "") return fallback;
+  const hour = Number(value);
+  if (!Number.isInteger(hour) || hour < min || hour > max) return fallback;
+  return hour;
+}
+
+function hourClock(hour: number): string {
+  return `${String(hour).padStart(2, "0")}:00`;
+}
+
+function withFullDayHours(bounds: Omit<ResolvedDateBounds, "fromHour" | "toHour">): ResolvedDateBounds {
+  return { ...bounds, fromHour: 0, toHour: 24 };
+}
 
 export function resolveDateBounds(params: {
   range?: string | null;
   from?: string | null;
   to?: string | null;
+  fromHour?: string | null;
+  toHour?: string | null;
 }): ResolvedDateBounds {
   const today = utcToday();
   const yesterday = utcYesterday();
@@ -116,13 +139,29 @@ export function resolveDateBounds(params: {
     const [start, end] = fromDay.getTime() <= toDay.getTime() ? [fromDay, toDay] : [toDay, fromDay];
     const sKey = dayKey(start);
     const eKey = dayKey(end);
+    let fromHour = parseHour(params.fromHour, 0, 0, 23);
+    let toHour = parseHour(params.toHour, 24, 1, 24);
+    let since = new Date(start.getTime() + fromHour * HOUR_MS);
+    let until = toHour === 24 ? nextUtcDay(end) : new Date(end.getTime() + toHour * HOUR_MS);
+    if (since.getTime() >= until.getTime()) {
+      fromHour = 0;
+      toHour = 24;
+      since = start;
+      until = nextUtcDay(end);
+    }
+    const fullDay = fromHour === 0 && toHour === 24;
     let label = `${sKey} → ${eKey} (UTC+3)`;
     if (sKey === eKey) {
       label = sKey === todayStr ? `Сегодня (${sKey}, UTC+3)` : sKey === yesterdayStr ? `Вчера (${sKey}, UTC+3)` : `${sKey} (UTC+3)`;
     }
+    if (!fullDay) {
+      label = sKey === eKey
+        ? `${sKey} ${hourClock(fromHour)} → ${hourClock(toHour)} (UTC+3)`
+        : `${sKey} ${hourClock(fromHour)} → ${eKey} ${hourClock(toHour)} (UTC+3)`;
+    }
     return {
-      since: start,
-      until: nextUtcDay(end),
+      since,
+      until,
       range: null,
       fromKey: sKey,
       toKey: eKey,
@@ -130,13 +169,15 @@ export function resolveDateBounds(params: {
       yesterdayKey: yesterdayStr,
       displayLabel: label,
       isCustom: true,
+      fromHour,
+      toHour,
     };
   }
 
   const r = params.range;
 
   if (r === "today") {
-    return {
+    return withFullDayHours({
       since: today,
       until: nextUtcDay(today),
       range: "today",
@@ -146,11 +187,11 @@ export function resolveDateBounds(params: {
       yesterdayKey: yesterdayStr,
       displayLabel: `Сегодня (${todayStr}, UTC+3)`,
       isCustom: false,
-    };
+    });
   }
 
   if (r === "yesterday") {
-    return {
+    return withFullDayHours({
       since: yesterday,
       until: today,
       range: "yesterday",
@@ -160,13 +201,13 @@ export function resolveDateBounds(params: {
       yesterdayKey: yesterdayStr,
       displayLabel: `Вчера (${yesterdayStr}, UTC+3)`,
       isCustom: false,
-    };
+    });
   }
 
   if (r === "7") {
     const sevenDaysAgo = new Date(today.getTime() - 6 * 86_400_000);
     const sevenKey = dayKey(sevenDaysAgo);
-    return {
+    return withFullDayHours({
       since: sevenDaysAgo,
       until: nextUtcDay(today),
       range: "7",
@@ -176,13 +217,13 @@ export function resolveDateBounds(params: {
       yesterdayKey: yesterdayStr,
       displayLabel: `Последние 7 дней (${sevenKey} → ${todayStr}, UTC+3)`,
       isCustom: false,
-    };
+    });
   }
 
   if (r === "30") {
     const thirtyDaysAgo = new Date(today.getTime() - 29 * 86_400_000);
     const thirtyKey = dayKey(thirtyDaysAgo);
-    return {
+    return withFullDayHours({
       since: thirtyDaysAgo,
       until: nextUtcDay(today),
       range: "30",
@@ -192,11 +233,11 @@ export function resolveDateBounds(params: {
       yesterdayKey: yesterdayStr,
       displayLabel: `Последние 30 дней (${thirtyKey} → ${todayStr}, UTC+3)`,
       isCustom: false,
-    };
+    });
   }
 
   // "all" or default
-  return {
+  return withFullDayHours({
     since: null,
     until: null,
     range: "all",
@@ -206,7 +247,7 @@ export function resolveDateBounds(params: {
     yesterdayKey: yesterdayStr,
     displayLabel: "Всё время (UTC+3)",
     isCustom: false,
-  };
+  });
 }
 
 export function rangeSince(range: "7" | "30" | "all" | null | string): Date | null {
@@ -505,6 +546,17 @@ export type FunnelRow = {
   continued: number | null;
   /** Drop-off rate from immediately preceding step (0–100%). Null on the first step or when previous had 0 people. */
   dropFromPrev?: number | null;
+  /** Combined /test Q2 rows: share of this variant who also reached Вопрос 3. */
+  q3Conversion?: number | null;
+};
+
+export type Q2SplitConversionRow = {
+  flowId: "default" | typeof TEST_SPLIT_VARIANT;
+  label: string;
+  q2Step: "q02" | "q02b";
+  reachedQ2: number;
+  reachedQ3: number;
+  conversion: number | null;
 };
 
 export type MacroStage = {
@@ -533,19 +585,71 @@ export type MacroFunnelSummary = {
   stages: MacroStage[];
 };
 
+/**
+ * Session-level Q2 → Q3 conversion for the /test split.
+ * Always counts both stored flows, even when a later tab filter is original or new.
+ */
+export function q2SplitConversionReport(
+  since: Date | null,
+  until: Date | null = null,
+  country?: string | null,
+): Q2SplitConversionRow[] {
+  const original = { reachedQ2: 0, reachedQ3: 0 };
+  const circles = { reachedQ2: 0, reachedQ3: 0 };
+  const bySession = new Map<string, Set<string>>();
+  for (const row of getEventRows(since, until, TEST_ANALYTICS_FLOW, country)) {
+    let steps = bySession.get(row.sessionId);
+    if (!steps) bySession.set(row.sessionId, (steps = new Set()));
+    steps.add(row.step);
+  }
+  for (const steps of bySession.values()) {
+    if (steps.has("q02")) {
+      original.reachedQ2++;
+      if (steps.has("q18")) original.reachedQ3++;
+    }
+    if (steps.has("q02b")) {
+      circles.reachedQ2++;
+      if (steps.has("q18")) circles.reachedQ3++;
+    }
+  }
+  return [
+    {
+      flowId: "default",
+      label: "A · треугольники",
+      q2Step: "q02",
+      reachedQ2: original.reachedQ2,
+      reachedQ3: original.reachedQ3,
+      conversion: shareOf(original.reachedQ3, original.reachedQ2),
+    },
+    {
+      flowId: TEST_SPLIT_VARIANT,
+      label: "B · круги",
+      q2Step: "q02b",
+      reachedQ2: circles.reachedQ2,
+      reachedQ3: circles.reachedQ3,
+      conversion: shareOf(circles.reachedQ3, circles.reachedQ2),
+    },
+  ];
+}
+
 /** Screen order for the selected flow (or default). */
 export function funnelReport(since: Date | null, until: Date | null = null, flowId?: string | null, country?: string | null): FunnelRow[] {
   const byStep = stepCounts(since, until, flowId, country);
   const steps = getFlowSteps(flowId);
   const baseline = steps.length ? (byStep.get(steps[0].id) ?? 0) : 0;
   const combinedSplit = !flowId || flowId === "all" || flowId === TEST_ANALYTICS_FLOW;
+  const splitByStep = flowId === TEST_ANALYTICS_FLOW
+    ? new Map(q2SplitConversionReport(since, until, country).map((row) => [row.q2Step, row]))
+    : null;
   let prevPeople: number | null = null;
   return steps.map((step, idx) => {
     const people = byStep.get(step.id) ?? 0;
     let dropFromPrev: number | null = null;
+    let q3Conversion: number | null | undefined;
     const splitQuestion = combinedSplit && (step.id === "q02" || step.id === "q02b");
     if (splitQuestion) {
       dropFromPrev = null;
+      if (splitByStep) q3Conversion = splitByStep.get(step.id as "q02" | "q02b")?.conversion ?? null;
     } else if (idx > 0 && prevPeople !== null && prevPeople > 0) {
       const drop = ((prevPeople - people) / prevPeople) * 100;
       dropFromPrev = Math.max(0, Math.min(100, Math.round(drop * 10) / 10));
@@ -561,6 +665,7 @@ export function funnelReport(since: Date | null, until: Date | null = null, flow
       people,
       continued: shareOf(people, baseline),
       dropFromPrev,
+      q3Conversion,
     };
   });
 }

@@ -258,6 +258,15 @@
     "q34": {
       "title": "Jaki to <em>kąt</em>?",
       "sub": "Między wskazówkami zegara o 3:00"
+    },
+    "q02b": {
+      "title": "Który <em>fioletowy</em> okrąg jest większy?",
+      "sub": "Przyjrzyj się dokładnie, zanim odpowiesz",
+      "options": {
+        "a": "Lewy",
+        "b": "Ten sam rozmiar",
+        "c": "Prawy"
+      }
     }
   },
   "loaderQ": {

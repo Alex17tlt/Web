@@ -188,6 +188,22 @@
     "planningStrategy": {
       "name": "Planerings- och strategitest",
       "description": "Torn, färgade bollar, leveransrutter och vattenkannor. Se om du planerar först eller lär dig genom att göra."
+    },
+    "mastermind": {
+      "name": "Mastermind-testet",
+      "description": "Gräv en tunnel, böj ljus med speglar, fånga motsägelser, håll huvudet kallt trots provokationer och hitta en gömd skatt."
+    },
+    "blindSpots": {
+      "name": "Blinda fläckar-testet",
+      "description": "Snabba uppskattningar, vardagsbeslut, ett sifferpussel, odds och en koll på självförtroendet. Se vilka tankegenvägar som lurar dig."
+    },
+    "leadershipStyle": {
+      "name": "Ledarskapstestet",
+      "description": "Planera veckan, delegera under press, hantera tuffa stunder, håll ett tal inför teamet och bestäm dina prioriteringar."
+    },
+    "negotiationStyle": {
+      "name": "Förhandlingstestet",
+      "description": "Pruta på en cykel, fördela en bonus, dela ett kontor med ett annat team, svara på spända meddelanden och bestäm dina prioriteringar."
     }
   },
   "legal": {
@@ -413,7 +429,7 @@
       },
       "tests_all": {
         "name": "Testsamlare",
-        "description": "Prova alla 10 tester."
+        "description": "Prova alla 14 tester."
       },
       "day_triple": {
         "name": "Trippel",

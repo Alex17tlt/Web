@@ -258,6 +258,15 @@
     "q34": {
       "title": "<em>Açı</em> nedir?",
       "sub": "Saat 3:00'te akrep ve yelkovan arasındaki"
+    },
+    "q02b": {
+      "title": "Hangi <em>mor</em> daire daha büyük?",
+      "sub": "Cevap vermeden önce yakından bak",
+      "options": {
+        "a": "Sol",
+        "b": "Aynı boyut",
+        "c": "Sağ"
+      }
     }
   },
   "loaderQ": {

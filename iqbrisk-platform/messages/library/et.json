@@ -188,6 +188,22 @@
     "planningStrategy": {
       "name": "Planeerimis- ja strateegiatest",
       "description": "Tornid, värvilised pallid, kohaletoimetamise marsruudid ja veekannud. Vaata, kas plaanid kõigepealt või õpid tegemise käigus."
+    },
+    "mastermind": {
+      "name": "Mastermindi test",
+      "description": "Kaeva tunnel, painuta valgust peeglitega, taba vastuolusid, jää provokatsioonides rahulikuks ja leia üles peidetud aare."
+    },
+    "blindSpots": {
+      "name": "Pimedate laikude test",
+      "description": "Kiired hinnangud, igapäevased otsused, arvumõistatus, tõenäosused ja enesekindluse kontroll. Vaata, millised mõtlemise otseteed viivad sind eksiteele."
+    },
+    "leadershipStyle": {
+      "name": "Juhtimisstiili test",
+      "description": "Planeeri oma nädal, delegeeri surve all, tule toime rasketes hetkedes, pea meeskonnale kõne ja sea paika oma prioriteedid."
+    },
+    "negotiationStyle": {
+      "name": "Läbirääkimisstiili test",
+      "description": "Kauple jalgratta hinna üle, jaga boonust, jaga kontorit teise meeskonnaga, vasta pingelistele sõnumitele ja sea paika oma prioriteedid."
     }
   },
   "legal": {
@@ -413,7 +429,7 @@
       },
       "tests_all": {
         "name": "Testide kollektsionäär",
-        "description": "Proovi läbi kõik 10 testi."
+        "description": "Proovi läbi kõik 14 testi."
       },
       "day_triple": {
         "name": "Kolmikmäng",

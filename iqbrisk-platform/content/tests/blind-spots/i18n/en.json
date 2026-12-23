@@ -1,0 +1,353 @@
+{
+  "minutes": "10",
+  "ui": {
+    "tag": "Thinking biases · 10 minutes",
+    "title": "Find your <em>blind spots</em>",
+    "desc": "Quick estimates, everyday decisions, a number puzzle, odds and a confidence check. Your brain takes shortcuts all the time: this test shows which ones trip you up.",
+    "parts": "parts",
+    "minutes": "minutes",
+    "spotsN": "blind spots",
+    "start": "Start the test",
+    "go": "Start",
+    "partOf": "Part {n} of {t}",
+    "next": "Next",
+    "confirm": "Confirm",
+    "rules": [
+      "There is no time limit, but go with your first instinct.",
+      "Some tasks are not quite what they seem. Everything is explained at the end.",
+      "No calculators and no searching.",
+      "Everything pauses if you leave the app."
+    ],
+    "disclaimer": "Based on classic research on judgement and decision making by Tversky and Kahneman, Wason, Arkes and Blumer, and Fischhoff and colleagues. Everyone has these biases to some degree, and one short test can only hint at your tendencies. This is not a clinical or standardised assessment.",
+    "sec": {
+      "est": {
+        "name": "Quick estimates",
+        "title": "Spin, then guess",
+        "instr": "Spin the random number generator, answer a quick question and then give your best estimate."
+      },
+      "dec": {
+        "name": "Everyday decisions",
+        "title": "What would you do?",
+        "instr": "Four short situations. Choose what you would really do, not what sounds right."
+      },
+      "rule": {
+        "name": "Number puzzle",
+        "title": "Crack the rule",
+        "instr": "I have a rule for sequences of three numbers, and 2 · 4 · 6 follows it. Test your own sequences to discover the rule, then name it."
+      },
+      "odds": {
+        "name": "Odds and chances",
+        "title": "Trust your judgement",
+        "instr": "Three situations with numbers. No maths needed: give your best intuitive answer."
+      },
+      "sure": {
+        "name": "How sure are you?",
+        "title": "Answer, then rate your confidence",
+        "instr": "Eight two-choice questions. After each one, say how sure you are: 50% means a pure guess, 100% means certain."
+      }
+    },
+    "rng": "Random number generator",
+    "spinB": "Spin",
+    "got": "Your number: {a}",
+    "spinQ": "Spin to get a random number.",
+    "seed": "Fits the rule:",
+    "ruleH": "Set three numbers with the arrows and press Test. You have up to 10 tests.",
+    "testB": "Test",
+    "knowB": "I know the rule",
+    "fits": "fits",
+    "nofit": "no",
+    "testsLeft": "Tests left: {n}",
+    "ruleQ": "What is the rule?",
+    "house10": "each house = 10 homes",
+    "sureQ": "How sure are you?",
+    "clarity": "Clarity",
+    "yourType": "Your thinking type",
+    "mapH": "Your blind spot map",
+    "mapNote": "Darker zones are where your thinking got fogged. Traps that caught you: {n} of 6.",
+    "caught": "Caught you",
+    "clear": "Saw through it",
+    "antiK": "Antidote:",
+    "tipH": "Your one habit",
+    "again": "Take the test again",
+    "pick": {
+      "sure": "safe",
+      "risk": "risky"
+    },
+    "y": {
+      "anchor": "The generator showed {a} just before you estimated {n}. You said {e}; the real answer is {t}.",
+      "sunk": "You chose to protect money already spent in {n} of 3 decisions.",
+      "confirm": "You ran {n} tests, and {x} of them could have proved a simple pattern wrong. Your rule: \"{r}\".",
+      "confirmOk": "Correct!",
+      "confirmNo": "The real rule was simply any three numbers that go up.",
+      "frame": "In the \"saved\" story you chose the {g} plan; in the \"lost\" story you chose the {l} plan. The plans were the same in both.",
+      "base": "Taxi: you said {a}%, the answer is 41%. Test: you said {b}%, the answer is about 9%.",
+      "over": "Your average confidence was {c}%, and you were right {a}% of the time."
+    },
+    "backAria": "Back to tests",
+    "navLabel": "Tests",
+    "backTests": "Back to tests"
+  },
+  "anchors": [
+    {
+      "short": "the number of piano keys",
+      "q": "Does a standard piano have more or fewer than {a} keys?",
+      "less": "Fewer",
+      "more": "More",
+      "ask": "How many keys do you think it has?",
+      "u": "keys",
+      "t": 88,
+      "lo": 24,
+      "hi": 220
+    },
+    {
+      "short": "the number of countries in Africa",
+      "q": "Are there more or fewer than {a} countries in Africa?",
+      "less": "Fewer",
+      "more": "More",
+      "ask": "How many countries do you think there are?",
+      "u": "",
+      "t": 54,
+      "lo": 12,
+      "hi": 140
+    },
+    {
+      "short": "the year of the telephone patent",
+      "q": "Was the telephone first patented before or after {a}?",
+      "less": "Before",
+      "more": "After",
+      "ask": "In which year, do you think?",
+      "u": "",
+      "t": 1876,
+      "lo": 1690,
+      "hi": 1960
+    }
+  ],
+  "sunk": {
+    "ski": {
+      "story": "You bought a $100 ticket for a ski weekend at Pine Ridge. Later you bought a $50 ticket for Snow Valley, which you expect to enjoy more. Then you notice both trips are on the same weekend, and neither ticket can be sold or returned.",
+      "q": "Which trip do you go on?",
+      "t": [
+        [
+          "Pine Ridge",
+          "$100",
+          "Bought first"
+        ],
+        [
+          "Snow Valley",
+          "$50",
+          "More fun for you"
+        ]
+      ]
+    },
+    "movie": {
+      "story": "You paid $15 for a movie. Thirty minutes in, you are bored and not enjoying it at all. There are no refunds.",
+      "q": "What do you do?",
+      "opts": [
+        "Stay to the end: I paid for it",
+        "Leave and do something I enjoy"
+      ]
+    },
+    "app": {
+      "story": "Your company has spent $9 million of a $10 million budget on a new app. A competitor has just launched a better, cheaper app that does the same thing.",
+      "q": "Do you spend the last $1 million to finish yours?",
+      "opts": [
+        "Yes, finish it: we are 90% there",
+        "No, stop and use the money elsewhere"
+      ]
+    }
+  },
+  "frame": {
+    "gain": {
+      "story": "A wildfire is heading toward a town with 600 homes. Firefighters can follow one of two plans. Which do you choose?",
+      "opts": [
+        "Plan A: 200 homes will be saved.",
+        "Plan B: a 1/3 chance that all 600 homes are saved, and a 2/3 chance that none are saved."
+      ]
+    },
+    "loss": {
+      "story": "A river flood is about to hit a town with 600 homes. Engineers can follow one of two plans. Which do you choose?",
+      "opts": [
+        "Plan C: 400 homes will be lost.",
+        "Plan D: a 1/3 chance that no homes are lost, and a 2/3 chance that all 600 are lost."
+      ]
+    }
+  },
+  "ruleOpts": [
+    "Any three numbers that go up",
+    "Even numbers that go up by 2",
+    "Numbers that go up by 2",
+    "Numbers that go up in equal steps"
+  ],
+  "base": {
+    "taxi": {
+      "story": "One night a taxi hits a car and drives off. In this city:",
+      "facts": [
+        "85% of taxis are green",
+        "15% of taxis are blue",
+        "A witness says it was blue. In tests, this witness names the colour correctly 80% of the time"
+      ],
+      "q": "What is the chance the taxi really was blue?",
+      "t": 41,
+      "typ": 80
+    },
+    "test": {
+      "story": "A screening test is used for a rare condition:",
+      "facts": [
+        "1 in 100 people have the condition",
+        "The test catches 90% of people who have it",
+        "But 9% of healthy people also test positive"
+      ],
+      "q": "Someone tests positive. What is the chance they really have it?",
+      "t": 9,
+      "typ": 90
+    }
+  },
+  "calib": [
+    {
+      "q": "Which city is further north?",
+      "o": [
+        "London",
+        "Calgary"
+      ],
+      "a": 0
+    },
+    {
+      "q": "Which country has more people?",
+      "o": [
+        "Canada",
+        "Poland"
+      ],
+      "a": 0
+    },
+    {
+      "q": "Which planet has more known moons?",
+      "o": [
+        "Jupiter",
+        "Saturn"
+      ],
+      "a": 1
+    },
+    {
+      "q": "Which was built first?",
+      "o": [
+        "Stonehenge",
+        "The Great Pyramid of Giza"
+      ],
+      "a": 0
+    },
+    {
+      "q": "Which is larger by area?",
+      "o": [
+        "Greenland",
+        "Australia"
+      ],
+      "a": 1
+    },
+    {
+      "q": "Which animal usually sleeps more each day?",
+      "o": [
+        "A house cat",
+        "A koala"
+      ],
+      "a": 1
+    },
+    {
+      "q": "Which planet has the hotter surface?",
+      "o": [
+        "Mercury",
+        "Venus"
+      ],
+      "a": 1
+    },
+    {
+      "q": "Cleopatra lived closer in time to…",
+      "o": [
+        "the first Moon landing",
+        "the building of the Great Pyramid"
+      ],
+      "a": 0
+    }
+  ],
+  "types": {
+    "anchor": [
+      "The Echo",
+      "The first number you hear stays with you.",
+      "Your estimates drift toward numbers you saw just before, even random ones. That makes prices, salary offers and \"was $199\" labels more powerful than they should be.",
+      "Before any estimate or negotiation, write down your own number first, then look at theirs."
+    ],
+    "sunk": [
+      "The Loyalist",
+      "It is hard for you to walk away from what you started.",
+      "Money, time and effort already spent pull you to keep going, even when stopping would serve you better. Loyalty is a strength, but not toward bad investments.",
+      "Ask yourself: if I had not spent anything yet, would I start this today?"
+    ],
+    "confirm": [
+      "The Defender",
+      "You protect your first idea.",
+      "Once an explanation clicks, you look for evidence that fits it and rarely test what could break it. You feel right quickly, which sometimes means you stop looking too early.",
+      "For every idea, find one test that could prove it wrong, and run that test first."
+    ],
+    "frame": [
+      "The Mirror",
+      "The wording shapes your choice.",
+      "You react to how a choice is described as much as to what it is. \"Saved\" and \"lost\" pulled you in different directions, even though the facts were the same.",
+      "Rephrase every important choice both ways. If your answer flips, slow down."
+    ],
+    "base": [
+      "The Spotlight",
+      "A vivid clue outshines the big picture.",
+      "A specific detail, like a witness or a test result, grabs your attention and pushes aside how common or rare something is overall.",
+      "Start from \"how common is this in general?\" and only then adjust for the clue."
+    ],
+    "over": [
+      "The Captain",
+      "Sure of the course, even in fog.",
+      "Your confidence runs ahead of your accuracy. Decisiveness helps you act, but it can hide the moments when you should double-check.",
+      "Put a number on your confidence and keep score of how often you are right."
+    ],
+    "clear": [
+      "The Clear Mind",
+      "Hard to fool.",
+      "None of the six traps caught you this time. You ignored random numbers, judged the future instead of the past and kept your confidence honest.",
+      "Stay humble: biases grow under stress, time pressure and when the stakes feel personal."
+    ]
+  },
+  "bias": {
+    "anchor": [
+      "Anchoring",
+      "A number you just saw, even a random one, pulls your estimate toward it.",
+      "In Tversky and Kahneman's 1974 study, people who saw a wheel of fortune stop at 10 estimated that 25% of UN members were African countries. Those who saw 65 estimated 45%.",
+      "Make your own estimate before you look at anyone else's number."
+    ],
+    "sunk": [
+      "Sunk cost",
+      "Money or time already spent makes it harder to quit, even when quitting is the better choice.",
+      "In Arkes and Blumer's 1985 study, 33 of 61 students chose the $100 ski trip they expected to enjoy less, only because it cost more.",
+      "Judge only the future: what you spent is gone either way."
+    ],
+    "confirm": [
+      "Confirmation bias",
+      "We test ideas by looking for evidence that fits them, not evidence that could break them.",
+      "In Peter Wason's 1960 study with this same 2-4-6 puzzle, about 80% of people named the wrong rule on their first try.",
+      "Try to prove yourself wrong: test the case your idea says should fail."
+    ],
+    "frame": [
+      "Framing effect",
+      "The same facts feel different when described as gains or as losses.",
+      "In Tversky and Kahneman's 1981 study, 72% chose the safe plan when it was described in lives saved, but 78% chose the risky plan when the same outcome was described in deaths.",
+      "Restate the options the other way round and check that your choice still holds."
+    ],
+    "base": [
+      "Base rate neglect",
+      "A specific clue makes us forget how common or rare something is in the first place.",
+      "In the taxi problem most people answer about 80%, but the correct answer is 41% because blue taxis are rare. With the screening test, only about 9% of people who test positive are actually ill.",
+      "Start with the base rate, then adjust. Picture 100 real people or cars."
+    ],
+    "over": [
+      "Overconfidence",
+      "We feel more certain than our accuracy justifies.",
+      "In classic calibration studies by Fischhoff, Slovic and Lichtenstein (1977), answers people were \"100% sure\" of were wrong about 20% of the time.",
+      "Put a number on your confidence and check later how often you were right."
+    ]
+  }
+}

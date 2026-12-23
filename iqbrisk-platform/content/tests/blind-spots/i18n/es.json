@@ -1,0 +1,353 @@
+{
+  "minutes": "10",
+  "ui": {
+    "tag": "Sesgos de pensamiento · 10 minutos",
+    "title": "Descubre tus <em>puntos ciegos</em>",
+    "desc": "Estimaciones rápidas, decisiones cotidianas, un acertijo de números, probabilidades y una comprobación de tu confianza. Tu cerebro toma atajos todo el tiempo: este test te muestra cuáles te hacen tropezar.",
+    "parts": "partes",
+    "minutes": "minutos",
+    "spotsN": "puntos ciegos",
+    "start": "Empieza el test",
+    "go": "Empezar",
+    "partOf": "Parte {n} de {t}",
+    "next": "Siguiente",
+    "confirm": "Confirmar",
+    "rules": [
+      "No hay límite de tiempo, pero sigue tu primera intuición.",
+      "Algunas tareas no son exactamente lo que parecen. Todo se explica al final.",
+      "Sin calculadora y sin buscar en internet.",
+      "Todo se pausa si sales de la app."
+    ],
+    "disclaimer": "Basado en investigaciones clásicas sobre el juicio y la toma de decisiones de Tversky y Kahneman, Wason, Arkes y Blumer, y Fischhoff y sus colegas. Todo el mundo tiene estos sesgos en mayor o menor grado, y un test breve solo puede dar una pista sobre tus tendencias. Esto no es una evaluación clínica ni estandarizada.",
+    "sec": {
+      "est": {
+        "name": "Estimaciones rápidas",
+        "title": "Gira y adivina",
+        "instr": "Gira el generador de números aleatorios, responde una pregunta rápida y luego da tu mejor estimación."
+      },
+      "dec": {
+        "name": "Decisiones cotidianas",
+        "title": "¿Qué harías?",
+        "instr": "Cuatro situaciones breves. Elige lo que harías de verdad, no lo que suena bien."
+      },
+      "rule": {
+        "name": "Acertijo de números",
+        "title": "Descifra la regla",
+        "instr": "Tengo una regla para secuencias de tres números, y 2 · 4 · 6 la cumple. Pon a prueba tus propias secuencias para descubrir la regla y luego nómbrala."
+      },
+      "odds": {
+        "name": "Probabilidades y azar",
+        "title": "Confía en tu juicio",
+        "instr": "Tres situaciones con números. No hacen falta matemáticas: da tu mejor respuesta intuitiva."
+      },
+      "sure": {
+        "name": "¿Cómo de seguro estás?",
+        "title": "Responde y valora tu confianza",
+        "instr": "Ocho preguntas con dos opciones. Después de cada una, di cómo de seguro estás: 50 % significa puro azar, 100 % significa certeza total."
+      }
+    },
+    "rng": "Generador de números aleatorios",
+    "spinB": "Girar",
+    "got": "Tu número: {a}",
+    "spinQ": "Gira para obtener un número aleatorio.",
+    "seed": "¿Cumple la regla?",
+    "ruleH": "Ajusta tres números con las flechas y pulsa Probar. Tienes hasta 10 pruebas.",
+    "testB": "Probar",
+    "knowB": "Ya sé la regla",
+    "fits": "Cumple",
+    "nofit": "No",
+    "testsLeft": "Pruebas restantes: {n}",
+    "ruleQ": "¿Cuál es la regla?",
+    "house10": "cada casa = 10 viviendas",
+    "sureQ": "¿Cómo de seguro estás?",
+    "clarity": "Claridad",
+    "yourType": "Tu tipo de pensamiento",
+    "mapH": "Tu mapa de puntos ciegos",
+    "mapNote": "Las zonas más oscuras son donde tu pensamiento se nubló. Trampas que te atraparon: {n} de 6.",
+    "caught": "Te atrapó",
+    "clear": "La descubriste",
+    "antiK": "Antídoto:",
+    "tipH": "Tu hábito clave",
+    "again": "Repetir el test",
+    "pick": {
+      "sure": "seguro",
+      "risk": "arriesgado"
+    },
+    "y": {
+      "anchor": "El generador mostró {a} justo antes de que estimaras {n}. Dijiste {e}; la respuesta real es {t}.",
+      "sunk": "Elegiste proteger el dinero ya gastado en {n} de 3 decisiones.",
+      "confirm": "Hiciste {n} pruebas, y {x} de ellas podrían haber demostrado que un patrón simple era falso. Tu regla: \"{r}\".",
+      "confirmOk": "¡Correcto!",
+      "confirmNo": "La regla real era simplemente cualquier terna de números que vaya en aumento.",
+      "frame": "En la historia de \"salvados\" elegiste el plan {g}; en la de \"perdidos\" elegiste el plan {l}. Los planes eran idénticos en ambos casos.",
+      "base": "Taxi: dijiste {a}%, la respuesta es 41%. Test: dijiste {b}%, la respuesta es aproximadamente 9%.",
+      "over": "Tu confianza media fue del {c}% y acertaste el {a}% de las veces."
+    },
+    "backAria": "Volver a los tests",
+    "navLabel": "Tests",
+    "backTests": "Volver a los tests"
+  },
+  "anchors": [
+    {
+      "short": "el número de teclas de un piano",
+      "q": "¿Un piano estándar tiene más o menos de {a} teclas?",
+      "less": "Menos",
+      "more": "Más",
+      "ask": "¿Cuántas teclas crees que tiene?",
+      "u": "teclas",
+      "t": 88,
+      "lo": 24,
+      "hi": 220
+    },
+    {
+      "short": "el número de países de África",
+      "q": "¿Hay más o menos de {a} países en África?",
+      "less": "Menos",
+      "more": "Más",
+      "ask": "¿Cuántos países crees que hay?",
+      "u": "",
+      "t": 54,
+      "lo": 12,
+      "hi": 140
+    },
+    {
+      "short": "el año de la patente del teléfono",
+      "q": "¿El teléfono se patentó por primera vez antes o después de {a}?",
+      "less": "Antes",
+      "more": "Después",
+      "ask": "¿En qué año crees que fue?",
+      "u": "",
+      "t": 1876,
+      "lo": 1690,
+      "hi": 1960
+    }
+  ],
+  "sunk": {
+    "ski": {
+      "story": "Compraste una entrada de $100 para un fin de semana de esquí en Pine Ridge. Más tarde compraste una entrada de $50 para Snow Valley, que crees que disfrutarás más. Entonces descubres que ambos viajes son el mismo fin de semana y que ninguna de las dos entradas se puede vender ni devolver.",
+      "q": "¿A qué viaje vas?",
+      "t": [
+        [
+          "Pine Ridge",
+          "$100",
+          "Comprada primero"
+        ],
+        [
+          "Snow Valley",
+          "$50",
+          "Más divertido para ti"
+        ]
+      ]
+    },
+    "movie": {
+      "story": "Pagaste $15 por una película. A los treinta minutos te aburres y no la estás disfrutando en absoluto. No hay reembolsos.",
+      "q": "¿Qué haces?",
+      "opts": [
+        "Me quedo hasta el final: lo he pagado",
+        "Me voy y hago algo que me gusta"
+      ]
+    },
+    "app": {
+      "story": "Tu empresa ha gastado $9 millones de un presupuesto de $10 millones en una nueva app. Un competidor acaba de lanzar una app mejor y más barata que hace lo mismo.",
+      "q": "¿Gastas el último $1 millón para terminar la tuya?",
+      "opts": [
+        "Sí, la termino: ya vamos por el 90%",
+        "No, lo paro y uso el dinero en otra cosa"
+      ]
+    }
+  },
+  "frame": {
+    "gain": {
+      "story": "Un incendio forestal avanza hacia un pueblo con 600 viviendas. Los bomberos pueden seguir uno de dos planes. ¿Cuál eliges?",
+      "opts": [
+        "Plan A: se salvarán 200 viviendas.",
+        "Plan B: 1/3 de probabilidad de que se salven las 600 viviendas y 2/3 de probabilidad de que no se salve ninguna."
+      ]
+    },
+    "loss": {
+      "story": "Una inundación fluvial está a punto de azotar un pueblo con 600 viviendas. Los ingenieros pueden seguir uno de dos planes. ¿Cuál eliges?",
+      "opts": [
+        "Plan C: se perderán 400 viviendas.",
+        "Plan D: 1/3 de probabilidad de que no se pierda ninguna vivienda y 2/3 de probabilidad de que se pierdan las 600."
+      ]
+    }
+  },
+  "ruleOpts": [
+    "Cualquier tres números que suban",
+    "Números pares que suben de 2 en 2",
+    "Números que suben de 2 en 2",
+    "Números que suben en pasos iguales"
+  ],
+  "base": {
+    "taxi": {
+      "story": "Una noche, un taxi choca contra un coche y se da a la fuga. En esta ciudad:",
+      "facts": [
+        "El 85% de los taxis son verdes",
+        "El 15% de los taxis son azules",
+        "Un testigo dice que era azul. En las pruebas, este testigo acierta el color el 80% de las veces"
+      ],
+      "q": "¿Cuál es la probabilidad de que el taxi fuera realmente azul?",
+      "t": 41,
+      "typ": 80
+    },
+    "test": {
+      "story": "Se usa una prueba de cribado para una afección poco frecuente:",
+      "facts": [
+        "1 de cada 100 personas tiene la afección",
+        "La prueba detecta al 90% de las personas que la tienen",
+        "Pero el 9% de las personas sanas también da positivo"
+      ],
+      "q": "Alguien da positivo. ¿Cuál es la probabilidad de que realmente la tenga?",
+      "t": 9,
+      "typ": 90
+    }
+  },
+  "calib": [
+    {
+      "q": "¿Qué ciudad está más al norte?",
+      "o": [
+        "Londres",
+        "Calgary"
+      ],
+      "a": 0
+    },
+    {
+      "q": "¿Qué país tiene más habitantes?",
+      "o": [
+        "Canadá",
+        "Polonia"
+      ],
+      "a": 0
+    },
+    {
+      "q": "¿Qué planeta tiene más lunas conocidas?",
+      "o": [
+        "Júpiter",
+        "Saturno"
+      ],
+      "a": 1
+    },
+    {
+      "q": "¿Cuál se construyó primero?",
+      "o": [
+        "Stonehenge",
+        "La Gran Pirámide de Guiza"
+      ],
+      "a": 0
+    },
+    {
+      "q": "¿Cuál es más grande en superficie?",
+      "o": [
+        "Groenlandia",
+        "Australia"
+      ],
+      "a": 1
+    },
+    {
+      "q": "¿Qué animal suele dormir más cada día?",
+      "o": [
+        "Un gato doméstico",
+        "Un koala"
+      ],
+      "a": 1
+    },
+    {
+      "q": "¿Qué planeta tiene la superficie más caliente?",
+      "o": [
+        "Mercurio",
+        "Venus"
+      ],
+      "a": 1
+    },
+    {
+      "q": "Cleopatra vivió más cerca en el tiempo de…",
+      "o": [
+        "el primer alunizaje",
+        "la construcción de la Gran Pirámide"
+      ],
+      "a": 0
+    }
+  ],
+  "types": {
+    "anchor": [
+      "El Eco",
+      "El primer número que oyes se queda contigo.",
+      "Tus estimaciones se dejan arrastrar hacia los números que acabas de ver, aunque sean aleatorios. Por eso los precios, las ofertas de sueldo y las etiquetas de «antes $199» influyen más de lo que deberían.",
+      "Antes de cualquier estimación o negociación, anota primero tu propia cifra y después mira la de los demás."
+    ],
+    "sunk": [
+      "El Leal",
+      "Te cuesta abandonar lo que ya has empezado.",
+      "El dinero, el tiempo y el esfuerzo ya invertidos te empujan a seguir, aunque pararte te convenga más. La lealtad es una fortaleza, pero no con las malas inversiones.",
+      "Pregúntate: si todavía no hubiera gastado nada, ¿empezaría esto hoy?"
+    ],
+    "confirm": [
+      "El Defensor",
+      "Proteges tu primera idea.",
+      "Cuando una explicación te convence, buscas pruebas que encajen con ella y rara vez compruebas qué podría desmontarla. Te sientes en lo cierto muy rápido, y eso a veces hace que dejes de buscar demasiado pronto.",
+      "Para cada idea, encuentra una prueba que pueda refutarla y hazla primero."
+    ],
+    "frame": [
+      "El Espejo",
+      "La forma de plantearlo moldea tu elección.",
+      "Reaccionas a cómo te presentan una opción tanto como a lo que es. «Salvar» y «perder» te llevaron en direcciones distintas, aunque los hechos fueran los mismos.",
+      "Reformula cada decisión importante de las dos maneras. Si tu respuesta cambia, frena."
+    ],
+    "base": [
+      "El Foco",
+      "Una pista llamativa eclipsa el panorama general.",
+      "Un detalle concreto, como un testigo o el resultado de una prueba, acapara tu atención y aparta lo frecuente o raro que es algo en general.",
+      "Empieza por «¿qué frecuencia tiene esto en general?» y solo después ajusta según la pista."
+    ],
+    "over": [
+      "El Capitán",
+      "Seguro del rumbo, incluso con niebla.",
+      "Tu confianza va por delante de tu precisión. La determinación te ayuda a actuar, pero puede ocultar los momentos en los que deberías comprobarlo dos veces.",
+      "Ponle una cifra a tu confianza y lleva la cuenta de cuántas veces aciertas."
+    ],
+    "clear": [
+      "La Mente Despejada",
+      "Difícil de engañar.",
+      "Ninguna de las seis trampas te ha pillado esta vez. Ignoraste los números aleatorios, juzgaste el futuro en vez del pasado y mantuviste tu confianza realista.",
+      "Mantén la humildad: los sesgos crecen con el estrés, la presión del tiempo y cuando sientes que te va algo personal."
+    ]
+  },
+  "bias": {
+    "anchor": [
+      "Anclaje",
+      "Un número que acabas de ver, aunque sea aleatorio, arrastra tu estimación hacia él.",
+      "En el estudio de Tversky y Kahneman de 1974, quienes vieron una ruleta de la fortuna detenerse en el 10 estimaron que el 25% de los miembros de la ONU eran países africanos. Los que vieron el 65 estimaron el 45%.",
+      "Haz tu propia estimación antes de mirar el número de nadie."
+    ],
+    "sunk": [
+      "Coste hundido",
+      "El dinero o el tiempo ya invertidos hacen más difícil abandonar, incluso cuando abandonar es la mejor opción.",
+      "En el estudio de Arkes y Blumer de 1985, 33 de 61 estudiantes eligieron el viaje de esquí de $100 del que esperaban disfrutar menos, solo porque costaba más.",
+      "Juzga solo el futuro: lo que gastaste ya se ha ido de todos modos."
+    ],
+    "confirm": [
+      "Sesgo de confirmación",
+      "Ponemos a prueba las ideas buscando pruebas que las confirmen, no pruebas que podrían desmontarlas.",
+      "En el estudio de Peter Wason de 1960 con este mismo puzzle del 2-4-6, alrededor del 80% de la gente dijo la regla equivocada a la primera.",
+      "Intenta demostrar que te equivocas: pon a prueba el caso que, según tu idea, debería fallar."
+    ],
+    "frame": [
+      "Efecto encuadre",
+      "Los mismos hechos se sienten distintos cuando se describen como ganancias o como pérdidas.",
+      "En el estudio de Tversky y Kahneman de 1981, el 72% eligió el plan seguro cuando se describía en vidas salvadas, pero el 78% eligió el plan arriesgado cuando el mismo resultado se describía en muertes.",
+      "Reformula las opciones al revés y comprueba que tu elección se mantiene."
+    ],
+    "base": [
+      "Negligencia de la tasa base",
+      "Una pista concreta nos hace olvidar lo común o lo raro que es algo de por sí.",
+      "En el problema del taxi, la mayoría de la gente responde alrededor del 80%, pero la respuesta correcta es el 41% porque los taxis azules son raros. Con la prueba de detección, solo alrededor del 9% de las personas que dan positivo están realmente enfermas.",
+      "Empieza con la tasa base y luego ajusta. Imagina 100 personas o coches reales."
+    ],
+    "over": [
+      "Exceso de confianza",
+      "Nos sentimos más seguros de lo que justifica nuestra precisión.",
+      "En los clásicos estudios de calibración de Fischhoff, Slovic y Lichtenstein (1977), las respuestas de las que la gente estaba \"100% segura\" estaban equivocadas alrededor del 20% de las veces.",
+      "Ponle un número a tu confianza y comprueba más tarde con qué frecuencia acertaste."
+    ]
+  }
+}

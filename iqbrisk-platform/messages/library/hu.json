@@ -188,6 +188,22 @@
     "planningStrategy": {
       "name": "Tervezési és stratégiai teszt",
       "description": "Tornyok, színes labdák, kézbesítési útvonalak és vizeskancsók. Nézd meg, előbb tervezel-e, vagy cselekedve tanulsz."
+    },
+    "mastermind": {
+      "name": "Mastermind teszt",
+      "description": "Áss alagutat, hajlítsd meg a fényt tükrökkel, leld fel az ellentmondásokat, maradj higgadt a provokációk közben, és találj rá egy rejtett kincsre."
+    },
+    "blindSpots": {
+      "name": "Vakfolt teszt",
+      "description": "Gyors becslések, hétköznapi döntések, egy számpuzzle, esélyek és egy önbizalom-próba. Tudd meg, mely gondolkodási rövidítések csapnak be rád."
+    },
+    "leadershipStyle": {
+      "name": "Vezetői stílus teszt",
+      "description": "Tervezd meg a heted, delegálj nyomás alatt, kezeld a nehéz pillanatokat, tarts beszédet a csapatnak, és tűzd ki a prioritásaidat."
+    },
+    "negotiationStyle": {
+      "name": "Tárgyalási stílus teszt",
+      "description": "Alkudj meg egy bicikli árán, oszd szét a bónuszt, ossz meg egy irodát egy másik csapattal, válaszolj feszült üzenetekre, és tűzd ki a prioritásaidat."
     }
   },
   "legal": {
@@ -413,7 +429,7 @@
       },
       "tests_all": {
         "name": "Tesztgyűjtő",
-        "description": "Próbáld ki mind a 10 tesztet."
+        "description": "Próbáld ki mind a 14 tesztet."
       },
       "day_triple": {
         "name": "Tripla teljesítés",

@@ -188,6 +188,22 @@
     "planningStrategy": {
       "name": "Planungs- und Strategietest",
       "description": "Türme, farbige Bälle, Lieferwege und Wasserkrüge. Finde heraus, ob du erst planst oder durch Ausprobieren lernst."
+    },
+    "mastermind": {
+      "name": "Mastermind-Test",
+      "description": "Grabe einen Tunnel, lenke Licht mit Spiegeln, entlarve Widersprüche, bleib bei Provokationen ruhig und finde einen versteckten Schatz."
+    },
+    "blindSpots": {
+      "name": "Blinde-Flecken-Test",
+      "description": "Schnelle Schätzungen, Alltagsentscheidungen, ein Zahlenrätsel, Wahrscheinlichkeiten und ein Selbstvertrauens-Check. Finde heraus, welche Denk-Abkürzungen dich austricksen."
+    },
+    "leadershipStyle": {
+      "name": "Führungsstil-Test",
+      "description": "Plane deine Woche, delegiere unter Druck, meister schwierige Momente, halte eine Teamrede und setz deine Prioritäten."
+    },
+    "negotiationStyle": {
+      "name": "Verhandlungsstil-Test",
+      "description": "Feilsche um ein Fahrrad, teile einen Bonus auf, teil dir ein Büro mit einem anderen Team, beantworte heikle Nachrichten und setz deine Prioritäten."
     }
   },
   "legal": {
@@ -413,7 +429,7 @@
       },
       "tests_all": {
         "name": "Test-Sammler",
-        "description": "Probiere alle 10 Tests aus."
+        "description": "Probiere alle 14 Tests aus."
       },
       "day_triple": {
         "name": "Drei am Tag",

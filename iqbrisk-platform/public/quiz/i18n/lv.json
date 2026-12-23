@@ -258,6 +258,15 @@
     "q34": {
       "title": "Kāds ir <em>leņķis</em>?",
       "sub": "Starp pulksteņa rādītājiem plkst. 3:00"
+    },
+    "q02b": {
+      "title": "Kurš <em>violets</em> aplis ir lielāks?",
+      "sub": "Apskaties rūpīgi, pirms atbildi",
+      "options": {
+        "a": "Pa kreisi",
+        "b": "Vienāda izmēra",
+        "c": "Pa labi"
+      }
     }
   },
   "loaderQ": {

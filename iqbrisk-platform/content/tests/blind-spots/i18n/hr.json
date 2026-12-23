@@ -1,0 +1,353 @@
+{
+  "minutes": "10",
+  "ui": {
+    "tag": "Pristranosti mišljenja · 10 minuta",
+    "title": "Otkrij svoje <em>slijepe točke</em>",
+    "desc": "Brze procjene, svakodnevne odluke, zagonetka s brojevima, šanse i provjera samopouzdanja. Tvoj mozak stalno koristi prečace: ovaj test pokazuje na kojima se spotičeš.",
+    "parts": "dijelova",
+    "minutes": "minuta",
+    "spotsN": "slijepe točke",
+    "start": "Započni test",
+    "go": "Počni",
+    "partOf": "Dio {n} od {t}",
+    "next": "Dalje",
+    "confirm": "Potvrdi",
+    "rules": [
+      "Nema vremenskog ograničenja, ali vjeruj svom prvom instinktu.",
+      "Neki zadaci nisu baš onakvi kakvima se čine. Sve se objašnjava na kraju.",
+      "Bez kalkulatora i bez pretraživanja.",
+      "Sve se pauzira ako izađeš iz aplikacije."
+    ],
+    "disclaimer": "Temeljeno na klasičnim istraživanjima o prosuđivanju i donošenju odluka Tverskyja i Kahnemana, Wasona, Arkesa i Blumera te Fischhoffa i suradnika. Svi u nekoj mjeri imaju ovakve pristranosti, a jedan kratak test može samo nagovijestiti tvoje sklonosti. Ovo nije klinička ni standardizirana procjena.",
+    "sec": {
+      "est": {
+        "name": "Brze procjene",
+        "title": "Zavrti, pa pogodi",
+        "instr": "Zavrti generator slučajnih brojeva, odgovori na kratko pitanje i daj svoju najbolju procjenu."
+      },
+      "dec": {
+        "name": "Svakodnevne odluke",
+        "title": "Što bi učinio/la?",
+        "instr": "Četiri kratke situacije. Odaberi što bi stvarno učinio/la, a ne što zvuči ispravno."
+      },
+      "rule": {
+        "name": "Zagonetka s brojevima",
+        "title": "Provali pravilo",
+        "instr": "Imam pravilo za nizove od tri broja, a 2 · 4 · 6 ga slijedi. Testiraj vlastite nizove da otkriješ pravilo, a zatim ga imenuj."
+      },
+      "odds": {
+        "name": "Šanse i vjerojatnosti",
+        "title": "Vjeruj svom prosuđivanju",
+        "instr": "Tri situacije s brojevima. Matematika nije potrebna: daj svoj najbolji intuitivni odgovor."
+      },
+      "sure": {
+        "name": "Koliko si siguran/na?",
+        "title": "Odgovori, a zatim procijeni svoje samopouzdanje",
+        "instr": "Osmo pitanja s po dva odgovora. Nakon svakog reci koliko si siguran/na: 50% znači čisto nagađanje, 100% znači potpunu sigurnost."
+      }
+    },
+    "rng": "Generator slučajnih brojeva",
+    "spinB": "Zavrti",
+    "got": "Tvoj broj: {a}",
+    "spinQ": "Zavrti da dobiješ slučajan broj.",
+    "seed": "Odgovara pravilu:",
+    "ruleH": "Postavi tri broja strelicama i pritisni Testiraj. Imaš najviše 10 testova.",
+    "testB": "Testiraj",
+    "knowB": "Znam pravilo",
+    "fits": "odgovara",
+    "nofit": "ne",
+    "testsLeft": "Preostalo testova: {n}",
+    "ruleQ": "Što je pravilo?",
+    "house10": "svaka kuća = 10 domova",
+    "sureQ": "Koliko si siguran/na?",
+    "clarity": "Bistrina",
+    "yourType": "Tvoj tip razmišljanja",
+    "mapH": "Karta tvojih slijepih točaka",
+    "mapNote": "Tamnija područja su ona gdje ti je razmišljanje zamagljeno. Zamke koje su te uhvatile: {n} od 6.",
+    "caught": "Uhvatila te",
+    "clear": "Prozreo/la si je",
+    "antiK": "Protuotrov:",
+    "tipH": "Tvoja jedna navika",
+    "again": "Ponovi test",
+    "pick": {
+      "sure": "sigurno",
+      "risk": "rizično"
+    },
+    "y": {
+      "anchor": "Generator je pokazao {a} neposredno prije tvoje procjene {n}. Rekao/la si {e}; točan odgovor je {t}.",
+      "sunk": "Odlučio/la si zaštititi već potrošeni novac u {n} od 3 odluke.",
+      "confirm": "Napravio/la si {n} testova, a {x} od njih moglo je opovrgnuti jednostavan obrazac. Tvoje pravilo: \"{r}\".",
+      "confirmOk": "Točno!",
+      "confirmNo": "Pravo pravilo bilo je jednostavno: bilo koja tri broja koja rastu.",
+      "frame": "U priči \"spašeno\" odabrao/la si plan {g}; u priči \"izgubljeno\" odabrao/la si plan {l}. Planovi su bili isti u obje.",
+      "base": "Taksi: rekao/la si {a}%, a točan odgovor je 41%. Test: rekao/la si {b}%, a odgovor je oko 9%.",
+      "over": "Tvoje prosječno samopouzdanje bilo je {c}%, a bio/la si u pravu u {a}% slučajeva."
+    },
+    "backAria": "Natrag na testove",
+    "navLabel": "Testovi",
+    "backTests": "Natrag na testove"
+  },
+  "anchors": [
+    {
+      "short": "broj tipki na klaviru",
+      "q": "Ima li standardni klavir više ili manje od {a} tipki?",
+      "less": "Manje",
+      "more": "Više",
+      "ask": "Koliko tipki misliš da ih ima?",
+      "u": "tipki",
+      "t": 88,
+      "lo": 24,
+      "hi": 220
+    },
+    {
+      "short": "broj država u Africi",
+      "q": "Ima li u Africi više ili manje od {a} država?",
+      "less": "Manje",
+      "more": "Više",
+      "ask": "Koliko država misliš da ih ima?",
+      "u": "",
+      "t": 54,
+      "lo": 12,
+      "hi": 140
+    },
+    {
+      "short": "godina patenta za telefon",
+      "q": "Je li telefon prvi put patentiran prije ili poslije {a}?",
+      "less": "Prije",
+      "more": "Poslije",
+      "ask": "U kojoj godini, po tvom mišljenju?",
+      "u": "",
+      "t": 1876,
+      "lo": 1690,
+      "hi": 1960
+    }
+  ],
+  "sunk": {
+    "ski": {
+      "story": "Kupio/la si kartu od $100 za skijaški vikend na Pine Ridgeu. Kasnije si kupio/la kartu od $50 za Snow Valley, od koje očekuješ više zabave. Onda primijetiš da su oba izleta isti vikend i da se nijedna karta ne može prodati ni vratiti.",
+      "q": "Na koji izlet ideš?",
+      "t": [
+        [
+          "Pine Ridge",
+          "$100",
+          "Kupljena prva"
+        ],
+        [
+          "Snow Valley",
+          "$50",
+          "Više zabave za tebe"
+        ]
+      ]
+    },
+    "movie": {
+      "story": "Platio/la si $15 za film. Nakon trideset minuta dosadio ti je i uopće ga ne uživaš. Povrat novca nije moguć.",
+      "q": "Što ćeš učiniti?",
+      "opts": [
+        "Ostanem do kraja: platio/la sam za to",
+        "Otiđem i napravim nešto što volim"
+      ]
+    },
+    "app": {
+      "story": "Tvoja je tvrtka potrošila $9 milijuna od budžeta od $10 milijuna na novu aplikaciju. Konkurent je upravo lansirao bolju i jeftiniju aplikaciju koja radi isto.",
+      "q": "Potrošiš li zadnji $1 milijun da dovršiš svoju aplikaciju?",
+      "opts": [
+        "Da, dovršimo je: već smo na 90%",
+        "Ne, stanemo i novac iskoristimo drugdje"
+      ]
+    }
+  },
+  "frame": {
+    "gain": {
+      "story": "Šumski požar kreće prema gradu s 600 kuća. Vatrogasci mogu slijediti jedan od dva plana. Koji biraš?",
+      "opts": [
+        "Plan A: 200 kuća bit će spašeno.",
+        "Plan B: 1/3 šanse da će svih 600 kuća biti spašeno, a 2/3 šanse da nijedna neće biti spašena."
+      ]
+    },
+    "loss": {
+      "story": "Riječna poplava uskoro će pogoditi grad s 600 kuća. Inženjeri mogu slijediti jedan od dva plana. Koji biraš?",
+      "opts": [
+        "Plan C: 400 kuća bit će izgubljeno.",
+        "Plan D: 1/3 šanse da nijedna kuća ne bude izgubljena, a 2/3 šanse da svih 600 bude izgubljeno."
+      ]
+    }
+  },
+  "ruleOpts": [
+    "Bilo koja tri broja koja rastu",
+    "Parni brojevi koji rastu za 2",
+    "Brojevi koji rastu za 2",
+    "Brojevi koji rastu u jednakim koracima"
+  ],
+  "base": {
+    "taxi": {
+      "story": "Jedne noći taksi udari u auto i odveze se. U ovom gradu:",
+      "facts": [
+        "85% taksija je zelenih",
+        "15% taksija je plavih",
+        "Svjedok kaže da je bio plav. U testovima taj svjedok boju pogodi točno u 80% slučajeva"
+      ],
+      "q": "Kolika je šansa da je taksi zaista bio plav?",
+      "t": 41,
+      "typ": 80
+    },
+    "test": {
+      "story": "Probirni test koristi se za rijetko stanje:",
+      "facts": [
+        "1 od 100 ljudi ima to stanje",
+        "Test otkrije 90% ljudi koji ga imaju",
+        "No 9% zdravih ljudi također ima pozitivan nalaz"
+      ],
+      "q": "Netko ima pozitivan nalaz. Kolika je šansa da stanje stvarno ima?",
+      "t": 9,
+      "typ": 90
+    }
+  },
+  "calib": [
+    {
+      "q": "Koji je grad sjevernije?",
+      "o": [
+        "London",
+        "Calgary"
+      ],
+      "a": 0
+    },
+    {
+      "q": "Koja zemlja ima više stanovnika?",
+      "o": [
+        "Kanada",
+        "Poljska"
+      ],
+      "a": 0
+    },
+    {
+      "q": "Koji planet ima više poznatih mjeseca?",
+      "o": [
+        "Jupiter",
+        "Saturn"
+      ],
+      "a": 1
+    },
+    {
+      "q": "Što je sagrađeno prvo?",
+      "o": [
+        "Stonehenge",
+        "Velika piramida u Gizi"
+      ],
+      "a": 0
+    },
+    {
+      "q": "Što je veće po površini?",
+      "o": [
+        "Grenland",
+        "Australija"
+      ],
+      "a": 1
+    },
+    {
+      "q": "Koja životinja obično dnevno spava više?",
+      "o": [
+        "Kućna mačka",
+        "Koala"
+      ],
+      "a": 1
+    },
+    {
+      "q": "Koji planet ima topliju površinu?",
+      "o": [
+        "Merkur",
+        "Venera"
+      ],
+      "a": 1
+    },
+    {
+      "q": "Kleopatra je živjela vremenski bliže…",
+      "o": [
+        "prvom slijetanju na Mjesec",
+        "gradnji Velike piramide"
+      ],
+      "a": 0
+    }
+  ],
+  "types": {
+    "anchor": [
+      "Jeka",
+      "Prvi broj koji čuješ ostaje s tobom.",
+      "Tvoje procjene naginju brojevima koje si upravo vidio/la, čak i potpuno slučajnima. Zato cijene, ponude plaće i natpisi poput \"bilo je $199\" djeluju jače nego što bi trebalo.",
+      "Prije svake procjene ili pregovora prvo zapiši svoj broj, a tek onda pogledaj njihov."
+    ],
+    "sunk": [
+      "Lojalist",
+      "Teško ti je odustati od onoga što si započeo/la.",
+      "Već uloženi novac, vrijeme i trud vuku te da nastaviš, čak i kad bi ti bilo bolje da odustaneš. Vjernost je snaga, ali ne i prema lošim ulaganjima.",
+      "Zapitaj se: da još ništa nisam uložio/la, bih li ovo započeo/la danas?"
+    ],
+    "confirm": [
+      "Branič",
+      "Štitiš svoju prvu ideju.",
+      "Čim ti se objašnjenje posloži, tražiš dokaze koji mu se uklapaju i rijetko testiraš što bi ga moglo oboriti. Brzo osjetiš da si u pravu, što ponekad znači da prestaneš tražiti prerano.",
+      "Za svaku ideju pronađi jedan test koji bi je mogao oboriti i prvo napravi baš taj test."
+    ],
+    "frame": [
+      "Zrcalo",
+      "Formulacija oblikuje tvoj izbor.",
+      "Na tvoj izbor jednako utječe kako je opisan kao i što on zapravo jest. \"Spašeno\" i \"izgubljeno\" vukla su te u različitim smjerovima, iako su činjenice bile iste.",
+      "Svaku važnu odluku formuliraj na oba načina. Ako ti se odgovor promijeni, uspori."
+    ],
+    "base": [
+      "Reflektor",
+      "Upečatljiv trag zasjenjuje širu sliku.",
+      "Konkretan detalj, poput svjedoka ili rezultata testa, privuče tvoju pažnju i potisne pitanje koliko je nešto općenito često ili rijetko.",
+      "Kreni od pitanja \"koliko je ovo uopće često?\" i tek onda prilagodi procjenu tragu."
+    ],
+    "over": [
+      "Kapetan",
+      "Siguran u smjer, čak i u magli.",
+      "Tvoje samopouzdanje juri ispred tvoje točnosti. Odlučnost ti pomaže djelovati, ali može sakriti trenutke u kojima bi trebalo još jednom provjeriti.",
+      "Daj samopouzdanju brojčanu ocjenu i bilježi koliko često si u pravu."
+    ],
+    "clear": [
+      "Bistar um",
+      "Teško te je prevariti.",
+      "Ovaj put te nije uhvatila nijedna od šest zamki. Zanemario/la si slučajne brojeve, sudio/la o budućnosti umjesto o prošlosti i držao/la samopouzdanje realnim.",
+      "Ostani skroman/na: pristranosti rastu pod stresom, vremenskim pritiskom i kad su ulozi osobni."
+    ]
+  },
+  "bias": {
+    "anchor": [
+      "Sidrenje",
+      "Broj koji si upravo vidio/la, čak i ako je slučajan, povlači tvoju procjenu prema sebi.",
+      "U studiji Tverskog i Kahnemana iz 1974. ljudi kojima se točak sreće zaustavio na 10 procijenili su da je 25% članica UN-a afričkih država. Oni koji su vidjeli 65 procijenili su 45%.",
+      "Napravi vlastitu procjenu prije nego što pogledaš tuđi broj."
+    ],
+    "sunk": [
+      "Potoplteni trošak",
+      "Već potrošeni novac ili vrijeme otežavaju odustajanje, čak i kad je odustajanje bolji izbor.",
+      "U studiji Arkesa i Blumera iz 1985. 33 od 61 studenta odabralo je skijaški izlet od $100 od kojeg su očekivali manje uživanje, samo zato što je koštao više.",
+      "Vrednuj samo budućnost: ono što je već potrošeno nestalo je u svakom slučaju."
+    ],
+    "confirm": [
+      "Pristranost potvrđivanja",
+      "Ideje testiramo tražeći dokaze koji ih potvrđuju, a ne dokaze koji bi ih mogli oboriti.",
+      "U studiji Petera Wasona iz 1960. s ovim istim zadatkom 2-4-6, oko 80% ljudi prvi put je navelo pogrešno pravilo.",
+      "Pokušaj dokazati da si u krivu: testiraj slučaj za koji tvoja ideja tvrdi da bi trebao propasti."
+    ],
+    "frame": [
+      "Efekt okvira",
+      "Iste činjenice djeluju drugačije kad su opisane kao dobitci ili kao gubici.",
+      "U studiji Tverskog i Kahnemana iz 1981. 72% ljudi odabralo je siguran plan kad je opisan brojem spašenih života, ali je 78% odabralo rizični plan kad je isti ishod opisan brojem smrti.",
+      "Preformuliraj opcije obrnuto i provjeri vrijedi li tvoj izbor i dalje."
+    ],
+    "base": [
+      "Zanemarivanje osnovne stope",
+      "Konkretnan trag navede nas da zaboravimo koliko je nešto uopće često ili rijetko.",
+      "U problemu s taksijem većina ljudi odgovori oko 80%, ali točan odgovor je 41% jer su plavi taksiji rijetki. Kod probirnog testa stvarno je bolesno samo oko 9% ljudi s pozitivnim rezultatom.",
+      "Kreni od osnovne stope, pa tek onda prilagođavaj. Zamisli 100 stvarnih ljudi ili automobila."
+    ],
+    "over": [
+      "Pretjerano samopouzdanje",
+      "Osjećamo se sigurnije nego što naša točnost to opravdava.",
+      "U klasičnim studijama kalibracije Fischhoffa, Slovica i Lichtensteina (1977), odgovori u koje su ljudi bili \"100% sigurni\" bili su pogrešni u oko 20% slučajeva.",
+      "Daj brojku svojoj sigurnosti i kasnije provjeri koliko često je tvoja procjena bila točna."
+    ]
+  }
+}

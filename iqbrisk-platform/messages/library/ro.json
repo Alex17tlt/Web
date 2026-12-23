@@ -188,6 +188,22 @@
     "planningStrategy": {
       "name": "Test de planificare și strategie",
       "description": "Turnuri, bile colorate, rute de livrare și vase cu apă. Vezi dacă planifici întâi sau înveți făcând."
+    },
+    "mastermind": {
+      "name": "Testul Mastermind",
+      "description": "Săpă un tunel, deviază lumina cu oglinzi, prinde contradicțiile, rămâi calm la provocări și găsește o comoară ascunsă."
+    },
+    "blindSpots": {
+      "name": "Testul punctelor oarbe",
+      "description": "Estimări rapide, decizii de zi cu zi, un puzzle cu numere, probabilități și un test de încredere. Vezi ce scurtături de gândire te încurcă."
+    },
+    "leadershipStyle": {
+      "name": "Testul stilului de leadership",
+      "description": "Planifică-ți săptămâna, delegă sub presiune, gestionează momentele dificile, ține un discurs în fața echipei și stabilește-ți prioritățile."
+    },
+    "negotiationStyle": {
+      "name": "Testul stilului de negociere",
+      "description": "Târguiește prețul unei biciclete, împarte un bonus, împarte un birou cu o altă echipă, răspunde la mesaje tensionate și stabilește-ți prioritățile."
     }
   },
   "legal": {
@@ -413,7 +429,7 @@
       },
       "tests_all": {
         "name": "Colecționar de teste",
-        "description": "Încearcă toate cele 10 teste."
+        "description": "Încearcă toate cele 14 teste."
       },
       "day_triple": {
         "name": "Triplă reușită",

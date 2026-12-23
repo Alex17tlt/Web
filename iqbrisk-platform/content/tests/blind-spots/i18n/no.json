@@ -1,0 +1,353 @@
+{
+  "minutes": "10",
+  "ui": {
+    "tag": "Tenkefeil · 10 minutter",
+    "title": "Finn dine <em>blinde flekker</em>",
+    "desc": "Hurtige anslag, hverdagsvalg, en tallgåte, odds og en sjekk av sikkerheten din. Hjernen tar snarveier hele tiden: Denne testen viser hvilke som får deg til å snuble.",
+    "parts": "deler",
+    "minutes": "minutter",
+    "spotsN": "blinde flekker",
+    "start": "Start testen",
+    "go": "Start",
+    "partOf": "Del {n} av {t}",
+    "next": "Neste",
+    "confirm": "Bekreft",
+    "rules": [
+      "Det er ingen tidsbegrensning, men følg førsteinstinktet ditt.",
+      "Noen oppgaver er ikke helt som de ser ut. Alt forklares til slutt.",
+      "Ingen kalkulatorer og ingen søking.",
+      "Alt settes på pause hvis du forlater appen."
+    ],
+    "disclaimer": "Basert på klassisk forskning om dømmekraft og beslutningstaking av Tversky og Kahneman, Wason, Arkes og Blumer, samt Fischhoff og kolleger. Alle har disse skjevhetene i noen grad, og én kort test kan bare antyde tendensene dine. Dette er ikke en klinisk eller standardisert vurdering.",
+    "sec": {
+      "est": {
+        "name": "Hurtige anslag",
+        "title": "Spinn og gjett",
+        "instr": "Spinn den tilfeldige tallgeneratoren, svar på et kjapt spørsmål og gi deretter ditt beste anslag."
+      },
+      "dec": {
+        "name": "Hverdagsvalg",
+        "title": "Hva ville du gjort?",
+        "instr": "Fire korte situasjoner. Velg det du faktisk ville gjort, ikke det som høres riktig ut."
+      },
+      "rule": {
+        "name": "Tallgåte",
+        "title": "Knakk regelen",
+        "instr": "Jeg har en regel for sekvenser av tre tall, og 2 · 4 · 6 følger den. Test dine egne sekvenser for å oppdage regelen, og navngi den deretter."
+      },
+      "odds": {
+        "name": "Odds og sjanser",
+        "title": "Stol på dømmekraften din",
+        "instr": "Tre situasjoner med tall. Ingen matte nødvendig: gi det beste intuitive svaret ditt."
+      },
+      "sure": {
+        "name": "Hvor sikker er du?",
+        "title": "Svar, og angi hvor sikker du er",
+        "instr": "Åtte spørsmål med to svaralternativer. Etter hvert spørsmål oppgir du hvor sikker du er: 50 % betyr ren gjetting, 100 % betyr helt sikker."
+      }
+    },
+    "rng": "Tilfeldig tallgenerator",
+    "spinB": "Spinn",
+    "got": "Tallet ditt: {a}",
+    "spinQ": "Spinn for å få et tilfeldig tall.",
+    "seed": "Passer regelen:",
+    "ruleH": "Sett tre tall med pilene og trykk Test. Du har opptil 10 forsøk.",
+    "testB": "Test",
+    "knowB": "Jeg vet regelen",
+    "fits": "passer",
+    "nofit": "nei",
+    "testsLeft": "Forsøk igjen: {n}",
+    "ruleQ": "Hva er regelen?",
+    "house10": "hvert hus = 10 hjem",
+    "sureQ": "Hvor sikker er du?",
+    "clarity": "Klarhet",
+    "yourType": "Din tenketype",
+    "mapH": "Kartet over dine blinde flekker",
+    "mapNote": "Mørkere soner er der tenkningen din ble tåkete. Feller som fanget deg: {n} av 6.",
+    "caught": "Fanget deg",
+    "clear": "Så gjennom den",
+    "antiK": "Motgift:",
+    "tipH": "Din ene vane",
+    "again": "Ta testen igjen",
+    "pick": {
+      "sure": "trygt",
+      "risk": "risikabelt"
+    },
+    "y": {
+      "anchor": "Generatoren viste {a} like før du estimerte {n}. Du sa {e}; det riktige svaret er {t}.",
+      "sunk": "I {n} av 3 beslutninger valgte du å beskytte penger som allerede var brukt.",
+      "confirm": "Du kjørte {n} tester, og {x} av dem kunne ha motbevist et enkelt mønster. Regelen din: «{r}».",
+      "confirmOk": "Riktig!",
+      "confirmNo": "Den egentlige regelen var ganske enkelt tre vilkårlige tall som stiger.",
+      "frame": "I «spart»-historien valgte du {g}-planen; i «tapt»-historien valgte du {l}-planen. Planene var de samme i begge.",
+      "base": "Taxi: du sa {a}%, svaret er 41%. Test: du sa {b}%, svaret er rundt 9%.",
+      "over": "Gjennomsnittssikkerheten din var {c}%, og du hadde rett {a}% av gangene."
+    },
+    "backAria": "Tilbake til testene",
+    "navLabel": "Tester",
+    "backTests": "Tilbake til testene"
+  },
+  "anchors": [
+    {
+      "short": "antall tangenter på et piano",
+      "q": "Har et standardpiano flere eller færre enn {a} tangenter?",
+      "less": "Færre",
+      "more": "Flere",
+      "ask": "Hvor mange tangenter tror du det har?",
+      "u": "tangenter",
+      "t": 88,
+      "lo": 24,
+      "hi": 220
+    },
+    {
+      "short": "antall land i Afrika",
+      "q": "Er det flere eller færre enn {a} land i Afrika?",
+      "less": "Færre",
+      "more": "Flere",
+      "ask": "Hvor mange land tror du det er?",
+      "u": "",
+      "t": 54,
+      "lo": 12,
+      "hi": 140
+    },
+    {
+      "short": "året telefonen ble patentert",
+      "q": "Ble telefonen patentert for første gang før eller etter {a}?",
+      "less": "Før",
+      "more": "Etter",
+      "ask": "Hvilket år tror du?",
+      "u": "",
+      "t": 1876,
+      "lo": 1690,
+      "hi": 1960
+    }
+  ],
+  "sunk": {
+    "ski": {
+      "story": "Du kjøpte en $100-billett til en skihelg på Pine Ridge. Senere kjøpte du en $50-billett til Snow Valley, som du regner med å like bedre. Så oppdager du at begge turene er samme helg, og ingen av billettene kan selges eller returneres.",
+      "q": "Hvilken tur drar du på?",
+      "t": [
+        [
+          "Pine Ridge",
+          "$100",
+          "Kjøpt først"
+        ],
+        [
+          "Snow Valley",
+          "$50",
+          "Mer moro for deg"
+        ]
+      ]
+    },
+    "movie": {
+      "story": "Du betalte $15 for en film. Tretti minutter inn i filmen kjeder du deg og trives ikke i det hele tatt. Du får ikke refundert.",
+      "q": "Hva gjør du?",
+      "opts": [
+        "Bli til slutt: jeg har betalt for det",
+        "Gå og gjør noe jeg liker"
+      ]
+    },
+    "app": {
+      "story": "Selskapet ditt har brukt 9 millioner dollar av et budsjett på 10 millioner dollar på en ny app. En konkurrent har nettopp lansert en bedre og billigere app som gjør det samme.",
+      "q": "Vil du bruke den siste millionen dollar på å fullføre appen deres?",
+      "opts": [
+        "Ja, fullfør den: vi er 90 % ferdige",
+        "Nei, avbryt og bruk pengene et annet sted"
+      ]
+    }
+  },
+  "frame": {
+    "gain": {
+      "story": "En skogbrann er på vei mot en by med 600 boliger. Brannfolkene kan følge én av to planer. Hvilken velger du?",
+      "opts": [
+        "Plan A: 200 boliger blir reddet.",
+        "Plan B: 1/3 sjanse for at alle 600 boligene blir reddet, og 2/3 sjanse for at ingen blir reddet."
+      ]
+    },
+    "loss": {
+      "story": "En flom fra elva er i ferd med å ramme en by med 600 boliger. Ingeniørene kan følge én av to planer. Hvilken velger du?",
+      "opts": [
+        "Plan C: 400 boliger går tapt.",
+        "Plan D: 1/3 sjanse for at ingen boliger går tapt, og 2/3 sjanse for at alle 600 går tapt."
+      ]
+    }
+  },
+  "ruleOpts": [
+    "Hvilke som helst tre tall som stiger",
+    "Partall som stiger med 2",
+    "Tall som stiger med 2",
+    "Tall som stiger i like store steg"
+  ],
+  "base": {
+    "taxi": {
+      "story": "En natt påkører en taxi en bil og kjører sin vei. I denne byen:",
+      "facts": [
+        "85 % av taxiene er grønne",
+        "15 % av taxiene er blå",
+        "Et vitne sier at det var blått. I tester oppgir dette vitnet fargen riktig 80 % av gangene"
+      ],
+      "q": "Hvor stor er sjansen for at taxien faktisk var blå?",
+      "t": 41,
+      "typ": 80
+    },
+    "test": {
+      "story": "En screeningtest brukes ved en sjelden tilstand:",
+      "facts": [
+        "1 av 100 personer har tilstanden",
+        "Testen fanger opp 90 % av dem som har den",
+        "Men 9 % av friske personer tester også positivt"
+      ],
+      "q": "Noen tester positivt. Hvor stor er sjansen for at vedkommende faktisk har den?",
+      "t": 9,
+      "typ": 90
+    }
+  },
+  "calib": [
+    {
+      "q": "Hvilken by ligger lenger nord?",
+      "o": [
+        "London",
+        "Calgary"
+      ],
+      "a": 0
+    },
+    {
+      "q": "Hvilket land har flere innbyggere?",
+      "o": [
+        "Canada",
+        "Polen"
+      ],
+      "a": 0
+    },
+    {
+      "q": "Hvilken planet har flest kjente måner?",
+      "o": [
+        "Jupiter",
+        "Saturn"
+      ],
+      "a": 1
+    },
+    {
+      "q": "Hvilken ble bygget først?",
+      "o": [
+        "Stonehenge",
+        "Den store pyramiden i Giza"
+      ],
+      "a": 0
+    },
+    {
+      "q": "Hvilket er størst i areal?",
+      "o": [
+        "Grønland",
+        "Australia"
+      ],
+      "a": 1
+    },
+    {
+      "q": "Hvilket dyr sover vanligvis mest hver dag?",
+      "o": [
+        "En huskatt",
+        "En koala"
+      ],
+      "a": 1
+    },
+    {
+      "q": "Hvilken planet har den varmere overflaten?",
+      "o": [
+        "Merkur",
+        "Venus"
+      ],
+      "a": 1
+    },
+    {
+      "q": "Kleopatra levde nærmere i tid til…",
+      "o": [
+        "den første månelandingen",
+        "byggingen av den store pyramiden"
+      ],
+      "a": 0
+    }
+  ],
+  "types": {
+    "anchor": [
+      "Ekkoet",
+      "Det første tallet du hører, blir hengende i deg.",
+      "Estimatene dine drifter mot tall du så rett før, selv tilfeldige. Det gjør priser, lønnstilbud og «var $199»-skilt sterkere enn de burde være.",
+      "Før du estimerer eller forhandler, skriv ned ditt eget tall først – og se deretter på deres."
+    ],
+    "sunk": [
+      "Loyalisten",
+      "Det er vanskelig for deg å gå fra det du har begynt på.",
+      "Penger, tid og innsats du allerede har brukt, trekker deg til å fortsette, selv når det å stoppe ville tjent deg bedre. Lojalitet er en styrke, men ikke overfor dårlige investeringer.",
+      "Spør deg selv: Hvis jeg ikke hadde brukt noe ennå, ville jeg startet dette i dag?"
+    ],
+    "confirm": [
+      "Forsvareren",
+      "Du beskytter din første idé.",
+      "Så snart en forklaring klikker, leter du etter bevis som passer til den, og tester sjelden hva som kunne bryte den ned. Du føler deg raskt sikker, noe som noen ganger betyr at du slutter å lete for tidlig.",
+      "For hver idé: Finn én test som kunne bevise at den tar feil, og kjør den testen først."
+    ],
+    "frame": [
+      "Speilet",
+      "Formuleringen former valget ditt.",
+      "Du reagerer like mye på hvordan et valg er beskrevet som på hva det er. «Reddet» og «tapt» trakk deg i ulike retninger, selv om fakta var de samme.",
+      "Omformuler hvert viktig valg på begge måter. Hvis svaret ditt snur, senk farten."
+    ],
+    "base": [
+      "Søklyset",
+      "Et levende spor overskygger det store bildet.",
+      "En konkret detalj, som et vitne eller et testresultat, fanger oppmerksomheten din og skyver til side hvor vanlig eller sjelden noe er totalt sett.",
+      "Start med «hvor vanlig er dette generelt?», og juster først deretter for sporet."
+    ],
+    "over": [
+      "Kapteinen",
+      "Sikker på kursen, selv i tåke.",
+      "Selvtilliten din løper foran nøyaktigheten din. Besluttsomhet hjelper deg å handle, men den kan skjule øyeblikkene der du burde dobbeltsjekke.",
+      "Sett et tall på selvtilliten din, og hold regning med hvor ofte du har rett."
+    ],
+    "clear": [
+      "Det klare sinnet",
+      "Vanskelig å lure.",
+      "Ingen av de seks fellene fanget deg denne gangen. Du ignorerte tilfeldige tall, vurderte fremtiden i stedet for fortiden og holdt selvtilliten ærlig.",
+      "Hold deg ydmyk: Skjevheter vokser under stress, tidspress og når innsatsen føles personlig."
+    ]
+  },
+  "bias": {
+    "anchor": [
+      "Ankring",
+      "Et tall du nettopp så, selv et tilfeldig, trekker estimatet ditt mot seg.",
+      "I Tversky og Kahnemans studie fra 1974 estimerte personer som så et lykkehjul stoppe på 10 at 25 % av FN-medlemmene var afrikanske land. De som så 65, estimerte 45 %.",
+      "Lag ditt eget estimat før du ser på andres tall."
+    ],
+    "sunk": [
+      "Senkede kostnader",
+      "Penger eller tid du allerede har brukt, gjør det vanskeligere å gi seg, selv når det å gi seg er det bedre valget.",
+      "I Arkes og Blumers studie fra 1985 valgte 33 av 61 studenter skituren for $100 som de forventet å like mindre, bare fordi den kostet mer.",
+      "Døm kun ut fra fremtiden: Det du har brukt, er borte uansett."
+    ],
+    "confirm": [
+      "Bekreftelsesbias",
+      "Vi tester idéer ved å lete etter bevis som passer til dem, ikke bevis som kunne bryte dem ned.",
+      "I Peter Wasons studie fra 1960 med nøyaktig denne 2-4-6-gåten, oppga rundt 80 % feil regel i første forsøk.",
+      "Prøv å motbevise deg selv: test tilfellet som ideen din sier vil mislykkes."
+    ],
+    "frame": [
+      "Ramseeffekt",
+      "De samme fakta føles ulike når de beskrives som gevinster eller tap.",
+      "I Tversky og Kahnemans studie fra 1981 valgte 72 % den trygge planen da den ble beskrevet som reddede liv, men 78 % valgte den risikable planen da det samme utfallet ble beskrevet som dødsfall.",
+      "Formuler alternativene motsatt vei og sjekk at valget ditt fortsatt holder."
+    ],
+    "base": [
+      "Neglisering av grunnfrekvens",
+      "Et spesifikt hint får oss til å glemme hvor vanlig eller uvanlig noe egentlig er.",
+      "I taxiproblemet svarer de fleste rundt 80 %, men det riktige svaret er 41 % fordi blå taxier er sjeldne. Ved screeningtesten er det faktisk bare rundt 9 % av dem som tester positivt som er syke.",
+      "Start med grunnfrekvensen, og juster deretter. Se for deg 100 ekte mennesker eller biler."
+    ],
+    "over": [
+      "Overmot",
+      "Vi føler oss sikrere enn nøyaktigheten vår rettferdiggjør.",
+      "I klassiske kalibreringsstudier av Fischhoff, Slovic og Lichtenstein (1977) var svarene folk var «100 % sikre» på feil i rundt 20 % av tilfellene.",
+      "Sett et tall på hvor sikker du er, og sjekk senere hvor ofte du hadde rett."
+    ]
+  }
+}

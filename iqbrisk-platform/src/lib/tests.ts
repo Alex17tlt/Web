@@ -10,6 +10,10 @@ export const TESTS = [
   { slug: "emotional-intelligence", msg: "emotionalIntelligence", questions: 5, minutes: 10 },
   { slug: "decision-style", msg: "decisionStyle", questions: 5, minutes: 8 },
   { slug: "planning-strategy", msg: "planningStrategy", questions: 4, minutes: 10 },
+  { slug: "mastermind", msg: "mastermind", domain: "reasoning", questions: 5, minutes: 12 },
+  { slug: "blind-spots", msg: "blindSpots", questions: 5, minutes: 10 },
+  { slug: "leadership-style", msg: "leadershipStyle", questions: 5, minutes: 12 },
+  { slug: "negotiation-style", msg: "negotiationStyle", questions: 5, minutes: 12 },
 ] as const;
 
 /** Blueprint skill a test trains. Tests without one (personality, decisions) do not move a skill score. */

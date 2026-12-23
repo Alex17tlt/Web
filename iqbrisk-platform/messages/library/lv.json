@@ -188,6 +188,22 @@
     "planningStrategy": {
       "name": "Plānošanas un stratēģijas tests",
       "description": "Torņi, krāsainas bumbas, piegādes maršruti un krūzes ar ūdeni. Uzzini, vai vispirms plāno vai mācies darot."
+    },
+    "mastermind": {
+      "name": "Mastermind tests",
+      "description": "Ierac tuneli, lauz gaismu ar spoguļiem, uzķer pretrunas, saglabā mieru, kad tevi provocē, un atrod slēpto dārgumu."
+    },
+    "blindSpots": {
+      "name": "Aklo zonu tests",
+      "description": "Ātras aplēses, ikdienas lēmumi, skaitļu mīkla, varbūtības un pārliecības pārbaude. Uzzini, kuri domāšanas īsceļi tevi pieviļ."
+    },
+    "leadershipStyle": {
+      "name": "Vadības stila tests",
+      "description": "Plāno savu nedēļu, deleģē spiediena apstākļos, pārvari grūtos brīžos, uzstājies ar runu komandas priekšā un uzstādi prioritātes."
+    },
+    "negotiationStyle": {
+      "name": "Sarunu stila tests",
+      "description": "Kaulējies par velosipēdu, sadali bonusu, dali biroju ar citu komandu, atbildi uz saspringtām vēstulēm un uzstādi prioritātes."
     }
   },
   "legal": {
@@ -413,7 +429,7 @@
       },
       "tests_all": {
         "name": "Testu kolekcionārs",
-        "description": "Izmēģini visus 10 testus."
+        "description": "Izmēģini visus 14 testus."
       },
       "day_triple": {
         "name": "Trīskārša spēle",

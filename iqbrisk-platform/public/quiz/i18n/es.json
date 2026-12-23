@@ -258,6 +258,15 @@
     "q34": {
       "title": "¿Cuál es el <em>ángulo</em>?",
       "sub": "Entre las manecillas del reloj a las 3:00"
+    },
+    "q02b": {
+      "title": "¿Qué círculo <em>morado</em> es más grande?",
+      "sub": "Míralo bien antes de responder",
+      "options": {
+        "a": "Izquierda",
+        "b": "Mismo tamaño",
+        "c": "Derecha"
+      }
     }
   },
   "loaderQ": {

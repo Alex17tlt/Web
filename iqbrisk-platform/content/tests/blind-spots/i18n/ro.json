@@ -1,0 +1,353 @@
+{
+  "minutes": "10",
+  "ui": {
+    "tag": "Biasuri de gândire · 10 minute",
+    "title": "Descoperă-ți <em>punctele moarte</em>",
+    "desc": "Estimări rapide, decizii de zi cu zi, un puzzle cu numere, probabilități și o verificare a încrederii. Creierul tău ia scurtături tot timpul: acest test îți arată care te încurcă.",
+    "parts": "părți",
+    "minutes": "minute",
+    "spotsN": "puncte moarte",
+    "start": "Începe testul",
+    "go": "Start",
+    "partOf": "Partea {n} din {t}",
+    "next": "Continuă",
+    "confirm": "Confirmă",
+    "rules": [
+      "Nu există limită de timp, dar mergi pe prima intuiție.",
+      "Unele sarcini nu sunt chiar ce par a fi. Totul este explicat la final.",
+      "Fără calculator și fără căutări.",
+      "Totul se pune pe pauză dacă ieși din aplicație."
+    ],
+    "disclaimer": "Bazat pe cercetările clasice despre judecată și luarea deciziilor realizate de Tversky și Kahneman, Wason, Arkes și Blumer, precum și de Fischhoff și colegii săi. Toată lumea are aceste biasuri într-o anumită măsură, iar un test scurt poate doar să-ți sugereze tendințele. Acesta nu este o evaluare clinică sau standardizată.",
+    "sec": {
+      "est": {
+        "name": "Estimări rapide",
+        "title": "Rotește, apoi ghicește",
+        "instr": "Rotește generatorul de numere aleatorii, răspunde la o întrebare rapidă și apoi dă cea mai bună estimare."
+      },
+      "dec": {
+        "name": "Decizii de zi cu zi",
+        "title": "Ce ai face?",
+        "instr": "Patru situații scurte. Alege ce ai face cu adevărat, nu ce sună bine."
+      },
+      "rule": {
+        "name": "Puzzle cu numere",
+        "title": "Descoperă regula",
+        "instr": "Am o regulă pentru șiruri de câte trei numere, iar 2 · 4 · 6 o respectă. Încearcă propriile șiruri ca să descoperi regula, apoi numește-o."
+      },
+      "odds": {
+        "name": "Probabilități și șanse",
+        "title": "Ai încredere în judecata ta",
+        "instr": "Trei situații cu numere. Nu ai nevoie de matematică: dă cel mai bun răspuns intuitiv."
+      },
+      "sure": {
+        "name": "Cât de sigur ești?",
+        "title": "Răspunde, apoi evaluează-ți încrederea",
+        "instr": "Opt întrebări cu două variante de răspuns. După fiecare, spune cât de sigur ești: 50% înseamnă ghicire pură, 100% înseamnă certitudine."
+      }
+    },
+    "rng": "Generator de numere aleatorii",
+    "spinB": "Rotește",
+    "got": "Numărul tău: {a}",
+    "spinQ": "Rotește ca să obții un număr aleatoriu.",
+    "seed": "Se potrivește cu regula:",
+    "ruleH": "Setează trei numere cu săgețile și apasă Testează. Ai la dispoziție până la 10 teste.",
+    "testB": "Testează",
+    "knowB": "Știu regula",
+    "fits": "se potrivește",
+    "nofit": "nu",
+    "testsLeft": "Teste rămase: {n}",
+    "ruleQ": "Care este regula?",
+    "house10": "fiecare casă = 10 locuințe",
+    "sureQ": "Cât de sigur ești?",
+    "clarity": "Claritate",
+    "yourType": "Tipul tău de gândire",
+    "mapH": "Harta punctelor tale ologne",
+    "mapNote": "Zonele mai închise sunt cele unde gândirea ți s-a încețoșat. Capcane în care ai căzut: {n} din 6.",
+    "caught": "Te-a prins",
+    "clear": "Ai demascat-o",
+    "antiK": "Antidot:",
+    "tipH": "Obiceiul tău esențial",
+    "again": "Refă testul",
+    "pick": {
+      "sure": "sigur",
+      "risk": "riscant"
+    },
+    "y": {
+      "anchor": "Generatorul a afișat {a} chiar înainte să estimezi {n}. Ai spus {e}; răspunsul corect este {t}.",
+      "sunk": "Ai ales să protejezi banii deja cheltuiți în {n} din 3 decizii.",
+      "confirm": "Ai făcut {n} teste, iar {x} dintre ele ar fi putut demonstra că un tipar simplu e greșit. Regula ta: „{r}”.",
+      "confirmOk": "Corect!",
+      "confirmNo": "Regula reală era, pur și simplu, orice trei numere în ordine crescătoare.",
+      "frame": "În scenariul „salvați” ai ales planul {g}; în scenariul „pierduți” ai ales planul {l}. Planurile erau, de fapt, aceleași în ambele scenarii.",
+      "base": "Taxi: ai spus {a}%, răspunsul corect este 41%. Test: ai spus {b}%, răspunsul este cam 9%.",
+      "over": "Încrederea ta medie a fost de {c}%, iar ai avut dreptate în {a}% din cazuri."
+    },
+    "backAria": "Înapoi la teste",
+    "navLabel": "Teste",
+    "backTests": "Înapoi la teste"
+  },
+  "anchors": [
+    {
+      "short": "numărul de taste ale unui pian",
+      "q": "Un pian standard are mai multe sau mai puține de {a} taste?",
+      "less": "Mai puține",
+      "more": "Mai multe",
+      "ask": "Câte taste crezi că are?",
+      "u": "taste",
+      "t": 88,
+      "lo": 24,
+      "hi": 220
+    },
+    {
+      "short": "numărul de țări din Africa",
+      "q": "Sunt mai multe sau mai puține de {a} țări în Africa?",
+      "less": "Mai puține",
+      "more": "Mai multe",
+      "ask": "Câte țări crezi că există?",
+      "u": "",
+      "t": 54,
+      "lo": 12,
+      "hi": 140
+    },
+    {
+      "short": "anul brevetării telefonului",
+      "q": "Telefonul a fost brevetat pentru prima dată înainte sau după {a}?",
+      "less": "Înainte",
+      "more": "După",
+      "ask": "În ce an crezi că a fost?",
+      "u": "",
+      "t": 1876,
+      "lo": 1690,
+      "hi": 1960
+    }
+  ],
+  "sunk": {
+    "ski": {
+      "story": "Ai cumpărat un bilet de $100 pentru un weekend de schi la Pine Ridge. Mai târziu ai cumpărat un bilet de $50 pentru Snow Valley, unde crezi că te vei distra mai bine. Apoi observi că ambele excursii sunt în același weekend, iar niciun bilet nu poate fi vândut sau returnat.",
+      "q": "Ce excursie alegi?",
+      "t": [
+        [
+          "Pine Ridge",
+          "$100",
+          "Cumpărat primul"
+        ],
+        [
+          "Snow Valley",
+          "$50",
+          "Mai distractiv pentru tine"
+        ]
+      ]
+    },
+    "movie": {
+      "story": "Ai plătit $15 pentru un film. După treizeci de minute, te plictisești și nu te mai distrezi deloc. Nu există rambursări.",
+      "q": "Ce faci?",
+      "opts": [
+        "Rămân până la capăt: am plătit pentru asta",
+        "Plec și fac ceva ce îmi place"
+      ]
+    },
+    "app": {
+      "story": "Compania ta a cheltuit $9 milioane dintr-un buget de $10 milioane pentru o aplicație nouă. Un concurent tocmai a lansat o aplicație mai bună și mai ieftină, care face același lucru.",
+      "q": "Cheltui ultimul $1 milion ca să-ți finalizezi aplicația?",
+      "opts": [
+        "Da, o terminăm: suntem deja la 90%",
+        "Nu, ne oprim și folosim banii în altă parte"
+      ]
+    }
+  },
+  "frame": {
+    "gain": {
+      "story": "Un incendiu de pădure se îndreaptă spre un oraș cu 600 de case. Pompierii pot urma unul dintre două planuri. Pe care îl alegi?",
+      "opts": [
+        "Planul A: 200 de case vor fi salvate.",
+        "Planul B: o șansă de 1/3 ca toate cele 600 de case să fie salvate și o șansă de 2/3 ca niciuna să nu fie salvată."
+      ]
+    },
+    "loss": {
+      "story": "O inundație provocată de un râu este pe cale să lovească un oraș cu 600 de case. Inginerii pot urma unul dintre două planuri. Pe care îl alegi?",
+      "opts": [
+        "Planul C: 400 de case vor fi pierdute.",
+        "Planul D: o șansă de 1/3 ca nicio casă să nu fie pierdută și o șansă de 2/3 ca toate cele 600 să fie pierdute."
+      ]
+    }
+  },
+  "ruleOpts": [
+    "Oricare trei numere care cresc",
+    "Numere pare care cresc din 2 în 2",
+    "Numere care cresc din 2 în 2",
+    "Numere care cresc în pași egali"
+  ],
+  "base": {
+    "taxi": {
+      "story": "Într-o noapte, un taxi lovește o mașină și fuge de la fața locului. În acest oraș:",
+      "facts": [
+        "85% dintre taxiuri sunt verzi",
+        "15% dintre taxiuri sunt albastre",
+        "Un martor spune că era albastru. În teste, acest martor numește corect culoarea în 80% din cazuri"
+      ],
+      "q": "Care este probabilitatea ca taxiul să fi fost într-adevăr albastru?",
+      "t": 41,
+      "typ": 80
+    },
+    "test": {
+      "story": "Un test de screening este folosit pentru o afecțiune rară:",
+      "facts": [
+        "1 din 100 de oameni are afecțiunea",
+        "Testul detectează 90% dintre oamenii care au afecțiunea",
+        "Dar 9% dintre oamenii sănătoși au și ei rezultat pozitiv"
+      ],
+      "q": "Cineva are rezultat pozitiv. Care este probabilitatea să aibă într-adevăr afecțiunea?",
+      "t": 9,
+      "typ": 90
+    }
+  },
+  "calib": [
+    {
+      "q": "Care oraș este mai la nord?",
+      "o": [
+        "Londra",
+        "Calgary"
+      ],
+      "a": 0
+    },
+    {
+      "q": "Care țară are mai mulți locuitori?",
+      "o": [
+        "Canada",
+        "Polonia"
+      ],
+      "a": 0
+    },
+    {
+      "q": "Care planetă are mai multe luni cunoscute?",
+      "o": [
+        "Jupiter",
+        "Saturn"
+      ],
+      "a": 1
+    },
+    {
+      "q": "Care a fost construit primul?",
+      "o": [
+        "Stonehenge",
+        "Marea Piramidă din Giza"
+      ],
+      "a": 0
+    },
+    {
+      "q": "Care este mai mare ca suprafață?",
+      "o": [
+        "Groenlanda",
+        "Australia"
+      ],
+      "a": 1
+    },
+    {
+      "q": "Ce animal doarme de obicei mai mult în fiecare zi?",
+      "o": [
+        "O pisică de casă",
+        "Un koala"
+      ],
+      "a": 1
+    },
+    {
+      "q": "Care planetă are suprafața mai fierbinte?",
+      "o": [
+        "Mercur",
+        "Venus"
+      ],
+      "a": 1
+    },
+    {
+      "q": "Cleopatra a trăit mai aproape în timp de…",
+      "o": [
+        "prima aselenizare",
+        "construirea Marii Piramide"
+      ],
+      "a": 0
+    }
+  ],
+  "types": {
+    "anchor": [
+      "Ecoul",
+      "Primul număr pe care îl auzi rămâne cu tine.",
+      "Estimările tale alunecă spre numerele pe care le-ai văzut chiar înainte, chiar și spre cele aleatorii. Asta face ca prețurile, ofertele de salariu și etichetele de tip „era $199” să aibă mai multă putere decât ar trebui.",
+      "Înainte de orice estimare sau negociere, notează mai întâi propriul tău număr, apoi uită-te la al lor."
+    ],
+    "sunk": [
+      "Loialistul",
+      "Îți e greu să renunți la ceea ce ai început.",
+      "Banii, timpul și efortul deja investiți te împing să mergi mai departe, chiar și atunci când a te opri ți-ar fi mai bine. Loialitatea este un punct forte, dar nu față de investițiile proaste.",
+      "Întreabă-te: dacă nu aș fi cheltuit nimic până acum, aș începe asta astăzi?"
+    ],
+    "confirm": [
+      "Apărătorul",
+      "Îți protejezi prima idee.",
+      "Odată ce o explicație ți se pare convingătoare, cauți dovezi care i se potrivesc și testezi rar ce ar putea s-o infirme. Sentimentul că ai dreptate vine repede, ceea ce înseamnă uneori că te oprești din căutare prea devreme.",
+      "Pentru fiecare idee, găsește un test care ar putea s-o infirme și fă mai întâi acel test."
+    ],
+    "frame": [
+      "Oglinda",
+      "Formularea îți modelează alegerea.",
+      "Reacționezi la fel de mult la modul în care e descrisă o alegere ca la ce reprezintă ea de fapt. „Salvat” și „pierdut” te-au împins în direcții diferite, chiar dacă faptele erau aceleași.",
+      "Reformulează fiecare alegere importantă în ambele variante. Dacă răspunsul tău se schimbă, ia-o mai încet."
+    ],
+    "base": [
+      "Proiectorul",
+      "Un indiciu viu eclipsează imaginea de ansamblu.",
+      "Un detaliu concret, precum un martor sau rezultatul unui test, îți captează atenția și lasă deoparte cât de comun sau de rar este ceva în ansamblu.",
+      "Pornește de la întrebarea „cât de comun este asta în general?” și abia apoi ajustează în funcție de indiciu."
+    ],
+    "over": [
+      "Căpitanul",
+      "Sigur pe curs, chiar și în ceață.",
+      "Încrederea ta aleargă înaintea acurateței. Hotărârea te ajută să acționezi, dar poate ascunde momentele în care ar trebui să verifici din nou.",
+      "Pune un număr pe încrederea ta și ține evidența de câte ori ai dreptate."
+    ],
+    "clear": [
+      "Mintea Clară",
+      "Greu de păcălit.",
+      "Niciuna dintre cele șase capcane nu te-a prins de data aceasta. Ai ignorat numerele aleatorii, ai judecat viitorul în locul trecutului și ți-ai păstrat încrederea onestă.",
+      "Rămâi umil: părtășirile cresc sub stres, sub presiunea timpului și când miza te privește personal."
+    ]
+  },
+  "bias": {
+    "anchor": [
+      "Ancorarea",
+      "Un număr pe care tocmai l-ai văzut, chiar și unul aleatoriu, îți trage estimarea spre el.",
+      "În studiul lui Tversky și Kahneman din 1974, oamenii care au văzut roata norocului oprindu-se la 10 au estimat că 25% dintre membrii ONU erau țări africane. Cei care au văzut 65 au estimat 45%.",
+      "Fă-ți propria estimare înainte să te uiți la numărul altcuiva."
+    ],
+    "sunk": [
+      "Costul scufundat",
+      "Banii sau timpul deja cheltuiți fac mai greu să renunți, chiar și atunci când renunțarea este alegerea mai bună.",
+      "În studiul lui Arkes și Blumer din 1985, 33 dintre cei 61 de studenți au ales excursia la ski de $100 pe care se așteptau să o savureze mai puțin, doar pentru că a costat mai mult.",
+      "Judecă doar viitorul: ce ai cheltuit s-a dus oricum."
+    ],
+    "confirm": [
+      "Părtinirea de confirmare",
+      "Ne testăm ideile căutând dovezi care li se potrivesc, nu dovezi care le-ar putea rupe.",
+      "În studiul lui Peter Wason din 1960, cu aceeași ghicitoare 2-4-6, aproximativ 80% dintre oameni au numit regula greșită la prima încercare.",
+      "Try to prove yourself wrong: test the case your idea says should fail."
+    ],
+    "frame": [
+      "Framing effect",
+      "The same facts feel different when described as gains or as losses.",
+      "In Tversky and Kahneman's 1981 study, 72% chose the safe plan when it was described in lives saved, but 78% chose the risky plan when the same outcome was described in deaths.",
+      "Restate the options the other way round and check that your choice still holds."
+    ],
+    "base": [
+      "Base rate neglect",
+      "A specific clue makes us forget how common or rare something is in the first place.",
+      "In the taxi problem most people answer about 80%, but the correct answer is 41% because blue taxis are rare. With the screening test, only about 9% of people who test positive are actually ill.",
+      "Start with the base rate, then adjust. Picture 100 real people or cars."
+    ],
+    "over": [
+      "Overconfidence",
+      "We feel more certain than our accuracy justifies.",
+      "In classic calibration studies by Fischhoff, Slovic and Lichtenstein (1977), answers people were \"100% sure\" of were wrong about 20% of the time.",
+      "Put a number on your confidence and check later how often you were right."
+    ]
+  }
+}

@@ -9,6 +9,8 @@ type Props = {
   range?: string | null;
   from?: string;
   to?: string;
+  fromHour?: number;
+  toHour?: number;
   availableCountries: { code: string; name: string }[];
 };
 
@@ -19,6 +21,8 @@ export function CountryPicker({
   range,
   from,
   to,
+  fromHour,
+  toHour,
   availableCountries,
 }: Props) {
   const router = useRouter();
@@ -31,6 +35,10 @@ export function CountryPicker({
     if (range && range !== "all") p.set("range", range);
     if (from) p.set("from", from);
     if (to) p.set("to", to);
+    if (fromHour != null && toHour != null && !(fromHour === 0 && toHour === 24)) {
+      p.set("fromHour", String(fromHour));
+      p.set("toHour", String(toHour));
+    }
     const q = p.toString();
     router.push(q ? `/funnel?${q}` : "/funnel");
   }

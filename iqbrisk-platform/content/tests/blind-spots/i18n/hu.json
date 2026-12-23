@@ -1,0 +1,353 @@
+{
+  "minutes": "10",
+  "ui": {
+    "tag": "Gondolkodási torzítások · 10 perc",
+    "title": "Találd meg a <em>vakfoltjaidat</em>",
+    "desc": "Gyors becslések, hétköznapi döntések, egy számsor-fejtörő, esélyek és egy magabiztossági ellenőrzés. Az agyad folyton rövidít: ez a teszt megmutatja, melyik rövidítés csap be rád.",
+    "parts": "rész",
+    "minutes": "perc",
+    "spotsN": "vakfolt",
+    "start": "Teszt indítása",
+    "go": "Indítás",
+    "partOf": "{n}. rész, összesen {t}",
+    "next": "Következő",
+    "confirm": "Megerősítés",
+    "rules": [
+      "Nincs időkorlát, de hagyatkozz az első ösztönödre.",
+      "Néhány feladat nem az, aminek látszik. A végén minden magyarázatot kap.",
+      "Semmi számológép, semmi keresés.",
+      "Ha kilépsz az alkalmazásból, minden szünetel."
+    ],
+    "disclaimer": "A teszt Tversky és Kahneman, Wason, Arkes és Blumer, valamint Fischhoff és munkatársai ítéletalkotással és döntéshozatallal foglalkozó klasszikus kutatásain alapul. Ezek a torzítások mindenkinél megvannak valamilyen mértékben, és egy rövid teszt csupán a hajlamaidra utalhat. Ez nem klinikai vagy standardizált vizsgálat.",
+    "sec": {
+      "est": {
+        "name": "Gyors becslések",
+        "title": "Pörgess, majd tippelj",
+        "instr": "Pörgesd meg a véletlenszám-generátort, válaszolj egy gyors kérdésre, majd add meg a legjobb becslésedet."
+      },
+      "dec": {
+        "name": "Hétköznapi döntések",
+        "title": "Mit tennél?",
+        "instr": "Négy rövid helyzet. Válaszd azt, amit valóban tennél, ne azt, ami jól hangzik."
+      },
+      "rule": {
+        "name": "Számsor-fejtörő",
+        "title": "Találd ki a szabályt",
+        "instr": "Van egy szabályom három számot tartalmazó sorokra, és a 2 · 4 · 6 megfelel neki. Próbálj ki saját számsorokat, hogy felfedd a szabályt, majd nevezd meg."
+      },
+      "odds": {
+        "name": "Esélyek és valószínűségek",
+        "title": "Bízz a megérzésedben",
+        "instr": "Három helyzet számokkal. Nincs szükség matekra: add meg a legjobb ösztönös válaszodat."
+      },
+      "sure": {
+        "name": "Mennyire vagy benne biztos?",
+        "title": "Válaszolj, majd értékeld a magabiztosságodat",
+        "instr": "Nyolc kérdés két-két válaszlehetőséggel. Mindegyik után mondd meg, mennyire vagy biztos benne: az 50% tiszta találgatás, a 100% pedig teljes bizonyosság."
+      }
+    },
+    "rng": "Véletlenszám-generátor",
+    "spinB": "Pörgetés",
+    "got": "A számod: {a}",
+    "spinQ": "Pörgess egy véletlenszámért.",
+    "seed": "Megfelel a szabálynak:",
+    "ruleH": "Állíts be három számot a nyilakkal, majd nyomd meg a Teszt gombot. Legfeljebb 10 próbád van.",
+    "testB": "Teszt",
+    "knowB": "Tudom a szabályt",
+    "fits": "megfelel",
+    "nofit": "nem",
+    "testsLeft": "Hátralévő próbák: {n}",
+    "ruleQ": "Mi a szabály?",
+    "house10": "minden ház = 10 lakás",
+    "sureQ": "Mennyire vagy benne biztos?",
+    "clarity": "Tisztánlátás",
+    "yourType": "A gondolkodási típusod",
+    "mapH": "A vakfolt-térképed",
+    "mapNote": "A sötétebb zónák azok, ahol a gondolkodásod beborult. Csapdák, amikbe beleestél: {n} a 6-ból.",
+    "caught": "Beleestél",
+    "clear": "Átláttál rajta",
+    "antiK": "Ellenszer:",
+    "tipH": "Az egyetlen szokásod",
+    "again": "Csináld újra a tesztet",
+    "pick": {
+      "sure": "biztonságos",
+      "risk": "kockázatos"
+    },
+    "y": {
+      "anchor": "A generátor {a} értéket mutatott közvetlenül azelőtt, hogy {n} értéket becsültél. {e} mondtál; a valódi válasz {t}.",
+      "sunk": "A 3 döntésből {n} esetben a már elköltött pénz megmentése mellett döntöttél.",
+      "confirm": "{n} tesztet végeztél, és {x} közülük megcáfolhatta volna egy egyszerű mintát. A szabályod: \"{r}\".",
+      "confirmOk": "Helyes!",
+      "confirmNo": "A valódi szabály egyszerűen az volt: bármilyen három szám, amelyik nő.",
+      "frame": "A \"mentés\" történetben a {g} csomagot választottad, a \"vesztés\" történetben a {l} csomagot. A csomag mindkét történetben ugyanaz volt.",
+      "base": "Taxi: {a}% mondtál, a helyes válasz 41%. Teszt: {b}% mondtál, a válasz nagyjából 9%.",
+      "over": "Az átlagos önbizalmad {c}% volt, és a válaszaid {a}% esetben voltak helyesek."
+    },
+    "backAria": "Vissza a tesztekhez",
+    "navLabel": "Tesztek",
+    "backTests": "Vissza a tesztekhez"
+  },
+  "anchors": [
+    {
+      "short": "a zongora billentyűinek száma",
+      "q": "Egy normál zongorának több vagy kevesebb, mint {a} billentyűje van?",
+      "less": "Kevesebb",
+      "more": "Több",
+      "ask": "Szerinted hány billentyűje van?",
+      "u": "billentyű",
+      "t": 88,
+      "lo": 24,
+      "hi": 220
+    },
+    {
+      "short": "az afrikai országok száma",
+      "q": "Több vagy kevesebb, mint {a} ország van Afrikában?",
+      "less": "Kevesebb",
+      "more": "Több",
+      "ask": "Szerinted hány ország van?",
+      "u": "",
+      "t": 54,
+      "lo": 12,
+      "hi": 140
+    },
+    {
+      "short": "a telefon szabadalmának éve",
+      "q": "A telefont először {a} előtt vagy után szabadalmaztatták?",
+      "less": "Előtte",
+      "more": "Utána",
+      "ask": "Szerinted melyik évben?",
+      "u": "",
+      "t": 1876,
+      "lo": 1690,
+      "hi": 1960
+    }
+  ],
+  "sunk": {
+    "ski": {
+      "story": "Vettél egy $100-as jegyet a Pine Ridge-i síhétvégére. Később vettél egy $50-es jegyet a Snow Valley-be, amelyikről azt hiszed, jobban fogod élvezni. Aztán észreveszed, hogy mindkét utazás ugyanarra a hétvégére esik, és egyik jegyet sem lehet eladni vagy visszamondani.",
+      "q": "Melyik utazásra mész?",
+      "t": [
+        [
+          "Pine Ridge",
+          "$100",
+          "Először vetted"
+        ],
+        [
+          "Snow Valley",
+          "$50",
+          "Jobban élveznéd"
+        ]
+      ]
+    },
+    "movie": {
+      "story": "$15-öt fizettél egy filmért. Harminc percnél tartasz, unatkozol, és egyáltalán nem élvezed. Nincs visszatérítés.",
+      "q": "Mit tennél?",
+      "opts": [
+        "Kitartok a végéig: fizettem érte",
+        "Elmegyek, és olyat csinálok, amit szeretek"
+      ]
+    },
+    "app": {
+      "story": "A céged $9 milliót kötött el egy új appra a $10 milliós keretből. Egy versenytárs most dobott piacra egy jobb, olcsóbb appot, amely ugyanazt tudja.",
+      "q": "Elköltöd az utolsó $1 milliót, hogy befejezd a tiédet?",
+      "opts": [
+        "Igen, fejezzük be: már 90%-nál tartunk",
+        "Nem, álljunk le, és máshol használjuk fel a pénzt"
+      ]
+    }
+  },
+  "frame": {
+    "gain": {
+      "story": "Egy erdőtűz egy 600 házas város felé közeledik. A tűzoltók két terv közül választhatnak. Melyiket választanád?",
+      "opts": [
+        "A-terv: 200 ház megmenekül.",
+        "B-terv: 1/3 esély, hogy mind a 600 ház megmenekül, és 2/3 esély, hogy egyik sem."
+      ]
+    },
+    "loss": {
+      "story": "Egy árvíz hamarosan eléri egy 600 házas várost. A mérnökök két terv közül választhatnak. Melyiket választanád?",
+      "opts": [
+        "C-terv: 400 ház odaveszik.",
+        "D-terv: 1/3 esély, hogy egyetlen ház sem vész el, és 2/3 esély, hogy mind a 600 odaveszik."
+      ]
+    }
+  },
+  "ruleOpts": [
+    "Bármilyen három, egyre növő szám",
+    "Páros számok, amelyek 2-vel nőnek",
+    "Számok, amelyek 2-vel nőnek",
+    "Számok, amelyek egyenlő lépésekben nőnek"
+  ],
+  "base": {
+    "taxi": {
+      "story": "Egy éjjel egy taxi nekiütközik egy autónak, és elhajt. Ebben a városban:",
+      "facts": [
+        "A taxik 85%-a zöld",
+        "A taxik 15%-a kék",
+        "Egy szemtanú azt mondja, kék volt. Tesztek során ez a tanú a színt az esetek 80%-ában azonosítja helyesen"
+      ],
+      "q": "Mi a valószínűsége, hogy a taxi tényleg kék volt?",
+      "t": 41,
+      "typ": 80
+    },
+    "test": {
+      "story": "Egy ritka állapotra egy szűrőtesztet használnak:",
+      "facts": [
+        "100 emberből 1-et érint az állapot",
+        "A teszt az érintettek 90%-át kimutatja",
+        "De az egészséges emberek 9%-ánál is pozitív lesz a teszt"
+      ],
+      "q": "Valakinél pozitív a teszt. Mi a valószínűsége, hogy tényleg érintett?",
+      "t": 9,
+      "typ": 90
+    }
+  },
+  "calib": [
+    {
+      "q": "Melyik város van északabbra?",
+      "o": [
+        "London",
+        "Calgary"
+      ],
+      "a": 0
+    },
+    {
+      "q": "Melyik országban él több ember?",
+      "o": [
+        "Kanada",
+        "Lengyelország"
+      ],
+      "a": 0
+    },
+    {
+      "q": "Melyik bolygónak van több ismert holdja?",
+      "o": [
+        "Jupiter",
+        "Szaturnusz"
+      ],
+      "a": 1
+    },
+    {
+      "q": "Melyik épült korábban?",
+      "o": [
+        "Stonehenge",
+        "A gízai nagy piramis"
+      ],
+      "a": 0
+    },
+    {
+      "q": "Melyiknek nagyobb a területe?",
+      "o": [
+        "Grönland",
+        "Ausztrália"
+      ],
+      "a": 1
+    },
+    {
+      "q": "Melyik állat alszik általában többet egy nap alatt?",
+      "o": [
+        "A házi macska",
+        "A koala"
+      ],
+      "a": 1
+    },
+    {
+      "q": "Melyik bolygó felszíne a forróbb?",
+      "o": [
+        "Merkúr",
+        "Vénusz"
+      ],
+      "a": 1
+    },
+    {
+      "q": "Kleopatra időben közelebb élt…",
+      "o": [
+        "az első holdraszálláshoz",
+        "a nagy piramis építéséhez"
+      ],
+      "a": 0
+    }
+  ],
+  "types": {
+    "anchor": [
+      "A Visszhang",
+      "Az első szám, amit hallasz, benned marad.",
+      "A becsléseid a nemrég látott számok felé húznak, még a véletlenek felé is. Emiatt az árak, a fizetési ajánlatok és a „volt $199” feliratok erősebbek, mint kellene.",
+      "Mielőtt bármit becsülsz vagy tárgyalsz, írd fel előbb a saját számodat, és csak utána nézd meg a másikét."
+    ],
+    "sunk": [
+      "A Hűséges",
+      "Nehéz otthagynod, amit elkezdtél.",
+      "A már elkölött pénz, idő és erőfeszítés arra húz, hogy folytasd, még akkor is, amikor a megállás jobban szolgálná. A hűség erő, de nem a rossz befektetésekkel szemben.",
+      "Kérdezd meg magadtól: ha még semmit sem költöttem volna, elkezdeném ezt ma?"
+    ],
+    "confirm": [
+      "A Védő",
+      "Véded az első ötletedet.",
+      "Amint egy magyarázat beáll, csak az illő bizonyítékokat keresed, és ritkán teszteled, mi dönthetné meg. Gyorsan jól érzed magad, ami néha azt jelenti, hogy túl korán hagyod abba a keresést.",
+      "Minden ötlethez találj egy tesztet, ami bebizonyíthatja, hogy téves, és először azt végezd el."
+    ],
+    "frame": [
+      "A Tükör",
+      "A megfogalmazás formálja a döntésedet.",
+      "Ugyanúgy reagálsz arra, hogyan fogalmaznak meg egy választást, mint arra, mi az valójában. A „mentett” és a „vesztett” különböző irányba húzott, pedig a tények ugyanazok voltak.",
+      "Fogalmazd át minden fontos döntésedet mindkét irányban. Ha megfordul a válaszod, lassíts."
+    ],
+    "base": [
+      "A Reflektorfény",
+      "A szemléletes nyom háttérbe szorítja a nagy képet.",
+      "Egy konkrét részlet, mint egy tanú vagy egy teszteredmény, magához vonzza a figyelmed, és háttérbe szorítja, hogy valami összességében mennyire gyakori vagy ritka.",
+      "Kezdd azzal a kérdéssel: „mennyire gyakori ez általában?”, és csak utána igazíts a nyom alapján."
+    ],
+    "over": [
+      "A Kapitány",
+      "Biztos az irányban, még ködben is.",
+      "Az önbizalmad megelőzi a pontosságodat. A határozottság segít cselekedni, de eltakarhatja azokat a pillanatokat, amikor újra kellene ellenőrizned.",
+      "Adj számot a bizonyosságodnak, és jegyezd fel, milyen gyakran van igazad."
+    ],
+    "clear": [
+      "A Tiszta Elme",
+      "Nehéz becsapni.",
+      "A hat csapda közül egyik sem csapott be ezúttal. Figyelmen kívül hagytad a véletlen számokat, a jövőt ítélted meg a múlt helyett, és a bizonyosságod is őszinte maradt.",
+      "Maradj alázatos: a torzítások stressz, időnyomás és személyes tét hatására nőnek."
+    ]
+  },
+  "bias": {
+    "anchor": [
+      "Horgonyzás",
+      "Egy nemrég látott szám, akár egy véletlen is, maga felé húzza a becslésedet.",
+      "Tversky és Kahneman 1974-es kutatásában azok, akik a szerencsekerék 10-nél történő megállását látták, az ENSZ-tagországok 25%-ára becsülték az afrikai országok arányát. Akik a 65-öt látták, 45%-ra becsültek.",
+      "Alkoss saját becslést, mielőtt bárki más számát megnézed."
+    ],
+    "sunk": [
+      "Mártott költség",
+      "A már elkölött pénz vagy idő megnehezíti a feladást, még akkor is, amikor a feladás a jobb döntés.",
+      "Arkes és Blumer 1985-ös kutatásában 61 hallgatóból 33 azt a $100-os síutat választotta, amelyről kevesebb élvezetet várt, pusztán azért, mert drágább volt.",
+      "Csak a jövőt ítéld meg: amit elköltöttél, úgyis elveszett."
+    ],
+    "confirm": [
+      "Megerősítési torzítás",
+      "Az ötleteket úgy teszteljük, hogy rájuk illő bizonyítékokat keresünk, nem olyanokat, amelyek megdönthetnék őket.",
+      "Peter Wason 1960-as kutatásában, ugyanezzel a 2-4-6 feladvánnyal, az emberek kb. 80%-a rossz szabályt nevezett meg elsőre.",
+      "Próbáld meg cáfolni magadat: teszteld azt az esetet, amelyik az ötleted szerint elbukik."
+    ],
+    "frame": [
+      "Keretezési hatás",
+      "Ugyanazok a tények másképp hatnak, attól függően, hogy nyereségként vagy veszteségként írjuk le őket.",
+      "Tversky és Kahneman 1981-es vizsgálatában a résztvevők 72%-a a biztonságos tervet választotta, ha megmentett életekben írták le a helyzetet, de 78%-uk a kockázatos tervet, ha ugyanaz az eredmény halálesetekben szerepelt.",
+      "Fogalmazd meg a lehetőségeket fordítva is, és nézd meg, hogy a választásod továbbra is áll-e."
+    ],
+    "base": [
+      "Alaphányam elhanyagolása",
+      "Egy konkrét nyom miatt elfelejtjük, mennyire gyakori vagy ritka valami valójában.",
+      "A taxi-feladatnál a legtöbben kb. 80%-ot mondanak, pedig a helyes válasz 41%, mert a kék taxik ritkák. A szűrőtesztnél a pozitív eredményt kapók közül csak kb. 9% ténylegesen beteg.",
+      "Kezdd az alaphányammal, és onnan módosíts. Képzelj el 100 valós embert vagy autót."
+    ],
+    "over": [
+      "Túlzott önbizalom",
+      "Biztosabbak vagyunk, mint amennyire azt a pontosságunk indokolná.",
+      "Fischhoff, Slovic és Lichtenstein klasszikus kalibrációs vizsgálataiban (1977) a válaszok, amelyekben az emberek „100%-ban biztosak” voltak, kb. 20%-ban bizonyultak tévesnek.",
+      "Tegyél a bizonyosságodra egy számot, és nézd meg utána, hányszor találtad el."
+    ]
+  }
+}
