@@ -1,0 +1,470 @@
+{
+  "minutes": "12",
+  "seller": {
+    "name": "Chris",
+    "look": [
+      "#E8B48A",
+      "#6B3E26",
+      "#3E63DD",
+      0
+    ]
+  },
+  "partners": [
+    {
+      "name": "Alex",
+      "look": [
+        "#B98563",
+        "#17142B",
+        "#17C3A2",
+        2
+      ],
+      "need": 30
+    },
+    {
+      "name": "Sam",
+      "look": [
+        "#F3D2B8",
+        "#E8C26A",
+        "#F2A13D",
+        0
+      ],
+      "need": 20
+    }
+  ],
+  "offerers": [
+    {
+      "name": "Ruby",
+      "look": [
+        "#F7C9A0",
+        "#C2652F",
+        "#F0506E",
+        1
+      ]
+    },
+    {
+      "name": "Marco",
+      "look": [
+        "#8A5A3A",
+        "#17142B",
+        "#3E63DD",
+        0
+      ]
+    },
+    {
+      "name": "Hana",
+      "look": [
+        "#F3D2B8",
+        "#2B1D1A",
+        "#17C3A2",
+        1
+      ]
+    }
+  ],
+  "jordan": {
+    "name": "Jordan",
+    "look": [
+      "#B98563",
+      "#2B1D1A",
+      "#6D3DF2",
+      2
+    ]
+  },
+  "ui": {
+    "tag": "Forhandlingsstil · 12 minutter",
+    "title": "Hvordan <em>forhandler</em> du?",
+    "desc": "Prut på en cykel, del en bonus, opdel et kontor med et andet team, besvar anspændte beskeder og sæt dine prioriteter. Baseret på Thomas-Kilmann-modellen med fem konfliktstile.",
+    "parts": "dele",
+    "minutes": "minutter",
+    "typesN": "stile",
+    "start": "Start testen",
+    "go": "Start",
+    "partOf": "Del {n} af {t}",
+    "next": "Næste",
+    "done": "Færdig",
+    "rules": [
+      "Du kommer til at have med mere end ti forskellige mennesker at gøre.",
+      "Handl, som du faktisk ville, ikke som du tror, du burde.",
+      "Der findes ingen rigtige svar: hver stil har sin plads.",
+      "Der er ikke rigtige penge på spil, men spil, som om det var dine egne."
+    ],
+    "disclaimer": "Baseret på Thomas-Kilmann-modellen for konfliktstile (Kenneth Thomas og Ralph Kilmann, 1974), som beskriver adfærd på to dimensioner: selvhævdelse og samarbejdsvillighed. Spillene trækker på klassiske forhandlingseksperimenter. Dette er en selvvurdering, ikke en standardiseret test.",
+    "sec": {
+      "haggle": {
+        "name": "Cykelhandlen",
+        "title": "Køb en brugt cykel",
+        "instr": "En sælger ønsker $900 for en racercykel. Giv bud med skyderen, tal med sælgeren eller gå fra handlen. Sælgeren har en hemmelig laveste pris."
+      },
+      "split": {
+        "name": "Bonusfordelingen",
+        "title": "Del $100",
+        "instr": "Først deler du en bonus på $100 med to personer ved at flytte mønter. Hvis de nægter, får ingen noget. Derefter får du bud fra tre personer."
+      },
+      "trade": {
+        "name": "Kontorflytningen",
+        "title": "Opdel den nye etage",
+        "instr": "Dit team og Jordans team flytter til en fælles etage. Beslut, hvem der får hvad. Teamene værdsætter tingene forskelligt, og Jordan skal gå med på det."
+      },
+      "chat": {
+        "name": "Anspændte beskeder",
+        "title": "Konflikter i din chat",
+        "instr": "Seks beskeder fra mennesker, der vil have noget andet fra dig. Vælg, hvordan du svarer."
+      },
+      "rank": {
+        "name": "Hvad du beskytter",
+        "title": "Hvad betyder mest i en strid?",
+        "instr": "Træk fem prioriteter i din rækkefølge: fra det, du beskytter først, til det, du opgiver først."
+      }
+    },
+    "hagQ": "Køb cyklen",
+    "seller": "Sælger",
+    "asking": "Ønsket pris",
+    "yourOffer": "Dit bud",
+    "moveS": "Flyt skyderen",
+    "offerB": "Byd {p}",
+    "splitB": "Mød midt imellem",
+    "askB": "Spørg, hvad de har brug for",
+    "acceptB": "Acceptér {p}",
+    "walkB": "Gå fra handlen",
+    "bundle": "Afhent i dag, betal kontant",
+    "round": "Runde {n} af {t}",
+    "sold": "SOLGT",
+    "hm": {
+      "open": "Den koster $900. Næsten ikke kørt, nye dæk.",
+      "counter": [
+        "Jeg kan gå ned til {p}.",
+        "Hmm. {p}, og det er generøst.",
+        "Lad os sige {p}.",
+        "Det bedste, jeg kan gøre, er {p}."
+      ],
+      "low": "Kom nu, det er alt for lavt.",
+      "left": "Undskyld, jeg spilder ikke mere tid. Jeg sælger den til en anden.",
+      "deal": "Deal! {p} er det.",
+      "why": "Ærligt talt flytter jeg til udlandet på fredag. Jeg skal bare have det væk hurtigt.",
+      "bundle": "I dag, med kontanter? Det hjælper mig virkelig. Giv mig et bud.",
+      "mid": "Mødes ved {p}? Fint nok. Deal!",
+      "midNo": "Midten er stadig for lav for mig. {p}.",
+      "final": "Mit sidste bud: {p}. Tag det eller lad det ligge.",
+      "callback": "Vent! Okay... {p}, endelig pris.",
+      "bye": "Ingen handel. Du gik væk."
+    },
+    "splitQ": "Del $100-bonusen",
+    "splitH": "Tryk på mønterne for at give dem væk. Hvis {n} afslår, får ingen noget.",
+    "youL": "Dig",
+    "offerC": "Tilby {p} til {n}",
+    "pOk": "{n} accepterer! Du beholder {k}, {n} får {g}.",
+    "pNo": "{n} afslår. Ingen får noget.",
+    "pRoles": [
+      "din makker i det kommende år",
+      "fra et andet firma, en engangsaffære"
+    ],
+    "respQ": "En person deler $100 med dig",
+    "respH": "Accepter, og I får begge jeres andel. Afslår du, får I begge ingenting.",
+    "respT": "{n} beholder {k} og tilbyder dig {g}.",
+    "acceptS": "Accepter {g}",
+    "rejectS": "Afslå",
+    "rOk": "Du får {g}, {n} får {k}.",
+    "rNo": "Du afslog. I får begge $0.",
+    "nm": {
+      "Chris": "Chris",
+      "Alex": "Alex",
+      "Sam": "Sam",
+      "Ruby": "Ruby",
+      "Marco": "Marco",
+      "Hana": "Hana",
+      "Jordan": "Jordan"
+    },
+    "tradeQ": "Del den nye etage",
+    "tradeH": "Hver skyder er en skillelinje: enheder til venstre for den går til Jordan, enheder til højre går til dit team.",
+    "forYou": "værdi for dig",
+    "youT": "Dit team",
+    "themT": "Jordans team",
+    "propose": "Foreslå denne aftale",
+    "postpone": "Udsæt samtalen",
+    "items": {
+      "budget": "Møbelbudget",
+      "room": "Mødelokale-timer",
+      "desks": "Skriveborde ved vinduet",
+      "parking": "Parkeringspladser"
+    },
+    "tYes": "\"Deal. Det fungerer for mit team.\"",
+    "tNo": [
+      "\"Det er ikke nok for mit team.\"",
+      "\"Mit team vil ikke acceptere dette.\"",
+      "\"Stadig nej. Vi skal have mere.\""
+    ],
+    "tEsc": "\"Vi er fastlåst. Lad os bede chefen afgøre det.\"",
+    "tPost": "Du udsatte samtalen. Chefen beslutter for begge hold.",
+    "chatQ": "Hvordan svarer du?",
+    "sent": "Sendt",
+    "rankQ": "Sæt dine prioriteter i rækkefølge",
+    "rankH": "Træk kortene op eller ned.",
+    "most": "Beskyt først",
+    "least": "Drop først",
+    "yourStyle": "Din vigtigste forhandlingsstil",
+    "mapH": "Dit konfliktkort",
+    "mapT": "Thomas og Kilmann placerer hver stil på to akser: hvor hårdt du presser på for dine egne interesser, og hvor meget du tager hensyn til modpartens.",
+    "axX": "Hensyn til deres interesser",
+    "axY": "Kæmp for dine interesser",
+    "flexHi": "Du bruger aktivt {n} af de 5 stilarter. Dygtige forhandlere skifter stil efter situationen, og det gør du allerede.",
+    "flexLo": "Du støtter dig mest til {n} af de 5 stilarter. Dygtige forhandlere skifter stil efter situationen.",
+    "mixH": "Din stilmix",
+    "dealsH": "Dine handler i tal",
+    "bikeL": "Cykelpris",
+    "bikeT": "Sælgerens laveste pris var {r}. Du lod {d} ligge på bordet.",
+    "bikeBest": "Du nåede sælgerens laveste pris. Intet tilbage på bordet.",
+    "bikeNo": "Ingen handel. Sælgeren var gået ned til {r}.",
+    "bikeNoP": "ingen handel",
+    "bikeAsk": "At spørge til, hvad sælgeren havde brug for, ville have frigjort $50 mere.",
+    "bonusL": "Dine bud: Alex / Sam",
+    "bonusF": "I studier af ultimatumspillet tilbyder folk i industrialiserede lande i gennemsnit omkring 44 %, og bud under 20 % bliver ofte afvist.",
+    "respL": "Optjent på bud til dig",
+    "officeL": "Værdi fundet for begge hold",
+    "officeT": "Den bedste handel giver hvert hold det, det værdsætter mest. Mange forhandlere misser den, fordi de antager, at kagen har en fast størrelse.",
+    "officeNo": "ingen handel",
+    "worksK": "Virker bedst:",
+    "failsK": "Slår bag ud:",
+    "tipH": "Dit næste skridt",
+    "growT": "Træn din {s}-side.",
+    "q1": "“",
+    "q2": "”",
+    "again": "Tag testen igen",
+    "backAria": "Tilbage til test",
+    "navLabel": "Test",
+    "backTests": "Tilbage til test"
+  },
+  "chat": [
+    {
+      "who": "Nina",
+      "role": "Projektleder",
+      "say": "Kunden vil have lanceringen en uge tidligere. Jeg har fortalt dem, at din del bliver klar. Okay?",
+      "o": [
+        [
+          "com",
+          "Nej. Min del skal bruge al tiden. Sig til kunden, at datoen står fast."
+        ],
+        [
+          "col",
+          "Lad os ringe til kunden og høre, hvad de reelt har brug for på det tidspunkt. Måske er en første version nok."
+        ],
+        [
+          "cmp",
+          "Jeg kan nå tre dage tidligere, ikke en uge. Lad os gå hinanden i møde."
+        ],
+        [
+          "acc",
+          "Okay, jeg får det til at fungere på et eller andet vis. Jeg bliver lidt længere."
+        ],
+        [
+          "avo",
+          "Lad mig tænke over det. Jeg vender tilbage senere."
+        ]
+      ]
+    },
+    {
+      "who": "Mark",
+      "role": "Din udlejer",
+      "say": "Jeg hæver din leje med 15 % fra næste måned.",
+      "o": [
+        [
+          "com",
+          "Det er langt over markedslejen. Jeg betaler den nuværende leje, eller også begynder jeg at kigge efter noget andet."
+        ],
+        [
+          "col",
+          "Hvad ligger bag forhøjelsen? Måske ville en længere lejekontrakt fungere bedre for os begge."
+        ],
+        [
+          "cmp",
+          "Hvad med 7 % nu, og så tager vi den op igen til næste år?"
+        ],
+        [
+          "acc",
+          "Okay, jeg forstår det. Omkostningerne stiger for alle."
+        ],
+        [
+          "avo",
+          "Travl uge. Kan vi tale om det en anden gang?"
+        ]
+      ]
+    },
+    {
+      "who": "Ben",
+      "role": "Kollega",
+      "say": "Jeg præsenterer vores projekt for direktøren i morgen. Det klarer jeg fint på egen hånd.",
+      "o": [
+        [
+          "com",
+          "Nej. Halvdelen er mit arbejde, så jeg præsenterer min del selv."
+        ],
+        [
+          "col",
+          "Lad os præsentere sammen: du åbner, og jeg viser resultaterne. Så ser direktøren, hvad vi har bygget som et team."
+        ],
+        [
+          "cmp",
+          "Du præsenterer, men mit navn skal stå på slidesene ved siden af dit."
+        ],
+        [
+          "acc",
+          "Ja, gør du bare. Du er alligevel bedre til at præsentere."
+        ],
+        [
+          "avo",
+          "Jeg vil helst ikke ind i det nu. Vi ser det i morgen."
+        ]
+      ]
+    },
+    {
+      "who": "Leah",
+      "role": "Ven",
+      "say": "Kan du låne mig $500 igen? Jeg betaler det tilbage til næste måned, det lover jeg.",
+      "o": [
+        [
+          "com",
+          "Ikke før du har betalt de $300 tilbage fra sidst."
+        ],
+        [
+          "col",
+          "Fortæl mig, hvad pengene skal bruges til. Måske kan jeg hjælpe på en anden måde, og så bliver vi enige om en klar plan for tilbagebetaling."
+        ],
+        [
+          "cmp",
+          "Jeg kan låne dig $250, ikke $500."
+        ],
+        [
+          "acc",
+          "Selvfølgelig. Jeg sender det i dag."
+        ],
+        [
+          "avo",
+          "Jeg kan ikke tale lige nu, jeg vender tilbage til dig."
+        ]
+      ]
+    },
+    {
+      "who": "Oscar",
+      "role": "Nabo",
+      "say": "Din bil blokerer min indkørsel IGEN. Flyt den nu.",
+      "o": [
+        [
+          "com",
+          "Jeg står lovligt parkeret. Og lad være med at råbe ad mig."
+        ],
+        [
+          "col",
+          "Undskyld! Lad os se på, hvor vi begge parkerer, og blive enige om pladser, der fungerer for os begge."
+        ],
+        [
+          "cmp",
+          "Jeg flytter den nu. Næste gang må du gerne bare ringe til mig i stedet for at råbe."
+        ],
+        [
+          "acc",
+          "Det er jeg så ked af! Jeg flytter den med det samme."
+        ],
+        [
+          "avo",
+          "Jeg flytter den senere, når jeg får tid."
+        ]
+      ]
+    },
+    {
+      "who": "Ivy",
+      "role": "Partner",
+      "say": "Jeg har booket en strandtur til vores ferie! Jeg ved godt, du gerne ville have bjergene, men prisen var fantastisk.",
+      "o": [
+        [
+          "com",
+          "Du skulle have spurgt mig først. Aflys den, vi blev enige om bjergene."
+        ],
+        [
+          "col",
+          "Lad os kigge på det sammen. Måske findes der en kyst med bjerge i nærheden, eller også deler vi ugen."
+        ],
+        [
+          "cmp",
+          "Okay: stranden denne gang, bjergene næste gang."
+        ],
+        [
+          "acc",
+          "Lyder super, så bliver det stranden!"
+        ],
+        [
+          "avo",
+          "Lad os ikke skændes om det nu."
+        ]
+      ]
+    }
+  ],
+  "rank": {
+    "com": "At få det resultat, jeg kom for",
+    "col": "At finde en løsning, der fungerer optimalt for os begge",
+    "cmp": "Hurtigt at nå til en fair aftale",
+    "acc": "At bevare et godt forhold",
+    "avo": "At undgå stress og spændinger"
+  },
+  "types": {
+    "com": [
+      "Konkurrenten",
+      "Jeg spiller for at vinde",
+      "Du står fast, presser på for dine mål og har ikke noget imod lidt spænding. Du efterlader sjældent værdi på bordet, men den anden part kan gå utilfreds fra bordet.",
+      "Konkurrere"
+    ],
+    "col": [
+      "Samarbejderen",
+      "Lad os finde det, der fungerer for os begge",
+      "Du går i dybden med, hvad begge parter virkelig har brug for, og leder efter aftaler, hvor alle får mere. Du forvandler en konflikt til et fælles problem, I skal løse sammen.",
+      "Samarbejde"
+    ],
+    "cmp": [
+      "Aftalemageren",
+      "Lad os mødes midt imellem",
+      "Du sætter pris på hurtige, fair aftaler. Du deler forskellene, bytter indrømmelser og holder tingene i gang, selv om ingen får det hele.",
+      "Kompromis"
+    ],
+    "acc": [
+      "Fredsmageren",
+      "Dine behov først",
+      "Du går op i relationen og er villig til at give efter for at bevare freden. Folk kan godt lide at have med dig at gøre, men nogle gange får du betale for det.",
+      "Imødekommende"
+    ],
+    "avo": [
+      "Den kølige",
+      "Ikke nu",
+      "Du holder dig ude af kampe, der ikke er det værd, og venter på et bedre tidspunkt. Du undgår unødigt drama, men vigtige sager kan forblive uløste.",
+      "Undvigelse"
+    ]
+  },
+  "styles": {
+    "com": [
+      "Selvhævdende og ikke særlig samarbejdsvillig: du går bestemt efter dine egne interesser.",
+      "i en nødsituation, ved engangsaftaler eller når du skal forsvare noget vigtigt.",
+      "i lange relationer, hvor dagens sejr kan koste morgendagens tillid.",
+      "Inden du forhandler næste gang, så stil ét spørgsmål om, hvad modparten har brug for."
+    ],
+    "col": [
+      "Selvhævdende og samarbejdsvillig: du leder efter en løsning, der tilfredsstiller begge sider fuldt ud.",
+      "når begge sider betyder noget, og der er tid til at udforske mulighederne.",
+      "ved små sager eller under tidspres, hvor det ender i endeløs snak.",
+      "Gem den grundige problemløsning til de sager, der betyder noget, og løs de små hurtigt."
+    ],
+    "cmp": [
+      "Midtervejen: hver side giver noget for at nå frem til en hurtig, acceptabel aftale.",
+      "når tiden er kort, eller begge sider har lige megen magt.",
+      "når delingen af forskellen skjuler en bedre aftale for begge.",
+      "Inden du tilbyder at mødes midt imellem, så tjek, om en byttehandel kan give begge sider mere."
+    ],
+    "acc": [
+      "Samarbejdsvillig, men ikke selvhævdende: du sætter modpartens behov over dine egne.",
+      "når sagen betyder mere for dem, eller når du vil opbygge goodwill.",
+      "når det bliver en vane, og folk begynder at forvente, at du giver efter.",
+      "Næste gang, så nævn én ting, du har brug for, inden du siger ja."
+    ],
+    "avo": [
+      "Hverken selvhævdende eller samarbejdsvillig: du udskyder eller omgår konflikten.",
+      "ved småting eller når følelserne er for opkørt til at tale roligt.",
+      "ved vigtige sager, som har det med at vokse, når de får lov at ligge.",
+      "Vælg én sag, du har udsat, og aftal et tidspunkt til at tale om den."
+    ]
+  }
+}

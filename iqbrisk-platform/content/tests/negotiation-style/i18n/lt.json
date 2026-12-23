@@ -1,0 +1,470 @@
+{
+  "minutes": "12",
+  "seller": {
+    "name": "Chris",
+    "look": [
+      "#E8B48A",
+      "#6B3E26",
+      "#3E63DD",
+      0
+    ]
+  },
+  "partners": [
+    {
+      "name": "Alex",
+      "look": [
+        "#B98563",
+        "#17142B",
+        "#17C3A2",
+        2
+      ],
+      "need": 30
+    },
+    {
+      "name": "Sam",
+      "look": [
+        "#F3D2B8",
+        "#E8C26A",
+        "#F2A13D",
+        0
+      ],
+      "need": 20
+    }
+  ],
+  "offerers": [
+    {
+      "name": "Ruby",
+      "look": [
+        "#F7C9A0",
+        "#C2652F",
+        "#F0506E",
+        1
+      ]
+    },
+    {
+      "name": "Marco",
+      "look": [
+        "#8A5A3A",
+        "#17142B",
+        "#3E63DD",
+        0
+      ]
+    },
+    {
+      "name": "Hana",
+      "look": [
+        "#F3D2B8",
+        "#2B1D1A",
+        "#17C3A2",
+        1
+      ]
+    }
+  ],
+  "jordan": {
+    "name": "Jordan",
+    "look": [
+      "#B98563",
+      "#2B1D1A",
+      "#6D3DF2",
+      2
+    ]
+  },
+  "ui": {
+    "tag": "Derybų stilius · 12 minučių",
+    "title": "Kaip tu <em>deriniesi</em>?",
+    "desc": "Derėkis dėl dviračio, pasidalink premiją, padalyk biurą su kita komanda, atsakyk į įtemptas žinutes ir nustatyk savo prioritetus. Pagrindas – Thomas-Kilmann penkių konfliktų stilių modelis.",
+    "parts": "dalys",
+    "minutes": "minutės",
+    "typesN": "stiliai",
+    "start": "Pradėti testą",
+    "go": "Pradėti",
+    "partOf": "{n} dalis iš {t}",
+    "next": "Toliau",
+    "done": "Baigta",
+    "rules": [
+      "Susidursi su daugiau nei dešimt skirtingų žmonių.",
+      "Elkis taip, kaip iš tikrųjų elgtumeisi, o ne taip, kaip, tavo manymu, reikėtų.",
+      "Teisingų atsakymų nėra: kiekvienas stilius turi savo vietą.",
+      "Tikrų pinigų čia nėra, bet žaisk taip, lyg jie būtų tavo."
+    ],
+    "disclaimer": "Pagrįsta Thomas-Kilmann konfliktų stilių modeliu (Kenneth Thomas ir Ralph Kilmann, 1974 m.), kuris aprašo elgseną dviem matmenimis: asertyvumu ir bendradarbiavimu. Žaidimai remiasi klasikiniais derybų eksperimentais. Tai savęs įsivertinimas, o ne standartizuotas testas.",
+    "sec": {
+      "haggle": {
+        "name": "Sandoris dėl dviračio",
+        "title": "Pirk naudotą dviratį",
+        "instr": "Pardavėjas už plentinį dviratį prašo $900. Siūlyk kainas slankikliu, kalbėkis su pardavėju arba pasitrauk. Pardavėjas turi slaptą mažiausią kainą."
+      },
+      "split": {
+        "name": "Premijos padalijimas",
+        "title": "Pasidalink $100",
+        "instr": "Pirmiausia perkeldamas monetas padaliji $100 premiją su dviem žmonėmis. Jei jie atsisako, negaus niekas. Paskui trys žmonės pateikia tau savo pasiūlymus."
+      },
+      "trade": {
+        "name": "Biuro persikėlimas",
+        "title": "Padalyk naują aukštą",
+        "instr": "Tavo komanda ir Jordan komanda persikelia į bendrą aukštą. Nuspręsk, kas kam atitenka. Komandos daiktus vertina skirtingai, o Jordan turi sutikti."
+      },
+      "chat": {
+        "name": "Įtemptos žinutės",
+        "title": "Konfliktai tavo pokalbyje",
+        "instr": "Šešios žinutės nuo žmonių, kurie nori ne to, ko tu. Pasirink, kaip atsakysi."
+      },
+      "rank": {
+        "name": "Ką saugai",
+        "title": "Kas ginče svarbiausia?",
+        "instr": "Tempk penkis prioritetus savo tvarka: nuo to, ką saugai pirmiausia, iki to, nuo ko atsisakai pirmiausia."
+      }
+    },
+    "hagQ": "Pirk dviratį",
+    "seller": "Pardavėjas",
+    "asking": "Prašo",
+    "yourOffer": "Tavo pasiūlymas",
+    "moveS": "Stumk slankiklį",
+    "offerB": "Siūlyti {p}",
+    "splitB": "Susitikti pusiaukelėje",
+    "askB": "Paklausk, ko jiems reikia",
+    "acceptB": "Priimti {p}",
+    "walkB": "Pasitraukti",
+    "bundle": "Atsiimk šiandien, mokėk grynais",
+    "round": "{n} raundas iš {t}",
+    "sold": "PIRDTA",
+    "hm": {
+      "open": "Kaina $900. Beveik nevažinėtas, naujos padangos.",
+      "counter": [
+        "Galiu nusileisti iki {p}.",
+        "Hmm. {p}, ir tai jau dosnu.",
+        "Sakykime {p}.",
+        "Daugiau negaliu — {p}."
+      ],
+      "low": "Ainiaks, tai per daug žema.",
+      "left": "Atsiprašau, daugiau laiko švaistis nesiruošiu. Parduosiu kam kitam.",
+      "deal": "Sutarta! {p} ir yra.",
+      "why": "Būsiu sąžininga: penktadienį išvykstu į užsienį. Man tiesiog reikia, kad tai dingtų greitai.",
+      "bundle": "Šiandien, už grynus? Tai man tikrai padeda. Padaryk man pasiūlymą.",
+      "mid": "Susitinkam ties {p}? Gerai. Sutarta!",
+      "midNo": "Vidurys man vis dar per mažas. {p}.",
+      "final": "Mano paskutinis pasiūlymas: {p}. Imk arba palik.",
+      "callback": "Palauk! Gerai... {p}, galutinė kaina.",
+      "bye": "Nesuderinta. Tu pasitraukei."
+    },
+    "splitQ": "Pasidalinti $100 premiją",
+    "splitH": "Bakstėk monetas, kad jas atiduotum. Jei {n} atsisako, negaus niekas.",
+    "youL": "Tu",
+    "offerC": "Pasiūlyti {p} {n}",
+    "pOk": "{n} sutinka! Tu pasilieki {k}, {n} gauna {g}.",
+    "pNo": "{n} atsisako. Negaus niekas.",
+    "pRoles": [
+      "tavo komandos draugas ateinantiems metams",
+      "iš kitos įmonės, vienkartinis sandėris"
+    ],
+    "respQ": "Kažkas su tavimi pasidalija $100",
+    "respH": "Sutik, ir jūs abu gausite savo dalį. Atsisakyk, ir jūs abu negausite nieko.",
+    "respT": "{n} pasilieka {k} ir siūlo tau {g}.",
+    "acceptS": "Sutikti dėl {g}",
+    "rejectS": "Atsisakyti",
+    "rOk": "Tu gauni {g}, {n} gauna {k}.",
+    "rNo": "Atsisakei. Jūs abu gaunate $0.",
+    "nm": {
+      "Chris": "Chris",
+      "Alex": "Alex",
+      "Sam": "Sam",
+      "Ruby": "Ruby",
+      "Marco": "Marco",
+      "Hana": "Hana",
+      "Jordan": "Jordan"
+    },
+    "tradeQ": "Padalinti naująjį aukštą",
+    "tradeH": "Kiekvienas slankiklis yra atskiriamoji linija: vienetai kairėje jo atitenka Jordan, vienetai dešinėje — tavo komandai.",
+    "forYou": "vertė tau",
+    "youT": "Tavo komanda",
+    "themT": "Jordan komanda",
+    "propose": "Pasiūlyti šį sandėrį",
+    "postpone": "Atidėti pokalbį",
+    "items": {
+      "budget": "Baldų biudžetas",
+      "room": "Posėdžių salės valandos",
+      "desks": "Darbo vietos prie lango",
+      "parking": "Aikštelės automobiliams"
+    },
+    "tYes": "\"Sutarta. Mano komandai tinka.\"",
+    "tNo": [
+      "\"Mano komandai to nepakanka.\"",
+      "\"Mano komanda to nepriims.\"",
+      "\"Vis dar ne. Mums reikia daugiau.\""
+    ],
+    "tEsc": "\"Įstrigome. Paklauskime viršininko, kad nuspręstų.\"",
+    "tPost": "Atidėjai pokalbį. Viršininkas nuspręs už abi komandas.",
+    "chatQ": "Ką atsakai?",
+    "sent": "Išsiųsta",
+    "rankQ": "Sudėliok savo prioritetus",
+    "rankH": "Tempk korteles aukštyn arba žemyn.",
+    "most": "Išsaugoti pirmiausia",
+    "least": "Atsisakyti pirmiausia",
+    "yourStyle": "Tavo pagrindinis derybų stilius",
+    "mapH": "Tavo konflikto žemėlapis",
+    "mapT": "Thomas ir Kilmann kiekvieną stilių išdėsto pagal dvi ašis: kaip smarkiai kovoji dėl savo interesų ir kiek rūpiniesi kito pusės interesais.",
+    "axX": "Rūpinimasis jų interesais",
+    "axY": "Kova dėl savo interesų",
+    "flexHi": "Aktyviai naudoji {n} iš 5 stilių. Patyrę derybininkai keičia stilius pagal situaciją – ir tu tai jau darai.",
+    "flexLo": "Dažniausiai naudoji {n} iš 5 stilių. Patyrę derybininkai keičia stilius pagal situaciją.",
+    "mixH": "Tavo stilių derinys",
+    "dealsH": "Tavo sandėriai skaičiais",
+    "bikeL": "Dviračio kaina",
+    "bikeT": "Žemiausia pardavėjo kaina buvo {r}. Palikai {d} ant stalo.",
+    "bikeBest": "Pasiekei žemiausią pardavėjo kainą. Ant stalo nepalikai nieko.",
+    "bikeNo": "Sandėrio nebuvo. Pardavėjas būtų leidęs kainą iki {r}.",
+    "bikeNoP": "sandėrio nebuvo",
+    "bikeAsk": "Paklausus, ko iš tiesų reikia pardavėjui, būtų galima išsiderėti dar $50.",
+    "bonusL": "Tavo pasiūlymai: Alex / Sam",
+    "bonusF": "„Ultimatumo žaidimo“ tyrimuose pramonės šalių žmonės vidutiniškai siūlo apie 44 %, o pasiūlymai, mažesni nei 20 %, dažnai atmetami.",
+    "respL": "Uždirbta iš pasiūlymų tau",
+    "officeL": "Surasta vertė abiem komandoms",
+    "officeT": "Geriausias sandėris kiekvienai komandai duoda tai, kas jai svarbiausia. Daugelis derybininkų to nepastebi, nes tiki, kad tortas yra nekintamas.",
+    "officeNo": "sandėrio nebuvo",
+    "worksK": "Geriausiai veikia:",
+    "failsK": "Atsuka prieš tave:",
+    "tipH": "Tavo kitas žingsnis",
+    "growT": "Praktikuok savo {s} pusę.",
+    "q1": "“",
+    "q2": "”",
+    "again": "Atlik testą dar kartą",
+    "backAria": "Grįžti į testus",
+    "navLabel": "Testai",
+    "backTests": "Grįžti į testus"
+  },
+  "chat": [
+    {
+      "who": "Nina",
+      "role": "Projekto vadovas",
+      "say": "Klientas nori paleidimo savaite anksčiau. Sakiau jiems, kad tavo dalis bus paruošta. Gerai?",
+      "o": [
+        [
+          "com",
+          "Ne. Mano daliai reikia viso laiko. Pasakyk klientui, kad data nesikeičia."
+        ],
+        [
+          "col",
+          "Paskambinkim klientui ir pasiteiraukim, ko jam iki to laiko iš tiesų reikia. Gal užtenka pirmos versijos."
+        ],
+        [
+          "cmp",
+          "Galiu padaryti trimis dienomis anksčiau, ne savaite. Susitinkam pusiaukelėje."
+        ],
+        [
+          "acc",
+          "Gerai, kažkaip susitvarkysiu. Dirbsiu iki vėlumos."
+        ],
+        [
+          "avo",
+          "Man reikia pagalvoti. Vėliau grįšiu su atsakymu."
+        ]
+      ]
+    },
+    {
+      "who": "Mark",
+      "role": "Tavo nuomotojas",
+      "say": "Nuo kito mėnesio keliu tavo nuomos mokestį 15 %.",
+      "o": [
+        [
+          "com",
+          "Tai gerokai viršija rinkos kainas. Mokėsiu dabartinę nuomos kainą, arba pradėsiu ieškoti kito būsto."
+        ],
+        [
+          "col",
+          "Dėl ko kyla kaina? Gal ilgesnė nuomos sutartis mums abiem tiktų geriau?"
+        ],
+        [
+          "cmp",
+          "O kaip 7% dabar, o kitais metais vėl aptarsim?"
+        ],
+        [
+          "acc",
+          "Gerai, suprantu. Išlaidos auga visiems."
+        ],
+        [
+          "avo",
+          "Man užimta savaitė. Ar galim apie tai pakalbėti kitą kartą?"
+        ]
+      ]
+    },
+    {
+      "who": "Ben",
+      "role": "Kolega",
+      "say": "Rytoj pristatysiu mūsų projektą direktoriui. Galiu tai atlikti savarankiškai.",
+      "o": [
+        [
+          "com",
+          "Ne. Pusė to — mano darbas, todėl savo dalį pristatysiu asmeniškai."
+        ],
+        [
+          "col",
+          "Pristatysim kartu: tu pradedi, aš rodau rezultatus. Tada direktorius matys, ką sukūrėm kaip komanda."
+        ],
+        [
+          "cmp",
+          "Tu pristatysi, bet mano vardas atsiras skaidrėse šalia tavo vardo."
+        ],
+        [
+          "acc",
+          "Žinoma, pristatyk. Tu vis tiek geriau tai darai."
+        ],
+        [
+          "avo",
+          "Nenoriu dabar į tai leistis. Matysim rytoj."
+        ]
+      ]
+    },
+    {
+      "who": "Leah",
+      "role": "Draugas",
+      "say": "Ar galėtum man vėl pasiskolinti $500? Grąžinsiu kitą mėnesį, pažadu.",
+      "o": [
+        [
+          "com",
+          "Ne, kol negrąžinsi $300 iš praeito karto."
+        ],
+        [
+          "col",
+          "Pasakyk, kam jų reikia. Gal galiu padėti kitaip, o tada susitarsim dėl aiškaus grąžinimo plano."
+        ],
+        [
+          "cmp",
+          "Galiu tau pasiskolinti $250, o ne $500."
+        ],
+        [
+          "acc",
+          "Žinoma. Išsiųsiu šiandien pat."
+        ],
+        [
+          "avo",
+          "Dabar negaliu kalbėti, vėliau susisieksiu."
+        ]
+      ]
+    },
+    {
+      "who": "Oscar",
+      "role": "Kaimynas",
+      "say": "Tavo automobilis VĖL užstoja mano įvažiavimą. Perkelk jį dabar pat.",
+      "o": [
+        [
+          "com",
+          "Mano automobilis pastatytas teisėtai. Ir prašau manęs nešaukti."
+        ],
+        [
+          "col",
+          "Atsiprašau! Pažiūrėkim, kur stovi mūsų abiejų automobiliai, ir susitarkim dėl vietų, kurios tinka mums abiem."
+        ],
+        [
+          "cmp",
+          "Perkelsiu dabar. Kitą kartą prašau tiesiog paskambink man, o ne šauk."
+        ],
+        [
+          "acc",
+          "Labai atsiprašau! Perkeliu iš karto."
+        ],
+        [
+          "avo",
+          "Perkelsiu vėliau, kai turėsiu laiko."
+        ]
+      ]
+    },
+    {
+      "who": "Ivy",
+      "role": "Partneris",
+      "say": "Užsisakiau kelionę prie jūros mūsų atostogoms! Žinau, kad norėjai į kalnus, bet kaina buvo nuostabi.",
+      "o": [
+        [
+          "com",
+          "Turėjai pirmiausia paklausti manęs. Prašau atšauk kelionę, mes susitarėme dėl kalnų."
+        ],
+        [
+          "col",
+          "Pažiūrėkim į tai kartu. Gal yra pajūris, netoli kurio kalnai, arba padalysim savaitę pusiau."
+        ],
+        [
+          "cmp",
+          "Gerai: šįkart jūra, kitą kartą kalnai."
+        ],
+        [
+          "acc",
+          "Puiku, tai jūra!"
+        ],
+        [
+          "avo",
+          "Dabar dėl to nesiginčykim."
+        ]
+      ]
+    }
+  ],
+  "rank": {
+    "com": "Pasiekti rezultatą, dėl kurio atėjau",
+    "col": "Rasti sprendimą, kuris pilnai tinka mums abiem",
+    "cmp": "Greitai pasiekti sąžiningą sandorį",
+    "acc": "Išlaikyti gerus santykius",
+    "avo": "Išvengti streso ir įtampos"
+  },
+  "types": {
+    "com": [
+      "Konkurentas",
+      "Žaidžiu, kad laimėčiau",
+      "Tu laikaisi tvirtai, perki prie savo tikslų ir nesibodi tam tikros įtampos. Tu retai palieki vertės ant stalo, bet kita pusė gali išeiti nuo stalo nepatenkinta.",
+      "Varžymasis"
+    ],
+    "col": [
+      "Bendradarbis",
+      "Raskim, kas tinka mums abiem",
+      "Tu išsamiai išnagrinėji, ko iš tikrųjų reikia abiem pusėms, ir ieškai sandorių, kuriuose visi gauna daugiau. Konfliktą paverti bendra problema, kurią reikia išspręsti.",
+      "Bendradarbiavimas"
+    ],
+    "cmp": [
+      "Sandorio meistras",
+      "Susitikim pusiaukelėje",
+      "Vertini greitus ir sąžiningus sandorius. Dalini skirtumus pusiau, keitiesi nuolaidomis ir palaikai tempą, net jei niekas negauna visko, ko nori.",
+      "Kompromisas"
+    ],
+    "acc": [
+      "Taikdarys",
+      "Tavo interesai pirmiausia",
+      "Tau svarbūs santykiai, ir esi pasirengęs nusileisti, kad išsaugotum taiką. Žmonėms patinka su tavimi derėtis, bet kartais dėl to sumoki.",
+      "Nusileidimas"
+    ],
+    "avo": [
+      "Ramia galva",
+      "Ne dabar",
+      "Nesimaišai į kovas, kurios neverta dėmesio, ir lauki geresnio momento. Vengi nereikalingos dramos, bet svarbūs klausimai gali likti neišspręsti.",
+      "Vengimas"
+    ]
+  },
+  "styles": {
+    "com": [
+      "Asertyvus ir menkai bendradarbiaujantis: tvirtai sieki savų interesų.",
+      "kritinėse situacijose, vienkartinėse sandoriose arba kai privalai apginti kažką svarbaus.",
+      "ilgalaikiuose santykiuose, kur šiandieninė pergalė gali kainuoti rytojaus pasitikėjimą.",
+      "Prieš kitas derybas užduok vieną klausimą apie tai, ko reikia kitai pusei."
+    ],
+    "col": [
+      "Asertyvus ir bendradarbiaujantis: ieškai sprendimo, kuris visiškai patenkintų abi puses.",
+      "kai svarbios abi pusės ir yra laiko išnagrinėti galimus variantus.",
+      "dėl smulkių klausimų arba spaudžiant laikui, kai tai virsta begaliniu pokalbiu.",
+      "Gilų problemų sprendimą palik svarbiems klausimams, o smulkius išspręsk greitai."
+    ],
+    "cmp": [
+      "Vidurio kelias: kiekviena pusė kažką atiduoda, kad greitai pasiektų priimtiną sandorį.",
+      "kai laiko trūksta arba abi pusės turi vienodą galią.",
+      "kai skirtumo dalijimas pusiau slepia geresnį sandorį abiejoms pusėms.",
+      "Prieš siūlydamas susitikti pusiaukelėje, pasitikrink, ar mainai negalėtų abiejoms pusėms duoti daugiau."
+    ],
+    "acc": [
+      "Bendradarbiaujantis, bet ne asertyvus: kitos pusės poreikius dedi prieš savuosius.",
+      "kai klausimas jiems svarbesnis arba kai nori kurti gerą valią.",
+      "kai tai tampa įpročiu ir žmonės pradeda tikėtis, kad visada nusileisi.",
+      "Kitą kartą prieš sutikdamas įvardyk vieną dalyką, kurio tau reikia."
+    ],
+    "avo": [
+      "Ne asertyvus ir ne bendradarbiaujantis: atidedi arba apeini konfliktą.",
+      "dėl nereikšmingų klausimų arba kai emocijos per stiprios, kad būtų galima ramiai kalbėtis.",
+      "dėl svarbių klausimų, kurie, palikti vieni, linkę augti.",
+      "Išsirink vieną klausimą, kurį jau seniai atidedi, ir nustatyk laiką apie jį pakalbėti."
+    ]
+  }
+}

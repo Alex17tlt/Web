@@ -1,0 +1,470 @@
+{
+  "minutes": "12",
+  "seller": {
+    "name": "Chris",
+    "look": [
+      "#E8B48A",
+      "#6B3E26",
+      "#3E63DD",
+      0
+    ]
+  },
+  "partners": [
+    {
+      "name": "Alex",
+      "look": [
+        "#B98563",
+        "#17142B",
+        "#17C3A2",
+        2
+      ],
+      "need": 30
+    },
+    {
+      "name": "Sam",
+      "look": [
+        "#F3D2B8",
+        "#E8C26A",
+        "#F2A13D",
+        0
+      ],
+      "need": 20
+    }
+  ],
+  "offerers": [
+    {
+      "name": "Ruby",
+      "look": [
+        "#F7C9A0",
+        "#C2652F",
+        "#F0506E",
+        1
+      ]
+    },
+    {
+      "name": "Marco",
+      "look": [
+        "#8A5A3A",
+        "#17142B",
+        "#3E63DD",
+        0
+      ]
+    },
+    {
+      "name": "Hana",
+      "look": [
+        "#F3D2B8",
+        "#2B1D1A",
+        "#17C3A2",
+        1
+      ]
+    }
+  ],
+  "jordan": {
+    "name": "Jordan",
+    "look": [
+      "#B98563",
+      "#2B1D1A",
+      "#6D3DF2",
+      2
+    ]
+  },
+  "ui": {
+    "tag": "Tárgyalási stílus · 12 perc",
+    "title": "Hogyan <em>tárgyalsz</em>?",
+    "desc": "Alkudj egy bicikliért, oszd fel a bónuszt, oszd meg az irodát egy másik csapattal, válaszolj feszült üzenetekre, és határozd meg a prioritásaidat. A Thomas-Kilmann-modell öt konfliktusstílusán alapul.",
+    "parts": "rész",
+    "minutes": "perc",
+    "typesN": "stílus",
+    "start": "Teszt indítása",
+    "go": "Indítás",
+    "partOf": "{n}. rész, összesen {t}",
+    "next": "Tovább",
+    "done": "Kész",
+    "rules": [
+      "Több mint tíz különböző emberrel lesz dolgod.",
+      "Úgy cselekedj, ahogy valójában tennél, ne úgy, ahogy szerinted kellene.",
+      "Nincsenek jó válaszok: minden stílusnak megvan a helye.",
+      "Nem valódi pénzről van szó, de úgy játssz, mintha a tiéd lenne."
+    ],
+    "disclaimer": "A Thomas-Kilmann-féle konfliktusstílus-modellre épül (Kenneth Thomas és Ralph Kilmann, 1974), amely a viselkedést két dimenzió mentén írja le: asszertivitás és kooperativitás. A játékok klasszikus tárgyalási kísérleteken alapulnak. Ez egy önértékelés, nem standardizált teszt.",
+    "sec": {
+      "haggle": {
+        "name": "A bicikliüzlet",
+        "title": "Vegyél használt biciklit",
+        "instr": "Az eladó $900-ot kér egy országúti bicikliért. Tegyél ajánlatokat a csúszkával, beszélgess az eladóval, vagy lépj el. Az eladónak van egy titkos minimumára."
+      },
+      "split": {
+        "name": "A bónusz felosztása",
+        "title": "Ossz fel $100-at",
+        "instr": "Először egy $100-os bónuszt osztasz szét két emberrel, érmék tologatásával. Ha nem fogadják el, senki sem kap semmit. Utána három ember tesz neked ajánlatot."
+      },
+      "trade": {
+        "name": "Az irodaköltözés",
+        "title": "Osd fel az új emeletet",
+        "instr": "A csapatod és Jordan csapata egy közös emeletre költözik. Döntsd el, ki mit kap. A csapatok másképp értékelik a dolgokat, és Jordannek is bele kell egyeznie."
+      },
+      "chat": {
+        "name": "Feszült üzenetek",
+        "title": "Konfliktusok a chaten",
+        "instr": "Hat üzenet olyan emberektől, akik mást akarnak, mint te. Válaszd meg, hogyan válaszolsz."
+      },
+      "rank": {
+        "name": "Amit védesz",
+        "title": "Egy vitában mi számít a legjobban?",
+        "instr": "Húzd sorba az öt prioritást: elől az, amit először védesz, hátul az, amit először adsz fel."
+      }
+    },
+    "hagQ": "Vedd meg a biciklit",
+    "seller": "Eladó",
+    "asking": "Kért ár",
+    "yourOffer": "Ajánlatod",
+    "moveS": "Mozgasd a csúszkát",
+    "offerB": "Ajánlat: {p}",
+    "splitB": "Találkozz félúton",
+    "askB": "Kérdezd meg, mire van szüksége",
+    "acceptB": "Fogadd el: {p}",
+    "walkB": "Lépj el",
+    "bundle": "Ma átvehető, készpénzért.",
+    "round": "{n}. kör, összesen {t}",
+    "sold": "ELADVA",
+    "hm": {
+      "open": "Az ára $900. Alig használt, új gumikkal.",
+      "counter": [
+        "Lemehetek {p}-ig.",
+        "Hmm. {p}, és ezzel már bőkezű vagyok.",
+        "Mondjuk {p}.",
+        "A legjobb, amit tudok: {p}."
+      ],
+      "low": "Hé, ez messze túl alacsony.",
+      "left": "Sajnálom, nem vesztegetem tovább az időmet. Eladom valaki másnak.",
+      "deal": "Megegyeztünk! Legyen {p}.",
+      "why": "Az igazat megvallva pénteken külföldre költözöm. Csak gyorsan meg kell válnom tőle.",
+      "bundle": "Ma, készpénzben? Ez tényleg nagyon segít. Tegyél egy ajánlatot.",
+      "mid": "Beleesszünk {p}-be? Rendben, megegyeztünk!",
+      "midNo": "A félút számomra még mindig túl alacsony. {p}.",
+      "final": "Utolsó ajánlatom: {p}. Vedd vagy hagyd.",
+      "callback": "Várj! Oké... {p}, ez a végár.",
+      "bye": "Nincs üzlet. Elmentél."
+    },
+    "splitQ": "Oszd el a $100-os bónuszt",
+    "splitH": "Koppints az érmékre, hogy odaadd azokat. Ha {n} visszautasítja, senki sem kap semmit.",
+    "youL": "Te",
+    "offerC": "Ajánlat {n}-nek: {p}",
+    "pOk": "{n} elfogadta! Neked {k} marad, {n}-nek {g} jár.",
+    "pNo": "{n} visszautasította. Senki sem kap semmit.",
+    "pRoles": [
+      "a csapattársad a következő évre",
+      "egy másik cégtől, egyszeri üzlet"
+    ],
+    "respQ": "Valaki felosztja veled a $100-at.",
+    "respH": "Ha elfogadod, mindketten megkapjátok a részeteket. Ha visszautasítod, mindketten üres kézzel maradtok.",
+    "respT": "{n} megtart {k}-t, és neked {g}-t ajánl fel.",
+    "acceptS": "Elfogadom: {g}",
+    "rejectS": "Elutasítom",
+    "rOk": "Neked {g} jár, {n}-nek pedig {k}.",
+    "rNo": "Elutasítottad. Mindketten $0-t kaptok.",
+    "nm": {
+      "Chris": "Chris",
+      "Alex": "Alex",
+      "Sam": "Sam",
+      "Ruby": "Ruby",
+      "Marco": "Marco",
+      "Hana": "Hana",
+      "Jordan": "Jordan"
+    },
+    "tradeQ": "Oszd fel az új emeletet",
+    "tradeH": "Minden csúszka egy elválasztó: a tőle balra eső egységek Jordané lesznek, a tőle jobbra eső egységek pedig a csapatodé.",
+    "forYou": "érték neked",
+    "youT": "A csapatod",
+    "themT": "Jordan csapata",
+    "propose": "Ajánld ezt az üzletet",
+    "postpone": "Halaszd el a beszélgetést",
+    "items": {
+      "budget": "Bútorbudget",
+      "room": "Tárgyalóórák",
+      "desks": "Ablak melletti asztalok",
+      "parking": "Parkolóhelyek"
+    },
+    "tYes": "„Megegyeztünk. A csapatomnak ez belefér.”",
+    "tNo": [
+      "„Ez nem elég a csapatomnak.”",
+      "„A csapatom ezt nem fogadja el.”",
+      "„Még mindig nem. Több kell nekünk.”"
+    ],
+    "tEsc": "„Elakadtunk. Kérjük meg a főnököt, hogy döntsön.”",
+    "tPost": "Elhalasztottad a beszélgetést. A főnök fog dönteni mindkét csapat helyett.",
+    "chatQ": "Hogyan válaszolsz?",
+    "sent": "Elküldve",
+    "rankQ": "Állítsd sorrendbe a prioritásaidat",
+    "rankH": "Húzd a kártyákat fel vagy le.",
+    "most": "Először védd",
+    "least": "Először add fel",
+    "yourStyle": "A fő tárgyalási stílusod",
+    "mapH": "A konfliktustérképed",
+    "mapT": "Thomas és Kilmann két tengelyre helyezi az összes stílust: mennyire erőlteted a saját érdekeidet, és mennyire törődsz a másik fél érdekeivel.",
+    "axX": "A másik fél érdekei",
+    "axY": "Saját érdekeid érvényesítése",
+    "flexHi": "Aktívan {n} stílust használsz az 5 közül. A gyakorlott tárgyalók a helyzethez igazítva váltanak stílust, és ezt te már most is teszed.",
+    "flexLo": "Főleg {n} stílusra hagyatkozol az 5 közül. A gyakorlott tárgyalók a helyzethez igazítva váltanak stílust.",
+    "mixH": "A stíluskeveréked",
+    "dealsH": "Alkueredményeid számokban",
+    "bikeL": "A kerékpár ára",
+    "bikeT": "Az eladó legalacsonyabb ára {r} volt. {d} maradt az asztalon.",
+    "bikeBest": "Elérted az eladó legalacsonyabb árát. Semmi nem maradt az asztalon.",
+    "bikeNo": "Nincs alku. Az eladó ennyire ment volna le: {r}.",
+    "bikeNoP": "nincs alku",
+    "bikeAsk": "Az eladó igényeire rákérdezve további $50 is kijöhetett volna.",
+    "bonusL": "Az ajánlataid: Alex / Sam",
+    "bonusF": "Az ultimátumjáték-kutatásokban az iparosított országokban élők átlagosan körülbelül 44%-ot ajánlanak, a 20% alatti ajánlatokat pedig gyakran elutasítják.",
+    "respL": "A neked tett ajánlatokból szerzett összeg",
+    "officeL": "Mindkét csapatnak megtalált érték",
+    "officeT": "A legjobb alku azt adja mindkét csapatnak, ami neki a legfontosabb. Sok tárgyaló kihagyja ezt, mert azt hiszi, a torta mérete fix.",
+    "officeNo": "nincs alku",
+    "worksK": "Ilyenkor működik a legjobban:",
+    "failsK": "Ilyenkor visszafelé sül el:",
+    "tipH": "A következő lépésed",
+    "growT": "Gyakorold a {s} oldaladat.",
+    "q1": "“",
+    "q2": "”",
+    "again": "Csináld meg újra a tesztet",
+    "backAria": "Vissza a tesztekhez",
+    "navLabel": "Tesztek",
+    "backTests": "Vissza a tesztekhez"
+  },
+  "chat": [
+    {
+      "who": "Nina",
+      "role": "Projektmenedzser",
+      "say": "Az ügyfél egy héttel korábban akarja az indítást. Azt mondtam nekik, hogy a te részed kész lesz. Rendben?",
+      "o": [
+        [
+          "com",
+          "Nem. A részemnek a teljes idő kell. Mondd meg az ügyfélnek, hogy a dátum marad, ahogy volt."
+        ],
+        [
+          "col",
+          "Hívjuk fel az ügyfelet, és nézzük meg, mire van valójában szüksége addig. Lehet, hogy egy első verzió is elég."
+        ],
+        [
+          "cmp",
+          "Három nappal korábban meg tudom csinálni, egy héttel nem. Találkozzunk félúton."
+        ],
+        [
+          "acc",
+          "Rendben, majd valahogy megoldom. Itt maradok későig."
+        ],
+        [
+          "avo",
+          "Hadd gondolkodjak rajta. Később visszajelzek."
+        ]
+      ]
+    },
+    {
+      "who": "Mark",
+      "role": "A bérbeadód",
+      "say": "Jövő hónaptól 15%-kal emelem a bérleti díjadat.",
+      "o": [
+        [
+          "com",
+          "Ez jóval a piaci ár felett van. Vagy a mostani bérleti díjat fizetem, vagy elkezdek máshol keresni."
+        ],
+        [
+          "col",
+          "Mi áll az emelés hátterében? Talán egy hosszabb bérleti szerződés mindkettőnknek jobban megfelelne."
+        ],
+        [
+          "cmp",
+          "Mit szólsz, ha most 7%, és jövőre felülvizsgáljuk?"
+        ],
+        [
+          "acc",
+          "Rendben, értem. Mindenkinél nőnek a költségek."
+        ],
+        [
+          "avo",
+          "Zsúfolt hetem van. Beszélhetnénk erről máskor?"
+        ]
+      ]
+    },
+    {
+      "who": "Ben",
+      "role": "Kolléga",
+      "say": "Holnap én mutatom be a projektünket az igazgatónak. Egyedül is megoldom.",
+      "o": [
+        [
+          "com",
+          "Nem. A fele az én munkám, úgyhogy a részem magam mutatom be."
+        ],
+        [
+          "col",
+          "Mutassuk be együtt: te nyitsz, én mutatom az eredményeket. Így az igazgó látja, amit csapatként alkottunk."
+        ],
+        [
+          "cmp",
+          "Te tartod az előadást, de a nevem a diákon a tiéd mellett lesz."
+        ],
+        [
+          "acc",
+          "Persze, rajtad a sor. Amúgy is jobban megy neked a prezentálás."
+        ],
+        [
+          "avo",
+          "Inkább nem mennék bele most ebbe. Majd holnap meglátjuk."
+        ]
+      ]
+    },
+    {
+      "who": "Leah",
+      "role": "Barát",
+      "say": "Kölcsön tudnál adni megint $500-at? Jövő hónapban visszafizetem, ígérem.",
+      "o": [
+        [
+          "com",
+          "Nem, amíg vissza nem adod a múltkori $300-at."
+        ],
+        [
+          "col",
+          "Mondd meg, mire kell. Talán másképp is tudok segíteni, és összeállíthatunk egy világos visszafizetési tervet."
+        ],
+        [
+          "cmp",
+          "$250-et tudok kölcsönadni, nem $500-at."
+        ],
+        [
+          "acc",
+          "Persze. Ma elküldöm."
+        ],
+        [
+          "avo",
+          "Most nem tudok beszélni, majd jelentkezem."
+        ]
+      ]
+    },
+    {
+      "who": "Oscar",
+      "role": "Szomszéd",
+      "say": "A kocsid MEGINT eltorlaszolja a feljárómat. Vidd el most azonnal.",
+      "o": [
+        [
+          "com",
+          "Szabályosan parkolok. És kérlek, ne kiabálj rám."
+        ],
+        [
+          "col",
+          "Bocsánat! Nézzük meg, hol parkolunk ketten, és állapodjunk meg olyan helyekben, amelyek mindkettőnknek jók."
+        ],
+        [
+          "cmp",
+          "Most elviszem. Legközelebb kérlek, csak hívd fel, ne kiabálj."
+        ],
+        [
+          "acc",
+          "Nagyon sajnálom! Rögtön odébbállom."
+        ],
+        [
+          "avo",
+          "Majd később elviszem, ha lesz időm."
+        ]
+      ]
+    },
+    {
+      "who": "Ivy",
+      "role": "Társ",
+      "say": "Lefoglaltam egy tengerparti utat a közös nyaralásunkra! Tudom, hogy a hegyeket akartad, de az ára fantasztikus volt.",
+      "o": [
+        [
+          "com",
+          "Előbb megkérdezhettél volna. Kérlek, mondd le, a hegyekben állapodtunk meg."
+        ],
+        [
+          "col",
+          "Nézzük át együtt. Lehet, hogy van tengerpart hegyekkel a közelben, vagy megoszthatjuk a hetet."
+        ],
+        [
+          "cmp",
+          "Jó: most a tengerpart, legközelebb a hegyek."
+        ],
+        [
+          "acc",
+          "Nagyszerűen hangzik, akkor tengerpart lesz!"
+        ],
+        [
+          "avo",
+          "Ne vitatkozzunk most erről."
+        ]
+      ]
+    }
+  ],
+  "rank": {
+    "com": "Hogy elérjem, amiért jöttem",
+    "col": "Olyan megoldás megtalálása, ami mindkettőnknek teljesen megfelel",
+    "cmp": "Gyorsan egy tisztességes megállapodáshoz jutni",
+    "acc": "A jó kapcsolat megőrzése",
+    "avo": "A stressz és a feszültség elkerülése"
+  },
+  "types": {
+    "com": [
+      "A Versenyző",
+      "Én a győzelemért játszom",
+      "Keményen kitartasz, a céljaidért hajtasz, és nem zavar, ha van némi feszültség. Ritkán hagysz értéket az asztalon, de a másik fél elégedetlenül állhat fel az asztaltól.",
+      "Versengés"
+    ],
+    "col": [
+      "Az Együttműködő",
+      "Keressük meg, ami mindkettőnknek jó",
+      "Belemész, hogy mindkét félnek valójában mire van szüksége, és olyan megállapodásokat keresel, ahol mindenki többet kap. A konfliktust közös, megoldandó problémává alakítod.",
+      "Együttműködés"
+    ],
+    "cmp": [
+      "Az Üzletkötő",
+      "Találkozzunk félúton",
+      "Értékeled a gyors, tisztességes üzleteket. Megfelezöd a különbségeket, engedményeket cserélsz, és mozgásban tartod a dolgokat, akkor is, ha senki nem kapja meg az egészet.",
+      "Kompromisszum"
+    ],
+    "acc": [
+      "A Békefenntartó",
+      "Először a te igényeid",
+      "Fontos számodra a kapcsolat, és hajlandó vagy engedni, hogy megmaradjon a béke. Az emberek szívesen üzletelnek veled, de néha megfizeted az árát.",
+      "Engedékenység"
+    ],
+    "avo": [
+      "A Higgadt",
+      "Most nem",
+      "Kikerülöd azokat a vitákat, amelyek nem érik meg, és vársz egy jobb pillanatra. Elkerülöd a felesleges drámát, de a fontos kérdések megoldatlanul maradhatnak.",
+      "Kerülés"
+    ]
+  },
+  "styles": {
+    "com": [
+      "Határozott, de kevéssé együttműködő: keményen érvényesíted a saját érdekeidet.",
+      "vészhelyzetben, egyszeri üzleteknél, vagy ha fontos dolgot kell megvédened.",
+      "hosszú távú kapcsolatokban, ahol a mai győzelem a holnapi bizalom rovására mehet.",
+      "A következő tárgyalásod előtt tegyél fel egy kérdést arról, mire van szüksége a másik félnek."
+    ],
+    "col": [
+      "Határozott és együttműködő: olyan megoldást keresel, amely mindkét felet teljesen kielégíti.",
+      "ha a kérdés mindkét félnek fontos, és van idő a lehetőségek átgondolására.",
+      "kis kérdéseknél vagy időnyomás alatt, ahol ez vég nélküli beszélgetéssé válik.",
+      "A mélyreható problémamegoldást a fontos kérdésekre tartogasd, a kicsikat pedig intézd el gyorsan."
+    ],
+    "cmp": [
+      "A középutas megoldás: mindkét fél enged valamit, hogy gyors, elfogadható üzlet szülessen.",
+      "ha kevés az idő, vagy mindkét fél egyforma erős.",
+      "ha a különbség megfelezése egy mindkét fél számára jobb üzletet rejt el.",
+      "Mielőtt félúti megoldást javasolsz, nézd meg, hogy egy csere nem adna-e többet mindkét félnek."
+    ],
+    "acc": [
+      "Együttműködő, de nem határozott: a másik fél igényeit a saját érdekeid elé helyezed.",
+      "ha a kérdés a másik félnek fontosabb, vagy ha jóindulatot szeretnél építeni.",
+      "ha ez szokássá válik, és az emberek elvárják, hogy engedj.",
+      "Legközelebb nevezz meg egy dolgot, amire szükséged van, mielőtt beleegyezel."
+    ],
+    "avo": [
+      "Sem határozott, sem együttműködő: elhalasztod vagy kikerülöd a konfliktust.",
+      "jelentéktelen kérdéseknél, vagy amikor az érzelmek túl felforrtak a nyugodt beszélgetéshez.",
+      "fontos kérdéseknél, amelyek egyre nagyobbá válnak, ha magukra hagyjuk őket.",
+      "Válassz ki egy kérdést, amit eddig halogattál, és jelölj ki egy időpontot, amikor megtárgyaljátok."
+    ]
+  }
+}

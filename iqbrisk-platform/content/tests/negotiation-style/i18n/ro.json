@@ -1,0 +1,470 @@
+{
+  "minutes": "12",
+  "seller": {
+    "name": "Chris",
+    "look": [
+      "#E8B48A",
+      "#6B3E26",
+      "#3E63DD",
+      0
+    ]
+  },
+  "partners": [
+    {
+      "name": "Alex",
+      "look": [
+        "#B98563",
+        "#17142B",
+        "#17C3A2",
+        2
+      ],
+      "need": 30
+    },
+    {
+      "name": "Sam",
+      "look": [
+        "#F3D2B8",
+        "#E8C26A",
+        "#F2A13D",
+        0
+      ],
+      "need": 20
+    }
+  ],
+  "offerers": [
+    {
+      "name": "Ruby",
+      "look": [
+        "#F7C9A0",
+        "#C2652F",
+        "#F0506E",
+        1
+      ]
+    },
+    {
+      "name": "Marco",
+      "look": [
+        "#8A5A3A",
+        "#17142B",
+        "#3E63DD",
+        0
+      ]
+    },
+    {
+      "name": "Hana",
+      "look": [
+        "#F3D2B8",
+        "#2B1D1A",
+        "#17C3A2",
+        1
+      ]
+    }
+  ],
+  "jordan": {
+    "name": "Jordan",
+    "look": [
+      "#B98563",
+      "#2B1D1A",
+      "#6D3DF2",
+      2
+    ]
+  },
+  "ui": {
+    "tag": "Negotiation style · 12 minutes",
+    "title": "How do you <em>negotiate</em>?",
+    "desc": "Haggle over a bike, split a bonus, divide an office with another team, answer tense messages and set your priorities. Based on the Thomas-Kilmann model of five conflict styles.",
+    "parts": "parts",
+    "minutes": "minutes",
+    "typesN": "styles",
+    "start": "Start the test",
+    "go": "Start",
+    "partOf": "Part {n} of {t}",
+    "next": "Next",
+    "done": "Done",
+    "rules": [
+      "You will deal with more than ten different people.",
+      "Act as you really would, not as you think you should.",
+      "There are no right answers: every style has its place.",
+      "No real money is involved, but play as if it were yours."
+    ],
+    "disclaimer": "Based on the Thomas-Kilmann model of conflict styles (Kenneth Thomas and Ralph Kilmann, 1974), which describes behaviour on two dimensions: assertiveness and cooperativeness. The games draw on classic negotiation experiments. This is a self-assessment, not a standardised test.",
+    "sec": {
+      "haggle": {
+        "name": "The bike deal",
+        "title": "Buy a used bike",
+        "instr": "A seller asks $900 for a road bike. Make offers with the slider, talk to the seller or walk away. The seller has a secret lowest price."
+      },
+      "split": {
+        "name": "The bonus split",
+        "title": "Share $100",
+        "instr": "First you split a $100 bonus with two people by moving coins. If they refuse, nobody gets anything. Then three people make offers to you."
+      },
+      "trade": {
+        "name": "The office move",
+        "title": "Divide the new floor",
+        "instr": "Your team and Jordan's team are moving to a shared floor. Decide who gets what. The teams value things differently, and Jordan has to agree."
+      },
+      "chat": {
+        "name": "Tense messages",
+        "title": "Conflicts in your chat",
+        "instr": "Six messages from people who want something different from you. Choose how you reply."
+      },
+      "rank": {
+        "name": "What you protect",
+        "title": "In a dispute, what matters most?",
+        "instr": "Drag five priorities into your order: from what you protect first to what you give up first."
+      }
+    },
+    "hagQ": "Buy the bike",
+    "seller": "Seller",
+    "asking": "Asking",
+    "yourOffer": "Your offer",
+    "moveS": "Move the slider",
+    "offerB": "Offer {p}",
+    "splitB": "Meet in the middle",
+    "askB": "Ask what they need",
+    "acceptB": "Accept {p}",
+    "walkB": "Walk away",
+    "bundle": "Pick up today, pay cash",
+    "round": "Round {n} of {t}",
+    "sold": "SOLD",
+    "hm": {
+      "open": "It's $900. Barely ridden, new tyres.",
+      "counter": [
+        "Pot să cobor până la {p}.",
+        "Hm. {p}, și asta e generos.",
+        "Să zicem {p}.",
+        "Cel mai mult pot să ofer e {p}."
+      ],
+      "low": "Hai, asta e mult prea puțin.",
+      "left": "Scuze, nu mai pierd timpul. Îl vând altcuiva.",
+      "deal": "Afacere făcută! Rămâne {p}.",
+      "why": "Sincer, vineri mă mut în străinătate. Trebuie doar să scap de el repede.",
+      "bundle": "Azi, cu bani gheață? Asta chiar mă ajută. Fă-mi o ofertă.",
+      "mid": "Ne întâlnim la {p}? E corect. Afacere făcută!",
+      "midNo": "Chiar și la mijloc e prea puțin pentru mine. {p}.",
+      "final": "Ultima mea ofertă: {p}. Ia-o sau las-o.",
+      "callback": "Stai! Bine... {p}, preț final.",
+      "bye": "Afacerea a picat. Ai plecat."
+    },
+    "splitQ": "Împarte bonusul de $100",
+    "splitH": "Atinge monedele ca să le oferi. Dacă {n} refuză, nimeni nu primește nimic.",
+    "youL": "Tu",
+    "offerC": "Oferă {p} către {n}",
+    "pOk": "{n} acceptă! Tu păstrezi {k}, iar {n} primește {g}.",
+    "pNo": "{n} refuză. Nimeni nu primește nimic.",
+    "pRoles": [
+      "colegul tău pentru anul următor",
+      "de la altă companie, o colaborare punctuală"
+    ],
+    "respQ": "Cineva împarte $100 cu tine",
+    "respH": "Accepți, și amândoi primiți partea voastră. Refuzi, și amândoi rămâneți fără nimic.",
+    "respT": "{n} păstrează {k} și îți oferă {g}.",
+    "acceptS": "Acceptă {g}",
+    "rejectS": "Refuză",
+    "rOk": "Tu primești {g}, iar {n} primește {k}.",
+    "rNo": "Ai refuzat. Amândoi primiți $0.",
+    "nm": {
+      "Chris": "Chris",
+      "Alex": "Alex",
+      "Sam": "Sam",
+      "Ruby": "Ruby",
+      "Marco": "Marco",
+      "Hana": "Hana",
+      "Jordan": "Jordan"
+    },
+    "tradeQ": "Împarte noul etaj",
+    "tradeH": "Fiecare glisor e un separator: unitățile din stânga lui merg la Jordan, iar cele din dreapta merg la echipa ta.",
+    "forYou": "valoare pentru tine",
+    "youT": "Echipa ta",
+    "themT": "Echipa lui Jordan",
+    "propose": "Propune această înțelegere",
+    "postpone": "Amână discuția",
+    "items": {
+      "budget": "Buget pentru mobilier",
+      "room": "Ore pentru sala de ședințe",
+      "desks": "Birouri la fereastră",
+      "parking": "Locuri de parcare"
+    },
+    "tYes": "\"Afacere. E în regulă pentru echipa mea.\"",
+    "tNo": [
+      "\"Nu e suficient pentru echipa mea.\"",
+      "\"Echipa mea nu va accepta asta.\"",
+      "\"Încă nu. Avem nevoie de mai mult.\""
+    ],
+    "tEsc": "\"Suntem blocați. Hai să-l rugăm pe șef să decidă.\"",
+    "tPost": "Ai amânat discuția. Șeful va decide pentru ambele echipe.",
+    "chatQ": "Cum răspunzi?",
+    "sent": "Trimis",
+    "rankQ": "Ordonează-ți prioritățile",
+    "rankH": "Trage cărțile în sus sau în jos.",
+    "most": "Protejezi primul",
+    "least": "Renunți primul",
+    "yourStyle": "Stilul tău principal de negociere",
+    "mapH": "Harta ta a conflictelor",
+    "mapT": "Thomas și Kilmann plasează fiecare stil pe două axe: cât de insistent îți impui propriile interese și cât de mult îți pasă de interesele celeilalte părți.",
+    "axX": "Îți pasă de interesele lor",
+    "axY": "Îți impui interesele",
+    "flexHi": "Folosești activ {n} din cele 5 stiluri. Negociatorii pricepuți își schimbă stilurile în funcție de situație, iar tu o faci deja.",
+    "flexLo": "Te bazezi în principal pe {n} din cele 5 stiluri. Negociatorii pricepuți își schimbă stilurile în funcție de situație.",
+    "mixH": "Mixul tău de stiluri",
+    "dealsH": "Negocierile tale în cifre",
+    "bikeL": "Prețul bicicletei",
+    "bikeT": "Prețul minim al vânzătorului a fost {r}. Ai lăsat {d} pe masă.",
+    "bikeBest": "Ai ajuns la prețul minim al vânzătorului. Nu ai lăsat nimic pe masă.",
+    "bikeNo": "Fără afacere. Vânzătorul ar fi coborât până la {r}.",
+    "bikeNoP": "fără afacere",
+    "bikeAsk": "Dacă ai fi întrebat ce avea nevoie vânzătorul, ai fi câștigat încă $50.",
+    "bonusL": "Ofertele tale: Alex / Sam",
+    "bonusF": "În studiile jocului ultimatum, oamenii din țările industrializate oferă în medie circa 44%, iar ofertele sub 20% sunt adesea refuzate.",
+    "respL": "Câștigat din ofertele primite",
+    "officeL": "Valoare găsită pentru ambele echipe",
+    "officeT": "Cea mai bună afacere dă fiecărei echipe exact lucrurile de care ține cel mai mult. Mulți negociatori o ratează pentru că presupun că tortul e fix.",
+    "officeNo": "fără afacere",
+    "worksK": "Funcționează cel mai bine:",
+    "failsK": "Are efect invers:",
+    "tipH": "Următorul tău pas",
+    "growT": "Exersează-ți latura {s}.",
+    "q1": "“",
+    "q2": "”",
+    "again": "Refă testul",
+    "backAria": "Înapoi la teste",
+    "navLabel": "Teste",
+    "backTests": "Înapoi la teste"
+  },
+  "chat": [
+    {
+      "who": "Nina",
+      "role": "Manager de proiect",
+      "say": "Clientul vrea lansarea cu o săptămână mai devreme. Le-am spus că partea ta va fi gata. Ești de acord?",
+      "o": [
+        [
+          "com",
+          "Nu. Partea mea are nevoie de tot timpul. Spune-i clientului că data rămâne."
+        ],
+        [
+          "col",
+          "Hai să sunăm clientul și să vedem ce are nevoie cu adevărat până atunci. Poate o primă versiune e suficientă."
+        ],
+        [
+          "cmp",
+          "Pot face cu trei zile mai devreme, nu cu o săptămână. Hai să ne întâlnim la mijloc."
+        ],
+        [
+          "acc",
+          "Bine, o să mă descurc cumva. Rămân peste program."
+        ],
+        [
+          "avo",
+          "Lasă-mă să mă gândesc. Îți răspund mai târziu."
+        ]
+      ]
+    },
+    {
+      "who": "Mark",
+      "role": "Proprietarul tău",
+      "say": "Îți măresc chiria cu 15% de la luna viitoare.",
+      "o": [
+        [
+          "com",
+          "E cu mult peste piață. Plătesc chiria actuală sau încep să caut altundeva."
+        ],
+        [
+          "col",
+          "Ce stă în spatele majorării? Poate un contract pe termen mai lung ar fi mai bine pentru amândoi."
+        ],
+        [
+          "cmp",
+          "Ce-ar fi cu 7% acum și o revizuim anul viitor?"
+        ],
+        [
+          "acc",
+          "Bine, înțeleg. Costurile cresc pentru toată lumea."
+        ],
+        [
+          "avo",
+          "Am o săptămână încărcată. Putem vorbi altădată?"
+        ]
+      ]
+    },
+    {
+      "who": "Ben",
+      "role": "Coleg",
+      "say": "Mâine prezint proiectul nostru directorului. Mă descurc fără ajutor.",
+      "o": [
+        [
+          "com",
+          "Nu. Jumătate e munca mea, așa că partea mea o prezint eu."
+        ],
+        [
+          "col",
+          "Să prezentăm împreună: tu faci introducerea, eu arăt rezultatele. Așa directorul vede ce am construit ca echipă."
+        ],
+        [
+          "cmp",
+          "Tu prezinți, dar numele meu apare pe slide-uri lângă al tău."
+        ],
+        [
+          "acc",
+          "Sigur, fă tu. Oricum prezinți mai bine."
+        ],
+        [
+          "avo",
+          "Aș prefera să nu intrăm în asta acum. Vedem mâine."
+        ]
+      ]
+    },
+    {
+      "who": "Leah",
+      "role": "Prieten",
+      "say": "Mi-ai putea împrumuta din nou $500? Îți returnez luna viitoare, promit.",
+      "o": [
+        [
+          "com",
+          "Nici vorbă până nu returnezi cei $300 de data trecută."
+        ],
+        [
+          "col",
+          "Spune-mi la ce îți trebuie. Poate te pot ajuta altfel și cădem de acord pe un plan clar de returnare."
+        ],
+        [
+          "cmp",
+          "Pot să te împrumut cu $250, nu cu $500."
+        ],
+        [
+          "acc",
+          "Desigur. Trimit banii azi."
+        ],
+        [
+          "avo",
+          "Nu pot vorbi acum, revin la tine."
+        ]
+      ]
+    },
+    {
+      "who": "Oscar",
+      "role": "Vecin",
+      "say": "Mașina ta îmi blochează DIN NOU intrarea. Mut-o acum.",
+      "o": [
+        [
+          "com",
+          "Sunt parcat legal. Și te rog să nu strigi la mine."
+        ],
+        [
+          "col",
+          "Scuze! Să vedem unde parchează fiecare și să stabilim locuri care ne convin pe amândoi."
+        ],
+        [
+          "cmp",
+          "O mut acum. Data viitoare, te rog, sună-mă pur și simplu în loc să strigi."
+        ],
+        [
+          "acc",
+          "Îmi pare foarte rău! O mut chiar acum."
+        ],
+        [
+          "avo",
+          "O mut mai târziu, când am timp."
+        ]
+      ]
+    },
+    {
+      "who": "Ivy",
+      "role": "Partener",
+      "say": "Am rezervat o excursie la mare pentru vacanța noastră! Știu că voiai la munte, dar prețul a fost incredibil.",
+      "o": [
+        [
+          "com",
+          "Trebuia să mă întrebi mai întâi. Te rog, anulează — căzuserăm de acord la munte."
+        ],
+        [
+          "col",
+          "Să analizăm împreună. Poate găsim o coastă cu munți în apropiere, sau împărțim săptămâna."
+        ],
+        [
+          "cmp",
+          "Bine: la mare de data asta, la munte data viitoare."
+        ],
+        [
+          "acc",
+          "Sună perfect, mergem la mare!"
+        ],
+        [
+          "avo",
+          "Să nu ne certăm din cauza asta acum."
+        ]
+      ]
+    }
+  ],
+  "rank": {
+    "com": "Să obțin rezultatul pentru care am venit",
+    "col": "Să găsesc o soluție care funcționează pe deplin pentru amândoi",
+    "cmp": "Să ajung repede la un acord corect",
+    "acc": "Să păstrez o relație bună",
+    "avo": "Să evit stresul și tensiunea"
+  },
+  "types": {
+    "com": [
+      "Competitorul",
+      "Joc ca să câștig",
+      "Rămâi ferm, îți urmărești obiectivele și nu te deranjează o anumită tensiune. Rareori lași valoare pe masă, dar cealaltă parte poate pleca nemulțumită de la masă.",
+      "Competiție"
+    ],
+    "col": [
+      "Colaboratorul",
+      "Să găsim ce funcționează pentru amândoi",
+      "Analizezi în profunzime ce au nevoie cu adevărat ambele părți și cauți acorduri din care fiecare câștigă mai mult. Transformi conflictul într-o problemă comună de rezolvat.",
+      "Colaborarea"
+    ],
+    "cmp": [
+      "Negociatorul",
+      "Să ne întâlnim la mijloc",
+      "Prețuiești înțelegerile rapide și corecte. Împarți diferențele, faci schimb de concesii și ții lucrurile în mișcare, chiar dacă nimeni nu obține totul.",
+      "Compromisul"
+    ],
+    "acc": [
+      "Omul păcii",
+      "Nevoile tale pe primul loc",
+      "Îți pasă de relație și ești gata să cedezi pentru a păstra pacea. Oamenilor le place să lucreze cu tine, dar uneori plătești pentru asta.",
+      "Cedarea"
+    ],
+    "avo": [
+      "Capul rece",
+      "Nu acum",
+      "Te ții departe de conflictele care nu merită și aștepți un moment mai potrivit. Eviți dramatismul inutil, dar problemele importante pot rămâne nerezolvate.",
+      "Evitarea"
+    ]
+  },
+  "styles": {
+    "com": [
+      "Asertiv și puțin cooperant: îți urmărești ferm propriile interese.",
+      "în situații de urgență, în afaceri punctuale sau când trebuie să apări ceva important.",
+      "în relațiile de lungă durată, unde o victorie azi poate costa încrederea de mâine.",
+      "Înainte de următoarea negociere, pune o întrebare despre ce are nevoie cealaltă parte."
+    ],
+    "col": [
+      "Asertiv și cooperant: cauți o soluție care să satisfacă pe deplin ambele părți.",
+      "când contează ambele părți și ai timp să explorezi opțiunile.",
+      "la probleme mici sau sub presiunea timpului, unde se transformă în discuții interminabile.",
+      "Rezervă rezolvarea aprofundată pentru problemele care contează și încheie repede cele mici."
+    ],
+    "cmp": [
+      "Punctul de mijloc: fiecare parte cedează ceva pentru a ajunge rapid la o înțelegere acceptabilă.",
+      "când timpul e scurt sau când ambele părți au putere egală.",
+      "când împărțirea la mijloc ascunde o înțelegere mai bună pentru ambele părți.",
+      "Înainte să propui o întâlnire la mijloc, verifică dacă un schimb de concesii ar putea aduce mai mult ambelor părți."
+    ],
+    "acc": [
+      "Cooperant, dar nu asertiv: pui nevoile celeilalte părți înaintea celor tale.",
+      "când problema contează mai mult pentru cealaltă parte sau când vrei să câștigi bunăvoință.",
+      "când devine un obicei și oamenii încep să se aștepte să cedezi.",
+      "Data viitoare, spune un lucru de care ai nevoie înainte să fii de acord."
+    ],
+    "avo": [
+      "Nici asertiv, nici cooperant: amâni sau ocoli conflictul.",
+      "la probleme minore sau când emoțiile sunt prea intense pentru o discuție calmă.",
+      "la probleme importante, care tind să se agraveze dacă sunt ignorate.",
+      "Alege o problemă pe care amâni de ceva timp și stabilește un moment să o discuți."
+    ]
+  }
+}

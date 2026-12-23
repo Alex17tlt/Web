@@ -1,0 +1,470 @@
+{
+  "minutes": "12",
+  "seller": {
+    "name": "Chris",
+    "look": [
+      "#E8B48A",
+      "#6B3E26",
+      "#3E63DD",
+      0
+    ]
+  },
+  "partners": [
+    {
+      "name": "Alex",
+      "look": [
+        "#B98563",
+        "#17142B",
+        "#17C3A2",
+        2
+      ],
+      "need": 30
+    },
+    {
+      "name": "Sam",
+      "look": [
+        "#F3D2B8",
+        "#E8C26A",
+        "#F2A13D",
+        0
+      ],
+      "need": 20
+    }
+  ],
+  "offerers": [
+    {
+      "name": "Ruby",
+      "look": [
+        "#F7C9A0",
+        "#C2652F",
+        "#F0506E",
+        1
+      ]
+    },
+    {
+      "name": "Marco",
+      "look": [
+        "#8A5A3A",
+        "#17142B",
+        "#3E63DD",
+        0
+      ]
+    },
+    {
+      "name": "Hana",
+      "look": [
+        "#F3D2B8",
+        "#2B1D1A",
+        "#17C3A2",
+        1
+      ]
+    }
+  ],
+  "jordan": {
+    "name": "Jordan",
+    "look": [
+      "#B98563",
+      "#2B1D1A",
+      "#6D3DF2",
+      2
+    ]
+  },
+  "ui": {
+    "tag": "Pazarlık tarzı · 12 dakika",
+    "title": "Nasıl <em>pazarlık</em> edersin?",
+    "desc": "Bir bisiklet için pazarlık yap, bir primi bölüş, ofisi başka bir ekiple paylaş, gergin mesajlara yanıt ver ve önceliklerini belirle. Beş çatışma tarzını içeren Thomas-Kilmann modeline dayanır.",
+    "parts": "bölüm",
+    "minutes": "dakika",
+    "typesN": "tarz",
+    "start": "Teste başla",
+    "go": "Başla",
+    "partOf": "Bölüm {n}/{t}",
+    "next": "İleri",
+    "done": "Tamam",
+    "rules": [
+      "Ondan fazla farklı kişiyle görüşeceksin.",
+      "Nasıl davranman gerektiğini düşündüğün gibi değil, gerçekten nasıl davranırdın öyle davran.",
+      "Doğru cevap yok: her tarzın kendine göre bir yeri var.",
+      "Gerçek para söz konusu değil, ama sanki seninmiş gibi oyna."
+    ],
+    "disclaimer": "Çatışma tarzları modeli Thomas-Kilmann'a dayanır (Kenneth Thomas ve Ralph Kilmann, 1974); model davranışı iki boyutta tanımlar: iddialılık ve işbirlikçilik. Oyunlar klasik müzakere deneylerinden esinlenmiştir. Bu standartlaştırılmış bir test değil, öz değerlendirmedir.",
+    "sec": {
+      "haggle": {
+        "name": "Bisiklet anlaşması",
+        "title": "İkinci el bisiklet al",
+        "instr": "Bir satıcı yol bisikleti için $900 istiyor. Kaydırıcıyla teklif ver, satıcıyla konuş ya da çekip git. Satıcının gizli bir en düşük fiyatı var."
+      },
+      "split": {
+        "name": "Prim bölüşümü",
+        "title": "$100'ü paylaş",
+        "instr": "Önce paraları kaydırarak $100'lük primi iki kişiyle bölüşürsün. Reddederlerse kimse bir şey alamaz. Sonra üç kişi sana teklif yapar."
+      },
+      "trade": {
+        "name": "Ofis taşınması",
+        "title": "Yeni katı bölüştür",
+        "instr": "Senin ekibin ve Jordan'ın ekibi ortak bir kata taşınıyor. Kimin ne alacağına karar ver. Ekipler şeylere farklı değer veriyor ve Jordan'ın da kabul etmesi gerekiyor."
+      },
+      "chat": {
+        "name": "Gergin mesajlar",
+        "title": "Sohbetindeki çatışmalar",
+        "instr": "Senden farklı şeyler isteyen kişilerden altı mesaj. Nasıl yanıt vereceğini seç."
+      },
+      "rank": {
+        "name": "Neyi koruyorsun",
+        "title": "Bir anlaşmazlıkta en çok ne önemli?",
+        "instr": "Beş önceliği kendi sıralamana göre sürükle: en önce koruyacağından en önce vazgeçeceğine doğru."
+      }
+    },
+    "hagQ": "Bisikleti al",
+    "seller": "Satıcı",
+    "asking": "İstenen",
+    "yourOffer": "Teklifin",
+    "moveS": "Kaydırıcıyı sürükle",
+    "offerB": "Teklif: {p}",
+    "splitB": "Orta yolda buluş",
+    "askB": "Neye ihtiyacı olduğunu sor",
+    "acceptB": "{p} kabul et",
+    "walkB": "Vazgeç",
+    "bundle": "Bugün al, nakit öde",
+    "round": "Tur {n}/{t}",
+    "sold": "SATILDI",
+    "hm": {
+      "open": "Fiyatı $900. Neredeyse hiç kullanılmadı, lastikler yeni.",
+      "counter": [
+        "En fazla {p} yaparım.",
+        "Hmm. {p}, hem de cömert bir fiyat.",
+        "Diyelim ki {p}.",
+        "Yapabileceğim en iyi fiyat {p}."
+      ],
+      "low": "Hadi ama, bu çok düşük.",
+      "left": "Üzgünüm, daha fazla zaman harcamayacağım. Başkasına satacağım.",
+      "deal": "Anlaştık! {p} oldu.",
+      "why": "Açıkçası cuma günü yurt dışına taşınıyorum. Bir an önce elden çıkarmam lazım.",
+      "bundle": "Bugün, nakit mi? Bu gerçekten işime yarar. Bana bir teklif yap.",
+      "mid": "{p} mi buluşuyoruz? Olur. Anlaştık!",
+      "midNo": "Orta nokta benim için hâlâ çok düşük. {p}.",
+      "final": "Son teklifim: {p}. Ya kabul et, ya bırak.",
+      "callback": "Bekle! Tamam... {p}, son fiyat.",
+      "bye": "Anlaşma yok. Sen çekilip gittin."
+    },
+    "splitQ": "$100 bonusu bölüştür",
+    "splitH": "Jetonlara dokunarak ver. {n} reddederse kimse bir şey alamaz.",
+    "youL": "Sen",
+    "offerC": "{n} kişisine {p} teklif et",
+    "pOk": "{n} kabul etti! Sen {k} tuttun, {n} {g} aldı.",
+    "pNo": "{n} reddetti. Kimse bir şey alamadı.",
+    "pRoles": [
+      "önümüzdeki bir yıl boyunca takım arkadaşın",
+      "başka bir şirketten, tek seferlik bir anlaşma"
+    ],
+    "respQ": "Biri seninle $100 bölüşüyor",
+    "respH": "Kabul edersen ikiniz de payınızı alırsınız. Reddedersen ikiniz de hiçbir şey alamazsınız.",
+    "respT": "{n} {k} tutuyor ve sana {g} teklif ediyor.",
+    "acceptS": "{g} teklifini kabul et",
+    "rejectS": "Reddet",
+    "rOk": "Sen {g} alırsın, {n} {k} alır.",
+    "rNo": "Reddettin. İkiniz de $0 aldınız.",
+    "nm": {
+      "Chris": "Chris",
+      "Alex": "Alex",
+      "Sam": "Sam",
+      "Ruby": "Ruby",
+      "Marco": "Marco",
+      "Hana": "Hana",
+      "Jordan": "Jordan"
+    },
+    "tradeQ": "Yeni katı bölüştür",
+    "tradeH": "Her kaydırıcı bir ayırıcıdır: solundaki birimler Jordan'a, sağındaki birimler senin takımına gider.",
+    "forYou": "senin için değer",
+    "youT": "Takımın",
+    "themT": "Jordan'ın takımı",
+    "propose": "Bu anlaşmayı öner",
+    "postpone": "Görüşmeyi ertele",
+    "items": {
+      "budget": "Mobilya bütçesi",
+      "room": "Toplantı odası saatleri",
+      "desks": "Pencere kenarı masalar",
+      "parking": "Otopark yerleri"
+    },
+    "tYes": "\"Anlaştık. Bu takımım için uygun.\"",
+    "tNo": [
+      "\"Bu takımım için yeterli değil.\"",
+      "\"Takımım bunu kabul etmez.\"",
+      "\"Hâlâ hayır. Daha fazlasına ihtiyacımız var.\""
+    ],
+    "tEsc": "\"Tıkandık. Karar vermesi için patrona soralım.\"",
+    "tPost": "Konuşmayı erteledin. Patron iki ekip adına karar verecek.",
+    "chatQ": "Nasıl cevap verirsin?",
+    "sent": "Gönderildi",
+    "rankQ": "Önceliklerini sırala",
+    "rankH": "Kartları yukarı ya da aşağı sürükle.",
+    "most": "Önce koru",
+    "least": "Önce vazgeç",
+    "yourStyle": "Ana pazarlık tarzın",
+    "mapH": "Çatışma haritan",
+    "mapT": "Thomas ve Kilmann her tarzı iki eksende konumlandırır: kendi çıkarların için ne kadar güçlü bastığın ve karşı tarafın çıkarlarına ne kadar önem verdiğin.",
+    "axX": "Karşı tarafın çıkarlarına önem ver",
+    "axY": "Kendi çıkarların için bastır",
+    "flexHi": "5 tarzdan {n} tanesini aktif olarak kullanıyorsun. Yetenekli pazarlıkçılar duruma göre tarz değiştirir; sen de zaten bunu yapıyorsun.",
+    "flexLo": "Ağırlıklı olarak 5 tarzdan {n} tanesini kullanıyorsun. Yetenekli pazarlıkçılar duruma göre tarz değiştirir.",
+    "mixH": "Tarz dağılımın",
+    "dealsH": "Pazarlıkların rakamlarla",
+    "bikeL": "Bisiklet fiyatı",
+    "bikeT": "Satıcının en düşük fiyatı {r} idi. Masada {d} bıraktın.",
+    "bikeBest": "Satıcının en düşük fiyatına ulaştın. Masada bırakacak hiçbir şey kalmadı.",
+    "bikeNo": "Anlaşma yok. Satıcı {r} fiyatına kadar inerdi.",
+    "bikeNoP": "anlaşma yok",
+    "bikeAsk": "Satıcının neye ihtiyacı olduğunu sormak $50 daha kazandırırdı.",
+    "bonusL": "Tekliflerin: Alex / Sam",
+    "bonusF": "Ultimatum oyunu araştırmalarında sanayileşmiş ülkelerdeki insanlar ortalama %44 civarında teklif veriyor ve %20'nin altındaki teklifler çoğu zaman reddediliyor.",
+    "respL": "Sana yapılan tekliflerden kazancın",
+    "officeL": "İki ekip için bulunan değer",
+    "officeT": "En iyi anlaşma, her ekibe en çok değer verdiği şeyleri verir. Birçok pazarlıkçı pastanın sabit olduğunu varsaydığı için bunu gözden kaçırır.",
+    "officeNo": "anlaşma yok",
+    "worksK": "En iyi işlediği durum:",
+    "failsK": "Ters teper:",
+    "tipH": "Sıradaki adımın",
+    "growT": "{s} tarafını çalış.",
+    "q1": "“",
+    "q2": "”",
+    "again": "Testi tekrar çöz",
+    "backAria": "Testlere dön",
+    "navLabel": "Testler",
+    "backTests": "Testlere dön"
+  },
+  "chat": [
+    {
+      "who": "Nina",
+      "role": "Proje yöneticisi",
+      "say": "Müşteri, lansmanın bir hafta önce yapılmasını istiyor. Onlara senin kısmının hazır olacağını söyledim. Olur mu?",
+      "o": [
+        [
+          "com",
+          "Hayır. Benim kısmım tüm süreyi gerektiriyor. Müşteriye tarihin aynı kalacağını söyle."
+        ],
+        [
+          "col",
+          "Müşteriyi arayıp o tarihe kadar gerçekte neye ihtiyaçları olduğunu görelim. Belki ilk sürüm yeterli olur."
+        ],
+        [
+          "cmp",
+          "Üç gün erken teslim edebilirim, bir hafta değil. Ortada buluşalım."
+        ],
+        [
+          "acc",
+          "Tamam, bir şekilde hallederim. Geç saatlere kadar kalırım."
+        ],
+        [
+          "avo",
+          "Bir düşüneyim. Sana sonra dönerim."
+        ]
+      ]
+    },
+    {
+      "who": "Mark",
+      "role": "Ev sahibin",
+      "say": "Kiranı gelecek aydan itibaren %15 artırıyorum.",
+      "o": [
+        [
+          "com",
+          "Bu, piyasanın epey üzerinde. Ya mevcut kirayı öderim ya da başka yerlere bakmaya başlarım."
+        ],
+        [
+          "col",
+          "Bu zammın sebebi ne? Belki daha uzun vadeli bir kira sözleşmesi ikimize de daha iyi gelir."
+        ],
+        [
+          "cmp",
+          "Şimdilik %7 nasıl olur, gelecek yıl tekrar gözden geçiririz?"
+        ],
+        [
+          "acc",
+          "Peki, anlıyorum. Maliyetler herkes için artıyor zaten."
+        ],
+        [
+          "avo",
+          "Yoğun bir haftam var. Bunu başka bir zaman konuşabilir miyiz?"
+        ]
+      ]
+    },
+    {
+      "who": "Ben",
+      "role": "İş arkadaşı",
+      "say": "Yarın projemizi direktöre ben sunacağım. Tek başıma halledebilirim.",
+      "o": [
+        [
+          "com",
+          "Hayır. Bunun yarısı benim emeğim, kendi kısmımı kendim sunarım."
+        ],
+        [
+          "col",
+          "Birlikte sunalım: açılışı sen yap, sonuçları ben gösteririm. Böylece direktör, ekip olarak neyi ortaya çıkardığımızı görür."
+        ],
+        [
+          "cmp",
+          "Sunumu sen yap, ama slaytlarda adın benim adımın yanında olsun."
+        ],
+        [
+          "acc",
+          "Tabii, buyur. Sunumda zaten senden daha iyisin."
+        ],
+        [
+          "avo",
+          "Şimdi bu konuya girmek istemiyorum. Yarın görürüz."
+        ]
+      ]
+    },
+    {
+      "who": "Leah",
+      "role": "Arkadaş",
+      "say": "Bana yine $500 ödünç verir misin? Gelecek ay geri öderim, söz veriyorum.",
+      "o": [
+        [
+          "com",
+          "Geçen seferki $300'ü geri vermeden olmaz."
+        ],
+        [
+          "col",
+          "Ne için olduğunu söyle. Belki başka bir şekilde yardımcı olabilirim; geri ödemek için de net bir planda anlaşırız."
+        ],
+        [
+          "cmp",
+          "Sana $500 değil, $250 ödünç verebilirim."
+        ],
+        [
+          "acc",
+          "Tabii ki. Bugün gönderirim."
+        ],
+        [
+          "avo",
+          "Şu an konuşamıyorum, sonra sana dönerim."
+        ]
+      ]
+    },
+    {
+      "who": "Oscar",
+      "role": "Komşu",
+      "say": "Araban YİNE garaj girişimi kapatıyor. Hemen çek onu.",
+      "o": [
+        [
+          "com",
+          "Yasal bir yere park ettim. Lütfen bana da bağırmayı bırak."
+        ],
+        [
+          "col",
+          "Üzgünüm! İkimizin nereye park ettiğine bakalım ve ikimize de uyan yerlerde anlaşalım."
+        ],
+        [
+          "cmp",
+          "Şimdi çekerim. Bir dahaki sefere lütfen bağırma yerine beni ara."
+        ],
+        [
+          "acc",
+          "Çok özür dilerim! Hemen çekiyorum."
+        ],
+        [
+          "avo",
+          "Müsait olunca sonra çekerim."
+        ]
+      ]
+    },
+    {
+      "who": "Ivy",
+      "role": "Partner",
+      "say": "Tatilimiz için deniz kenarı tatili ayırttım! Dağları istediğini biliyorum ama fiyat muhteşemdi.",
+      "o": [
+        [
+          "com",
+          "Önce bana sormalıydın. Lütfen iptal et; dağlarda anlaşmıştık."
+        ],
+        [
+          "col",
+          "Birlikte bakalım. Belki yakınında dağ olan bir sahil buluruz ya da haftayı ikiye böleriz."
+        ],
+        [
+          "cmp",
+          "Peki: bu sefer deniz kenarı, gelecek sefer dağlar."
+        ],
+        [
+          "acc",
+          "Harika görünüyor, deniz kenarı olsun!"
+        ],
+        [
+          "avo",
+          "Şimdi bunu tartışmayalım."
+        ]
+      ]
+    }
+  ],
+  "rank": {
+    "com": "Amacım olan sonuca ulaşmak",
+    "col": "İkimize de tam uyan bir çözüm bulmak",
+    "cmp": "Hızlıca adil bir anlaşmaya varmak",
+    "acc": "İyi bir ilişkiyi korumak",
+    "avo": "Stres ve gerginlikten kaçınmak"
+  },
+  "types": {
+    "com": [
+      "Rekabetçi",
+      "Ben kazanmak için oynarım",
+      "Kararlı bir duruş sergilersin, hedeflerin için mücadele eder ve bir miktar gerginliği göze alırsın. Nadiren masada değer bırakırsın; ama karşı taraf masadan mutsuz ayrılabilir.",
+      "Rekabet"
+    ],
+    "col": [
+      "İşbirlikçi",
+      "İkimize de iyi gelen çözümü birlikte bulalım",
+      "İki tarafın gerçekte neye ihtiyacı olduğunu derinlemesine araştırır ve herkesin daha fazlasını kazandığı anlaşmalar ararsın. Çatışmayı, birlikte çözeceğiniz ortak bir soruna dönüştürürsün.",
+      "İşbirliği"
+    ],
+    "cmp": [
+      "Anlaşma Ustası",
+      "Orta yolda buluşalım",
+      "Hızlı ve adil anlaşmalara değer verirsin. Farkları bölüşür, taviz verip taviz alır ve kimse her şeyi alamasa bile işleri yürütmeye devam edersin.",
+      "Uzlaşma"
+    ],
+    "acc": [
+      "Barışı Koruyan",
+      "Önce senin ihtiyaçların",
+      "İlişkiye değer verirsin ve barışı korumak için geri adım atmaya hazırsın. İnsanlar seninle anlaşmayı sever, ama bazen bunun bedelini sen ödersin.",
+      "Özveri"
+    ],
+    "avo": [
+      "Soğukkanlı",
+      "Şimdi değil",
+      "Değmeyecek kavgalara bulaşmaz ve daha iyi bir anı beklersin. Gereksiz dramadan kaçınırsın, ama önemli konular çözümsüz kalabilir.",
+      "Kaçınma"
+    ]
+  },
+  "styles": {
+    "com": [
+      "İddialı ama pek işbirlikçi değil: kendi çıkarlarının peşinden kararlılıkla gidersin.",
+      "acil durumlarda, tek seferlik anlaşmalarda ya da önemli bir şeyi savunman gerektiğinde.",
+      "uzun soluklu ilişkilerde; bugünkü kazanç, yarının güvenine mal olabilir.",
+      "Bir sonraki pazarlığından önce, karşı tarafın neye ihtiyacı olduğuna dair bir soru sor."
+    ],
+    "col": [
+      "İddialı ve işbirlikçi: iki tarafı da tamamen tatmin eden bir çözüm ararsın.",
+      "iki tarafın da önemli olduğu ve seçenekleri araştırmaya zamanın olduğu durumlarda.",
+      "küçük konularda ya da zaman baskısı altında; bu durumda sonsuz tartışmaya dönüşür.",
+      "Derinlemesine çözüm üretmeyi önemli konulara sakla, küçükleri hızlıca hallet."
+    ],
+    "cmp": [
+      "Orta yol: hızlı ve kabul edilebilir bir anlaşmaya varmak için her taraf bir şeyler verir.",
+      "zaman dar olduğunda ya da iki tarafın gücü eşit olduğunda.",
+      "farkı bölüşmenin, iki taraf için de daha iyi bir anlaşmayı gölgede bıraktığı durumlarda.",
+      "Orta yolda buluşmayı önermeden önce, bir takasın iki tarafa da daha fazlasını kazandırıp kazandıramayacağına bak."
+    ],
+    "acc": [
+      "İşbirlikçi ama iddialı değil: karşı tarafın ihtiyaçlarını kendi ihtiyaçlarının önüne koyarsın.",
+      "konu onlar için daha önemli olduğunda ya da iyi niyet inşa etmek istediğinde.",
+      "bu bir alışkanlığa dönüştüğünde ve insanlar senin geri adım atacağını beklemeye başladığında.",
+      "Bir dahaki sefere, kabul etmeden önce ihtiyacın olan bir şeyi söyle."
+    ],
+    "avo": [
+      "Ne iddialı ne de işbirlikçi: çatışmayı erteler ya da yolundan kaçarsın.",
+      "önemsiz konularda ya da duygular sakin konuşamayacak kadar yükseldiğinde.",
+      "önemli konularda; bunlar kendi haline bırakıldığında büyüme eğilimindedir.",
+      "Uzun süredir ertelediğin bir konu seç ve konuşmak için bir zaman belirle."
+    ]
+  }
+}

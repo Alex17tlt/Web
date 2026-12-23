@@ -1,0 +1,470 @@
+{
+  "minutes": "12",
+  "seller": {
+    "name": "Chris",
+    "look": [
+      "#E8B48A",
+      "#6B3E26",
+      "#3E63DD",
+      0
+    ]
+  },
+  "partners": [
+    {
+      "name": "Alex",
+      "look": [
+        "#B98563",
+        "#17142B",
+        "#17C3A2",
+        2
+      ],
+      "need": 30
+    },
+    {
+      "name": "Sam",
+      "look": [
+        "#F3D2B8",
+        "#E8C26A",
+        "#F2A13D",
+        0
+      ],
+      "need": 20
+    }
+  ],
+  "offerers": [
+    {
+      "name": "Ruby",
+      "look": [
+        "#F7C9A0",
+        "#C2652F",
+        "#F0506E",
+        1
+      ]
+    },
+    {
+      "name": "Marco",
+      "look": [
+        "#8A5A3A",
+        "#17142B",
+        "#3E63DD",
+        0
+      ]
+    },
+    {
+      "name": "Hana",
+      "look": [
+        "#F3D2B8",
+        "#2B1D1A",
+        "#17C3A2",
+        1
+      ]
+    }
+  ],
+  "jordan": {
+    "name": "Jordan",
+    "look": [
+      "#B98563",
+      "#2B1D1A",
+      "#6D3DF2",
+      2
+    ]
+  },
+  "ui": {
+    "tag": "Styl vyjednávání · 12 minut",
+    "title": "Jak <em>vyjednáváš</em>?",
+    "desc": "Smlouvej cenu kola, rozděl bonus, poděl se s jiným týmem o kancelář, odpovídej na napjaté zprávy a seřaď si priority. Založeno na Thomas-Kilmannově modelu pěti stylů řešení konfliktů.",
+    "parts": "částí",
+    "minutes": "minut",
+    "typesN": "stylů",
+    "start": "Spustit test",
+    "go": "Start",
+    "partOf": "Část {n} z {t}",
+    "next": "Další",
+    "done": "Hotovo",
+    "rules": [
+      "Budeš jednat s více než deseti různými lidmi.",
+      "Jednej tak, jak bys skutečně jednal, ne tak, jak si myslíš, že bys měl jednat.",
+      "Neexistují správné odpovědi: každý styl má své místo.",
+      "Nejde o skutečné peníze, ale hraj, jako by byly tvé."
+    ],
+    "disclaimer": "Založeno na Thomas-Kilmannově modelu stylů řešení konfliktů (Kenneth Thomas a Ralph Kilmann, 1974), který popisuje chování ve dvou dimenzích: asertivitě a kooperativnosti. Hry vycházejí z klasických experimentů s vyjednáváním. Jde o sebehodnocení, nikoli o standardizovaný test.",
+    "sec": {
+      "haggle": {
+        "name": "Obchod s kolem",
+        "title": "Kup použité kolo",
+        "instr": "Prodavač chce za silniční kolo $900. Nabízej pomocí posuvníku, promluv si s prodavačem nebo odejdi. Prodavač má tajnou nejnižší cenu."
+      },
+      "split": {
+        "name": "Rozdělení bonusu",
+        "title": "Rozděl $100",
+        "instr": "Nejdřív rozdělíš bonus $100 se dvěma lidmi posouváním mincí. Pokud odmítnou, nedostane nikdo nic. Pak ti tři lidé předloží své nabídky."
+      },
+      "trade": {
+        "name": "Stěhování kanceláře",
+        "title": "Rozděl nové patro",
+        "instr": "Tvůj tým a Jordanův tým se stěhují na společné patro. Rozhodni, kdo dostane co. Týmy si cení věcí jinak a Jordan musí souhlasit."
+      },
+      "chat": {
+        "name": "Napjaté zprávy",
+        "title": "Konflikty v tvém chatu",
+        "instr": "Šest zpráv od lidí, kteří po tobě chtějí něco jiného. Vyber, jak odpovíš."
+      },
+      "rank": {
+        "name": "Co chráníš",
+        "title": "Co je ti ve sporu nejdůležitější?",
+        "instr": "Přetáhni pět priorit do pořadí: od toho, co chráníš jako první, až po to, čeho se vzdáš jako první."
+      }
+    },
+    "hagQ": "Koupit kolo",
+    "seller": "Prodavač",
+    "asking": "Chce",
+    "yourOffer": "Tvoje nabídka",
+    "moveS": "Posuň posuvník",
+    "offerB": "Nabídka {p}",
+    "splitB": "Půl na půl",
+    "askB": "Zeptat se, co potřebují",
+    "acceptB": "Přijmout {p}",
+    "walkB": "Odejít",
+    "bundle": "Vyzvedneš si to dnes, zaplatíš hotově.",
+    "round": "Kolo {n} z {t}",
+    "sold": "PRODÁNO",
+    "hm": {
+      "open": "Je to za $900. Skoro nejezdené, nové pláště.",
+      "counter": [
+        "Můžu slevit na {p}.",
+        "Hmm. {p}, a to je ještě velkorysé.",
+        "Řekněme {p}.",
+        "Nejvíc, co můžu udělat, je {p}."
+      ],
+      "low": "Ale no tak, to je moc málo.",
+      "left": "Promiň, nebudu ztrácet víc času. Prodám to někomu jinému.",
+      "deal": "Dohodnuto! Bude to {p}.",
+      "why": "Upřímně, v pátek se stěhuju do zahraničí. Prostě to potřebuju rychle prodat.",
+      "bundle": "Dnes a za hotové? To mi fakt pomůže. Dej mi nabídku.",
+      "mid": "Srazíme se na {p}? Dává to smysl. Dohodnuto!",
+      "midNo": "Střed je pro mě pořád málo. {p}.",
+      "final": "Moje poslední nabídka: {p}. Ber, nebo nech.",
+      "callback": "Počkej! Dobře... {p}, finální cena.",
+      "bye": "Žádná dohoda. Odešel jsi."
+    },
+    "splitQ": "Rozděl bonus $100",
+    "splitH": "Klepnutím na mince je rozdělíš. Pokud {n} odmítne, nikdo nedostane nic.",
+    "youL": "Ty",
+    "offerC": "Nabídka pro {n}: {p}",
+    "pOk": "{n} přijímá! Ty si necháš {k}, {n} dostane {g}.",
+    "pNo": "{n} odmítá. Nikdo nedostane nic.",
+    "pRoles": [
+      "tvůj spoluhráč na další rok",
+      "z jiné firmy, jednorázový obchod"
+    ],
+    "respQ": "Někdo se s tebou dělí o $100",
+    "respH": "Přijmeš, a oba dostanete svůj podíl. Odmítneš, a oba nedostanete nic.",
+    "respT": "{n} si nechává {k} a nabízí ti {g}.",
+    "acceptS": "Přijmout {g}",
+    "rejectS": "Odmítnout",
+    "rOk": "Dostaneš {g}, {n} dostane {k}.",
+    "rNo": "Odmítl jsi. Oba dostanete $0.",
+    "nm": {
+      "Chris": "Chris",
+      "Alex": "Alex",
+      "Sam": "Sam",
+      "Ruby": "Ruby",
+      "Marco": "Marco",
+      "Hana": "Hana",
+      "Jordan": "Jordan"
+    },
+    "tradeQ": "Rozděl nové patro",
+    "tradeH": "Každý posuvník je dělicí čára: jednotky vlevo od něj patří Jordanovi, jednotky vpravo tvému týmu.",
+    "forYou": "hodnota pro tebe",
+    "youT": "Tvůj tým",
+    "themT": "Jordanův tým",
+    "propose": "Nabídnout tuto dohodu",
+    "postpone": "Odložit rozhovor",
+    "items": {
+      "budget": "Rozpočet na nábytek",
+      "room": "Hodiny v zasedací místnosti",
+      "desks": "Stoly u oken",
+      "parking": "Parkovací místa"
+    },
+    "tYes": "„Dohoda. Mému týmu to vyhovuje.”",
+    "tNo": [
+      "„To je pro můj tým málo.”",
+      "„Můj tým tohle nepřijme.”",
+      "„Pořád ne. Potřebujeme víc.”"
+    ],
+    "tEsc": "„Zasekli jsme se. Poprosíme šéfa, ať rozhodne.”",
+    "tPost": "Odložil(a) jsi rozhovor. Šéf rozhodne za oba týmy.",
+    "chatQ": "Jak odpovíš?",
+    "sent": "Odesláno",
+    "rankQ": "Seřaď si priority",
+    "rankH": "Přetahuj karty nahoru nebo dolů.",
+    "most": "Nejdřív chránit",
+    "least": "Nejdřív obětovat",
+    "yourStyle": "Tvůj hlavní styl vyjednávání",
+    "mapH": "Tvá mapa konfliktů",
+    "mapT": "Thomas a Kilmann řadí každý styl na dvě osy: jak tvrdě prosazuješ své vlastní zájmy a jak moc ti záleží na zájmech druhé strany.",
+    "axX": "Ohled na jejich zájmy",
+    "axY": "Prosazování svých zájmů",
+    "flexHi": "Aktivně využíváš {n} z 5 stylů. Zkušení vyjednavači mění styly podle situace – a to už děláš i ty.",
+    "flexLo": "Spoléháš hlavně na {n} z 5 stylů. Zkušení vyjednavači mění styly podle situace.",
+    "mixH": "Tvůj mix stylů",
+    "dealsH": "Tvá jednání v číslech",
+    "bikeL": "Cena kola",
+    "bikeT": "Nejnižší cena prodávajícího byla {r}. Na stole jsi nechal(a) {d}.",
+    "bikeBest": "Dosáhl(a) jsi nejnižší ceny prodávajícího. Na stole nezůstalo nic.",
+    "bikeNo": "Žádná dohoda. Prodávající by slevil až na {r}.",
+    "bikeNoP": "bez dohody",
+    "bikeAsk": "Zeptat se, co prodávající potřebuje, by vyneslo dalších $50.",
+    "bonusL": "Tvé nabídky: Alex / Sam",
+    "bonusF": "Ve studiích hry o ultimatu lidé v průmyslových zemích nabízejí v průměru asi 44 % a nabídky pod 20 % bývají často odmítnuty.",
+    "respL": "Vyděláno z nabídek pro tebe",
+    "officeL": "Nalezená hodnota pro oba týmy",
+    "officeT": "Nejlepší dohoda dá každému týmu to, co pro něj má největší hodnotu. Mnoho vyjednavačů ji přehlédne, protože předpokládají, že koláč má pevnou velikost.",
+    "officeNo": "bez dohody",
+    "worksK": "Funguje nejlépe:",
+    "failsK": "Má opačný účinek:",
+    "tipH": "Tvůj další krok",
+    "growT": "Procvičuj svou stránku {s}.",
+    "q1": "“",
+    "q2": "”",
+    "again": "Zkusit test znovu",
+    "backAria": "Zpět na testy",
+    "navLabel": "Testy",
+    "backTests": "Zpět na testy"
+  },
+  "chat": [
+    {
+      "who": "Nina",
+      "role": "Projektový manažer",
+      "say": "Klient chce spuštění o týden dřív. Řekl jsem jim, že tvá část bude hotová. Souhlasíš?",
+      "o": [
+        [
+          "com",
+          "Ne. Moje část potřebuje celý čas. Řekni klientovi, že termín zůstává."
+        ],
+        [
+          "col",
+          "Zavolejme klientovi a uvidíme, co do té doby skutečně potřebuje. Možná stačí první verze."
+        ],
+        [
+          "cmp",
+          "Zvládnu to o tři dny dřív, ne o týden. Pojďme si vstříc."
+        ],
+        [
+          "acc",
+          "Dobrá, nějak to vymyslím. Zůstanu v práci déle."
+        ],
+        [
+          "avo",
+          "Nech mi to promyslet. Ozvu se ti později."
+        ]
+      ]
+    },
+    {
+      "who": "Mark",
+      "role": "Tvůj pronajímatel",
+      "say": "Od příštího měsíce ti zvyšuji nájem o 15 %.",
+      "o": [
+        [
+          "com",
+          "To je výrazně nad trhem. Budu platit současný nájem, nebo začnu hledat jinde."
+        ],
+        [
+          "col",
+          "Co je za tím navýšením? Možná by nám oběma víc vyhovovala delší smlouva."
+        ],
+        [
+          "cmp",
+          "Co takhle 7 % teď a příští rok to přehodnotíme?"
+        ],
+        [
+          "acc",
+          "Dobře, chápu to. Náklady rostou všem."
+        ],
+        [
+          "avo",
+          "Mám náročný týden. Můžeme si o tom promluvit jindy?"
+        ]
+      ]
+    },
+    {
+      "who": "Ben",
+      "role": "Kolega",
+      "say": "Zítra řediteli prezentuju náš projekt. Zvládnu to bez pomoci.",
+      "o": [
+        [
+          "com",
+          "Ne. Polovina té práce je moje, takže svou část představím osobně."
+        ],
+        [
+          "col",
+          "Prezentujme to spolu: ty to uvedeš, já ukážu výsledky. Ředitel pak uvidí, co jsme vytvořili jako tým."
+        ],
+        [
+          "cmp",
+          "Prezentovat budeš ty, ale moje jméno bude na snímcích vedle tvého."
+        ],
+        [
+          "acc",
+          "Jasně, do toho. Prezentovat stejně umíš líp než já."
+        ],
+        [
+          "avo",
+          "Tohle teď radši řešit nebudu. Uvidíme zítra."
+        ]
+      ]
+    },
+    {
+      "who": "Leah",
+      "role": "Kamarád",
+      "say": "Můžeš mi zase půjčit $500? Příští měsíc ti to vrátím, slibuju.",
+      "o": [
+        [
+          "com",
+          "Ne, dokud nevrátíš těch $300 z minula."
+        ],
+        [
+          "col",
+          "Řekni mi, na co to je. Možná pomůžu i jinak a domluvíme se na jasném plánu, jak to splatíš."
+        ],
+        [
+          "cmp",
+          "Můžu ti půjčit $250, ne $500."
+        ],
+        [
+          "acc",
+          "Samozřejmě. Pošlu ti to dnes."
+        ],
+        [
+          "avo",
+          "Teď nemůžu mluvit, ozvu se ti."
+        ]
+      ]
+    },
+    {
+      "who": "Oscar",
+      "role": "Soused",
+      "say": "Tvé auto ZASE blokuje mou příjezdovou cestu. Přeparkuj ho hned.",
+      "o": [
+        [
+          "com",
+          "Stojím tam legálně. A prosím, na mě nekřič."
+        ],
+        [
+          "col",
+          "Promiň! Podívejme se, kde oba parkujeme, a domluvme se na místech, která vyhovují nám oběma."
+        ],
+        [
+          "cmp",
+          "Přeparkuju to hned. Příště prosím radši zavolej než křič."
+        ],
+        [
+          "acc",
+          "Moc se omlouvám! Hned to přeparkuju."
+        ],
+        [
+          "avo",
+          "Přeparkuju to později, až budu mít chvíli."
+        ]
+      ]
+    },
+    {
+      "who": "Ivy",
+      "role": "Partner",
+      "say": "Mám rezervovaný výlet k moři na naši dovolenou! Vím, že hory byly tvůj původní plán, ale ta cena byla úžasná.",
+      "o": [
+        [
+          "com",
+          "Nejdřív by bylo fér se zeptat. Prosím, zruš to — domluvili jsme se na horách."
+        ],
+        [
+          "col",
+          "Podívejme se na to spolu. Možná najdeme pobřeží s horami poblíž, nebo si týden rozdělíme na půl."
+        ],
+        [
+          "cmp",
+          "Dobře: tentokrát moře, příště hory."
+        ],
+        [
+          "acc",
+          "Zní to skvěle, jedeme k moři!"
+        ],
+        [
+          "avo",
+          "Teď se o tom nehádejme."
+        ]
+      ]
+    }
+  ],
+  "rank": {
+    "com": "Získat výsledek, kvůli kterému jsem tady",
+    "col": "Najít řešení, které nám oběma plně vyhovuje",
+    "cmp": "Rychle dospět k férové dohodě",
+    "acc": "Udržet dobrý vztah",
+    "avo": "Vyhnout se stresu a napětí"
+  },
+  "types": {
+    "com": [
+      "Soutěživý typ",
+      "Hraju na výhru",
+      "Držíš pevně své pozice, tlačíš na své cíle a trochu napětí ti nevadí. Málokdy na stole necháš hodnotu, ale druhá strana může od stolu odejít nespokojená.",
+      "Soutěžení"
+    ],
+    "col": [
+      "Spolupracující typ",
+      "Najděme řešení, které bude fungovat pro nás oběma.",
+      "Zjišťuješ, co obě strany doopravdy potřebují, a hledáš dohody, kde všichni získají víc. Konflikt proměníš ve společný problém, který řešíte společně.",
+      "Spolupráce"
+    ],
+    "cmp": [
+      "Mistr dohod",
+      "Sejdeme se v půlce",
+      "Ceníš si rychlých a férových dohod. Jdeš napůl, vyměňuješ ústupky a udržuješ věci v pohybu, i když nikdo nedostane všechno.",
+      "Kompromis"
+    ],
+    "acc": [
+      "Mírotvůrce",
+      "Tvé potřeby na prvním místě",
+      "Záleží ti na vztahu a dokážeš ustoupit, aby zůstal mír. Lidé s tebou rádi vyjednávají, ale občas si za to připlatíš.",
+      "Ústupčivost"
+    ],
+    "avo": [
+      "Chladná hlava",
+      "Teď ne",
+      "Do sporů, které nestojí za to, se nepouštíš a čekáš na vhodnější chvíli. Vyhýbáš se zbytečnému dramatu, ale důležité věci můžou zůstat nevyřešené.",
+      "Vyhýbání"
+    ]
+  },
+  "styles": {
+    "com": [
+      "Asertivní a málo spolupracující: pevně prosazuješ své vlastní zájmy.",
+      "v krizové situaci, u jednorázových dohod nebo když musíš obhájit něco důležitého.",
+      "v dlouhodobých vztazích, kde dnešní výhra může stát zítřejší důvěru.",
+      "Před příštím vyjednáváním polož jednu otázku: co potřebuje druhá strana?"
+    ],
+    "col": [
+      "Asertivní a spolupracující: hledáš řešení, které plně uspokojí obě strany.",
+      "když záleží na obou stranách a je čas prozkoumat možnosti.",
+      "u drobných záležitostí nebo pod časovým tlakem, kde se z toho stane nekonečná debata.",
+      "Hluboké řešení problémů si nech na důležité věci a drobnosti vyřeš rychle."
+    ],
+    "cmp": [
+      "Střední cesta: každá strana udělá ústupek, aby rychle vznikla přijatelná dohoda.",
+      "když je málo času nebo mají obě strany stejnou sílu.",
+      "když dělení napůl skrývá lepší dohodu pro obě strany.",
+      "Než navrhneš, že se sejdete napůl, zvaž, jestli by výměna ústků nepřinesla oběma stranám víc."
+    ],
+    "acc": [
+      "Spolupracující, ale neasertivní: potřeby druhé strany stavíš před své vlastní.",
+      "když je věc pro ně důležitější, nebo když si chceš druhou stranu naklonit.",
+      "když se z toho stane návyk a lidé začnou očekávat, že pokaždé ustoupíš.",
+      "Příště, než souhlasíš, řekni nejdřív jednu věc, kterou potřebuješ."
+    ],
+    "avo": [
+      "Ani asertivní, ani spolupracující: konflikt odkládáš nebo se mu vyhýbáš.",
+      "u maličkostí nebo když emoce jsou příliš silné na klidný rozhovor.",
+      "u důležitých záležitostí, které bez řešení obvykle rostou.",
+      "Vyber si jednu věc, kterou odkládáš, a domluv si termín, kdy si o ní promluvíte."
+    ]
+  }
+}

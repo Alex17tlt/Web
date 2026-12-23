@@ -658,36 +658,43 @@ export function q2SplitConversionReport(
   ];
 }
 
+function combinedQ2People(since: Date | null, until: Date | null, flowId?: string | null, country?: string | null): number {
+  let people = 0;
+  for (const steps of stepsBySession(since, until, flowId, country).values()) {
+    if (steps.has("q02") || steps.has("q02b")) people++;
+  }
+  return people;
+}
+
 /** Screen order for the selected flow (or default). */
 export function funnelReport(since: Date | null, until: Date | null = null, flowId?: string | null, country?: string | null): FunnelRow[] {
   const byStep = stepCounts(since, until, flowId, country);
   const steps = getFlowSteps(flowId);
   const baseline = steps.length ? (byStep.get(steps[0].id) ?? 0) : 0;
   const combinedSplit = !flowId || flowId === "all" || flowId === TEST_ANALYTICS_FLOW;
+  const rows: FunnelRow[] = [];
   let prevPeople: number | null = null;
-  return steps.map((step, idx) => {
-    const people = byStep.get(step.id) ?? 0;
+
+  for (const step of steps) {
+    // In combined views, merge A (q02) and B (q02b) into one continuous Вопрос 2 row.
+    if (combinedSplit && step.id === "q02b") continue;
+    const isCombinedQ2 = combinedSplit && step.id === "q02";
+    const people = isCombinedQ2 ? combinedQ2People(since, until, flowId, country) : (byStep.get(step.id) ?? 0);
     let dropFromPrev: number | null = null;
-    const splitQuestion = combinedSplit && (step.id === "q02" || step.id === "q02b");
-    if (splitQuestion) {
-      dropFromPrev = null;
-    } else if (idx > 0 && prevPeople !== null && prevPeople > 0) {
+    if (rows.length > 0 && prevPeople !== null && prevPeople > 0) {
       const drop = ((prevPeople - people) / prevPeople) * 100;
       dropFromPrev = Math.max(0, Math.min(100, Math.round(drop * 10) / 10));
     }
-    if (combinedSplit && step.id === "q02b") {
-      prevPeople = (byStep.get("q02") ?? 0) + (byStep.get("q02b") ?? 0);
-    } else if (!splitQuestion) {
-      prevPeople = people;
-    }
-    return {
+    prevPeople = people;
+    rows.push({
       id: step.id,
-      label: step.label,
+      label: isCombinedQ2 ? "Вопрос 2" : step.label,
       people,
       continued: shareOf(people, baseline),
       dropFromPrev,
-    };
-  });
+    });
+  }
+  return rows;
 }
 
 export function macroFunnelReport(

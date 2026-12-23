@@ -1,0 +1,470 @@
+{
+  "minutes": "12",
+  "seller": {
+    "name": "Chris",
+    "look": [
+      "#E8B48A",
+      "#6B3E26",
+      "#3E63DD",
+      0
+    ]
+  },
+  "partners": [
+    {
+      "name": "Alex",
+      "look": [
+        "#B98563",
+        "#17142B",
+        "#17C3A2",
+        2
+      ],
+      "need": 30
+    },
+    {
+      "name": "Sam",
+      "look": [
+        "#F3D2B8",
+        "#E8C26A",
+        "#F2A13D",
+        0
+      ],
+      "need": 20
+    }
+  ],
+  "offerers": [
+    {
+      "name": "Ruby",
+      "look": [
+        "#F7C9A0",
+        "#C2652F",
+        "#F0506E",
+        1
+      ]
+    },
+    {
+      "name": "Marco",
+      "look": [
+        "#8A5A3A",
+        "#17142B",
+        "#3E63DD",
+        0
+      ]
+    },
+    {
+      "name": "Hana",
+      "look": [
+        "#F3D2B8",
+        "#2B1D1A",
+        "#17C3A2",
+        1
+      ]
+    }
+  ],
+  "jordan": {
+    "name": "Jordan",
+    "look": [
+      "#B98563",
+      "#2B1D1A",
+      "#6D3DF2",
+      2
+    ]
+  },
+  "ui": {
+    "tag": "Style de négociation · 12 minutes",
+    "title": "Comment <em>négocies</em>-tu ?",
+    "desc": "Marchander un vélo, partager un bonus, diviser un plateau de bureaux avec une autre équipe, répondre à des messages tendus et définir tes priorités. Basé sur le modèle Thomas-Kilmann des cinq styles de gestion des conflits.",
+    "parts": "parties",
+    "minutes": "minutes",
+    "typesN": "styles",
+    "start": "Commencer le test",
+    "go": "Démarrer",
+    "partOf": "Partie {n} sur {t}",
+    "next": "Suivant",
+    "done": "Terminé",
+    "rules": [
+      "Tu vas interagir avec plus de dix personnes différentes.",
+      "Agis comme tu le ferais vraiment, pas comme tu penses que tu devrais le faire.",
+      "Il n'y a pas de bonnes réponses : chaque style a sa place.",
+      "Aucun argent réel n'est en jeu, mais joue comme s'il s'agissait du tien."
+    ],
+    "disclaimer": "Basé sur le modèle Thomas-Kilmann des styles de gestion des conflits (Kenneth Thomas et Ralph Kilmann, 1974), qui décrit le comportement selon deux dimensions : l'affirmation de soi et la coopération. Les jeux s'inspirent d'expériences classiques de négociation. Il s'agit d'une auto-évaluation, et non d'un test standardisé.",
+    "sec": {
+      "haggle": {
+        "name": "Le marché du vélo",
+        "title": "Acheter un vélo d'occasion",
+        "instr": "Un vendeur demande $900 pour un vélo de route. Fais des offres avec le curseur, discute avec le vendeur ou pars. Le vendeur a un prix plancher secret."
+      },
+      "split": {
+        "name": "Le partage du bonus",
+        "title": "Partager $100",
+        "instr": "D'abord, tu partages un bonus de $100 avec deux personnes en déplaçant des pièces. Si elles refusent, personne ne reçoit rien. Ensuite, trois personnes te font des offres."
+      },
+      "trade": {
+        "name": "Le déménagement des bureaux",
+        "title": "Diviser le nouvel étage",
+        "instr": "Ton équipe et celle de Jordan emménagent sur un étage partagé. Décide qui obtient quoi. Les équipes n'accordent pas la même valeur aux choses, et Jordan doit être d'accord."
+      },
+      "chat": {
+        "name": "Messages tendus",
+        "title": "Conflits dans ton chat",
+        "instr": "Six messages de personnes aux attentes différentes des tiennes. Choisis comment tu réponds."
+      },
+      "rank": {
+        "name": "Ce que tu protèges",
+        "title": "Dans un conflit, qu'est-ce qui compte le plus ?",
+        "instr": "Glisse cinq priorités dans ton ordre : de ce que tu protèges en premier à ce que tu abandonnes en premier."
+      }
+    },
+    "hagQ": "Achète le vélo",
+    "seller": "Vendeur",
+    "asking": "Prix demandé",
+    "yourOffer": "Ton offre",
+    "moveS": "Déplace le curseur",
+    "offerB": "Offre {p}",
+    "splitB": "Trouver un compromis",
+    "askB": "Demander ce dont il a besoin",
+    "acceptB": "Accepter {p}",
+    "walkB": "Partir",
+    "bundle": "Enlève-le aujourd'hui, paiement comptant",
+    "round": "Manche {n} sur {t}",
+    "sold": "VENDU",
+    "hm": {
+      "open": "Il est à $900. À peine roulé, pneus neufs.",
+      "counter": [
+        "Je peux descendre à {p}.",
+        "Hmm. {p}, et c'est généreux.",
+        "Disons {p}.",
+        "Le mieux que je peux faire, c'est {p}."
+      ],
+      "low": "Allez, c'est beaucoup trop bas.",
+      "left": "Désolé, je ne perds plus de temps. Je vais le vendre à quelqu'un d'autre.",
+      "deal": "Marché conclu ! Ce sera {p}.",
+      "why": "Pour être honnête, je déménage à l'étranger vendredi. J'ai juste besoin de le vendre vite.",
+      "bundle": "Aujourd'hui, en espèces ? Ça m'aide vraiment. Fais-moi une offre.",
+      "mid": "Se retrouver à {p} ? Ça me va. Marché conclu !",
+      "midNo": "Le milieu reste encore trop bas pour moi. {p}.",
+      "final": "Ma dernière offre : {p}. À prendre ou à laisser.",
+      "callback": "Attends ! OK... {p}, dernier prix.",
+      "bye": "Pas de marché. Tu as quitté la table."
+    },
+    "splitQ": "Partage le bonus de $100",
+    "splitH": "Touche les pièces pour les donner. Si {n} refuse, personne ne reçoit rien.",
+    "youL": "Toi",
+    "offerC": "Propose {p} à {n}",
+    "pOk": "{n} accepte ! Tu gardes {k}, {n} reçoit {g}.",
+    "pNo": "{n} refuse. Personne ne reçoit rien.",
+    "pRoles": [
+      "ton coéquipier pour l'année à venir",
+      "d'une autre entreprise, un accord ponctuel"
+    ],
+    "respQ": "Quelqu'un partage $100 avec toi",
+    "respH": "Accepte, et vous recevez chacun votre part. Refuse, et vous repartez tous les deux les mains vides.",
+    "respT": "{n} garde {k} et te propose {g}.",
+    "acceptS": "Accepter {g}",
+    "rejectS": "Refuser",
+    "rOk": "Tu reçois {g}, {n} reçoit {k}.",
+    "rNo": "Tu as refusé. Vous repartez tous les deux avec $0.",
+    "nm": {
+      "Chris": "Chris",
+      "Alex": "Alex",
+      "Sam": "Sam",
+      "Ruby": "Ruby",
+      "Marco": "Marco",
+      "Hana": "Hana",
+      "Jordan": "Jordan"
+    },
+    "tradeQ": "Divise le nouvel étage",
+    "tradeH": "Chaque curseur est une frontière : les unités à sa gauche vont à Jordan, celles à sa droite vont à ton équipe.",
+    "forYou": "valeur pour toi",
+    "youT": "Ton équipe",
+    "themT": "L'équipe de Jordan",
+    "propose": "Proposer cet accord",
+    "postpone": "Reporter la discussion",
+    "items": {
+      "budget": "Budget mobilier",
+      "room": "Heures de salle de réunion",
+      "desks": "Bureaux près des fenêtres",
+      "parking": "Places de parking"
+    },
+    "tYes": "\"Marché conclu. Ça marche pour mon équipe.\"",
+    "tNo": [
+      "\"C'est insuffisant pour mon équipe.\"",
+      "\"Mon équipe n'acceptera pas ça.\"",
+      "\"Toujours pas. Il nous en faut plus.\""
+    ],
+    "tEsc": "\"On est bloqués. Demandons au patron de trancher.\"",
+    "tPost": "Tu as reporté la discussion. Le chef tranchera pour les deux équipes.",
+    "chatQ": "Que réponds-tu ?",
+    "sent": "Envoyé",
+    "rankQ": "Mets tes priorités dans l'ordre",
+    "rankH": "Fais glisser les cartes vers le haut ou vers le bas.",
+    "most": "Protéger en premier",
+    "least": "Abandonner en premier",
+    "yourStyle": "Ton style de négociation principal",
+    "mapH": "Ta carte des conflits",
+    "mapT": "Thomas et Kilmann placent chaque style sur deux axes : à quel point tu défends tes propres intérêts et à quel point tu tiens compte de ceux de l'autre partie.",
+    "axX": "Souci de leurs intérêts",
+    "axY": "Défense de tes intérêts",
+    "flexHi": "Tu utilises activement {n} des 5 styles. Les négociateurs habiles adaptent leur style à la situation, et c'est déjà ton cas.",
+    "flexLo": "Tu t'appuies surtout sur {n} des 5 styles. Les négociateurs habiles adaptent leur style à la situation.",
+    "mixH": "Ton mélange de styles",
+    "dealsH": "Tes négociations en chiffres",
+    "bikeL": "Prix du vélo",
+    "bikeT": "Le prix plancher du vendeur était {r}. Tu as laissé {d} sur la table.",
+    "bikeBest": "Tu as atteint le prix plancher du vendeur. Tu n'as rien laissé sur la table.",
+    "bikeNo": "Pas d'accord. Le vendeur serait descendu jusqu'à {r}.",
+    "bikeNoP": "pas d'accord",
+    "bikeAsk": "Demander ce dont le vendeur avait besoin t'aurait permis de gagner $50 de plus.",
+    "bonusL": "Tes offres : Alex / Sam",
+    "bonusF": "Dans les études sur le jeu de l'ultimatum, les joueurs des pays industrialisés proposent environ 44 % en moyenne, et les offres sous 20 % sont souvent refusées.",
+    "respL": "Gagné grâce aux offres reçues",
+    "officeL": "Valeur trouvée pour les deux équipes",
+    "officeT": "Le meilleur accord donne à chaque équipe ce qu'elle valorise le plus. Beaucoup de négociateurs passent à côté parce qu'ils croient que le gâteau est de taille fixe.",
+    "officeNo": "pas d'accord",
+    "worksK": "Fonctionne le mieux :",
+    "failsK": "Effet boomerang :",
+    "tipH": "Ta prochaine étape",
+    "growT": "Entraîne ton côté {s}.",
+    "q1": "“",
+    "q2": "”",
+    "again": "Refaire le test",
+    "backAria": "Retour aux tests",
+    "navLabel": "Tests",
+    "backTests": "Retour aux tests"
+  },
+  "chat": [
+    {
+      "who": "Nina",
+      "role": "Chef de projet",
+      "say": "Le client veut avancer le lancement d'une semaine. Je lui ai dit que ta partie serait prête. Ça te va ?",
+      "o": [
+        [
+          "com",
+          "Non. Ma partie a besoin de tout le temps prévu. Dis au client que la date reste la même."
+        ],
+        [
+          "col",
+          "Appelons le client pour voir ce dont il a vraiment besoin d'ici là. Une première version suffit peut-être."
+        ],
+        [
+          "cmp",
+          "Je peux avancer de trois jours, pas d'une semaine. Trouvons un compromis."
+        ],
+        [
+          "acc",
+          "D'accord, je vais me débrouiller. Je resterai tard."
+        ],
+        [
+          "avo",
+          "Je vais y réfléchir. Je te réponds plus tard."
+        ]
+      ]
+    },
+    {
+      "who": "Mark",
+      "role": "Ton propriétaire",
+      "say": "J'augmente ton loyer de 15 % à partir du mois prochain.",
+      "o": [
+        [
+          "com",
+          "C'est bien au-dessus du marché. Je paie le loyer actuel, sinon je commence à chercher ailleurs."
+        ],
+        [
+          "col",
+          "Qu'est-ce qui justifie cette hausse ? Peut-être qu'un bail plus long nous arrangerait tous les deux."
+        ],
+        [
+          "cmp",
+          "Et si on disait 7% maintenant, et qu'on en reparle l'année prochaine ?"
+        ],
+        [
+          "acc",
+          "D'accord, je comprends. Les coûts augmentent pour tout le monde."
+        ],
+        [
+          "avo",
+          "Semaine chargée. On peut en parler une autre fois ?"
+        ]
+      ]
+    },
+    {
+      "who": "Ben",
+      "role": "Collègue",
+      "say": "Demain, je présente notre projet au directeur. Je peux le gérer tout seul.",
+      "o": [
+        [
+          "com",
+          "Non. La moitié, c'est mon travail, donc je présenterai ma partie moi-même."
+        ],
+        [
+          "col",
+          "Présentons-le ensemble : tu fais l'intro, je montre les résultats. Comme ça, le directeur voit ce qu'on a construit en équipe."
+        ],
+        [
+          "cmp",
+          "Tu présentes, mais mon nom apparaît sur les diapos à côté du tien."
+        ],
+        [
+          "acc",
+          "Vas-y, bien sûr. De toute façon, tu es meilleur que moi pour présenter."
+        ],
+        [
+          "avo",
+          "Je préfère ne pas en parler maintenant. On verra demain."
+        ]
+      ]
+    },
+    {
+      "who": "Leah",
+      "role": "Ami",
+      "say": "Tu peux me prêter $500 encore une fois ? Je te rembourse le mois prochain, promis.",
+      "o": [
+        [
+          "com",
+          "Pas avant d'avoir récupéré les $300 de la dernière fois."
+        ],
+        [
+          "col",
+          "Dis-moi à quoi ça sert. Je peux peut-être t'aider autrement, et on convient d'un plan de remboursement clair."
+        ],
+        [
+          "cmp",
+          "Je peux te prêter $250, pas $500."
+        ],
+        [
+          "acc",
+          "Bien sûr. Je t'envoie ça aujourd'hui."
+        ],
+        [
+          "avo",
+          "Je ne peux pas parler là, je te recontacte."
+        ]
+      ]
+    },
+    {
+      "who": "Oscar",
+      "role": "Voisin",
+      "say": "Ta voiture bloque ENCORE mon allée. Déplace-la tout de suite.",
+      "o": [
+        [
+          "com",
+          "Je suis garé en règle. Et merci de ne pas me crier dessus."
+        ],
+        [
+          "col",
+          "Désolé ! Regardons où on se gare tous les deux et mettons-nous d'accord sur des places qui conviennent à chacun."
+        ],
+        [
+          "cmp",
+          "Je la déplace tout de suite. La prochaine fois, appelle-moi simplement au lieu de crier."
+        ],
+        [
+          "acc",
+          "Je suis vraiment désolé ! Je la déplace tout de suite."
+        ],
+        [
+          "avo",
+          "Je la déplacerai plus tard, quand j'aurai le temps."
+        ]
+      ]
+    },
+    {
+      "who": "Ivy",
+      "role": "Partenaire",
+      "say": "J'ai réservé un voyage à la mer pour nos vacances ! Je sais que tu voulais la montagne, mais le prix était imbattable.",
+      "o": [
+        [
+          "com",
+          "Tu aurais dû me demander avant. Annule-le, je t'en prie, on était d'accord pour la montagne."
+        ],
+        [
+          "col",
+          "Regardons ça ensemble. Peut-être qu'il y a un bord de mer avec des montagnes à côté, ou on partage la semaine."
+        ],
+        [
+          "cmp",
+          "D'accord : la mer cette fois, la montagne la prochaine fois."
+        ],
+        [
+          "acc",
+          "Super, ce sera la mer alors !"
+        ],
+        [
+          "avo",
+          "Évitons de nous disputer pour ça maintenant."
+        ]
+      ]
+    }
+  ],
+  "rank": {
+    "com": "Obtenir le résultat visé",
+    "col": "Trouver une solution qui convient parfaitement à nous deux",
+    "cmp": "Trouver rapidement un accord équitable",
+    "acc": "Préserver une bonne relation",
+    "avo": "Éviter le stress et les tensions"
+  },
+  "types": {
+    "com": [
+      "Le Compétiteur",
+      "Je joue pour gagner",
+      "Tu restes ferme, tu pousses pour atteindre tes objectifs et tu acceptes un peu de tension. Tu laisses rarement de la valeur sur la table, mais l'autre partie risque de quitter la table mécontente.",
+      "Compétition"
+    ],
+    "col": [
+      "Le Collaborateur",
+      "Trouvons ce qui nous convient à tous les deux",
+      "Tu cherches à comprendre ce dont chaque partie a vraiment besoin et tu vises des accords où tout le monde y gagne. Tu transformes un conflit en problème commun à résoudre.",
+      "La collaboration"
+    ],
+    "cmp": [
+      "Le négociateur",
+      "Trouvons un terrain d’entente",
+      "Tu apprécies les accords rapides et équitables. Tu coupes la poire en deux, échanges des concessions et fais avancer les choses, même si personne n’obtient tout.",
+      "Le compromis"
+    ],
+    "acc": [
+      "Le pacificateur",
+      "Tes besoins d’abord",
+      "Tu tiens à la relation et es prêt à céder pour garder la paix. Les gens aiment traiter avec toi, mais parfois tu en paies le prix.",
+      "L’accommodement"
+    ],
+    "avo": [
+      "L’imperturbable",
+      "Pas maintenant",
+      "Tu restes à l’écart des conflits qui n’en valent pas la peine et attends un meilleur moment. Tu évites les drames inutiles, mais les sujets importants peuvent rester sans solution.",
+      "L’évitement"
+    ]
+  },
+  "styles": {
+    "com": [
+      "Assertif et peu coopératif : tu poursuis fermement tes propres intérêts.",
+      "en cas d’urgence, pour des accords ponctuels, ou quand tu dois défendre quelque chose d’important.",
+      "dans les relations à long terme, où la victoire d’aujourd’hui peut coûter la confiance de demain.",
+      "Avant ta prochaine négociation, pose une question sur ce dont l’autre partie a besoin."
+    ],
+    "col": [
+      "Assertif et coopératif : tu cherches une solution qui satisfait pleinement les deux parties.",
+      "quand les deux parties comptent et qu’il y a le temps d’explorer les options.",
+      "sur des petits sujets ou sous la pression du temps, où elle se transforme en discussions sans fin.",
+      "Réserve la résolution approfondie des problèmes aux sujets qui comptent, et règle rapidement les petits."
+    ],
+    "cmp": [
+      "Le juste milieu : chaque partie fait des concessions pour parvenir à un accord rapide et acceptable.",
+      "quand le temps est compté ou que les deux parties ont un pouvoir équivalent.",
+      "quand couper la poire en deux masque un meilleur accord pour les deux parties.",
+      "Avant de proposer de trouver un terrain d’entente, vérifie si un échange pourrait donner plus aux deux parties."
+    ],
+    "acc": [
+      "Coopératif mais peu assertif : tu places les besoins de l’autre avant les tiens.",
+      "quand le sujet compte plus pour l’autre, ou quand tu veux créer un climat de bonne volonté.",
+      "quand ça devient une habitude et que les gens finissent par s’attendre à ce que tu cèdes.",
+      "La prochaine fois, exprime un de tes besoins avant d’accepter."
+    ],
+    "avo": [
+      "Ni assertif ni coopératif : tu remets le conflit à plus tard ou tu l’évites.",
+      "pour des sujets sans importance, ou quand les émotions sont trop vives pour discuter calmement.",
+      "pour les sujets importants, qui prennent de l’ampleur quand on les ignore.",
+      "Choisis un sujet que tu repousses depuis longtemps et fixe un moment pour en parler."
+    ]
+  }
+}

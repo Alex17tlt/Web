@@ -1,0 +1,470 @@
+{
+  "minutes": "12",
+  "seller": {
+    "name": "Chris",
+    "look": [
+      "#E8B48A",
+      "#6B3E26",
+      "#3E63DD",
+      0
+    ]
+  },
+  "partners": [
+    {
+      "name": "Alex",
+      "look": [
+        "#B98563",
+        "#17142B",
+        "#17C3A2",
+        2
+      ],
+      "need": 30
+    },
+    {
+      "name": "Sam",
+      "look": [
+        "#F3D2B8",
+        "#E8C26A",
+        "#F2A13D",
+        0
+      ],
+      "need": 20
+    }
+  ],
+  "offerers": [
+    {
+      "name": "Ruby",
+      "look": [
+        "#F7C9A0",
+        "#C2652F",
+        "#F0506E",
+        1
+      ]
+    },
+    {
+      "name": "Marco",
+      "look": [
+        "#8A5A3A",
+        "#17142B",
+        "#3E63DD",
+        0
+      ]
+    },
+    {
+      "name": "Hana",
+      "look": [
+        "#F3D2B8",
+        "#2B1D1A",
+        "#17C3A2",
+        1
+      ]
+    }
+  ],
+  "jordan": {
+    "name": "Jordan",
+    "look": [
+      "#B98563",
+      "#2B1D1A",
+      "#6D3DF2",
+      2
+    ]
+  },
+  "ui": {
+    "tag": "Läbirääkimisstiil · 12 minutit",
+    "title": "Kuidas sina <em>läbiräägid</em>?",
+    "desc": "Kauple jalgratta üle, jaga boonust, jaga kontorit teise meeskonnaga, vasta pingelistele sõnumitele ja määra oma prioriteedid. Põhineb Thomasi-Kilmanni viie konfliktistiili mudelil.",
+    "parts": "osa",
+    "minutes": "minutit",
+    "typesN": "stiili",
+    "start": "Alusta testi",
+    "go": "Alusta",
+    "partOf": "Osa {n} / {t}",
+    "next": "Edasi",
+    "done": "Valmis",
+    "rules": [
+      "Sul tuleb läbi käia üle kümne erineva inimesega.",
+      "Käitu nii, nagu sa päriselt käituksid, mitte nii, nagu sa arvad, et peaksid.",
+      "Õigeid vastuseid ei ole: igal stiilil on oma koht.",
+      "Päris raha mängus ei ole, aga mängi nii, nagu see oleks sinu oma."
+    ],
+    "disclaimer": "Põhineb Thomasi-Kilmanni konfliktistiilide mudelil (Kenneth Thomas ja Ralph Kilmann, 1974), mis kirjeldab käitumist kahel mõõtmel: enesekindlus ja koostöövalmidus. Mängud tuginevad klassikalistele läbirääkimiskatsetele. See on enesehinnang, mitte standardiseeritud test.",
+    "sec": {
+      "haggle": {
+        "name": "Rattatehing",
+        "title": "Osta kasutatud jalgratas",
+        "instr": "Müüja küsib maanteeratta eest $900. Tee pakkumisi liuguriga, räägi müüjaga või lahku. Müüjal on salajane miinimumhind."
+      },
+      "split": {
+        "name": "Boonuse jagamine",
+        "title": "Jaga $100",
+        "instr": "Kõigepealt jagad sa $100 suuruse boonuse kahe inimese vahel, liigutades münte. Kui nad keelduvad, ei saa keegi midagi. Seejärel teevad kolm inimest sulle pakkumisi."
+      },
+      "trade": {
+        "name": "Kontorikolimine",
+        "title": "Jaga uus korrus",
+        "instr": "Sinu tiim ja Jordani tiim kolivad ühisele korrusele. Otsusta, kes mille saab. Tiimid hindavad asju erinevalt ja Jordan peab nõustuma."
+      },
+      "chat": {
+        "name": "Pingelised sõnumid",
+        "title": "Konfliktid sinu vestluses",
+        "instr": "Kuus sõnumit inimestelt, kes tahavad midagi muud kui sina. Vali, kuidas vastad."
+      },
+      "rank": {
+        "name": "Mida sa kaitsed",
+        "title": "Mis on vaidluses kõige tähtsam?",
+        "instr": "Lohista viis prioriteeti oma järjekorda: alates sellest, mida sa kõigepealt kaitsed, kuni selleni, millest sa kõigepealt loobud."
+      }
+    },
+    "hagQ": "Osta jalgratas",
+    "seller": "Müüja",
+    "asking": "Küsib",
+    "yourOffer": "Sinu pakkumine",
+    "moveS": "Liiguta liugurit",
+    "offerB": "Pakkumine {p}",
+    "splitB": "Kohtu poolel teel",
+    "askB": "Küsi, mida ta vajab",
+    "acceptB": "Nõustu hinnaga {p}",
+    "walkB": "Lahku",
+    "bundle": "Võta täna ära, maksa sularahas",
+    "round": "Voor {n} / {t}",
+    "sold": "MÜÜDUD",
+    "hm": {
+      "open": "Hind on $900. Vaevalt sõidetud, uued rehvid.",
+      "counter": [
+        "Võin laskuda kuni {p}.",
+        "Hmm. {p}, ja see on juba held.",
+        "Ütleme {p}.",
+        "Parim, mida suudan pakkuda, on {p}."
+      ],
+      "low": "Tule nüüd, see on palju liiga madal.",
+      "left": "Vabandust, ma ei raiska enam aega. Müün selle kellelegi teisele.",
+      "deal": "Kaup! Siis jääb {p}.",
+      "why": "Ausalt öeldes kolon ma reedel välismaale. Mul on lihtsalt vaja, et see kiiresti ära saaks.",
+      "bundle": "Täna, sularahas? See aitaks mind tõesti. Tee mulle pakkumine.",
+      "mid": "Lähme kokku hinnaga {p}? Mõistlik. Kaup!",
+      "midNo": "Keskmine on mulle ikka liiga madal. {p}.",
+      "final": "Minu viimane pakkumine: {p}. Võta või jäta.",
+      "callback": "Oota! Olgu... {p}, lõpphind.",
+      "bye": "Kaupa ei tulnud. Sa lahkusid."
+    },
+    "splitQ": "Jaga $100 boonust",
+    "splitH": "Puuduta münte, et neid ära anda. Kui {n} keeldub, ei saa keegi midagi.",
+    "youL": "Sina",
+    "offerC": "Paku {p} isikule {n}",
+    "pOk": "{n} nõustub! Sule jääb {k}, {n} saab {g}.",
+    "pNo": "{n} keeldub. Keegi ei saa midagi.",
+    "pRoles": [
+      "sinu tiimikaaslane järgmiseks aastaks",
+      "teisest ettevõttest, ühekordne tehing"
+    ],
+    "respQ": "Keegi jagab sinuga $100",
+    "respH": "Nõustu, ja mõlemad saate oma osa. Keeldu, ja mõlemad jääte tühjaks.",
+    "respT": "{n} jääb endale {k} ja pakub sulle {g}.",
+    "acceptS": "Võta {g} vastu",
+    "rejectS": "Keeldu",
+    "rOk": "Sina saad {g}, {n} saab {k}.",
+    "rNo": "Sa keeldusid. Te mõlemad saate $0.",
+    "nm": {
+      "Chris": "Chris",
+      "Alex": "Alex",
+      "Sam": "Sam",
+      "Ruby": "Ruby",
+      "Marco": "Marco",
+      "Hana": "Hana",
+      "Jordan": "Jordan"
+    },
+    "tradeQ": "Jaga uut korrust",
+    "tradeH": "Iga liugur on jagaja: ühikud sellest vasakul lähevad Jordanile, ühikud sellest paremal sinu tiimile.",
+    "forYou": "sinu väärtus",
+    "youT": "Sinu tiim",
+    "themT": "Jordani tiim",
+    "propose": "Esita see pakkumine",
+    "postpone": "Lükka vestlus edasi",
+    "items": {
+      "budget": "Mööbli eelarve",
+      "room": "Koosolekuruumi tunnid",
+      "desks": "Aknaäärsed töölauad",
+      "parking": "Parkimiskohad"
+    },
+    "tYes": "\"Kaup. See sobib minu tiimile.\"",
+    "tNo": [
+      "\"See ei ole minu tiimile piisav.\"",
+      "\"Minu tiim ei nõustu sellega.\"",
+      "\"Ikka ei. Meil on vaja rohkem.\""
+    ],
+    "tEsc": "\"Oleme ummikus. Palume ülemusel otsustada.\"",
+    "tPost": "Jätsid vestluse hiljemaks. Ülem otsustab mõlema meeskonna eest.",
+    "chatQ": "Kuidas vastad?",
+    "sent": "Saadetud",
+    "rankQ": "Pane oma prioriteedid järjekorda",
+    "rankH": "Lohista kaarte üles või alla.",
+    "most": "Kaitse esimesena",
+    "least": "Ohverda esimesena",
+    "yourStyle": "Sinu peamine läbirääkimisstiil",
+    "mapH": "Sinu konfliktikaart",
+    "mapT": "Thomas ja Kilmann paigutavad iga stiili kahele teljele: kui tugevalt sa oma huve esile ajad ja kui palju sa hoolid teise poole huvidest.",
+    "axX": "Teise poole huvid",
+    "axY": "Oma huvid",
+    "flexHi": "Kasutad aktiivselt {n} viiest stiilist. Osavad läbirääkijad vahetavad stiile olukorra järgi – ja sina teed seda juba.",
+    "flexLo": "Kasutad peamiselt {n} viiest stiilist. Osavad läbirääkijad vahetavad stiile olukorra järgi.",
+    "mixH": "Sinu stiilide segu",
+    "dealsH": "Sinu tehingud arvudes",
+    "bikeL": "Jalgratta hind",
+    "bikeT": "Müüja madalaim hind oli {r}. Jätsid {d} lauale.",
+    "bikeBest": "Jõudsid müüja madalaima hinnani. Lauale ei jäänud midagi.",
+    "bikeNo": "Kokkulepet ei tulnud. Müüja oleks nõustunud hinnaga {r}.",
+    "bikeNoP": "kokkulepet ei tulnud",
+    "bikeAsk": "Kui oleksid küsinud, mida müüjal tegelikult vaja on, oleksid saanud $50 juurde.",
+    "bonusL": "Sinu pakkumised: Alex / Sam",
+    "bonusF": "Ultimaatumängu uuringutes pakuvad tööstusriikide inimesed keskmiselt umbes 44% ja alla 20% jäävad pakkumised lükatakse sageli tagasi.",
+    "respL": "Teenitud pakkumistest sinule",
+    "officeL": "Mõlema meeskonna jaoks leitud väärtus",
+    "officeT": "Parim kokkulepe annab igale meeskonnale just seda, mida see kõige rohkem hindab. Paljud läbirääkijad jätavad selle tähelepanuta, sest arvavad, et kook on fikseeritud.",
+    "officeNo": "kokkulepet ei tulnud",
+    "worksK": "Töötab kõige paremini:",
+    "failsK": "Lööb tagasi:",
+    "tipH": "Sinu järgmine samm",
+    "growT": "Harjuta oma {s} külge.",
+    "q1": "“",
+    "q2": "”",
+    "again": "Tee test uuesti",
+    "backAria": "Tagasi testide juurde",
+    "navLabel": "Testid",
+    "backTests": "Tagasi testide juurde"
+  },
+  "chat": [
+    {
+      "who": "Nina",
+      "role": "Projektijuht",
+      "say": "Klient tahab väljalaset nädalaga varem. Ütlesin neile, et sinu osa saab valmis. Sobib?",
+      "o": [
+        [
+          "com",
+          "Ei. Minu osa vajab kogu aega. Ütle kliendile, et kuupäev jääb samaks."
+        ],
+        [
+          "col",
+          "Helistame kliendile ja vaatame, mida tal selleks ajaks tegelikult vaja on. Võib-olla piisab esimesest versioonist."
+        ],
+        [
+          "cmp",
+          "Saan teha kolm päeva varem, mitte nädalaga. Lähme teineteisele vastu."
+        ],
+        [
+          "acc",
+          "Olgu, korjan kuidagi kokku. Jään tööle hiljemaks."
+        ],
+        [
+          "avo",
+          "Las mõtlen selle peale. Võtan hiljem ühendust."
+        ]
+      ]
+    },
+    {
+      "who": "Mark",
+      "role": "Sinu üürileandja",
+      "say": "Ma tõstan sinu üüri 15% võrra alates järgmisest kuust.",
+      "o": [
+        [
+          "com",
+          "See on tunduvalt üle turuhinna. Ma maksan praegust üüri edasi, või hakkan teisi kohti otsima."
+        ],
+        [
+          "col",
+          "Mis selle tõusu taga on? Ehk sobiks pikem üürileping mõlemale paremini."
+        ],
+        [
+          "cmp",
+          "Kuidas oleks nii: 7% praegu ja vaatame järgmisel aastal uuesti üle?"
+        ],
+        [
+          "acc",
+          "Olgu, ma saan aru. Kulud tõusevad kõigil."
+        ],
+        [
+          "avo",
+          "Pingeline nädal. Kas saaksime sellest mõnel teisel korral rääkida?"
+        ]
+      ]
+    },
+    {
+      "who": "Ben",
+      "role": "Kolleeg",
+      "say": "Esitan homme direktorile meie projekti. Suudan sellega üksi hakkama saada.",
+      "o": [
+        [
+          "com",
+          "Ei. Pool sellest on minu töö, seega esitan oma osa ise."
+        ],
+        [
+          "col",
+          "Esitame koos: sina alustad, mina näitan tulemusi. Nii näeb direktor, mida me meeskonnana ehitasime."
+        ],
+        [
+          "cmp",
+          "Sina esitad, aga slaididel on minu nimi sinu nime kõrvale."
+        ],
+        [
+          "acc",
+          "Muidugi, esita sina. Sina oskad esitada niigi paremini."
+        ],
+        [
+          "avo",
+          "Ma ei tahaks sellest praegu rääkida. Näeme homme."
+        ]
+      ]
+    },
+    {
+      "who": "Leah",
+      "role": "Sõber",
+      "say": "Kas sa saaksid mulle jälle $500 laenata? Makstan sulle järgmisel kuul tagasi, luban.",
+      "o": [
+        [
+          "com",
+          "Mitte enne, kui oled eelmise korra $300 tagasi maksnud."
+        ],
+        [
+          "col",
+          "Ütle, milleks see on. Ehk saan teisiti aidata ja lepime kokku selge plaani, kuidas raha tagasi maksta."
+        ],
+        [
+          "cmp",
+          "Ma saan laenata $250, mitte $500."
+        ],
+        [
+          "acc",
+          "Muidugi. Saadan selle täna."
+        ],
+        [
+          "avo",
+          "Praegu ei saa rääkida, võtan hiljem ühendust."
+        ]
+      ]
+    },
+    {
+      "who": "Oscar",
+      "role": "Naaber",
+      "say": "Sinu auto blokeerib JÄLLE minu väljapääsu. Vii kohe ära.",
+      "o": [
+        [
+          "com",
+          "Ma parkin siin seaduslikult. Ja palun ära karju minu peale."
+        ],
+        [
+          "col",
+          "Vabandust! Vaatame, kus me mõlemad parkime, ja lepime kokku kohtades, mis sobivad mõlemale."
+        ],
+        [
+          "cmp",
+          "Viin kohe ära. Järgmisel korral helista palun lihtsalt, ära karju."
+        ],
+        [
+          "acc",
+          "Vabandust väga! Viin kohe ära."
+        ],
+        [
+          "avo",
+          "Viin hiljem ära, kui mul aega on."
+        ]
+      ]
+    },
+    {
+      "who": "Ivy",
+      "role": "Partner",
+      "say": "Broneerisin meie puhkuseks reisi randa! Tean, et sina tahtsid mägedesse, aga hind oli lihtsalt super.",
+      "o": [
+        [
+          "com",
+          "Sa oleksid pidanud enne minult küsima. Palun tühistage see. Meie kokkulepe oli mägedesse minna."
+        ],
+        [
+          "col",
+          "Vaatame seda koos. Ehk leidub rannik, kus mäed on lähedal, või jagame nädala pooleks."
+        ],
+        [
+          "cmp",
+          "Olgu: seekord rand, järgmisel korral mäed."
+        ],
+        [
+          "acc",
+          "Kõlab suurepäraselt, siis rand!"
+        ],
+        [
+          "avo",
+          "Ärgem sellest praegu vaidlema."
+        ]
+      ]
+    }
+  ],
+  "rank": {
+    "com": "Selle tulemuse saamine, mille pärast tulen",
+    "col": "Lahenduse leidmine, mis sobib täielikult mõlemale",
+    "cmp": "Kiiresti õiglase kokkuleppeni jõudmine",
+    "acc": "Hea suhte hoidmine",
+    "avo": "Stressi ja pinge vältimine"
+  },
+  "types": {
+    "com": [
+      "Konkurent",
+      "Mängin, et võita",
+      "Sa seisad kindlalt, surud oma eesmärkide poole ja talud ka natuke pinget. Sa jääd harva väärtust lauale, kuid teine pool võib laua juurest lahkuda rahulolematuna.",
+      "Võitlus"
+    ],
+    "col": [
+      "Koostööpartner",
+      "Leiame, mis sobib mõlemale",
+      "Sa uurid välja, mida mõlemad pooled tegelikult vajavad, ja otsid kokkuleppeid, kus kõik saavad rohkem. Sa teed konfliktist ühise probleemi, mida koos lahendada.",
+      "Koostöö"
+    ],
+    "cmp": [
+      "Lepemeister",
+      "Leiame kesktee",
+      "Sa hindad kiireid ja õiglasi tehinguid. Jagad vahe pooleks, vahetad järeleandmisi ja hoiad asjad liikumas, isegi kui keegi ei saa kõike.",
+      "Kompromiss"
+    ],
+    "acc": [
+      "Rahusäilitaja",
+      "Sinu vajadused esikohale",
+      "Sa hoolid suhtest ja oled valmis järele andma, et rahu säilitada. Inimestele meeldib sinuga asju ajada, aga mõnikord maksad selle eest ise.",
+      "Järeleandlikkus"
+    ],
+    "avo": [
+      "Rahulik pea",
+      "Mitte praegu",
+      "Sa hoid kõrvale tülitest, mis ei ole seda väärt, ja ootad paremat hetke. Vältid tarbetut draamat, aga olulised küsimused võivad jääda lahendamata.",
+      "Vältimine"
+    ]
+  },
+  "styles": {
+    "com": [
+      "Enesekindel ja vähe koostöövalmis: ajad kindlalt oma huve.",
+      "hädaolukorras, ühekordsete tehingute puhul või siis, kui pead kaitsma midagi olulist.",
+      "pikaajalistes suhetes, kus tänane võit võib maksta homset usaldust.",
+      "Enne järgmisi läbirääkimisi esita üks küsimus selle kohta, mida teine pool vajab."
+    ],
+    "col": [
+      "Enesekindel ja koostöövalmis: otsid lahendust, mis rahuldab mõlemat poolt täielikult.",
+      "kui mõlemad pooled on olulised ja aega on eri võimaluste uurimiseks.",
+      "väikeste asjade puhul või ajapressi all, kus sellest saab lõputu jutt.",
+      "Säästa põhjalik probleemilahendus oluliste asjade jaoks ja lahenda väiksed kiiresti ära."
+    ],
+    "cmp": [
+      "Kesktee: kumbki pool annab midagi järele, et jõuda kiire ja aktsepteeritava tehinguni.",
+      "kui aeg on lühike või kui mõlemad pooled on võrdse võimuga.",
+      "kui vahe pooleks jagamine peidab mõlemale parema tehingu.",
+      "Enne kui pakud, et leiame kesktee, kontrolli, kas vahetus võiks mõlemale poolele rohkem tuua."
+    ],
+    "acc": [
+      "Koostöövalmis, kuid mitte enesekindel: paned teise poole vajadused kõrgemale kui oma omad.",
+      "kui küsimus on neile olulisem või kui tahad head tahet luua.",
+      "kui sellest saab harjumus ja inimesed hakkavad eeldama, et sa järele annad.",
+      "Järgmisel korral nimeta üks asi, mida vajad, enne kui nõustud."
+    ],
+    "avo": [
+      "Mitte enesekindel ega koostöövalmis: lükad konflikti edasi või hoid seda kõrvale.",
+      "tähtsusetute asjade puhul või kui emotsioonid on liiga tugevad, et rahulikult rääkida.",
+      "oluliste asjade puhul, mis kipuvad kasvama, kui neid tähelepanuta jätta.",
+      "Vali üks asi, mida oled edasi lükanud, ja lepi kokku aeg, millal sellest rääkida."
+    ]
+  }
+}

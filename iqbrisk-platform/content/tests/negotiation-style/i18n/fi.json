@@ -1,0 +1,470 @@
+{
+  "minutes": "12",
+  "seller": {
+    "name": "Chris",
+    "look": [
+      "#E8B48A",
+      "#6B3E26",
+      "#3E63DD",
+      0
+    ]
+  },
+  "partners": [
+    {
+      "name": "Alex",
+      "look": [
+        "#B98563",
+        "#17142B",
+        "#17C3A2",
+        2
+      ],
+      "need": 30
+    },
+    {
+      "name": "Sam",
+      "look": [
+        "#F3D2B8",
+        "#E8C26A",
+        "#F2A13D",
+        0
+      ],
+      "need": 20
+    }
+  ],
+  "offerers": [
+    {
+      "name": "Ruby",
+      "look": [
+        "#F7C9A0",
+        "#C2652F",
+        "#F0506E",
+        1
+      ]
+    },
+    {
+      "name": "Marco",
+      "look": [
+        "#8A5A3A",
+        "#17142B",
+        "#3E63DD",
+        0
+      ]
+    },
+    {
+      "name": "Hana",
+      "look": [
+        "#F3D2B8",
+        "#2B1D1A",
+        "#17C3A2",
+        1
+      ]
+    }
+  ],
+  "jordan": {
+    "name": "Jordan",
+    "look": [
+      "#B98563",
+      "#2B1D1A",
+      "#6D3DF2",
+      2
+    ]
+  },
+  "ui": {
+    "tag": "Neuvottelutyyli · 12 minuuttia",
+    "title": "Miten sinä <em>neuvottelet</em>?",
+    "desc": "Tinki pyörän hinnasta, jaa bonus, jaa toimisto toisen tiimin kanssa, vastaa jännittyneisiin viesteihin ja aseta prioriteettisi. Perustuu Thomas-Kilmannin malliin viidestä konfliktityylistä.",
+    "parts": "osaa",
+    "minutes": "minuuttia",
+    "typesN": "tyyliä",
+    "start": "Aloita testi",
+    "go": "Aloita",
+    "partOf": "Osa {n}/{t}",
+    "next": "Seuraava",
+    "done": "Valmis",
+    "rules": [
+      "Sinulla on tekemistä yli kymmenen eri ihmisen kanssa.",
+      "Toimi niin kuin oikeasti tekisit, et niin kuin luulet sinun pitäisi.",
+      "Oikeita vastauksia ei ole: jokaisella tyylillä on paikkansa.",
+      "Oikeaa rahaa ei ole pelissä, mutta pelaa niin kuin se olisi sinun."
+    ],
+    "disclaimer": "Perustuu Thomas-Kilmannin konfliktityylien malliin (Kenneth Thomas ja Ralph Kilmann, 1974), joka kuvaa käyttäytymistä kahdella ulottuvuudella: itsevarmuus ja yhteistyöhalukkuus. Pelit pohjautuvat klassisiin neuvottelukokeisiin. Tämä on itsearviointi, ei standardoitu testi.",
+    "sec": {
+      "haggle": {
+        "name": "Pyöräkauppa",
+        "title": "Osta käytetty pyörä",
+        "instr": "Myyjä pyytää maantiepyörästä $900. Tee tarjouksia liukusäätimellä, keskustele myyjän kanssa tai kävele pois. Myyjällä on salainen minimihinta."
+      },
+      "split": {
+        "name": "Bonuksen jako",
+        "title": "Jaa $100",
+        "instr": "Ensin jaat $100 bonuksen kahden ihmisen kanssa siirtämällä kolikoita. Jos he kieltäytyvät, kukaan ei saa mitään. Sitten kolme ihmistä tekee sinulle tarjouksia."
+      },
+      "trade": {
+        "name": "Toimiston muutto",
+        "title": "Jaa uusi kerros",
+        "instr": "Tiimisi ja Jordanin tiimi muuttavat yhteiselle kerrokselle. Päätä, kuka saa mitä. Tiimit arvostavat asioita eri tavalla, ja Jordanin täytyy hyväksyä."
+      },
+      "chat": {
+        "name": "Jännittyneet viestit",
+        "title": "Riidat chatissasi",
+        "instr": "Kuusi viestiä ihmisiltä, jotka haluavat eri asiaa kuin sinä. Valitse, miten vastaat."
+      },
+      "rank": {
+        "name": "Mitä suojelet",
+        "title": "Mikä riidassa on tärkeintä?",
+        "instr": "Raahaa viisi prioriteettia omaan järjestykseesi: siitä, mitä suojelet ensin, siihen, mistä luoput ensin."
+      }
+    },
+    "hagQ": "Osta pyörä",
+    "seller": "Myyjä",
+    "asking": "Pyyntö",
+    "yourOffer": "Tarjouksesi",
+    "moveS": "Liikuta liukusäädintä",
+    "offerB": "Tarjoa {p}",
+    "splitB": "Tavataan puolivälissä",
+    "askB": "Kysy, mitä hän tarvitsee",
+    "acceptB": "Hyväksy {p}",
+    "walkB": "Kävele pois",
+    "bundle": "Noudan tänään, maksan käteisellä",
+    "round": "Kierros {n}/{t}",
+    "sold": "MYYTY",
+    "hm": {
+      "open": "Hinta on $900. Vähän ajettu, uudet renkaat.",
+      "counter": [
+        "Alin hintani on {p}.",
+        "Hmm. {p}, ja se on jo avokätistä.",
+        "Sanootaan {p}.",
+        "En voi tarjota enempää kuin {p}."
+      ],
+      "low": "Ajattelepas, se on aivan liian vähän.",
+      "left": "Anteeksi, en tuhlaa enää aikaa tähän. Myyn sen jollekin toiselle.",
+      "deal": "Kauppa! {p} se on.",
+      "why": "Rehellisesti sanottuna muutan ulkomaille perjantaina. Tarvitsen vain, että tämä menee nopeasti pois.",
+      "bundle": "Tänään, käteisellä? Se auttaisi minua tosi paljon. Tee minulle tarjous.",
+      "mid": "Sovitaan hinnasta {p}? Reilu juttu. Kauppa!",
+      "midNo": "Keskikohta on yhä minulle liian vähän. {p}.",
+      "final": "Viimeinen tarjoukseni: {p}. Ota tai jätä.",
+      "callback": "Odota! Selvä... {p}, lopullinen hinta.",
+      "bye": "Ei kauppaa. Kävelit pois."
+    },
+    "splitQ": "Jaetaan $100:n bonus",
+    "splitH": "Napauta kolikoita antaaksesi niitä pois. Jos {n} kieltäytyy, kumpikaan ei saa mitään.",
+    "youL": "Sinä",
+    "offerC": "Tarjoa {n}:lle {p}",
+    "pOk": "{n} hyväksyy! Sinä saat pitää {k}, {n} saa {g}.",
+    "pNo": "{n} kieltäytyy. Kumpikaan ei saa mitään.",
+    "pRoles": [
+      "tiimikaverisi seuraavaksi vuodeksi",
+      "toisesta yrityksestä, kertaluontoinen kauppa"
+    ],
+    "respQ": "Joku jakaa $100:n kanssasi",
+    "respH": "Hyväksy, niin saatte molemmat oman osuutenne. Kieltäydy, niin kumpikaan ei saa mitään.",
+    "respT": "{n} jättää {k} itselleen ja tarjoaa sinulle {g}.",
+    "acceptS": "Hyväksy {g}",
+    "rejectS": "Kieltäydy",
+    "rOk": "Sinä saat {g}, {n} saa {k}.",
+    "rNo": "Kieltäydyit. Saatte molemmat $0.",
+    "nm": {
+      "Chris": "Chris",
+      "Alex": "Alex",
+      "Sam": "Sam",
+      "Ruby": "Ruby",
+      "Marco": "Marco",
+      "Hana": "Hana",
+      "Jordan": "Jordan"
+    },
+    "tradeQ": "Jaa uusi kerros",
+    "tradeH": "Jokainen liukusäädin on jakaja: sen vasemmalla puolella olevat yksiköt menevät Jordanille ja oikealla puolella olevat tiimillesi.",
+    "forYou": "arvo sinulle",
+    "youT": "Tiimisi",
+    "themT": "Jordanin tiimi",
+    "propose": "Ehdota tätä kauppaa",
+    "postpone": "Lykkää keskustelua",
+    "items": {
+      "budget": "Huonekalubudjetti",
+      "room": "Kokoushuonetunnit",
+      "desks": "Ikkunapaikat",
+      "parking": "Pysäköintipaikat"
+    },
+    "tYes": "\"Kauppa. Se sopii tiimilleni.\"",
+    "tNo": [
+      "\"Se ei riitä tiimilleni.\"",
+      "\"Tiimini ei hyväksy tätä.\"",
+      "\"Ei vieläkään. Tarvitsemme lisää.\""
+    ],
+    "tEsc": "\"Olemme jumissa. Pyydetään pomoa päättämään.\"",
+    "tPost": "Jätit keskustelun myöhemmäksi. Pomo päättää molempien tiimien puolesta.",
+    "chatQ": "Miten vastaat?",
+    "sent": "Lähetetty",
+    "rankQ": "Aseta prioriteettisi järjestykseen",
+    "rankH": "Raahaa kortteja ylös tai alas.",
+    "most": "Suojaa ensin",
+    "least": "Luovuta ensin",
+    "yourStyle": "Päätyylisi neuvotteluissa",
+    "mapH": "Konfliktikarttasi",
+    "mapT": "Thomas ja Kilmann sijoittavat jokaisen tyylin kahdelle akselille: kuinka lujasti ajat omia etujasi ja kuinka paljon välität toisen osapuolen eduista.",
+    "axX": "Välität heidän eduistaan",
+    "axY": "Ajat omia etujasi",
+    "flexHi": "Käytät aktiivisesti {n} viidestä tyylistä. Taitavat neuvottelijat vaihtavat tyyliä tilanteen mukaan – ja sinä teet niin jo.",
+    "flexLo": "Käytät lähinnä {n} viidestä tyylistä. Taitavat neuvottelijat vaihtavat tyyliä tilanteen mukaan.",
+    "mixH": "Tyyliyhdistelmäsi",
+    "dealsH": "Neuvottelusi lukuina",
+    "bikeL": "Pyörän hinta",
+    "bikeT": "Myyjän alin hinta oli {r}. Jätit {d} saamatta.",
+    "bikeBest": "Saavit myyjän alimman hinnan. Mitään ei jäänyt saamatta.",
+    "bikeNo": "Ei kauppaa. Myyjän alin hinta olisi ollut {r}.",
+    "bikeNoP": "ei kauppaa",
+    "bikeAsk": "Kysymällä, mitä myyjä tarvitsi, olisit saanut $50 lisää.",
+    "bonusL": "Tarjouksesi: Alex / Sam",
+    "bonusF": "Ultimatum-pelitutkimuksissa ihmiset teollisuusmaissa tarjoavat keskimäärin noin 44 %, ja alle 20 %:n tarjouksia hylätään usein.",
+    "respL": "Ansaittu sinulle tehdyistä tarjouksista",
+    "officeL": "Molemmille tiimeille löydetty arvo",
+    "officeT": "Paras kauppa antaa kummallekin tiimille sen, mitä se arvostaa eniten. Moni neuvottelija ei huomaa sitä, koska olettaa, että kakun koko on kiinteä.",
+    "officeNo": "ei kauppaa",
+    "worksK": "Toimii parhaiten:",
+    "failsK": "Toimii huonosti:",
+    "tipH": "Seuraava askeleesi",
+    "growT": "Harjoittele {s}-puoltasi.",
+    "q1": "“",
+    "q2": "”",
+    "again": "Tee testi uudelleen",
+    "backAria": "Takaisin testeihin",
+    "navLabel": "Testit",
+    "backTests": "Takaisin testeihin"
+  },
+  "chat": [
+    {
+      "who": "Nina",
+      "role": "Projektipäällikkö",
+      "say": "Asiakas haluaa julkaisun viikkoa aiemmin. Kerroin heille, että osuutesi on valmis. Sopiiko?",
+      "o": [
+        [
+          "com",
+          "Ei. Tarvitsen osuuteeni koko ajan. Kerro asiakkaalle, että aikataulu pysyy."
+        ],
+        [
+          "col",
+          "Soitetaan asiakkaalle ja katsotaan, mitä he oikeasti tarvitsevat siihen mennessä. Ehkä ensimmäinen versio riittää."
+        ],
+        [
+          "cmp",
+          "Pystyn tekemään kolme päivää aiemmin, en viikkoa. Tavataan puolessa välissä."
+        ],
+        [
+          "acc",
+          "Selvä, järjestän sen jotenkin. Jään ylitöihin."
+        ],
+        [
+          "avo",
+          "Mietin asiaa. Palaan siihen myöhemmin."
+        ]
+      ]
+    },
+    {
+      "who": "Mark",
+      "role": "Vuokranantajasi",
+      "say": "Nostan vuokraasi 15 prosentilla ensi kuusta alkaen.",
+      "o": [
+        [
+          "com",
+          "Tuo on selvästi markkinahinnan yläpuolella. Joko maksan nykyisen vuokran tai alan etsiä asuntoa muualta."
+        ],
+        [
+          "col",
+          "Mihin vuokrankorotus perustuu? Ehkä pidempi vuokrasopimus sopisi meille molemmille paremmin."
+        ],
+        [
+          "cmp",
+          "Entä jos 7 % nyt, ja tarkistamme sen ensi vuonna uudelleen?"
+        ],
+        [
+          "acc",
+          "Selvä, ymmärrän. Kustannukset nousevat kaikilla."
+        ],
+        [
+          "avo",
+          "Tällä viikolla on kiire. Voisimmeko puhua asiasta toisella kerralla?"
+        ]
+      ]
+    },
+    {
+      "who": "Ben",
+      "role": "Kollega",
+      "say": "Esittelen projektimme johtajalle huomenna. Pystyn hoitamaan sen ihan itse.",
+      "o": [
+        [
+          "com",
+          "Ei. Puolet siitä on minun työtäni, joten esitän oman osani itse."
+        ],
+        [
+          "col",
+          "Esitellään yhdessä: sinä aloitat, minä näytän tulokset. Silloin johtaja näkee, mitä olemme rakentaneet tiiminä."
+        ],
+        [
+          "cmp",
+          "Sinä esität, mutta nimeni näkyy dioilla nimesi vieressä."
+        ],
+        [
+          "acc",
+          "Selvä, esitä sinä. Olet muutenkin parempi esiintymään."
+        ],
+        [
+          "avo",
+          "En haluaisi ruveta tähän nyt. Katsotaan huomenna."
+        ]
+      ]
+    },
+    {
+      "who": "Leah",
+      "role": "Ystävä",
+      "say": "Voisitko lainata minulle taas $500? Lupaan maksaa sen takaisin ensi kuussa.",
+      "o": [
+        [
+          "com",
+          "En ennen kuin olet maksanut viime kerran $300:n takaisin."
+        ],
+        [
+          "col",
+          "Kerro, mihin tarvitset rahoja. Ehkä voin auttaa toisellakin tavalla, ja sovimme selkeän suunnitelman takaisinmaksusta."
+        ],
+        [
+          "cmp",
+          "Voin lainata sinulle $250, en $500."
+        ],
+        [
+          "acc",
+          "Totta kai. Lähetän rahat tänään."
+        ],
+        [
+          "avo",
+          "En voi puhua juuri nyt, otan myöhemmin yhteyttä."
+        ]
+      ]
+    },
+    {
+      "who": "Oscar",
+      "role": "Naapuri",
+      "say": "Autosi on TAAS tukkimassa ajopaikkaani. Siirrä se nyt.",
+      "o": [
+        [
+          "com",
+          "Olen pysäköinyt laillisesti. Ja älä kiitos huuda minulle."
+        ],
+        [
+          "col",
+          "Anteeksi! Katsotaan yhdessä, missä molemmat pysäköimme, ja sovitaan paikoista, jotka sopivat meille molemmille."
+        ],
+        [
+          "cmp",
+          "Siirrän auton nyt. Seuraavalla kerralla soita minulle mieluummin kuin huuda."
+        ],
+        [
+          "acc",
+          "Olen tosi pahoillani! Siirrän auton heti."
+        ],
+        [
+          "avo",
+          "Siirrän sen myöhemmin, kun minulla on aikaa."
+        ]
+      ]
+    },
+    {
+      "who": "Ivy",
+      "role": "Puoliso",
+      "say": "Varasin lomallemme rantamatkan! Tiedän, että halusit vuorille, mutta hinta oli aivan uskomaton.",
+      "o": [
+        [
+          "com",
+          "Sinun olisi pitänyt kysyä minua ensin. Ole hyvä ja peruuta matka, olimme sopineet vuorista."
+        ],
+        [
+          "col",
+          "Katsotaan asia yhdessä. Ehkä joltakin rannikolta löytyy vuoria läheltä, tai jaamme viikon kahtia."
+        ],
+        [
+          "cmp",
+          "Selvä: tällä kertaa ranta, ensi kerralla vuoret."
+        ],
+        [
+          "acc",
+          "Kuulostaa hyvältä, ranta siis!"
+        ],
+        [
+          "avo",
+          "Ei ruveta nyt riitelemään siitä."
+        ]
+      ]
+    }
+  ],
+  "rank": {
+    "com": "Tavoittelemani lopputuloksen saaminen",
+    "col": "Sellaisen ratkaisun löytäminen, joka toimii täysin meille molemmille",
+    "cmp": "Reilun sopimuksen saaminen aikaan nopeasti",
+    "acc": "Hyvän suhteen ylläpitäminen",
+    "avo": "Stressin ja jännityksen välttäminen"
+  },
+  "types": {
+    "com": [
+      "Kilpailija",
+      "Minä pelaan voittaakseni",
+      "Pysyt lujana, ajat tavoitteitasi etkä välitä pienestä jännityksestäkään. Et harvoin jätä arvoa pöytään, mutta toinen osapuoli voi lähteä pöydästä tyytymättömänä.",
+      "Kilpailu"
+    ],
+    "col": [
+      "Yhteistyökumppani",
+      "Etsitään ratkaisu, joka sopii meille molemmille",
+      "Kaivaudut siihen, mitä kumpikin osapuoli todella tarvitsee, ja etsit sopimuksia, joissa kaikille jää enemmän. Käännät riidan yhteiseksi ratkaistavaksi ongelmaksi.",
+      "Yhteistyö"
+    ],
+    "cmp": [
+      "Kaupantekijä",
+      "Tavataan puolessavälissä",
+      "Arvostat nopeita ja reiluja sopuja. Jaat erimielisyydet kahtia, vaihdat myönnytyksiä ja pidät asiat liikkeessä, vaikka kukaan ei saisi kaikkea.",
+      "Kompromissi"
+    ],
+    "acc": [
+      "Rauhanturvaaja",
+      "Tarpeesi ensin",
+      "Välität suhteesta ja olet valmis taipumaan rauhan säilyttämiseksi. Ihmiset pitävät sinun kanssaan tekemisestä, mutta joskus se maksaa itsellesi.",
+      "Myöntyminen"
+    ],
+    "avo": [
+      "Viileä pää",
+      "Ei nyt",
+      "Pysyt erossa riidoista, jotka eivät ole sen arvoisia, ja odotat parempaa hetkeä. Vältät turhan draaman, mutta tärkeät asiat voivat jäädä ratkaisematta.",
+      "Välttäminen"
+    ]
+  },
+  "styles": {
+    "com": [
+      "Itsevarma ja ei kovin yhteistyöhaluinen: ajat omia etujasi päättäväisesti.",
+      "hätätilanteessa, kertaluonteisissa kaupoissa tai kun sinun täytyy puolustaa jotain tärkeää.",
+      "pitkissä suhteissa, joissa tämän päivän voitto voi maksaa huomisen luottamuksen.",
+      "Ennen seuraavaa neuvottelua esitä yksi kysymys siitä, mitä toinen osapuoli tarvitsee."
+    ],
+    "col": [
+      "Itsevarma ja yhteistyöhaluinen: etsit ratkaisua, joka tyydyttää molemmat osapuolet täysin.",
+      "kun molemmat osapuolet ovat tärkeitä ja aikaa vaihtoehtojen pohtimiseen on.",
+      "pienissä asioissa tai aikapaineessa, joissa siitä tulee loputonta puhetta.",
+      "Säästä perusteellinen ongelmanratkaisu tärkeisiin asioihin ja hoida pienet asiat nopeasti."
+    ],
+    "cmp": [
+      "Keskitie: kumpikin osapuoli antaa jotain saavuttaakseen nopean ja hyväksyttävän sopun.",
+      "kun aika on vähissä tai kun osapuolilla on yhtä suuri valta.",
+      "kun erojen jakaminen tasan peittää alleen molemmille paremman sopimuksen.",
+      "Ennen kuin ehdotat tapaamista puolessavälissä, tarkista, antaisiko vaihtokauppa molemmille osapuolille enemmän."
+    ],
+    "acc": [
+      "Yhteistyöhaluinen mutta ei itsevarma: asetat toisen osapuolen tarpeet omiesi edelle.",
+      "kun asia on heille tärkeämpi tai kun haluat luoda hyvää tahtoa.",
+      "kun siitä tulee tapa ja muut alkavat odottaa, että annat periksi.",
+      "Ensi kerralla sano ääneen yksi tarpeesi ennen kuin suostut."
+    ],
+    "avo": [
+      "Ei itsevarma eikä yhteistyöhaluinen: lykkäät konfliktia tai väistät sen.",
+      "vähäpätöisissä asioissa tai kun tunteet ovat liian kuumia rauhalliseen keskusteluun.",
+      "tärkeissä asioissa, jotka yleensä kasvavat, jos niitä jättää käsittelemättä.",
+      "Valitse yksi asia, jota olet lykännyt, ja varaa aika sen keskustelemiseen."
+    ]
+  }
+}

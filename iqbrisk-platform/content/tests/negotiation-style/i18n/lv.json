@@ -1,0 +1,470 @@
+{
+  "minutes": "12",
+  "seller": {
+    "name": "Chris",
+    "look": [
+      "#E8B48A",
+      "#6B3E26",
+      "#3E63DD",
+      0
+    ]
+  },
+  "partners": [
+    {
+      "name": "Alex",
+      "look": [
+        "#B98563",
+        "#17142B",
+        "#17C3A2",
+        2
+      ],
+      "need": 30
+    },
+    {
+      "name": "Sam",
+      "look": [
+        "#F3D2B8",
+        "#E8C26A",
+        "#F2A13D",
+        0
+      ],
+      "need": 20
+    }
+  ],
+  "offerers": [
+    {
+      "name": "Ruby",
+      "look": [
+        "#F7C9A0",
+        "#C2652F",
+        "#F0506E",
+        1
+      ]
+    },
+    {
+      "name": "Marco",
+      "look": [
+        "#8A5A3A",
+        "#17142B",
+        "#3E63DD",
+        0
+      ]
+    },
+    {
+      "name": "Hana",
+      "look": [
+        "#F3D2B8",
+        "#2B1D1A",
+        "#17C3A2",
+        1
+      ]
+    }
+  ],
+  "jordan": {
+    "name": "Jordan",
+    "look": [
+      "#B98563",
+      "#2B1D1A",
+      "#6D3DF2",
+      2
+    ]
+  },
+  "ui": {
+    "tag": "Sarunu stils · 12 minūtes",
+    "title": "Kā tu <em>ved sarunas</em>?",
+    "desc": "Kaulējies par velosipēdu, dali bonusu, sadali biroju ar citu komandu, atbildi uz saspringtām ziņām un nosaki savas prioritātes. Balstīts Tomasa-Kilmanna piecu konfliktu stilu modelī.",
+    "parts": "daļas",
+    "minutes": "minūtes",
+    "typesN": "stili",
+    "start": "Sākt testu",
+    "go": "Sākt",
+    "partOf": "{n}. daļa no {t}",
+    "next": "Tālāk",
+    "done": "Gatavs",
+    "rules": [
+      "Tev būs darīšana ar vairāk nekā desmit dažādiem cilvēkiem.",
+      "Rīkojies tā, kā tu tiešām rīkotos, nevis tā, kā uzskati, ka vajadzētu.",
+      "Nav pareizo atbilžu: katram stilam ir sava vieta.",
+      "Īsta nauda nav iesaistīta, bet spēlē tā, it kā tā būtu tava."
+    ],
+    "disclaimer": "Balstīts Tomasa-Kilmanna konfliktu stilu modelī (Kenets Tomass un Ralfs Kilmans, 1974), kas uzvedību apraksta divās dimensijās: asertivitāte un sadarbīgums. Spēles balstās klasiskajos sarunu eksperimentos. Šis ir pašnovērtējums, nevis standartizēts tests.",
+    "sec": {
+      "haggle": {
+        "name": "Darījums par velosipēdu",
+        "title": "Pērc lietotu velosipēdu",
+        "instr": "Pārdevējs prasa $900 par šosejas velosipēdu. Veido piedāvājumus ar slīdni, runā ar pārdevēju vai aizej prom. Pārdevējam ir slepena minimālā cena."
+      },
+      "split": {
+        "name": "Bonusa sadalīšana",
+        "title": "Sadali $100",
+        "instr": "Vispirms sadali $100 bonusu ar diviem cilvēkiem, pārvietojot monētas. Ja viņi atsakās, neviens nesaņem neko. Pēc tam trīs cilvēki tev iesniedz piedāvājumus."
+      },
+      "trade": {
+        "name": "Biroja pārcelšanās",
+        "title": "Sadali jauno stāvu",
+        "instr": "Tava komanda un Džordana komanda pārceļas uz kopīgu stāvu. Izlem, kas ko dabū. Komandas lietas vērtē atšķirīgi, un Džordanam ir jāpiekrīt."
+      },
+      "chat": {
+        "name": "Saspringtas ziņas",
+        "title": "Konflikti tavā čatā",
+        "instr": "Sešas ziņas no cilvēkiem, kas no tevis grib kaut ko citu. Izvēlies, kā atbildēsi."
+      },
+      "rank": {
+        "name": "Ko tu aizsargā",
+        "title": "Strīdā, kas ir svarīgākais?",
+        "instr": "Pārvelc piecas prioritātes savā secībā: no tā, ko aizsargā pirmo, līdz tam, no kā atsakies pirmais."
+      }
+    },
+    "hagQ": "Pērc velosipēdu",
+    "seller": "Pārdevējs",
+    "asking": "Prasa",
+    "yourOffer": "Tavs piedāvājums",
+    "moveS": "Pārvieto slīdni",
+    "offerB": "Piedāvājums {p}",
+    "splitB": "Satiksimies pa vidu",
+    "askB": "Jautā, ko viņiem vajag",
+    "acceptB": "Piekrīti {p}",
+    "walkB": "Aizej prom",
+    "bundle": "Paņem šodien, maksā skaidrā naudā",
+    "round": "{n}. kārta no {t}",
+    "sold": "PĀRDOTS",
+    "hm": {
+      "open": "Cena ir $900. Gandrīz nemaz nebraukāts, jaunas riepas.",
+      "counter": [
+        "Varu piekāpties līdz {p}.",
+        "Hmm. {p}, un tas vēl ir dāsni.",
+        "Teiksim {p}.",
+        "Labākais, ko varu piedāvāt, ir {p}."
+      ],
+      "low": "Ak, nē, tas ir pārāk maz.",
+      "left": "Atvaino, vairs netērēšu laiku. Pārdodu to kādam citam.",
+      "deal": "Vienošanās! Tātad {p}.",
+      "why": "Godīgi sakot, piektdien pārceļos uz ārzemēm. Man vienkārši ātri jāatbrīvojas no tā.",
+      "bundle": "Šodien un skaidrā naudā? Tas man tiešām palīdz. Saki savu piedāvājumu.",
+      "mid": "Satiksimies pie {p}? Skan saprātīgi. Vienošanās!",
+      "midNo": "Vidējais variants man vēl joprojām par mazu. {p}.",
+      "final": "Mans pēdējais piedāvājums: {p}. Vai nu ņem, vai atstāj.",
+      "callback": "Pagaidi! Labi... {p}, gala cena.",
+      "bye": "Darījums nenotika. Tu aizgāji."
+    },
+    "splitQ": "Sadali $100 bonusu",
+    "splitH": "Pieskaries monētām, lai tās atdotu. Ja {n} atsakās, neviens neko nesaņem.",
+    "youL": "Tu",
+    "offerC": "Piedāvā {p} personai {n}",
+    "pOk": "{n} piekrīt! Tev paliek {k}, {n} saņem {g}.",
+    "pNo": "{n} atsakās. Neviens neko nesaņem.",
+    "pRoles": [
+      "tavs komandasbiedrs nākamajam gadam",
+      "no cita uzņēmuma, vienreizējs darījums"
+    ],
+    "respQ": "Kāds ar tevi dala $100",
+    "respH": "Piekrīti — abi saņemat savu daļu. Atsakies — abi nesaņemat neku.",
+    "respT": "{n} patur {k} un piedāvā tev {g}.",
+    "acceptS": "Pieņem {g}",
+    "rejectS": "Atsakies",
+    "rOk": "Tu saņem {g}, {n} saņem {k}.",
+    "rNo": "Tu atsakījies. Jūs abi saņemat $0.",
+    "nm": {
+      "Chris": "Chris",
+      "Alex": "Alex",
+      "Sam": "Sam",
+      "Ruby": "Ruby",
+      "Marco": "Marco",
+      "Hana": "Hana",
+      "Jordan": "Jordan"
+    },
+    "tradeQ": "Sadali jauno stāvu",
+    "tradeH": "Katrs slīdnis ir dalītājs: vienības kreisajā pusē iegūst Jordan, labajā pusē — tava komanda.",
+    "forYou": "vērtība tev",
+    "youT": "Tava komanda",
+    "themT": "Jordan komanda",
+    "propose": "Iesniedz šo piedāvājumu",
+    "postpone": "Atliec sarunu",
+    "items": {
+      "budget": "Mēbeļu budžets",
+      "room": "Sanāksmju telpas stundas",
+      "desks": "Darba vietas pie loga",
+      "parking": "Stāvvietas"
+    },
+    "tYes": "\"Vienošanās. Mana komanda ar to ir mierā.\"",
+    "tNo": [
+      "\"Mana komandai tas nepietiek.\"",
+      "\"Mana komanda to nepieņems.\"",
+      "\"Joprojām nē. Mums vajag vairāk.\""
+    ],
+    "tEsc": "\"Esam iestrēguši. Palūgsim priekšniekam izlemt.\"",
+    "tPost": "Tu atlikām sarunu. Priekšnieks izlems abu komandu vārdā.",
+    "chatQ": "Kā tu atbildi?",
+    "sent": "Nosūtīts",
+    "rankQ": "Sakārto savas prioritātes",
+    "rankH": "Velc kartītes uz augšu vai uz leju.",
+    "most": "Sargāt vispirms",
+    "least": "Upurēt vispirms",
+    "yourStyle": "Tavs galvenais sarunu stils",
+    "mapH": "Tava konfliktu karte",
+    "mapT": "Thomas un Kilmann izvieto katru stilu divās asīs: cik spēcīgi tu cīnies par savām interesēm un cik ļoti rūpējies par otras puses interesēm.",
+    "axX": "Rūpes par otras puses interesēm",
+    "axY": "Cīņa par savām interesēm",
+    "flexHi": "Tu aktīvi izmanto {n} no 5 stiliem. Prasmīgi sarunu vedēji maina stilus atbilstoši situācijai — un tu to jau dari.",
+    "flexLo": "Tu galvenokārt paļaujies uz {n} no 5 stiliem. Prasmīgi sarunu vedēji maina stilus atbilstoši situācijai.",
+    "mixH": "Tavs stilu sadalījums",
+    "dealsH": "Tavi darījumi skaitļos",
+    "bikeL": "Velosipēda cena",
+    "bikeT": "Pārdevēja zemākā cena bija {r}. Tu atstāji {d} uz galda.",
+    "bikeBest": "Tu sasniedzi pārdevēja zemāko cenu. Uz galda nekas nepalika.",
+    "bikeNo": "Nav darījuma. Pārdevējs būtu gatavs pazemināt cenu līdz {r}.",
+    "bikeNoP": "nav darījuma",
+    "bikeAsk": "Pajautājot, ko pārdevējam patiešām vajag, varēji iegūt vēl $50.",
+    "bonusL": "Tavi piedāvājumi: Alex / Sam",
+    "bonusF": "Pētījumos par ultimāta spēli cilvēki industrializētajās valstīs vidēji piedāvā apmēram 44%, un piedāvājumus, kas mazāki par 20%, bieži noraida.",
+    "respL": "Nopelnīts no piedāvājumiem, ko saņēmi",
+    "officeL": "Atrastā vērtība abām komandām",
+    "officeT": "Labākajā darījumā katra komanda iegūst tieši to, kas tai ir visvērtīgākais. Daudzi sarunu vedēji to palaiž garām, jo uzskata, ka kūkas lielums ir fiksēts.",
+    "officeNo": "nav darījuma",
+    "worksK": "Vislabāk darbojas:",
+    "failsK": "Strādā pret tevi:",
+    "tipH": "Tavs nākamais solis",
+    "growT": "Trenē savu {s} pusi.",
+    "q1": "“",
+    "q2": "”",
+    "again": "Veikt testu vēlreiz",
+    "backAria": "Atpakaļ pie testiem",
+    "navLabel": "Testi",
+    "backTests": "Atpakaļ pie testiem"
+  },
+  "chat": [
+    {
+      "who": "Nina",
+      "role": "Projekta vadītājs",
+      "say": "Klients grib lansēšanu par nedēļu ātrāk. Es viņiem pateicu, ka tava daļa būs gatava. Labi?",
+      "o": [
+        [
+          "com",
+          "Nē. Manai daļai vajag visu laiku. Pasaki klientam, ka datums nemainās."
+        ],
+        [
+          "col",
+          "Pazvanīsim klientam un noskaidrosim, kas viņiem līdz tam laikam patiešām ir vajadzīgs. Varbūt pietiek ar pirmo versiju."
+        ],
+        [
+          "cmp",
+          "Man izdosies trīs dienas agrāk, nevis veselu nedēļu. Satiksimies pa vidu."
+        ],
+        [
+          "acc",
+          "Labi, kaut kā tiksos galā. Palikšu strādāt vēlāk."
+        ],
+        [
+          "avo",
+          "Man jāpadomā. Vēlāk atbildēšu."
+        ]
+      ]
+    },
+    {
+      "who": "Mark",
+      "role": "Tavs saimnieks",
+      "say": "No nākamā mēneša paaugstinu tavu īri par 15%.",
+      "o": [
+        [
+          "com",
+          "Tas ir krietni virs tirgus cenas. Es maksāšu pašreizējo īri vai sākšu meklēt citur."
+        ],
+        [
+          "col",
+          "Ar ko izskaidrojams šis paaugstinājums? Varbūt ilgāks nomas līgums derētu mums abiem labāk."
+        ],
+        [
+          "cmp",
+          "Kā būtu ar 7% tagad, un nākamgad to pārskatām?"
+        ],
+        [
+          "acc",
+          "Labi, saprotu. Izmaksas aug visiem."
+        ],
+        [
+          "avo",
+          "Aizņemta nedēļa. Varam par to parunāt citreiz?"
+        ]
+      ]
+    },
+    {
+      "who": "Ben",
+      "role": "Kolēģis",
+      "say": "Rīt prezentēšu mūsu projektu direktoram. Varu tikt galā bez palīdzības.",
+      "o": [
+        [
+          "com",
+          "Nē. Puse no tā ir mans darbs, tāpēc savu daļu prezentēšu es."
+        ],
+        [
+          "col",
+          "Prezentēsim kopā: tu sāc, es rādu rezultātus. Tad direktors redzēs, ko mēs esam izveidojuši kā komanda."
+        ],
+        [
+          "cmp",
+          "Prezentē tu, bet mans vārds būs slaidos blakus tavs vārdam."
+        ],
+        [
+          "acc",
+          "Protams, dari to. Tu tāpat labāk prezentē."
+        ],
+        [
+          "avo",
+          "Es labāk negribētu to apspriest tagad. Redzēsim rīt."
+        ]
+      ]
+    },
+    {
+      "who": "Leah",
+      "role": "Draugs",
+      "say": "Vai vari man atkal aizdot $500? Atmaksāšu nākam mēnesī, apsolu.",
+      "o": [
+        [
+          "com",
+          "Nekā, kamēr neatdosi tos $300 no pēdējās reizes."
+        ],
+        [
+          "col",
+          "Pasaki, kam tas vajadzīgs. Varbūt varu palīdzēt citā veidā, un vienosimies par skaidru atmaksas plānu."
+        ],
+        [
+          "cmp",
+          "Varu aizdot $250, nevis $500."
+        ],
+        [
+          "acc",
+          "Protams. Nosūtīšu šodien."
+        ],
+        [
+          "avo",
+          "Tagad nevaru runāt, sazināšos vēlāk."
+        ]
+      ]
+    },
+    {
+      "who": "Oscar",
+      "role": "Kaimiņš",
+      "say": "Tava mašīna ATKAL stāv manā izbrauktuvē. Pārbīdi to uzreiz.",
+      "o": [
+        [
+          "com",
+          "Mašīna novietota likumīgi. Un, lūdzu, nesauc uz mani."
+        ],
+        [
+          "col",
+          "Atvainojos! Apskatīsim, kur mēs abi novietojam mašīnas, un vienosimies par vietām, kas der mums abiem."
+        ],
+        [
+          "cmp",
+          "Pārbīdīšu to tagad. Nākamreiz, lūdzu, vienkārši piezvani man, nevis sauc."
+        ],
+        [
+          "acc",
+          "Ļoti atvainojos! Pārbīdu to uzreiz."
+        ],
+        [
+          "avo",
+          "Pārbīdīšu vēlāk, kad būs laiks."
+        ]
+      ]
+    },
+    {
+      "who": "Ivy",
+      "role": "Partneris",
+      "say": "Pierisināju ceļojumu uz jūru mūsu atvaļinājumam! Zinu, ka tu gribēji kalnus, bet cena bija lieliska.",
+      "o": [
+        [
+          "com",
+          "Tu man vispirms būtu jājautā. Lūdzu, atceļ to — mēs vienojāmies par kalniem."
+        ],
+        [
+          "col",
+          "Apskatīsim to kopā. Varbūt ir krasts ar kalniem tuvumā, vai arī sadalām nedēļu."
+        ],
+        [
+          "cmp",
+          "Labi: šoreiz jūra, nākamreiz kalni."
+        ],
+        [
+          "acc",
+          "Skan lieliski, tad jūra!"
+        ],
+        [
+          "avo",
+          "Nesimstamies par to tagad."
+        ]
+      ]
+    }
+  ],
+  "rank": {
+    "com": "Sasniegt rezultātu, kura dēļ es atnācu.",
+    "col": "Atrast risinājumu, kas pilnībā der mums abiem.",
+    "cmp": "Ātri panākt taisnīgu darījumu.",
+    "acc": "Saglabāt labas attiecības.",
+    "avo": "Izvairīties no stresa un spriedzes."
+  },
+  "types": {
+    "com": [
+      "Konkurents",
+      "Spēlēju, lai uzvarētu.",
+      "Tu stāvi stingri, cīnies par saviem mērķiem un tevi netraucē zināma spriedze. Tu reti atstāj vērtību uz galda, bet otra puse var aiziet no galda neapmierināta.",
+      "Cīņa"
+    ],
+    "col": [
+      "Sadarbības partneris",
+      "Meklēsim, kas der mums abiem.",
+      "Tu izpēti, ko abas puses patiesi vajag, un meklē darījumus, kuros visi iegūst vairāk. Tu pārvērš konfliktu par kopīgu problēmu, ko risināt.",
+      "Sadarbošanās"
+    ],
+    "cmp": [
+      "Darījumu meistars",
+      "Satiksimies pa vidu",
+      "Tev ir svarīgi ātri un godīgi darījumi. Tu meklē vidusceļu, apmainies ar piekāpām un noturi lietas kustībā, pat ja neviens nesaņem visu.",
+      "Kompromiss"
+    ],
+    "acc": [
+      "Miera sargs",
+      "Tavas vajadzības vispirms",
+      "Tev ir svarīgas attiecības, un tu labprāt padodies, lai saglabātu mieru. Cilvēkiem patīk ar tevi darīt lietas, bet dažreiz tev par to jāmaksā.",
+      "Piekāpšanās"
+    ],
+    "avo": [
+      "Aukstasiņainais",
+      "Ne tagad",
+      "Tu neiesaisties cīņās, kas nav tā vērts, un gaidi labāku brīdi. Tu izvairies no liekas drāmas, bet svarīgi jautājumi var palikt neatrisināti.",
+      "Izvairīšanās"
+    ]
+  },
+  "styles": {
+    "com": [
+      "Uzstājīgs un ne pārāk gatavs sadarboties: tu neatlaidīgi īsteno savas intereses.",
+      "ārkārtas situācijās, vienreizējos darījumos vai tad, kad jāaizstāv kaut kas svarīgs.",
+      "ilgās attiecībās, kur šodienas uzvara var izmaksāt rītdienas uzticēšanos.",
+      "Pirms nākamajām sarunām uzdod vienu jautājumu par to, kas otrai pusei ir vajadzīgs."
+    ],
+    "col": [
+      "Uzstājīgs un gatavs sadarboties: tu meklē risinājumu, kas pilnībā apmierina abas puses.",
+      "kad abas puses ir svarīgas un ir laiks izpētīt iespējas.",
+      "sīkos jautājumos vai laika spiedienā, kad tas pārvēršas bezgalīgā runāšanā.",
+      "Rūpīgu problēmu risināšanu saglabi svarīgiem jautājumiem, bet mazos atrisini ātri."
+    ],
+    "cmp": [
+      "Vidusceļš: katra puse kaut ko padod, lai nonāktu pie ātra un pieņemama darījuma.",
+      "kad laiks ir ierobežots vai kad abām pusēm ir vienāds spēks.",
+      "kad dalīšana uz pusēm noslēpj labāku darījumu abām pusēm.",
+      "Pirms piedāvā satikties pa vidu, pārbaudi, vai apmaiņa varētu abām pusēm dot vairāk."
+    ],
+    "acc": [
+      "Gatavs sadarboties, bet ne uzstājīgs: tu otras puses vajadzības liec priekšā savām.",
+      "kad jautājums viņiem ir svarīgāks vai tad, kad vēlies iegūt viņu labvēlību.",
+      "kad tas kļūst par ieradumu un cilvēki sāk gaidīt, ka tu padodies.",
+      "Nākamreiz pirms piekrities nosauc vienu lietu, kas tev ir vajadzīga."
+    ],
+    "avo": [
+      "Ne uzstājīgs, ne gatavs sadarboties: tu atliec konfliktu vai apiet to malām.",
+      "sīkos jautājumos vai tad, kad emocijas ir pārāk spēcīgas, lai varētu runāt mierīgi.",
+      "svarīgos jautājumos, kas, atstāti bez uzmanības, mēdz augt.",
+      "Izvēlies vienu jautājumu, ko jau sen atliki, un nosaki laiku, kad par to parunāt."
+    ]
+  }
+}

@@ -83,11 +83,72 @@ function continuedLabel(value: number | null | undefined) {
   return `${(Math.round(value * 100) / 100).toFixed(2)}%`;
 }
 
-function q2SplitWinner(rows: Q2SplitConversionRow[]) {
-  const withTraffic = rows.filter((row) => row.reachedQ2 > 0 && row.conversion !== null);
-  if (withTraffic.length !== 2) return null;
-  if (withTraffic[0]!.conversion === withTraffic[1]!.conversion) return null;
-  return withTraffic.reduce((winner, row) => ((row.conversion ?? 0) > (winner.conversion ?? 0) ? row : winner)).flowId;
+const Q2_SPLIT_MIN_SAMPLE = 30;
+
+/** Complementary error function (Abramowitz & Stegun 7.1.26, max error 1.5e-7). */
+function erfApprox(x: number): number {
+  const sign = x < 0 ? -1 : 1;
+  const ax = Math.abs(x);
+  const t = 1 / (1 + 0.3275911 * ax);
+  const y = 1 - (((((1.061405429 * t - 1.453152027) * t + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t) * Math.exp(-ax * ax);
+  return sign * y;
+}
+
+type Q2SplitAnalysis = {
+  leaderFlowId: Q2SplitConversionRow["flowId"] | null;
+  deltaPp: number | null;
+  confidence: number | null;
+  status: "waiting" | "low_sample" | "confident" | "leaning" | "noise" | "tie";
+  totalQ2: number;
+  skewed: boolean;
+  missingLabel: string | null;
+};
+
+function analyzeQ2Split(rows: Q2SplitConversionRow[]): Q2SplitAnalysis {
+  const a = rows.find((r) => r.flowId === "default");
+  const b = rows.find((r) => r.flowId === TEST_SPLIT_VARIANT);
+  const nA = a?.reachedQ2 ?? 0;
+  const nB = b?.reachedQ2 ?? 0;
+  const kA = a?.reachedQ3 ?? 0;
+  const kB = b?.reachedQ3 ?? 0;
+  const totalQ2 = nA + nB;
+
+  if (!a || !b || nA === 0 || nB === 0) {
+    const missingLabel = nA === 0 && nB === 0 ? "Нет визитов" : nB === 0 ? "Ждём данные B" : "Ждём данные A";
+    return { leaderFlowId: null, deltaPp: null, confidence: null, status: "waiting", totalQ2, skewed: false, missingLabel };
+  }
+
+  const pA = kA / nA;
+  const pB = kB / nB;
+  const diff = pA - pB;
+  const deltaPp = Math.abs(diff) * 100;
+  const shareA = nA / totalQ2;
+  const skewed = shareA > 0.65 || shareA < 0.35;
+
+  const leaderFlowId: Q2SplitConversionRow["flowId"] | null =
+    pA === pB ? null : pA > pB ? "default" : TEST_SPLIT_VARIANT;
+
+  const pooled = (kA + kB) / totalQ2;
+  const se = Math.sqrt(pooled * (1 - pooled) * (1 / nA + 1 / nB));
+  const confidence = se > 0 ? Math.max(0, Math.min(99.9, erfApprox(Math.abs(diff) / se / Math.SQRT2) * 100)) : null;
+
+  if (nA < Q2_SPLIT_MIN_SAMPLE || nB < Q2_SPLIT_MIN_SAMPLE) {
+    return { leaderFlowId, deltaPp, confidence, status: "low_sample", totalQ2, skewed, missingLabel: null };
+  }
+  if (!leaderFlowId || deltaPp < 0.01) {
+    return { leaderFlowId: null, deltaPp: 0, confidence: 0, status: "tie", totalQ2, skewed, missingLabel: null };
+  }
+  if (confidence !== null && confidence >= 95) {
+    return { leaderFlowId, deltaPp, confidence, status: "confident", totalQ2, skewed, missingLabel: null };
+  }
+  if (confidence !== null && confidence >= 80) {
+    return { leaderFlowId, deltaPp, confidence, status: "leaning", totalQ2, skewed, missingLabel: null };
+  }
+  return { leaderFlowId, deltaPp, confidence, status: "noise", totalQ2, skewed, missingLabel: null };
+}
+
+function formatPp(value: number) {
+  return `${(Math.round(value * 10) / 10).toFixed(1)} п.п.`;
 }
 
 function FairStartButton({ toggle }: { toggle: FairToggle }) {
@@ -112,21 +173,217 @@ function FairStartButton({ toggle }: { toggle: FairToggle }) {
   );
 }
 
+function Q2SplitInlineCard({
+  rows,
+  fairToggle,
+  showScopeNote = false,
+}: {
+  rows: Q2SplitConversionRow[];
+  fairToggle?: FairToggle | null;
+  showScopeNote?: boolean;
+}) {
+  const analysis = analyzeQ2Split(rows);
+  const confText = analysis.confidence !== null ? `${Math.round(analysis.confidence)}%` : null;
+
+  const statusPill = (() => {
+    if (analysis.status === "waiting") {
+      return (
+        <span className="rounded-md bg-surface-3 px-2 py-0.5 text-[11px] font-bold text-muted">
+          {analysis.missingLabel}
+        </span>
+      );
+    }
+    if (analysis.status === "low_sample") {
+      return (
+        <span
+          className="rounded-md bg-amber-500/15 px-2 py-0.5 text-[11px] font-bold text-amber-700 dark:text-amber-300"
+          title={`Для вывода нужно минимум ${Q2_SPLIT_MIN_SAMPLE} дошедших до Q2 в каждом варианте`}
+        >
+          Мало данных (&lt; {Q2_SPLIT_MIN_SAMPLE} в варианте)
+        </span>
+      );
+    }
+    if (analysis.status === "confident") {
+      return (
+        <span className="rounded-md bg-emerald-500/15 px-2 py-0.5 text-[11px] font-bold text-emerald-700 dark:text-emerald-300">
+          Уверенность {confText}
+        </span>
+      );
+    }
+    if (analysis.status === "leaning") {
+      return (
+        <span className="rounded-md bg-brand/15 px-2 py-0.5 text-[11px] font-bold text-brand">
+          Предварительный лидер · {confText}
+        </span>
+      );
+    }
+    if (analysis.status === "tie") {
+      return (
+        <span className="rounded-md bg-surface-3 px-2 py-0.5 text-[11px] font-bold text-muted">
+          Ничья
+        </span>
+      );
+    }
+    return (
+      <span className="rounded-md bg-surface-3 px-2 py-0.5 text-[11px] font-bold text-muted">
+        В пределах шума{confText ? ` · ${confText}` : ""}
+      </span>
+    );
+  })();
+
+  const shareFor = (n: number) => (analysis.totalQ2 > 0 ? Math.round((n / analysis.totalQ2) * 100) : 0);
+
+  return (
+    <div className="rounded-2xl border border-purple-500/20 bg-surface p-3.5 sm:p-4 shadow-sm">
+      <div className="flex flex-wrap items-center justify-between gap-2.5 pb-3 border-b border-line/70">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="rounded-md bg-purple-500/15 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-purple-700 dark:text-purple-300">
+            A/B
+          </span>
+          <span className="text-sm font-extrabold text-ink">
+            {showScopeNote ? "Сплит-тест /test: Q2 → Q3" : "Сплит-тест Q2 → Q3"}
+          </span>
+          {statusPill}
+        </div>
+        {fairToggle && <FairStartButton toggle={fairToggle} />}
+      </div>
+
+      {showScopeNote && (
+        <p className="mt-2.5 text-[11px] text-muted">
+          Считаются только визиты /test (A и B), без трафика /quiz.
+        </p>
+      )}
+
+      <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+        {rows.map((split) => {
+          const isA = split.flowId === "default";
+          const isLeader = analysis.leaderFlowId === split.flowId;
+          const isConfidentWin = isLeader && analysis.status === "confident";
+          const isLeaningWin = isLeader && analysis.status === "leaning";
+          const conversion = split.conversion;
+          const barWidth = conversion === null ? 0 : Math.min(conversion, 100);
+          const dropped = Math.max(0, split.reachedQ2 - split.reachedQ3);
+          const dropPct = split.reachedQ2 > 0
+            ? Math.max(0, Math.min(100, Math.round((dropped / split.reachedQ2) * 1000) / 10))
+            : null;
+          const trafficShare = shareFor(split.reachedQ2);
+
+          const cardTone = isConfidentWin
+            ? "border-emerald-500/40 bg-emerald-500/10"
+            : isLeaningWin
+            ? "border-brand/35 bg-brand/5"
+            : "border-line bg-surface-2/40";
+          const barTone = isConfidentWin
+            ? "bg-emerald-500"
+            : isLeaningWin
+            ? "bg-brand"
+            : isA
+            ? "bg-brand/60"
+            : "bg-purple-500/70";
+
+          return (
+            <div key={split.flowId} className={`rounded-xl border p-3.5 transition-colors ${cardTone}`}>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2 min-w-0">
+                  <span
+                    className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-xs font-black ${
+                      isA
+                        ? "bg-brand/15 text-brand"
+                        : "bg-purple-500/15 text-purple-700 dark:text-purple-300"
+                    }`}
+                  >
+                    {isA ? "A" : "B"}
+                  </span>
+                  <span className="truncate text-sm font-bold text-ink">
+                    {isA ? "треугольники" : "круги"}
+                  </span>
+                </div>
+                {isConfidentWin && analysis.deltaPp !== null ? (
+                  <span className="rounded-md bg-emerald-500/20 px-2 py-0.5 text-[11px] font-bold text-emerald-800 dark:text-emerald-200 tabular-nums">
+                    +{formatPp(analysis.deltaPp)} выше
+                  </span>
+                ) : isLeaningWin && analysis.deltaPp !== null ? (
+                  <span className="rounded-md bg-brand/15 px-2 py-0.5 text-[11px] font-bold text-brand tabular-nums">
+                    +{formatPp(analysis.deltaPp)}
+                  </span>
+                ) : analysis.totalQ2 > 0 ? (
+                  <span className="text-[11px] font-semibold text-muted tabular-nums">
+                    трафик {trafficShare}%
+                  </span>
+                ) : null}
+              </div>
+
+              {split.reachedQ2 === 0 ? (
+                <div className="mt-3 py-2 text-xs font-medium text-muted">
+                  В выбранном периоде ещё нет визитов.
+                </div>
+              ) : (
+                <>
+                  <div className="mt-3 flex items-baseline gap-2">
+                    <span
+                      className={`text-2xl font-black tracking-tight tabular-nums ${
+                        isConfidentWin
+                          ? "text-emerald-700 dark:text-emerald-300"
+                          : "text-ink"
+                      }`}
+                    >
+                      {continuedLabel(conversion)}
+                    </span>
+                    <span className="text-xs font-medium text-muted">перешли в Q3</span>
+                  </div>
+
+                  <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-surface-3">
+                    <div
+                      className={`h-full rounded-full transition-all duration-300 ${barTone}`}
+                      style={{ width: `${Math.max(split.reachedQ3 > 0 ? 2 : 0, barWidth)}%` }}
+                    />
+                  </div>
+
+                  <div className="mt-2.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs tabular-nums">
+                    <span className="text-muted">
+                      Дошли:{" "}
+                      <strong className="font-bold text-ink">{split.reachedQ3.toLocaleString()}</strong>
+                      {" из "}
+                      <strong className="font-semibold text-ink">{split.reachedQ2.toLocaleString()}</strong>
+                    </span>
+                    <span className="text-muted">
+                      Отток: {dropped.toLocaleString()}
+                      {dropPct !== null ? ` (−${dropPct}%)` : ""}
+                    </span>
+                  </div>
+                </>
+              )}
+            </div>
+          );
+        })}
+      </div>
+
+      {fairToggle && !fairToggle.active && !fairToggle.disabled && analysis.skewed && (
+        <p className="mt-2.5 text-[11px] text-muted">
+          Трафик распределён неравномерно — нажмите «С запуска B», чтобы сравнить оба варианта с одной точки.
+        </p>
+      )}
+    </div>
+  );
+}
+
 function StepRows({
   rows,
   showDrop = true,
   q2Split,
   fairToggle,
+  showQ2ScopeNote = false,
 }: {
   rows: FunnelRow[];
   showDrop?: boolean;
   q2Split?: Q2SplitConversionRow[] | null;
   fairToggle?: FairToggle | null;
+  showQ2ScopeNote?: boolean;
 }) {
-  const winner = q2Split ? q2SplitWinner(q2Split) : null;
   return rows.flatMap((row) => {
     const reach = row.continued === null ? 0 : Math.min(row.continued, 100);
     const hasLeak = showDrop && row.dropFromPrev !== null && row.dropFromPrev !== undefined && row.dropFromPrev >= 15;
+    const isSplitQ2 = Boolean(q2Split && row.id === "q02");
     const main = (
       <tr key={row.id} className="border-t border-line transition-colors hover:bg-surface-2/40">
         <td className="px-3 py-1.5">
@@ -136,8 +393,15 @@ function StepRows({
               style={{ width: `${reach}%`, minWidth: row.people > 0 && reach < 100 ? 2 : undefined }}
               aria-hidden
             />
-            <div className="relative flex min-h-8 items-center justify-between px-3">
-              <span className="font-medium text-ink">{row.label}</span>
+            <div className="relative flex min-h-8 items-center justify-between gap-2 px-3">
+              <span className="flex items-center gap-2 font-medium text-ink">
+                {row.label}
+                {isSplitQ2 && (
+                  <span className="rounded bg-purple-500/15 px-1.5 py-0.5 text-[10px] font-bold text-purple-700 dark:text-purple-300">
+                    A + B
+                  </span>
+                )}
+              </span>
               {hasLeak && (
                 <span className="rounded bg-rose-500/10 px-1.5 py-0.5 text-[10px] font-bold text-rose-600">
                   Отток -{row.dropFromPrev}%
@@ -161,71 +425,15 @@ function StepRows({
         )}
       </tr>
     );
-    if (row.id !== "q18" || !q2Split) return [main];
-    const sources = q2Split.map((split) => {
-      const highlight = winner === split.flowId;
-      const sourceLabel = split.flowId === "default" ? "Вопрос 3 · из A · треугольники" : "Вопрос 3 · из B · круги";
-      const conversion = split.conversion;
-      const reachWidth = conversion === null ? 0 : Math.min(conversion, 100);
-      const drop = split.reachedQ2 > 0
-        ? Math.max(0, Math.min(100, Math.round(((split.reachedQ2 - split.reachedQ3) / split.reachedQ2) * 1000) / 10))
-        : null;
-      const hasVariantLeak = showDrop && drop !== null && drop >= 15;
-      return (
-        <tr key={`${row.id}-${split.flowId}`} className={`border-t border-line transition-colors ${highlight ? "bg-emerald-500/10" : "hover:bg-surface-2/40"}`}>
-          <td className="px-3 py-1.5">
-            <div className="relative min-h-8 overflow-hidden rounded-lg bg-surface-2">
-              <div
-                className={`absolute inset-y-0 left-0 ${highlight ? "bg-emerald-500/25" : "bg-brand/20"}`}
-                style={{ width: `${reachWidth}%`, minWidth: split.reachedQ3 > 0 && reachWidth < 100 ? 2 : undefined }}
-                aria-hidden
-              />
-              <div className="relative flex min-h-8 items-center justify-between px-3">
-                <span className={`font-medium ${highlight ? "text-emerald-800" : "text-ink"}`}>{sourceLabel}</span>
-                <span className="flex items-center gap-1.5">
-                  {highlight && <span className="text-[10px] font-bold uppercase tracking-wide text-emerald-700">выше</span>}
-                  {hasVariantLeak && (
-                    <span className="rounded bg-rose-500/10 px-1.5 py-0.5 text-[10px] font-bold text-rose-600">
-                      Отток -{drop}%
-                    </span>
-                  )}
-                </span>
-              </div>
-            </div>
-          </td>
-          <td className="px-4 py-2.5 text-right tabular-nums font-semibold text-ink">{split.reachedQ3.toLocaleString()}</td>
-          <td className={`px-4 py-2.5 text-right tabular-nums font-medium ${highlight ? "text-emerald-700" : "text-muted"}`} title="Конверсия из Вопроса 2 этого варианта в Вопрос 3">
-            {continuedLabel(conversion)}
-          </td>
-          {showDrop && (
-            <td className="px-4 py-2.5 text-right tabular-nums">
-              {drop !== null ? (
-                <span className={drop >= 15 ? "font-bold text-rose-600" : drop > 0 ? "text-muted" : "text-emerald-600"}>
-                  {drop > 0 ? `-${drop}%` : "0%"}
-                </span>
-              ) : (
-                <span className="text-muted">—</span>
-              )}
-            </td>
-          )}
-        </tr>
-      );
-    });
-    const toggleRow = fairToggle ? (
-      <tr key={`${row.id}-fair`} className="border-t border-line/70 bg-surface-2/10">
-        <td className="px-4 py-2.5" colSpan={showDrop ? 4 : 3}>
-          <div className="flex flex-wrap items-center gap-2 pl-6">
-            <FairStartButton toggle={fairToggle} />
-            <span className="text-[11px] text-muted">
-              {fairToggle.active
-                ? "Период начинается с первого визита B, чтобы сравнить A и B с одной точки."
-                : "Поставить начало периода на первый визит потока B для всей страницы."}
-            </span>
-          </div>
+    if (!isSplitQ2 || !q2Split) return [main];
+    return [
+      main,
+      <tr key={`${row.id}-split`} className="border-t border-line/70 bg-surface-2/20">
+        <td className="p-3 sm:p-4" colSpan={showDrop ? 4 : 3}>
+          <Q2SplitInlineCard rows={q2Split} fairToggle={fairToggle} showScopeNote={showQ2ScopeNote} />
         </td>
-      </tr>
-    ) : null;
-    return toggleRow ? [...sources, toggleRow] : sources;
+      </tr>,
+    ];
   });
 }
 
@@ -1682,7 +1890,7 @@ export default async function FunnelPage({
         selectedFlowId,
         selectedCountry,
       );
-      const showQ2Split = activeFlow === TEST_ANALYTICS_FLOW || activeFlow === "default" || activeFlow === TEST_SPLIT_VARIANT;
+      const showQ2Split = activeFlow === TEST_ANALYTICS_FLOW || activeFlow === "all";
       const q2Split = showQ2Split
         ? cachedReport(
             "q2SplitConversionReport",
@@ -1750,6 +1958,7 @@ export default async function FunnelPage({
                   <StepRows
                     rows={questionRows}
                     q2Split={q2Split}
+                    showQ2ScopeNote={activeFlow === "all"}
                     fairToggle={
                       q2Split
                         ? {

@@ -1,0 +1,470 @@
+{
+  "minutes": "12",
+  "seller": {
+    "name": "Chris",
+    "look": [
+      "#E8B48A",
+      "#6B3E26",
+      "#3E63DD",
+      0
+    ]
+  },
+  "partners": [
+    {
+      "name": "Alex",
+      "look": [
+        "#B98563",
+        "#17142B",
+        "#17C3A2",
+        2
+      ],
+      "need": 30
+    },
+    {
+      "name": "Sam",
+      "look": [
+        "#F3D2B8",
+        "#E8C26A",
+        "#F2A13D",
+        0
+      ],
+      "need": 20
+    }
+  ],
+  "offerers": [
+    {
+      "name": "Ruby",
+      "look": [
+        "#F7C9A0",
+        "#C2652F",
+        "#F0506E",
+        1
+      ]
+    },
+    {
+      "name": "Marco",
+      "look": [
+        "#8A5A3A",
+        "#17142B",
+        "#3E63DD",
+        0
+      ]
+    },
+    {
+      "name": "Hana",
+      "look": [
+        "#F3D2B8",
+        "#2B1D1A",
+        "#17C3A2",
+        1
+      ]
+    }
+  ],
+  "jordan": {
+    "name": "Jordan",
+    "look": [
+      "#B98563",
+      "#2B1D1A",
+      "#6D3DF2",
+      2
+    ]
+  },
+  "ui": {
+    "tag": "Stil pregovaranja · 12 minuta",
+    "title": "Kako <em>pregovaraš</em>?",
+    "desc": "Cjenkaj se oko bicikla, razdijeli bonus, podijeli ured s drugim timom, odgovori na napete poruke i odredi svoje prioritete. Temeljeno na Thomas-Kilmannovom modelu pet stilova sukoba.",
+    "parts": "dijelova",
+    "minutes": "minuta",
+    "typesN": "stilova",
+    "start": "Započni test",
+    "go": "Počni",
+    "partOf": "Dio {n} od {t}",
+    "next": "Dalje",
+    "done": "Gotovo",
+    "rules": [
+      "Pregovarat ćeš s više od deset različitih ljudi.",
+      "Postupaj onako kako bi stvarno postupio/la, a ne kako misliš da treba.",
+      "Nema točnih odgovora: svaki stil ima svoje mjesto.",
+      "U igri nije pravi novac, ali igraj kao da je tvoj."
+    ],
+    "disclaimer": "Temeljeno na Thomas-Kilmannovom modelu stilova sukoba (Kenneth Thomas i Ralph Kilmann, 1974.), koji opisuje ponašanje prema dvjema dimenzijama: asertivnosti i suradljivosti. Igre su nadahnute klasičnim eksperimentima pregovaranja. Ovo je samoprocjena, a ne standardizirani test.",
+    "sec": {
+      "haggle": {
+        "name": "Posao s biciklom",
+        "title": "Kupi rabljeni bicikl",
+        "instr": "Prodavač traži $900 za cestovni bicikl. Šalji ponude klizačem, razgovaraj s prodavačem ili odustani. Prodavač ima tajnu najnižu cijenu."
+      },
+      "split": {
+        "name": "Podjela bonusa",
+        "title": "Podijeli $100",
+        "instr": "Najprije podijeliš bonus od $100 s dvije osobe pomicanjem novčića. Ako odbiju, nitko ne dobiva ništa. Zatim ti tri osobe daju ponude."
+      },
+      "trade": {
+        "name": "Selidba ureda",
+        "title": "Podijeli novi kat",
+        "instr": "Tvoj tim i Jordanov tim sele se na zajednički kat. Odluči tko što dobiva. Timovi različito vrednuju stvari, a Jordan mora pristati."
+      },
+      "chat": {
+        "name": "Napete poruke",
+        "title": "Sukobi u tvom chatu",
+        "instr": "Šest poruka od ljudi koji žele nešto drugo nego ti. Odaberi kako ćeš odgovoriti."
+      },
+      "rank": {
+        "name": "Što štitiš",
+        "title": "Što ti je u sporu najvažnije?",
+        "instr": "Povuci pet prioriteta u željeni redoslijed: od onoga što prvo štitiš do onoga čega se prvo odričeš."
+      }
+    },
+    "hagQ": "Kupi bicikl",
+    "seller": "Prodavač",
+    "asking": "Traži",
+    "yourOffer": "Tvoja ponuda",
+    "moveS": "Pomakni klizač",
+    "offerB": "Ponuda {p}",
+    "splitB": "Nađimo se na pola",
+    "askB": "Pitaj što im treba",
+    "acceptB": "Prihvati {p}",
+    "walkB": "Odustani",
+    "bundle": "Preuzimam danas, plaćam gotovinom",
+    "round": "Runda {n} od {t}",
+    "sold": "PRODANO",
+    "hm": {
+      "open": "Cijena je $900. Jedva vožen, nove gume.",
+      "counter": [
+        "Mogu popustiti do {p}.",
+        "Hmm. {p}, i to je velikodušno.",
+        "Recimo {p}.",
+        "Najviše što mogu je {p}."
+      ],
+      "low": "Ma daj, to je daleko premalo.",
+      "left": "Žao mi je, neću gubiti više vremena. Prodat ću to nekome drugome.",
+      "deal": "Dogovoreno! Ostaje {p}.",
+      "why": "Iskreno, u petak se selim u inozemstvo. Samo mi je stalo da se to brzo riješi.",
+      "bundle": "Danas, u gotovini? To mi stvarno pomaže. Daj mi ponudu.",
+      "mid": "Idemo na {p}? U redu. Dogovoreno!",
+      "midNo": "Sredina mi je i dalje premala. {p}.",
+      "final": "Moja zadnja ponuda: {p}. Uzmi ili ostavi.",
+      "callback": "Čekaj! Dobro... {p}, konačna cijena.",
+      "bye": "Nema dogovora. Otišao/la si."
+    },
+    "splitQ": "Podijeli bonus od $100",
+    "splitH": "Dodirni novčiće da ih podijeliš. Ako {n} odbije, nitko ne dobiva ništa.",
+    "youL": "Ti",
+    "offerC": "Ponudi {p} osobi {n}",
+    "pOk": "{n} prihvaća! Ti zadržavaš {k}, a {n} dobiva {g}.",
+    "pNo": "{n} odbija. Nitko ne dobiva ništa.",
+    "pRoles": [
+      "tvoj kolega iz tima iduće godine",
+      "iz druge tvrtke, jednokratni posao"
+    ],
+    "respQ": "Netko s tobom dijeli $100",
+    "respH": "Prihvatiš li, oboje dobivate svoj dio. Odbiješ li, oboje ne dobivate ništa.",
+    "respT": "{n} zadržava {k} i nudi ti {g}.",
+    "acceptS": "Prihvati {g}",
+    "rejectS": "Odbij",
+    "rOk": "Ti dobivaš {g}, a {n} dobiva {k}.",
+    "rNo": "Odbio/la si. Oboje dobivate $0.",
+    "nm": {
+      "Chris": "Chris",
+      "Alex": "Alex",
+      "Sam": "Sam",
+      "Ruby": "Ruby",
+      "Marco": "Marco",
+      "Hana": "Hana",
+      "Jordan": "Jordan"
+    },
+    "tradeQ": "Podijeli novi kat",
+    "tradeH": "Svaki klizač je razdjelnik: jedinice lijevo od njega idu Jordanu, a jedinice desno tvom timu.",
+    "forYou": "vrijednost za tebe",
+    "youT": "Tvoj tim",
+    "themT": "Jordanov tim",
+    "propose": "Predloži ovaj dogovor",
+    "postpone": "Odgoji razgovor",
+    "items": {
+      "budget": "Proračun za namještaj",
+      "room": "Sati dvorane za sastanke",
+      "desks": "Radna mjesta uz prozor",
+      "parking": "Parkirna mjesta"
+    },
+    "tYes": "\"Dogovoreno. To odgovara mom timu.\"",
+    "tNo": [
+      "\"To nije dovoljno za moj tim.\"",
+      "\"Moj tim ovo neće prihvatiti.\"",
+      "\"I dalje ne. Trebamo više.\""
+    ],
+    "tEsc": "\"Zapeli smo. Zamolimo šefa da odluči.\"",
+    "tPost": "Razgovor je odgođen. Šef će odlučiti za oba tima.",
+    "chatQ": "Kako odgovaraš?",
+    "sent": "Poslano",
+    "rankQ": "Posloži svoje prioritete",
+    "rankH": "Povuci kartice gore ili dolje.",
+    "most": "Zaštiti prvo",
+    "least": "Odustati prvo",
+    "yourStyle": "Tvoj glavni stil pregovaranja",
+    "mapH": "Tvoja karta sukoba",
+    "mapT": "Thomas i Kilmann svaki stil smještaju na dvije osi: koliko čvrsto zagovaraš svoje interese i koliko ti je stalo do interesa druge strane.",
+    "axX": "Briga za njihove interese",
+    "axY": "Borba za svoje interese",
+    "flexHi": "Aktivno koristiš {n} od 5 stilova. Vješti pregovarači mijenjaju stilove prema situaciji, a ti to već radiš.",
+    "flexLo": "Uglavnom se oslanjaš na {n} od 5 stilova. Vješti pregovarači mijenjaju stilove prema situaciji.",
+    "mixH": "Tvoj miks stilova",
+    "dealsH": "Tvoji poslovi u brojkama",
+    "bikeL": "Cijena bicikla",
+    "bikeT": "Najniža cijena prodavača bila je {r}. Na stolu je ostalo {d}.",
+    "bikeBest": "Cijena je došla do prodavačeva minimuma. Na stolu nije ostalo ništa.",
+    "bikeNo": "Nema dogovora. Prodavač bi se spustio do {r}.",
+    "bikeNoP": "nema dogovora",
+    "bikeAsk": "Pitanje što prodavaču treba otvorilo bi dodatnih $50.",
+    "bonusL": "Tvoje ponude: Alex / Sam",
+    "bonusF": "U studijama igre ultimatuma ljudi u industrijaliziranim zemljama nude u prosjeku oko 44%, a ponude ispod 20% često se odbijaju.",
+    "respL": "Zarađeno od ponuda tebi",
+    "officeL": "Pronađena vrijednost za oba tima",
+    "officeT": "Najbolji dogovor daje svakom timu ono što mu je najvažnije. Mnogi pregovarači to propuste jer pretpostavljaju da je kolač fiksiran.",
+    "officeNo": "nema dogovora",
+    "worksK": "Najbolje djeluje:",
+    "failsK": "Kad se okrene protiv tebe:",
+    "tipH": "Tvoj sljedeći korak",
+    "growT": "Vježbaj svoju {s} stranu.",
+    "q1": "“",
+    "q2": "”",
+    "again": "Ponovi test",
+    "backAria": "Natrag na testove",
+    "navLabel": "Testovi",
+    "backTests": "Natrag na testove"
+  },
+  "chat": [
+    {
+      "who": "Nina",
+      "role": "Voditelj projekta",
+      "say": "Klijent želi lansiranje tjedan dana ranije. Rekao sam im da će tvoj dio biti gotov. U redu?",
+      "o": [
+        [
+          "com",
+          "Ne. Moj dio treba cijelo vrijeme. Reci klijentu da datum ostaje."
+        ],
+        [
+          "col",
+          "Nazovimo klijenta i vidimo što mu stvarno treba do tada. Možda je prva verzija dovoljna."
+        ],
+        [
+          "cmp",
+          "Mogu tri dana ranije, ne tjedan dana. Nađimo sredinu."
+        ],
+        [
+          "acc",
+          "U redu, nekako ću snaći. Ostajat ću do kasno."
+        ],
+        [
+          "avo",
+          "Daj mi da razmislim. Javit ću ti se kasnije."
+        ]
+      ]
+    },
+    {
+      "who": "Mark",
+      "role": "Tvoj stanodavac",
+      "say": "Podižem ti najamninu za 15% od sljedećeg mjeseca.",
+      "o": [
+        [
+          "com",
+          "To je daleko iznad tržišta. Plaćat ću trenutnu najamninu, inače ću početi tražiti drugo mjesto."
+        ],
+        [
+          "col",
+          "Što stoji iza poskupljenja? Možda bi duži ugovor o najmu bolje odgovarao nama obojici."
+        ],
+        [
+          "cmp",
+          "Što kažeš na 7% sada, a sljedeće godine to pregledamo?"
+        ],
+        [
+          "acc",
+          "Dobro, razumijem. Troškovi rastu svima."
+        ],
+        [
+          "avo",
+          "Ovaj tjedan sam u gužvi. Možemo li pričati o tome neki drugi put?"
+        ]
+      ]
+    },
+    {
+      "who": "Ben",
+      "role": "Kolega",
+      "say": "Sutra ću direktoru prezentirati naš projekt. Mogu to odraditi sam.",
+      "o": [
+        [
+          "com",
+          "Ne. Pola toga je moj rad, pa ću svoj dio prezentirati sam."
+        ],
+        [
+          "col",
+          "Prezentirajmo zajedno: ti otvoriš, ja pokažem rezultate. Tako direktor vidi što smo napravili kao tim."
+        ],
+        [
+          "cmp",
+          "Ti prezentiraš, ali moje ime ide na slajdove uz tvoje."
+        ],
+        [
+          "acc",
+          "Naravno, izvoli. Ionako si bolji u prezentiranju."
+        ],
+        [
+          "avo",
+          "Ne želim se time baviti sada. Vidjet ćemo sutra."
+        ]
+      ]
+    },
+    {
+      "who": "Leah",
+      "role": "Prijatelj",
+      "say": "Možeš mi opet posuditi $500? Vratit ću ti sljedeći mjesec, obećavam.",
+      "o": [
+        [
+          "com",
+          "Ne, dok mi ne vratiš $300 od prošli put."
+        ],
+        [
+          "col",
+          "Reci mi za što ti treba. Možda mogu pomoći na drugi način, a dogovorimo jasan plan vraćanja."
+        ],
+        [
+          "cmp",
+          "Mogu ti posuditi $250, ne $500."
+        ],
+        [
+          "acc",
+          "Naravno. Poslat ću ti danas."
+        ],
+        [
+          "avo",
+          "Sad ne mogu pričati, javit ću ti se."
+        ]
+      ]
+    },
+    {
+      "who": "Oscar",
+      "role": "Susjed",
+      "say": "Tvoj auto OPET blokira moj prilaz. Makni ga odmah.",
+      "o": [
+        [
+          "com",
+          "Parkiran sam legalno. I molim te ne viči na mene."
+        ],
+        [
+          "col",
+          "Oprosti! Pogledajmo gdje parkiramo i dogovorimo mjesta koja nama obojici odgovaraju."
+        ],
+        [
+          "cmp",
+          "Maknut ću ga odmah. Sljedeći put me, molim te, samo nazovi umjesto da vičiš."
+        ],
+        [
+          "acc",
+          "Baš mi je žao! Odmah ga maknem."
+        ],
+        [
+          "avo",
+          "Maknut ću ga kasnije, kad stignem."
+        ]
+      ]
+    },
+    {
+      "who": "Ivy",
+      "role": "Partner",
+      "say": "Rezervirao sam putovanje na more za naš odmor! Znam da si htio planine, ali cijena je bila fantastična.",
+      "o": [
+        [
+          "com",
+          "Prvo si me trebao pitati. Molim te otkaži, dogovorili smo se za planine."
+        ],
+        [
+          "col",
+          "Pogledajmo to zajedno. Možda postoji obala s planinama u blizini, ili podijelimo tjedan."
+        ],
+        [
+          "cmp",
+          "Dobro: ovaj put more, sljedeći put planine."
+        ],
+        [
+          "acc",
+          "Zvuči super, idemo na more!"
+        ],
+        [
+          "avo",
+          "Ne svađajmo se oko toga sada."
+        ]
+      ]
+    }
+  ],
+  "rank": {
+    "com": "Postići željeni rezultat",
+    "col": "Pronaći rješenje koje u potpunosti odgovara nama obojici",
+    "cmp": "Brzo postići pošten dogovor",
+    "acc": "Očuvati dobar odnos",
+    "avo": "Izbjeći stres i napetost"
+  },
+  "types": {
+    "com": [
+      "Natjecatelj",
+      "Igram da pobijedim",
+      "Ostaješ čvrst, guraš za svoje ciljeve i ne smeta ti ponešto napetosti. Rijetko ostavljaš vrijednost na stolu, ali druga strana može otići nezadovoljna.",
+      "Natjecanje"
+    ],
+    "col": [
+      "Suradnik",
+      "Pronađimo ono što nama obojici odgovara",
+      "Istražuješ što obje strane stvarno trebaju i tražiš dogovore u kojima svi dobivaju više. Sukob pretvaraš u zajednički problem koji treba riješiti.",
+      "Suradnja"
+    ],
+    "cmp": [
+      "Majstor dogovora",
+      "Nađimo se na pola puta",
+      "Cijeniš brze i poštene dogovore. Razlike dijeliš na pola, trguješ ustupcima i držiš stvari u pokretu, čak i ako nitko ne dobije sve.",
+      "Kompromis"
+    ],
+    "acc": [
+      "Mirotvorac",
+      "Prvo tvoje potrebe",
+      "Stalo ti je do odnosa i radije popustiš da očuvaš mir. Ljudi vole poslovati s tobom, ali ponekad to skupo platiš.",
+      "Popuštanje"
+    ],
+    "avo": [
+      "Hladna glava",
+      "Ne sada",
+      "Držiš se podalje od borbi koje ne vrijede i čekaš bolji trenutak. Izbjegavaš nepotrebnu dramu, ali važna pitanja mogu ostati neriješena.",
+      "Izbjegavanje"
+    ]
+  },
+  "styles": {
+    "com": [
+      "Asertivno i malo suradljivo: čvrsto zastupaš vlastite interese.",
+      "u hitnim situacijama, kod jednokratnih poslova ili kad moraš obraniti nešto važno.",
+      "u dugotrajnim odnosima, gdje današnja pobjeda može koštati sutrašnjeg povjerenja.",
+      "Prije sljedećeg pregovora postavi jedno pitanje o tome što treba druga strana."
+    ],
+    "col": [
+      "Asertivno i suradljivo: tražiš rješenje koje u potpunosti zadovoljava obje strane.",
+      "kad su obje strane važne i ima vremena za istraživanje opcija.",
+      "kod sitnih pitanja ili pod vremenskim pritiskom, gdje se pretvori u beskonačan razgovor.",
+      "Dubinsko rješavanje problema sačuvaj za pitanja koja su stvarno važna, a sitna riješi brzo."
+    ],
+    "cmp": [
+      "Srednji put: svaka strana nešto ustupi kako bi se došlo do brzog, prihvatljivog dogovora.",
+      "kad je vremena malo ili kad obje strane imaju jednaku moć.",
+      "kad dijeljenje razlike na pola krije bolji dogovor za obje strane.",
+      "Prije nego što predložiš da se nađete na pola puta, provjeri može li razmjena ustupaka obje strani donijeti više."
+    ],
+    "acc": [
+      "Suradljivo, ali ne asertivno: potrebe druge strane stavljaš ispred svojih.",
+      "kad je to pitanje njima važnije ili kad želiš steći naklonost.",
+      "kad postane navika i ljudi počnu očekivati da ćeš popustiti.",
+      "Sljedeći put reci jednu stvar koju trebaš prije nego što pristaneš."
+    ],
+    "avo": [
+      "Ni asertivno ni suradljivo: odgađaš sukob ili ga zaobilaziš.",
+      "kod nevažnih pitanja ili kad su emocije prejake za miran razgovor.",
+      "kod važnih pitanja, koja obično rastu ako ih se ostavi na miru.",
+      "Odaberi jedno pitanje koje dugo odgađaš i odredi termin za razgovor o njemu."
+    ]
+  }
+}
