@@ -1,0 +1,475 @@
+{
+  "minutes": "12",
+  "team": [
+    {
+      "name": "Maya",
+      "skill": "design",
+      "learn": "client",
+      "look": [
+        "#F3D2B8",
+        "#C2652F",
+        "#F0506E"
+      ]
+    },
+    {
+      "name": "Leo",
+      "skill": "data",
+      "learn": null,
+      "look": [
+        "#B98563",
+        "#17142B",
+        "#3E63DD"
+      ]
+    },
+    {
+      "name": "Priya",
+      "skill": "client",
+      "learn": "data",
+      "look": [
+        "#8A5A3A",
+        "#17142B",
+        "#17C3A2"
+      ]
+    },
+    {
+      "name": "Tom",
+      "skill": "docs",
+      "learn": "design",
+      "look": [
+        "#F7C9A0",
+        "#E8C26A",
+        "#F2A13D"
+      ]
+    }
+  ],
+  "ui": {
+    "tag": "Stil de leadership · 12 minute",
+    "title": "Ce fel de <em>lider</em> ești?",
+    "desc": "Planifică-ți săptămâna, delegă sub presiune, gestionează momentele dificile, ține un discurs în fața echipei și stabilește-ți prioritățile. Bazat pe cele șase stiluri de leadership din cercetările lui Daniel Goleman.",
+    "parts": "părți",
+    "minutes": "minute",
+    "typesN": "stiluri",
+    "start": "Începe testul",
+    "go": "Start",
+    "partOf": "Partea {n} din {t}",
+    "next": "Continuă",
+    "done": "Gata",
+    "rules": [
+      "În fiecare sarcină conduci o echipă de patru persoane.",
+      "Comportă-te exact cum ai face-o, nu cum crezi că ar trebui.",
+      "O sarcină este cronometrată. Totul se pune pe pauză dacă ieși din aplicație.",
+      "Nu există un stil cel mai bun: fiecare se potrivește unor situații diferite."
+    ],
+    "disclaimer": "Bazat pe cele șase stiluri de leadership ale lui Daniel Goleman (Harvard Business Review, 2000), provenite din cercetarea Hay/McBer realizată pe peste 3.000 de executivi. Cifrele privind climatul sunt corelații raportate în cercetarea respectivă. Aceasta este o autoevaluare, nu un test standardizat.",
+    "sec": {
+      "week": {
+        "name": "Săptămâna ta",
+        "title": "Planifică-ți cele 40 de ore",
+        "instr": "Conduci o echipă de patru persoane. Împarte săptămâna de lucru între șase tipuri de activități de leadership."
+      },
+      "rush": {
+        "name": "Maraton de delegare",
+        "title": "Sarcinile se acumulează",
+        "instr": "Timp de 40 de secunde, sarcinile ajung în inboxul tău. Trage fiecare sarcină peste persoana care ar trebui să o facă: un membru al echipei, tine însuți sau „Alegerea echipei”. Urmărește volumul de muncă al tuturor."
+      },
+      "sit": {
+        "name": "Momente dificile",
+        "title": "Ce faci?",
+        "instr": "Șase situații reale din viața echipei. Alege ce ai face cu adevărat."
+      },
+      "speech": {
+        "name": "Deschiderea",
+        "title": "Vorbește echipei tale",
+        "instr": "După un trimestru dificil, deschizi ședința de luni. Construiește-ți discursul în trei părți."
+      },
+      "rank": {
+        "name": "Prioritățile tale",
+        "title": "Ce contează cel mai mult?",
+        "instr": "Trage șase priorități de leadership în ordinea ta, de la cea mai importantă la cea mai puțin importantă."
+      }
+    },
+    "weekQ": "Cum îți petreci cele 40 de ore?",
+    "weekH": "Mișcă cursoarele până când totalul ajunge exact la 40 de ore.",
+    "weekTot": "Săptămâna ta",
+    "hrs": "h",
+    "hrsLeft": "Încă {n} h de planificat",
+    "tooMany": "{n} h în plus",
+    "rushQ": "Delegă înainte să expire sarcinile",
+    "rushH": "Trage o sarcină peste o persoană (sau apasă pe sarcină, apoi pe persoană).",
+    "inbox": "Inbox",
+    "learns": "învață",
+    "me": "Eu",
+    "fastAll": "rapid în orice",
+    "pool": "Alegerea echipei",
+    "poolD": "un voluntar",
+    "doneW": "Rezolvate",
+    "missedW": "Ratate",
+    "startB": "Start",
+    "types": {
+      "design": "Design",
+      "data": "Date",
+      "client": "Clienți",
+      "docs": "Documente"
+    },
+    "tasks": {
+      "design": [
+        "Ajustare logo",
+        "Banner",
+        "Pictograma aplicației",
+        "Aspectul slide-urilor"
+      ],
+      "data": [
+        "Raport de vânzări",
+        "Statistici sondaj",
+        "Dashboard",
+        "Prognoză"
+      ],
+      "client": [
+        "E-mail furios",
+        "Apel cu clientul",
+        "Demo",
+        "Ofertă"
+      ],
+      "docs": [
+        "Contract",
+        "Note de ședință",
+        "Factură",
+        "Politică"
+      ]
+    },
+    "rushRes": "Timpul! {d} din {t} sarcini rezolvate.",
+    "sitQ": "Ce faci?",
+    "speechQ": "Construiește-ți discursul de deschidere",
+    "speechH": "Alege o frază pentru fiecare parte.",
+    "speechDone": "Discurs gata! Echipa ta te ascultă.",
+    "rankQ": "Ordonează-ți prioritățile",
+    "rankH": "Trage cardurile în sus sau în jos.",
+    "most": "Cel mai important",
+    "least": "Cel mai puțin important",
+    "yourStyle": "Stilul tău principal de leadership",
+    "flexHi": "Folosești activ {n} stiluri. Goleman a descoperit că liderii care stăpânesc patru sau mai multe, în special Vizionar, Afiliativ, Democratic și Coaching, au cel mai bun climat în echipă și cele mai bune rezultate.",
+    "flexLo": "Te bazezi în principal pe {n} stiluri. Goleman a descoperit că cei mai eficienți lideri alternează între patru sau mai multe, în funcție de situație.",
+    "mixH": "Mixul tău de stiluri",
+    "climH": "Prognoza climatului din echipă",
+    "climT": "În cercetările lui Goleman, fiecare stil a afectat climatul din echipă în mod diferit. Iată ce prezice mixul tău.",
+    "climLo": "Tensionat",
+    "climHi": "Înfloritor",
+    "climGood": "Mixul tău indică un climat motivant: {p}/100.",
+    "climMid": "Mixul tău indică un climat mixt: {p}/100.",
+    "climBad": "Mixul tău riscă un climat tensionat: {p}/100.",
+    "climSrc": "Corelația fiecărui stil cu climatul general al echipei (Goleman, 2000).",
+    "rushRH": "Sprintul tău de delegare",
+    "rDone": "Sarcini finalizate",
+    "rSelf": "Finalizate de tine",
+    "rStretch": "Sarcini provocatoare date cursanților",
+    "rPool": "Lăsate pentru echipă să le aleagă",
+    "rMax": "Volum maxim de muncă pe o singură persoană",
+    "worksK": "Funcționează cel mai bine:",
+    "failsK": "Are efect invers:",
+    "tipH": "Următorul tău pas",
+    "growT": "Dezvoltă-ți latura {s}.",
+    "q1": "“",
+    "q2": "”",
+    "again": "Refă testul",
+    "backAria": "Înapoi la teste",
+    "navLabel": "Teste",
+    "backTests": "Înapoi la teste"
+  },
+  "week": {
+    "vis": "Explici obiectivul și de ce contează",
+    "coa": "Oferi coaching individual și feedback",
+    "aff": "Întărești spiritul de echipă, faci check-in-uri și sărbătorești",
+    "dem": "Organizezi ședințe ca să auzi ideile echipei",
+    "pac": "Faci personal munca cea mai grea",
+    "com": "Dai instrucțiuni și verifici rezultatele"
+  },
+  "sits": [
+    {
+      "who": "Rachel",
+      "role": "Manager de cont",
+      "say": "\"Clientul e furios. Am ratat termenul limită și amenință că pleacă. Echipa intră în panică.\"",
+      "o": [
+        [
+          "com",
+          "Preia controlul: dă fiecărei persoane câte o soluție de implementat și verifică la fiecare oră."
+        ],
+        [
+          "vis",
+          "Amintește-le tuturor de ce contează acest client și cum arată \"revenirea pe drumul cel bun\", apoi lasă-i să lucreze."
+        ],
+        [
+          "aff",
+          "Liniștește mai întâi echipa: nimeni nu e de vină și o să trecem cu toții peste asta."
+        ],
+        [
+          "pac",
+          "Preia tu diseară lucrul cu clientul, ca să fie făcut cum trebuie."
+        ]
+      ]
+    },
+    {
+      "who": "Leo",
+      "role": "Analist senior",
+      "say": "\"Îmi pare rău, ultimele două rapoarte ale mele au avut greșeli. Am avut mult pe cap în ultima vreme.\"",
+      "o": [
+        [
+          "coa",
+          "Întreabă ce stă în calea lui și puneți-vă de acord asupra unei schimbări pe care să o încercați împreună."
+        ],
+        [
+          "aff",
+          "Spune-i să nu-și facă griji, toată lumea are săptămâni mai slabe, și reduce-i volumul de muncă."
+        ],
+        [
+          "com",
+          "Spune-i clar că nu mai sunt admise greșeli și verifică toată munca lui timp de o lună."
+        ],
+        [
+          "dem",
+          "Întreabă echipa cum să-și împartă mai echitabil volumul de muncă."
+        ]
+      ]
+    },
+    {
+      "who": "Maya",
+      "role": "Designer",
+      "say": "\"Compania și-a schimbat din nou strategia. Sincer, nimeni nu știe ce trebuie să facem acum.\"",
+      "o": [
+        [
+          "vis",
+          "Desenează noua viziune: unde ne îndreptăm, de ce și cum se încadrează munca noastră."
+        ],
+        [
+          "dem",
+          "Organizează un atelier în care echipa să decidă cum să se adapteze."
+        ],
+        [
+          "com",
+          "Distribuie noile priorități și așteaptă-te ca toată lumea să le respecte de azi."
+        ],
+        [
+          "coa",
+          "Întâlnește-te cu fiecare persoană ca să vezi cum îi afectează schimbarea obiectivele și dezvoltarea."
+        ]
+      ]
+    },
+    {
+      "who": "Priya",
+      "role": "Coordonator clienți",
+      "say": "\"Tom îmi tot modifică documentele fără să întrebe. Nu mai pot lucra cu el.\"",
+      "o": [
+        [
+          "aff",
+          "Adu-i la aceeași masă, ascultă-i pe amândoi și ajută-i să-și repare relația."
+        ],
+        [
+          "dem",
+          "Lasă toată echipa să cadă de acord asupra unor reguli noi pentru documentele partajate."
+        ],
+        [
+          "coa",
+          "Coachează-i pe fiecare să semnaleze problemele direct și cu calm."
+        ],
+        [
+          "pac",
+          "Preia tu documentele partajate, ca să nu mai existe nimic de ceartă."
+        ]
+      ]
+    },
+    {
+      "who": "Tom",
+      "role": "Specialist junior",
+      "say": "\"M-am blocat la acest raport. Ai putea să-l faci tu, te rog? Ești mult mai rapid decât mine.\"",
+      "o": [
+        [
+          "coa",
+          "Întreabă-l ce a încercat până acum și ghidează-l să găsească singur pasul următor."
+        ],
+        [
+          "pac",
+          "Fă-o singur, repede: termenul limită contează mai mult."
+        ],
+        [
+          "vis",
+          "Explică-i la ce folosește raportul și cum arată unul excelent, apoi lasă-l să încerce."
+        ],
+        [
+          "aff",
+          "Liniștește-l că e normal să se blocheze și rămâi lângă el cât timp lucrează."
+        ]
+      ]
+    },
+    {
+      "who": "Daniel",
+      "role": "Managerul tău",
+      "say": "\"Bugetele sunt strânse. Echipa ta trebuie să renunțe la unul dintre cele trei proiecte până vineri.\"",
+      "o": [
+        [
+          "dem",
+          "Împărtășește cifrele cu echipa și hotărâți împreună la care să renunțați."
+        ],
+        [
+          "vis",
+          "Alege în funcție de obiectivul pe termen lung și explică-le tuturor alegerea și motivul."
+        ],
+        [
+          "pac",
+          "Renunță la cel mai slab proiect și împinge echipa să termine celelalte două mai repede."
+        ],
+        [
+          "com",
+          "Decide singur azi și anunță decizia. Nu e nevoie de discuții."
+        ]
+      ]
+    }
+  ],
+  "speech": [
+    {
+      "slot": "1 · Deschidere",
+      "o": [
+        [
+          "vis",
+          "Construim ceva ce clienții noștri vor iubi, iar acest trimestru ne apropie de el."
+        ],
+        [
+          "aff",
+          "În primul rând, vă mulțumesc. Trimestrul trecut a fost greu și am văzut cât de mult v-ați sprijinit unii pe alții."
+        ],
+        [
+          "com",
+          "Trimestrul trecut nu a fost suficient de bun. De azi, asta se schimbă."
+        ],
+        [
+          "pac",
+          "Mi-am impus un nivel foarte ridicat în acest trimestru și mă aștept la același ritm și din partea voastră."
+        ]
+      ]
+    },
+    {
+      "slot": "2 · Planul",
+      "o": [
+        [
+          "dem",
+          "Vreau ideile voastre. Să construim planul împreună, azi după-amiază."
+        ],
+        [
+          "coa",
+          "Fiecare dintre voi primește câte un obiectiv ambițios, iar eu vă întâlnesc săptămânal ca să vă ajut să creșteți."
+        ],
+        [
+          "com",
+          "Iată țintele și cine răspunde de fiecare. Fără excepții."
+        ],
+        [
+          "vis",
+          "Obiectivul nostru: să fim echipa în care clienții au cea mai mare încredere. Cum ajungem acolo e treaba voastră."
+        ]
+      ]
+    },
+    {
+      "slot": "3 · Încheiere",
+      "o": [
+        [
+          "aff",
+          "Orice s-ar întâmpla, rămânem împreună. Ușa mea e mereu deschisă."
+        ],
+        [
+          "dem",
+          "Spune-mi sincer ce crezi despre acest plan. Te ascult."
+        ],
+        [
+          "coa",
+          "Cred că fiecare dintre voi poate face mai mult decât credeți. Să demonstrăm asta."
+        ],
+        [
+          "pac",
+          "Hai să acționăm repede. Voi conduce prin exemplu."
+        ]
+      ]
+    }
+  ],
+  "rank": {
+    "vis": "Toți știu unde ne îndreptăm și de ce",
+    "coa": "Oamenii cresc și învață abilități noi",
+    "aff": "Echipa se simte bine când lucrează împreună",
+    "dem": "Toți au un cuvânt de spus în decizii",
+    "pac": "Livram calitate maximă, repede",
+    "com": "Instrucțiuni clare, fără confuzii"
+  },
+  "types": {
+    "vis": [
+      "Vizionarul",
+      "Vino cu mine",
+      "Oferi oamenilor o imagine clară despre unde te îndrepți și de ce contează, apoi ai încredere că își vor găsi singuri drumul până acolo. Oamenii simt că munca lor are sens.",
+      "Vizionar"
+    ],
+    "coa": [
+      "Antrenorul",
+      "Încearcă asta",
+      "Investești în dezvoltarea oamenilor. Întrebi, ghidezi și dai feedback, astfel încât fiecare să progreseze în timp.",
+      "Coaching"
+    ],
+    "aff": [
+      "Armonizatorul",
+      "Oamenii pe primul loc",
+      "Construiești încredere, căldură și loialitate. Echipa ta știe că ești alături de ea, mai ales când lucrurile nu merg bine.",
+      "Afiliativ"
+    ],
+    "dem": [
+      "Colaboratorul",
+      "Ce părere ai?",
+      "Implici oamenii în decizii și le prețuiești ideile. Planul aparține echipei, pentru că ea a contribuit la crearea lui.",
+      "Democratic"
+    ],
+    "pac": [
+      "Pionierul",
+      "Fă ce fac eu, acum",
+      "Îți impui standarde foarte ridicate și conduci prin exemplu. Lucrurile se rezolvă repede, adesea pentru că tu faci personal cele mai grele părți.",
+      "Pionier"
+    ],
+    "com": [
+      "Comandantul",
+      "Fă ce-ți spun",
+      "Preiei comanda, dai ordine clare și te aștepți să fie respectate. Într-o criză, aduci rapid ordinea.",
+      "Comandativ"
+    ]
+  },
+  "styles": {
+    "vis": [
+      "Creează angajament legând munca de zi cu zi de un scop mai mare.",
+      "când e nevoie de schimbare sau direcția e neclară.",
+      "cu experți care știu mai mult decât tine, unde poate suna a vorbe goale.",
+      "Începe următoarea ședință cu un minut despre încotro se îndreaptă echipa și de ce."
+    ],
+    "coa": [
+      "Dezvoltă oamenii pe termen lung, prin întrebări și feedback.",
+      "când oamenii vor să crească și sunt deschiși la feedback.",
+      "când cineva se împotrivește schimbării sau când timpul e scurt.",
+      "O dată pe săptămână, întreabă un membru al echipei „Ce ai încerca tu?” înainte să le dai tu răspunsul."
+    ],
+    "aff": [
+      "Creează armonie, încredere și siguranță emoțională.",
+      "când încrederea e compromisă sau echipa e sub stres.",
+      "folosit singur, poate lăsa performanțele slabe necorectate.",
+      "Începe ședințele unu-la-unu întrebând cum se simte persoana, nu doar cum merge munca."
+    ],
+    "dem": [
+      "Creează acord și idei proaspete dând fiecăruia un cuvânt de spus.",
+      "când ai nevoie de sprijin sau echipa știe mai mult decât tine.",
+      "într-o criză sau când se transformă în ședințe interminabile.",
+      "Înainte de următoarea decizie, cere echipei două idei și folosește una dintre ele."
+    ],
+    "pac": [
+      "Obține rezultate rapide și de calitate, ridicând ștacheta.",
+      "cu o echipă pricepută și motivată, care are nevoie de puțină îndrumare.",
+      "folosit mult timp, epuizează oamenii și le ucide inițiativa.",
+      "Delegă o sarcină pe care în mod normal ai face-o tu și, în schimb, antrenează."
+    ],
+    "com": [
+      "Aduce ordine și viteză, preluând controlul total.",
+      "într-o criză reală sau cu cineva care încalcă încontinuu regulile stabilite.",
+      "folosit des, ucide motivația, asumarea responsabilității și creativitatea.",
+      "Păstrează ordinele directe pentru urgențe; în mod normal, explică de ce."
+    ]
+  }
+}

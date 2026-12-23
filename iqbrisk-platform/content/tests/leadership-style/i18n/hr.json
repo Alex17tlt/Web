@@ -1,0 +1,475 @@
+{
+  "minutes": "12",
+  "team": [
+    {
+      "name": "Maya",
+      "skill": "design",
+      "learn": "client",
+      "look": [
+        "#F3D2B8",
+        "#C2652F",
+        "#F0506E"
+      ]
+    },
+    {
+      "name": "Leo",
+      "skill": "data",
+      "learn": null,
+      "look": [
+        "#B98563",
+        "#17142B",
+        "#3E63DD"
+      ]
+    },
+    {
+      "name": "Priya",
+      "skill": "client",
+      "learn": "data",
+      "look": [
+        "#8A5A3A",
+        "#17142B",
+        "#17C3A2"
+      ]
+    },
+    {
+      "name": "Tom",
+      "skill": "docs",
+      "learn": "design",
+      "look": [
+        "#F7C9A0",
+        "#E8C26A",
+        "#F2A13D"
+      ]
+    }
+  ],
+  "ui": {
+    "tag": "Stil vodstva · 12 minuta",
+    "title": "Kakav si <em>vođa</em>?",
+    "desc": "Planiraj svoj tjedan, delegiraj pod pritiskom, nosi se s teškim trenucima, održi govor timu i postavi prioritete. Temeljeno na šest stilova vodstva iz istraživanja Daniela Golemana.",
+    "parts": "dijelova",
+    "minutes": "minuta",
+    "typesN": "stilova",
+    "start": "Započni test",
+    "go": "Počni",
+    "partOf": "Dio {n} od {t}",
+    "next": "Dalje",
+    "done": "Gotovo",
+    "rules": [
+      "U svakom zadatku vodiš tim od četiri osobe.",
+      "Postupaj onako kako bi stvarno postupao, a ne kako misliš da bi trebao.",
+      "Jedan zadatak je vremenski ograničen. Sve se pauzira ako izađeš iz aplikacije.",
+      "Ne postoji najbolji stil: svaki odgovara drugačijim situacijama."
+    ],
+    "disclaimer": "Temeljeno na šest stilova vodstva Daniela Golemana (Harvard Business Review, 2000), koji potječu iz istraživanja Hay/McBer o više od 3.000 rukovoditelja. Podaci o klimi su korelacije iz tog istraživanja. Ovo je samoprocjena, a ne standardizirani test.",
+    "sec": {
+      "week": {
+        "name": "Tvoj tjedan",
+        "title": "Planiraj svojih 40 sati",
+        "instr": "Vodiš tim od četiri osobe. Podijeli svoj radni tjedan na šest vrsta poslova vođenja."
+      },
+      "rush": {
+        "name": "Delegiranje pod pritiskom",
+        "title": "Zadaci se gomilaju",
+        "instr": "Tijekom 40 sekundi zadaci stižu u tvoj inbox. Povuci svaki zadatak na osobu koja bi ga trebala obaviti: člana tima, sebe ili \"Tim bira\". Prati opterećenje svih."
+      },
+      "sit": {
+        "name": "Teški trenuci",
+        "title": "Što bi učinio?",
+        "instr": "Šest stvarnih situacija iz života tima. Odaberi što bi stvarno učinio."
+      },
+      "speech": {
+        "name": "Uvodni sastanak",
+        "title": "Obrati se svom timu",
+        "instr": "Nakon teškog kvartala otvaraš ponedjeljkovni sastanak. Sastavi svoj govor u tri dijela."
+      },
+      "rank": {
+        "name": "Tvoji prioriteti",
+        "title": "Što je najvažnije?",
+        "instr": "Povuci šest prioriteta vođenja u svoj redoslijed, od najvažnijeg do najmanje važnog."
+      }
+    },
+    "weekQ": "Kako provodiš svojih 40 sati?",
+    "weekH": "Pomiči klizače dok ukupan zbroj ne bude točno 40 sati.",
+    "weekTot": "Tvoj tjedan",
+    "hrs": "h",
+    "hrsLeft": "Još {n} h za planirati",
+    "tooMany": "{n} h previše",
+    "rushQ": "Delegiraj prije nego što zadaci isteknu",
+    "rushH": "Povuci zadatak na osobu (ili dodirni zadatak, pa osobu).",
+    "inbox": "Inbox",
+    "learns": "uči",
+    "me": "Ja",
+    "fastAll": "brzo sve",
+    "pool": "Tim bira",
+    "poolD": "dragovoljac",
+    "doneW": "Gotovo",
+    "missedW": "Propušteno",
+    "startB": "Počni",
+    "types": {
+      "design": "Design",
+      "data": "Data",
+      "client": "Clients",
+      "docs": "Docs"
+    },
+    "tasks": {
+      "design": [
+        "Prilagoda loga",
+        "Banner",
+        "Ikona aplikacije",
+        "Izgled slajdova"
+      ],
+      "data": [
+        "Izvještaj o prodaji",
+        "Statistika ankete",
+        "Nadzorna ploča",
+        "Prognoza"
+      ],
+      "client": [
+        "Ljutiti e-mail",
+        "Razgovor s klijentom",
+        "Demo",
+        "Ponuda"
+      ],
+      "docs": [
+        "Ugovor",
+        "Bilješke sa sastanka",
+        "Faktura",
+        "Pravilnik"
+      ]
+    },
+    "rushRes": "Vrijeme je! {d} od {t} zadataka je obavljeno.",
+    "sitQ": "Što radiš?",
+    "speechQ": "Osmisli svoj uvodni govor",
+    "speechH": "Odaberi po jednu frazu za svaki dio.",
+    "speechDone": "Govor je gotov! Tvoj tim te sluša.",
+    "rankQ": "Posloži svoje prioritete",
+    "rankH": "Povuci kartice gore ili dolje.",
+    "most": "Najvažnije",
+    "least": "Najmanje važno",
+    "yourStyle": "Tvoj glavni stil vodstva",
+    "flexHi": "Aktivno koristiš {n} stilova. Goleman je otkrio da vođe koje savladaju četiri ili više stilova, posebno Vizionarski, Afiliativni, Demokratski i Coaching, imaju najbolju klimu u timu i najbolje rezultate.",
+    "flexLo": "Uglavnom se oslanjaš na {n} stilova. Goleman je otkrio da se najučinkovitije vođe, ovisno o situaciji, služe četiri ili više različitih stilova.",
+    "mixH": "Tvoja kombinacija stilova",
+    "climH": "Prognoza klime u timu",
+    "climT": "U Golemanovom istraživanju svaki je stil drugačije utjecao na klimu u timu. Evo što tvoja kombinacija predviđa.",
+    "climLo": "Napeto",
+    "climHi": "Podsticajno",
+    "climGood": "Tvoja kombinacija upućuje na motivirajuću klimu: {p}/100.",
+    "climMid": "Tvoja kombinacija upućuje na mješovitu klimu: {p}/100.",
+    "climBad": "Tvoja kombinacija riskira napetu klimu: {p}/100.",
+    "climSrc": "Korelacija svakog stila s ukupnom klimom u timu (Goleman, 2000).",
+    "rushRH": "Tvoja utrka delegiranja",
+    "rDone": "Završeni zadaci",
+    "rSelf": "Obavljeno od tebe",
+    "rStretch": "Izazovni zadaci dodijeljeni polaznicima",
+    "rPool": "Prepušteno timu da odabere",
+    "rMax": "Najveće opterećenje na jednoj osobi",
+    "worksK": "Najbolje djeluje:",
+    "failsK": "Kad propadne:",
+    "tipH": "Tvoj sljedeći korak",
+    "growT": "Razvij svoju {s} stranu.",
+    "q1": "“",
+    "q2": "”",
+    "again": "Ponovi test",
+    "backAria": "Natrag na testove",
+    "navLabel": "Testovi",
+    "backTests": "Natrag na testove"
+  },
+  "week": {
+    "vis": "Objašnjavanje cilja i njegove važnosti",
+    "coa": "Individualni coaching i povratne informacije",
+    "aff": "Timski duh, redovite provjere i proslave",
+    "dem": "Sastanci na kojima se čuju ideje tima",
+    "pac": "Osobno obavljanje najtežeg posla",
+    "com": "Davanje uputa i provjera rezultata"
+  },
+  "sits": [
+    {
+      "who": "Rachel",
+      "role": "Account manager",
+      "say": "\"Klijent je bijesan. Propustili smo rok i prijete da će otići. Tim paničari.\"",
+      "o": [
+        [
+          "com",
+          "Preuzmi kontrolu: dodijeli svakome po jedan zadatak za ispravak i provjeravaj svaki sat."
+        ],
+        [
+          "vis",
+          "Podsjeti sve zašto je taj klijent važan i kako izgleda \"povratak na pravi put\", pa ih pusti da rade."
+        ],
+        [
+          "aff",
+          "Prvo smiri tim: nitko nije kriv, a ovo ćemo zajedno prebroditi."
+        ],
+        [
+          "pac",
+          "Večeras osobno preuzmi posao s klijentom da sve bude odrađeno kako treba."
+        ]
+      ]
+    },
+    {
+      "who": "Leo",
+      "role": "Stariji analitičar",
+      "say": "\"Oprosti, u moja su zadnja dva izvještaja bile greške. Posljednje vrijeme imam jako puno posla.\"",
+      "o": [
+        [
+          "coa",
+          "Upitaj što mu stoji na putu i dogovorite jednu promjenu koju ćete isprobati zajedno."
+        ],
+        [
+          "aff",
+          "Reci mu da se ne brine, svatko ima slabije tjedne, i olakšaj mu opterećenje."
+        ],
+        [
+          "com",
+          "Daj mu jasno do znanja da grešaka više ne smije biti i mjesec dana provjeravaj sav njegov rad."
+        ],
+        [
+          "dem",
+          "Upitaj tim kako raspodijeliti posao pravednije."
+        ]
+      ]
+    },
+    {
+      "who": "Maya",
+      "role": "Dizajner",
+      "say": "\"Tvrtka je opet promijenila strategiju. Iskreno, nitko ne zna što sad trebamo raditi.\"",
+      "o": [
+        [
+          "vis",
+          "Nacrtaj novu sliku: kamo idemo, zašto i kako se naš rad uklapa u to."
+        ],
+        [
+          "dem",
+          "Održi radionicu na kojoj tim odlučuje kako će se prilagoditi."
+        ],
+        [
+          "com",
+          "Podijeli nove prioritete i očekuj da ih svi slijede od danas."
+        ],
+        [
+          "coa",
+          "Razgovaraj sa svakom osobom da vidiš kako promjena utječe na njihove ciljeve i razvoj."
+        ]
+      ]
+    },
+    {
+      "who": "Priya",
+      "role": "Voditelj klijenata",
+      "say": "\"Tom stalno mijenja moje dokumente, a da me ne pita. Više ne mogu s njim raditi.\"",
+      "o": [
+        [
+          "aff",
+          "Dovedi ih zajedno, poslušaj oboje i pomogni im popraviti odnos."
+        ],
+        [
+          "dem",
+          "Neka cijeli tim dogovori nova pravila za zajedničke dokumente."
+        ],
+        [
+          "coa",
+          "Svakoga od njih nauči kako izravno i mirno iznositi probleme."
+        ],
+        [
+          "pac",
+          "Osobno preuzmi zajedničke dokumente da nema o čemu se svađati."
+        ]
+      ]
+    },
+    {
+      "who": "Tom",
+      "role": "Mlađi specijalist",
+      "say": "\"Zapeo sam s ovim izvještajem. Možeš li ga ti samo napraviti? Puno si brži od mene.\"",
+      "o": [
+        [
+          "coa",
+          "Pitaj ga što je dosad pokušao i usmjeri ga da sam pronađe sljedeći korak."
+        ],
+        [
+          "pac",
+          "Odradi to brzo osobno: rok je važniji."
+        ],
+        [
+          "vis",
+          "Objasni mu čemu izvještaj služi i kako izgleda odličan, pa ga pusti da pokuša."
+        ],
+        [
+          "aff",
+          "Umiri ga da je zaglaviti normalno i ostani uz njega dok radi."
+        ]
+      ]
+    },
+    {
+      "who": "Daniel",
+      "role": "Tvoj šef",
+      "say": "\"Proračuni su tijesni. Tvoj tim mora do petka odustati od jednog od tri projekta.\"",
+      "o": [
+        [
+          "dem",
+          "Podijeli brojke s timom i zajedno odlučite koji projekt otpada."
+        ],
+        [
+          "vis",
+          "Odluči se na temelju dugoročnog cilja i svima objasni izbor i razlog."
+        ],
+        [
+          "pac",
+          "Odustani od najslabijeg projekta i potakni tim da brže završi ostala dva."
+        ],
+        [
+          "com",
+          "Odluči danas sam i objavi odluku. Rasprava nije potrebna."
+        ]
+      ]
+    }
+  ],
+  "speech": [
+    {
+      "slot": "1 · Uvod",
+      "o": [
+        [
+          "vis",
+          "Gradimo nešto što će naši kupci obožavati, a ovaj kvartal nas vodi korak bliže tome."
+        ],
+        [
+          "aff",
+          "Prvo, hvala vam. Prošli kvartal bio je težak, a vidjelo se koliko ste se međusobno podržavali."
+        ],
+        [
+          "com",
+          "Prošli kvartal nije bio dovoljno dobar. To se mijenja danas."
+        ],
+        [
+          "pac",
+          "Ovaj kvartal postavljam sebi vrlo visoku ljestvicu, a od vas očekujem isti tempo."
+        ]
+      ]
+    },
+    {
+      "slot": "2 · Plan",
+      "o": [
+        [
+          "dem",
+          "Želim vaše ideje. Ovog poslijepodneva zajedno osmislimo plan."
+        ],
+        [
+          "coa",
+          "Svatko od vas dobiva jedan ambiciozan cilj, a svaki tjedan ću se s vama sastajati da vam pomognem rasti."
+        ],
+        [
+          "com",
+          "Evo ciljeva i tko je zadužen za svaki. Bez iznimaka."
+        ],
+        [
+          "vis",
+          "Naš cilj: biti tim kojem klijenti najviše vjeruju. Kako ćemo doći do toga, na vama je."
+        ]
+      ]
+    },
+    {
+      "slot": "3 · Zaključak",
+      "o": [
+        [
+          "aff",
+          "Što god se dogodilo, držimo se zajedno. Moja su vrata uvijek otvorena."
+        ],
+        [
+          "dem",
+          "Recite mi iskreno što mislite o ovom planu. Slušam."
+        ],
+        [
+          "coa",
+          "Vjerujem da svatko od vas može više nego što misli. Dokazimo to."
+        ],
+        [
+          "pac",
+          "Krenimo brzo. Vodit ću primjerom."
+        ]
+      ]
+    }
+  ],
+  "rank": {
+    "vis": "Svi znaju kamo idemo i zašto",
+    "coa": "Ljudi rastu i uče nove vještine",
+    "aff": "Tim se dobro osjeća u zajedničkom radu",
+    "dem": "Svi imaju riječ u odlukama",
+    "pac": "Isporučujemo vrhunsku kvalitetu, brzo",
+    "com": "Jasne upute, bez zabune"
+  },
+  "types": {
+    "vis": [
+      "Vizionar",
+      "Pođi sa mnom",
+      "Ljudima daješ jasnu sliku kamo ideš i zašto je to važno, a zatim im prepustiš da sami pronađu put do tamo. Ljudi osjećaju da njihov rad ima smisla.",
+      "Vizionar"
+    ],
+    "coa": [
+      "Trener",
+      "Probaj ovo",
+      "Ulažeš u razvoj ljudi. Pitaš, usmjeravaš i daješ povratne informacije, tako da svatko s vremenom postaje sve bolji.",
+      "Trening"
+    ],
+    "aff": [
+      "Harmonizator",
+      "Ljudi prije svega",
+      "Gradiš povjerenje, toplinu i odanost. Tvoj tim zna da si uz njih, posebno kad krene po zlu.",
+      "Pripadnost"
+    ],
+    "dem": [
+      "Suradnik",
+      "Što misliš?",
+      "Uključuješ ljude u odluke i cijeniš njihove ideje. Tim posjeduje plan jer su ga i sami stvorili.",
+      "Demokratski"
+    ],
+    "pac": [
+      "Vizionar",
+      "Radi kao ja, sada",
+      "Postavljaš vrlo visoke standarde i vodiš primjerom. Stvari se obavljaju brzo, često jer ti sam radiš najteže dijelove.",
+      "Vodeći primjerom"
+    ],
+    "com": [
+      "Zapovjednik",
+      "Radi što ti kažem",
+      "Preuzimaš kontrolu, daješ jasne naredbe i očekuješ da budu slijeđene. U krizi brzo unosiš red.",
+      "Zapovijedanje"
+    ]
+  },
+  "styles": {
+    "vis": [
+      "Gradi posvećenost povezivanjem svakodnevnog rada s većim ciljem.",
+      "kada je potrebna promjena ili kada je smjer nejasan.",
+      "sa stručnjacima koji znaju više od tebe, gdje to može zvučati kao prazan govor.",
+      "Započni sljedeći sastanak s jednom minutom o tome kamo tim ide i zašto."
+    ],
+    "coa": [
+      "Razvija ljude dugoročno kroz pitanja i povratne informacije.",
+      "kada ljudi žele rasti i otvoreni su za povratne informacije.",
+      "kada netko odolijeva promjeni ili kada nema vremena.",
+      "Jednom tjedno pitaj člana tima \"Što bi ti pokušao?\" prije nego što daš svoj odgovor."
+    ],
+    "aff": [
+      "Stvara sklad, povjerenje i emocionalnu sigurnost.",
+      "kada je povjerenje narušeno ili je tim pod stresom.",
+      "sam za sebe, može dopustiti da loša izvedba ostane neispravljena.",
+      "Započni razgovore jedan-na-jedan pitajući kako se osoba osjeća, a ne samo kako ide posao."
+    ],
+    "dem": [
+      "Gradi dogovor i svježe ideje dajući glas svima.",
+      "kada trebaš potporu ili tim zna više od tebe.",
+      "u krizi ili kada se pretvori u beskrajne sastanke.",
+      "Prije sljedeće odluke, pitaj tim za dvije ideje i koristi jednu od njih."
+    ],
+    "pac": [
+      "Potiče brze, visokokvalitetne rezultate postavljanjem visoke letvice.",
+      "sa vještim, motiviranim timom kojem treba malo smjernica.",
+      "ako se koristi dugo, iscrpljuje ljude i ubija njihovu inicijativu.",
+      "Preusmjeri jedan zadatak koji bi inače radio sam i umjesto toga bavi se mentoriranjem."
+    ],
+    "com": [
+      "Unosi red i brzinu preuzimanjem potpune kontrole.",
+      "u stvarnoj krizi ili s nekim tko stalno krši dogovorena pravila.",
+      "ako se koristi često, ubija motivaciju, osjećaj vlasništva i kreativnost.",
+      "Sačuvaj izravne naredbe za hitne slučajeve; u normalnim vremenima objasni zašto."
+    ]
+  }
+}

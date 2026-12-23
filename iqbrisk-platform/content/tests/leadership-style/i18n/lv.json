@@ -1,0 +1,475 @@
+{
+  "minutes": "12",
+  "team": [
+    {
+      "name": "Maya",
+      "skill": "design",
+      "learn": "client",
+      "look": [
+        "#F3D2B8",
+        "#C2652F",
+        "#F0506E"
+      ]
+    },
+    {
+      "name": "Leo",
+      "skill": "data",
+      "learn": null,
+      "look": [
+        "#B98563",
+        "#17142B",
+        "#3E63DD"
+      ]
+    },
+    {
+      "name": "Priya",
+      "skill": "client",
+      "learn": "data",
+      "look": [
+        "#8A5A3A",
+        "#17142B",
+        "#17C3A2"
+      ]
+    },
+    {
+      "name": "Tom",
+      "skill": "docs",
+      "learn": "design",
+      "look": [
+        "#F7C9A0",
+        "#E8C26A",
+        "#F2A13D"
+      ]
+    }
+  ],
+  "ui": {
+    "tag": "Vadības stils · 12 minūtes",
+    "title": "Kāds <em>vadītājs</em> tu esi?",
+    "desc": "Ieplāno savu nedēļu, deleģē spiediena apstākļos, tiki galā ar grūtiem mirkļiem, uzrunā komandu un nosaki savas prioritātes. Balstīts sešos vadības stilos no Deniela Golemana pētījuma.",
+    "parts": "daļas",
+    "minutes": "minūtes",
+    "typesN": "stili",
+    "start": "Sākt testu",
+    "go": "Sākt",
+    "partOf": "{n}. daļa no {t}",
+    "next": "Tālāk",
+    "done": "Gatavs",
+    "rules": [
+      "Katrā uzdevumā tu vadi komandu no četriem cilvēkiem.",
+      "Rīkojies tā, kā tu tiešām rīkotos, nevis tā, kā uzskati, ka vajadzētu.",
+      "Viens uzdevums ir ar laika ierobežojumu. Viss apstājas, ja pamet lietotni.",
+      "Nav viena labākā stila: katrs piestāv dažādām situācijām."
+    ],
+    "disclaimer": "Balstīts Deniela Golemana sešos vadības stilos (Harvard Business Review, 2000), kas iegūti no Hay/McBer pētījuma par vairāk nekā 3 000 vadītājiem. Klimata rādītāji ir korelācijas, kas minētas šajā pētījumā. Šī ir pašvērtējuma anketa, nevis standartizēts tests.",
+    "sec": {
+      "week": {
+        "name": "Tava nedēļa",
+        "title": "Ieplāno savas 40 stundas",
+        "instr": "Tu vadi komandu no četriem cilvēkiem. Sadali savu darba nedēļu starp sešiem vadības darba veidiem."
+      },
+      "rush": {
+        "name": "Deleģēšanas steiga",
+        "title": "Uzdevumi krājas",
+        "instr": "40 sekunžu laikā tavā iesūtnē nonāk uzdevumi. Velc katru uzdevumu uz to, kam tas jādara: komandas biedram, sev vai uz \"Komanda izvēlas\". Seko līdzi visiem darba apjomiem."
+      },
+      "sit": {
+        "name": "Grūtie mirkļi",
+        "title": "Ko tu dari?",
+        "instr": "Sešas reālas situācijas no komandas dzīves. Izvēlies, ko tu tiešām darītu."
+      },
+      "speech": {
+        "name": "Uzsākšana",
+        "title": "Uzrunā savu komandu",
+        "instr": "Pēc grūta ceturkšņa tu atver pirmdienas sanāksmi. Veido savu runu trīs daļās."
+      },
+      "rank": {
+        "name": "Tavas prioritātes",
+        "title": "Kas ir svarīgākais?",
+        "instr": "Velc sešas vadības prioritātes savā secībā, no svarīgākās līdz mazāk svarīgai."
+      }
+    },
+    "weekQ": "Kā tu pavadi savas 40 stundas?",
+    "weekH": "Pārvieto slīdņus, līdz kopā ir tieši 40 stundas.",
+    "weekTot": "Tava nedēļa",
+    "hrs": "h",
+    "hrsLeft": "Vēl jāieplāno {n} h",
+    "tooMany": "{n} h par daudz",
+    "rushQ": "Deleģē, pirms uzdevumi beidzas.",
+    "rushH": "Velc uzdevumu uz cilvēku (vai uzspied uz uzdevuma, tad uz cilvēka).",
+    "inbox": "Iesūtne",
+    "learns": "mācās",
+    "me": "Es",
+    "fastAll": "ātrs visās lietās",
+    "pool": "Komanda izvēlas",
+    "poolD": "brīvprātīgais",
+    "doneW": "Gatavs",
+    "missedW": "Izlaists",
+    "startB": "Sākt",
+    "types": {
+      "design": "Dizains",
+      "data": "Dati",
+      "client": "Klienti",
+      "docs": "Dokumenti"
+    },
+    "tasks": {
+      "design": [
+        "Logotipa korekcija",
+        "Baneris",
+        "Lietotnes ikona",
+        "Slaida izskats"
+      ],
+      "data": [
+        "Pārdošanas pārskats",
+        "Aptaujas statistika",
+        "Vadības panelis",
+        "Prognoze"
+      ],
+      "client": [
+        "Dusmīgs e-pasts",
+        "Zvans klientam",
+        "Demo",
+        "Piedāvājums"
+      ],
+      "docs": [
+        "Līgums",
+        "Sapulces piezīmes",
+        "Rēķins",
+        "Politika"
+      ]
+    },
+    "rushRes": "Laiks! {d} no {t} uzdevumiem pabeigti.",
+    "sitQ": "Ko tu dari?",
+    "speechQ": "Izveido savu atklāšanas uzrunu",
+    "speechH": "Izvēlies vienu frāzi katrai daļai.",
+    "speechDone": "Uzruna gatava! Tava komanda klausās.",
+    "rankQ": "Sarindo savas prioritātes",
+    "rankH": "Velc kartītes uz augšu vai uz leju.",
+    "most": "Vissvarīgākais",
+    "least": "Vismazāk svarīgais",
+    "yourStyle": "Tavs galvenais vadības stils",
+    "flexHi": "Tu aktīvi izmanto {n} stilus. Golemans atklāja, ka līderi, kas pārvalda četrus vai vairākus stilus — īpaši Vīzijas, Sadraudzības, Demokrātiskā un Trenera stilus — nodrošina vislabāko komandas klimatu un rezultātus.",
+    "flexLo": "Tu galvenokārt paļaujies uz {n} stiliem. Golemans atklāja, ka efektīvākie līderi pārslēdzas starp četriem vai vairākiem stiliem atkarībā no situācijas.",
+    "mixH": "Tava stilu kombinācija",
+    "climH": "Komandas klimata prognoze",
+    "climT": "Golemana pētījumā katrs stils ietekmēja komandas klimatu citādi. Lūk, ko prognozē tava kombinācija.",
+    "climLo": "Saspringts",
+    "climHi": "Plaukstošs",
+    "climGood": "Tava kombinācija norāda uz motivējošu klimatu: {p}/100.",
+    "climMid": "Tava kombinācija norāda uz jauktu klimatu: {p}/100.",
+    "climBad": "Tava kombinācija riskē ar saspringtu klimatu: {p}/100.",
+    "climSrc": "Katra stila korelācija ar kopējo komandas klimatu (Goleman, 2000).",
+    "rushRH": "Tava delegēšanas ātrspēle",
+    "rDone": "Pabeigtie uzdevumi",
+    "rSelf": "Tavi pabeigtie",
+    "rStretch": "Izaicinoši uzdevumi, kas uzticēti mācāmajiem",
+    "rPool": "Atstāti komandai pašiem paņemt",
+    "rMax": "Lielākā slodze vienam cilvēkam",
+    "worksK": "Vislabāk darbojas:",
+    "failsK": "Aiziet greizi:",
+    "tipH": "Tavs nākamais solis",
+    "growT": "Attīsti savu {s} pusi.",
+    "q1": "“",
+    "q2": "”",
+    "again": "Veic testu vēlreiz",
+    "backAria": "Atpakaļ pie testiem",
+    "navLabel": "Testi",
+    "backTests": "Atpakaļ pie testiem"
+  },
+  "week": {
+    "vis": "Skaidrot mērķi un tā nozīmi",
+    "coa": "Individuāls koučings un atgriezeniskā saite",
+    "aff": "Komandas gars, pārrunas un svinēšana",
+    "dem": "Sanāksmes, lai uzklausītu komandas idejas",
+    "pac": "Pašam veikt vissarežģītāko darbu",
+    "com": "Dot norādījumus un pārbaudīt rezultātus"
+  },
+  "sits": [
+    {
+      "who": "Rachel",
+      "role": "Klientu attiecību vadītājs",
+      "say": "\"Klients ir ļoti dusmīgs. Mēs nokavējām termiņu, un viņi draud aiziet. Komandā valda panika.\"",
+      "o": [
+        [
+          "com",
+          "Pārņem vadību: uzdod katram, ko labot, un pārbaudi katru stundu."
+        ],
+        [
+          "vis",
+          "Atgādini visiem, kāpēc šis klients ir svarīgs un kā izskatās \"lietas atkal kārtībā\", un tad ļauj viņiem strādāt."
+        ],
+        [
+          "aff",
+          "Vispirms nomierini komandu: neviens nav vainīgs, un mēs to pārdzīvosim kopā."
+        ],
+        [
+          "pac",
+          "Pārņem klienta darbu pats šovakar, lai viss tiktu izdarīts pareizi."
+        ]
+      ]
+    },
+    {
+      "who": "Leo",
+      "role": "Vecākais analītiķis",
+      "say": "\"Atvainojos, manās pēdējās divās atskaitēs bija kļūdas. Pēdējā laikā man ir bijis ļoti daudz darba.\"",
+      "o": [
+        [
+          "coa",
+          "Vaicā, kas viņam traucē, un vienojies par vienu izmaiņu, ko mēģināt kopā."
+        ],
+        [
+          "aff",
+          "Saki viņam, ka nav jāuztraucas — ikvienam gadās vājākas nedēļas — un atvieglo viņa darba slodzi."
+        ],
+        [
+          "com",
+          "Skaidri paziņo, ka vairs nedrīkst būt kļūdu, un mēnesi pārbaudi visu viņa darbu."
+        ],
+        [
+          "dem",
+          "Vaicā komandai, kā taisnīgāk sadalīt darba slodzi."
+        ]
+      ]
+    },
+    {
+      "who": "Maya",
+      "role": "Dizainers",
+      "say": "\"Uzņēmums atkal mainīja stratēģiju. Godīgi sakot, neviens nezina, ko mums tagad vajadzētu darīt.\"",
+      "o": [
+        [
+          "vis",
+          "Uzskicē jauno vīziju: kur mēs ejam, kāpēc, un kā mūsu darbs tajā iekļaujas."
+        ],
+        [
+          "dem",
+          "Rīko darbnīcu, kurā komanda izlemj, kā pielāgoties."
+        ],
+        [
+          "com",
+          "Izdali jaunās prioritātes un gaidi, ka visi no šodienas tās ievēros."
+        ],
+        [
+          "coa",
+          "Ticies ar katru atsevišķi, lai redzētu, kā izmaiņas ietekmē viņa mērķus un izaugsmi."
+        ]
+      ]
+    },
+    {
+      "who": "Priya",
+      "role": "Klientu vadītājs",
+      "say": "\"Tom nepārtraukti maina manus dokumentus, nejautājot. Es vairs nevaru ar viņu strādāt.\"",
+      "o": [
+        [
+          "aff",
+          "Sasauc viņus kopā, uzklausi abus un palīdzi salabot savstarpējās attiecības."
+        ],
+        [
+          "dem",
+          "Ļauj visai komandai vienoties par jauniem kopīgo dokumentu noteikumiem."
+        ],
+        [
+          "coa",
+          "Koučo katru no viņiem, kā tieši un mierīgi paust problēmas."
+        ],
+        [
+          "pac",
+          "Pārņem kopīgos dokumentus pats, lai nebūtu par ko strīdēties."
+        ]
+      ]
+    },
+    {
+      "who": "Tom",
+      "role": "Jaunākais speciālists",
+      "say": "\"Man šī atskaite neiet no rokas. Vai vari to vienkārši izdarīt? Tu to dari daudz ātrāk nekā es.\"",
+      "o": [
+        [
+          "coa",
+          "Jautā, ko viņš jau ir mēģinājis, un palīdzi viņam pašam atrast nākamo soli."
+        ],
+        [
+          "pac",
+          "Izdari to ātri pats: termiņš ir svarīgāks."
+        ],
+        [
+          "vis",
+          "Paskaidro, kam atskaite paredzēta un kā izskatās izcila atskaite, un tad ļauj viņam mēģināt."
+        ],
+        [
+          "aff",
+          "Nomierini viņu, ka iestrēgt ir normāli, un paliec viņam līdzās, kamēr viņš strādā."
+        ]
+      ]
+    },
+    {
+      "who": "Daniel",
+      "role": "Tavs vadītājs",
+      "say": "\"Budžeti ir piespringti. Tavai komandai līdz piektdienai jāatmet viens no trim projektiem.\"",
+      "o": [
+        [
+          "dem",
+          "Uzrādi komandai skaitļus un kopā izlemiet, kuru projektu atmest."
+        ],
+        [
+          "vis",
+          "Izvēlies, vadoties pēc ilgtermiņa mērķa, un paskaidro visiem izvēli un tā iemeslu."
+        ],
+        [
+          "pac",
+          "Atmet vājāko projektu un aicini komandu pārējos divus pabeigt ātrāk."
+        ],
+        [
+          "com",
+          "Šodien izlemi viens pats un paziņo to. Diskusijas nav vajadzīgas."
+        ]
+      ]
+    }
+  ],
+  "speech": [
+    {
+      "slot": "1 · Ievads",
+      "o": [
+        [
+          "vis",
+          "Mēs veidojam kaut ko, ko mūsu klienti mīlēs, un šis ceturksnis mūs ved tuvāk tam."
+        ],
+        [
+          "aff",
+          "Vispirms — paldies. Iepriekšējais ceturksnis bija grūts, un es redzēju, cik daudz jūs atbalstījāt viens otru."
+        ],
+        [
+          "com",
+          "Iepriekšējais ceturksnis nebija pietiekami labs. Tas mainās šodien."
+        ],
+        [
+          "pac",
+          "Šajā ceturksnī esmu sev uzlicis ļoti augstu latu, un no jums sagaidu tādu pašu tempu."
+        ]
+      ]
+    },
+    {
+      "slot": "2 · Plāns",
+      "o": [
+        [
+          "dem",
+          "Es gribu dzirdēt jūsu idejas. Šodien pēcpusdienā veidosim plānu kopā."
+        ],
+        [
+          "coa",
+          "Katrs no jums saņems vienu izaicinošu mērķi, un es tikšos ar jums katru nedēļu, lai palīdzētu jums augt."
+        ],
+        [
+          "com",
+          "Šeit ir mērķi un tas, kurš par katru atbild. Bez izņēmumiem."
+        ],
+        [
+          "vis",
+          "Mūsu mērķis: kļūt par komandu, kurai klienti visvairāk uzticas. Kā mēs tur nonāksim, ir jūsu ziņā."
+        ]
+      ]
+    },
+    {
+      "slot": "3 · Noslēgums",
+      "o": [
+        [
+          "aff",
+          "Lai kas arī notiktu, mēs paliekam kopā. Manas durvis vienmēr ir atvērtas."
+        ],
+        [
+          "dem",
+          "Pasakiet man godīgi, ko jūs domājat par šo plānu. Es klausos."
+        ],
+        [
+          "coa",
+          "Es ticu, ka katrs no jums spēj vairāk, nekā jūs domājat. Pierādīsim to."
+        ],
+        [
+          "pac",
+          "Rīkosimies ātri. Es vadīšu ar savu piemēru."
+        ]
+      ]
+    }
+  ],
+  "rank": {
+    "vis": "Visi zina, kur mēs ejam un kāpēc",
+    "coa": "Cilvēki aug un apgūst jaunas prasmes",
+    "aff": "Komandai ir labi strādāt kopā",
+    "dem": "Visi var paust viedokli lēmumos",
+    "pac": "Mēs strādājam ātri un augstākā kvalitātē",
+    "com": "Skaidras instrukcijas, bez apjukuma"
+  },
+  "types": {
+    "vis": [
+      "Vīzionārs",
+      "Nāc līdzi",
+      "Tu parādi cilvēkiem skaidru priekšstatu, kurp tu dodies un kāpēc tas ir svarīgi, un uzticies viņiem, ka paši atradīs ceļu. Cilvēki jūt, ka viņu darbam ir nozīme.",
+      "Vīzionārs"
+    ],
+    "coa": [
+      "Koučs",
+      "Pamēģini šo",
+      "Tu ieguldi cilvēku izaugsmē. Tu jautā, vadi un dod atgriezenisko saiti, lai katrs cilvēks laika gaitā kļūst labāks.",
+      "Koučings"
+    ],
+    "aff": [
+      "Harmonizētājs",
+      "Cilvēki pirmajā vietā",
+      "Tu veido uzticēšanos, siltumu un lojalitāti. Tava komanda zina, ka tu vienmēr viņus aizstāvēsi, it īpaši, ja lietas nogriežas sliktā pusē.",
+      "Attiecības"
+    ],
+    "dem": [
+      "Sadarbības veidotājs",
+      "Ko tu domā?",
+      "Tu iesaisti cilvēkus lēmumos un novērtē viņu idejas. Komanda uzskata plānu par savu, jo palīdzēja to izveidot.",
+      "Demokrātisks"
+    ],
+    "pac": [
+      "Tempa noteicējs",
+      "Dari kā es, tūlīt",
+      "Tu izvirzi ļoti augstus standartus un vedi ar savu piemēru. Darbi rit ātri, bieži tāpēc, ka grūtākās daļas dari pats.",
+      "Tempa vadība"
+    ],
+    "com": [
+      "Pavēlnieks",
+      "Dari, ko es saku",
+      "Tu pārņem vadību, dod skaidras pavēles un gaidi, ka tās tiks izpildītas. Krīzes situācijā tu ātri ievieš kārtību.",
+      "Komandējošs"
+    ]
+  },
+  "styles": {
+    "vis": [
+      "Veido atdevi, sasaistot ikdienas darbu ar lielāku mērķi.",
+      "kad nepieciešamas pārmaiņas vai virziens ir neskaidrs.",
+      "ar ekspertiem, kas zina vairāk nekā tu, — tur tas var izskatīties kā tukši vārdi.",
+      "Sāc nākamo sanāksmi ar vienu minūti par to, kur komanda dodas un kāpēc."
+    ],
+    "coa": [
+      "Attīsta cilvēkus ilgtermiņā ar jautājumiem un atgriezenisko saiti.",
+      "kad cilvēki vēlas augt un ir atvērti atgriezeniskajai saitei.",
+      "kad kāds pretojas pārmaiņām vai kad laika nav.",
+      "Reizi nedēļā pajautā kādam komandas biedram \"Ko tu mēģinātu?\", pirms dod savu atbildi."
+    ],
+    "aff": [
+      "Rada saskaņu, uzticēšanos un emocionālu drošību.",
+      "kad uzticēšanās ir zaudēta vai komanda atrodas stresā.",
+      "izmots atsevišķi, tas var ļaut sliktam sniegumam palikt bez labojumiem.",
+      "Individuālajās sarunās sāc ar jautājumu, kā cilvēkam iet, nevis tikai par to, kā iet darbs."
+    ],
+    "dem": [
+      "Veido vienošanos un svaigas idejas, dodot ikvienam iespēju izteikties.",
+      "kad tev vajag komandas atbalstu vai kad komanda zina vairāk nekā tu.",
+      "krīzes laikā vai kad tas pārvēršas bezgalīgās sanāksmēs.",
+      "Pirms nākamā lēmuma palūdz komandai divas idejas un izmanto vienu no tām."
+    ],
+    "pac": [
+      "Sasniedz ātrus un augstas kvalitātes rezultātus, uzstādot augstu latiņu.",
+      "ar prasmīgu un motivētu komandu, kurai pietiek ar minimālu vadību.",
+      "ja to lieto ilgi, tas izdedzina cilvēkus un apslāpē viņu iniciatīvu.",
+      "Uztici kādam citam vienu uzdevumu, ko parasti dari pats, un tā vietā esi treneris."
+    ],
+    "com": [
+      "Ienes kārtību un ātrumu, pilnībā pārņemot vadību.",
+      "īstā krīzes situācijā vai ar kādu, kas pastāvīgi pārkāp vienotos noteikumus.",
+      "ja to lieto bieži, tas apslāpē motivāciju, atbildības sajūtu un radošumu.",
+      "Tiešas pavēles atstāj ārkārtas gadījumiem; ikdienā skaidro, kāpēc."
+    ]
+  }
+}

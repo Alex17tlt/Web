@@ -1,0 +1,475 @@
+{
+  "minutes": "12",
+  "team": [
+    {
+      "name": "Maya",
+      "skill": "design",
+      "learn": "client",
+      "look": [
+        "#F3D2B8",
+        "#C2652F",
+        "#F0506E"
+      ]
+    },
+    {
+      "name": "Leo",
+      "skill": "data",
+      "learn": null,
+      "look": [
+        "#B98563",
+        "#17142B",
+        "#3E63DD"
+      ]
+    },
+    {
+      "name": "Priya",
+      "skill": "client",
+      "learn": "data",
+      "look": [
+        "#8A5A3A",
+        "#17142B",
+        "#17C3A2"
+      ]
+    },
+    {
+      "name": "Tom",
+      "skill": "docs",
+      "learn": "design",
+      "look": [
+        "#F7C9A0",
+        "#E8C26A",
+        "#F2A13D"
+      ]
+    }
+  ],
+  "ui": {
+    "tag": "Štýl vedenia · 12 minút",
+    "title": "Aký <em>vodca</em> si?",
+    "desc": "Naplánuj si týždeň, deleguj pod tlakom, zvládni ťažké chvíle, prednies prejav tímu a nastav si priority. Založené na šiestich štýloch vedenia z výskumu Daniela Golemana.",
+    "parts": "časti",
+    "minutes": "minúty",
+    "typesN": "štýly",
+    "start": "Spustiť test",
+    "go": "Štart",
+    "partOf": "Časť {n} z {t}",
+    "next": "Ďalej",
+    "done": "Hotovo",
+    "rules": [
+      "V každej úlohe vedieš štvorčlenný tím.",
+      "Konaj tak, ako by si naozaj konal, nie tak, ako si myslíš, že by si mal.",
+      "Jedna úloha je na čas. Ak opustíš aplikáciu, všetko sa pozastaví.",
+      "Neexistuje najlepší štýl: každý sa hodí na iné situácie."
+    ],
+    "disclaimer": "Založené na šiestich štýloch vedenia Daniela Golemana (Harvard Business Review, 2000), ktoré vychádzajú z výskumu Hay/McBer na viac než 3 000 manažéroch. Údaje o klíme sú korelácie uvedené v tomto výskume. Ide o sebahodnotenie, nie o štandardizovaný test.",
+    "sec": {
+      "week": {
+        "name": "Tvoj týždeň",
+        "title": "Naplánuj si 40 hodín",
+        "instr": "Vedieš tím štyroch ľudí. Rozdeľ si pracovný týždeň medzi šesť druhov vedúcej práce."
+      },
+      "rush": {
+        "name": "Delegačný zhon",
+        "title": "Úlohy sa hromadia",
+        "instr": "Po dobu 40 sekúnd ti do schránky padajú úlohy. Pretiahni každú úlohu na toho, kto by ju mal urobiť: na člena tímu, na seba alebo na „Tím vyberie“. Sleduj vyťaženie všetkých."
+      },
+      "sit": {
+        "name": "Ťažké chvíle",
+        "title": "Čo urobíš?",
+        "instr": "Šesť reálnych situácií zo života tímu. Vyber si, čo by si naozaj urobil."
+      },
+      "speech": {
+        "name": "Úvodné stretnutie",
+        "title": "Oslov svoj tím",
+        "instr": "Po náročnom štvrťroku otváraš pondelkové stretnutie. Zostav svoj prejav z troch častí."
+      },
+      "rank": {
+        "name": "Tvoje priority",
+        "title": "Čo je najdôležitejšie?",
+        "instr": "Pretiahni šesť priorít vedenia do vlastného poradia, od najdôležitejšej po najmenej dôležitú."
+      }
+    },
+    "weekQ": "Ako rozdelíš svojich 40 hodín?",
+    "weekH": "Posúvaj posuvníky, kým súčet nebude presne 40 hodín.",
+    "weekTot": "Tvoj týždeň",
+    "hrs": "h",
+    "hrsLeft": "Na naplánovanie zostáva {n} h",
+    "tooMany": "{n} h naviac",
+    "rushQ": "Deleguj skôr, než úlohy vypršia",
+    "rushH": "Pretiahni úlohu na osobu (alebo ťukni na úlohu a potom na osobu).",
+    "inbox": "Schránka",
+    "learns": "učí sa",
+    "me": "Ja",
+    "fastAll": "rýchly vo všetkom",
+    "pool": "Tím vyberie",
+    "poolD": "dobrovoľník",
+    "doneW": "Hotovo",
+    "missedW": "Zmeškané",
+    "startB": "Štart",
+    "types": {
+      "design": "Dizajn",
+      "data": "Dáta",
+      "client": "Klienti",
+      "docs": "Dokumenty"
+    },
+    "tasks": {
+      "design": [
+        "Úprava loga",
+        "Banner",
+        "Ikona aplikácie",
+        "Vzhľad snímky"
+      ],
+      "data": [
+        "Predajná správa",
+        "Štatistiky prieskumu",
+        "Dashboard",
+        "Prognóza"
+      ],
+      "client": [
+        "Nahnevaný e-mail",
+        "Hovor s klientom",
+        "Demo",
+        "Ponuka"
+      ],
+      "docs": [
+        "Zmluva",
+        "Poznámky z porady",
+        "Faktúra",
+        "Smernica"
+      ]
+    },
+    "rushRes": "Čas! {d} z {t} úloh hotových.",
+    "sitQ": "Čo urobíš?",
+    "speechQ": "Zostav svoj úvodný prejav",
+    "speechH": "Pre každú časť vyber jednu frázu.",
+    "speechDone": "Prejav je hotový! Tím ti dáva pozor.",
+    "rankQ": "Usporiadaj si priority",
+    "rankH": "Presúvaj karty hore alebo dole.",
+    "most": "Najdôležitejšie",
+    "least": "Najmenej dôležité",
+    "yourStyle": "Tvoj hlavný štýl vedenia",
+    "flexHi": "Aktívne využívaš {n} štýlov. Goleman zistil, že lídri, ktorí ovládajú štyri a viac štýlov, najmä Vizionársky, Afiliatívny, Demokratický a Koučovací, majú najlepšiu tímovú klímu aj výsledky.",
+    "flexLo": "Opieraš sa najmä o {n} štýlov. Goleman zistil, že najúčinnejší lídri podľa situácie striedajú štyri a viac štýlov.",
+    "mixH": "Tvoj mix štýlov",
+    "climH": "Prognóza tímovej klímy",
+    "climT": "Vo výskume Golemana mal každý štýl na tímovú klímu iný vplyv. Toto predpovedá tvoj mix.",
+    "climLo": "Napätá",
+    "climHi": "Prosperujúca",
+    "climGood": "Tvoj mix naznačuje motivujúcu klímu: {p}/100.",
+    "climMid": "Tvoj mix naznačuje zmiešanú klímu: {p}/100.",
+    "climBad": "Tvoj mix naznačuje riziko napätej klímy: {p}/100.",
+    "climSrc": "Korelácia každého štýlu s celkovou tímovou klímou (Goleman, 2000).",
+    "rushRH": "Tvoje delegovanie na čas",
+    "rDone": "Splnené úlohy",
+    "rSelf": "Splnené tebou",
+    "rStretch": "Náročné úlohy zverené na rozvoj",
+    "rPool": "Nechané tímu na prevzatie",
+    "rMax": "Najvyššie zaťaženie jedného človeka",
+    "worksK": "Funguje najlepšie:",
+    "failsK": "Zlyháva:",
+    "tipH": "Tvoj ďalší krok",
+    "growT": "Rozviň svoju {s} stránku.",
+    "q1": "“",
+    "q2": "”",
+    "again": "Opakovať test",
+    "backAria": "Späť na testy",
+    "navLabel": "Testy",
+    "backTests": "Späť na testy"
+  },
+  "week": {
+    "vis": "Vysvetlenie cieľa a jeho významu",
+    "coa": "Individuálny coaching a spätná väzba",
+    "aff": "Tímový duch, pravidelné check-iny a oslavy",
+    "dem": "Stretnutia na vypočutie tímových nápadov",
+    "pac": "Najťažšia práca vo vlastných rukách",
+    "com": "Pokyny a kontrola výsledkov"
+  },
+  "sits": [
+    {
+      "who": "Rachel",
+      "role": "Manažér klientov",
+      "say": "„Klient je rozzúrený. Zmeškali sme termín a hrozí, že odíde. Tím je v panike.",
+      "o": [
+        [
+          "com",
+          "Prevezmi kontrolu: každému zadaj, čo má opraviť, a každú hodinu kontroluj priebeh."
+        ],
+        [
+          "vis",
+          "Pripomeň všetkým, prečo je tento klient dôležitý a ako vyzerá „späť na správnej ceste"
+        ],
+        [
+          "aff",
+          "Najprv upokoj tím: nikto nie je vinný a zvládneme to spolu."
+        ],
+        [
+          "pac",
+          "Dnes večer prevezmi klientsku prácu osobne, nech je urobená poriadne."
+        ]
+      ]
+    },
+    {
+      "who": "Leo",
+      "role": "Senior analytik",
+      "say": "„Prepáč, moje posledné dva reporty mali chyby. Posledný čas toho mám na pleciach priveľa.",
+      "o": [
+        [
+          "coa",
+          "Opýtaj sa ho, čo mu stojí v ceste, a dohodnite sa na jednej zmene, ktorú skúsite spolu."
+        ],
+        [
+          "aff",
+          "Povedz mu, nech sa netrápi, každý má občas slabší týždeň, a uľahči mu pracovné zaťaženie."
+        ],
+        [
+          "com",
+          "Daj mu jasne najavo, že ďalšiu chybu nemožno pripustiť, a mesiac kontroluj všetku jeho prácu."
+        ],
+        [
+          "dem",
+          "Opýtaj sa tímu, ako spravodlivejšie rozdeliť pracovné zaťaženie."
+        ]
+      ]
+    },
+    {
+      "who": "Maya",
+      "role": "Dizajnér",
+      "say": "„Spoločnosť zasa zmenila stratégiu. Úprimne, nikto nevie, čo máme teraz robiť.",
+      "o": [
+        [
+          "vis",
+          "Načrtni nový obraz: kam smerujeme, prečo a ako do neho zapadá naša práca."
+        ],
+        [
+          "dem",
+          "Zorganizuj workshop, kde tím rozhodne, ako sa prispôsobí."
+        ],
+        [
+          "com",
+          "Rozdaj nové priority a očakávaj, že ich všetci budú od dneška dodržiavať."
+        ],
+        [
+          "coa",
+          "Stretni sa s každým a zisti, ako zmena ovplyvní jeho ciele a rozvoj."
+        ]
+      ]
+    },
+    {
+      "who": "Priya",
+      "role": "Vedúci klientov",
+      "say": "„Tom stále upravuje moje dokumenty bez opýtania. Už s ním neviem spolupracovať.",
+      "o": [
+        [
+          "aff",
+          "Schaď ich spolu, vypočuj oboch a pomôž im napraviť vzťah."
+        ],
+        [
+          "dem",
+          "Nechaj celý tím dohodnúť nové pravidlá pre zdieľané dokumenty."
+        ],
+        [
+          "coa",
+          "Nauč každého z nich, ako priamo a pokojne nastoliť problémy."
+        ],
+        [
+          "pac",
+          "Prevezmi si zdieľané dokumenty osobne, aby nebolo o čom sa hádať."
+        ]
+      ]
+    },
+    {
+      "who": "Tom",
+      "role": "Junior špecialista",
+      "say": "„Tento report neviem dotiahnuť do konca. Nemôžeš ho proste urobiť ty? Prácu zvládaš oveľa rýchlejšie ako ja.",
+      "o": [
+        [
+          "coa",
+          "Opýtaj sa ho, čo už skúsil, a veď ho k tomu, aby ďalší krok našiel sám."
+        ],
+        [
+          "pac",
+          "Urob to rýchlo sám: termín je dôležitejší."
+        ],
+        [
+          "vis",
+          "Vysvetli mu, na čo report slúži a ako vyzerá výborný report, a potom ho nechaj skúsiť."
+        ],
+        [
+          "aff",
+          "Upokoj ho, že keď sa zasekne, je to normálne, a zostaň pri ňom, kým pracuje."
+        ]
+      ]
+    },
+    {
+      "who": "Daniel",
+      "role": "Tvoj manažér",
+      "say": "\"Rozpočty sú napäté. Tvoj tím musí do piatka zrušiť jeden zo svojich troch projektov.\"",
+      "o": [
+        [
+          "dem",
+          "Zdieľaj čísla s tímom a spolu sa rozhodnite, ktorý projekt zrušíte."
+        ],
+        [
+          "vis",
+          "Rozhodni sa podľa dlhodobého cieľa a všetkým vysvetli voľbu aj dôvod."
+        ],
+        [
+          "pac",
+          "Zruš najslabší projekt a pohni tímom, aby ostatné dva dokončil rýchlejšie."
+        ],
+        [
+          "com",
+          "Rozhodni sa dnes sám a oznám to. Bez diskusie."
+        ]
+      ]
+    }
+  ],
+  "speech": [
+    {
+      "slot": "1 · Úvod",
+      "o": [
+        [
+          "vis",
+          "Vytvárame niečo, čo si naši zákazníci zamilujú, a tento štvrťrok nás posúva bližšie k nemu."
+        ],
+        [
+          "aff",
+          "Najprv ďakujem. Minulý štvrťrok bol náročný a bolo vidieť, ako ste si navzájom pomáhali."
+        ],
+        [
+          "com",
+          "Minulý štvrťrok nebol dostatočne dobrý. Dnes sa to mení."
+        ],
+        [
+          "pac",
+          "Na tento štvrťrok si dávam veľmi vysokú latku a od vás očakávam rovnaké tempo."
+        ]
+      ]
+    },
+    {
+      "slot": "2 · Plán",
+      "o": [
+        [
+          "dem",
+          "Chcem vaše nápady. Plán si dnes popoludní vypracujeme spolu."
+        ],
+        [
+          "coa",
+          "Každý z vás dostane jeden náročný cieľ a budem sa s vami stretávať každý týždeň, aby ste mohli ďalej rásť."
+        ],
+        [
+          "com",
+          "Tu sú ciele a to, kto má každý z nich na starosti. Bez výnimiek."
+        ],
+        [
+          "vis",
+          "Našim cieľom je byť tímom, ktorému klienti najviac dôverujú. Ako to dosiahneme, je na vás."
+        ]
+      ]
+    },
+    {
+      "slot": "3 · Záver",
+      "o": [
+        [
+          "aff",
+          "Čokoľvek sa stane, držíme pri sebe. Moje dvere sú vždy otvorené."
+        ],
+        [
+          "dem",
+          "Povedzte mi úprimne, čo si o tomto pláne myslíte. Počúvam."
+        ],
+        [
+          "coa",
+          "Verím, že každý z vás zvládne viac, než si myslí. Poďme to dokázať."
+        ],
+        [
+          "pac",
+          "Poďme rýchlo dopredu. Budem viesť vlastným príkladom."
+        ]
+      ]
+    }
+  ],
+  "rank": {
+    "vis": "Všetci vedia, kam smerujeme a prečo",
+    "coa": "Ľudia rastú a učia sa nové zručnosti",
+    "aff": "Tímu sa spolu dobre pracuje",
+    "dem": "Každý má slovo pri rozhodovaní",
+    "pac": "Dodávame špičkovú kvalitu a rýchlo",
+    "com": "Jasné pokyny, žiadny zmätok"
+  },
+  "types": {
+    "vis": [
+      "Vizionár",
+      "Poď so mnou",
+      "Dávaš ľuďom jasnú predstavu o tom, kam smeruješ a prečo je to dôležité, a potom im dôveruješ, že si cestu nájdu sami. Ľudia cítia, že ich práca má zmysel.",
+      "Vizionár"
+    ],
+    "coa": [
+      "Kouč",
+      "Skús to takto",
+      "Investuješ do rozvoja ľudí. Pýtaš sa, usmerňuješ a dávaš spätnú väzbu, takže sa každý z nich časom zlepšuje.",
+      "Koučing"
+    ],
+    "aff": [
+      "Harmonizátor",
+      "Ľudia sú na prvom mieste",
+      "Buduješ dôveru, teplo a lojalitu. Tvoj tím vie, že ho vždy podporíš, najmä keď sa niečo pokazí.",
+      "Súdržnosť"
+    ],
+    "dem": [
+      "Spolupracovník",
+      "Čo si myslíte?",
+      "Zapájaš ľudí do rozhodovania a vážiš si ich nápady. Plán je tím vlastný, pretože sa na jeho tvorbe podieľal.",
+      "Demokratický"
+    ],
+    "pac": [
+      "Udávateľ tempa",
+      "Rob ako ja, hneď",
+      "Kladieš si veľmi vysoké nároky a vedieš príkladom. Všetko sa zvláda rýchlo, často preto, že najťažšie časti robíš sám.",
+      "Udávanie tempa"
+    ],
+    "com": [
+      "Veliteľ",
+      "Rob, čo ti prikážem",
+      "Prevezmeš vedenie, dávaš jasné pokyny a očakávaš, že sa budú dodržiavať. V kríze rýchlo nastolíš poriadok.",
+      "Veliteľský"
+    ]
+  },
+  "styles": {
+    "vis": [
+      "Buduje odhodlanie tým, že spája každodennú prácu s väčším cieľom.",
+      "keď je potrebná zmena alebo smer nie je jasný.",
+      "s odborníkmi, ktorí vedia viac ako ty, kde to môže znieť ako prázdne reči.",
+      "Začni ďalšie stretnutie jednou minútou o tom, kam tím smeruje a prečo."
+    ],
+    "coa": [
+      "Rozvíja ľudí dlhodobo prostredníctvom otázok a spätnej väzby.",
+      "keď sa ľudia chcú rozvíjať a sú otvorení spätnej väzbe.",
+      "keď niekto kladie zmenám odpor, alebo keď nie je čas.",
+      "Raz týždenne sa spýtaj člena tímu „Čo by si skúsil?“ skôr, než odpovieš ty."
+    ],
+    "aff": [
+      "Vytvára harmóniu, dôveru a emocionálnu bezpečnosť.",
+      "keď je narušená dôvera alebo je tím pod tlakom.",
+      "sám o sebe môže slabý výkon ponechať bez nápravy.",
+      "Individuálne rozhovory začni otázkou, ako sa človek má, nielen tým, ako ide práca."
+    ],
+    "dem": [
+      "Buduje zhodu a čerstvé nápady tým, že dá hlas každému.",
+      "keď potrebuješ podporu, alebo tím vie viac ako ty.",
+      "v kríze, alebo keď sa zmení na nekonečné porady.",
+      "Pred ďalším rozhodnutím požiadaj tím o dva nápady a jeden z nich využi."
+    ],
+    "pac": [
+      "Zabezpečuje rýchle a kvalitné výsledky tým, že kladie latku vysoko.",
+      "so skúseným, motivovaným tímom, ktorý potrebuje len málo vedenia.",
+      "ak sa používa dlho, vyčerpáva ľudí a zabíja ich iniciatívu.",
+      "Deleguj jednu úlohu, ktorú by si bežne robil sám, a namiesto toho koučuj."
+    ],
+    "com": [
+      "Prináša poriadok a rýchlosť tým, že preberá plnú kontrolu.",
+      "pri skutočnej kríze, alebo s niekým, kto opakovane porušuje dohodnuté pravidlá.",
+      "ak sa používa často, ničí motiváciu, zodpovednosť a kreativitu.",
+      "Priame rozkazy si nechaj na núdzové situácie; v bežných časoch vysvetli, prečo."
+    ]
+  }
+}

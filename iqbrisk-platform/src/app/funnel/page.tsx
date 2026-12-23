@@ -164,23 +164,48 @@ function StepRows({
     if (row.id !== "q18" || !q2Split) return [main];
     const sources = q2Split.map((split) => {
       const highlight = winner === split.flowId;
-      const sourceLabel = split.flowId === "default" ? "из A · треугольники" : "из B · круги";
+      const sourceLabel = split.flowId === "default" ? "Вопрос 3 · из A · треугольники" : "Вопрос 3 · из B · круги";
+      const conversion = split.conversion;
+      const reachWidth = conversion === null ? 0 : Math.min(conversion, 100);
+      const drop = split.reachedQ2 > 0
+        ? Math.max(0, Math.min(100, Math.round(((split.reachedQ2 - split.reachedQ3) / split.reachedQ2) * 1000) / 10))
+        : null;
+      const hasVariantLeak = showDrop && drop !== null && drop >= 15;
       return (
-        <tr key={`${row.id}-${split.flowId}`} className={`border-t border-line/70 ${highlight ? "bg-emerald-500/10" : "bg-surface-2/20"}`}>
+        <tr key={`${row.id}-${split.flowId}`} className={`border-t border-line transition-colors ${highlight ? "bg-emerald-500/10" : "hover:bg-surface-2/40"}`}>
           <td className="px-3 py-1.5">
-            <div className="flex min-h-8 items-center gap-2 pl-6 pr-3">
-              <span className="text-muted">↳</span>
-              <span className={`text-sm ${highlight ? "font-semibold text-emerald-800" : "font-medium text-ink"}`}>{sourceLabel}</span>
-              {highlight && <span className="text-[10px] font-bold uppercase tracking-wide text-emerald-700">выше</span>}
+            <div className="relative min-h-8 overflow-hidden rounded-lg bg-surface-2">
+              <div
+                className={`absolute inset-y-0 left-0 ${highlight ? "bg-emerald-500/25" : "bg-brand/20"}`}
+                style={{ width: `${reachWidth}%`, minWidth: split.reachedQ3 > 0 && reachWidth < 100 ? 2 : undefined }}
+                aria-hidden
+              />
+              <div className="relative flex min-h-8 items-center justify-between px-3">
+                <span className={`font-medium ${highlight ? "text-emerald-800" : "text-ink"}`}>{sourceLabel}</span>
+                <span className="flex items-center gap-1.5">
+                  {highlight && <span className="text-[10px] font-bold uppercase tracking-wide text-emerald-700">выше</span>}
+                  {hasVariantLeak && (
+                    <span className="rounded bg-rose-500/10 px-1.5 py-0.5 text-[10px] font-bold text-rose-600">
+                      Отток -{drop}%
+                    </span>
+                  )}
+                </span>
+              </div>
             </div>
           </td>
-          <td className="px-4 py-2 text-right tabular-nums font-semibold text-ink">{split.reachedQ3.toLocaleString()}</td>
-          <td className={`px-4 py-2 text-right tabular-nums font-medium ${highlight ? "text-emerald-700" : "text-muted"}`} title="Конверсия из Вопроса 2 этого варианта">
-            {continuedLabel(split.conversion)}
+          <td className="px-4 py-2.5 text-right tabular-nums font-semibold text-ink">{split.reachedQ3.toLocaleString()}</td>
+          <td className={`px-4 py-2.5 text-right tabular-nums font-medium ${highlight ? "text-emerald-700" : "text-muted"}`} title="Конверсия из Вопроса 2 этого варианта в Вопрос 3">
+            {continuedLabel(conversion)}
           </td>
           {showDrop && (
-            <td className="px-4 py-2 text-right tabular-nums text-muted" title="Дошли до этого Вопроса 2">
-              Q2 {split.reachedQ2.toLocaleString()}
+            <td className="px-4 py-2.5 text-right tabular-nums">
+              {drop !== null ? (
+                <span className={drop >= 15 ? "font-bold text-rose-600" : drop > 0 ? "text-muted" : "text-emerald-600"}>
+                  {drop > 0 ? `-${drop}%` : "0%"}
+                </span>
+              ) : (
+                <span className="text-muted">—</span>
+              )}
             </td>
           )}
         </tr>
@@ -200,7 +225,7 @@ function StepRows({
         </td>
       </tr>
     ) : null;
-    return toggleRow ? [main, ...sources, toggleRow] : [main, ...sources];
+    return toggleRow ? [...sources, toggleRow] : sources;
   });
 }
 

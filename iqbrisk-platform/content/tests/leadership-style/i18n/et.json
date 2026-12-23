@@ -1,0 +1,475 @@
+{
+  "minutes": "12",
+  "team": [
+    {
+      "name": "Maya",
+      "skill": "design",
+      "learn": "client",
+      "look": [
+        "#F3D2B8",
+        "#C2652F",
+        "#F0506E"
+      ]
+    },
+    {
+      "name": "Leo",
+      "skill": "data",
+      "learn": null,
+      "look": [
+        "#B98563",
+        "#17142B",
+        "#3E63DD"
+      ]
+    },
+    {
+      "name": "Priya",
+      "skill": "client",
+      "learn": "data",
+      "look": [
+        "#8A5A3A",
+        "#17142B",
+        "#17C3A2"
+      ]
+    },
+    {
+      "name": "Tom",
+      "skill": "docs",
+      "learn": "design",
+      "look": [
+        "#F7C9A0",
+        "#E8C26A",
+        "#F2A13D"
+      ]
+    }
+  ],
+  "ui": {
+    "tag": "Juhtimisstiil · 12 minutit",
+    "title": "Missugune <em>juht</em> sa oled?",
+    "desc": "Planeeri oma nädal, delegeeri surve all, toime tule raskete hetkedega, pea meeskonnale kõne ja sea oma prioriteedid. Põhineb Daniel Golemani uurimuse kuuel juhtimisstiilil.",
+    "parts": "osa",
+    "minutes": "minutit",
+    "typesN": "stiili",
+    "start": "Alusta testi",
+    "go": "Alusta",
+    "partOf": "Osa {n}/{t}",
+    "next": "Edasi",
+    "done": "Valmis",
+    "rules": [
+      "Igas ülesandes juhid sa neljaliikmelist meeskonda.",
+      "Käitu nii, nagu sa tõesti käituksid, mitte nii, nagu arvad, et peaksid.",
+      "Üks ülesanne on ajapiiranguga. Kõik peatub, kui lahkud rakendusest.",
+      "Parimat stiili ei ole: igaüks sobib teistsugustesse olukordadesse."
+    ],
+    "disclaimer": "Põhineb Daniel Golemani kuuel juhtimisstiilil (Harvard Business Review, 2000), mis pärinevad Hay/McBer uurimusest, kus osales üle 3000 juhi. Kliima näitajad on selles uurimuses esitatud korrelatsioonid. See on enesehinnang, mitte standardiseeritud test.",
+    "sec": {
+      "week": {
+        "name": "Sinu nädal",
+        "title": "Planeeri oma 40 tundi",
+        "instr": "Sa juhid neljaliikmelist meeskonda. Jaota oma töönädal kuue erineva juhtimistöö vahel."
+      },
+      "rush": {
+        "name": "Delegeerimisralli",
+        "title": "Ülesanded kuhjuvad",
+        "instr": "40 sekundi jooksul saabub sinu postkasti ülesandeid. Lohista iga ülesanne sellele, kes peaks seda tegema: meeskonnaliikmele, endale või „Meeskond valib“. Jälgi kõigi töökoormust."
+      },
+      "sit": {
+        "name": "Rasked hetked",
+        "title": "Mida sa teed?",
+        "instr": "Kuus päris olukorda meeskonnaelust. Vali, mida sa tõeliselt teeksid."
+      },
+      "speech": {
+        "name": "Avakohtumine",
+        "title": "Räägi oma meeskonnaga",
+        "instr": "Pärast keerulist kvartalit avad sa esmaspäeva koosoleku. Koosta oma kõne kolmest osast."
+      },
+      "rank": {
+        "name": "Sinu prioriteedid",
+        "title": "Mis on kõige tähtsam?",
+        "instr": "Lohista kuus juhtimisprioriteeti oma järjekorda, kõige tähtsamast kõige vähem tähtsani."
+      }
+    },
+    "weekQ": "Kuidas sa kulutad oma 40 tundi?",
+    "weekH": "Liiguta liugureid, kuni kogusumma on täpselt 40 tundi.",
+    "weekTot": "Sinu nädal",
+    "hrs": "h",
+    "hrsLeft": "{n} h planeerimiseks jäänud",
+    "tooMany": "{n} h liiga palju",
+    "rushQ": "Delegeeri, enne kui ülesanded aeguvad",
+    "rushH": "Lohista ülesanne inimese peale (või puuduta ülesannet ja seejärel inimest).",
+    "inbox": "Postkast",
+    "learns": "õpib",
+    "me": "Mina",
+    "fastAll": "kiire kõiges",
+    "pool": "Meeskond valib",
+    "poolD": "vabatahtlik",
+    "doneW": "Tehtud",
+    "missedW": "Maha jäänud",
+    "startB": "Alusta",
+    "types": {
+      "design": "Design",
+      "data": "Data",
+      "client": "Clients",
+      "docs": "Docs"
+    },
+    "tasks": {
+      "design": [
+        "Logo kohendus",
+        "Bänner",
+        "Äpi ikoon",
+        "Slaidide stiil"
+      ],
+      "data": [
+        "Müügiaruanne",
+        "Küsitluse statistika",
+        "Armatuurlaud",
+        "Prognoos"
+      ],
+      "client": [
+        "Vihane e-kiri",
+        "Kõne kliendiga",
+        "Demo",
+        "Pakkumus"
+      ],
+      "docs": [
+        "Leping",
+        "Koosoleku märkmed",
+        "Arve",
+        "Eeskiri"
+      ]
+    },
+    "rushRes": "Aeg! {d} ülesannet {t}-st on tehtud.",
+    "sitQ": "Mida sa teed?",
+    "speechQ": "Koosta oma avakõne",
+    "speechH": "Vali iga osa jaoks üks fraas.",
+    "speechDone": "Kõne valmis! Sinu meeskond kuulab.",
+    "rankQ": "Pane oma prioriteedid tähtsusjärjekorda",
+    "rankH": "Lohista kaarte üles või alla.",
+    "most": "Kõige tähtsam",
+    "least": "Kõige ebaolulisem",
+    "yourStyle": "Sinu peamine juhtimisstiil",
+    "flexHi": "Sa kasutad aktiivselt {n} stiili. Goleman leidis, et juhid, kes valdavad nelja või enamat stiili – eriti nägemuslikku, siduvat, demokraatlikku ja coachivat – saavutavad parima meeskonnakliima ja -tulemused.",
+    "flexLo": "Sa toetud peamiselt {n} stiilile. Goleman leidis, et efektiivseimad juhid vahetavad olenevalt olukorrast nelja või enama stiili vahel.",
+    "mixH": "Sinu stiilide kombinatsioon",
+    "climH": "Meeskonnakliima prognoos",
+    "climT": "Golemani uurimuses mõjutas iga stiil meeskonnakliimat erinevalt. Siin on, mida sinu kombinatsioon ennustab.",
+    "climLo": "Pingeline",
+    "climHi": "Õitsev",
+    "climGood": "Sinu kombinatsioon viitab motiveerivale kliimale: {p}/100.",
+    "climMid": "Sinu kombinatsioon viitab segakliimale: {p}/100.",
+    "climBad": "Sinu kombinatsiooniga kaasneb pingelise kliima risk: {p}/100.",
+    "climSrc": "Iga stiili korrelatsioon üldise meeskonnakliimaga (Goleman, 2000).",
+    "rushRH": "Sinu delegeerimisspurt",
+    "rDone": "Tehtud ülesanded",
+    "rSelf": "Sinu tehtud",
+    "rStretch": "Õppijatele antud arendusülesanded",
+    "rPool": "Meeskonnale ülesvõtmiseks jäetud",
+    "rMax": "Suurim koormus ühel inimesel",
+    "worksK": "Toimib kõige paremini:",
+    "failsK": "Kui läheb valesti:",
+    "tipH": "Sinu järgmine samm",
+    "growT": "Arenda oma {s} külge.",
+    "q1": "“",
+    "q2": "”",
+    "again": "Tee test uuesti",
+    "backAria": "Tagasi testide juurde",
+    "navLabel": "Testid",
+    "backTests": "Tagasi testide juurde"
+  },
+  "week": {
+    "vis": "Eesmärgi ja selle tähtsuse selgitamine",
+    "coa": "Üks-ühele juhendamine ja tagasiside",
+    "aff": "Meeskonnaheng, ühised arutelud ja pidustused",
+    "dem": "Koosolekud meeskonna ideede kuulamiseks",
+    "pac": "Kõige raskema töö tegemine ise",
+    "com": "Juhiste andmine ja tulemuste kontrollimine"
+  },
+  "sits": [
+    {
+      "who": "Rachel",
+      "role": "Kliendihaldur",
+      "say": "\"Klient on raevunud. Me jäime tähtajast hiljaks ja nad ähvardavad lahkuda. Meeskond on paanikas.\"",
+      "o": [
+        [
+          "com",
+          "Võta juhtimine üle: anna igaühele konkreetne ülesanne ja kontrolli iga tunni tagant."
+        ],
+        [
+          "vis",
+          "Meenuta kõigile, miks see klient oluline on ja kuidas \"tagasi rajale\" jõudmine välja näeb, ning lase neil töötada."
+        ],
+        [
+          "aff",
+          "Rahusta esmalt meeskonda: keegi pole süüdi ja me saame sellest koos üle."
+        ],
+        [
+          "pac",
+          "Võta klienditöö täna õhtul ise üle, et see tehtaks korralikult."
+        ]
+      ]
+    },
+    {
+      "who": "Leo",
+      "role": "Vanemanalüütik",
+      "say": "\"Vabandust, minu kaks viimast aruannet sisaldasid vigu. Mul on viimasel ajal palju käsil olnud.\"",
+      "o": [
+        [
+          "coa",
+          "Küsi, mis takistab, ja lepi kokku üks muudatus, mida koos proovida."
+        ],
+        [
+          "aff",
+          "Ütle talle, et pole vaja muretseda, kõigil tuleb ette halvemaid nädalaid, ja kergenda tema töökoormust."
+        ],
+        [
+          "com",
+          "Tee selgeks, et vigu enam olla ei tohi, ja kontrolli kuu jooksul kogu tema töö üle."
+        ],
+        [
+          "dem",
+          "Küsi meeskonnalt, kuidas töökoormust õiglasemalt jagada."
+        ]
+      ]
+    },
+    {
+      "who": "Maya",
+      "role": "Disainer",
+      "say": "\"Ettevõte muutis jälle strateegiat. Ausalt öeldes ei tea keegi, mida me nüüd tegema peaks.\"",
+      "o": [
+        [
+          "vis",
+          "Joonista uus pilt: kuhu me suundume, miks ja kuidas meie töö sinna mahub."
+        ],
+        [
+          "dem",
+          "Korralda töötuba, kus meeskond otsustab, kuidas kohaneda."
+        ],
+        [
+          "com",
+          "Jaga uued prioriteedid välja ja eelda, et kõik järgivad neid alates tänasest."
+        ],
+        [
+          "coa",
+          "Kohtu iga inimesega, et näha, kuidas muutus mõjutab nende eesmärke ja arengut."
+        ]
+      ]
+    },
+    {
+      "who": "Priya",
+      "role": "Kliendijuht",
+      "say": "\"Tom muudab pidevalt minu dokumente ilma küsimata. Ma ei saa temaga enam töötada.\"",
+      "o": [
+        [
+          "aff",
+          "Kutsu nad kokku, kuula mõlemat ja aita neil suhet parandada."
+        ],
+        [
+          "dem",
+          "Lase kogu meeskonnal kokku leppida uued reeglid jagatud dokumentide jaoks."
+        ],
+        [
+          "coa",
+          "Juhenda igaüht neist, kuidas probleeme otse ja rahulikult esile tuua."
+        ],
+        [
+          "pac",
+          "Võta jagatud dokumendid ise üle, et poleks enam midagi, mille üle vaidleda."
+        ]
+      ]
+    },
+    {
+      "who": "Tom",
+      "role": "Noorem spetsialist",
+      "say": "\"Ma ei saa selle aruandega edasi. Kas sa saaksid selle lihtsalt ära teha? Sa oled palju kiirem kui mina.\"",
+      "o": [
+        [
+          "coa",
+          "Küsi, mida ta seni proovinud on, ja juhata teda järgmine samm ise leidma."
+        ],
+        [
+          "pac",
+          "Tee ise kiiresti ära: tähtaeg on olulisem."
+        ],
+        [
+          "vis",
+          "Selgita, milleks aruanne on ja kuidas näeb välja tõeliselt hea aruanne, ning lase tal siis ise proovida."
+        ],
+        [
+          "aff",
+          "Rahusta teda, et ummikusse jäämine on normaalne, ja jää tema juurde, kuni ta töötab."
+        ]
+      ]
+    },
+    {
+      "who": "Daniel",
+      "role": "Sinu ülemus",
+      "say": "\"Eelarved on kitsad. Sinu meeskond peab reedeks ühe oma kolmest projektist maha jätma.\"",
+      "o": [
+        [
+          "dem",
+          "Jaga numbrid meeskonnaga ja otsustage koos, kumb projekt maha jätta."
+        ],
+        [
+          "vis",
+          "Tee valik pikaajalise eesmärgi põhjal ja selgita kõigile, mida valisid ja miks."
+        ],
+        [
+          "pac",
+          "Jäta nõrgim projekt maha ja kannusta meeskonda ülejäänud kaht projekti kiiremini lõpetama."
+        ],
+        [
+          "com",
+          "Otsusta täna üksi ja teata otsus välja. Arutelu pole vaja."
+        ]
+      ]
+    }
+  ],
+  "speech": [
+    {
+      "slot": "1 · Sissejuhatus",
+      "o": [
+        [
+          "vis",
+          "Me ehitame midagi, mida meie kliendid armastavad, ja see kvartal toob meid sellele lähemale."
+        ],
+        [
+          "aff",
+          "Kõigepealt aitäh. Eelmine kvartal oli raske, ja ma nägin, kui palju te üksteist toetasite."
+        ],
+        [
+          "com",
+          "Eelmine kvartal ei olnud piisavalt hea. Täna see muutub."
+        ],
+        [
+          "pac",
+          "Olen selleks kvartaliks endale püstitanud väga kõrge lati ja ootan teilt sama tempot."
+        ]
+      ]
+    },
+    {
+      "slot": "2 · Plaan",
+      "o": [
+        [
+          "dem",
+          "Tahan kuulda teie ideid. Tehkem täna pärastlõunal koos plaani."
+        ],
+        [
+          "coa",
+          "Igaüks teist saab ühe ambitsioonika eesmärgi ja kohtume kord nädalas, et aidata teil areneda."
+        ],
+        [
+          "com",
+          "Siin on eesmärgid ja see, kes igaühe eest vastutab. Erandeid ei ole."
+        ],
+        [
+          "vis",
+          "Meie eesmärk: olla meeskond, keda kliendid kõige rohkem usaldavad. Kuidas sinna jõuame, sõltub teist."
+        ]
+      ]
+    },
+    {
+      "slot": "3 · Lõppsõna",
+      "o": [
+        [
+          "aff",
+          "Mis iganes juhtub, hoiame kokku. Minu uks on alati lahti."
+        ],
+        [
+          "dem",
+          "Ütelge mulle ausalt, mida sellest plaanist arvate. Ma kuulan."
+        ],
+        [
+          "coa",
+          "Usun, et igaüks teist suudab rohkem, kui ise arvate. Tõestame seda."
+        ],
+        [
+          "pac",
+          "Liigume kiiresti. Ma näitan ise eeskuju."
+        ]
+      ]
+    }
+  ],
+  "rank": {
+    "vis": "Kõik teavad, kuhu me läheme ja miks",
+    "coa": "Inimesed arenevad ja õpivad uusi oskusi",
+    "aff": "Meeskond tunneb koos töötades end hästi",
+    "dem": "Kõigil on otsustes sõnaõigus",
+    "pac": "Me tarnime tipukvaliteeti kiiresti",
+    "com": "Selged juhised, ilma segaduseta"
+  },
+  "types": {
+    "vis": [
+      "Visionäär",
+      "Tule minuga kaasa",
+      "Sa annad inimestele selge pildi sellest, kuhu sa suundud ja miks see oluline on, ning usaldad neid, et nad leiaksid sinna oma tee. Inimesed tunnevad, et nende tööl on tähendus.",
+      "Visionäär"
+    ],
+    "coa": [
+      "Treener",
+      "Proovi seda",
+      "Sa investeerid inimeste arengusse. Sa küsid, juhendad ja annad tagasisidet, et igaüks saaks aja jooksul paremaks.",
+      "Treening"
+    ],
+    "aff": [
+      "Harmoniseerija",
+      "Inimesed on esikohal",
+      "Sa lood usaldust, soojust ja lojaalsust. Sinu meeskond teab, et sa seisad nende eest, eriti kui midagi läheb valesti.",
+      "Ühendav"
+    ],
+    "dem": [
+      "Koostöötegija",
+      "Mida sina arvad?",
+      "Sa kaasad inimesi otsustesse ja hindad nende ideid. Meeskond tunneb plaani oma omaks, sest nad aitasid seda luua.",
+      "Kaasav"
+    ],
+    "pac": [
+      "Eeskuju seadja",
+      "Tee nagu mina, kohe",
+      "Sa sead väga kõrged standardid ja juhid ise eeskuju näidates. Asjad saavad kiiresti tehtud, sageli just seepärast, et teed kõige raskemad osad ise ära.",
+      "Eeskujulik"
+    ],
+    "com": [
+      "Käskija",
+      "Tee seda, mida ma ütlen",
+      "Sa võtad juhtimise üle, annad selgeid korraldusi ja ootad, et neid järgitakse. Kriisiolukorras lood sa kiiresti korra.",
+      "Käskiv"
+    ]
+  },
+  "styles": {
+    "vis": [
+      "Loob pühendumust, sidudes igapäevase töö suurema eesmärgiga.",
+      "kui on vaja muutust või suund on ebaselge.",
+      "ekspertidega, kes teavad rohkem kui sina, kus see võib kõlada nagu tühi jutt.",
+      "Alusta järgmist koosolekut ühe minutiga, milles selgitad, kuhu meeskond suundub ja miks."
+    ],
+    "coa": [
+      "Arendab inimesi pikaajaliselt küsimuste ja tagasiside kaudu.",
+      "kui inimesed soovivad kasvada ja on tagasisidele avatud.",
+      "kui keegi muutusele vastu peab, või kui aega pole.",
+      "Küsi kord nädalas ühelt meeskonnaliikmelt „Mida sina prooviksid?“ enne, kui annad oma vastuse."
+    ],
+    "aff": [
+      "Loob harmooniat, usaldust ja emotsionaalset turvalisust.",
+      "kui usaldus on katkine või meeskond on stressi all.",
+      "isesiis võib see jätta nõrga jõudluse parandamata.",
+      "Alusta üks-ühele vestlusi küsimusega, kuidas inimesel endal läheb, mitte ainult sellega, kuidas töö sujub."
+    ],
+    "dem": [
+      "Loob kokkuleppeid ja värskeid ideid, andes kõigile sõnaõiguse.",
+      "kui vajad inimeste toetust, või kui meeskond teab rohkem kui sina.",
+      "kriisiolukorras või siis, kui sellest saab lõputu koosolekute jada.",
+      "Küsi enne oma järgmist otsust meeskonnalt kaks ideed ja kasuta ühte neist."
+    ],
+    "pac": [
+      "Saavutab kiireid ja kvaliteetseid tulemusi, seades lati kõrgele.",
+      "oskusliku ja motiveeritud meeskonnaga, kes vajab vähe juhendamist.",
+      "pikalt kasutatuna kurnab see inimesed välja ja tapab nende initsiatiivi.",
+      "Delegeeri üks ülesanne, mida sa tavaliselt ise teeksid, ja juhenda selle asemel."
+    ],
+    "com": [
+      "Toob korra ja kiiruse, võttes täieliku kontrolli.",
+      "tõelises kriisis või kellegagi, kes pidevalt rikkub kokkulepitud reegleid.",
+      "sagedasti kasutatuna tapab see motivatsiooni, omanditunde ja loovuse.",
+      "Säästa otsekäsklused hädaolukordadeks; tavalisel ajal selgita, miks."
+    ]
+  }
+}

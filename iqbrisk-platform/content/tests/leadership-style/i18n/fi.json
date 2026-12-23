@@ -1,0 +1,475 @@
+{
+  "minutes": "12",
+  "team": [
+    {
+      "name": "Maya",
+      "skill": "design",
+      "learn": "client",
+      "look": [
+        "#F3D2B8",
+        "#C2652F",
+        "#F0506E"
+      ]
+    },
+    {
+      "name": "Leo",
+      "skill": "data",
+      "learn": null,
+      "look": [
+        "#B98563",
+        "#17142B",
+        "#3E63DD"
+      ]
+    },
+    {
+      "name": "Priya",
+      "skill": "client",
+      "learn": "data",
+      "look": [
+        "#8A5A3A",
+        "#17142B",
+        "#17C3A2"
+      ]
+    },
+    {
+      "name": "Tom",
+      "skill": "docs",
+      "learn": "design",
+      "look": [
+        "#F7C9A0",
+        "#E8C26A",
+        "#F2A13D"
+      ]
+    }
+  ],
+  "ui": {
+    "tag": "Johtamistyyli · 12 minuuttia",
+    "title": "Millainen <em>johtaja</em> olet?",
+    "desc": "Suunnittele viikkosi, delegoi paineen alla, selviydy vaikeista hetkistä, pidä tiimipuhe ja aseta prioriteettisi. Perustuu Daniel Golemanin tutkimuksen kuuteen johtamistyyliin.",
+    "parts": "osaa",
+    "minutes": "minuuttia",
+    "typesN": "tyyliä",
+    "start": "Aloita testi",
+    "go": "Aloita",
+    "partOf": "Osa {n}/{t}",
+    "next": "Seuraava",
+    "done": "Valmis",
+    "rules": [
+      "Jokaisessa tehtävässä johdat neljän hengen tiimiä.",
+      "Toimi niin kuin oikeasti tekisit, älä niin kuin luulet, että sinun pitäisi.",
+      "Yksi tehtävä on ajastettu. Kaikki pysähtyy, jos poistut sovelluksesta.",
+      "Yhtä parasta tyyliä ei ole: jokainen sopii eri tilanteisiin."
+    ],
+    "disclaimer": "Perustuu Daniel Golemanin kuuteen johtamistyyliin (Harvard Business Review, 2000), jotka pohjautuvat Hay/McBerin yli 3 000 johtajaa kattaneeseen tutkimukseen. Ilmapiiriin liittyvät luvut ovat kyseisessä tutkimuksessa raportoituja korrelaatioita. Kyseessä on itsearviointi, ei standardoitu testi.",
+    "sec": {
+      "week": {
+        "name": "Viikkosi",
+        "title": "Suunnittele 40 tuntiasi",
+        "instr": "Johdat neljän hengen tiimiä. Jaa työviikkosi kuudenlaisen johtamistyön kesken."
+      },
+      "rush": {
+        "name": "Delegointiryntäys",
+        "title": "Tehtäviä kasautuu",
+        "instr": "40 sekunnin ajan tehtäviä saapuu Saapuneet-kansioosi. Raahaa jokainen tehtävä sille, jonka pitäisi hoitaa se: tiimin jäsenelle, itsellesi tai \"Tiimi valitsee\" -kohtaan. Seuraa kaikkien työmäärää."
+      },
+      "sit": {
+        "name": "Vaikeat hetket",
+        "title": "Mitä teet?",
+        "instr": "Kuusi aitoa tilannetta tiimin arjesta. Valitse, mitä oikeasti tekisit."
+      },
+      "speech": {
+        "name": "Aloituspalaveri",
+        "title": "Puhu tiimillesi",
+        "instr": "Vaikean kvartaalin jälkeen avaat maanantaipalaverin. Rakenna puheesi kolmesta osasta."
+      },
+      "rank": {
+        "name": "Prioriteettisi",
+        "title": "Mikä on tärkeintä?",
+        "instr": "Raahaa kuusi johtamisen prioriteettia omaan järjestykseesi tärkeimmästä vähiten tärkeään."
+      }
+    },
+    "weekQ": "Mihin käytät 40 tuntiasi?",
+    "weekH": "Säädä liukusäätimiä, kunnes yhteensä on tasan 40 tuntia.",
+    "weekTot": "Viikkosi",
+    "hrs": "h",
+    "hrsLeft": "{n} h jäljellä",
+    "tooMany": "{n} h liikaa",
+    "rushQ": "Delegoi ennen kuin tehtävät vanhenevat",
+    "rushH": "Raahaa tehtävä henkilön päälle (tai napauta ensin tehtävää ja sitten henkilöä).",
+    "inbox": "Saapuneet",
+    "learns": "oppii",
+    "me": "Minä",
+    "fastAll": "nopea kaikessa",
+    "pool": "Tiimi valitsee",
+    "poolD": "vapaaehtoinen",
+    "doneW": "Valmis",
+    "missedW": "Ohitettu",
+    "startB": "Aloita",
+    "types": {
+      "design": "Design",
+      "data": "Data",
+      "client": "Clients",
+      "docs": "Docs"
+    },
+    "tasks": {
+      "design": [
+        "Logon viilaus",
+        "Banneri",
+        "Sovelluskuvake",
+        "Dian ulkoasu"
+      ],
+      "data": [
+        "Myyntiraportti",
+        "Kyselytilastot",
+        "Dashboard",
+        "Ennuste"
+      ],
+      "client": [
+        "Vihainen meili",
+        "Asiakaspuhelu",
+        "Demo",
+        "Tarjous"
+      ],
+      "docs": [
+        "Sopimus",
+        "Kokousmuistiinpanot",
+        "Lasku",
+        "Käytäntö"
+      ]
+    },
+    "rushRes": "Aika loppui! {d}/{t} tehtävää valmiina.",
+    "sitQ": "Mitä teet?",
+    "speechQ": "Rakenna kick-off-puheesi",
+    "speechH": "Valitse yksi fraasi jokaista osaa varten.",
+    "speechDone": "Puhe valmis! Tiimisi kuuntelee.",
+    "rankQ": "Aseta prioriteettisi tärkeysjärjestykseen",
+    "rankH": "Raahaa kortteja ylös tai alas.",
+    "most": "Tärkein",
+    "least": "Vähiten tärkeä",
+    "yourStyle": "Johtamisen päätyylisi",
+    "flexHi": "Käytät aktiivisesti {n} tyyliä. Goleman havaitsi, että johtajilla, jotka hallitsevat vähintään neljä tyyliä – erityisesti Visioivaa, Yhteisöllistä, Demokraattista ja Valmentavaa – on paras tiimi-ilmapiiri ja parhaat tulokset.",
+    "flexLo": "Käytät lähinnä {n} tyyliä. Goleman havaitsi, että tehokkaimmat johtajat vaihtavat neljän tai useamman tyylin välillä tilanteen mukaan.",
+    "mixH": "Tyyliyhdistelmäsi",
+    "climH": "Tiimi-ilmapiirin ennuste",
+    "climT": "Golemanin tutkimuksessa jokainen tyyli vaikutti tiimin ilmapiiriin eri tavalla. Tässä, mitä yhdistelmäsi ennustaa.",
+    "climLo": "Jännittynyt",
+    "climHi": "Kukoistava",
+    "climGood": "Yhdistelmäsi viittaa motivoivaan ilmapiiriin: {p}/100.",
+    "climMid": "Yhdistelmäsi viittaa vaihtelevaan ilmapiiriin: {p}/100.",
+    "climBad": "Yhdistelmäsi uhkaa johtaa jännittyneeseen ilmapiiriin: {p}/100.",
+    "climSrc": "Kunkin tyylin korrelaatio tiimin kokonaisilmapiirin kanssa (Goleman, 2000).",
+    "rushRH": "Delegointispurtisi",
+    "rDone": "Tehdyt tehtävät",
+    "rSelf": "Sinun tekemäsi",
+    "rStretch": "Oppijoille annetut kehittävät tehtävät",
+    "rPool": "Tiimin poimittavaksi jätetyt",
+    "rMax": "Suurin työmäärä yhdellä henkilöllä",
+    "worksK": "Toimii parhaiten:",
+    "failsK": "Kääntyy itseään vastaan:",
+    "tipH": "Seuraava askeleesi",
+    "growT": "Kehitä {s}-puoltasi.",
+    "q1": "“",
+    "q2": "”",
+    "again": "Tee testi uudelleen",
+    "backAria": "Takaisin testeihin",
+    "navLabel": "Testit",
+    "backTests": "Takaisin testeihin"
+  },
+  "week": {
+    "vis": "Tavoitteen ja sen merkityksen selittäminen",
+    "coa": "Yksilövalmennus ja palaute",
+    "aff": "Tiimihenki, kuulumisten vaihto ja juhlistaminen",
+    "dem": "Kokoukset, joissa kuunnellaan tiimin ideoita",
+    "pac": "Vaikeimman työn tekeminen itse",
+    "com": "Ohjeiden antaminen ja tulosten tarkistaminen"
+  },
+  "sits": [
+    {
+      "who": "Rachel",
+      "role": "Asiakaspäällikkö",
+      "say": "\"Asiakas on raivona. Myöhäistyimme deadlinesta, ja he uhkaavat lopettaa yhteistyön. Tiimi panikoi.\"",
+      "o": [
+        [
+          "com",
+          "Otan ohjat: annan jokaiselle korjattavan asian ja tarkistan tilanteen tunnin välein."
+        ],
+        [
+          "vis",
+          "Muistutan kaikkia, miksi tämä asiakas on tärkeä ja mitä \"takaisin raiteilla\" tarkoittaa käytännössä, ja annan sitten kaikkien työskennellä."
+        ],
+        [
+          "aff",
+          "Rauhoitan ensin tiimin: kukaan ei ole syyllinen, ja selviämme tästä yhdessä."
+        ],
+        [
+          "pac",
+          "Otan asiakastyön tänä iltana omiin käsiini, jotta se tehdään oikein."
+        ]
+      ]
+    },
+    {
+      "who": "Leo",
+      "role": "Vanhempi analyytikko",
+      "say": "\"Anteeksi, kahdessa viimeisimmässä raportissani oli virheitä. Minulla on ollut paljon tekemistä viime aikoina.\"",
+      "o": [
+        [
+          "coa",
+          "Kysyn, mikä työtä hankaloittaa, ja sovimme yhden muutoksen, jonka kokeilemme yhdessä."
+        ],
+        [
+          "aff",
+          "Sanon hänelle, ettei tarvitse huolestua, sillä kaikilla on joskus huonoja viikkoja, ja kevennän hänen työmääräänsä."
+        ],
+        [
+          "com",
+          "Sanon suoraan, ettei enää saa tulla virheitä, ja tarkistan kaiken hänen työnsä kuukauden ajan."
+        ],
+        [
+          "dem",
+          "Kysyn tiimiltä, miten työmäärää voisi jakaa tasapuolisemmin."
+        ]
+      ]
+    },
+    {
+      "who": "Maya",
+      "role": "Designeri",
+      "say": "\"Yritys vaihtoi strategiaa taas. Rehellisesti sanottuna kukaan ei tiedä, mitä meidän nyt pitäisi tehdä.\"",
+      "o": [
+        [
+          "vis",
+          "Maalaan uuden kuvan: mihin olemme menossa, miksi ja miten työmme sopii siihen."
+        ],
+        [
+          "dem",
+          "Järjestän työpajan, jossa tiimi päättää, miten sopeudutaan muutokseen."
+        ],
+        [
+          "com",
+          "Annan uudet prioriteetit ja odotan, että kaikki noudattavat niitä tästä päivästä alkaen."
+        ],
+        [
+          "coa",
+          "Tapaan jokaisen erikseen ja kysyn, miten muutos vaikuttaa hänen tavoitteisiinsa ja kehitykseensä."
+        ]
+      ]
+    },
+    {
+      "who": "Priya",
+      "role": "Asiakasvastaava",
+      "say": "\"Tom muokkaa jatkuvasti dokumenttejani kysymättä. En enää jaksa työskennellä hänen kanssaan.\"",
+      "o": [
+        [
+          "aff",
+          "Kutsun heidät yhteen, kuuntelen molempia ja autan heitä korjaamaan suhteensa."
+        ],
+        [
+          "dem",
+          "Saan koko tiimin sopimaan yhdessä uudet säännöt yhteisille dokumenteille."
+        ],
+        [
+          "coa",
+          "Valmennan heitä molempia tuomaan ongelmat esiin suoraan ja rauhallisesti."
+        ],
+        [
+          "pac",
+          "Otan yhteiset dokumentit itse hoidettavakseni, jotta riideltävää ei enää ole."
+        ]
+      ]
+    },
+    {
+      "who": "Tom",
+      "role": "Junioriasiantuntija",
+      "say": "\"Olen jumissa tämän raportin kanssa. Voisitko ihan vain tehdä sen? Olet paljon nopeampi kuin minä.\"",
+      "o": [
+        [
+          "coa",
+          "Kysy, mitä hän on tähän mennessä kokeillut, ja ohjaa hänet löytämään seuraava askel itse."
+        ],
+        [
+          "pac",
+          "Tee se itse nopeasti: deadline on tärkeämpi."
+        ],
+        [
+          "vis",
+          "Selitä, mihin raporttia tarvitaan ja miltä hyvä raportti näyttää, ja anna hänen sitten kokeilla itse."
+        ],
+        [
+          "aff",
+          "Vakuuta, että jumiutuminen on täysin normaalia, ja pysy hänen tukenaan työskentelyn ajan."
+        ]
+      ]
+    },
+    {
+      "who": "Daniel",
+      "role": "Pomosi",
+      "say": "\"Budjetit ovat tiukalla. Tiimisi joutuu luopumaan yhdestä kolmesta projektistaan perjantaihin mennessä.\"",
+      "o": [
+        [
+          "dem",
+          "Kerro luvut tiimille ja päätäkää yhdessä, mistä projektista luovutaan."
+        ],
+        [
+          "vis",
+          "Valitse pitkän aikavälin tavoitteen pohjalta ja kerro kaikille, mitä valitsit ja miksi."
+        ],
+        [
+          "pac",
+          "Luovu heikoimmasta projektista ja painosta tiimiä viimeistelemään muut kaksi nopeammin."
+        ],
+        [
+          "com",
+          "Päätä yksin jo tänään ja ilmoita päätöksestä. Keskustelua ei tarvita."
+        ]
+      ]
+    }
+  ],
+  "speech": [
+    {
+      "slot": "1 · Avaus",
+      "o": [
+        [
+          "vis",
+          "Rakennamme jotain, jota asiakkaamme rakastavat, ja tämä kvartaali vie meitä lähemmäs sitä."
+        ],
+        [
+          "aff",
+          "Ensin kiitos. Edellinen kvartaali oli raskas, ja näin, kuinka paljon kannustitte toisianne."
+        ],
+        [
+          "com",
+          "Edellinen kvartaali ei ollut riittävän hyvä. Se muuttuu tänään."
+        ],
+        [
+          "pac",
+          "Olen asettanut itselleni erittäin korkean tason tälle kvartaalille, ja odotan samaa tahtia myös teiltä."
+        ]
+      ]
+    },
+    {
+      "slot": "2 · Suunnitelma",
+      "o": [
+        [
+          "dem",
+          "Haluan kuulla teidän ideasi. Rakennetaan suunnitelma yhdessä tänä iltapäivänä."
+        ],
+        [
+          "coa",
+          "Jokainen teistä saa yhden kunnianhimoisen tavoitteen, ja tapaan teitä viikoittain auttaakseni teitä kasvamaan."
+        ],
+        [
+          "com",
+          "Tässä ovat tavoitteet ja kuka vastaa kustakin. Ei poikkeuksia."
+        ],
+        [
+          "vis",
+          "Tavoitteemme: olla tiimi, johon asiakkaat luottavat eniten. Miten sinne päästään, on teidän päätettävänne."
+        ]
+      ]
+    },
+    {
+      "slot": "3 · Lopetus",
+      "o": [
+        [
+          "aff",
+          "Mitä ikinä tapahtuu, pysymme yhdessä. Ovi on aina auki."
+        ],
+        [
+          "dem",
+          "Kerro rehellisesti, mitä pidät tästä suunnitelmasta. Kuuntelen."
+        ],
+        [
+          "coa",
+          "Uskon, että jokainen teistä pystyy enemmän kuin luulee. Todistetaan se."
+        ],
+        [
+          "pac",
+          "Edetään nopeasti. Johdan esimerkillä."
+        ]
+      ]
+    }
+  ],
+  "rank": {
+    "vis": "Jokainen tietää, mihin ollaan menossa ja miksi",
+    "coa": "Ihmiset kasvavat ja oppivat uusia taitoja",
+    "aff": "Tiimi viihtyy yhdessä työskennellessä",
+    "dem": "Jokainen pääsee vaikuttamaan päätöksiin",
+    "pac": "Toimitamme huippulaatua nopeasti",
+    "com": "Selkeät ohjeet, ei sekaannuksia"
+  },
+  "types": {
+    "vis": [
+      "Visioija",
+      "Tulkaa mukaan",
+      "Annat ihmisille selkeän kuvan siitä, mihin olet menossa ja miksi sillä on väliä, ja luotat siihen, että he löytävät oman tiensä sinne. Ihmiset kokevat työnsä merkitykselliseksi.",
+      "Visioija"
+    ],
+    "coa": [
+      "Valmentaja",
+      "Kokeile tätä",
+      "Sijoitat ihmisten kehitykseen. Kysyt, ohjaat ja annat palautetta, jotta jokainen kehittyy ajan myötä.",
+      "Valmennus"
+    ],
+    "aff": [
+      "Sovittelija",
+      "Ihmiset ensin",
+      "Rakennat luottamusta, lämpöä ja uskollisuutta. Tiimisi tietää, että olet heidän tukenaan, etenkin kun asiat menevät pieleen.",
+      "Yhteisö"
+    ],
+    "dem": [
+      "Tiimipelaaja",
+      "Mitä mieltä olette?",
+      "Otat ihmiset mukaan päätöksiin ja arvostat heidän ideoitaan. Tiimi omistaa suunnitelman, koska se on saanut osallistua sen tekemiseen.",
+      "Demokraattinen"
+    ],
+    "pac": [
+      "Tahtiasettaja",
+      "Tee kuten minä, nyt",
+      "Asetat erittäin korkeat vaatimukset ja johdat esimerkillä. Asiat etenevät nopeasti, usein siksi, että teet itse vaikeimmat osat.",
+      "Tahtia asettava"
+    ],
+    "com": [
+      "Komentaja",
+      "Tee mitä sanon",
+      "Otat komennon, annat selkeät käskyt ja odotat, että niitä noudatetaan. Kriisissä saat nopeasti järjestyksen aikaiseksi.",
+      "Määräävä"
+    ]
+  },
+  "styles": {
+    "vis": [
+      "Luo sitoutumista yhdistämällä arjen työn suurempaan tavoitteeseen.",
+      "kun muutosta tarvitaan tai suunta on epäselvä.",
+      "asiantuntijoiden kanssa, jotka tietävät sinua enemmän – silloin se voi kuulostaa tyhjältä puheelta.",
+      "Aloita seuraava kokouksesi yhdellä minuutilla siitä, minne tiimi on menossa ja miksi."
+    ],
+    "coa": [
+      "Kehittää ihmisiä pitkällä tähtäimellä kysymysten ja palautteen avulla.",
+      "kun ihmiset haluavat kehittyä ja ovat avoimia palautteelle.",
+      "kun joku vastustaa muutosta tai kun aikaa ei ole.",
+      "Kerran viikossa kysy tiimin jäseneltä: \"Mitä sinä kokeisit?\" ennen kuin annat oman vastauksesi."
+    ],
+    "aff": [
+      "Luo harmoniaa, luottamusta ja emotionaalista turvaa.",
+      "kun luottamus on rikkoutunut tai tiimi on stressin alla.",
+      "yksinään se voi jättää heikon suorituksen korjaamatta.",
+      "Aloita kahdenkeskiset keskustelut kysymällä, miten ihminen voi – älä vain sitä, miten työ etenee."
+    ],
+    "dem": [
+      "Luo yhteisymmärrystä ja tuoreita ideoita antamalla kaikille äänen.",
+      "kun tarvitset sitoutumista tai kun tiimi tietää sinua enemmän.",
+      "kriisissä tai kun siitä tulee loputonta kokoustamista.",
+      "Ennen seuraavaa päätöstäsi pyydä tiimiltä kaksi ideaa ja käytä niistä yhtä."
+    ],
+    "pac": [
+      "Saa aikaan nopeita ja laadukkaita tuloksia asettamalla riman korkealle.",
+      "taitavan ja motivoituneen tiimin kanssa, joka pärjää vähällä ohjauksella.",
+      "pitkään käytettynä se uuvuttaa ihmisiä ja tukahduttaa heidän oma-aloitteisuutensa.",
+      "Delegoi yksi tehtävä, jonka yleensä tekisit itse, ja valmenna sen sijaan."
+    ],
+    "com": [
+      "Luo järjestystä ja vauhtia ottamalla ohjat täysin käsiinsä.",
+      "aidossa kriisissä tai jonkun kanssa, joka rikkee sovittuja sääntöjä yhä uudelleen.",
+      "usein käytettynä se tappaa motivaation, omistajuuden ja luovuuden.",
+      "Säästä suorat käskyt hätätilanteisiin; muulloin kerro, miksi."
+    ]
+  }
+}

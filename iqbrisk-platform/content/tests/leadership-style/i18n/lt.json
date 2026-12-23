@@ -1,0 +1,475 @@
+{
+  "minutes": "12",
+  "team": [
+    {
+      "name": "Maya",
+      "skill": "design",
+      "learn": "client",
+      "look": [
+        "#F3D2B8",
+        "#C2652F",
+        "#F0506E"
+      ]
+    },
+    {
+      "name": "Leo",
+      "skill": "data",
+      "learn": null,
+      "look": [
+        "#B98563",
+        "#17142B",
+        "#3E63DD"
+      ]
+    },
+    {
+      "name": "Priya",
+      "skill": "client",
+      "learn": "data",
+      "look": [
+        "#8A5A3A",
+        "#17142B",
+        "#17C3A2"
+      ]
+    },
+    {
+      "name": "Tom",
+      "skill": "docs",
+      "learn": "design",
+      "look": [
+        "#F7C9A0",
+        "#E8C26A",
+        "#F2A13D"
+      ]
+    }
+  ],
+  "ui": {
+    "tag": "Lyderio stilius · 12 minučių",
+    "title": "Koks tu <em>lyderis</em>?",
+    "desc": "Planuok savo savaitę, deleguok esant spaudimui, įveik sunkius momentus, pasakyk kalbą komandai ir nustatyk savo prioritetus. Remiantis šešiais lyderio stiliais iš Danieliaus Golemano tyrimo.",
+    "parts": "dalys",
+    "minutes": "minutės",
+    "typesN": "stiliai",
+    "start": "Pradėti testą",
+    "go": "Pradėti",
+    "partOf": "{n} dalis iš {t}",
+    "next": "Toliau",
+    "done": "Baigta",
+    "rules": [
+      "Kiekvienoje užduotyje vadovauji keturių žmonių komandai.",
+      "Elkis taip, kaip iš tikrųjų elgtumeisi, o ne taip, kaip, manai, turėtum.",
+      "Viena užduotis – su laiko matuokliu. Viskas sustoja, jei palieki programėlę.",
+      "Nėra geriausio stiliaus: kiekvienas tinka kitokioms situacijoms."
+    ],
+    "disclaimer": "Remiantis šešiais Danieliaus Golemano lyderio stiliais (Harvard Business Review, 2000), paremtais Hay/McBer tyrimu, kuriame dalyvavo daugiau nei 3 000 vadovų. Klimato rodikliai yra to tyrime nurodytos koreliacijos. Tai savęs įsivertinimas, o ne standartizuotas testas.",
+    "sec": {
+      "week": {
+        "name": "Tavo savaitė",
+        "title": "Suplanuok savo 40 valandų",
+        "instr": "Vadovauji komandai iš keturių žmonių. Padalink savo darbo savaitę tarp šešių rūšių lyderystės darbo."
+      },
+      "rush": {
+        "name": "Delegavimo lenktynės",
+        "title": "Užduotys kaupiasi",
+        "instr": "40 sekundžių užduotys krenta į tavo gautųjų laiškų dėžutę. Tempk kiekvieną užduotį ant to, kas turėtų ją atlikti: komandos nario, savęs arba „Komanda renkasi“. Stebėk visų darbo krūvį."
+      },
+      "sit": {
+        "name": "Sunkūs momentai",
+        "title": "Ką darytum?",
+        "instr": "Šešios tikros situacijos iš komandos gyvenimo. Pasirink, ką iš tikrųjų darytum."
+      },
+      "speech": {
+        "name": "Startas",
+        "title": "Kreipkis į komandą",
+        "instr": "Po sunkaus ketvirčio atidarysi pirmadienio susirinkimą. Sudėliok savo kalbą iš trijų dalių."
+      },
+      "rank": {
+        "name": "Tavo prioritetai",
+        "title": "Kas svarbiausia?",
+        "instr": "Sudėliok šešis lyderystės prioritetus savo tvarka – nuo svarbiausio iki mažiausiai svarbaus."
+      }
+    },
+    "weekQ": "Kaip paskirstai savo 40 valandų?",
+    "weekH": "Stumdyk slankiklius, kol suma bus lygiai 40 valandų.",
+    "weekTot": "Tavo savaitė",
+    "hrs": "val.",
+    "hrsLeft": "Liko suplanuoti {n} val.",
+    "tooMany": "{n} val. per daug",
+    "rushQ": "Deleguok, kol užduotys nepasensta",
+    "rushH": "Tempk užduotį ant žmogaus (arba bakstelėk ją, tada žmogų).",
+    "inbox": "Gauta",
+    "learns": "mokosi",
+    "me": "Aš",
+    "fastAll": "greitas viskuo",
+    "pool": "Komanda renkasi",
+    "poolD": "savanoris",
+    "doneW": "Atlikta",
+    "missedW": "Praleista",
+    "startB": "Pradėti",
+    "types": {
+      "design": "Dizainas",
+      "data": "Duomenys",
+      "client": "Klientai",
+      "docs": "Dokumentai"
+    },
+    "tasks": {
+      "design": [
+        "Logotipo pataisymas",
+        "Baneris",
+        "Programėlės piktograma",
+        "Skaidrių dizainas"
+      ],
+      "data": [
+        "Pardavimų ataskaita",
+        "Apklausos statistika",
+        "Valdymo skydelis",
+        "Prognozė"
+      ],
+      "client": [
+        "Įsižeisęs el. laiškas",
+        "Skambutis klientui",
+        "Demonstracija",
+        "Pasiūlymas"
+      ],
+      "docs": [
+        "Sutartis",
+        "Susirinkimų užrašai",
+        "Sąskaita faktūra",
+        "Politika"
+      ]
+    },
+    "rushRes": "Laikas! Atlikta {d} iš {t} užduočių.",
+    "sitQ": "Ką darai?",
+    "speechQ": "Paruošk savo kalbą projektui pradėti",
+    "speechH": "Kiekvienai daliai pasirink po vieną frazę.",
+    "speechDone": "Kalba paruošta! Tavo komanda klausosi.",
+    "rankQ": "Išdėstyk savo prioritetus",
+    "rankH": "Tempk korteles aukštyn arba žemyn.",
+    "most": "Svarbiausia",
+    "least": "Mažiausiai svarbu",
+    "yourStyle": "Tavo pagrindinis lyderystės stilius",
+    "flexHi": "Tavo aktyviai naudojamų stilių: {n}. Golemanas nustatė, kad lyderiai, įvaldę keturis ar daugiau, ypač Vizijos, Artumo, Demokratinį ir Trenerio, turi geriausią komandos klimatą ir rezultatus.",
+    "flexLo": "Tavo daugiausia pasitelkiamų stilių: {n}. Golemanas nustatė, kad veiksmingiausi lyderiai, priklausomai nuo situacijos, kaitalioja keturis ar daugiau stilių.",
+    "mixH": "Tavo stilių derinys",
+    "climH": "Komandos klimato prognozė",
+    "climT": "Golemano tyrimuose kiekvienas stilius veikė komandos klimatą skirtingai. Štai ką prognozuoja tavo derinys.",
+    "climLo": "Įsitempęs",
+    "climHi": "Žydintis",
+    "climGood": "Tavo derinys rodo motyvuojantį klimatą: {p}/100.",
+    "climMid": "Tavo derinys rodo mišrų klimatą: {p}/100.",
+    "climBad": "Tavo derinys kelia įsitempusio klimato riziką: {p}/100.",
+    "climSrc": "Kiekvieno stiliaus koreliacija su bendru komandos klimatu (Goleman, 2000).",
+    "rushRH": "Tavo delegavimo spurtas",
+    "rDone": "Atliktos užduotys",
+    "rSelf": "Atliktos tavo",
+    "rStretch": "Sudėtingos užduotys besimokantiems",
+    "rPool": "Paliktos komandai pasiimti",
+    "rMax": "Didžiausias krūvis vienam žmogui",
+    "worksK": "Veikia geriausiai:",
+    "failsK": "Atsisuka prieš tave:",
+    "tipH": "Tavo kitas žingsnis",
+    "growT": "Išsiugdyk savo {s} pusę.",
+    "q1": "“",
+    "q2": "”",
+    "again": "Laikyti testą dar kartą",
+    "backAria": "Grįžti į testus",
+    "navLabel": "Testai",
+    "backTests": "Grįžti į testus"
+  },
+  "week": {
+    "vis": "Tikslų ir jų svarbos aiškinimas",
+    "coa": "Individualus mokymas ir grįžtamasis ryšys",
+    "aff": "Komandos dvasia, aptarimai ir šventės",
+    "dem": "Susitikimai komandos idėjoms išgirsti",
+    "pac": "Sunkiausių darbų prisiėmimas",
+    "com": "Nurodymų davimas ir rezultatų tikrinimas"
+  },
+  "sits": [
+    {
+      "who": "Rachel",
+      "role": "Klientų vadybininkas",
+      "say": "„Klientas įtūžęs. Praleidome terminą, ir jie grasina pasitraukti. Komandoje panika.“",
+      "o": [
+        [
+          "com",
+          "Perimk valdymą: kiekvienam paskirk, ką taisyti, ir kas valandą pasitikrink, kaip sekasi."
+        ],
+        [
+          "vis",
+          "Primink visiems, kodėl šis klientas svarbus ir kaip atrodo „grįžimas į vėžes“, o paskui leisk jiems dirbti."
+        ],
+        [
+          "aff",
+          "Pirmiausia nuramink komandą: niekas nėra kaltas, o tai įveiksime kartu."
+        ],
+        [
+          "pac",
+          "Šį vakarą perimk kliento darbą į savo rankas, kad jis būtų atliktas teisingai."
+        ]
+      ]
+    },
+    {
+      "who": "Leo",
+      "role": "Vyresnysis analitikas",
+      "say": "„Atsiprašau, mano paskutinėse dviejose ataskaitose buvo klaidų. Pastaruoju metu turiu labai daug darbų.“",
+      "o": [
+        [
+          "coa",
+          "Paklausk, kas trukdo, ir susitarkite dėl vieno pakeitimo, kurį išbandysite kartu."
+        ],
+        [
+          "aff",
+          "Pasakyk jam, kad nesijaudintų — visiems pasitaiko nesėkmingų savaičių — ir palengvink jo darbo krūvį."
+        ],
+        [
+          "com",
+          "Aiškiai pasakyk, kad klaidų daugiau neturi būti, ir mėnesį peržiūrinėk visus jo darbus."
+        ],
+        [
+          "dem",
+          "Paklausk komandos, kaip teisingiau pasidalinti darbo krūvį."
+        ]
+      ]
+    },
+    {
+      "who": "Maya",
+      "role": "Dizaineris",
+      "say": "„Įmonė vėl pakeitė strategiją. Iš tiesų niekam neaišku, ką dabar turėtume daryti.“",
+      "o": [
+        [
+          "vis",
+          "Nupiešk naują viziją: kur einame, kodėl ir kaip į tai telpa mūsų darbas."
+        ],
+        [
+          "dem",
+          "Surengk dirbtuves, kuriose komanda pati nuspręs, kaip prisitaikyti."
+        ],
+        [
+          "com",
+          "Išdalink naujus prioritetus ir tikėkis, kad visi nuo šiandien jų laikysis."
+        ],
+        [
+          "coa",
+          "Susitink su kiekvienu atskirai ir pamatyk, kaip pokytis veikia jo tikslus ir tobulėjimą."
+        ]
+      ]
+    },
+    {
+      "who": "Priya",
+      "role": "Klientų vadovas",
+      "say": "„Tom nuolat keičia mano dokumentus nieko neklausęs. Daugiau su juo dirbti nebegaliu.“",
+      "o": [
+        [
+          "aff",
+          "Pasodink juos kartu, išklausyk abu ir padėk atstatyti jų santykius."
+        ],
+        [
+          "dem",
+          "Leisk visai komandai susitarti dėl naujų taisyklių bendriems dokumentams."
+        ],
+        [
+          "coa",
+          "Pamokyk kiekvieną iš jų, kaip tiesiogiai ir ramiai kelti problemas."
+        ],
+        [
+          "pac",
+          "Perimk bendrus dokumentus į savo rankas, kad nebebūtų dėl ko ginčytis."
+        ]
+      ]
+    },
+    {
+      "who": "Tom",
+      "role": "Jaunesnysis specialistas",
+      "say": "„Man įstrigo ši ataskaita. Gal galėtum tiesiog ją padaryti? Tu tai padarysi žymiai greičiau nei aš.“",
+      "o": [
+        [
+          "coa",
+          "Paklausk, ką jis jau bandė, ir padėk jam pačiam rasti kitą žingsnį."
+        ],
+        [
+          "pac",
+          "Padaryk tai greitai pats: terminas svarbesnis."
+        ],
+        [
+          "vis",
+          "Paaiškink, kam reikalinga ataskaita ir kaip atrodo puiki ataskaita, o tada leisk jam pabandyti."
+        ],
+        [
+          "aff",
+          "Pasakyk jam, kad užstrigti – visiškai normalu, ir būk šalia, kol jis dirba."
+        ]
+      ]
+    },
+    {
+      "who": "Daniel",
+      "role": "Tavo vadovas",
+      "say": "„Biudžetai aptempti. Tavo komanda iki penktadienio turi atsisakyti vieno iš savo trijų projektų.“",
+      "o": [
+        [
+          "dem",
+          "Pasidalink skaičiais su komanda ir kartu nuspręskite, kurį projektą atsisakyti."
+        ],
+        [
+          "vis",
+          "Pasirink remdamasis ilgalaikiu tikslu, o sprendimą ir jo priežastį paaiškink visiems."
+        ],
+        [
+          "pac",
+          "Atsisakyk silpniausio projekto ir skatink komandą greičiau baigti likusius du."
+        ],
+        [
+          "com",
+          "Nuspręsk pats jau šiandien ir paskelbk sprendimą. Diskutuoti nereikia."
+        ]
+      ]
+    }
+  ],
+  "speech": [
+    {
+      "slot": "1 · Pradžia",
+      "o": [
+        [
+          "vis",
+          "Kuriame tai, ką mūsų klientai pamils, o šis ketvirtis mus priartina prie tikslo."
+        ],
+        [
+          "aff",
+          "Visų pirma – dėkoju. Praėjęs ketvirtis buvo sunkus, ir mačiau, kaip stipriai jūs vieni kitus rėmėte."
+        ],
+        [
+          "com",
+          "Praėjęs ketvirtis nebuvo pakankamai geras. Nuo šiandien tai keičiasi."
+        ],
+        [
+          "pac",
+          "Šį ketvirtį sau pasistatiau labai aukštą kartelę ir iš jūsų tikiuosi tokio pat tempo."
+        ]
+      ]
+    },
+    {
+      "slot": "2 · Planas",
+      "o": [
+        [
+          "dem",
+          "Noriu išgirsti jūsų idėjas. Po pietų kartu sudarykime planą."
+        ],
+        [
+          "coa",
+          "Kiekvienas iš jūsų gaus po vieną ambicingą tikslą, o aš kas savaitę susitiksiu su jumis, kad padėčiau jums augti."
+        ],
+        [
+          "com",
+          "Štai tikslai ir tai, kas už kiekvieną jų atsako. Jokių išimčių."
+        ],
+        [
+          "vis",
+          "Mūsų tikslas: būti komanda, kuria klientai labiausiai pasitiki. Kaip ten prieisime – spręskite patys."
+        ]
+      ]
+    },
+    {
+      "slot": "3 · Pabaiga",
+      "o": [
+        [
+          "aff",
+          "Nesvarbu, kas atsitiks, – mes laikomės kartu. Mano durys visada atviros."
+        ],
+        [
+          "dem",
+          "Pasakykite man sąžiningai, ką manote apie šį planą. Aš klausau."
+        ],
+        [
+          "coa",
+          "Tikiu, kad kiekvienas iš jūsų gali pasiekti daugiau, nei manote. Įrodykime tai."
+        ],
+        [
+          "pac",
+          "Judėkime greitai. Vadovausiu pavyzdžiu."
+        ]
+      ]
+    }
+  ],
+  "rank": {
+    "vis": "Visi žino, kur einame ir kodėl",
+    "coa": "Žmonės auga ir mokosi naujų įgūdžių",
+    "aff": "Komanda gerai jaučiasi dirbdama kartu",
+    "dem": "Visi gali pasisakyti priimant sprendimus",
+    "pac": "Greitai pateikiame aukščiausios kokybės rezultatus",
+    "com": "Aiškios instrukcijos, jokių nesusipratimų"
+  },
+  "types": {
+    "vis": [
+      "Vizionierius",
+      "Sekite paskui mane",
+      "Tu žmonėms aiškiai parodai, kur eini ir kodėl tai svarbu, o paskui pasitiki jais – tegu kiekvienas ras savo kelią. Žmonės jaučia, kad jų darbas turi prasmę.",
+      "Vizija"
+    ],
+    "coa": [
+      "Koučeris",
+      "Pabandykite tai",
+      "Tu investuoji į žmonių tobulėjimą. Teiraujiesi, vedi ir duodi grįžtamąjį ryšį, kad kiekvienas laikui bėgant taptų geresnis.",
+      "Koučingas"
+    ],
+    "aff": [
+      "Harmonizuotojas",
+      "Žmonės – svarbiausia",
+      "Tu kuri pasitikėjimą, šilumą ir ištikimybę. Tavo komanda žino, kad gali pasikliauti tavimi, ypač kai viskas klostosi ne taip.",
+      "Draugiškas"
+    ],
+    "dem": [
+      "Bendradarbis",
+      "Ką manote?",
+      "Įtrauki žmones į sprendimus ir vertini jų idėjas. Planas priklauso komandai, nes ji pati padėjo jį kurti.",
+      "Demokratas"
+    ],
+    "pac": [
+      "Tempo lyderis",
+      "Daryk kaip aš, dabar",
+      "Keli labai aukštus standartus ir rodydi pavyzdį. Darbai atliekami greitai, dažnai todėl, kad sunkiausias dalis atlieki pats.",
+      "Etaloninis"
+    ],
+    "com": [
+      "Vadas",
+      "Daryk, ką liepiu",
+      "Perimi vairą, duodi aiškius nurodymus ir tikiesi, kad jie bus vykdomi. Krizės metu greitai atkuria tvarką.",
+      "Įsakminis"
+    ]
+  },
+  "styles": {
+    "vis": [
+      "Skatina pasišventimą, susiesdamas kasdienį darbą su didesniu tikslu.",
+      "kai reikia pokyčių arba kryptis neaiški.",
+      "su ekspertais, kurie išmano daugiau nei tu, – ten tai gali skambėti kaip tuščios kalbos.",
+      "Kitą susirinkimą pradėk viena minute apie tai, kur komanda eina ir kodėl."
+    ],
+    "coa": [
+      "Vysto žmones ilgalaikėje perspektyvoje – per klausimus ir grįžtamąjį ryšį.",
+      "kai žmonės nori augti ir yra atviri grįžtamajam ryšiui.",
+      "kai kas nors priešinasi pokyčiams arba kai nėra laiko.",
+      "Kartą per savaitę paklausk komandos nario „Ką bandytum?“, o tik tada atsakyk."
+    ],
+    "aff": [
+      "Kuria harmoniją, pasitikėjimą ir emocinį saugumą.",
+      "kai pasitikėjimas sulaužytas arba komanda patiria stresą.",
+      "jei taikomas vienas, gali leisti, kad prastas darbas liktų nepataisytas.",
+      "Pokalbius vienas su vienu pradėk klausimu, kaip žmogus jaučiasi, o ne tik kaip sekasi darbui."
+    ],
+    "dem": [
+      "Kuria sutarimą ir naujas idėjas, leisdamas pasisakyti kiekvienam.",
+      "kai reikia pritarimo arba komanda išmano daugiau nei tu.",
+      "krizės metu arba kai tai virsta begaliniais susirinkimais.",
+      "Prieš kito sprendimo priėmimą paprašyk komandos dviejų idėjų ir vieną jų panaudok."
+    ],
+    "pac": [
+      "Užtikrina greitus ir aukštos kokybės rezultatus, keldamas aukštą kartelę.",
+      "su kvalifikuota, motyvuota komanda, kuriai reikia nedaug nurodymų.",
+      "ilgai taikomas, jis išvargina žmones ir užgesina jų iniciatyvą.",
+      "Perduok kitam vieną užduotį, kurią paprastai atlieki pats, ir vietoj to padėk žmogui augti."
+    ],
+    "com": [
+      "Sukuria tvarką ir greitį, perimdamas visišką kontrolę.",
+      "tikroje krizėje arba su žmogumi, kuris nuolat laužia susitartas taisykles.",
+      "dažnai taikomas, jis naikina motyvaciją, atsakomybės jausmą ir kūrybiškumą.",
+      "Tiesioginius nurodymus pasilik kritinėms situacijoms; įprastu metu paaiškink, kodėl."
+    ]
+  }
+}

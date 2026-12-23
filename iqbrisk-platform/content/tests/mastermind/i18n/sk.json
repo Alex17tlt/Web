@@ -1,0 +1,569 @@
+{
+  "minutes": "12",
+  "maps": [
+    {
+      "g": [
+        "K....",
+        "TTW..",
+        "W...H",
+        "...T.",
+        "..WT."
+      ],
+      "c": [
+        [
+          "dir",
+          "H",
+          "W"
+        ],
+        [
+          "adj",
+          "T"
+        ],
+        [
+          "nadj",
+          "W"
+        ],
+        [
+          "row",
+          "W"
+        ]
+      ],
+      "a": [
+        2,
+        3
+      ]
+    },
+    {
+      "g": [
+        ".T...",
+        "WT...",
+        "KT.T.",
+        "..W..",
+        "...WH"
+      ],
+      "c": [
+        [
+          "dir",
+          "H",
+          "N"
+        ],
+        [
+          "row",
+          "W"
+        ],
+        [
+          "nadj",
+          "T"
+        ],
+        [
+          "col",
+          "W"
+        ]
+      ],
+      "a": [
+        3,
+        0
+      ]
+    },
+    {
+      "g": [
+        "...T.",
+        "T..KW",
+        "....W",
+        "..WHT",
+        "..T.."
+      ],
+      "c": [
+        [
+          "nadj",
+          "K"
+        ],
+        [
+          "col",
+          "W"
+        ],
+        [
+          "nadj",
+          "W"
+        ],
+        [
+          "dir",
+          "K",
+          "W"
+        ]
+      ],
+      "a": [
+        0,
+        2
+      ]
+    },
+    {
+      "g": [
+        "W..TW",
+        "...T.",
+        ".W.H.",
+        "....T",
+        ".T.K."
+      ],
+      "c": [
+        [
+          "nadj",
+          "W"
+        ],
+        [
+          "dir",
+          "K",
+          "N"
+        ],
+        [
+          "dir",
+          "H",
+          "W"
+        ],
+        [
+          "col",
+          "W"
+        ]
+      ],
+      "a": [
+        3,
+        0
+      ]
+    },
+    {
+      "g": [
+        "HW...",
+        "T....",
+        ".TT..",
+        "W.T..",
+        ".W..K"
+      ],
+      "c": [
+        [
+          "dist",
+          "K",
+          4
+        ],
+        [
+          "dir",
+          "K",
+          "W"
+        ],
+        [
+          "nadj",
+          "T"
+        ],
+        [
+          "dir",
+          "H",
+          "E"
+        ]
+      ],
+      "a": [
+        1,
+        3
+      ]
+    },
+    {
+      "g": [
+        "T....",
+        "W.TT.",
+        "H..W.",
+        "...TW",
+        "....K"
+      ],
+      "c": [
+        [
+          "dir",
+          "K",
+          "W"
+        ],
+        [
+          "nadj",
+          "H"
+        ],
+        [
+          "col",
+          "W"
+        ],
+        [
+          "nadj",
+          "T"
+        ]
+      ],
+      "a": [
+        4,
+        0
+      ]
+    }
+  ],
+  "tunnels": [
+    {
+      "at": 0.35,
+      "near": 20,
+      "risk": 40,
+      "far": 60
+    },
+    {
+      "at": 0.45,
+      "near": 40,
+      "risk": 30,
+      "far": 70
+    },
+    {
+      "at": 0.3,
+      "near": 30,
+      "risk": 50,
+      "far": 60
+    }
+  ],
+  "lasers": [
+    {
+      "row": 1,
+      "targets": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "walls": [
+        [
+          1,
+          4
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "max": 2,
+      "min": 3
+    },
+    {
+      "row": 2,
+      "targets": [
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "walls": [
+        [
+          2,
+          4
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "min": 4
+    },
+    {
+      "row": 0,
+      "targets": [
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "walls": [
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "min": 5
+    }
+  ],
+  "ui": {
+    "tag": "Strategická myseľ · 12 minút",
+    "title": "Myslíš ako <em>mozg operácie</em>?",
+    "desc": "Kop tunel, ohýbaj svetlo zrkadlami, usvedči ľudí z protirečení, zostaň v pokoji aj pri provokáciách a nájdi ukrytý poklad. Päť zručností, jeden profil.",
+    "parts": "častí",
+    "minutes": "minút",
+    "typesN": "typov",
+    "start": "Spustiť test",
+    "go": "Štart",
+    "partOf": "Časť {n} z {t}",
+    "next": "Ďalej",
+    "rules": [
+      "Každá úloha je praktická: žiadne osobnostné odpovede typu správne/nesprávne.",
+      "Niektoré úlohy testujú trpezlivosť, iné rýchlosť a presnosť.",
+      "Pred každou úlohou si prečítaj krátke pokyny.",
+      "Ak opustíš aplikáciu, všetko sa pozastaví."
+    ],
+    "disclaimer": "Tento test meria päť praktických zručností pomocou krátkych úloh: trpezlivosť pri odmenách, plánovanie dopredu, odhaľovanie nezrovnalostí, ovládanie impulzov pri provokáciách a deduktívnu logiku. Je to hravé sebahodnotenie, nie klinický ani štandardizovaný test.",
+    "sec": {
+      "pat": {
+        "name": "Trpezlivosť",
+        "title": "Tunel",
+        "instr": "Podrž tlačidlo a kop smerom k východu. V polovici cesty nájdeš riskantnú skratku: využi ju alebo kopaj ďalej. Tri tunely."
+      },
+      "str": {
+        "name": "Stratégia",
+        "title": "Laserový robot",
+        "instr": "Pomôž robotu prebudiť laserom každý spiaci kryštál. Umiestni zrkadlá, aby lúč menil smer. Lúč sa pohybuje s každým ťahom, ale čím menej ťahov použiješ, tým vyššie skóre dosiahneš. Tri hádanky."
+      },
+      "ppl": {
+        "name": "Čítanie ľudí",
+        "title": "Niečo nesedí",
+        "instr": "Päť ľudí ti porozpráva niečo o sebe. V každom príbehu ťukni na vetu, ktorá je v rozpore s inou."
+      },
+      "cmp": {
+        "name": "Sebaovládanie",
+        "title": "Zostaň v pokoji",
+        "instr": "40 sekúnd ťukaj na pokojné tváre a nikdy na tie nahnevané, bez ohľadu na to, čo ti obrazovka napíše."
+      },
+      "lgc": {
+        "name": "Logika",
+        "title": "Skrytý poklad",
+        "instr": "Využi indície a nájdi jediné políčko, pod ktorým je zakopaný poklad. Vylúč políčka a potom kopni len raz."
+      }
+    },
+    "patQ": "Kop smerom k východu",
+    "patH": "Podrž tlačidlo pre kopanie, pusti ho pre pauzu.",
+    "tunnelN": "Tunel {n} z {t}",
+    "points": "Body",
+    "riskW": "riziko",
+    "safeW": "bezpečne",
+    "hold": "Podrž pre kopanie",
+    "climb": "Vylez tu von",
+    "keep": "Kopaj ďalej",
+    "caught": "Na skratke ťa prichytili! Tentoraz bez bodov.",
+    "gotP": "+{p} bodov",
+    "strQ": "Prebuď každý kryštál",
+    "strH": "Najprv si to rozmysli: každé ťuknutie sa počíta ako ťah.",
+    "strTip": "Ťukni na políčko: umiestni zrkadlo, otoč ho, odstráň ho",
+    "moves": "Ťahy: {n}",
+    "mirrorsW": "Zrkadlá:",
+    "skipB": "Preskočiť hádanku",
+    "mirrors": "Zrkadlá: {n} z 3",
+    "shots": "Zostáva výstrelov: {n}",
+    "fire": "Vystreliť lúč",
+    "lzOk": "Skvelé! Vyriešené v {n} ťahoch.",
+    "lzNo": "Došli ti výstrely. Pokračujeme.",
+    "pplQ": "Nájdi, čo nesedí",
+    "pplH": "Ťukni na vetu, ktorá odporuje inej vete.",
+    "pplOk": "Dobré oko!",
+    "pplNo": "Nie úplne. Zvýraznené vety si navzájom odporujú.",
+    "cmpQ": "Ťukaj len na pokojné tváre",
+    "cmpH": "Ignoruj nahnevané tváre a všetko, čo ti obrazovka povie.",
+    "startB": "Štart",
+    "tapIt": "Ťukaj",
+    "dontTap": "Netťukaj",
+    "taunts": [
+      "Príliš pomaly!",
+      "To je všetko, čo dokážeš?",
+      "Všetci ostatní sú rýchlejší.",
+      "No poď, ponáhľaj sa!",
+      "Jedna ti ušla!",
+      "Vážne?"
+    ],
+    "cmpRes": "Hotovo! Ťuknuté nahnevané tváre: {c}. Zmeškané pokojné tváre: {m}.",
+    "lgcQ": "Nájdi poklad",
+    "lgcH": "„vedľa“ a „kroky“ sa počítajú len hore, dole, vľavo a vpravo.",
+    "markB": "Vylúčiť",
+    "digB": "Kopni tu",
+    "lgcOk": "Poklad nájdený!",
+    "lgcNo": "Nič tu nie je. Truhla bola na vyznačenom políčku.",
+    "noun": {
+      "T": "strom",
+      "W": "voda",
+      "H": "dom",
+      "K": "skala"
+    },
+    "noun2": {
+      "T": "strom",
+      "W": "voda",
+      "H": "dom",
+      "K": "skala"
+    },
+    "cl": {
+      "adj": "Je vedľa {a}.",
+      "nadj": "Nie je vedľa {a}.",
+      "row": "Je v tom istom riadku ako {a}.",
+      "col": "Je v tom istom stĺpci ako {a}.",
+      "dist": "Je presne {k} krokov od {a}.",
+      "dir": "Je {d} ako {a}."
+    },
+    "dirs": {
+      "N": "o riadok vyššie",
+      "S": "o riadok nižšie",
+      "E": "in a column to the right of",
+      "W": "in a column to the left of"
+    },
+    "index": "Mind index",
+    "yourType": "Your type",
+    "trainK": "Train it:",
+    "tipH": "Your next step",
+    "again": "Take the test again",
+    "y": {
+      "pat": "You kept digging in {n} of 3 tunnels and scored {p} points.",
+      "strOk": "Puzzle {k}: solved in {n} moves.",
+      "strNo": "Puzzle {k}: not solved.",
+      "ppl": "You caught {n} of 5 contradictions.",
+      "cmp": "You tapped {c} of {p} angry faces and missed {m} calm ones.",
+      "lgc": "You found {n} of 2 treasures."
+    },
+    "backAria": "Back to tests",
+    "navLabel": "Tests",
+    "backTests": "Back to tests"
+  },
+  "people": [
+    {
+      "name": "Daniel",
+      "s": [
+        "I've been a vegetarian for ten years.",
+        "Last weekend I tried a new restaurant.",
+        "Their steak was the best I've ever had.",
+        "I'll definitely go back."
+      ],
+      "pair": [
+        0,
+        2
+      ]
+    },
+    {
+      "name": "Sophie",
+      "s": [
+        "Holidays at our house are always quiet.",
+        "I usually bring dessert.",
+        "I'm an only child, so it's just my parents and me.",
+        "Every year I fight with my brother over the last slice of pie."
+      ],
+      "pair": [
+        2,
+        3
+      ]
+    },
+    {
+      "name": "Marcus",
+      "s": [
+        "I grew up on a farm with lots of animals.",
+        "I'm badly allergic to cats.",
+        "Now I live in the city with my dog.",
+        "My two cats sleep on my pillow every night."
+      ],
+      "pair": [
+        1,
+        3
+      ]
+    },
+    {
+      "name": "Olivia",
+      "s": [
+        "I love travelling by train.",
+        "I've never been on a plane in my life.",
+        "Japan is my favourite country.",
+        "On my flight to Tokyo I watched three movies."
+      ],
+      "pair": [
+        1,
+        3
+      ]
+    },
+    {
+      "name": "Ethan",
+      "s": [
+        "I hate getting up early.",
+        "I work night shifts at a hospital.",
+        "I'm usually asleep by 10 pm.",
+        "Weekends are for long walks."
+      ],
+      "pair": [
+        1,
+        2
+      ]
+    }
+  ],
+  "types": {
+    "pat": [
+      "The Long Player",
+      "You wait for the right moment.",
+      "You can hold back from quick, risky wins and keep working toward the bigger prize. Time is on your side, because you use it.",
+      "Pick one goal that will take a year and plan the first small step this week."
+    ],
+    "str": [
+      "The Chess Player",
+      "You see several moves ahead.",
+      "You think in chains of cause and effect and set things up so that one move does the work of three.",
+      "Before your next decision, sketch three possible moves and how each could play out."
+    ],
+    "ppl": [
+      "The Reader",
+      "Všimneš si, čo nesedí.",
+      "Rozpory v príbehoch ti hneď padnú do oka. Ľudia ťa ťažko oklamú a ty cítiš, kedy položiť ešte jednu otázku.",
+      "Namiesto obviňovania skús klásť otvorené doplňujúce otázky: pravda sa väčšinou vynorí sama."
+    ],
+    "cmp": [
+      "Kamenná tvár",
+      "Nič ťa nedokáže vyviesť z rovnováhy.",
+      "Tlak a provokácie ťa nepohnú k chybám. Kým ostatní reagujú, ty si zachovávaš precíznosť.",
+      "Využi svoj pokoj na vedenie: v napätých chvíľach spomal tempo všetkým okolo seba."
+    ],
+    "lgc": [
+      "Lámač šifier",
+      "Stačí ti pár stôp a nájdeš odpoveď.",
+      "Spájaš roztrúsené fakty do jedného jasného záveru a baví ťa vylučovať nemožné.",
+      "Vyskúšaj náročnejšie logické úlohy s miernym časovým limitom a nabrusli tak rýchlosť aj presnosť."
+    ],
+    "master": [
+      "Mozok operácie",
+      "Trpezlivosť, stratégia a ťažko oklamateľná povaha.",
+      "Spájaš trpezlivosť, plánovanie, vhľad do ľudí, pokoj a logiku. Táto zriedkavá kombinácia ti umožňuje hrať dlhé hry a vyhrávať ich.",
+      "Nauč niekoho iného jednu zo svojich zručností: vysvetlením si ju ešte viac upevníš."
+    ]
+  },
+  "traits": {
+    "pat": [
+      "Trpezlivosť",
+      "Schopnosť vzdať sa rýchlej, riskantnej výhry kvôli väčšej a bezpečnejšej výhre neskôr.",
+      "Keď cítiš nutkanie uchmatnúť rýchlu výhru, počkaj ešte jeden krok a porovnaj oba výsledky."
+    ],
+    "str": [
+      "Stratégia",
+      "Plánovať niekoľko ťahov dopredu a vidieť, ako jeden krok vedie k ďalšiemu.",
+      "Skôr než začneš konať, prehraj si v hlave ďalšie tri ťahy, vrátane toho, čo sa môže pokaziť."
+    ],
+    "ppl": [
+      "Čítanie ľudí",
+      "Všimnúť si, keď to, čo niekto hovorí, nesedí.",
+      "Všímaj si detaily, ktoré sú v rozpore s tým, čo bolo povedané skôr, a polož pokojnú doplňujúcu otázku."
+    ],
+    "cmp": [
+      "Sebaovládanie",
+      "Zachovať pokoj a precíznosť, keď sa niekto snaží ťa ponáhľať alebo vyprovokovať.",
+      "Keď ťa niekto vyprovokuje, skôr než odpovieš, naberi jeden pomalý nádych. Rýchlosť za chybu stojí len zriedka."
+    ],
+    "lgc": [
+      "Logika",
+      "Spájať niekoľko stôp a nájsť jedinú odpoveď, ktorá sedí na všetky.",
+      "Najprv preškrtni to, čo je nemožné: odpoveď je často to, čo ostane."
+    ]
+  }
+}

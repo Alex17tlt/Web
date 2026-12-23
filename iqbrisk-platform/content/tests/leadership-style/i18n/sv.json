@@ -1,0 +1,475 @@
+{
+  "minutes": "12",
+  "team": [
+    {
+      "name": "Maya",
+      "skill": "design",
+      "learn": "client",
+      "look": [
+        "#F3D2B8",
+        "#C2652F",
+        "#F0506E"
+      ]
+    },
+    {
+      "name": "Leo",
+      "skill": "data",
+      "learn": null,
+      "look": [
+        "#B98563",
+        "#17142B",
+        "#3E63DD"
+      ]
+    },
+    {
+      "name": "Priya",
+      "skill": "client",
+      "learn": "data",
+      "look": [
+        "#8A5A3A",
+        "#17142B",
+        "#17C3A2"
+      ]
+    },
+    {
+      "name": "Tom",
+      "skill": "docs",
+      "learn": "design",
+      "look": [
+        "#F7C9A0",
+        "#E8C26A",
+        "#F2A13D"
+      ]
+    }
+  ],
+  "ui": {
+    "tag": "Ledarskapsstil · 12 minuter",
+    "title": "Vilken sorts <em>ledare</em> är du?",
+    "desc": "Planera din vecka, delegera under press, hantera tuffa stunder, håll ett tal för teamet och sätt dina prioriteringar. Bygger på de sex ledarskapsstilarna från Daniel Golemans forskning.",
+    "parts": "delar",
+    "minutes": "minuter",
+    "typesN": "stilar",
+    "start": "Starta testet",
+    "go": "Starta",
+    "partOf": "Del {n} av {t}",
+    "next": "Nästa",
+    "done": "Klar",
+    "rules": [
+      "I varje uppgift leder du ett team på fyra personer.",
+      "Agera som du verkligen skulle göra, inte som du tror att du borde.",
+      "En uppgift är tidsbegränsad. Allt pausas om du lämnar appen.",
+      "Det finns ingen bästa stil: varje stil passar olika situationer."
+    ],
+    "disclaimer": "Bygger på Daniel Golemans sex ledarskapsstilar (Harvard Business Review, 2000), hämtade från Hay/McBers forskning på över 3 000 chefer. Klimatsiffrorna är korrelationer som redovisas i den forskningen. Det här är en självskattning, inte ett standardiserat test.",
+    "sec": {
+      "week": {
+        "name": "Din vecka",
+        "title": "Planera dina 40 timmar",
+        "instr": "Du leder ett team på fyra personer. Fördela din arbetsvecka på sex olika typer av ledarskapsarbete."
+      },
+      "rush": {
+        "name": "Delegeringsruset",
+        "title": "Uppgifterna hopar sig",
+        "instr": "I 40 sekunder landar uppgifter i din inkorg. Dra varje uppgift till den person som ska göra den: en teammedlem, du själv eller ”Teamets val”. Håll koll på allas arbetsbelastning."
+      },
+      "sit": {
+        "name": "Tuffa stunder",
+        "title": "Vad gör du?",
+        "instr": "Sex verkliga situationer från teamlivet. Välj vad du faktiskt skulle göra."
+      },
+      "speech": {
+        "name": "Kickoffen",
+        "title": "Prata med ditt team",
+        "instr": "Efter ett tufft kvartal inleder du måndagsmötet. Bygg upp ditt tal i tre delar."
+      },
+      "rank": {
+        "name": "Dina prioriteringar",
+        "title": "Vad är viktigast?",
+        "instr": "Dra sex ledarskapsprioriteringar i din egen ordning, från viktigast till minst viktig."
+      }
+    },
+    "weekQ": "Hur lägger du dina 40 timmar?",
+    "weekH": "Flytta reglagen tills summan är exakt 40 timmar.",
+    "weekTot": "Din vecka",
+    "hrs": "h",
+    "hrsLeft": "{n} h kvar att planera",
+    "tooMany": "{n} h för många",
+    "rushQ": "Delegera innan uppgifterna löper ut",
+    "rushH": "Dra en uppgift till en person (eller tryck på den och sedan på personen).",
+    "inbox": "Inkorg",
+    "learns": "lär sig",
+    "me": "Jag",
+    "fastAll": "snabb på allt",
+    "pool": "Teamets val",
+    "poolD": "en volontär",
+    "doneW": "Klar",
+    "missedW": "Missad",
+    "startB": "Start",
+    "types": {
+      "design": "Design",
+      "data": "Data",
+      "client": "Kunder",
+      "docs": "Dokument"
+    },
+    "tasks": {
+      "design": [
+        "Logotypjustering",
+        "Banner",
+        "Appikon",
+        "Slide-look"
+      ],
+      "data": [
+        "Försäljningsrapport",
+        "Enkätstatistik",
+        "Dashboard",
+        "Prognos"
+      ],
+      "client": [
+        "Argt mejl",
+        "Kundsamtal",
+        "Demo",
+        "Offert"
+      ],
+      "docs": [
+        "Avtal",
+        "Mötesanteckningar",
+        "Faktura",
+        "Policy"
+      ]
+    },
+    "rushRes": "Tid! {d} av {t} uppgifter klara.",
+    "sitQ": "Vad gör du?",
+    "speechQ": "Bygg ditt kickoff-tal",
+    "speechH": "Välj en fras till varje del.",
+    "speechDone": "Talet är klart! Ditt team lyssnar.",
+    "rankQ": "Sätt dina prioriteringar i ordning",
+    "rankH": "Dra korten upp eller ner.",
+    "most": "Viktigast",
+    "least": "Minst viktigt",
+    "yourStyle": "Din främsta ledarskapsstil",
+    "flexHi": "Du använder aktivt {n} stilar. Goleman fann att ledare som behärskar fyra eller fler, särskilt Visionär, Sammanhållande, Demokratisk och Coachande, har bäst teamklimat och resultat.",
+    "flexLo": "Du förlitar dig främst på {n} stilar. Goleman fann att de mest effektiva ledarna växlar mellan fyra eller fler, beroende på situationen.",
+    "mixH": "Din stilmix",
+    "climH": "Prognos för teamklimatet",
+    "climT": "I Golemans forskning påverkade varje stil teamklimatet på olika sätt. Det här är vad din mix förutspår.",
+    "climLo": "Spänt",
+    "climHi": "Blomstrande",
+    "climGood": "Din mix pekar på ett motiverande klimat: {p}/100.",
+    "climMid": "Din mix pekar på ett blandat klimat: {p}/100.",
+    "climBad": "Din mix riskerar ett spänt klimat: {p}/100.",
+    "climSrc": "Korrelation mellan varje stil och det övergripande teamklimatet (Goleman, 2000).",
+    "rushRH": "Din delegationsrush",
+    "rDone": "Uppgifter klara",
+    "rSelf": "Gjorda av dig",
+    "rStretch": "Utmanande uppgifter givna till deltagare",
+    "rPool": "Lämnade åt teamet att välja",
+    "rMax": "Största arbetsbördan på en person",
+    "worksK": "Fungerar bäst:",
+    "failsK": "Bakslag:",
+    "tipH": "Ditt nästa steg",
+    "growT": "Utveckla din {s}-sida.",
+    "q1": "“",
+    "q2": "”",
+    "again": "Gör testet igen",
+    "backAria": "Tillbaka till testerna",
+    "navLabel": "Tester",
+    "backTests": "Tillbaka till testerna"
+  },
+  "week": {
+    "vis": "Förklarar målet och varför det spelar roll",
+    "coa": "Individuell coaching och feedback",
+    "aff": "Teamanda, avstämningar och firanden",
+    "dem": "Möten för att höra teamets idéer",
+    "pac": "Gör det svåraste arbetet själv",
+    "com": "Ger instruktioner och kontrollerar resultat"
+  },
+  "sits": [
+    {
+      "who": "Rachel",
+      "role": "Account manager",
+      "say": "\"Kunden är rasande. Vi missade deadlinen och de hotar med att lämna oss. Teamet går i panik.\"",
+      "o": [
+        [
+          "com",
+          "Ta kontroll: ge varje person en sak att fixa och hör av dig varje timme."
+        ],
+        [
+          "vis",
+          "Påminn alla om varför den här kunden är viktig och vad \"tillbaka på rätt spår\" innebär, och låt dem sedan jobba."
+        ],
+        [
+          "aff",
+          "Lugna teamet först: ingen har gjort fel, och vi tar oss igenom det här tillsammans."
+        ],
+        [
+          "pac",
+          "Ta över kundarbetet själv ikväll så att det blir gjort ordentligt."
+        ]
+      ]
+    },
+    {
+      "who": "Leo",
+      "role": "Senior analytiker",
+      "say": "\"Förlåt, mina två senaste rapporter innehöll fel. Jag har haft mycket på tallriken på sistone.\"",
+      "o": [
+        [
+          "coa",
+          "Fråga vad som står i vägen och kom överens om en förändring att prova tillsammans."
+        ],
+        [
+          "aff",
+          "Säg till honom att inte oroa sig, alla har svaga veckor, och lätta på hans arbetsbörda."
+        ],
+        [
+          "com",
+          "Gör klart att det inte får bli några fler misstag, och granska allt hans arbete i en månad."
+        ],
+        [
+          "dem",
+          "Fråga teamet hur arbetsbördan kan fördelas mer rättvist."
+        ]
+      ]
+    },
+    {
+      "who": "Maya",
+      "role": "Designer",
+      "say": "\"Företaget bytte strategi igen. Ärligt talat vet ingen vad vi ska göra nu.\"",
+      "o": [
+        [
+          "vis",
+          "Måla upp den nya bilden: vart vi är på väg, varför och hur vårt arbete passar in."
+        ],
+        [
+          "dem",
+          "Håll en workshop där teamet bestämmer hur de ska anpassa sig."
+        ],
+        [
+          "com",
+          "Dela ut nya prioriteringar och förvänta dig att alla följer dem från och med idag."
+        ],
+        [
+          "coa",
+          "Träffa varje person för att se hur förändringen påverkar deras mål och utveckling."
+        ]
+      ]
+    },
+    {
+      "who": "Priya",
+      "role": "Kundansvarig",
+      "say": "\"Tom ändrar i mina dokument hela tiden utan att fråga. Jag kan inte jobba med honom längre.\"",
+      "o": [
+        [
+          "aff",
+          "Samla dem, lyssna på båda och hjälp dem att laga relationen."
+        ],
+        [
+          "dem",
+          "Låt hela teamet komma överens om nya regler för delade dokument."
+        ],
+        [
+          "coa",
+          "Coacha var och en av dem i att ta upp problem direkt och lugnt."
+        ],
+        [
+          "pac",
+          "Ta över de delade dokumenten själv, så att det inte finns något att bråka om."
+        ]
+      ]
+    },
+    {
+      "who": "Tom",
+      "role": "Junior specialist",
+      "say": "\"Jag har kört fast i den här rapporten. Kan du inte bara göra den? Du är mycket snabbare än mig.\"",
+      "o": [
+        [
+          "coa",
+          "Fråga vad han har testat hittills och vägled honom att hitta nästa steg själv."
+        ],
+        [
+          "pac",
+          "Gör det snabbt själv: deadlinen är viktigare."
+        ],
+        [
+          "vis",
+          "Förklara vad rapporten är till för och hur en bra sådan ser ut, låt honom sedan prova själv."
+        ],
+        [
+          "aff",
+          "Lugna honom med att det är normalt att köra fast och stanna kvar hos honom medan han jobbar."
+        ]
+      ]
+    },
+    {
+      "who": "Daniel",
+      "role": "Din chef",
+      "say": "\"Budgeten är knapp. Ditt team måste lägga ner ett av sina tre projekt senast på fredag.\"",
+      "o": [
+        [
+          "dem",
+          "Visa siffrorna för teamet och bestäm tillsammans vilket projekt som ska läggas ner."
+        ],
+        [
+          "vis",
+          "Välj utifrån det långsiktiga målet och förklara valet och skälet för alla."
+        ],
+        [
+          "pac",
+          "Lägg ner det svagaste projektet och pusha teamet att klara de andra två snabbare."
+        ],
+        [
+          "com",
+          "Bestäm själv idag och meddela beslutet. Ingen diskussion behövs."
+        ]
+      ]
+    }
+  ],
+  "speech": [
+    {
+      "slot": "1 · Inledning",
+      "o": [
+        [
+          "vis",
+          "Vi bygger något som våra kunder kommer att älska, och det här kvartalet tar oss närmare dit."
+        ],
+        [
+          "aff",
+          "Först: tack. Förra kvartalet var tufft, och jag såg hur mycket ni stöttade varandra."
+        ],
+        [
+          "com",
+          "Förra kvartalet var inte bra nog. Det ändras idag."
+        ],
+        [
+          "pac",
+          "Jag har satt en mycket hög ribba för mig själv det här kvartalet, och jag förväntar mig samma tempo av er."
+        ]
+      ]
+    },
+    {
+      "slot": "2 · Planen",
+      "o": [
+        [
+          "dem",
+          "Jag vill ha era idéer. Vi bygger planen tillsammans i eftermiddag."
+        ],
+        [
+          "coa",
+          "Var och en av er får ett utmanande mål, och jag träffar er varje vecka för att hjälpa er växa."
+        ],
+        [
+          "com",
+          "Här är målen och vem som äger vart och ett. Inga undantag."
+        ],
+        [
+          "vis",
+          "Vårt mål: att vara teamet som kunderna litar mest på. Hur vi når dit är upp till er."
+        ]
+      ]
+    },
+    {
+      "slot": "3 · Avslut",
+      "o": [
+        [
+          "aff",
+          "Vad som än händer håller vi ihop. Min dörr är alltid öppen."
+        ],
+        [
+          "dem",
+          "Säg ärligt vad ni tycker om den här planen. Jag lyssnar."
+        ],
+        [
+          "coa",
+          "Jag tror att var och en av er kan mer än ni tror. Låt oss bevisa det."
+        ],
+        [
+          "pac",
+          "Vi sätter fart. Jag går före med gott exempel."
+        ]
+      ]
+    }
+  ],
+  "rank": {
+    "vis": "Alla vet vart vi är på väg och varför",
+    "coa": "Människor växer och lär sig nya färdigheter",
+    "aff": "Teamet trivs med att jobba tillsammans",
+    "dem": "Alla har ett ord med i besluten",
+    "pac": "Vi levererar toppkvalitet, snabbt",
+    "com": "Tydliga instruktioner, ingen förvirring"
+  },
+  "types": {
+    "vis": [
+      "Visionären",
+      "Följ med mig",
+      "Du ger människor en tydlig bild av vart du är på väg och varför det spelar roll, och litar sedan på att de hittar sin egen väg dit. Människor känner att deras arbete har mening.",
+      "Visionär"
+    ],
+    "coa": [
+      "Coachen",
+      "Testa det här",
+      "Du investerar i människors utveckling. Du frågar, vägleder och ger feedback, så att varje person blir bättre med tiden.",
+      "Coaching"
+    ],
+    "aff": [
+      "Harmonisören",
+      "Människan först",
+      "Du bygger förtroende, värme och lojalitet. Ditt team vet att du har deras rygg, särskilt när det går fel.",
+      "Affiliativ"
+    ],
+    "dem": [
+      "Samarbetaren",
+      "Vad tycker du?",
+      "Du involverar människor i beslut och värdesätter deras idéer. Teamet äger planen eftersom de hjälpte till att skapa den.",
+      "Demokratisk"
+    ],
+    "pac": [
+      "Temposättaren",
+      "Gör som jag gör, nu",
+      "Du ställer mycket höga krav och föregår med gott exempel. Saker blir klara snabbt, ofta för att du gör de svåraste delarna själv.",
+      "Temposättande"
+    ],
+    "com": [
+      "Befälhavaren",
+      "Gör som jag säger",
+      "Du tar kommandot, ger tydliga order och förväntar dig att de följs. I en kris skapar du ordning snabbt.",
+      "Bestämmande"
+    ]
+  },
+  "styles": {
+    "vis": [
+      "Bygger engagemang genom att koppla vardagsarbetet till ett större mål.",
+      "när förändring behövs eller riktningen är otydlig.",
+      "med experter som kan mer än du, där det kan låta som tomt prat.",
+      "Starta ditt nästa möte med en minut om vart teamet är på väg och varför."
+    ],
+    "coa": [
+      "Utvecklar människor på lång sikt genom frågor och feedback.",
+      "när människor vill växa och är öppna för feedback.",
+      "när någon motsätter sig förändring, eller när det inte finns tid.",
+      "En gång i veckan, fråga en teammedlem ”Vad skulle du prova?” innan du ger ditt svar."
+    ],
+    "aff": [
+      "Skapar harmoni, förtroende och känslomässig trygghet.",
+      "när förtroendet har brutits eller teamet står under press.",
+      "på egen hand kan det innebära att svaga prestationer aldrig rätas upp.",
+      "Börja enskilda samtal med att fråga hur personen mår, inte bara hur arbetet går."
+    ],
+    "dem": [
+      "Bygger enighet och nya idéer genom att ge alla en röst.",
+      "när du behöver att alla är med, eller när teamet kan mer än du.",
+      "i en kris, eller när det blir ändlösa möten.",
+      "Innan du fattar ditt nästa beslut, be teamet om två idéer och använd en av dem."
+    ],
+    "pac": [
+      "Driver fram snabba resultat med hög kvalitet genom att sätta ribban högt.",
+      "med ett skickligt, motiverat team som behöver lite vägledning.",
+      "om det används länge, bränner det ut människor och dödar deras initiativ.",
+      "Delegera en uppgift som du normalt skulle göra själv, och coacha i stället."
+    ],
+    "com": [
+      "Ger ordning och fart genom att ta full kontroll.",
+      "i en riktig kris, eller med någon som gång på gång bryter överenskomna regler.",
+      "om det används ofta, dödar det motivation, ägarskap och kreativitet.",
+      "Spara direkta order till nödlägen; i normala tider, förklara varför."
+    ]
+  }
+}

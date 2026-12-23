@@ -1,0 +1,475 @@
+{
+  "minutes": "12",
+  "team": [
+    {
+      "name": "Maya",
+      "skill": "design",
+      "learn": "client",
+      "look": [
+        "#F3D2B8",
+        "#C2652F",
+        "#F0506E"
+      ]
+    },
+    {
+      "name": "Leo",
+      "skill": "data",
+      "learn": null,
+      "look": [
+        "#B98563",
+        "#17142B",
+        "#3E63DD"
+      ]
+    },
+    {
+      "name": "Priya",
+      "skill": "client",
+      "learn": "data",
+      "look": [
+        "#8A5A3A",
+        "#17142B",
+        "#17C3A2"
+      ]
+    },
+    {
+      "name": "Tom",
+      "skill": "docs",
+      "learn": "design",
+      "look": [
+        "#F7C9A0",
+        "#E8C26A",
+        "#F2A13D"
+      ]
+    }
+  ],
+  "ui": {
+    "tag": "Vezetői stílus · 12 perc",
+    "title": "Milyen <em>vezető</em> vagy?",
+    "desc": "Tervezd meg a heted, delegálj nyomás alatt, kezeld a nehéz pillanatokat, tarts beszédet a csapatodnak, és határozd meg a prioritásaidat. Daniel Goleman kutatásának hat vezetői stílusán alapul.",
+    "parts": "rész",
+    "minutes": "perc",
+    "typesN": "stílus",
+    "start": "Teszt indítása",
+    "go": "Kezdés",
+    "partOf": "{n}. rész / {t}",
+    "next": "Tovább",
+    "done": "Kész",
+    "rules": [
+      "Minden feladatnál egy négyfős csapatot vezetsz.",
+      "Úgy cselekedj, ahogy valóban tennél, ne ahogy szerinted kellene.",
+      "Az egyik feladat időzített. Minden szünetel, ha elhagyod az alkalmazást.",
+      "Nincs legjobb stílus: mindegyik más helyzethez illik."
+    ],
+    "disclaimer": "A hat vezetői stílus Daniel Goleman kutatásán alapul (Harvard Business Review, 2000), amely a Hay/McBer több mint 3000 vezető bevonásával végzett vizsgálatból származik. A klímaadatok az adott kutatásban közölt korrelációk. Ez egy önértékelés, nem standardizált teszt.",
+    "sec": {
+      "week": {
+        "name": "A heted",
+        "title": "Tervezd meg a 40 órádat",
+        "instr": "Egy négyfős csapatot vezetsz. Oszd szét a munkahetetedet hatféle vezetői tevékenység között."
+      },
+      "rush": {
+        "name": "Delegálási rohanás",
+        "title": "Halmozódnak a feladatok",
+        "instr": "40 másodpercig folyamatosan érkeznek a feladatok a beérkeződbe. Húzd mindegyiket arra, akinek meg kell csinálnia: egy csapattársra, magadra vagy a „Csapat dönt” opcióra. Figyeld mindenki terhelését."
+      },
+      "sit": {
+        "name": "Nehéz pillanatok",
+        "title": "Mit tennél?",
+        "instr": "Hat valós helyzet a csapatéletből. Válaszd ki, mit tennél a valóságban."
+      },
+      "speech": {
+        "name": "A nyitóértekezlet",
+        "title": "Beszélj a csapatodhoz",
+        "instr": "Egy nehéz negyedév után te nyitod a hétfői megbeszélést. Állítsd össze a beszéded három részből."
+      },
+      "rank": {
+        "name": "A prioritásaid",
+        "title": "Mi a legfontosabb?",
+        "instr": "Húzd a hat vezetői prioritást a saját sorrendedbe, a legfontosabbtól a legkevésbé fontosig."
+      }
+    },
+    "weekQ": "Hogyan töltöd a 40 órádat?",
+    "weekH": "Mozgasd a csúszkákat, amíg az összesen pontosan 40 óra lesz.",
+    "weekTot": "A heted",
+    "hrs": "ó",
+    "hrsLeft": "Még {n} óra a tervezéshez",
+    "tooMany": "{n} óra a többlet",
+    "rushQ": "Delegálj, mielőtt a feladatok lejárnak",
+    "rushH": "Húzz egy feladatot egy személyre (vagy koppints a feladatra, majd a személyre).",
+    "inbox": "Beérkező",
+    "learns": "tanul",
+    "me": "Én",
+    "fastAll": "mindenben gyors",
+    "pool": "Csapat dönt",
+    "poolD": "önkéntes",
+    "doneW": "Kész",
+    "missedW": "Kihagyva",
+    "startB": "Kezdés",
+    "types": {
+      "design": "Design",
+      "data": "Data",
+      "client": "Clients",
+      "docs": "Docs"
+    },
+    "tasks": {
+      "design": [
+        "Logó finomítás",
+        "Banner",
+        "App ikon",
+        "Dia kinézete"
+      ],
+      "data": [
+        "Eladási riport",
+        "Kérdőív statisztika",
+        "Dashboard",
+        "Előrejelzés"
+      ],
+      "client": [
+        "Mérges e-mail",
+        "Ügyfélhívás",
+        "Demó",
+        "Ajánlat"
+      ],
+      "docs": [
+        "Szerződés",
+        "Megbeszélési jegyzet",
+        "Számla",
+        "Szabályzat"
+      ]
+    },
+    "rushRes": "Lejárt az idő! {t} feladatból {d} készült el.",
+    "sitQ": "Mit teszel?",
+    "speechQ": "Állítsd össze a nyitóbeszédedet",
+    "speechH": "Válassz egy mondatot minden részhez.",
+    "speechDone": "Kész a beszéd! A csapatod figyel.",
+    "rankQ": "Állítsd sorrendbe a prioritásaidat",
+    "rankH": "Húzd a kártyákat fel vagy le.",
+    "most": "Legfontosabb",
+    "least": "Legkevésbé fontos",
+    "yourStyle": "A fő vezetési stílusod",
+    "flexHi": "Aktívan {n} stílust használsz. Goleman szerint azok a vezetők érik el a legjobb csapatklímát és eredményeket, akik legalább négy stílust elsajátítanak – különösen a vízióorientált, az affiliatív, a demokratikus és a coaching stílust.",
+    "flexLo": "Főleg {n} stílusra támaszkodsz. Goleman szerint a legeredményesebb vezetők legalább négy stílus között váltanak a helyzettől függően.",
+    "mixH": "A stíluskeveréked",
+    "climH": "Csapatklíma-előrejelzés",
+    "climT": "Goleman kutatásában minden stílus másképp hatott a csapatklímára. Ezt jósolja a stíluskeveréked.",
+    "climLo": "Feszült",
+    "climHi": "Virágzó",
+    "climGood": "A stíluskeveréked motiváló klímára utal: {p}/100.",
+    "climMid": "A stíluskeveréked vegyes klímára utal: {p}/100.",
+    "climBad": "A stíluskeveréked feszült klímára utal: {p}/100.",
+    "climSrc": "Az egyes stílusok összefüggése a teljes csapatklímával (Goleman, 2000).",
+    "rushRH": "A delegálási rohamod",
+    "rDone": "Elkészült feladatok",
+    "rSelf": "Általad elvégezve",
+    "rStretch": "Fejlesztő feladatok a tanulóknak",
+    "rPool": "A csapatra hagyva",
+    "rMax": "Legnagyobb terhelés egy emberen",
+    "worksK": "Legjobban működik:",
+    "failsK": "Visszafelé sül el:",
+    "tipH": "A következő lépésed",
+    "growT": "Fejleszd a(z) {s} oldaladat.",
+    "q1": "“",
+    "q2": "”",
+    "again": "Teszteld újra",
+    "backAria": "Vissza a tesztekhez",
+    "navLabel": "Tesztek",
+    "backTests": "Vissza a tesztekhez"
+  },
+  "week": {
+    "vis": "A cél és annak fontossága elmagyarázása",
+    "coa": "Egy az egybeni coaching és visszajelzés",
+    "aff": "Csapatszellem, rövid egyeztetések és ünneplések",
+    "dem": "Értekezletek a csapat ötleteinek meghallgatására",
+    "pac": "A legnehezebb munkát magam csinálom",
+    "com": "Utasítások adása és az eredmények ellenőrzése"
+  },
+  "sits": [
+    {
+      "who": "Rachel",
+      "role": "Ügyfélmenedzser",
+      "say": "\"Az ügyfél dühös. Elkéstünk a határidővel, és azzal fenyegetőzik, hogy megszakítja az együttműködést. A csapat pánikol.\"",
+      "o": [
+        [
+          "com",
+          "Vedd át az irányítást: adj mindenkinek egy javítási feladatot, és egyeztess velük óránként."
+        ],
+        [
+          "vis",
+          "Emlékeztesd mindet, miért fontos ez az ügyfél, és hogyan néz ki, ha \"visszaállunk a helyes útra\", majd hagyd őket dolgozni."
+        ],
+        [
+          "aff",
+          "Először nyugtasd meg a csapatot: senki nem hibás, és együtt fogjuk ezt átvészelni."
+        ],
+        [
+          "pac",
+          "Ma este vedd át magad az ügyfél munkáját, hogy biztosan jól készüljön el."
+        ]
+      ]
+    },
+    {
+      "who": "Leo",
+      "role": "Szenior elemző",
+      "say": "\"Sajnálom, az utóbbi két riportom hibás volt. Mostanában sok minden van a nyakamon.\"",
+      "o": [
+        [
+          "coa",
+          "Kérdezd meg, mi akadályozza, és egyezzetek meg egy változtatásban, amit együtt kipróbáltok."
+        ],
+        [
+          "aff",
+          "Mondd meg, hogy ne aggódjon, mindenkinek van gyengébb hete, és könnyíts a terhelésén."
+        ],
+        [
+          "com",
+          "Tisztázd, hogy több hiba nem lehet, és egy hónapig nézd át az összes munkáját."
+        ],
+        [
+          "dem",
+          "Kérdezd meg a csapatot, hogyan lehetne igazságosabban elosztani a terhelést."
+        ]
+      ]
+    },
+    {
+      "who": "Maya",
+      "role": "Dizájner",
+      "say": "\"A cég megint stratégiát váltott. Őszintén szólva, senki sem tudja, most mit kellene csinálnunk.\"",
+      "o": [
+        [
+          "vis",
+          "Fesd fel az új képet: hová tartunk, miért, és hogyan illeszkedik bele a munkánk."
+        ],
+        [
+          "dem",
+          "Tarts egy workshopot, ahol a csapat eldönti, hogyan alkalmazkodik."
+        ],
+        [
+          "com",
+          "Oszd ki az új prioritásokat, és várd el, hogy mindenki mától kezdve követi őket."
+        ],
+        [
+          "coa",
+          "Beszélj meg mindenkit egyenként, hogy lásd, hogyan érinti a változás a céljait és a fejlődését."
+        ]
+      ]
+    },
+    {
+      "who": "Priya",
+      "role": "Ügyfélvezető",
+      "say": "\"Tom folyton változtat a dokumentumaimon kérdezés nélkül. Többé nem tudok vele dolgozni.\"",
+      "o": [
+        [
+          "aff",
+          "Hívd össze őket, hallgasd meg mindkettőjüket, és segíts helyrehozni a kapcsolatukat."
+        ],
+        [
+          "dem",
+          "Hagyd, hogy az egész csapat új szabályokat fogadjon el a közös dokumentumokra."
+        ],
+        [
+          "coa",
+          "Coachold mindkettőjüket arra, hogyan vetik fel a problémákat közvetlenül és nyugodtan."
+        ],
+        [
+          "pac",
+          "Vedd át magad a közös dokumentumokat, így nem lesz miről vitatkozniuk."
+        ]
+      ]
+    },
+    {
+      "who": "Tom",
+      "role": "Junior szakember",
+      "say": "\"Elakadtam ennél a riportnál. Megcsinálnád te helyettem? Sokkal gyorsabb vagy nálam.\"",
+      "o": [
+        [
+          "coa",
+          "Kérdezd meg, mit próbált ki eddig, és vezesd rá, hogy ő maga találja meg a következő lépést."
+        ],
+        [
+          "pac",
+          "Csináld meg gyorsan magad: a határidő fontosabb."
+        ],
+        [
+          "vis",
+          "Magyarázd el, mire való a jelentés és hogyan néz ki egy igazán jó, aztán hagyd, hogy kipróbálja."
+        ],
+        [
+          "aff",
+          "Nyugtasd meg, hogy az elakadás normális, és maradj mellette, amíg dolgozik."
+        ]
+      ]
+    },
+    {
+      "who": "Daniel",
+      "role": "A főnököd",
+      "say": "\"A költségvetés szűkös. A csapatodnak péntekig el kell hagynia a három projekt egyikét.\"",
+      "o": [
+        [
+          "dem",
+          "Oszd meg a számokat a csapattal, és döntsétek el együtt, melyiket dobjátok el."
+        ],
+        [
+          "vis",
+          "Válassz a hosszú távú cél alapján, és magyarázd el mindenkinek a döntést és az indokát."
+        ],
+        [
+          "pac",
+          "Dobd el a leggyengébb projektet, és ösztönözd a csapatot, hogy a másik kettőt gyorsabban fejezze be."
+        ],
+        [
+          "com",
+          "Dönts egyedül ma, és jelentsd be. Vitára nincs szükség."
+        ]
+      ]
+    }
+  ],
+  "speech": [
+    {
+      "slot": "1 · Bevezetés",
+      "o": [
+        [
+          "vis",
+          "Olyan dolgot építünk, amit az ügyfeleink imádni fognak, és ez a negyedév közelebb visz minket hozzá."
+        ],
+        [
+          "aff",
+          "Először is: köszönöm. Az előző negyedév nehéz volt, és láttam, mennyire támogattátok egymást."
+        ],
+        [
+          "com",
+          "Az előző negyedév nem volt elég jó. Ez ma megváltozik."
+        ],
+        [
+          "pac",
+          "Magamnak is nagyon magas mércét állítottam erre a negyedévre, és ugyanezt a tempót várom el tőletek."
+        ]
+      ]
+    },
+    {
+      "slot": "2 · A terv",
+      "o": [
+        [
+          "dem",
+          "Kíváncsi vagyok az ötleteitekre. Ma délután közösen állítjuk össze a tervet."
+        ],
+        [
+          "coa",
+          "Mindenki kap egy kihívást jelentő célt, és hetente találkozunk, hogy segítsek nektek fejlődni."
+        ],
+        [
+          "com",
+          "Itt vannak a célok és az, hogy melyik kié. Kivétel nincs."
+        ],
+        [
+          "vis",
+          "A célunk: legyünk az a csapat, akiben az ügyfelek a legjobban megbíznak. Hogy oda eljutunk, az rátok van bízva."
+        ]
+      ]
+    },
+    {
+      "slot": "3 · Zárás",
+      "o": [
+        [
+          "aff",
+          "Bármi történik, együtt tartunk. Az ajtóm mindig nyitva áll."
+        ],
+        [
+          "dem",
+          "Mondd el őszintén, mit gondolsz erről a tervről. Hallgatlak."
+        ],
+        [
+          "coa",
+          "Hiszem, hogy mindenki többre képes, mint gondolja. Bizonyítsuk be!"
+        ],
+        [
+          "pac",
+          "Haladjunk gyorsan. Én mutatom a példát."
+        ]
+      ]
+    }
+  ],
+  "rank": {
+    "vis": "Mindenki tudja, hová megyünk és miért",
+    "coa": "Az emberek fejlődnek és új készségeket sajátítanak el",
+    "aff": "A csapat jól érzi magát, amikor együtt dolgozik",
+    "dem": "Mindenki beleszólhat a döntésekbe",
+    "pac": "Gyorsan szállítunk csúcsminőséget",
+    "com": "Világos utasítások, nincs félreértés"
+  },
+  "types": {
+    "vis": [
+      "A Víziós",
+      "Gyere velem",
+      "Tisztán megmutatod az embereknek, merre tartotok és miért fontos ez, aztán megbízol bennük, hogy megtalálják a saját útjukat. Az emberek úgy érzik, munkájuknak értelme van.",
+      "Víziós"
+    ],
+    "coa": [
+      "A Coach",
+      "Próbáld ki ezt",
+      "Fektetsz az emberek fejlődésébe. Kérdezel, irányítasz és visszajelzést adsz, hogy mindenki idővel egyre jobb legyen.",
+      "Coaching"
+    ],
+    "aff": [
+      "A Harmónikus",
+      "Az emberek az elsők",
+      "Bizalmat, meleget és hűséget építesz. A csapatod tudja, hogy számíthat rád, főleg amikor valami félremegy.",
+      "Affiliatív"
+    ],
+    "dem": [
+      "Az Együttműködő",
+      "Mit gondolsz?",
+      "Bevonod az embereket a döntésekbe, és értékeled az ötleteiket. A csapat a sajátjának érzi a tervet, mert segített megalkotni.",
+      "Demokratikus"
+    ],
+    "pac": [
+      "A Tempódiktáló",
+      "Csináld úgy, mint én, most!",
+      "Nagyon magas mércét állítasz, és példamutatással vezetsz. A dolgok gyorsan készülnek el, gyakran azért, mert a legnehezebb részeket magad végzed el.",
+      "Tempódiktáló"
+    ],
+    "com": [
+      "A Parancsnok",
+      "Csináld, amit mondok!",
+      "Átveszed az irányítást, világos parancsokat adsz, és elvárod, hogy végrehajtsák őket. Válságban gyorsan rendet teremtesz.",
+      "Parancsnoki"
+    ]
+  },
+  "styles": {
+    "vis": [
+      "Elkötelezettséget épít azzal, hogy a hétköznapi munkát egy nagyobb célhoz köti.",
+      "ha változásra van szükség, vagy az irány bizonytalan.",
+      "olyan szakértőkkel, akik többet tudnak nálad, és ahol üres beszédnek hathat.",
+      "A következő megbeszélést kezdd egy perccel, amelyben arról beszélsz, hová tart a csapat, és miért."
+    ],
+    "coa": [
+      "Hosszú távon fejleszti az embereket kérdésekkel és visszajelzésekkel.",
+      "ha az emberek fejlődni szeretnének, és nyitottak a visszajelzésre.",
+      "ha valaki ellenáll a változásnak, vagy ha nincs idő.",
+      "Hetente egyszer kérdezd meg egy csapattagot: „Mit próbálnál ki?” – mielőtt te adnád meg a válaszod."
+    ],
+    "aff": [
+      "Harmóniát, bizalmat és érzelmi biztonságot teremt.",
+      "ha a bizalom megsérült, vagy a csapat stressz alatt áll.",
+      "önmagában előfordulhat, hogy a gyenge teljesítmény javítatlan marad.",
+      "Az egyéni beszélgetéseket azzal kezdd, hogy megkérdezed, hogyan van az illető – ne csak azt, hogyan halad a munka."
+    ],
+    "dem": [
+      "Egyetértést és friss ötleteket teremt azzal, hogy mindenkinek teret ad a megszólalásra.",
+      "ha elköteleződésre van szükséged, vagy a csapat többet tud nálad.",
+      "válság helyzetben, vagy amikor végtelen megbeszélésekké alakul.",
+      "A következő döntés előtt kérj a csapattól két ötletet, és használd fel az egyiket."
+    ],
+    "pac": [
+      "Gyors és magas minőségű eredményeket ér el azzal, hogy magasra teszi a lécet.",
+      "egy gyakorlott, motivált csapattal, amelynek kevés iránymutatásra van szüksége.",
+      "ha sokáig alkalmazod, kiégeti az embereket, és eloltja a kezdeményezőkészségüket.",
+      "Adj át egy feladatot, amit egyébként magad csinálnál, és inkább coachként támogasd."
+    ],
+    "com": [
+      "Rendet és gyorsaságot hoz azzal, hogy teljes irányítást vesz át.",
+      "valódi válságban, vagy olyan emberrel, aki folyamatosan megszegi a megbeszélt szabályokat.",
+      "ha gyakran alkalmazod, megöli a motivációt, a felelősségvállalást és a kreativitást.",
+      "A direkt parancsokat tartsd vészhelyzetekre; normál időszakban magyarázd el a miértet."
+    ]
+  }
+}
