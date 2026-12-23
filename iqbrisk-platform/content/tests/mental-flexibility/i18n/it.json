@@ -1,0 +1,327 @@
+{
+  "minutes": "11",
+  "balance": [
+    [
+      4,
+      [
+        1,
+        3
+      ]
+    ],
+    [
+      10,
+      [
+        1,
+        3,
+        9
+      ]
+    ],
+    [
+      13,
+      [
+        1,
+        3,
+        9
+      ]
+    ],
+    [
+      12,
+      [
+        3,
+        9,
+        27
+      ]
+    ],
+    [
+      5,
+      [
+        1,
+        3,
+        9
+      ]
+    ],
+    [
+      7,
+      [
+        1,
+        3,
+        9
+      ]
+    ],
+    [
+      20,
+      [
+        1,
+        3,
+        9,
+        27
+      ]
+    ],
+    [
+      16,
+      [
+        1,
+        3,
+        9,
+        27
+      ]
+    ]
+  ],
+  "viewRounds": [
+    [
+      "N",
+      "left"
+    ],
+    [
+      "E",
+      "right"
+    ],
+    [
+      "W",
+      "left"
+    ],
+    [
+      "N",
+      "far"
+    ]
+  ],
+  "ui": {
+    "tag": "Flessibilità mentale · 11 minuti",
+    "title": "Quanto è <em>flessibile</em> la tua mente?",
+    "desc": "Ordina carte quando le regole cambiano senza preavviso, alterna due compiti, metti in equilibrio una bilancia, trova nuovi usi per oggetti quotidiani e guarda un tavolo con gli occhi di un altro.",
+    "parts": "parti",
+    "minutes": "minuti",
+    "typesN": "abilità",
+    "start": "Inizia il test",
+    "go": "Inizia",
+    "partOf": "Parte {n} di {t}",
+    "next": "Avanti",
+    "done": "Fatto",
+    "rules": [
+      "Alcuni compiti nascondono una regola che dovrai scoprire da solo.",
+      "Lavora in fretta ma con attenzione: contano sia la velocità sia gli errori.",
+      "Due compiti sono a tempo. Tutto va in pausa se esci dall'app.",
+      "Non serve alcuna conoscenza speciale."
+    ],
+    "disclaimer": "Basato su compiti di ricerca classici: il Wisconsin Card Sorting Test (Grant e Berg, 1948), il task switching (Rogers e Monsell, 1995), l'effetto Einstellung (Luchins, 1942), la fissità funzionale (Duncker, 1945) e la presa di prospettiva. Si tratta di un'autovalutazione, non di un test clinico o standardizzato.",
+    "sec": {
+      "sort": {
+        "name": "La regola segreta",
+        "title": "Ordina le carte",
+        "instr": "Metti ogni carta sotto una delle quattro carte in alto. C'è una regola, ma nessuno ti dirà qual è. Sentirai solo \"giusto\" o \"sbagliato\". E la regola potrebbe cambiare."
+      },
+      "switch": {
+        "name": "Due regole",
+        "title": "Cambia al volo",
+        "instr": "Un numero appare in una cornice colorata. Il colore ti dice a quale domanda rispondere. Rispondi il più velocemente e correttamente possibile."
+      },
+      "habit": {
+        "name": "La bilancia",
+        "title": "Metti in equilibrio la bilancia",
+        "instr": "Otto rompicapo. Metti i pesi di ottone sui piatti in modo che i due lati pesino esattamente uguali. Trascina un peso su un piatto, oppure toccalo e poi tocca un piatto."
+      },
+      "reuse": {
+        "name": "Nuovi usi",
+        "title": "Risolvilo con quello che hai",
+        "instr": "Quattro problemi quotidiani e nessuno strumento adatto. Trascina sull'immagine l'oggetto che risolve il problema, oppure toccalo."
+      },
+      "view": {
+        "name": "La loro prospettiva",
+        "title": "Vedilo con i loro occhi",
+        "instr": "Qualcuno è seduto al tavolo. Trova l'oggetto dal suo punto di vista. Puoi trascinare il tavolo per ruotarlo."
+      }
+    },
+    "sortQ": "Dove va questa carta?",
+    "sortH": "Tocca una delle quattro carte qui sopra, oppure trascina la carta su una di esse.",
+    "right": "Giusto",
+    "wrong": "Sbagliato",
+    "cardsLeft": "{n} carte rimanenti",
+    "swQ": "Rispondi alla domanda indicata dal colore della cornice",
+    "swPar": "Pari o dispari?",
+    "swMag": "Meno o più di 5?",
+    "swOdd": "Dispari",
+    "swEven": "Pari",
+    "swLess": "Meno",
+    "swMore": "Più",
+    "swPractice": "Prova",
+    "swGo": "Ora sul serio: {n} numeri",
+    "swReady": "Pronto",
+    "swSlow": "Troppo lento",
+    "swKeys": "Con la tastiera puoi usare ← e →.",
+    "kg": "kg",
+    "blQ": "Equilibra la bilancia",
+    "blQn": "Equilibra la bilancia: {n} di {t}",
+    "blH": "Trascina i pesi sui piatti. Tocca un peso sul piatto per toglierlo.",
+    "blH2": "Consiglio: puoi anche toccare un peso e poi un piatto.",
+    "blPick": "Ora tocca il piatto di sinistra o di destra.",
+    "blMoves": "Mosse: {n}",
+    "blObj": "{n} kg",
+    "blOk": "In equilibrio!",
+    "blGive": "Salta questa",
+    "blTray": "Fuori dalla bilancia",
+    "blLeft": "Piatto sinistro",
+    "blRight": "Piatto destro",
+    "ruQ": "Quale oggetto lo risolve?",
+    "ruH": "Trascina un oggetto sull'immagine o toccalo.",
+    "ruTry": "Prova con un altro oggetto.",
+    "vwQ": {
+      "left": "Tocca l'oggetto alla sinistra di {n}",
+      "right": "Tocca l'oggetto alla destra di {n}",
+      "far": "Tocca l'oggetto più lontano da {n}"
+    },
+    "vwH": "Trascina il tavolo per ruotarlo, se ti aiuta.",
+    "vwYou": "Tu",
+    "vwRight": "Giusto!",
+    "vwWrong": "Non questo. Era {o}.",
+    "names": [
+      "Maya",
+      "Leo",
+      "Priya",
+      "Tom"
+    ],
+    "namesL": [
+      "Maya",
+      "Leo",
+      "Priya",
+      "Tom"
+    ],
+    "objs": {
+      "cup": "tazza",
+      "book": "libro",
+      "apple": "mela",
+      "lamp": "lampada"
+    },
+    "yourType": "Il tuo tipo di flessibilità",
+    "idxK": "Indice di flessibilità",
+    "skillsH": "Le tue cinque abilità",
+    "metricsH": "I tuoi numeri",
+    "mSwitch": "Costo di un cambio",
+    "mPers": "Errori dovuti alla vecchia regola",
+    "mNotice": "Carte per scoprire una nuova regola",
+    "mCats": "Regole scoperte",
+    "ms": "ms",
+    "tipH": "Il tuo prossimo passo",
+    "growT": "La tua abilità più debole è {s}.",
+    "again": "Rifai il test",
+    "q1": "“",
+    "q2": "”",
+    "skillNames": {
+      "sort": "Cambio di regola",
+      "switch": "Cambio di compito",
+      "habit": "Spezzare le abitudini",
+      "reuse": "Usi creativi",
+      "view": "Prospettiva"
+    },
+    "skillNote": {
+      "sort": "quanto velocemente abbandoni una regola che ha smesso di funzionare",
+      "switch": "con quanta fluidità salti da un compito all'altro",
+      "habit": "se un'abitudine nasconde una nuova soluzione",
+      "reuse": "vedere gli oggetti oltre il loro uso consueto",
+      "view": "vedere una scena da un altro punto di vista"
+    },
+    "revSort": "La regola è cambiata {n} volte senza preavviso.",
+    "revHabit": "I primi quattro si potevano risolvere mettendo i pesi solo sul piatto destro. Gli ultimi quattro no: servivano pesi anche accanto alla scatola.",
+    "backAria": "Torna ai test",
+    "navLabel": "Test",
+    "backTests": "Torna ai test"
+  },
+  "reuse": [
+    {
+      "id": "nail",
+      "q": "Appendi il quadro. Non c'è il martello.",
+      "items": [
+        "shoe",
+        "pillow",
+        "sponge",
+        "paper"
+      ],
+      "ok": "shoe",
+      "okT": "Il tacco rigido di una scarpa funziona da martello.",
+      "no": {
+        "pillow": "Troppo morbido per piantare un chiodo.",
+        "sponge": "Semplicemente rimbalza.",
+        "paper": "La carta non riesce a conficcare un chiodo."
+      }
+    },
+    {
+      "id": "candle",
+      "q": "Fissa la candela al muro in modo che la cera non goccioli sul pavimento.",
+      "items": [
+        "tacks",
+        "band",
+        "glass",
+        "string"
+      ],
+      "ok": "tacks",
+      "okT": "Svuota la scatola, fissala al muro con una puntina e usala come piccola mensola. È il famoso problema della candela di Duncker, del 1945.",
+      "no": {
+        "band": "Un elastico non tiene la candela in piedi.",
+        "glass": "Un bicchiere non si può fissare al muro.",
+        "string": "Una candela appesa si rovescia e gocciola."
+      }
+    },
+    {
+      "id": "phone",
+      "q": "Ti serve il telefono in piedi per una videochiamata.",
+      "items": [
+        "sock",
+        "egg",
+        "glass",
+        "soap"
+      ],
+      "ok": "glass",
+      "okT": "Appoggia il telefono dentro un bicchiere vuoto: resterà in piedi all'inclinazione perfetta.",
+      "no": {
+        "sock": "Troppo floscio per tenere su il telefono.",
+        "egg": "Rotola via.",
+        "soap": "Troppo scivoloso e troppo basso."
+      }
+    },
+    {
+      "id": "keys",
+      "q": "Le tue chiavi sono cadute sotto il divano, ben fuori portata.",
+      "items": [
+        "hanger",
+        "spoon",
+        "cushion",
+        "tape"
+      ],
+      "ok": "hanger",
+      "okT": "Raddrizza una gruccia di filo metallico e tira fuori le chiavi con l'uncino.",
+      "no": {
+        "spoon": "Troppo corto per arrivare.",
+        "cushion": "Non passa sotto il divano.",
+        "tape": "Il nastro adesivo da solo non arriva fin lì."
+      }
+    }
+  ],
+  "types": [
+    [
+      "Il Custode Costante",
+      "Mi fido di ciò che funziona",
+      "Resti fedele a un metodo una volta che funziona e lo applichi con affidabilità. Il rovescio della medaglia: quando le regole cambiano in silenzio, potresti continuare a usare quelle vecchie per un po' prima di accorgertene."
+    ],
+    [
+      "L'Adattatore Prudente",
+      "Cambio solo quando sono sicuro",
+      "Cambi davvero rotta, ma prima vuoi le prove. Raramente salti troppo presto, e a volte cambi un po' in ritardo."
+    ],
+    [
+      "Il Cambiatore Rapido",
+      "Mi adeguo in fretta",
+      "Ti accorgi quando qualcosa smette di funzionare e trovi in fretta una nuova strada. Passare da un compito all'altro ti costa poco."
+    ],
+    [
+      "Il Mutaforma",
+      "Ricostruisco al volo",
+      "Abbandoni le vecchie regole quasi all'istante, salti da un compito all'altro con facilità e vedi nuovi usi e nuovi punti di vista. La tua mente si blocca raramente."
+    ]
+  ],
+  "tips": {
+    "sort": "Quando qualcosa smette di funzionare due volte di fila, fermati e chiediti: e se la regola fosse cambiata?",
+    "switch": "Fai brevi cambi di attività: alterna due compiti semplici per 2 minuti, come dire i colori e contare gli oggetti.",
+    "habit": "Prima di usare il tuo metodo abituale, dedica 10 secondi a cercarne uno più rapido.",
+    "reuse": "Una volta al giorno, scegli un oggetto e trova tre usi che non rientrano nella sua funzione abituale.",
+    "view": "In caso di disaccordo, descrivi la situazione a voce alta dal punto di vista dell'altra persona prima di rispondere."
+  }
+}

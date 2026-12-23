@@ -1,0 +1,327 @@
+{
+  "minutes": "11",
+  "balance": [
+    [
+      4,
+      [
+        1,
+        3
+      ]
+    ],
+    [
+      10,
+      [
+        1,
+        3,
+        9
+      ]
+    ],
+    [
+      13,
+      [
+        1,
+        3,
+        9
+      ]
+    ],
+    [
+      12,
+      [
+        3,
+        9,
+        27
+      ]
+    ],
+    [
+      5,
+      [
+        1,
+        3,
+        9
+      ]
+    ],
+    [
+      7,
+      [
+        1,
+        3,
+        9
+      ]
+    ],
+    [
+      20,
+      [
+        1,
+        3,
+        9,
+        27
+      ]
+    ],
+    [
+      16,
+      [
+        1,
+        3,
+        9,
+        27
+      ]
+    ]
+  ],
+  "viewRounds": [
+    [
+      "N",
+      "left"
+    ],
+    [
+      "E",
+      "right"
+    ],
+    [
+      "W",
+      "left"
+    ],
+    [
+      "N",
+      "far"
+    ]
+  ],
+  "ui": {
+    "tag": "Vaimne paindlikkus · 11 minutit",
+    "title": "Kui <em>paindlik</em> on sinu mõistus?",
+    "desc": "Sordi kaarte, kui reeglid muutuvad ilma hoiatuseta, lülitu kahe ülesande vahel, tasakaalusta kaal, leia igapäevastele asjadele uusi kasutusviise ja vaata lauda kellegi teise silmade läbi.",
+    "parts": "osa",
+    "minutes": "minutit",
+    "typesN": "oskust",
+    "start": "Alusta testi",
+    "go": "Alusta",
+    "partOf": "Osa {n}/{t}",
+    "next": "Edasi",
+    "done": "Valmis",
+    "rules": [
+      "Mõnes ülesandes on peidetud reegel, mille pead ise avastama.",
+      "Tööta kiiresti, aga täpselt: loendatakse nii kiirus kui ka vead.",
+      "Kaks ülesannet on ajastatud. Kui rakendusest lahkud, peatub kõik.",
+      "Eri teadmisi pole vaja."
+    ],
+    "disclaimer": "Põhineb klassikalistel uurimisülesannetel: Wisconsin Card Sorting Test (Grant ja Berg, 1948), ülesannete vahel lülitumine (Rogers ja Monsell, 1995), Einstellung'i efekt (Luchins, 1942), funktsionaalne fikseeritus (Duncker, 1945) ja perspektiivi võtmine. Tegemist on enesehindlusega, mitte kliinilise ega standardiseeritud testiga.",
+    "sec": {
+      "sort": {
+        "name": "Saladuslik reegel",
+        "title": "Sordi kaardid",
+        "instr": "Aseta iga kaart ühe neljast ülalolevast kaardist alla. Reegel on olemas, aga keegi ei ütle, mis see on. Kuuled ainult „õige“ või „vale“. Ja reegel võib muutuda."
+      },
+      "switch": {
+        "name": "Kaks reeglit",
+        "title": "Lülitu lennult",
+        "instr": "Ilmub number värvilises raamis. Värv ütleb, millisele küsimusele vastata. Vasta nii kiiresti ja täpselt kui suudad."
+      },
+      "habit": {
+        "name": "Kaal",
+        "title": "Tasakaalusta kaal",
+        "instr": "Kaheksa mõistatust. Pane messingist raskused kausse nii, et mõlemad pooled kaaluksid täpselt ühepalju. Lohista raskus kausile või koputa raskust ja seejärel kausi."
+      },
+      "reuse": {
+        "name": "Uued kasutused",
+        "title": "Lahenda sellega, mis sul on",
+        "instr": "Neli igapäevast probleemi ja korralikke tööriistu pole. Lohista pildi peale ese, mis probleemi lahendab, või koputa sellele."
+      },
+      "view": {
+        "name": "Tema vaade",
+        "title": "Vaata, nagu tema näeb",
+        "instr": "Laua ääres istub keegi. Leia ese nii, nagu tema seda näeb. Saad lauda lohistada, et seda pöörata."
+      }
+    },
+    "sortQ": "Kuhu see kaart kuulub?",
+    "sortH": "Koputa ühte neljast ülalolevast kaardist või lohista kaart selle peale.",
+    "right": "Õige",
+    "wrong": "Vale",
+    "cardsLeft": "{n} kaarti jäänud",
+    "swQ": "Vasta küsimusele, mis vastab raami värvile",
+    "swPar": "Paaritu või paaris?",
+    "swMag": "Vähem või rohkem kui 5?",
+    "swOdd": "Paaritu",
+    "swEven": "Paaris",
+    "swLess": "Vähem",
+    "swMore": "Rohkem",
+    "swPractice": "Harjutus",
+    "swGo": "Nüüd päriselt: {n} numbrit",
+    "swReady": "Valmis",
+    "swSlow": "Liiga aeglane",
+    "swKeys": "Klaviatuuril saad kasutada klahve ← ja →.",
+    "kg": "kg",
+    "blQ": "Tasakaalusta kaal",
+    "blQn": "Tasakaalusta kaal: {n}/{t}",
+    "blH": "Lohista raskused kaalukaussidele. Kausil oleva raskuse eemaldamiseks koputa sellel.",
+    "blH2": "Nõuanne: võid ka kõigepealt koputada raskust ja seejärel kaussi.",
+    "blPick": "Nüüd koputa vasakut või paremat kaussi.",
+    "blMoves": "Liigutusi: {n}",
+    "blObj": "{n} kg",
+    "blOk": "Tasakaal!",
+    "blGive": "Jäta see vahele",
+    "blTray": "Kaalult maha",
+    "blLeft": "Vasak kauss",
+    "blRight": "Parem kauss",
+    "ruQ": "Milline ese lahendab selle?",
+    "ruH": "Lohista ese pildile või koputa sellel.",
+    "ruTry": "Proovi teist eset.",
+    "vwQ": {
+      "left": "Koputa eset, mis on {n} vasakul pool",
+      "right": "Koputa eset, mis on {n} paremal pool",
+      "far": "Koputa eset, mis on {n}st kõige kaugemal"
+    },
+    "vwH": "Vajadusel lohista lauda, et seda pöörata.",
+    "vwYou": "Sina",
+    "vwRight": "Õige!",
+    "vwWrong": "Mitte see. See oli {o}.",
+    "names": [
+      "Maya",
+      "Leo",
+      "Priya",
+      "Tom"
+    ],
+    "namesL": [
+      "Maya",
+      "Leo",
+      "Priya",
+      "Tom"
+    ],
+    "objs": {
+      "cup": "tass",
+      "book": "raamat",
+      "apple": "õun",
+      "lamp": "lamp"
+    },
+    "yourType": "Sinu paindlikkuse tüüp",
+    "idxK": "Paindlikkuse indeks",
+    "skillsH": "Sinu viis oskust",
+    "metricsH": "Sinu arvud",
+    "mSwitch": "Ühe ülemineku hind",
+    "mPers": "Vead vanast reeglist",
+    "mNotice": "Kaarte uue reegli märkamiseks",
+    "mCats": "Avastatud reeglid",
+    "ms": "ms",
+    "tipH": "Sinu järgmine samm",
+    "growT": "Sinu nõrgim oskus on {s}.",
+    "again": "Tee test uuesti",
+    "q1": "“",
+    "q2": "”",
+    "skillNames": {
+      "sort": "Reeglite vahetamine",
+      "switch": "Ülesannete vahetamine",
+      "habit": "Harjumuste murdmine",
+      "reuse": "Uued kasutused",
+      "view": "Perspektiiv"
+    },
+    "skillNote": {
+      "sort": "kui kiiresti sa hüljad reegli, mis enam ei tööta",
+      "switch": "kui sujuvalt sa kahe ülesande vahel hüppad",
+      "habit": "kas harjumus peidab uut lahendust",
+      "reuse": "esemete nägemine väljaspool nende tavalist kasutust",
+      "view": "stseeni nägemine teisest kohast"
+    },
+    "revSort": "Reegel muutus {n} korda hoiatuseta.",
+    "revHabit": "Esimesed neli sai lahendada, kui vihid olid ainult paremal kaalukausil. Viimased neli ei saanud: neil oli vaja vihte ka kasti kõrvale.",
+    "backAria": "Tagasi testide juurde",
+    "navLabel": "Testid",
+    "backTests": "Tagasi testide juurde"
+  },
+  "reuse": [
+    {
+      "id": "nail",
+      "q": "Riputa pilt seinale. Haamrit ei ole.",
+      "items": [
+        "shoe",
+        "pillow",
+        "sponge",
+        "paper"
+      ],
+      "ok": "shoe",
+      "okT": "Kingi kõva kanna sobib haamriks.",
+      "no": {
+        "pillow": "Liiga pehme, et naela sisse lüüa.",
+        "sponge": "See lihtsalt põrkub tagasi.",
+        "paper": "Paber ei suuda naela sisse lükata."
+      }
+    },
+    {
+      "id": "candle",
+      "q": "Kinnita küünal seinale nii, et vaha ei tilguks põrandale.",
+      "items": [
+        "tacks",
+        "band",
+        "glass",
+        "string"
+      ],
+      "ok": "tacks",
+      "okT": "Tühjenda kast, kinnita see seinale puskaga ja kasuta seda väikese riiulina. See on Dunckeri kuulus küünlaprobleem aastast 1945.",
+      "no": {
+        "band": "Kummilint ei hoia küünalt püsti.",
+        "glass": "Klaasi ei saa seinale kinnitada.",
+        "string": "Rippuv küünal kaldub kallakule ja vaha tilgub."
+      }
+    },
+    {
+      "id": "phone",
+      "q": "Videokõne jaoks peab su telefon püsti seisma.",
+      "items": [
+        "sock",
+        "egg",
+        "glass",
+        "soap"
+      ],
+      "ok": "glass",
+      "okT": "Toeta telefon tühja klaasi sisse ja see seisab ideaalse nurga all.",
+      "no": {
+        "sock": "Liiga lõtv, et telefoni püsti hoida.",
+        "egg": "See veereb minema.",
+        "soap": "Liiga libe ja liiga madal."
+      }
+    },
+    {
+      "id": "keys",
+      "q": "Su võtmed langesid diivani alla, kaugele käeulatusest.",
+      "items": [
+        "hanger",
+        "spoon",
+        "cushion",
+        "tape"
+      ],
+      "ok": "hanger",
+      "okT": "Sirjuta traadist riidepuu ja konksu võtmed välja.",
+      "no": {
+        "spoon": "Liiga lühike, et kätte saada.",
+        "cushion": "See ei mahu diivani alla.",
+        "tape": "Ainult kleeppaper ei ulatu nii kaugele."
+      }
+    }
+  ],
+  "types": [
+    [
+      "Püsiv hoidja",
+      "Ma usaldan seda, mis töötab",
+      "Sa jääd meetodi juurde, kui see korra töötab, ja teed seda usaldusväärselt. Teine pool: kui reeglid muutuvad vaikselt, võid vanu veel mõnda aega kasutada, enne kui märkad."
+    ],
+    [
+      "Ettevaatlik kohaneja",
+      "Ma muudan, kui olen kindel",
+      "Sa küll muudad suunda, aga tahad enne tõendit näha. Liiga vara hüppad sa harva ja mõnikord vahetad veidi hilja."
+    ],
+    [
+      "Kiire vahetaja",
+      "Ma kohanen kiiresti",
+      "Sa märkad, kui midagi lakab töötamast, ja leiad kiiresti uue tee. Ülesannete vahel vahetamine läheb sul vaevata."
+    ],
+    [
+      "Kujumuutja",
+      "Ma ehitan käigult ümber",
+      "Sa hüljad vanad reeglid peaaegu kohe, hüppad ülesannete vahel vaevata ja näed uusi kasutusi ning uusi vaatenurki. Sinu mõtlemine jääb harva ummikusse."
+    ]
+  ],
+  "tips": {
+    "sort": "Kui midagi lakab kaks korda järjest töötamast, peatu ja küsi: mis siis, kui reegel on muutunud?",
+    "switch": "Harjuta lühikesi lülitumisi: vahelda 2 minutit kahe lihtsa ülesande vahel, näiteks nimeta värve ja loe esemeid.",
+    "habit": "Enne kui kasutad oma tavalist meetodit, kuluta 10 sekundit lühema variandi otsimisele.",
+    "reuse": "Kord päevas vali üks ese ja nimeta kolm kasutusviisi, mis ei kuulu selle ameti juurde.",
+    "view": "Erimeelsuste korral kirjelda olukorda valjusti teise inimese kohalt, enne kui vastad."
+  }
+}

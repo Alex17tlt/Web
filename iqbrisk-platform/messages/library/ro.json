@@ -204,6 +204,10 @@
     "negotiationStyle": {
       "name": "Testul stilului de negociere",
       "description": "Târguiește prețul unei biciclete, împarte un bonus, împarte un birou cu o altă echipă, răspunde la mesaje tensionate și stabilește-ți prioritățile."
+    },
+    "mentalFlexibility": {
+      "name": "Mental flexibility test",
+      "description": "Sort cards when the rules change without warning, switch between two tasks, balance a scale, find new uses for everyday things and see a table through someone else's eyes."
     }
   },
   "legal": {
@@ -429,7 +433,7 @@
       },
       "tests_all": {
         "name": "Colecționar de teste",
-        "description": "Încearcă toate cele 14 teste."
+        "description": "Încearcă toate cele 15 teste."
       },
       "day_triple": {
         "name": "Triplă reușită",

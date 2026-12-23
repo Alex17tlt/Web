@@ -1,0 +1,327 @@
+{
+  "minutes": "11",
+  "balance": [
+    [
+      4,
+      [
+        1,
+        3
+      ]
+    ],
+    [
+      10,
+      [
+        1,
+        3,
+        9
+      ]
+    ],
+    [
+      13,
+      [
+        1,
+        3,
+        9
+      ]
+    ],
+    [
+      12,
+      [
+        3,
+        9,
+        27
+      ]
+    ],
+    [
+      5,
+      [
+        1,
+        3,
+        9
+      ]
+    ],
+    [
+      7,
+      [
+        1,
+        3,
+        9
+      ]
+    ],
+    [
+      20,
+      [
+        1,
+        3,
+        9,
+        27
+      ]
+    ],
+    [
+      16,
+      [
+        1,
+        3,
+        9,
+        27
+      ]
+    ]
+  ],
+  "viewRounds": [
+    [
+      "N",
+      "left"
+    ],
+    [
+      "E",
+      "right"
+    ],
+    [
+      "W",
+      "left"
+    ],
+    [
+      "N",
+      "far"
+    ]
+  ],
+  "ui": {
+    "tag": "Mentaalinen joustavuus · 11 minuuttia",
+    "title": "Kuinka <em>joustava</em> mielesi on?",
+    "desc": "Lajittele kortteja, kun säännöt muuttuvat varoittamatta, vaihda kahden tehtävän välillä, tasapainota vaakaa, keksi arjen esineille uusia käyttötarkoituksia ja näe pöytä toisen silmin.",
+    "parts": "osaa",
+    "minutes": "minuuttia",
+    "typesN": "taitoa",
+    "start": "Aloita testi",
+    "go": "Aloita",
+    "partOf": "Osa {n}/{t}",
+    "next": "Seuraava",
+    "done": "Valmis",
+    "rules": [
+      "Joissakin tehtävissä piilee sääntö, jonka sinun täytyy selvittää itse.",
+      "Toimi nopeasti mutta huolellisesti: sekä nopeus että virheet vaikuttavat tulokseen.",
+      "Kahdessa tehtävässä on aikaraja. Kaikki pysähtyy, jos poistut sovelluksesta.",
+      "Erikoisosaamista ei tarvita."
+    ],
+    "disclaimer": "Perustuu klassisiin tutkimustehtäviin: Wisconsin Card Sorting Test (Grant ja Berg, 1948), tehtävävaihto (Rogers ja Monsell, 1995), Einstellung-ilmiö (Luchins, 1942), funktionaalinen fiksoituneisuus (Duncker, 1945) ja näkökulman ottaminen. Tämä on itsearviointi, ei kliininen tai standardoitu testi.",
+    "sec": {
+      "sort": {
+        "name": "Salainen sääntö",
+        "title": "Lajittele kortit",
+        "instr": "Aseta jokainen kortti yhden ylhäällä olevan neljän kortin alle. Sääntö on olemassa, mutta kukaan ei kerro, mikä se on. Kuulet vain ”oikein” tai ”väärin”. Ja sääntö voi muuttua."
+      },
+      "switch": {
+        "name": "Kaksi sääntöä",
+        "title": "Vaihda lennossa",
+        "instr": "Numero ilmestyy värilliseen kehykseen. Väri kertoo, mihin kysymykseen vastaat. Vastaa mahdollisimman nopeasti ja tarkasti."
+      },
+      "habit": {
+        "name": "Vaaka",
+        "title": "Tasapainota vaakaa",
+        "instr": "Kahdeksan pulmaa. Laita messinkipainoja kupille niin, että molemmat puolet painavat täsmälleen yhtä paljon. Raahaa paino kupille tai napauta ensin painoa ja sitten kuppia."
+      },
+      "reuse": {
+        "name": "Uusia käyttöjä",
+        "title": "Ratkaise sillä, mitä sinulla on",
+        "instr": "Neljä arjen ongelmaa eikä sopivia työkaluja. Raahaa ongelman ratkaiseva esine kuvan päälle tai napauta sitä."
+      },
+      "view": {
+        "name": "Toisen silmin",
+        "title": "Näe se kuten hän",
+        "instr": "Pöydän ääressä istuu joku. Etsi esine niin kuin hän sen näkee. Voit kääntää pöytää raahaamalla."
+      }
+    },
+    "sortQ": "Mihin tämä kortti kuuluu?",
+    "sortH": "Napauta yhtä ylhäällä olevista neljästä kortista tai raahaa kortti sen päälle.",
+    "right": "Oikein",
+    "wrong": "Väärin",
+    "cardsLeft": "{n} korttia jäljellä",
+    "swQ": "Vastaa kehyksen värin mukaiseen kysymykseen",
+    "swPar": "Pariton vai parillinen?",
+    "swMag": "Alle vai yli 5?",
+    "swOdd": "Pariton",
+    "swEven": "Parillinen",
+    "swLess": "Alle",
+    "swMore": "Yli",
+    "swPractice": "Harjoitus",
+    "swGo": "Nyt oikeasti: {n} numeroa",
+    "swReady": "Valmis",
+    "swSlow": "Liian hidas",
+    "swKeys": "Näppäimistöllä voit käyttää ←- ja →-näppäimiä.",
+    "kg": "kg",
+    "blQ": "Tasapainota vaaka",
+    "blQn": "Tasapainota vaaka: {n}/{t}",
+    "blH": "Raahaa painot vaa'an kupille. Poista paino kupilta napauttamalla sitä.",
+    "blH2": "Vinkki: voit myös napauttaa ensin painoa ja sitten kuppiä.",
+    "blPick": "Napauta nyt vasenta tai oikeaa kuppiä.",
+    "blMoves": "Siirrot: {n}",
+    "blObj": "{n} kg",
+    "blOk": "Tasapaino!",
+    "blGive": "Ohita tämä",
+    "blTray": "Pois vaa'alta",
+    "blLeft": "Vasen kuppi",
+    "blRight": "Oikea kuppi",
+    "ruQ": "Mikä esine ratkaisee tehtävän?",
+    "ruH": "Raahaa esine kuvaan tai napauta sitä.",
+    "ruTry": "Kokeile toista esinettä.",
+    "vwQ": {
+      "left": "Napauta {n}:n vasemmalla puolella oleva esine",
+      "right": "Napauta {n}:n oikealla puolella oleva esine",
+      "far": "Napauta esine, joka on kauimpana {n}:sta"
+    },
+    "vwH": "Voit kääntää pöytää raahaamalla, jos se auttaa.",
+    "vwYou": "Sinä",
+    "vwRight": "Oikein!",
+    "vwWrong": "Ei aivan. Se oli {o}.",
+    "names": [
+      "Maya",
+      "Leo",
+      "Priya",
+      "Tom"
+    ],
+    "namesL": [
+      "Maya",
+      "Leo",
+      "Priya",
+      "Tom"
+    ],
+    "objs": {
+      "cup": "kuppi",
+      "book": "kirja",
+      "apple": "omena",
+      "lamp": "lamppu"
+    },
+    "yourType": "Joustavuustyypisi",
+    "idxK": "Joustavuusindeksi",
+    "skillsH": "Viisi taitoasi",
+    "metricsH": "Lukusi",
+    "mSwitch": "Yhden vaihdon hinta",
+    "mPers": "Virheet vanhasta säännöstä",
+    "mNotice": "Kortteja uuden säännön huomaamiseen",
+    "mCats": "Löydetyt säännöt",
+    "ms": "ms",
+    "tipH": "Seuraava askeleesi",
+    "growT": "Heikoin taitosi on {s}.",
+    "again": "Tee testi uudelleen",
+    "q1": "“",
+    "q2": "”",
+    "skillNames": {
+      "sort": "Sääntöjen vaihto",
+      "switch": "Tehtävien vaihto",
+      "habit": "Tottumusten murtaminen",
+      "reuse": "Uudet käyttötarkoitukset",
+      "view": "Näkökulma"
+    },
+    "skillNote": {
+      "sort": "kuinka nopeasti hylkäät säännön, joka ei enää toimi",
+      "switch": "kuinka sujuvasti hyppäät kahden tehtävän välillä",
+      "habit": "voiko tottumus peittää uuden ratkaisun",
+      "reuse": "nähdä esineet niiden tavanomaista käyttöä laajemmin",
+      "view": "nähdä tilanne toisesta paikasta käsin"
+    },
+    "revSort": "Sääntö muuttui {n} kertaa ilman varoitusta.",
+    "revHabit": "Ensimmäiset neljä pystyi ratkaisemaan sijoittamalla painot vain oikeaan kuppiin. Neljä viimeistä ei: niihin tarvittiin painoja myös laatikon viereen.",
+    "backAria": "Takaisin testeihin",
+    "navLabel": "Testit",
+    "backTests": "Takaisin testeihin"
+  },
+  "reuse": [
+    {
+      "id": "nail",
+      "q": "Ripusta kuva. Vasaraa ei ole.",
+      "items": [
+        "shoe",
+        "pillow",
+        "sponge",
+        "paper"
+      ],
+      "ok": "shoe",
+      "okT": "Kengän kova korko toimii vasarana.",
+      "no": {
+        "pillow": "Liian pehmeä naulan lyömiseen.",
+        "sponge": "Se vain kimpoaa pois.",
+        "paper": "Paperi ei pysty työntämään naulaa sisään."
+      }
+    },
+    {
+      "id": "candle",
+      "q": "Kiinnitä kynttilä seinään niin, ettei vaha tippu lattialle.",
+      "items": [
+        "tacks",
+        "band",
+        "glass",
+        "string"
+      ],
+      "ok": "tacks",
+      "okT": "Tyhjennä laatikko, kiinnitä se seinään piikkinaulalla ja käytä sitä pienenä hyllykkönä. Tämä on Dunckerin kuuluisa kynttilätehtävä vuodelta 1945.",
+      "no": {
+        "band": "Kuminauha ei pidä kynttilää pystyssä.",
+        "glass": "Lasia ei voi kiinnittää seinään.",
+        "string": "Ripustettu kynttilä kaatuu ja vaha tippuu."
+      }
+    },
+    {
+      "id": "phone",
+      "q": "Tarvitset puhelimen pystyssä videopuhelua varten.",
+      "items": [
+        "sock",
+        "egg",
+        "glass",
+        "soap"
+      ],
+      "ok": "glass",
+      "okT": "Nojaa puhelin tyhjän lasin sisään, niin se seisoo täydellisessä kulmassa.",
+      "no": {
+        "sock": "Liian notkea pitämään puhelinta pystyssä.",
+        "egg": "Se vierii pois.",
+        "soap": "Liian liukas ja liian matala."
+      }
+    },
+    {
+      "id": "keys",
+      "q": "Avaimesi putosivat sohvan alle, kauas ulottumattomiin.",
+      "items": [
+        "hanger",
+        "spoon",
+        "cushion",
+        "tape"
+      ],
+      "ok": "hanger",
+      "okT": "Suorista lankahenkari ja koukuta avaimet esiin.",
+      "no": {
+        "spoon": "Liian lyhyt ylettymiseen.",
+        "cushion": "Se ei mahdu sohvan alle.",
+        "tape": "Teippi yksinään ei yletä niin pitkälle."
+      }
+    }
+  ],
+  "types": [
+    [
+      "Vakaa pitäjä",
+      "Luotan siihen, mikä toimii",
+      "Kun menetelmä kerran toimii, pysyt siinä ja toimit luotettavasti. Käänneköpi on, että kun säännöt muuttuvat huomaamatta, saatat jatkaa vanhojen käyttöä vielä jonkin aikaa ennen kuin huomaat sen."
+    ],
+    [
+      "Varovainen sopeutuja",
+      "Muutan, kun olen varma",
+      "Muutat kyllä suuntaa, mutta haluat ensin todisteet. Harvoin hyppäät liian aikaisin, ja joskus vaihdat hieman myöhässä."
+    ],
+    [
+      "Nopea vaihtaja",
+      "Sopeudun nopeasti",
+      "Huomaat, kun jokin lakkaa toimimasta, ja löydät nopeasti uuden polun. Tehtävien välillä vaihtaminen ei maksa sinulle juuri mitään."
+    ],
+    [
+      "Muodonmuuttaja",
+      "Rakennan uusiksi lennossa",
+      "Hylkäät vanhat säännöt melkein heti, hyppäät vaivattomasti tehtävien välillä ja näet uusia käyttötarkoituksia ja uusia näkökulmia. Mielesi juuttuu harvoin."
+    ]
+  ],
+  "tips": {
+    "sort": "Kun jokin lakkaa toimimasta kahdesti peräkkäin, pysähdy ja kysy: entä jos sääntö on muuttunut?",
+    "switch": "Harjoittele nopeita vaihtoja: vuorottele kahta yksinkertaista tehtävää 2 minuutin ajan, esimerkiksi värien nimeämistä ja esineiden laskemista.",
+    "habit": "Ennen kuin käytät tavallista tapaasi, käytä 10 sekuntia lyhyemmän tavan etsimiseen.",
+    "reuse": "Kerran päivässä valitse esine ja keksi kolme käyttötarkoitusta, jotka eivät ole sen varsinainen tehtävä.",
+    "view": "Erimielisyyksissä kuvaa tilanne ääneen toisen näkökulmasta ennen kuin vastaat."
+  }
+}

@@ -204,6 +204,10 @@
     "negotiationStyle": {
       "name": "Test de estilo de negociación",
       "description": "Regatea una bici, reparte un bonus, comparte una oficina con otro equipo, responde mensajes tensos y define tus prioridades."
+    },
+    "mentalFlexibility": {
+      "name": "Test de flexibilidad mental",
+      "description": "Ordena cartas cuando las reglas cambian sin previo aviso, alterna entre dos tareas, equilibra una balanza, encuentra nuevos usos para objetos cotidianos y mira una tabla desde la perspectiva de otra persona."
     }
   },
   "legal": {
@@ -429,7 +433,7 @@
       },
       "tests_all": {
         "name": "Coleccionista de tests",
-        "description": "Prueba los 14 tests."
+        "description": "Prueba los 15 tests."
       },
       "day_triple": {
         "name": "Triple jugada",

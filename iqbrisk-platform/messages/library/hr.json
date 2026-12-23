@@ -204,6 +204,10 @@
     "negotiationStyle": {
       "name": "Test stila pregovaranja",
       "description": "Cjenkaj se oko bicikla, razdijeli bonus, podijeli ured s drugim timom, odgovori na napete poruke i postavi prioritete."
+    },
+    "mentalFlexibility": {
+      "name": "Test mentalne fleksibilnosti",
+      "description": "Razvrstaj kartice kad se pravila mijenjaju bez najave, prebacuj se između dva zadatka, uravnoteži vagu, pronađi nove namjene za svakodnevne stvari i pogledaj tablicu tuđim očima."
     }
   },
   "legal": {
@@ -429,7 +433,7 @@
       },
       "tests_all": {
         "name": "Kolekcionar testova",
-        "description": "Isprobaj svih 14 testova."
+        "description": "Isprobaj svih 15 testova."
       },
       "day_triple": {
         "name": "Trostruka igra",

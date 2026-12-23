@@ -1,0 +1,327 @@
+{
+  "minutes": "11",
+  "balance": [
+    [
+      4,
+      [
+        1,
+        3
+      ]
+    ],
+    [
+      10,
+      [
+        1,
+        3,
+        9
+      ]
+    ],
+    [
+      13,
+      [
+        1,
+        3,
+        9
+      ]
+    ],
+    [
+      12,
+      [
+        3,
+        9,
+        27
+      ]
+    ],
+    [
+      5,
+      [
+        1,
+        3,
+        9
+      ]
+    ],
+    [
+      7,
+      [
+        1,
+        3,
+        9
+      ]
+    ],
+    [
+      20,
+      [
+        1,
+        3,
+        9,
+        27
+      ]
+    ],
+    [
+      16,
+      [
+        1,
+        3,
+        9,
+        27
+      ]
+    ]
+  ],
+  "viewRounds": [
+    [
+      "N",
+      "left"
+    ],
+    [
+      "E",
+      "right"
+    ],
+    [
+      "W",
+      "left"
+    ],
+    [
+      "N",
+      "far"
+    ]
+  ],
+  "ui": {
+    "tag": "Flexibilidad mental · 11 minutos",
+    "title": "¿Cómo de <em>flexible</em> es tu mente?",
+    "desc": "Ordena cartas cuando las reglas cambian sin previo aviso, alterna entre dos tareas, equilibra una balanza, encuentra nuevos usos para objetos cotidianos y mira una mesa con los ojos de otra persona.",
+    "parts": "partes",
+    "minutes": "minutos",
+    "typesN": "habilidades",
+    "start": "Empezar el test",
+    "go": "Empezar",
+    "partOf": "Parte {n} de {t}",
+    "next": "Siguiente",
+    "done": "Listo",
+    "rules": [
+      "Algunas tareas esconden una regla que tendrás que descubrir tú mismo.",
+      "Trabaja rápido pero con cuidado: la velocidad y los errores cuentan.",
+      "Dos tareas tienen límite de tiempo. Todo se pausa si sales de la app.",
+      "No se necesitan conocimientos especiales."
+    ],
+    "disclaimer": "Basado en tareas clásicas de investigación: el Wisconsin Card Sorting Test (Grant y Berg, 1948), la alternancia de tareas (Rogers y Monsell, 1995), el efecto Einstellung (Luchins, 1942), la fijación funcional (Duncker, 1945) y la toma de perspectiva. Es una autoevaluación, no un test clínico ni estandarizado.",
+    "sec": {
+      "sort": {
+        "name": "La regla secreta",
+        "title": "Ordena las cartas",
+        "instr": "Coloca cada carta debajo de una de las cuatro cartas de arriba. Hay una regla, pero nadie te dirá cuál es. Solo oirás «correcto» o «incorrecto». Y la regla puede cambiar."
+      },
+      "switch": {
+        "name": "Dos reglas",
+        "title": "Cambia al vuelo",
+        "instr": "Aparece un número dentro de un marco de color. El color te indica qué pregunta responder. Responde lo más rápido y con la mayor precisión posible."
+      },
+      "habit": {
+        "name": "La balanza",
+        "title": "Equilibra la balanza",
+        "instr": "Ocho puzles. Coloca pesas de latón en los platos para que ambos lados pesen exactamente lo mismo. Arrastra una pesa a un plato, o tócala y luego toca un plato."
+      },
+      "reuse": {
+        "name": "Nuevos usos",
+        "title": "Resuélvelo con lo que tienes",
+        "instr": "Cuatro problemas cotidianos y sin las herramientas adecuadas. Arrastra el objeto que resuelve el problema sobre la imagen, o tócalo."
+      },
+      "view": {
+        "name": "Su punto de vista",
+        "title": "Míralo como lo ven ellos",
+        "instr": "Alguien está sentado a la mesa. Encuentra el objeto tal y como lo ve esa persona. Puedes arrastrar la mesa para girarla."
+      }
+    },
+    "sortQ": "¿Dónde va esta carta?",
+    "sortH": "Toca una de las cuatro cartas de arriba, o arrastra la carta hasta ella.",
+    "right": "Correcto",
+    "wrong": "Incorrecto",
+    "cardsLeft": "Quedan {n} cartas",
+    "swQ": "Responde a la pregunta según el color del marco",
+    "swPar": "¿Par o impar?",
+    "swMag": "¿Menos o más de 5?",
+    "swOdd": "Impar",
+    "swEven": "Par",
+    "swLess": "Menos",
+    "swMore": "Más",
+    "swPractice": "Práctica",
+    "swGo": "Ahora en serio: {n} números",
+    "swReady": "Listo",
+    "swSlow": "Demasiado lento",
+    "swKeys": "Con teclado puedes usar ← y →.",
+    "kg": "kg",
+    "blQ": "Equilibra la balanza",
+    "blQn": "Equilibra la balanza: {n} de {t}",
+    "blH": "Arrastra los pesos a los platillos. Toca un peso en un platillo para quitarlo.",
+    "blH2": "Consejo: también puedes tocar un peso y luego un platillo.",
+    "blPick": "Ahora toca el platillo izquierdo o derecho.",
+    "blMoves": "Movimientos: {n}",
+    "blObj": "{n} kg",
+    "blOk": "¡Equilibrado!",
+    "blGive": "Saltar este",
+    "blTray": "Fuera de la balanza",
+    "blLeft": "Platillo izquierdo",
+    "blRight": "Platillo derecho",
+    "ruQ": "¿Qué objeto lo resuelve?",
+    "ruH": "Arrastra un objeto a la imagen o tócalo.",
+    "ruTry": "Prueba con otro objeto.",
+    "vwQ": {
+      "left": "Toca el objeto a la izquierda de {n}",
+      "right": "Toca el objeto a la derecha de {n}",
+      "far": "Toca el objeto más lejos de {n}"
+    },
+    "vwH": "Arrastra la mesa para girarla si te ayuda.",
+    "vwYou": "Tú",
+    "vwRight": "¡Correcto!",
+    "vwWrong": "No es este. Era el/la {o}.",
+    "names": [
+      "Maya",
+      "Leo",
+      "Priya",
+      "Tom"
+    ],
+    "namesL": [
+      "Maya",
+      "Leo",
+      "Priya",
+      "Tom"
+    ],
+    "objs": {
+      "cup": "taza",
+      "book": "libro",
+      "apple": "manzana",
+      "lamp": "lámpara"
+    },
+    "yourType": "Tu tipo de flexibilidad",
+    "idxK": "Índice de flexibilidad",
+    "skillsH": "Tus cinco habilidades",
+    "metricsH": "Tus números",
+    "mSwitch": "Coste por cambio",
+    "mPers": "Errores por la regla antigua",
+    "mNotice": "Cartas para notar la nueva regla",
+    "mCats": "Reglas descubiertas",
+    "ms": "ms",
+    "tipH": "Tu siguiente paso",
+    "growT": "Tu habilidad más débil es {s}.",
+    "again": "Repetir el test",
+    "q1": "“",
+    "q2": "”",
+    "skillNames": {
+      "sort": "Cambio de regla",
+      "switch": "Cambio de tarea",
+      "habit": "Romper hábitos",
+      "reuse": "Nuevos usos",
+      "view": "Perspectiva"
+    },
+    "skillNote": {
+      "sort": "lo rápido que abandonas una regla que ha dejado de funcionar",
+      "switch": "con qué fluidez saltas entre dos tareas",
+      "habit": "si un hábito te esconde una solución nueva",
+      "reuse": "ver los objetos más allá de su función habitual",
+      "view": "ver una escena desde otro lugar"
+    },
+    "revSort": "La regla cambió {n} veces sin previo aviso.",
+    "revHabit": "Los cuatro primeros se podían resolver poniendo pesos solo en el platillo derecho. Los cuatro últimos no: también necesitaban pesos junto a la caja.",
+    "backAria": "Volver a los tests",
+    "navLabel": "Tests",
+    "backTests": "Volver a los tests"
+  },
+  "reuse": [
+    {
+      "id": "nail",
+      "q": "Cuelga el cuadro. No hay martillo.",
+      "items": [
+        "shoe",
+        "pillow",
+        "sponge",
+        "paper"
+      ],
+      "ok": "shoe",
+      "okT": "El tacón duro de un zapato sirve de martillo.",
+      "no": {
+        "pillow": "Demasiado blando para clavar un clavo.",
+        "sponge": "No hace más que rebotar.",
+        "paper": "El papel no puede empujar un clavo."
+      }
+    },
+    {
+      "id": "candle",
+      "q": "Fija la vela en la pared para que la cera no gotee al suelo.",
+      "items": [
+        "tacks",
+        "band",
+        "glass",
+        "string"
+      ],
+      "ok": "tacks",
+      "okT": "Vacía la caja, sujétala a la pared con una chincheta y úsala como pequeña repisa. Es el famoso problema de la vela de Duncker, de 1945.",
+      "no": {
+        "band": "Una goma elástica no mantiene la vela en vertical.",
+        "glass": "Un vaso no se puede fijar a la pared.",
+        "string": "Una vela colgada se vuelca y gotea."
+      }
+    },
+    {
+      "id": "phone",
+      "q": "Necesitas el móvil en vertical para una videollamada.",
+      "items": [
+        "sock",
+        "egg",
+        "glass",
+        "soap"
+      ],
+      "ok": "glass",
+      "okT": "Apoya el móvil dentro de un vaso vacío y se queda en un ángulo perfecto.",
+      "no": {
+        "sock": "Demasiado blando para sostener el móvil.",
+        "egg": "Se va rodando.",
+        "soap": "Demasiado resbaladizo y demasiado bajo."
+      }
+    },
+    {
+      "id": "keys",
+      "q": "Tus llaves se han caído debajo del sofá, muy lejos de tu alcance.",
+      "items": [
+        "hanger",
+        "spoon",
+        "cushion",
+        "tape"
+      ],
+      "ok": "hanger",
+      "okT": "Endereza una percha de alambre y saca las llaves con el gancho.",
+      "no": {
+        "spoon": "Demasiado corto para llegar.",
+        "cushion": "No cabe debajo del sofá.",
+        "tape": "La cinta por sí sola no llega tan lejos."
+      }
+    }
+  ],
+  "types": [
+    [
+      "El Guardián Firme",
+      "Confío en lo que funciona",
+      "Te quedas con un método cuando funciona y lo aplicas con fiabilidad. La contrapartida: cuando las reglas cambian sin avisar, puedes seguir usando las antiguas un tiempo antes de darte cuenta."
+    ],
+    [
+      "El Adaptador Prudente",
+      "Cambio cuando lo tengo claro",
+      "Cambias de rumbo, sí, pero prefieres pruebas primero. Rara vez saltas demasiado pronto y, a veces, cambias un poco tarde."
+    ],
+    [
+      "El Cambiador Rápido",
+      "Me adapto rápido",
+      "Detectas cuando algo deja de funcionar y encuentras un nuevo camino con rapidez. Cambiar de tarea te cuesta poco."
+    ],
+    [
+      "El Camaleón",
+      "Reconstruyo sobre la marcha",
+      "Abandonas las reglas antiguas casi al instante, saltas entre tareas con facilidad y ves nuevos usos y nuevos puntos de vista. Tu mente casi nunca se atasca."
+    ]
+  ],
+  "tips": {
+    "sort": "Cuando algo deja de funcionar dos veces seguidas, detente y pregúntate: ¿y si la regla ha cambiado?",
+    "switch": "Practica cambios breves: alterna dos tareas sencillas durante 2 minutos, como nombrar colores y contar objetos.",
+    "habit": "Antes de usar tu método habitual, dedica 10 segundos a buscar uno más corto.",
+    "reuse": "Una vez al día, elige un objeto y nombra tres usos que no sean su función.",
+    "view": "En un desacuerdo, describe la situación en voz alta desde el lugar de la otra persona antes de responder."
+  }
+}

@@ -204,6 +204,10 @@
     "negotiationStyle": {
       "name": "Negotiation style test",
       "description": "Haggle over a bike, split a bonus, divide an office with another team, answer tense messages and set your priorities."
+    },
+    "mentalFlexibility": {
+      "name": "Mental flexibility test",
+      "description": "Sort cards when the rules change without warning, switch between two tasks, balance a scale, find new uses for everyday things and see a table through someone else's eyes."
     }
   },
   "legal": {
@@ -429,7 +433,7 @@
       },
       "tests_all": {
         "name": "Test collector",
-        "description": "Try all 14 tests."
+        "description": "Try all 15 tests."
       },
       "day_triple": {
         "name": "Triple play",

@@ -204,6 +204,10 @@
     "negotiationStyle": {
       "name": "Förhandlingstestet",
       "description": "Pruta på en cykel, fördela en bonus, dela ett kontor med ett annat team, svara på spända meddelanden och bestäm dina prioriteringar."
+    },
+    "mentalFlexibility": {
+      "name": "Test av mental flexibilitet",
+      "description": "Sortera kort när reglerna ändras utan förvarning, växla mellan två uppgifter, balansera en våg, hitta nya användningsområden för vardagliga saker och se en tabell ur någon annans ögon."
     }
   },
   "legal": {
@@ -429,7 +433,7 @@
       },
       "tests_all": {
         "name": "Testsamlare",
-        "description": "Prova alla 14 tester."
+        "description": "Prova alla 15 tester."
       },
       "day_triple": {
         "name": "Trippel",

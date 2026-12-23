@@ -1,0 +1,327 @@
+{
+  "minutes": "11",
+  "balance": [
+    [
+      4,
+      [
+        1,
+        3
+      ]
+    ],
+    [
+      10,
+      [
+        1,
+        3,
+        9
+      ]
+    ],
+    [
+      13,
+      [
+        1,
+        3,
+        9
+      ]
+    ],
+    [
+      12,
+      [
+        3,
+        9,
+        27
+      ]
+    ],
+    [
+      5,
+      [
+        1,
+        3,
+        9
+      ]
+    ],
+    [
+      7,
+      [
+        1,
+        3,
+        9
+      ]
+    ],
+    [
+      20,
+      [
+        1,
+        3,
+        9,
+        27
+      ]
+    ],
+    [
+      16,
+      [
+        1,
+        3,
+        9,
+        27
+      ]
+    ]
+  ],
+  "viewRounds": [
+    [
+      "N",
+      "left"
+    ],
+    [
+      "E",
+      "right"
+    ],
+    [
+      "W",
+      "left"
+    ],
+    [
+      "N",
+      "far"
+    ]
+  ],
+  "ui": {
+    "tag": "Mental fleksibilitet · 11 minutter",
+    "title": "Hvor <em>fleksibel</em> er tankene dine?",
+    "desc": "Sorter kort når reglene endres uten varsel, veksle mellom to oppgaver, balansere en vekt, finne nye bruksområder for hverdagsting og se en tabell gjennom andres øyne.",
+    "parts": "deler",
+    "minutes": "minutter",
+    "typesN": "ferdigheter",
+    "start": "Start testen",
+    "go": "Start",
+    "partOf": "Del {n} av {t}",
+    "next": "Neste",
+    "done": "Ferdig",
+    "rules": [
+      "Noen oppgaver skjuler en regel du må finne ut av selv.",
+      "Jobb raskt, men nøye: både fart og feil teller.",
+      "To oppgaver er tidsbestemt. Alt settes på pause hvis du forlater appen.",
+      "Ingen spesiell kunnskap er nødvendig."
+    ],
+    "disclaimer": "Basert på klassiske forskningsoppgaver: Wisconsin Card Sorting Test (Grant og Berg, 1948), oppgaveveksling (Rogers og Monsell, 1995), Einstellung-effekten (Luchins, 1942), funksjonell fiksering (Duncker, 1945) og perspektivtaking. Dette er en selvvurdering, ikke en klinisk eller standardisert test.",
+    "sec": {
+      "sort": {
+        "name": "Den hemmelige regelen",
+        "title": "Sorter kortene",
+        "instr": "Legg hvert kort under ett av de fire kortene øverst. Det finnes en regel, men ingen forteller deg hva den er. Du hører bare «riktig» eller «feil». Og regelen kan endres."
+      },
+      "switch": {
+        "name": "To regler",
+        "title": "Veksle i farten",
+        "instr": "Et tall vises i en farget ramme. Fargen forteller hvilket spørsmål du skal svare på. Svar så raskt og nøyaktig du kan."
+      },
+      "habit": {
+        "name": "Vekten",
+        "title": "Balanser vekten",
+        "instr": "Åtte puslespill. Legg messingvekter på vektskålene slik at begge sider veier nøyaktig like mye. Dra en vekt onto en vektskål, eller trykk på den og deretter på en vektskål."
+      },
+      "reuse": {
+        "name": "Nye bruksområder",
+        "title": "Løs det med det du har",
+        "instr": "Fire hverdagsproblemer og ingen riktige verktøy. Dra gjenstanden som løser problemet onto bildet, eller trykk på den."
+      },
+      "view": {
+        "name": "Deres syn",
+        "title": "Se det slik de gjør",
+        "instr": "Noen sitter ved bordet. Finn gjenstanden slik de ser den. Du kan dra bordet for å snu det."
+      }
+    },
+    "sortQ": "Hvor skal dette kortet?",
+    "sortH": "Trykk på ett av de fire kortene over, eller dra kortet onto det.",
+    "right": "Riktig",
+    "wrong": "Feil",
+    "cardsLeft": "{n} kort igjen",
+    "swQ": "Svar på spørsmålet for rammenfargen",
+    "swPar": "Odd eller partall?",
+    "swMag": "Mindre eller mer enn 5?",
+    "swOdd": "Odd",
+    "swEven": "Partall",
+    "swLess": "Mindre",
+    "swMore": "Mer",
+    "swPractice": "Øvelse",
+    "swGo": "Nå for alvor: {n} tall",
+    "swReady": "Klar",
+    "swSlow": "For treg",
+    "swKeys": "På et tastatur kan du bruke ← og →.",
+    "kg": "kg",
+    "blQ": "Balanser vekten",
+    "blQn": "Balanser vekten: {n} av {t}",
+    "blH": "Dra vektene opp på skålene. Trykk på en vekt på en skål for å ta den av.",
+    "blH2": "Tips: du kan også trykke på en vekt, og deretter på en skål.",
+    "blPick": "Trykk nå på venstre eller høyre skål.",
+    "blMoves": "Trekk: {n}",
+    "blObj": "{n} kg",
+    "blOk": "I balanse!",
+    "blGive": "Hopp over denne",
+    "blTray": "Av vekten",
+    "blLeft": "Venstre skål",
+    "blRight": "Høyre skål",
+    "ruQ": "Hvilken gjenstand løser oppgaven?",
+    "ruH": "Dra en gjenstand inn på bildet, eller trykk på den.",
+    "ruTry": "Prøv en annen gjenstand.",
+    "vwQ": {
+      "left": "Trykk på gjenstanden til venstre for {n}",
+      "right": "Trykk på gjenstanden til høyre for {n}",
+      "far": "Trykk på gjenstanden som er lengst unna {n}"
+    },
+    "vwH": "Dra bordet for å snu det hvis det hjelper.",
+    "vwYou": "Du",
+    "vwRight": "Riktig!",
+    "vwWrong": "Ikke denne. Det var: {o}.",
+    "names": [
+      "Maya",
+      "Leo",
+      "Priya",
+      "Tom"
+    ],
+    "namesL": [
+      "Maya",
+      "Leo",
+      "Priya",
+      "Tom"
+    ],
+    "objs": {
+      "cup": "kopp",
+      "book": "bok",
+      "apple": "eple",
+      "lamp": "lampe"
+    },
+    "yourType": "Fleksibilitetstypen din",
+    "idxK": "Fleksibilitetsindeks",
+    "skillsH": "Dine fem ferdigheter",
+    "metricsH": "Dine tall",
+    "mSwitch": "Kostnad per bytte",
+    "mPers": "Feil fra den gamle regelen",
+    "mNotice": "Kort før du oppdager den nye regelen",
+    "mCats": "Oppdagede regler",
+    "ms": "ms",
+    "tipH": "Ditt neste steg",
+    "growT": "Din svakeste ferdighet er {s}.",
+    "again": "Ta testen igjen",
+    "q1": "“",
+    "q2": "”",
+    "skillNames": {
+      "sort": "Regelbytte",
+      "switch": "Veksling",
+      "habit": "Vanebrudd",
+      "reuse": "Nye bruksområder",
+      "view": "Perspektiv"
+    },
+    "skillNote": {
+      "sort": "hvor raskt du forkaster en regel som har sluttet å virke",
+      "switch": "hvor smidig du veksler mellom to oppgaver",
+      "habit": "om en vane skjuler en ny løsning",
+      "reuse": "å se gjenstander ut over det de vanligvis brukes til",
+      "view": "å se en scene fra et annet sted"
+    },
+    "revSort": "Regelen endret seg {n} ganger uten forvarsel.",
+    "revHabit": "De fire første kunne løses med lodd bare i høyre skål. De fire siste kunne ikke det: de trengte også lodd ved siden av boksen.",
+    "backAria": "Tilbake til tester",
+    "navLabel": "Tester",
+    "backTests": "Tilbake til tester"
+  },
+  "reuse": [
+    {
+      "id": "nail",
+      "q": "Heng opp bildet. Det finnes ingen hammer.",
+      "items": [
+        "shoe",
+        "pillow",
+        "sponge",
+        "paper"
+      ],
+      "ok": "shoe",
+      "okT": "Den harde hælen på en sko fungerer som en hammer.",
+      "no": {
+        "pillow": "For mykt til å slå inn en spiker.",
+        "sponge": "Det spretter bare av.",
+        "paper": "Papir kan ikke presse en spiker inn."
+      }
+    },
+    {
+      "id": "candle",
+      "q": "Fest stearinlyset til veggen slik at stearinet ikke drypper på gulvet.",
+      "items": [
+        "tacks",
+        "band",
+        "glass",
+        "string"
+      ],
+      "ok": "tacks",
+      "okT": "Tøm esken, fest den til veggen med en tegnestift og bruk den som en liten hylle. Dette er Dunckers berømte stearinlysproblem fra 1945.",
+      "no": {
+        "band": "En gummistrikk holder ikke stearinlyset oppreist.",
+        "glass": "Et glass kan ikke festes til veggen.",
+        "string": "Et hengende stearinlys velter og drypper."
+      }
+    },
+    {
+      "id": "phone",
+      "q": "Du trenger å ha telefonen stående oppreist under en videosamtale.",
+      "items": [
+        "sock",
+        "egg",
+        "glass",
+        "soap"
+      ],
+      "ok": "glass",
+      "okT": "Len telefonen inni et tomt glass, så står den i perfekt vinkel.",
+      "no": {
+        "sock": "For slapt til å holde telefonen oppe.",
+        "egg": "Det ruller bort.",
+        "soap": "For glatt og for lavt."
+      }
+    },
+    {
+      "id": "keys",
+      "q": "Nøklene dine falt under sofaen, langt ut av rekkevidde.",
+      "items": [
+        "hanger",
+        "spoon",
+        "cushion",
+        "tape"
+      ],
+      "ok": "hanger",
+      "okT": "Rett ut en klesbøyer av tråd og hekt nøklene ut.",
+      "no": {
+        "spoon": "For kort til å nå.",
+        "cushion": "Det får ikke plass under sofaen.",
+        "tape": "Teip alene rekker ikke så langt."
+      }
+    }
+  ],
+  "types": [
+    [
+      "Den stabile fastholderen",
+      "Jeg stoler på det som virker",
+      "Du holder fast på en metode når den først virker, og du utfører den pålitelig. Baksiden er at når reglene endres i det stille, kan du fortsette med de gamle en stund før du merker det."
+    ],
+    [
+      "Den forsiktige tilpasseren",
+      "Jeg endrer meg når jeg er sikker",
+      "Du skifter faktisk kurs, men du vil helst ha bevis først. Du hopper sjelden for tidlig, og noen ganger skifter du litt sent."
+    ],
+    [
+      "Den raske skifteren",
+      "Jeg justerer meg raskt",
+      "Du merker når noe slutter å virke og finner raskt en ny vei. Å veksle mellom oppgaver koster deg lite."
+    ],
+    [
+      "Den fleksible formskifteren",
+      "Jeg bygger om underveis",
+      "Du forkaster gamle regler nesten med en gang, veksler lett mellom oppgaver og ser både nye bruksområder og nye perspektiver. Hodet ditt setter seg sjelden fast."
+    ]
+  ],
+  "tips": {
+    "sort": "Når noe slutter å virke to ganger på rad, stans opp og spør: hva om regelen har endret seg?",
+    "switch": "Practise short switches: alternate two simple tasks for 2 minutes, like naming colours and counting objects.",
+    "habit": "Before using your usual method, spend 10 seconds looking for a shorter one.",
+    "reuse": "Once a day, pick an object and name three uses that are not its job.",
+    "view": "In a disagreement, describe the situation out loud from the other person's seat before you answer."
+  }
+}

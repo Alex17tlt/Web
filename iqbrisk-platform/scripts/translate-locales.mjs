@@ -290,6 +290,17 @@ function shouldSkipIndependent(p, val) {
   return false;
 }
 
+function shouldSkipFlexTest(p, val) {
+  if (shouldSkipGeneric(p, val)) return true;
+  if (/^viewRounds\[\d+\]\[[01]\]$/.test(p)) return true;
+  if (/^reuse\[\d+\]\.(id|ok)$/.test(p)) return true;
+  if (/^reuse\[\d+\]\.items\[\d+\]$/.test(p)) return true;
+  if (/^ui\.names(L)?\[\d+\]$/.test(p)) return true;
+  if (/^#[0-9A-Fa-f]{3,8}$/.test(String(val).trim())) return true;
+  if (/gradient\(/.test(val)) return true;
+  return false;
+}
+
 function shouldSkipStyleTest(p, val) {
   if (shouldSkipGeneric(p, val)) return true;
   if (/^team\[\d+\]\.(name|skill|learn)$/.test(p)) return true;
@@ -319,6 +330,7 @@ function shouldSkipEastern(p, val) {
 }
 
 const STYLE_NOTE = "Note: These are member tests about decisions, planning, leadership and negotiation. Translate every sentence, including option descriptions. Keep placeholders such as {n}, {t}, {g}, {u}, {p} and {s}. Keep dollar amounts and the $ symbol. Keep personal names. Do not translate skill ids such as design, data, client, docs, or style codes such as vis, coa, aff, dem, pac, com, col, cmp, acc, avo.";
+const FLEX_NOTE = "Note: This is a scored mental flexibility test. Translate every sentence, including result types and tips. Keep placeholders such as {n}, {t}, {o} and {s}, and keep the HTML tag <em> in titles. Keep personal names. Do not translate item ids, compass codes, or direction codes such as left, right and far.";
 const JUSTICE_NOTE = "Note: Keep answer positions and step types. Do not translate illustration ids (jart), exercise kinds, pair labels, risk codes (low, med, high), or item keys. Keep personal names. Keep placeholder tokens such as {n} and {m}, and keep dollar amounts.";
 const EASTERN_NOTE = "Note: Keep answer positions, step types, illustration ids (zart), exercise kinds, and save keys. Keep Japanese/Chinese terms such as zazen, mushin, wu wei, kaizen, gaman, wabi-sabi, kintsugi, shoshin, ensō. Keep placeholders such as {n}, {m}, {g}, {p}.";
 
@@ -489,6 +501,8 @@ function modeConfig(mode) {
       };
     case "style-test":
       return { skip: shouldSkipStyleTest, note: STYLE_NOTE };
+    case "flex-test":
+      return { skip: shouldSkipFlexTest, note: FLEX_NOTE };
     default:
       return { skip: shouldSkipGeneric, note: "" };
   }
@@ -672,6 +686,7 @@ const TARGETS = [
   ...["decision-style", "planning-strategy", "leadership-style", "negotiation-style"].map((slug) => ({
     id: slug, type: "json", mode: "style-test", en: `content/tests/${slug}/i18n/en.json`, out: `content/tests/${slug}/i18n/{lang}.json`,
   })),
+  { id: "mental-flexibility", type: "json", mode: "flex-test", en: "content/tests/mental-flexibility/i18n/en.json", out: "content/tests/mental-flexibility/i18n/{lang}.json" },
 
   // --- Courses (window.COURSE = {...} files) ---
   { id: "sharp-mind", type: "course", sharpMind: true, en: "content/courses/sharp-mind/content-en.js", out: "content/courses/sharp-mind/content-{lang}.js" },

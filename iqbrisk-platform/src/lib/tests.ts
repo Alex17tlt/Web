@@ -1,4 +1,6 @@
 // Shared by server and browser code: keep this file free of server-only imports.
+import type { Domain } from "./types";
+
 export const TESTS = [
   { slug: "quick-iq", msg: "quickIq", domain: "reasoning", questions: 15, minutes: 12 },
   { slug: "spatial-thinking", msg: "spatial", domain: "reasoning", questions: 14, minutes: 14 },
@@ -14,11 +16,12 @@ export const TESTS = [
   { slug: "blind-spots", msg: "blindSpots", questions: 5, minutes: 10 },
   { slug: "leadership-style", msg: "leadershipStyle", questions: 5, minutes: 12 },
   { slug: "negotiation-style", msg: "negotiationStyle", questions: 5, minutes: 12 },
+  { slug: "mental-flexibility", msg: "mentalFlexibility", domain: "flexibility", questions: 5, minutes: 11 },
 ] as const;
 
 /** Blueprint skill a test trains. Tests without one (personality, decisions) do not move a skill score. */
-export function testDomain(slug: string): "reasoning" | "memory" | "attention" | undefined {
-  const t = TESTS.find((x) => x.slug === slug) as { domain?: "reasoning" | "memory" | "attention" } | undefined;
+export function testDomain(slug: string): Domain | undefined {
+  const t = TESTS.find((x) => x.slug === slug) as { domain?: Domain } | undefined;
   return t?.domain;
 }
 

@@ -1,0 +1,327 @@
+{
+  "minutes": "11",
+  "balance": [
+    [
+      4,
+      [
+        1,
+        3
+      ]
+    ],
+    [
+      10,
+      [
+        1,
+        3,
+        9
+      ]
+    ],
+    [
+      13,
+      [
+        1,
+        3,
+        9
+      ]
+    ],
+    [
+      12,
+      [
+        3,
+        9,
+        27
+      ]
+    ],
+    [
+      5,
+      [
+        1,
+        3,
+        9
+      ]
+    ],
+    [
+      7,
+      [
+        1,
+        3,
+        9
+      ]
+    ],
+    [
+      20,
+      [
+        1,
+        3,
+        9,
+        27
+      ]
+    ],
+    [
+      16,
+      [
+        1,
+        3,
+        9,
+        27
+      ]
+    ]
+  ],
+  "viewRounds": [
+    [
+      "N",
+      "left"
+    ],
+    [
+      "E",
+      "right"
+    ],
+    [
+      "W",
+      "left"
+    ],
+    [
+      "N",
+      "far"
+    ]
+  ],
+  "ui": {
+    "tag": "Mental flexibility · 11 minutes",
+    "title": "How <em>flexible</em> is your mind?",
+    "desc": "Sort cards when the rules change without warning, switch between two tasks, balance a scale, find new uses for everyday things and see a table through someone else's eyes.",
+    "parts": "parts",
+    "minutes": "minutes",
+    "typesN": "skills",
+    "start": "Start the test",
+    "go": "Start",
+    "partOf": "Part {n} of {t}",
+    "next": "Next",
+    "done": "Done",
+    "rules": [
+      "Some tasks hide a rule you have to discover yourself.",
+      "Work fast but carefully: speed and errors both count.",
+      "Two tasks are timed. Everything pauses if you leave the app.",
+      "No special knowledge is needed."
+    ],
+    "disclaimer": "Based on classic research tasks: the Wisconsin Card Sorting Test (Grant and Berg, 1948), task switching (Rogers and Monsell, 1995), the Einstellung effect (Luchins, 1942), functional fixedness (Duncker, 1945) and perspective taking. This is a self-assessment, not a clinical or standardised test.",
+    "sec": {
+      "sort": {
+        "name": "The secret rule",
+        "title": "Sort the cards",
+        "instr": "Put each card under one of the four cards at the top. There is a rule, but nobody will tell you what it is. You will only hear \"right\" or \"wrong\". And the rule may change."
+      },
+      "switch": {
+        "name": "Two rules",
+        "title": "Switch on the fly",
+        "instr": "A number appears in a coloured frame. The colour tells you which question to answer. Answer as fast and as accurately as you can."
+      },
+      "habit": {
+        "name": "The scale",
+        "title": "Balance the scale",
+        "instr": "Eight puzzles. Put brass weights on the pans so both sides weigh exactly the same. Drag a weight onto a pan, or tap it and then tap a pan."
+      },
+      "reuse": {
+        "name": "New uses",
+        "title": "Solve it with what you have",
+        "instr": "Four everyday problems and no proper tools. Drag the item that solves the problem onto the picture, or tap it."
+      },
+      "view": {
+        "name": "Their view",
+        "title": "See it as they do",
+        "instr": "Someone sits at the table. Find the object as they see it. You can drag the table to turn it."
+      }
+    },
+    "sortQ": "Where does this card go?",
+    "sortH": "Tap one of the four cards above, or drag the card onto it.",
+    "right": "Right",
+    "wrong": "Wrong",
+    "cardsLeft": "{n} cards left",
+    "swQ": "Answer the question for the frame colour",
+    "swPar": "Odd or even?",
+    "swMag": "Less or more than 5?",
+    "swOdd": "Odd",
+    "swEven": "Even",
+    "swLess": "Less",
+    "swMore": "More",
+    "swPractice": "Practice",
+    "swGo": "Now for real: {n} numbers",
+    "swReady": "Ready",
+    "swSlow": "Too slow",
+    "swKeys": "On a keyboard you can use ← and →.",
+    "kg": "kg",
+    "blQ": "Balance the scale",
+    "blQn": "Balance the scale: {n} of {t}",
+    "blH": "Drag the weights onto the pans. Tap a weight on a pan to take it off.",
+    "blH2": "Tip: you can also tap a weight, then a pan.",
+    "blPick": "Now tap the left or right pan.",
+    "blMoves": "Moves: {n}",
+    "blObj": "{n} kg",
+    "blOk": "Balanced!",
+    "blGive": "Skip this one",
+    "blTray": "Off the scale",
+    "blLeft": "Left pan",
+    "blRight": "Right pan",
+    "ruQ": "Which item solves it?",
+    "ruH": "Drag an item onto the picture, or tap it.",
+    "ruTry": "Try another item.",
+    "vwQ": {
+      "left": "Tap the object on {n}'s left",
+      "right": "Tap the object on {n}'s right",
+      "far": "Tap the object farthest from {n}"
+    },
+    "vwH": "Drag the table to turn it if it helps.",
+    "vwYou": "You",
+    "vwRight": "Right!",
+    "vwWrong": "Not this one. That was the {o}.",
+    "names": [
+      "Maya",
+      "Leo",
+      "Priya",
+      "Tom"
+    ],
+    "namesL": [
+      "Maya",
+      "Leo",
+      "Priya",
+      "Tom"
+    ],
+    "objs": {
+      "cup": "cup",
+      "book": "book",
+      "apple": "apple",
+      "lamp": "lamp"
+    },
+    "yourType": "Your flexibility type",
+    "idxK": "Flexibility index",
+    "skillsH": "Your five skills",
+    "metricsH": "Your numbers",
+    "mSwitch": "Cost of one switch",
+    "mPers": "Errors from the old rule",
+    "mNotice": "Cards to notice a new rule",
+    "mCats": "Rules discovered",
+    "ms": "ms",
+    "tipH": "Your next step",
+    "growT": "Your weakest skill is {s}.",
+    "again": "Take the test again",
+    "q1": "“",
+    "q2": "”",
+    "skillNames": {
+      "sort": "Rule shifting",
+      "switch": "Task switching",
+      "habit": "Breaking habits",
+      "reuse": "Fresh uses",
+      "view": "Perspective"
+    },
+    "skillNote": {
+      "sort": "how fast you drop a rule that stopped working",
+      "switch": "how smoothly you jump between two tasks",
+      "habit": "whether a habit hides a new solution",
+      "reuse": "seeing objects beyond their usual job",
+      "view": "seeing a scene from another place"
+    },
+    "revSort": "The rule changed {n} times without warning.",
+    "revHabit": "The first four could be solved with weights on the right pan only. The last four could not: they needed weights next to the box as well.",
+    "backAria": "Back to tests",
+    "navLabel": "Tests",
+    "backTests": "Back to tests"
+  },
+  "reuse": [
+    {
+      "id": "nail",
+      "q": "Hang the picture. There is no hammer.",
+      "items": [
+        "shoe",
+        "pillow",
+        "sponge",
+        "paper"
+      ],
+      "ok": "shoe",
+      "okT": "The hard heel of a shoe works as a hammer.",
+      "no": {
+        "pillow": "Too soft to drive a nail.",
+        "sponge": "It just bounces off.",
+        "paper": "Paper cannot push a nail in."
+      }
+    },
+    {
+      "id": "candle",
+      "q": "Fix the candle to the wall so wax does not drip on the floor.",
+      "items": [
+        "tacks",
+        "band",
+        "glass",
+        "string"
+      ],
+      "ok": "tacks",
+      "okT": "Empty the box, pin it to the wall with a tack and use it as a little shelf. This is Duncker's famous candle problem from 1945.",
+      "no": {
+        "band": "A rubber band will not hold a candle upright.",
+        "glass": "A glass cannot be fixed to the wall.",
+        "string": "A hanging candle tips over and drips."
+      }
+    },
+    {
+      "id": "phone",
+      "q": "You need your phone standing upright for a video call.",
+      "items": [
+        "sock",
+        "egg",
+        "glass",
+        "soap"
+      ],
+      "ok": "glass",
+      "okT": "Lean the phone inside an empty glass and it stands at a perfect angle.",
+      "no": {
+        "sock": "Too floppy to hold the phone up.",
+        "egg": "It rolls away.",
+        "soap": "Too slippery and too low."
+      }
+    },
+    {
+      "id": "keys",
+      "q": "Your keys fell under the sofa, far out of reach.",
+      "items": [
+        "hanger",
+        "spoon",
+        "cushion",
+        "tape"
+      ],
+      "ok": "hanger",
+      "okT": "Straighten a wire coat hanger and hook the keys out.",
+      "no": {
+        "spoon": "Too short to reach.",
+        "cushion": "It will not fit under the sofa.",
+        "tape": "Tape alone cannot reach that far."
+      }
+    }
+  ],
+  "types": [
+    [
+      "The Steady Keeper",
+      "I trust what works",
+      "You stick with a method once it works, and you do it reliably. The flip side: when the rules change quietly, you may keep using the old ones for a while before you notice."
+    ],
+    [
+      "The Careful Adapter",
+      "I change once I am sure",
+      "You do change course, but you like proof first. You rarely jump too early, and sometimes you switch a little late."
+    ],
+    [
+      "The Quick Switcher",
+      "I adjust fast",
+      "You notice when something stops working and find a new path quickly. Switching between tasks costs you little."
+    ],
+    [
+      "The Shape-Shifter",
+      "I rebuild on the fly",
+      "You drop old rules almost instantly, jump between tasks with ease and see new uses and new views. Your mind rarely gets stuck."
+    ]
+  ],
+  "tips": {
+    "sort": "When something stops working twice in a row, stop and ask: what if the rule has changed?",
+    "switch": "Practise short switches: alternate two simple tasks for 2 minutes, like naming colours and counting objects.",
+    "habit": "Before using your usual method, spend 10 seconds looking for a shorter one.",
+    "reuse": "Once a day, pick an object and name three uses that are not its job.",
+    "view": "In a disagreement, describe the situation out loud from the other person's seat before you answer."
+  }
+}

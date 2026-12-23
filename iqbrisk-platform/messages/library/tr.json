@@ -204,6 +204,10 @@
     "negotiationStyle": {
       "name": "Pazarlık tarzı testi",
       "description": "Bir bisiklet için pazarlık yap, ikramiyeyi bölüş, ofisi başka bir takımla paylaş, gergin mesajlara yanıt ver ve önceliklerini belirle."
+    },
+    "mentalFlexibility": {
+      "name": "Zihinsel esneklik testi",
+      "description": "Kurallar haber vermeden değiştiğinde kartları sınıflandır, iki görev arasında geçiş yap, teraziyi dengele, günlük eşyalara yeni kullanımlar bul ve bir tabloyu başkasının gözünden incele."
     }
   },
   "legal": {
@@ -429,7 +433,7 @@
       },
       "tests_all": {
         "name": "Test koleksiyoncusu",
-        "description": "14 testin tümünü dene."
+        "description": "15 testin tümünü dene."
       },
       "day_triple": {
         "name": "Üçlü seri",

@@ -204,6 +204,10 @@
     "negotiationStyle": {
       "name": "Test stylu vyjednávání",
       "description": "Smlouvej cenu kola, rozděl bonus, poděl se o kancelář s jiným týmem, odpověz na napjaté zprávy a stanov si priorities."
+    },
+    "mentalFlexibility": {
+      "name": "Test mentální flexibility",
+      "description": "Třiď karty, když se pravidla mění bez varování, přepínej mezi dvěma úkoly, doveď váhu do rovnováhy, vymysli nová využití pro běžné věci a podívej se na tabulku očima někoho jiného."
     }
   },
   "legal": {
@@ -429,7 +433,7 @@
       },
       "tests_all": {
         "name": "Sběratel testů",
-        "description": "Vyzkoušej všech 14 testů."
+        "description": "Vyzkoušej všech 15 testů."
       },
       "day_triple": {
         "name": "Trojboj",

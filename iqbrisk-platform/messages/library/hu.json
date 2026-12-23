@@ -204,6 +204,10 @@
     "negotiationStyle": {
       "name": "Tárgyalási stílus teszt",
       "description": "Alkudj meg egy bicikli árán, oszd szét a bónuszt, ossz meg egy irodát egy másik csapattal, válaszolj feszült üzenetekre, és tűzd ki a prioritásaidat."
+    },
+    "mentalFlexibility": {
+      "name": "Mentális rugalmassági teszt",
+      "description": "Rendezz kártyákat, amikor a szabályok előzetes figyelmeztetés nélkül változnak, válts két feladat között, egyensúlyozz ki egy mérleget, találj új felhasználási módokat a hétköznapi dolgokhoz, és nézd meg a táblázatot más szemével."
     }
   },
   "legal": {
@@ -429,7 +433,7 @@
       },
       "tests_all": {
         "name": "Tesztgyűjtő",
-        "description": "Próbáld ki mind a 14 tesztet."
+        "description": "Próbáld ki mind a 15 tesztet."
       },
       "day_triple": {
         "name": "Tripla teljesítés",

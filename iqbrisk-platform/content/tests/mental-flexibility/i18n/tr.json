@@ -1,0 +1,327 @@
+{
+  "minutes": "11",
+  "balance": [
+    [
+      4,
+      [
+        1,
+        3
+      ]
+    ],
+    [
+      10,
+      [
+        1,
+        3,
+        9
+      ]
+    ],
+    [
+      13,
+      [
+        1,
+        3,
+        9
+      ]
+    ],
+    [
+      12,
+      [
+        3,
+        9,
+        27
+      ]
+    ],
+    [
+      5,
+      [
+        1,
+        3,
+        9
+      ]
+    ],
+    [
+      7,
+      [
+        1,
+        3,
+        9
+      ]
+    ],
+    [
+      20,
+      [
+        1,
+        3,
+        9,
+        27
+      ]
+    ],
+    [
+      16,
+      [
+        1,
+        3,
+        9,
+        27
+      ]
+    ]
+  ],
+  "viewRounds": [
+    [
+      "N",
+      "left"
+    ],
+    [
+      "E",
+      "right"
+    ],
+    [
+      "W",
+      "left"
+    ],
+    [
+      "N",
+      "far"
+    ]
+  ],
+  "ui": {
+    "tag": "Zihinsel esneklik · 11 dakika",
+    "title": "Zihnin ne kadar <em>esnek</em>?",
+    "desc": "Kurallar uyarı yapılmadan değiştiğinde kartları sınıflandır, iki görev arasında geçiş yap, teraziyi dengele, günlük eşyalara yeni kullanımlar bul ve masaya başkasının gözünden bak.",
+    "parts": "bölüm",
+    "minutes": "dakika",
+    "typesN": "beceri",
+    "start": "Teste başla",
+    "go": "Başla",
+    "partOf": "Bölüm {n}/{t}",
+    "next": "İleri",
+    "done": "Tamam",
+    "rules": [
+      "Bazı görevlerde, kendinin keşfetmen gereken gizli bir kural var.",
+      "Hızlı ama dikkatli çalış: hem hız hem de hatalar sayılıyor.",
+      "İki görevde süre tutuluyor. Uygulamadan ayrılırsan her şey duraklar.",
+      "Özel bilgi gerekmez."
+    ],
+    "disclaimer": "Klasik araştırma görevlerine dayanır: Wisconsin Kart Sınıflandırma Testi (Grant ve Berg, 1948), görev değiştirme (Rogers ve Monsell, 1995), Einstellung etkisi (Luchins, 1942), işlevsel sabırlılık (Duncker, 1945) ve bakış açısı alma. Bu bir öz değerlendirmedir; klinik veya standart bir test değildir.",
+    "sec": {
+      "sort": {
+        "name": "Gizli kural",
+        "title": "Kartları sınıflandır",
+        "instr": "Her kartı üstteki dört karttan birinin altına koy. Bir kural var ama kimse sana ne olduğunu söylemeyecek. Sadece \"doğru\" ya da \"yanlış\" duyacaksın. Üstelik kural değişebilir."
+      },
+      "switch": {
+        "name": "İki kural",
+        "title": "Anında geçiş",
+        "instr": "Renkli bir çerçevenin içinde bir sayı belirir. Renk, hangi soruya cevap vereceğini söyler. Olabildiğince hızlı ve doğru cevapla."
+      },
+      "habit": {
+        "name": "Terazi",
+        "title": "Teraziyi dengele",
+        "instr": "Sekiz bulmaca. Pirinç ağırlıkları kefelere koy ve iki taraf da tam olarak aynı tartıya gelsin. Bir ağırlığı kefeye sürükle ya da önce ağırlığa, sonra bir kefeye dokun."
+      },
+      "reuse": {
+        "name": "Yeni kullanımlar",
+        "title": "Elindekilerle çöz",
+        "instr": "Dört günlük problem ve elinde uygun aletler yok. Sorunu çözen eşyayı resmin üzerine sürükle ya da ona dokun."
+      },
+      "view": {
+        "name": "Onun bakışı",
+        "title": "Onun gördüğü gibi gör",
+        "instr": "Masanın başında biri oturuyor. Nesneyi onun gördüğü gibi bul. Masayı döndürmek için sürükleyebilirsin."
+      }
+    },
+    "sortQ": "Bu kart nereye gider?",
+    "sortH": "Yukarıdaki dört karttan birine dokun ya da kartı üzerine sürükle.",
+    "right": "Doğru",
+    "wrong": "Yanlış",
+    "cardsLeft": "{n} kart kaldı",
+    "swQ": "Çerçevenin rengine göre soruyu cevapla",
+    "swPar": "Tek mi çift mi?",
+    "swMag": "5'ten az mı, çok mu?",
+    "swOdd": "Tek",
+    "swEven": "Çift",
+    "swLess": "Az",
+    "swMore": "Çok",
+    "swPractice": "Alıştırma",
+    "swGo": "Şimdi gerçek: {n} sayı",
+    "swReady": "Hazır",
+    "swSlow": "Çok yavaş",
+    "swKeys": "Klavyede ← ve → tuşlarını kullanabilirsin.",
+    "kg": "kg",
+    "blQ": "Teraziyi dengele",
+    "blQn": "Teraziyi dengele: {n}/{t}",
+    "blH": "Ağırlıkları kefelerin üzerine sürükle. Kefedeki bir ağırlığı kaldırmak için üzerine dokun.",
+    "blH2": "İpucu: önce bir ağırlığa, sonra bir kefeye de dokunabilirsin.",
+    "blPick": "Şimdi sol ya da sağ kefeye dokun.",
+    "blMoves": "Hamle: {n}",
+    "blObj": "{n} kg",
+    "blOk": "Dengede!",
+    "blGive": "Bunu atla",
+    "blTray": "Terazi dışında",
+    "blLeft": "Sol kefe",
+    "blRight": "Sağ kefe",
+    "ruQ": "Hangi nesne bunu çözer?",
+    "ruH": "Bir nesneyi resmin üzerine sürükle ya da nesneye dokun.",
+    "ruTry": "Başka bir nesne dene.",
+    "vwQ": {
+      "left": "{n} adlı kişinin solundaki nesneye dokun",
+      "right": "{n} adlı kişinin sağındaki nesneye dokun",
+      "far": "{n} adlı kişiden en uzaktaki nesneye dokun"
+    },
+    "vwH": "İşine yararsa masayı sürükleyip döndürebilirsin.",
+    "vwYou": "Sen",
+    "vwRight": "Doğru!",
+    "vwWrong": "Bu değil. Dokunduğun nesne {o} idi.",
+    "names": [
+      "Maya",
+      "Leo",
+      "Priya",
+      "Tom"
+    ],
+    "namesL": [
+      "Maya",
+      "Leo",
+      "Priya",
+      "Tom"
+    ],
+    "objs": {
+      "cup": "fincan",
+      "book": "kitap",
+      "apple": "elma",
+      "lamp": "lamba"
+    },
+    "yourType": "Esneklik tipin",
+    "idxK": "Esneklik indeksi",
+    "skillsH": "Beş yeteneğin",
+    "metricsH": "Sayıların",
+    "mSwitch": "Bir geçişin maliyeti",
+    "mPers": "Eski kuraldan gelen hatalar",
+    "mNotice": "Yeni kuralı fark etmek için gereken kart sayısı",
+    "mCats": "Keşfedilen kurallar",
+    "ms": "ms",
+    "tipH": "Sıradaki adımın",
+    "growT": "En zayıf yeteneğin {s}.",
+    "again": "Testi tekrar çöz",
+    "q1": "“",
+    "q2": "”",
+    "skillNames": {
+      "sort": "Kural değiştirme",
+      "switch": "Görev geçişi",
+      "habit": "Alışkanlık kırma",
+      "reuse": "Yeni işlev",
+      "view": "Perspektif"
+    },
+    "skillNote": {
+      "sort": "artık işe yaramayan bir kuralı ne kadar hızlı bıraktığın",
+      "switch": "iki görev arasında ne kadar rahat geçiş yaptığın",
+      "habit": "bir alışkanlığın yeni bir çözümü saklayıp saklamadığı",
+      "reuse": "nesneleri alışıldık işlevlerinin ötesinde görme",
+      "view": "bir sahneyi başka bir yerden görme"
+    },
+    "revSort": "Kural, haber vermeden {n} kez değişti.",
+    "revHabit": "İlk dört soru yalnızca sağ kefeye ağırlık koyarak çözülebiliyordu. Son dört soru ise böyle çözülemiyordu: kutunun yanına da ağırlık koymak gerekiyordu.",
+    "backAria": "Testlere dön",
+    "navLabel": "Testler",
+    "backTests": "Testlere dön"
+  },
+  "reuse": [
+    {
+      "id": "nail",
+      "q": "Resmi as. Çekiç yok.",
+      "items": [
+        "shoe",
+        "pillow",
+        "sponge",
+        "paper"
+      ],
+      "ok": "shoe",
+      "okT": "Ayakkabının sert topuğu çekiç gibi iş görür.",
+      "no": {
+        "pillow": "Çivi çakmak için fazla yumuşak.",
+        "sponge": "Sadece sekip gider.",
+        "paper": "Kağıt çiviyi sokamaz."
+      }
+    },
+    {
+      "id": "candle",
+      "q": "Mumu duvara sabitle, böylece balmumu yere damlamasın.",
+      "items": [
+        "tacks",
+        "band",
+        "glass",
+        "string"
+      ],
+      "ok": "tacks",
+      "okT": "Kutuyu boşalt, bir pimle duvara tuttur ve küçük bir raf gibi kullan. Bu, Duncker'ın 1945 tarihli ünlü mum problemidir.",
+      "no": {
+        "band": "Lastik bant mumu dik tutmaz.",
+        "glass": "Bardak duvara sabitlenemez.",
+        "string": "Asılı mum devrilir ve damlar."
+      }
+    },
+    {
+      "id": "phone",
+      "q": "Görüntülü arama için telefonunun dik durması gerekiyor.",
+      "items": [
+        "sock",
+        "egg",
+        "glass",
+        "soap"
+      ],
+      "ok": "glass",
+      "okT": "Telefonu boş bir bardağın içine yasla; mükemmel açıyla durur.",
+      "no": {
+        "sock": "Telefonu dik tutmak için fazla yumuşak.",
+        "egg": "Yuvarlanıp gider.",
+        "soap": "Fazla kaygan ve fazla alçak."
+      }
+    },
+    {
+      "id": "keys",
+      "q": "Anahtarların kanepenin altına, uzanamayacağın kadar uzağa düştü.",
+      "items": [
+        "hanger",
+        "spoon",
+        "cushion",
+        "tape"
+      ],
+      "ok": "hanger",
+      "okT": "Bir tel askıyı düzleştir ve anahtarları kancayla dışarı çek.",
+      "no": {
+        "spoon": "Uzanmak için fazla kısa.",
+        "cushion": "Kanepenin altına sığmaz.",
+        "tape": "Bant tek başına o kadar uzağa yetişemez."
+      }
+    }
+  ],
+  "types": [
+    [
+      "Kararlı Koruyucu",
+      "İşe yarayana güvenirim",
+      "Bir yöntem işe yaradığında ona bağlı kalırsın ve güvenilir biçimde uygularsın. Madalyonun öbür yüzü: kurallar sessizce değiştiğinde, fark edene kadar bir süre eski kuralları kullanmaya devam edebilirsin."
+    ],
+    [
+      "Dikkatli Uyum Sağlayıcı",
+      "Emin olunca değişirim",
+      "Yönünü değiştirirsin ama önce kanıt görmeyi seversin. Nadiren fazla erken atlarsın, bazen de biraz geç geçiş yaparsın."
+    ],
+    [
+      "Hızlı Geçişçi",
+      "Hızlı uyum sağlarım",
+      "Bir şey işe yaramamaya başladığında hemen fark edersin ve hızla yeni bir yol bulursun. Görevler arasında geçiş seni pek yormaz."
+    ],
+    [
+      "Şekil Değiştiren",
+      "Anında yeniden kurarım",
+      "Eski kuralları neredeyse anında bırakır, görevler arasında kolayca atlar ve yeni kullanımları, yeni bakış açılarını görürsün. Zihnin nadiren takılır."
+    ]
+  ],
+  "tips": {
+    "sort": "Bir şey üst üste iki kez işe yaramazsa dur ve kendine sor: ya kural değiştiyse?",
+    "switch": "Kısa geçişleri pratik et: 2 dakika boyunca iki basit görev arasında geçiş yap, örneğin renkleri söyleyip nesneleri saymak gibi.",
+    "habit": "Her zamanki yöntemini kullanmadan önce, daha kısa bir yöntem bulmak için 10 saniye harca.",
+    "reuse": "Günde bir kez bir nesne seç ve asıl işi olmayan üç kullanım şekli söyle.",
+    "view": "Bir anlaşmazlıkta, cevap vermeden önce durumu karşı tarafın yerine geçerek yüksek sesle anlat."
+  }
+}

@@ -204,6 +204,10 @@
     "negotiationStyle": {
       "name": "Test de style de négociation",
       "description": "Marchande un vélo, répartis une prime, partage un bureau avec une autre équipe, réponds à des messages tendus et définis tes priorités."
+    },
+    "mentalFlexibility": {
+      "name": "Test de flexibilité mentale",
+      "description": "Trie des cartes quand les règles changent sans prévenir, passe d'une tâche à l'autre, équilibre une balance, trouve de nouveaux usages aux objets du quotidien et vois un tableau avec les yeux de quelqu'un d'autre."
     }
   },
   "legal": {
@@ -429,7 +433,7 @@
       },
       "tests_all": {
         "name": "Test collector",
-        "description": "Try all 14 tests."
+        "description": "Try all 15 tests."
       },
       "day_triple": {
         "name": "Triple play",

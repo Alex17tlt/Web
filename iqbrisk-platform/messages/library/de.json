@@ -204,6 +204,10 @@
     "negotiationStyle": {
       "name": "Verhandlungsstil-Test",
       "description": "Feilsche um ein Fahrrad, teile einen Bonus auf, teil dir ein Büro mit einem anderen Team, beantworte heikle Nachrichten und setz deine Prioritäten."
+    },
+    "mentalFlexibility": {
+      "name": "Test für mentale Flexibilität",
+      "description": "Sortiere Karten, wenn sich die Regeln ohne Vorwarnung ändern, wechsle zwischen zwei Aufgaben, bringe eine Waage ins Gleichgewicht, finde neue Verwendungsmöglichkeiten für Alltagsgegenstände und sieh eine Tabelle aus der Sicht einer anderen Person."
     }
   },
   "legal": {
@@ -429,7 +433,7 @@
       },
       "tests_all": {
         "name": "Test-Sammler",
-        "description": "Probiere alle 14 Tests aus."
+        "description": "Probiere alle 15 Tests aus."
       },
       "day_triple": {
         "name": "Drei am Tag",

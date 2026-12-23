@@ -204,6 +204,10 @@
     "negotiationStyle": {
       "name": "Test stylu negocjacji",
       "description": "Targuj się o rower, podziel premię, współdziel biuro z innym zespołem, odpowiedz na napięte wiadomości i ustal priorytety."
+    },
+    "mentalFlexibility": {
+      "name": "Test elastyczności umysłowej",
+      "description": "Sortuj karty, gdy zasady zmieniają się bez zapowiedzi, przeskakuj między dwoma zadaniami, zbalansuj wagę szalkową, znajdź nowe zastosowania dla codziennych przedmiotów i popatrz na tabelę oczami innej osoby."
     }
   },
   "legal": {
@@ -429,7 +433,7 @@
       },
       "tests_all": {
         "name": "Kolekcjoner testów",
-        "description": "Wypróbuj wszystkie 14 testów."
+        "description": "Wypróbuj wszystkie 15 testów."
       },
       "day_triple": {
         "name": "Potrójne zagranie",

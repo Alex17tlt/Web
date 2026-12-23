@@ -1,0 +1,327 @@
+{
+  "minutes": "11",
+  "balance": [
+    [
+      4,
+      [
+        1,
+        3
+      ]
+    ],
+    [
+      10,
+      [
+        1,
+        3,
+        9
+      ]
+    ],
+    [
+      13,
+      [
+        1,
+        3,
+        9
+      ]
+    ],
+    [
+      12,
+      [
+        3,
+        9,
+        27
+      ]
+    ],
+    [
+      5,
+      [
+        1,
+        3,
+        9
+      ]
+    ],
+    [
+      7,
+      [
+        1,
+        3,
+        9
+      ]
+    ],
+    [
+      20,
+      [
+        1,
+        3,
+        9,
+        27
+      ]
+    ],
+    [
+      16,
+      [
+        1,
+        3,
+        9,
+        27
+      ]
+    ]
+  ],
+  "viewRounds": [
+    [
+      "N",
+      "left"
+    ],
+    [
+      "E",
+      "right"
+    ],
+    [
+      "W",
+      "left"
+    ],
+    [
+      "N",
+      "far"
+    ]
+  ],
+  "ui": {
+    "tag": "Mentalna fleksibilnost · 11 minuta",
+    "title": "Koliko je tvoj um <em>fleksibilan</em>?",
+    "desc": "Razvrstaj kartice kad se pravila mijenjaju bez najave, prebacuj se između dva zadatka, uravnoteži vagu, pronađi nove namjene za svakodnevne stvari i pogledaj stol tuđim očima.",
+    "parts": "dijelova",
+    "minutes": "minuta",
+    "typesN": "vještina",
+    "start": "Započni test",
+    "go": "Počni",
+    "partOf": "Dio {n} od {t}",
+    "next": "Dalje",
+    "done": "Gotovo",
+    "rules": [
+      "Neki zadaci kriju pravilo koje moraš sam otkriti.",
+      "Radi brzo, ali pažljivo: računaju se i brzina i pogreške.",
+      "Dva su zadatka vremenski ograničena. Sve se pauzira ako izađeš iz aplikacije.",
+      "Nije potrebno nikakvo posebno znanje."
+    ],
+    "disclaimer": "Temeljeno na klasičnim istraživačkim zadacima: Wisconsin Card Sorting Test (Grant i Berg, 1948.), prebacivanje između zadataka (Rogers i Monsell, 1995.), Einstellung efekt (Luchins, 1942.), funkcionalna fiksiranost (Duncker, 1945.) i usvajanje tuđe perspektive. Ovo je samoprocjena, a ne klinički ili standardizirani test.",
+    "sec": {
+      "sort": {
+        "name": "Tajno pravilo",
+        "title": "Razvrstaj kartice",
+        "instr": "Stavi svaku karticu ispod jedne od četiri kartice na vrhu. Postoji pravilo, ali ti ga nitko neće reći. Čut ćeš samo „točno” ili „netočno”. A pravilo se može promijeniti."
+      },
+      "switch": {
+        "name": "Dva pravila",
+        "title": "Prebacuj u hodu",
+        "instr": "Broj se pojavljuje u obojenom okviru. Boja ti govori na koje pitanje trebaš odgovoriti. Odgovaraj što brže i točnije možeš."
+      },
+      "habit": {
+        "name": "Vaga",
+        "title": "Uravnoteži vagu",
+        "instr": "Osam zagonetki. Stavi mesingane utege na zdjelice tako da obje strane budu točno jednako teške. Prevuci uteg na zdjelicu ili dodirni uteg, a zatim zdjelicu."
+      },
+      "reuse": {
+        "name": "Nove namjene",
+        "title": "Riješi to onim što imaš",
+        "instr": "Četiri svakodnevna problema i nemaš prave alate. Prevuci predmet koji rješava problem na sliku ili ga dodirni."
+      },
+      "view": {
+        "name": "Tuđi pogled",
+        "title": "Pogledaj njihovim očima",
+        "instr": "Netko sjedi za stolom. Pronađi predmet onako kako ga ta osoba vidi. Stol možeš okretati povlačenjem."
+      }
+    },
+    "sortQ": "Kamo ide ova kartica?",
+    "sortH": "Dodirni jednu od četiri kartice iznad ili prevuci karticu na nju.",
+    "right": "Točno",
+    "wrong": "Netočno",
+    "cardsLeft": "Preostalo kartica: {n}",
+    "swQ": "Odgovori na pitanje za boju okvira",
+    "swPar": "Paran ili neparan?",
+    "swMag": "Manje ili više od 5?",
+    "swOdd": "Neparan",
+    "swEven": "Paran",
+    "swLess": "Manje",
+    "swMore": "Više",
+    "swPractice": "Vježba",
+    "swGo": "Sad zaista: {n} brojeva",
+    "swReady": "Spreman/na?",
+    "swSlow": "Presporo!",
+    "swKeys": "Na tipkovnici možeš koristiti ← i →.",
+    "kg": "kg",
+    "blQ": "Uravnoteži vagu",
+    "blQn": "Uravnoteži vagu: {n} od {t}",
+    "blH": "Povuci utege na zdjelice. Dodirni uteg na zdjelici da ga skineš.",
+    "blH2": "Savjet: možeš dodirnuti uteg, pa zatim zdjelicu.",
+    "blPick": "Sada dodirni lijevu ili desnu zdjelicu.",
+    "blMoves": "Potezi: {n}",
+    "blObj": "{n} kg",
+    "blOk": "Uravnoteženo!",
+    "blGive": "Preskoči ovo",
+    "blTray": "Skini s vage",
+    "blLeft": "Lijeva zdjelica",
+    "blRight": "Desna zdjelica",
+    "ruQ": "Koji predmet to rješava?",
+    "ruH": "Povuci predmet na sliku ili ga dodirni.",
+    "ruTry": "Isprobaj drugi predmet.",
+    "vwQ": {
+      "left": "Dodirni predmet lijevo od {n}",
+      "right": "Dodirni predmet desno od {n}",
+      "far": "Dodirni predmet najdalje od {n}"
+    },
+    "vwH": "Ako ti pomaže, povuci stol da ga okreneš.",
+    "vwYou": "Ti",
+    "vwRight": "Točno!",
+    "vwWrong": "Nije to. To je bila {o}.",
+    "names": [
+      "Maya",
+      "Leo",
+      "Priya",
+      "Tom"
+    ],
+    "namesL": [
+      "Maya",
+      "Leo",
+      "Priya",
+      "Tom"
+    ],
+    "objs": {
+      "cup": "šalica",
+      "book": "knjiga",
+      "apple": "jabuka",
+      "lamp": "lampa"
+    },
+    "yourType": "Tvoj tip fleksibilnosti",
+    "idxK": "Indeks fleksibilnosti",
+    "skillsH": "Tvojih pet vještina",
+    "metricsH": "Tvoji brojevi",
+    "mSwitch": "Cijena jednog prebacivanja",
+    "mPers": "Pogreške po starom pravilu",
+    "mNotice": "Karata do otkrivanja novog pravila",
+    "mCats": "Otkrivena pravila",
+    "ms": "ms",
+    "tipH": "Tvoj sljedeći korak",
+    "growT": "Tvoja najslabija vještina je {s}.",
+    "again": "Ponovno riješi test",
+    "q1": "“",
+    "q2": "”",
+    "skillNames": {
+      "sort": "Pravila",
+      "switch": "Zadaci",
+      "habit": "Navike",
+      "reuse": "Nove namjene",
+      "view": "Perspektiva"
+    },
+    "skillNote": {
+      "sort": "koliko brzo odustaješ od pravila koje više ne funkcionira",
+      "switch": "koliko glatko skačeš između dva zadatka",
+      "habit": "skriva li navika novo rješenje",
+      "reuse": "viđenje predmeta izvan uobičajene namjene",
+      "view": "viđenje prizora s drugog mjesta"
+    },
+    "revSort": "Pravilo se promijenilo {n} puta bez najave.",
+    "revHabit": "Prva četiri mogla su se riješiti samo s utezima na desnoj zdjelici. Zadnja četiri to nisu mogla: trebali su utege i pokraj kutije.",
+    "backAria": "Natrag na testove",
+    "navLabel": "Testovi",
+    "backTests": "Natrag na testove"
+  },
+  "reuse": [
+    {
+      "id": "nail",
+      "q": "Objesi sliku. Nema čekića.",
+      "items": [
+        "shoe",
+        "pillow",
+        "sponge",
+        "paper"
+      ],
+      "ok": "shoe",
+      "okT": "Tvrda peta cipele može poslužiti kao čekić.",
+      "no": {
+        "pillow": "Premekano je za zabijanje čavla.",
+        "sponge": "Samo se odbije.",
+        "paper": "Papir ne može zabiti čavao."
+      }
+    },
+    {
+      "id": "candle",
+      "q": "Pričvrsti svijeću na zid da vosak ne kaplje na pod.",
+      "items": [
+        "tacks",
+        "band",
+        "glass",
+        "string"
+      ],
+      "ok": "tacks",
+      "okT": "Isprazni kutiju, prikači je na zid čavlićem i iskoristi je kao malu policu. Ovo je Dunckerov poznati problem sa svijećom iz 1945. godine.",
+      "no": {
+        "band": "Gumenjača neće držati svijeću uspravno.",
+        "glass": "Čaša se ne može pričvrstiti na zid.",
+        "string": "Objesena svijeća prevrće se i kaplje."
+      }
+    },
+    {
+      "id": "phone",
+      "q": "Trebaš telefon postaviti uspravno za videorazgovor.",
+      "items": [
+        "sock",
+        "egg",
+        "glass",
+        "soap"
+      ],
+      "ok": "glass",
+      "okT": "Nasloni telefon u praznu čašu i stajat će pod savršenim kutom.",
+      "no": {
+        "sock": "Premlitavo je da drži telefon uspravno.",
+        "egg": "Odkotrlja se.",
+        "soap": "Presklisko i prenisko."
+      }
+    },
+    {
+      "id": "keys",
+      "q": "Ključevi su ti pali pod kauč, daleko izvan domašaja.",
+      "items": [
+        "hanger",
+        "spoon",
+        "cushion",
+        "tape"
+      ],
+      "ok": "hanger",
+      "okT": "Ispravi žičanu vješalicu i udicom izvuci ključeve.",
+      "no": {
+        "spoon": "Prekratko je da dohvatiš.",
+        "cushion": "Neće stati ispod kauča.",
+        "tape": "Sama traka ne može doseći toliko daleko."
+      }
+    }
+  ],
+  "types": [
+    [
+      "Postojani čuvar",
+      "Vjerujem onome što radi",
+      "Kad neka metoda jednom proradi, ostaješ pri njoj i pouzdano je primjenjuješ. Druga strana medalje: kad se pravila tiho promijene, možeš neko vrijeme nastaviti koristiti stara prije nego što primijetiš."
+    ],
+    [
+      "Oprezni prilagođavatelj",
+      "Mijenjam se tek kad sam siguran",
+      "Mijenjaš smjer, ali prvo želiš dokaze. Rijetko skačeš prerano, a ponekad se prebaciš i pomalo kasno."
+    ],
+    [
+      "Brzi prebacivač",
+      "Brzo se prilagođavam",
+      "Primijetiš kad nešto prestane raditi i brzo pronađeš novi put. Prebacivanje između zadataka malo te košta."
+    ],
+    [
+      "Mjenjač oblika",
+      "Obnavljam u hodu",
+      "Stara pravila odbacuješ gotovo u trenu, s lakoćom skačeš između zadataka i vidiš nove namjene i nove perspektive. Tvoj um rijetko zapne."
+    ]
+  ],
+  "tips": {
+    "sort": "Kad nešto dva puta zaredom prestane raditi, stani i pitaj se: što ako se pravilo promijenilo?",
+    "switch": "Vježbaj kratke izmjene: izmjenjuj dva jednostavna zadatka 2 minute, npr. imenovanje boja i brojanje predmeta.",
+    "habit": "Prije nego što koristiš svoju uobičajenu metodu, odvoj 10 sekundi da potražiš kraću.",
+    "reuse": "Jednom dnevno odaberi predmet i navedi tri namjene koje nisu ono čemu inače služi.",
+    "view": "Kad se s nekim ne slažeš, opiši situaciju naglas iz pozicije druge osobe prije nego što odgovoriš."
+  }
+}

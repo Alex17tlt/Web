@@ -1,0 +1,327 @@
+{
+  "minutes": "11",
+  "balance": [
+    [
+      4,
+      [
+        1,
+        3
+      ]
+    ],
+    [
+      10,
+      [
+        1,
+        3,
+        9
+      ]
+    ],
+    [
+      13,
+      [
+        1,
+        3,
+        9
+      ]
+    ],
+    [
+      12,
+      [
+        3,
+        9,
+        27
+      ]
+    ],
+    [
+      5,
+      [
+        1,
+        3,
+        9
+      ]
+    ],
+    [
+      7,
+      [
+        1,
+        3,
+        9
+      ]
+    ],
+    [
+      20,
+      [
+        1,
+        3,
+        9,
+        27
+      ]
+    ],
+    [
+      16,
+      [
+        1,
+        3,
+        9,
+        27
+      ]
+    ]
+  ],
+  "viewRounds": [
+    [
+      "N",
+      "left"
+    ],
+    [
+      "E",
+      "right"
+    ],
+    [
+      "W",
+      "left"
+    ],
+    [
+      "N",
+      "far"
+    ]
+  ],
+  "ui": {
+    "tag": "Mentálna flexibilita · 11 minút",
+    "title": "Aká <em>flexibilná</em> je tvoja myseľ?",
+    "desc": "Trieď karty, keď sa pravidlá menia bez varovania, prepínaj medzi dvomi úlohami, vyváž váhu, nájdi nové využitie bežných vecí a pozri sa na stôl očami niekoho iného.",
+    "parts": "časti",
+    "minutes": "minúty",
+    "typesN": "zručnosti",
+    "start": "Spustiť test",
+    "go": "Štart",
+    "partOf": "Časť {n} z {t}",
+    "next": "Ďalej",
+    "done": "Hotovo",
+    "rules": [
+      "Niektoré úlohy skrývajú pravidlo, ktoré musíš objaviť sám.",
+      "Pracuj rýchlo, ale pozorne: počítajú sa rýchlosť aj chyby.",
+      "Dve úlohy sú na čas. Ak opustíš aplikáciu, všetko sa pozastaví.",
+      "Nie sú potrebné žiadne špeciálne vedomosti."
+    ],
+    "disclaimer": "Založené na klasických výskumných úlohách: Wisconsin Card Sorting Test (Grant a Berg, 1948), prepínanie medzi úlohami (Rogers a Monsell, 1995), efekt Einstellung (Luchins, 1942), funkčná fixácia (Duncker, 1945) a prijímanie perspektívy. Ide o sebahodnotenie, nie o klinický ani štandardizovaný test.",
+    "sec": {
+      "sort": {
+        "name": "Tajné pravidlo",
+        "title": "Usporiadaj karty",
+        "instr": "Každú kartu umiestni pod jednu zo štyroch kariet hore. Existuje pravidlo, ale nikto ti nepovie, aké je. Počuješ len „správne“ alebo „nesprávne“. A pravidlo sa môže zmeniť."
+      },
+      "switch": {
+        "name": "Dve pravidlá",
+        "title": "Prepínaj za pochodu",
+        "instr": "V farebnom rámci sa objaví číslo. Farba ti povie, na ktorú otázku máš odpovedať. Odpovedaj čo najrýchlejšie a čo najpresnejšie."
+      },
+      "habit": {
+        "name": "Váha",
+        "title": "Vyváž váhu",
+        "instr": "Osem hádaniek. Umiestni mosadzné závažia na mísy tak, aby obe strany vážili presne rovnako. Závažie pretiahni na mísu, alebo sa ho najprv dotkni a potom ťukni na mísu."
+      },
+      "reuse": {
+        "name": "Nové využitia",
+        "title": "Vyrieš to s tým, čo máš",
+        "instr": "Štyri každodenné problémy a žiadne vhodné nástroje. Predmet, ktorý problém vyrieši, pretiahni na obrázok, alebo naň ťukni."
+      },
+      "view": {
+        "name": "Ich pohľad",
+        "title": "Pozri sa na to ich očami",
+        "instr": "Pri stole niekto sedí. Nájdi predmet tak, ako ho vidí. Stôl môžeš otáčať ťahaním."
+      }
+    },
+    "sortQ": "Kam patrí táto karta?",
+    "sortH": "Ťukni na jednu zo štyroch kariet hore, alebo na ňu pretiahni kartu.",
+    "right": "Správne",
+    "wrong": "Nesprávne",
+    "cardsLeft": "Zostáva {n} kariet",
+    "swQ": "Odpovedz na otázku podľa farby rámca",
+    "swPar": "Párne alebo nepárne?",
+    "swMag": "Menej alebo viac ako 5?",
+    "swOdd": "Nepárne",
+    "swEven": "Párne",
+    "swLess": "Menej",
+    "swMore": "Viac",
+    "swPractice": "Tréning",
+    "swGo": "Teraz naozaj: {n} čísel",
+    "swReady": "Pripravený",
+    "swSlow": "Príliš pomaly",
+    "swKeys": "Na klávesnici môžeš použiť ← a →.",
+    "kg": "kg",
+    "blQ": "Vyváž váhu",
+    "blQn": "Vyváž váhu: {n} z {t}",
+    "blH": "Pretiahni závažia na misky. Klepni na závažie na miske a zlož ho.",
+    "blH2": "Tip: môžeš tiež klepnúť na závažie a potom na misku.",
+    "blPick": "Teraz klepni na ľavú alebo pravú misku.",
+    "blMoves": "Ťahy: {n}",
+    "blObj": "{n} kg",
+    "blOk": "Vyvážené!",
+    "blGive": "Preskočiť toto",
+    "blTray": "Zložiť z váhy",
+    "blLeft": "Ľavá miska",
+    "blRight": "Pravá miska",
+    "ruQ": "Ktorý predmet to vyrieši?",
+    "ruH": "Pretiahni predmet na obrázok, alebo klepni na predmet.",
+    "ruTry": "Skús iný predmet.",
+    "vwQ": {
+      "left": "Klepni na predmet vľavo od {n}",
+      "right": "Klepni na predmet vpravo od {n}",
+      "far": "Klepni na predmet najďalej od {n}"
+    },
+    "vwH": "Stôl môžeš ťahaním otočiť, ak ti to pomôže.",
+    "vwYou": "Ty",
+    "vwRight": "Správne!",
+    "vwWrong": "To nie je ono. Bolo to {o}.",
+    "names": [
+      "Maya",
+      "Leo",
+      "Priya",
+      "Tom"
+    ],
+    "namesL": [
+      "Maya",
+      "Leo",
+      "Priya",
+      "Tom"
+    ],
+    "objs": {
+      "cup": "hrnček",
+      "book": "kniha",
+      "apple": "jablko",
+      "lamp": "lampa"
+    },
+    "yourType": "Tvoj typ flexibility",
+    "idxK": "Index flexibility",
+    "skillsH": "Tvojich päť zručností",
+    "metricsH": "Tvoje čísla",
+    "mSwitch": "Cena jedného prepnutia",
+    "mPers": "Chyby zo starého pravidla",
+    "mNotice": "Karty na objavenie nového pravidla",
+    "mCats": "Objavené pravidlá",
+    "ms": "ms",
+    "tipH": "Tvoj ďalší krok",
+    "growT": "Tvoja najslabšia zručnosť je {s}.",
+    "again": "Zopakuj test",
+    "q1": "“",
+    "q2": "”",
+    "skillNames": {
+      "sort": "Zmena pravidiel",
+      "switch": "Prepínanie úloh",
+      "habit": "Prekonávanie návykov",
+      "reuse": "Nové použitia",
+      "view": "Perspektíva"
+    },
+    "skillNote": {
+      "sort": "ako rýchlo zahodíš pravidlo, ktoré prestalo fungovať",
+      "switch": "ako plynulo skáčeš medzi dvoma úlohami",
+      "habit": "či zvyk neskrýva nové riešenie",
+      "reuse": "vidieť predmety aj mimo ich bežného účelu",
+      "view": "vidieť scénu z iného miesta"
+    },
+    "revSort": "Pravidlo sa zmenilo {n}-krát bez varovania.",
+    "revHabit": "Prvé štyri sa dali vyriešiť závažiami len na pravej miske. Posledné štyri nie: potrebovali závažia aj vedľa škatule.",
+    "backAria": "Späť na testy",
+    "navLabel": "Testy",
+    "backTests": "Späť na testy"
+  },
+  "reuse": [
+    {
+      "id": "nail",
+      "q": "Zaves obraz. Kladivo tu nie je.",
+      "items": [
+        "shoe",
+        "pillow",
+        "sponge",
+        "paper"
+      ],
+      "ok": "shoe",
+      "okT": "Tvrdá päta topánky poslúži ako kladivo.",
+      "no": {
+        "pillow": "Príliš mäkké na zatĺkanie klincov.",
+        "sponge": "Len sa odrazí.",
+        "paper": "Papier nedokáže zaraziť kliniec."
+      }
+    },
+    {
+      "id": "candle",
+      "q": "Pripevni sviečku na stenu tak, aby na podlahu nekvapkal vosk.",
+      "items": [
+        "tacks",
+        "band",
+        "glass",
+        "string"
+      ],
+      "ok": "tacks",
+      "okT": "Vysyp škatuľu, pripichni ju na stenu pripínáčikom a použi ju ako malú poličku. Toto je slávny Dunckerov problém so sviečkou z roku 1945.",
+      "no": {
+        "band": "Gumička neudrží sviečku vo zvislej polohe.",
+        "glass": "Pohár sa nedá pripevniť na stenu.",
+        "string": "Zavesená sviečka sa prevrhne a kvapká."
+      }
+    },
+    {
+      "id": "phone",
+      "q": "Pre videohovor potrebuješ mať telefón postavený vzpriamene.",
+      "items": [
+        "sock",
+        "egg",
+        "glass",
+        "soap"
+      ],
+      "ok": "glass",
+      "okT": "Opri telefón v prázdnom pohári a stojí v ideálnom uhle.",
+      "no": {
+        "sock": "Príliš ohybné na to, aby udržalo telefón.",
+        "egg": "Odvalí sa to.",
+        "soap": "Príliš klzké a príliš nízke."
+      }
+    },
+    {
+      "id": "keys",
+      "q": "Kľúče ti spadli pod gauč, ďaleko mimo dosahu.",
+      "items": [
+        "hanger",
+        "spoon",
+        "cushion",
+        "tape"
+      ],
+      "ok": "hanger",
+      "okT": "Narovnaj drôtený vešak a háčikom vytiahni kľúče.",
+      "no": {
+        "spoon": "Príliš krátke na to, aby dosiahlo.",
+        "cushion": "Pod gauč sa to nezmestí.",
+        "tape": "Samotná páska nedosiahne tak ďaleko."
+      }
+    }
+  ],
+  "types": [
+    [
+      "Stály Strážca",
+      "Dôverujem tomu, čo funguje",
+      "Keď niečo raz funguje, držíš sa tej metódy a robíš to spoľahlivo. Druhá strana mince: keď sa pravidlá potichu zmenia, môžeš ešte chvíľu používať staré, kým si to všimneš."
+    ],
+    [
+      "Opatrný Prispôsobiteľ",
+      "Zmením to, keď mám istotu",
+      "Zmeny naozaj robíš, ale najprv chceš dôkazy. Zriedka skáčeš príliš skoro a niekedy prepneš trochu neskoro."
+    ],
+    [
+      "Rýchly Prepínač",
+      "Rýchlo sa prispôsobím",
+      "Všimneš si, keď niečo prestane fungovať, a rýchlo nájdeš novú cestu. Prepínanie medzi úlohami ťa stojí málo."
+    ],
+    [
+      "Kameleon",
+      "Prerábam pravidlá za behu",
+      "Staré pravidlá zahodíš takmer okamžite, medzi úlohami skáčeš s ľahkosťou a vidíš nové použitia aj nové pohľady. Tvoja myseľ sa takmer nikdy nezasekne."
+    ]
+  ],
+  "tips": {
+    "sort": "Keď niečo prestane fungovať dvakrát za sebou, zastav sa a spýtaj sa: čo ak sa pravidlo zmenilo?",
+    "switch": "Trénuj rýchle prepínanie: 2 minúty striedaj dve jednoduché úlohy, napríklad pomenovávanie farieb a počítanie predmetov.",
+    "habit": "Skôr než siahneš po obvyklom spôsobe, venuj 10 sekúnd hľadaniu kratšieho riešenia.",
+    "reuse": "Raz denne si vyber predmet a vymenuj tri použitia, ktoré nie sú jeho účelom.",
+    "view": "Pri nezhode pred odpoveďou opíš situáciu nahlas z pozície druhej osoby."
+  }
+}

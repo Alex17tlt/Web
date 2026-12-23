@@ -79,7 +79,7 @@ export const BADGES: readonly BadgeDef[] = [
   b("course_first", "learning", "🎓", 100, 1, (m) => m.coursesFinished),
   b("course_all", "learning", "📚", 300, 5, (m) => m.coursesFinished),
   b("test_first", "learning", "📝", 20, 1, (m) => m.testsTried),
-  b("tests_all", "learning", "🗂️", 150, 14, (m) => m.testsTried),
+  b("tests_all", "learning", "🗂️", 150, 15, (m) => m.testsTried),
   // Milestones
   b("day_triple", "milestones", "⚡", 30, 3, (m) => m.maxGamesInDay),
   b("active_20_of_30", "milestones", "📅", 150, 20, (m) => m.activeDays30),

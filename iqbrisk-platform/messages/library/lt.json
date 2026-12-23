@@ -204,6 +204,10 @@
     "negotiationStyle": {
       "name": "Derybų stiliaus testas",
       "description": "Derėkis dėl dviračio, pasidalink premija, padalink biurą su kita komanda, atsakyk į įtemptas žinutes ir nustatyk prioritetus."
+    },
+    "mentalFlexibility": {
+      "name": "Protinio lankstumo testas",
+      "description": "Rūšiuok kortas, kai taisyklės keičiasi be įspėjimo, perjunginėk tarp dviejų užduočių, subalansuok svarstykles, rask naujų būdų panaudoti kasdienius daiktus ir pažvelk į lentelę kito žmogaus akimis."
     }
   },
   "legal": {
@@ -429,7 +433,7 @@
       },
       "tests_all": {
         "name": "Testų kolekcionierius",
-        "description": "Išbandyk visus 14 testų."
+        "description": "Išbandyk visus 15 testų."
       },
       "day_triple": {
         "name": "Trigubas žaidimas",

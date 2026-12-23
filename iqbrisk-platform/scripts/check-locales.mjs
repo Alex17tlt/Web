@@ -146,7 +146,7 @@ async function checkDashboard() {
     /^(dashboard|result|domains|nav|legal|certificate\.pdf)\./.test(key) ||
     /^common\.(disclaimer|logout|support|themeSwitchLight|themeSwitchDark)$/.test(key) ||
     key === "billing.alreadyMember" || key === "tests.meta" ||
-    /^tests\.(quickIq|spatial|matrixReasoning|memoryCapacity|verbalIntelligence|visualMemory|focusConcentration|emotionalIntelligence|decisionStyle|planningStrategy|mastermind|blindSpots|leadershipStyle|negotiationStyle)\.(name|description)$/.test(key) ||
+    /^tests\.(quickIq|spatial|matrixReasoning|memoryCapacity|verbalIntelligence|visualMemory|focusConcentration|emotionalIntelligence|decisionStyle|planningStrategy|mastermind|blindSpots|leadershipStyle|negotiationStyle|mentalFlexibility)\.(name|description)$/.test(key) ||
     /^games\.(nback|schulte|symbolMatch|stroopSwitch)\.name$/.test(key),
   );
   const sample = {

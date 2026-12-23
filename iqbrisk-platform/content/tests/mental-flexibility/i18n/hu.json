@@ -1,0 +1,327 @@
+{
+  "minutes": "11",
+  "balance": [
+    [
+      4,
+      [
+        1,
+        3
+      ]
+    ],
+    [
+      10,
+      [
+        1,
+        3,
+        9
+      ]
+    ],
+    [
+      13,
+      [
+        1,
+        3,
+        9
+      ]
+    ],
+    [
+      12,
+      [
+        3,
+        9,
+        27
+      ]
+    ],
+    [
+      5,
+      [
+        1,
+        3,
+        9
+      ]
+    ],
+    [
+      7,
+      [
+        1,
+        3,
+        9
+      ]
+    ],
+    [
+      20,
+      [
+        1,
+        3,
+        9,
+        27
+      ]
+    ],
+    [
+      16,
+      [
+        1,
+        3,
+        9,
+        27
+      ]
+    ]
+  ],
+  "viewRounds": [
+    [
+      "N",
+      "left"
+    ],
+    [
+      "E",
+      "right"
+    ],
+    [
+      "W",
+      "left"
+    ],
+    [
+      "N",
+      "far"
+    ]
+  ],
+  "ui": {
+    "tag": "Mentális rugalmasság · 11 perc",
+    "title": "Mennyire <em>rugalmas</em> az elméd?",
+    "desc": "Rakd sorba a kártyákat, amikor a szabályok figyelmeztetés nélkül változnak, válts két feladat között, hozd egyensúlyba a mérleget, találj új felhasználást hétköznapi dolgokra, és nézd meg az asztalt más szemével.",
+    "parts": "rész",
+    "minutes": "perc",
+    "typesN": "készség",
+    "start": "Teszt indítása",
+    "go": "Indítás",
+    "partOf": "{n}. rész / {t}",
+    "next": "Tovább",
+    "done": "Kész",
+    "rules": [
+      "Néhány feladatban rejtett szabály lapul, amelyet magadnak kell felfedezned.",
+      "Dolgozz gyorsan, de gondosan: a sebesség és a hibák egyaránt számítanak.",
+      "Két feladat időzített. Ha elhagyod az alkalmazást, minden szünetel.",
+      "Nincs szükség különleges tudásra."
+    ],
+    "disclaimer": "Klasszikus kutatási feladatokon alapul: Wisconsin Card Sorting Test (Grant és Berg, 1948), feladatváltás (Rogers és Monsell, 1995), Einstellung-hatás (Luchins, 1942), funkcionális rögzültség (Duncker, 1945) és perspektíva-átvétel. Ez egy önértékelés, nem klinikai vagy standardizált teszt.",
+    "sec": {
+      "sort": {
+        "name": "A titkos szabály",
+        "title": "Rakd sorba a kártyákat",
+        "instr": "Tedd minden kártyát a fenti négy kártya egyikének az alá. Van egy szabály, de senki nem árulja el, mi az. Csak annyit hallasz: „jó” vagy „rossz”. A szabály pedig változhat is."
+      },
+      "switch": {
+        "name": "Két szabály",
+        "title": "Válts menet közben",
+        "instr": "Egy szám jelenik meg egy színes keretben. A szín megmondja, melyik kérdést kell megválaszolnod. Válaszolj a lehető leggyorsabban és legpontosabban."
+      },
+      "habit": {
+        "name": "A mérleg",
+        "title": "Hozd egyensúlyba a mérleget",
+        "instr": "Nyolc feladvány. Helyezz sárgaréz súlyokat a serpenyőkre úgy, hogy mindkét oldal pontosan ugyanannyit nyomjon. Húzz egy súlyt a serpenyőre, vagy koppints rá, majd koppints egy serpenyőre."
+      },
+      "reuse": {
+        "name": "Új felhasználások",
+        "title": "Oldd meg azzal, amid van",
+        "instr": "Négy hétköznapi probléma, és egy rendes eszköz sincs kéznél. Húzd a problémát megoldó tárgyat a képre, vagy koppints rá."
+      },
+      "view": {
+        "name": "Az ő szemükkel",
+        "title": "Nézd úgy, ahogy ők látják",
+        "instr": "Valaki az asztalnál ül. Találd meg a tárgyat úgy, ahogy ő látja. Az asztalt húzva forgathatod el."
+      }
+    },
+    "sortQ": "Hová kerül ez a kártya?",
+    "sortH": "Koppints a fenti négy kártya egyikére, vagy húzd rá a kártyát.",
+    "right": "Jó",
+    "wrong": "Rossz",
+    "cardsLeft": "Még {n} kártya",
+    "swQ": "Válaszolj a keret színéhez tartozó kérdésre",
+    "swPar": "Páros vagy páratlan?",
+    "swMag": "Kevesebb vagy több, mint 5?",
+    "swOdd": "Páratlan",
+    "swEven": "Páros",
+    "swLess": "Kevesebb",
+    "swMore": "Több",
+    "swPractice": "Gyakorlás",
+    "swGo": "Most jön az igazi: {n} szám",
+    "swReady": "Kész",
+    "swSlow": "Túl lassú",
+    "swKeys": "Billentyűzeten használhatod a ← és → billentyűket.",
+    "kg": "kg",
+    "blQ": "Egyensúlyozd ki a mérleget",
+    "blQn": "Egyensúlyozd ki a mérleget: {n}/{t}",
+    "blH": "Húzd a súlyokat a serpenyőkre. Koppints egy serpenyőn lévő súlyra, hogy levedd.",
+    "blH2": "Tipp: koppinthatsz előbb egy súlyra, majd egy serpenyőre is.",
+    "blPick": "Most koppints a bal vagy a jobb serpenyőre.",
+    "blMoves": "Lépések: {n}",
+    "blObj": "{n} kg",
+    "blOk": "Egyensúlyban!",
+    "blGive": "Ezt kihagyom",
+    "blTray": "Le a mérlegről",
+    "blLeft": "Bal serpenyő",
+    "blRight": "Jobb serpenyő",
+    "ruQ": "Melyik tárgy oldja meg?",
+    "ruH": "Húzz egy tárgyat a képre, vagy koppints rá.",
+    "ruTry": "Próbálj meg egy másik tárgyat.",
+    "vwQ": {
+      "left": "Koppints {n} bal oldalán lévő tárgyra",
+      "right": "Koppints {n} jobb oldalán lévő tárgyra",
+      "far": "Koppints a {n}-től legtávolabb lévő tárgyra"
+    },
+    "vwH": "Ha segít, húzd el az asztalt, hogy elfordítsd.",
+    "vwYou": "Te",
+    "vwRight": "Helyes!",
+    "vwWrong": "Nem ez volt. Az a(z) {o} volt.",
+    "names": [
+      "Maya",
+      "Leo",
+      "Priya",
+      "Tom"
+    ],
+    "namesL": [
+      "Maya",
+      "Leo",
+      "Priya",
+      "Tom"
+    ],
+    "objs": {
+      "cup": "bögre",
+      "book": "könyv",
+      "apple": "alma",
+      "lamp": "lámpa"
+    },
+    "yourType": "A rugalmassági típusod",
+    "idxK": "Rugalmassági index",
+    "skillsH": "Az öt képességed",
+    "metricsH": "A számaid",
+    "mSwitch": "Egy váltás költsége",
+    "mPers": "Hibák a régi szabály miatt",
+    "mNotice": "Kártyák az új szabály észrevételéig",
+    "mCats": "Felfedezett szabályok",
+    "ms": "ms",
+    "tipH": "A következő lépésed",
+    "growT": "A leggyengébb képességed: {s}.",
+    "again": "Teszt megismétlése",
+    "q1": "“",
+    "q2": "”",
+    "skillNames": {
+      "sort": "Szabályváltás",
+      "switch": "Feladatváltás",
+      "habit": "Szokások áttörése",
+      "reuse": "Új funkció",
+      "view": "Nézőpont"
+    },
+    "skillNote": {
+      "sort": "milyen gyorsan dobsz el egy már nem működő szabályt",
+      "switch": "milyen gördülékenyen ugrasz két feladat között",
+      "habit": "elrejt-e a megszokás előled az új megoldást",
+      "reuse": "tárgyak látása a megszokott szerepükön túl",
+      "view": "egy jelenet látása egy másik helyről"
+    },
+    "revSort": "A szabály {n} alkalommal változott meg előzetes jelzés nélkül.",
+    "revHabit": "Az első négy feladat megoldható volt kizárólag a jobb serpenyőbe helyezett súlyokkal. Az utolsó négy nem: azokhoz a doboz mellé is kellettek súlyok.",
+    "backAria": "Vissza a tesztekhez",
+    "navLabel": "Tesztek",
+    "backTests": "Vissza a tesztekhez"
+  },
+  "reuse": [
+    {
+      "id": "nail",
+      "q": "Akaszd fel a képet. Nincs kalapács.",
+      "items": [
+        "shoe",
+        "pillow",
+        "sponge",
+        "paper"
+      ],
+      "ok": "shoe",
+      "okT": "A cipő kemény sarka kalapácsként működik.",
+      "no": {
+        "pillow": "Túl puha a szög beveréséhez.",
+        "sponge": "Csak visszapattan.",
+        "paper": "A papír nem tud szöget beverni."
+      }
+    },
+    {
+      "id": "candle",
+      "q": "Rögzítsd a gyertyát a falra, hogy a viasz ne csepegjen a padlóra.",
+      "items": [
+        "tacks",
+        "band",
+        "glass",
+        "string"
+      ],
+      "ok": "tacks",
+      "okT": "Ürítsd ki a dobozt, tűzd a falra egy gombostűvel, és használd kis polcként. Ez Duncker híres gyertyafeladata 1945-ből.",
+      "no": {
+        "band": "Egy gumiszalag nem tartja függőlegesen a gyertyát.",
+        "glass": "Egy poharat nem lehet a falra rögzíteni.",
+        "string": "A felfüggesztett gyertya felborul és csepeg."
+      }
+    },
+    {
+      "id": "phone",
+      "q": "Videóhíváshoz függőlegesen álló telefonra van szükséged.",
+      "items": [
+        "sock",
+        "egg",
+        "glass",
+        "soap"
+      ],
+      "ok": "glass",
+      "okT": "Támaszd a telefont egy üres pohárba, és tökéletes szögben áll majd.",
+      "no": {
+        "sock": "Túl lágy, hogy megtartsa a telefont.",
+        "egg": "Elgördül.",
+        "soap": "Túl csúszós és túl alacsony."
+      }
+    },
+    {
+      "id": "keys",
+      "q": "A kulcsaid a kanapé alá estek, messze, onnan nem éred el.",
+      "items": [
+        "hanger",
+        "spoon",
+        "cushion",
+        "tape"
+      ],
+      "ok": "hanger",
+      "okT": "Egyenesíts ki egy drót kabatakasztót, és horgaszd ki vele a kulcsokat.",
+      "no": {
+        "spoon": "Túl rövid, hogy elérj vele.",
+        "cushion": "Nem fér be a kanapé alá.",
+        "tape": "A ragasztószalag önmagában nem ér el odáig."
+      }
+    }
+  ],
+  "types": [
+    [
+      "A Stabil Őrző",
+      "Bízom abban, ami működik",
+      "Ha egy módszer már működik, kitartasz mellette, és megbízhatóan végzed. A hátulütő: ha a szabályok csendben megváltoznak, egy darabig tovább használhatod a régieket, míg észre nem veszed."
+    ],
+    [
+      "Az Óvatos Alkalmazkodó",
+      "Csak akkor váltok, ha már biztos vagyok",
+      "Váltasz ugyan, de előbb bizonyítékot szeretnél. Ritkán ugrasz túl korán, és néha kicsit későn váltasz."
+    ],
+    [
+      "A Gyors Váltogató",
+      "Gyorsan alkalmazkodom",
+      "Észreveszed, ha valami már nem működik, és gyorsan találsz új utat. A feladatok közötti váltás könnyen megy neked."
+    ],
+    [
+      "Az Alakváltó",
+      "Menet közben építek újra",
+      "A régi szabályokat szinte azonnal eldobod, könnyedén váltogatsz a feladatok között, és új felhasználásokat, új nézőpontokat látsz. Az elméd ritkán akad el."
+    ]
+  ],
+  "tips": {
+    "sort": "Ha valami kétszer egymás után nem működik, állj meg, és kérdezd meg magadtól: mi lenne, ha a szabály megváltozott?",
+    "switch": "Gyakorolj rövid váltásokat: 2 percen át váltogass két egyszerű feladat között, például színek megnevezése és tárgyak megszámolása.",
+    "habit": "Mielőtt a szokásos módszeredet használnád, szánj 10 másodpercet arra, hogy rövidebbet keress.",
+    "reuse": "Naponta egyszer válassz ki egy tárgyat, és nevezz meg három felhasználási módot, ami nem a dolga.",
+    "view": "Ha vitatkozol, mielőtt válaszolnál, mondd ki hangosan a helyzetet a másik fél szemszögéből."
+  }
+}

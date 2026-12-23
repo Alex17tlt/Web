@@ -107,6 +107,14 @@ const ICONS: Record<(typeof TESTS)[number]["slug"], React.ReactNode> = {
       <circle cx="12" cy="12" r="2" />
     </>
   ),
+  "mental-flexibility": (
+    <>
+      <path d="M4 8h11" />
+      <path d="M12 5l3 3-3 3" />
+      <path d="M20 16H9" />
+      <path d="M12 13l-3 3 3 3" />
+    </>
+  ),
 };
 
 export default async function TestsPage() {

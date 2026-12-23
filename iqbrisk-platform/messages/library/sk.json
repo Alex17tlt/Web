@@ -204,6 +204,10 @@
     "negotiationStyle": {
       "name": "Test vyjednávacieho štýlu",
       "description": "Potŕaj sa o bicykel, rozdeľ bonus, podel sa o kanceláriu s druhým tímom, odpovedz na napäté správy a stanov si priorities."
+    },
+    "mentalFlexibility": {
+      "name": "Test mentálnej flexibility",
+      "description": "Utrieď karty, keď sa pravidlá menia bez varovania, prepínaj medzi dvoma úlohami, vyváž váhu, nájdi nové využitie bežných vecí a pozri sa na tabuľku očami niekoho iného."
     }
   },
   "legal": {
@@ -429,7 +433,7 @@
       },
       "tests_all": {
         "name": "Zberateľ testov",
-        "description": "Vyskúšaj všetkých 14 testov."
+        "description": "Vyskúšaj všetkých 15 testov."
       },
       "day_triple": {
         "name": "Trojitý výkon",

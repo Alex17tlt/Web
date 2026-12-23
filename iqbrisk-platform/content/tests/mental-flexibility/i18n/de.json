@@ -1,0 +1,327 @@
+{
+  "minutes": "11",
+  "balance": [
+    [
+      4,
+      [
+        1,
+        3
+      ]
+    ],
+    [
+      10,
+      [
+        1,
+        3,
+        9
+      ]
+    ],
+    [
+      13,
+      [
+        1,
+        3,
+        9
+      ]
+    ],
+    [
+      12,
+      [
+        3,
+        9,
+        27
+      ]
+    ],
+    [
+      5,
+      [
+        1,
+        3,
+        9
+      ]
+    ],
+    [
+      7,
+      [
+        1,
+        3,
+        9
+      ]
+    ],
+    [
+      20,
+      [
+        1,
+        3,
+        9,
+        27
+      ]
+    ],
+    [
+      16,
+      [
+        1,
+        3,
+        9,
+        27
+      ]
+    ]
+  ],
+  "viewRounds": [
+    [
+      "N",
+      "left"
+    ],
+    [
+      "E",
+      "right"
+    ],
+    [
+      "W",
+      "left"
+    ],
+    [
+      "N",
+      "far"
+    ]
+  ],
+  "ui": {
+    "tag": "Mentale Flexibilität · 11 Minuten",
+    "title": "Wie <em>flexibel</em> ist dein Geist?",
+    "desc": "Sortiere Karten, wenn sich die Regeln ohne Vorwarnung ändern, wechsle zwischen zwei Aufgaben, bringe eine Waage ins Gleichgewicht, finde neue Verwendungen für Alltagsdinge und betrachte einen Tisch mit den Augen einer anderen Person.",
+    "parts": "Teile",
+    "minutes": "Minuten",
+    "typesN": "Fähigkeiten",
+    "start": "Test starten",
+    "go": "Start",
+    "partOf": "Teil {n} von {t}",
+    "next": "Weiter",
+    "done": "Fertig",
+    "rules": [
+      "Manche Aufgaben verbergen eine Regel, die du selbst entdecken musst.",
+      "Arbeite schnell, aber sorgfältig: Sowohl Tempo als auch Fehler zählen.",
+      "Zwei Aufgaben laufen auf Zeit. Alles pausiert, wenn du die App verlässt.",
+      "Du brauchst kein Spezialwissen."
+    ],
+    "disclaimer": "Basiert auf klassischen Forschungsaufgaben: dem Wisconsin Card Sorting Test (Grant und Berg, 1948), Aufgabenwechsel (Rogers und Monsell, 1995), dem Einstellungseffekt (Luchins, 1942), funktionaler Fixierung (Duncker, 1945) und Perspektivübernahme. Dies ist eine Selbsteinschätzung, kein klinischer oder standardisierter Test.",
+    "sec": {
+      "sort": {
+        "name": "Die geheime Regel",
+        "title": "Sortiere die Karten",
+        "instr": "Lege jede Karte unter eine der vier Karten oben. Es gibt eine Regel, aber niemand verrät dir, welche. Du hörst nur „richtig“ oder „falsch“. Und die Regel kann sich ändern."
+      },
+      "switch": {
+        "name": "Zwei Regeln",
+        "title": "Wechsle im Vorbeigehen",
+        "instr": "Eine Zahl erscheint in einem farbigen Rahmen. Die Farbe sagt dir, welche Frage du beantworten sollst. Antworte so schnell und so genau wie möglich."
+      },
+      "habit": {
+        "name": "Die Waage",
+        "title": "Bringe die Waage ins Gleichgewicht",
+        "instr": "Acht Rätsel. Lege Messinggewichte auf die Schalen, sodass beide Seiten genau gleich schwer sind. Ziehe ein Gewicht auf eine Schale oder tippe es an und dann auf eine Schale."
+      },
+      "reuse": {
+        "name": "Neue Verwendungen",
+        "title": "Löse es mit dem, was du hast",
+        "instr": "Vier Alltagsprobleme und keine richtigen Werkzeuge. Ziehe den Gegenstand, der das Problem löst, auf das Bild oder tippe ihn an."
+      },
+      "view": {
+        "name": "Die Sicht der anderen",
+        "title": "Sieh es mit den Augen der anderen",
+        "instr": "Jemand sitzt am Tisch. Finde den Gegenstand so, wie die Person ihn sieht. Du kannst den Tisch ziehen, um ihn zu drehen."
+      }
+    },
+    "sortQ": "Wohin gehört diese Karte?",
+    "sortH": "Tippe auf eine der vier Karten oben oder ziehe die Karte darauf.",
+    "right": "Richtig",
+    "wrong": "Falsch",
+    "cardsLeft": "Noch {n} Karten",
+    "swQ": "Beantworte die Frage zur Rahmenfarbe",
+    "swPar": "Gerade oder ungerade?",
+    "swMag": "Weniger oder mehr als 5?",
+    "swOdd": "Ungerade",
+    "swEven": "Gerade",
+    "swLess": "Weniger",
+    "swMore": "Mehr",
+    "swPractice": "Übung",
+    "swGo": "Jetzt zählt es: {n} Zahlen",
+    "swReady": "Bereit",
+    "swSlow": "Zu langsam",
+    "swKeys": "Am Keyboard kannst du ← und → verwenden.",
+    "kg": "kg",
+    "blQ": "Waage ausbalancieren",
+    "blQn": "Waage ausbalancieren: {n} von {t}",
+    "blH": "Zieh die Gewichte auf die Schalen. Tippe auf ein Gewicht auf einer Schale, um es abzunehmen.",
+    "blH2": "Tipp: Du kannst auch erst auf ein Gewicht tippen, dann auf eine Schale.",
+    "blPick": "Tippe jetzt auf die linke oder rechte Schale.",
+    "blMoves": "Züge: {n}",
+    "blObj": "{n} kg",
+    "blOk": "Ausbalanciert!",
+    "blGive": "Diese überspringen",
+    "blTray": "Von der Waage",
+    "blLeft": "Linke Schale",
+    "blRight": "Rechte Schale",
+    "ruQ": "Welches Objekt löst es?",
+    "ruH": "Zieh ein Objekt auf das Bild oder tippe es an.",
+    "ruTry": "Versuch ein anderes Objekt.",
+    "vwQ": {
+      "left": "Tippe auf das Objekt links von {n}",
+      "right": "Tippe auf das Objekt rechts von {n}",
+      "far": "Tippe auf das Objekt, das am weitesten von {n} entfernt ist"
+    },
+    "vwH": "Dreh den Tisch, wenn es hilft.",
+    "vwYou": "Du",
+    "vwRight": "Richtig!",
+    "vwWrong": "Nicht dieses. Das war {o}.",
+    "names": [
+      "Maya",
+      "Leo",
+      "Priya",
+      "Tom"
+    ],
+    "namesL": [
+      "Maya",
+      "Leo",
+      "Priya",
+      "Tom"
+    ],
+    "objs": {
+      "cup": "Tasse",
+      "book": "Buch",
+      "apple": "Apfel",
+      "lamp": "Lampe"
+    },
+    "yourType": "Dein Flexibilitätstyp",
+    "idxK": "Flexibilitätsindex",
+    "skillsH": "Deine fünf Fähigkeiten",
+    "metricsH": "Deine Zahlen",
+    "mSwitch": "Kosten eines Wechsels",
+    "mPers": "Fehler durch die alte Regel",
+    "mNotice": "Karten bis zur neuen Regel",
+    "mCats": "Entdeckte Regeln",
+    "ms": "ms",
+    "tipH": "Dein nächster Schritt",
+    "growT": "Deine schwächste Fähigkeit ist {s}.",
+    "again": "Test wiederholen",
+    "q1": "“",
+    "q2": "”",
+    "skillNames": {
+      "sort": "Regelwechsel",
+      "switch": "Aufgabenwechsel",
+      "habit": "Gewohnheiten brechen",
+      "reuse": "Neue Verwendungen",
+      "view": "Perspektive"
+    },
+    "skillNote": {
+      "sort": "wie schnell du eine Regel aufgibst, die nicht mehr funktioniert",
+      "switch": "wie flüssig du zwischen zwei Aufgaben wechselst",
+      "habit": "ob eine Gewohnheit eine neue Lösung verbirgt",
+      "reuse": "Gegenstände über ihren üblichen Zweck hinaus sehen",
+      "view": "eine Szene von einem anderen Ort aus sehen"
+    },
+    "revSort": "Die Regel hat sich {n} Mal ohne Vorwarnung geändert.",
+    "revHabit": "Die ersten vier ließen sich nur mit Gewichten auf der rechten Waagschale lösen. Die letzten vier nicht: Sie brauchten auch Gewichte neben dem Kasten.",
+    "backAria": "Zurück zu den Tests",
+    "navLabel": "Tests",
+    "backTests": "Zurück zu den Tests"
+  },
+  "reuse": [
+    {
+      "id": "nail",
+      "q": "Hänge das Bild auf. Es gibt keinen Hammer.",
+      "items": [
+        "shoe",
+        "pillow",
+        "sponge",
+        "paper"
+      ],
+      "ok": "shoe",
+      "okT": "Der harte Absatz eines Schuhs taugt als Hammer.",
+      "no": {
+        "pillow": "Zu weich, um einen Nagel einzuschlagen.",
+        "sponge": "Es prallt einfach ab.",
+        "paper": "Papier kann einen Nagel nicht hineindrücken."
+      }
+    },
+    {
+      "id": "candle",
+      "q": "Befestige die Kerze an der Wand, damit kein Wachs auf den Boden tropft.",
+      "items": [
+        "tacks",
+        "band",
+        "glass",
+        "string"
+      ],
+      "ok": "tacks",
+      "okT": "Leere die Schachtel, hefte sie mit einer Reißzwecke an die Wand und benutze sie als kleines Regal. Das ist Dunckers berühmtes Kerzenproblem von 1945.",
+      "no": {
+        "band": "Ein Gummiband hält die Kerze nicht aufrecht.",
+        "glass": "Ein Glas lässt sich nicht an der Wand befestigen.",
+        "string": "Eine hängende Kerze kippt um und tropft."
+      }
+    },
+    {
+      "id": "phone",
+      "q": "Für einen Videoanruf muss dein Handy aufrecht stehen.",
+      "items": [
+        "sock",
+        "egg",
+        "glass",
+        "soap"
+      ],
+      "ok": "glass",
+      "okT": "Lehne das Handy in ein leeres Glas – schon steht es im perfekten Winkel.",
+      "no": {
+        "sock": "Zu labberig, um das Handy hochzuhalten.",
+        "egg": "Es rollt weg.",
+        "soap": "Zu rutschig und zu niedrig."
+      }
+    },
+    {
+      "id": "keys",
+      "q": "Deine Schlüssel sind unter das Sofa gefallen, weit außer Reichweite.",
+      "items": [
+        "hanger",
+        "spoon",
+        "cushion",
+        "tape"
+      ],
+      "ok": "hanger",
+      "okT": "Biege einen Drahtkleiderbügel gerade und angel die Schlüssel damit heraus.",
+      "no": {
+        "spoon": "Zu kurz, um hinzureichen.",
+        "cushion": "Es passt nicht unter das Sofa.",
+        "tape": "Klebeband allein reicht so weit nicht."
+      }
+    }
+  ],
+  "types": [
+    [
+      "Der Beständige",
+      "Ich vertraue dem, was funktioniert",
+      "Du bleibst bei einer Methode, sobald sie funktioniert, und setzt sie zuverlässig ein. Die Kehrseite: Wenn sich die Regeln still ändern, nutzt du die alten noch eine Weile weiter, bevor du es merkst."
+    ],
+    [
+      "Der Vorsichtige Anpasser",
+      "Ich ändere, sobald ich mir sicher bin",
+      "Du änderst durchaus den Kurs, aber erst, wenn du Beweise hast. Du springst selten zu früh – und wechselst manchmal etwas spät."
+    ],
+    [
+      "Der Schnelle Wechsler",
+      "Ich passe mich schnell an",
+      "Du merkst, wenn etwas nicht mehr funktioniert, und findest schnell einen neuen Weg. Der Wechsel zwischen Aufgaben kostet dich kaum etwas."
+    ],
+    [
+      "Der Gestaltwandler",
+      "Ich baue im Handumdrehen um",
+      "Du wirfst alte Regeln fast sofort über Bord, wechselst mühelos zwischen Aufgaben und erkennst neue Verwendungen und neue Perspektiven. Dein Geist bleibt selten stecken."
+    ]
+  ],
+  "tips": {
+    "sort": "Wenn etwas zweimal hintereinander nicht funktioniert, halte inne und frage: Was, wenn sich die Regel geändert hat?",
+    "switch": "Übe kurze Wechsel: Wechsle 2 Minuten lang zwischen zwei einfachen Aufgaben ab, z. B. Farben benennen und Dinge zählen.",
+    "habit": "Bevor du deine gewohnte Methode benutzt, nimm dir 10 Sekunden Zeit, um nach einer kürzeren zu suchen.",
+    "reuse": "Such dir einmal am Tag einen Gegenstand aus und nenne drei Verwendungen, die nicht sein eigentlicher Zweck sind.",
+    "view": "Beschreibe bei einer Meinungsverschiedenheit die Situation laut aus der Sicht der anderen Person, bevor du antwortest."
+  }
+}

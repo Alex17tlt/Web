@@ -204,6 +204,10 @@
     "negotiationStyle": {
       "name": "Forhandlingsstil-test",
       "description": "Prut om en cykel, fordel en bonus, del et kontor med et andet team, svar på spændte beskeder og sæt dine prioriteter."
+    },
+    "mentalFlexibility": {
+      "name": "Mental fleksibilitetstest",
+      "description": "Sortér kort, når reglerne ændrer sig uden varsel, skift mellem to opgaver, balancér en vægt, find nye anvendelser til hverdagsting og se en tabel med en andens øjne."
     }
   },
   "legal": {
@@ -429,7 +433,7 @@
       },
       "tests_all": {
         "name": "Testsamler",
-        "description": "Prøv alle 14 test."
+        "description": "Prøv alle 15 test."
       },
       "day_triple": {
         "name": "Hattrick",

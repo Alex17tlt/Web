@@ -1,0 +1,327 @@
+{
+  "minutes": "11",
+  "balance": [
+    [
+      4,
+      [
+        1,
+        3
+      ]
+    ],
+    [
+      10,
+      [
+        1,
+        3,
+        9
+      ]
+    ],
+    [
+      13,
+      [
+        1,
+        3,
+        9
+      ]
+    ],
+    [
+      12,
+      [
+        3,
+        9,
+        27
+      ]
+    ],
+    [
+      5,
+      [
+        1,
+        3,
+        9
+      ]
+    ],
+    [
+      7,
+      [
+        1,
+        3,
+        9
+      ]
+    ],
+    [
+      20,
+      [
+        1,
+        3,
+        9,
+        27
+      ]
+    ],
+    [
+      16,
+      [
+        1,
+        3,
+        9,
+        27
+      ]
+    ]
+  ],
+  "viewRounds": [
+    [
+      "N",
+      "left"
+    ],
+    [
+      "E",
+      "right"
+    ],
+    [
+      "W",
+      "left"
+    ],
+    [
+      "N",
+      "far"
+    ]
+  ],
+  "ui": {
+    "tag": "Flexibilité mentale · 11 minutes",
+    "title": "Ton esprit est-il <em>flexible</em> ?",
+    "desc": "Trie des cartes quand les règles changent sans prévenir, alterne entre deux tâches, équilibre une balance, trouve de nouveaux usages aux objets du quotidien et vois une table à travers les yeux de quelqu'un d'autre.",
+    "parts": "parties",
+    "minutes": "minutes",
+    "typesN": "compétences",
+    "start": "Commencer le test",
+    "go": "Commencer",
+    "partOf": "Partie {n} sur {t}",
+    "next": "Suivant",
+    "done": "Terminé",
+    "rules": [
+      "Certaines tâches cachent une règle que tu dois découvrir toi-même.",
+      "Va vite, mais avec soin : la vitesse et les erreurs comptent toutes les deux.",
+      "Deux tâches sont chronométrées. Tout se met en pause si tu quittes l'application.",
+      "Aucune connaissance particulière n'est nécessaire."
+    ],
+    "disclaimer": "Inspiré de tâches de recherche classiques : le Wisconsin Card Sorting Test (Grant et Berg, 1948), l'alternance de tâches (Rogers et Monsell, 1995), l'effet Einstellung (Luchins, 1942), la fixité fonctionnelle (Duncker, 1945) et la prise de perspective. Il s'agit d'une auto-évaluation, et non d'un test clinique ou standardisé.",
+    "sec": {
+      "sort": {
+        "name": "La règle secrète",
+        "title": "Trie les cartes",
+        "instr": "Place chaque carte sous l'une des quatre cartes du haut. Il y a une règle, mais personne ne te dira laquelle. Tu entendras seulement « correct » ou « faux ». Et la règle peut changer."
+      },
+      "switch": {
+        "name": "Deux règles",
+        "title": "Alterne à la volée",
+        "instr": "Un nombre apparaît dans un cadre coloré. La couleur t'indique à quelle question répondre. Réponds le plus vite et le plus justement possible."
+      },
+      "habit": {
+        "name": "La balance",
+        "title": "Équilibre la balance",
+        "instr": "Huit énigmes. Place des poids en laiton sur les plateaux pour que les deux côtés aient exactement le même poids. Fais glisser un poids sur un plateau, ou touche-le puis touche un plateau."
+      },
+      "reuse": {
+        "name": "Nouveaux usages",
+        "title": "Débrouille-toi avec ce que tu as",
+        "instr": "Quatre problèmes du quotidien et aucun outil adapté. Fais glisser l'objet qui résout le problème sur l'image, ou touche-le."
+      },
+      "view": {
+        "name": "Son point de vue",
+        "title": "Vois les choses à sa manière",
+        "instr": "Quelqu'un est assis à la table. Trouve l'objet tel qu'il le voit. Tu peux faire glisser la table pour la faire pivoter."
+      }
+    },
+    "sortQ": "Où va cette carte ?",
+    "sortH": "Touche l'une des quatre cartes ci-dessus, ou fais glisser la carte dessus.",
+    "right": "Correct",
+    "wrong": "Faux",
+    "cardsLeft": "{n} cartes restantes",
+    "swQ": "Réponds à la question correspondant à la couleur du cadre",
+    "swPar": "Pair ou impair ?",
+    "swMag": "Moins ou plus de 5 ?",
+    "swOdd": "Impair",
+    "swEven": "Pair",
+    "swLess": "Moins",
+    "swMore": "Plus",
+    "swPractice": "Entraînement",
+    "swGo": "Maintenant, pour de vrai : {n} nombres",
+    "swReady": "Prêt",
+    "swSlow": "Trop lent",
+    "swKeys": "Sur un clavier, tu peux utiliser ← et →.",
+    "kg": "kg",
+    "blQ": "Équilibre la balance",
+    "blQn": "Équilibre la balance : {n} sur {t}",
+    "blH": "Fais glisser les poids sur les plateaux. Touche un poids sur un plateau pour le retirer.",
+    "blH2": "Astuce : tu peux aussi toucher un poids, puis un plateau.",
+    "blPick": "Maintenant, touche le plateau de gauche ou de droite.",
+    "blMoves": "Coups : {n}",
+    "blObj": "{n} kg",
+    "blOk": "Équilibré !",
+    "blGive": "Passer celui-ci",
+    "blTray": "Hors de la balance",
+    "blLeft": "Plateau de gauche",
+    "blRight": "Plateau de droite",
+    "ruQ": "Quel objet résout l'énigme ?",
+    "ruH": "Fais glisser un objet sur l'image, ou touche-le.",
+    "ruTry": "Essaie un autre objet.",
+    "vwQ": {
+      "left": "Touche l'objet à gauche de {n}",
+      "right": "Touche l'objet à droite de {n}",
+      "far": "Touche l'objet le plus éloigné de {n}"
+    },
+    "vwH": "Fais glisser la table pour la tourner si ça aide.",
+    "vwYou": "Toi",
+    "vwRight": "C'est ça !",
+    "vwWrong": "Non, ce n'est pas ça. C'était {o}.",
+    "names": [
+      "Maya",
+      "Leo",
+      "Priya",
+      "Tom"
+    ],
+    "namesL": [
+      "Maya",
+      "Leo",
+      "Priya",
+      "Tom"
+    ],
+    "objs": {
+      "cup": "tasse",
+      "book": "livre",
+      "apple": "pomme",
+      "lamp": "lampe"
+    },
+    "yourType": "Ton type de flexibilité",
+    "idxK": "Indice de flexibilité",
+    "skillsH": "Tes cinq compétences",
+    "metricsH": "Tes chiffres",
+    "mSwitch": "Coût d'un changement",
+    "mPers": "Erreurs dues à l'ancienne règle",
+    "mNotice": "Cartes pour découvrir une nouvelle règle",
+    "mCats": "Règles découvertes",
+    "ms": "ms",
+    "tipH": "Ta prochaine étape",
+    "growT": "Ta compétence la plus faible est {s}.",
+    "again": "Refaire le test",
+    "q1": "“",
+    "q2": "”",
+    "skillNames": {
+      "sort": "Changement de règle",
+      "switch": "Alternance de tâches",
+      "habit": "Briser les habitudes",
+      "reuse": "Usages inédits",
+      "view": "Perspective"
+    },
+    "skillNote": {
+      "sort": "à quelle vitesse tu abandonnes une règle qui ne marche plus",
+      "switch": "avec quelle aisance tu passes d'une tâche à l'autre",
+      "habit": "si une habitude cache une nouvelle solution",
+      "reuse": "voir les objets au-delà de leur fonction habituelle",
+      "view": "voir une scène depuis un autre endroit"
+    },
+    "revSort": "La règle a changé {n} fois sans prévenir.",
+    "revHabit": "Les quatre premières pouvaient se résoudre avec des poids uniquement sur le plateau de droite. Les quatre dernières, non : il fallait aussi des poids à côté de la boîte.",
+    "backAria": "Retour aux tests",
+    "navLabel": "Tests",
+    "backTests": "Retour aux tests"
+  },
+  "reuse": [
+    {
+      "id": "nail",
+      "q": "Accroche le tableau. Il n'y a pas de marteau.",
+      "items": [
+        "shoe",
+        "pillow",
+        "sponge",
+        "paper"
+      ],
+      "ok": "shoe",
+      "okT": "Le talon rigide d'une chaussure fait office de marteau.",
+      "no": {
+        "pillow": "Trop mou pour enfoncer un clou.",
+        "sponge": "Ça rebondit, tout simplement.",
+        "paper": "Le papier ne peut pas enfoncer un clou."
+      }
+    },
+    {
+      "id": "candle",
+      "q": "Fixe la bougie au mur pour que la cire ne coule pas sur le sol.",
+      "items": [
+        "tacks",
+        "band",
+        "glass",
+        "string"
+      ],
+      "ok": "tacks",
+      "okT": "Vide la boîte, épingle-la au mur avec une punaise et utilise-la comme petite étagère. C'est le célèbre problème de la bougie de Duncker, datant de 1945.",
+      "no": {
+        "band": "Un élastique ne tiendra pas la bougie debout.",
+        "glass": "Un verre ne peut pas être fixé au mur.",
+        "string": "Une bougie suspendue bascule et coule."
+      }
+    },
+    {
+      "id": "phone",
+      "q": "Tu as besoin que ton téléphone tienne debout pour un appel vidéo.",
+      "items": [
+        "sock",
+        "egg",
+        "glass",
+        "soap"
+      ],
+      "ok": "glass",
+      "okT": "Glisse le téléphone dans un verre vide et il tient à un angle parfait.",
+      "no": {
+        "sock": "Trop souple pour tenir le téléphone.",
+        "egg": "Ça roule au loin.",
+        "soap": "Trop glissant et trop bas."
+      }
+    },
+    {
+      "id": "keys",
+      "q": "Tes clés sont tombées sous le canapé, hors de portée.",
+      "items": [
+        "hanger",
+        "spoon",
+        "cushion",
+        "tape"
+      ],
+      "ok": "hanger",
+      "okT": "Redresse un cintre en fil de fer et accroche les clés pour les sortir.",
+      "no": {
+        "spoon": "Trop court pour atteindre.",
+        "cushion": "Ça ne passe pas sous le canapé.",
+        "tape": "Le ruban adhésif seul ne peut pas atteindre aussi loin."
+      }
+    }
+  ],
+  "types": [
+    [
+      "Le Gardien Fiable",
+      "Je fais confiance à ce qui marche",
+      "Tu restes fidèle à une méthode dès qu'elle marche, et tu l'appliques de façon fiable. Le revers de la médaille : quand les règles changent en silence, tu peux continuer avec les anciennes un bon moment avant de t'en apercevoir."
+    ],
+    [
+      "L'Adaptateur Prudent",
+      "Je change une fois que c'est sûr",
+      "Tu changes bien de cap, mais tu veux des preuves d'abord. Tu sautes rarement trop tôt, et il t'arrive de changer un peu tard."
+    ],
+    [
+      "Le Jongleur Éclair",
+      "Je m'adapte vite",
+      "Tu remarques quand quelque chose ne marche plus et tu trouves vite un nouveau chemin. Passer d'une tâche à l'autre ne te coûte presque rien."
+    ],
+    [
+      "Le Caméléon",
+      "Je reconstruis à la volée",
+      "Tu abandonnes les vieilles règles presque instantanément, tu passes d'une tâche à l'autre avec aisance et tu vois de nouveaux usages et de nouvelles perspectives. Ton esprit se bloque rarement."
+    ]
+  ],
+  "tips": {
+    "sort": "Quand quelque chose ne marche plus deux fois de suite, arrête-toi et demande-toi : et si la règle avait changé ?",
+    "switch": "Entraîne-toi aux bascules rapides : alterne deux tâches simples pendant 2 minutes, comme nommer des couleurs et compter des objets.",
+    "habit": "Avant d'utiliser ta méthode habituelle, passe 10 secondes à chercher une voie plus courte.",
+    "reuse": "Une fois par jour, choisis un objet et nomme trois usages qui ne sont pas sa fonction.",
+    "view": "En cas de désaccord, décris la situation à voix haute depuis la place de l'autre personne avant de répondre."
+  }
+}

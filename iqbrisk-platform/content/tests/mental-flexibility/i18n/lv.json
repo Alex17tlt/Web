@@ -1,0 +1,327 @@
+{
+  "minutes": "11",
+  "balance": [
+    [
+      4,
+      [
+        1,
+        3
+      ]
+    ],
+    [
+      10,
+      [
+        1,
+        3,
+        9
+      ]
+    ],
+    [
+      13,
+      [
+        1,
+        3,
+        9
+      ]
+    ],
+    [
+      12,
+      [
+        3,
+        9,
+        27
+      ]
+    ],
+    [
+      5,
+      [
+        1,
+        3,
+        9
+      ]
+    ],
+    [
+      7,
+      [
+        1,
+        3,
+        9
+      ]
+    ],
+    [
+      20,
+      [
+        1,
+        3,
+        9,
+        27
+      ]
+    ],
+    [
+      16,
+      [
+        1,
+        3,
+        9,
+        27
+      ]
+    ]
+  ],
+  "viewRounds": [
+    [
+      "N",
+      "left"
+    ],
+    [
+      "E",
+      "right"
+    ],
+    [
+      "W",
+      "left"
+    ],
+    [
+      "N",
+      "far"
+    ]
+  ],
+  "ui": {
+    "tag": "Mentālā elastība · 11 minūtes",
+    "title": "Cik <em>elastīgs</em> ir tavs prāts?",
+    "desc": "Šķiro kartītes, kad noteikumi mainās bez brīdinājuma, pārslēdzies starp diviem uzdevumiem, saslīdzsvaro svarus, atrodi ikdienas priekšmetiem jaunus pielietojumus un paskaties uz galdu ar cita cilvēka acīm.",
+    "parts": "daļas",
+    "minutes": "minūtes",
+    "typesN": "prasmes",
+    "start": "Sākt testu",
+    "go": "Sākt",
+    "partOf": "{n}. daļa no {t}",
+    "next": "Tālāk",
+    "done": "Gatavs",
+    "rules": [
+      "Dažos uzdevumos ir paslēpts noteikums, kas tev pašam jāatklāj.",
+      "Strādā ātri, bet uzmanīgi: skaitās gan ātrums, gan kļūdas.",
+      "Divos uzdevumos tiek skaitīts laiks. Viss apstājas, ja pamet lietotni.",
+      "Nav nepieciešamas īpašas zināšanas."
+    ],
+    "disclaimer": "Balstīts klasiskos pētījumu uzdevumos: Viskonsinas kartīšu šķirošanas tests (Grant un Berg, 1948), uzdevumu pārslēgšana (Rogers un Monsell, 1995), Einstellung efekts (Luchins, 1942), funkcionālā fiksētība (Duncker, 1945) un perspektīvas uztvere. Šis ir pašvērtējums, nevis klīnisks vai standartizēts tests.",
+    "sec": {
+      "sort": {
+        "name": "Slepenais noteikums",
+        "title": "Šķiro kartītes",
+        "instr": "Novieto katru kartīti zem vienas no četrām kartītēm augšā. Pastāv noteikums, bet neviens tev nepateiks, kāds tas ir. Dzirdēsi tikai „pareizi"
+      },
+      "switch": {
+        "name": "Divi noteikumi",
+        "title": "Pārslēdzies lidojumā",
+        "instr": "Skaitlis parādās krāsainā rāmī. Krāsa norāda, uz kuru jautājumu atbildēt. Atbildi pēc iespējas ātri un precīzi."
+      },
+      "habit": {
+        "name": "Svari",
+        "title": "Saslīdzsvaro svarus",
+        "instr": "Astoņi mīklas uzdevumi. Novieto misiņa atsvarus uz kausiem, lai abas puses sver precīzi vienādi. Ievelc atsvaru uz kausa vai pieskaries atsvaram un tad kausam."
+      },
+      "reuse": {
+        "name": "Jauni pielietojumi",
+        "title": "Atrisini ar to, kas ir pa rokai",
+        "instr": "Četras ikdienas problēmas, un piemērotu rīku nav. Ievelc uz attēla priekšmetu, kas atrisina problēmu, vai pieskaries tam."
+      },
+      "view": {
+        "name": "Viņu skats",
+        "title": "Paskaties, kā to redz viņi",
+        "instr": "Pie galda sēž kāds. Atradi priekšmetu tā, kā viņš to redz. Vari ievelkt galdu, lai to pagrieztu."
+      }
+    },
+    "sortQ": "Kur jānovieto šī kartīte?",
+    "sortH": "Pieskaries vienai no četrām kartītēm augšā vai ievelc kartīti uz tās.",
+    "right": "Pareizi",
+    "wrong": "Nepareizi",
+    "cardsLeft": "Atlikušas {n} kartītes",
+    "swQ": "Atbildi uz jautājumu atbilstoši rāmja krāsai",
+    "swPar": "Pāra vai nepāra?",
+    "swMag": "Mazāk vai vairāk par 5?",
+    "swOdd": "Nepāra",
+    "swEven": "Pāra",
+    "swLess": "Mazāk",
+    "swMore": "Vairāk",
+    "swPractice": "Treniņš",
+    "swGo": "Tagad īstais: {n} skaitļi",
+    "swReady": "Gatavs",
+    "swSlow": "Pārāk lēni",
+    "swKeys": "Uz tastatūras vari izmantot ← un →.",
+    "kg": "kg",
+    "blQ": "Nolīdzsvaro svarus",
+    "blQn": "Nolīdzsvaro svarus: {n} no {t}",
+    "blH": "Velc atsvarus uz kausiem. Uzspied uz atsvara, kas ir kausā, lai to noņemtu.",
+    "blH2": "Padoms: vari arī uzspiest uz atsvara un tad uz kausa.",
+    "blPick": "Tagad uzspied uz kreisā vai labā kausa.",
+    "blMoves": "Gājieni: {n}",
+    "blObj": "{n} kg",
+    "blOk": "Līdzsvars!",
+    "blGive": "Izlaist šo",
+    "blTray": "No svariņiem",
+    "blLeft": "Kreisais kauss",
+    "blRight": "Labais kauss",
+    "ruQ": "Kurš priekšmets to atrisina?",
+    "ruH": "Velc priekšmetu uz attēlu vai uzspied uz tā.",
+    "ruTry": "Pamēģini citu priekšmetu.",
+    "vwQ": {
+      "left": "Uzspied uz priekšmeta pa kreisi no {n}",
+      "right": "Uzspied uz priekšmeta pa labi no {n}",
+      "far": "Uzspied uz priekšmeta, kas atrodas vistālāk no {n}"
+    },
+    "vwH": "Velc galdu, lai to pagrieztu, ja tas palīdz.",
+    "vwYou": "Tu",
+    "vwRight": "Pareizi!",
+    "vwWrong": "Nē, ne šis. Tas bija {o}.",
+    "names": [
+      "Maya",
+      "Leo",
+      "Priya",
+      "Tom"
+    ],
+    "namesL": [
+      "Maya",
+      "Leo",
+      "Priya",
+      "Tom"
+    ],
+    "objs": {
+      "cup": "krūze",
+      "book": "grāmata",
+      "apple": "ābols",
+      "lamp": "lampa"
+    },
+    "yourType": "Tavs elastības tips",
+    "idxK": "Elastības indekss",
+    "skillsH": "Tavas piecas prasmes",
+    "metricsH": "Tavi skaitļi",
+    "mSwitch": "Vienas pārslēgšanās cena",
+    "mPers": "Kļūdas vecā noteikuma dēļ",
+    "mNotice": "Kārtis, lai pamanītu jaunu noteikumu",
+    "mCats": "Atklātie noteikumi",
+    "ms": "ms",
+    "tipH": "Tavs nākamais solis",
+    "growT": "Tava vājākā prasme ir {s}.",
+    "again": "Veic testu vēlreiz",
+    "q1": "“",
+    "q2": "”",
+    "skillNames": {
+      "sort": "Noteikumu maiņa",
+      "switch": "Uzdevumu pārslēgšana",
+      "habit": "Ieradumu laušana",
+      "reuse": "Jaunums",
+      "view": "Skats"
+    },
+    "skillNote": {
+      "sort": "cik ātri tu atsakies no likuma, kas vairs nedarbojas",
+      "switch": "cik viegli tu pārslēdzies starp diviem uzdevumiem",
+      "habit": "vai ieradums slēpj jaunu risinājumu",
+      "reuse": "redzēt priekšmetus ārpus to ierastās lomas",
+      "view": "redzēt ainu no citas vietas"
+    },
+    "revSort": "Likums mainījās {n} reizes bez brīdinājuma.",
+    "revHabit": "Pirmos četrus varēja atrisināt tikai ar atsvariem labajā kausā. Pēdējos četrus ne: tiem vajadzēja arī atsvarus blakus kastei.",
+    "backAria": "Atpakaļ uz testiem",
+    "navLabel": "Testi",
+    "backTests": "Atpakaļ uz testiem"
+  },
+  "reuse": [
+    {
+      "id": "nail",
+      "q": "Uzkari attēlu. Āmura nav.",
+      "items": [
+        "shoe",
+        "pillow",
+        "sponge",
+        "paper"
+      ],
+      "ok": "shoe",
+      "okT": "Kurpes cietais papēdis noder kā āmurs.",
+      "no": {
+        "pillow": "Pārāk mīksts, lai iedurtu naglu.",
+        "sponge": "Tas vienkārši atlec atpakaļ.",
+        "paper": "Papīrs nevar iedurt naglu."
+      }
+    },
+    {
+      "id": "candle",
+      "q": "Piestiprini sveci pie sienas, lai vasks nepil uz grīdas.",
+      "items": [
+        "tacks",
+        "band",
+        "glass",
+        "string"
+      ],
+      "ok": "tacks",
+      "okT": "Iztukšo kastīti, piestiprini to pie sienas ar pogu un izmanto kā mazu plauktiņu. Šī ir slavenā Dunkera sveces problēma no 1945. gada.",
+      "no": {
+        "band": "Gumijas lente neturēs sveci stāvus.",
+        "glass": "Glāzi nevar piestiprināt pie sienas.",
+        "string": "Uzkārta svece apgāžas un pil."
+      }
+    },
+    {
+      "id": "phone",
+      "q": "Videozvanam tavs telefons jānovieto vertikāli.",
+      "items": [
+        "sock",
+        "egg",
+        "glass",
+        "soap"
+      ],
+      "ok": "glass",
+      "okT": "Novieto telefonu tukšā glāzē, un tas stāvēs ideālā leņķī.",
+      "no": {
+        "sock": "Pārāk mīksts, lai noturētu telefonu.",
+        "egg": "Tas aizrit prom.",
+        "soap": "Pārāk slidens un pārāk zems."
+      }
+    },
+    {
+      "id": "keys",
+      "q": "Tavas atslēgas nokrita zem dīvāna, tālu aiz sniedzamības.",
+      "items": [
+        "hanger",
+        "spoon",
+        "cushion",
+        "tape"
+      ],
+      "ok": "hanger",
+      "okT": "Iztaisno metāla drēbju pakaramo un izķeras ar to atslēgas.",
+      "no": {
+        "spoon": "Pārāk īss, lai aizsniegtu.",
+        "cushion": "Tas neiederas zem dīvāna.",
+        "tape": "Viena līmlente neaizsniegs tik tālu."
+      }
+    }
+  ],
+  "types": [
+    [
+      "Nemainīgais turētājs",
+      "Es uzticos tam, kas darbojas",
+      "Kad metode reiz darbojas, tu pie tās turies un dari to uzticami. Otra puse: ja noteikumi mainās nemanot, tu vēl kādu laiku varēsi izmantot vecos, pirms to pamanīsi."
+    ],
+    [
+      "Uzmanīgais pielāgotājs",
+      "Mainu, tiklīdz esmu drošs",
+      "Tu gan maini kursu, bet vispirms gribi pierādījumus. Tu reti lec par agru, un dažreiz maini nedaudz par vēlu."
+    ],
+    [
+      "Ātrais pārslēdzējs",
+      "Es pielāgojos ātri",
+      "Tu pamanīsi, kad kaut kas pārstāj darboties, un ātri atrodi jaunu ceļu. Pārslēgšanās starp uzdevumiem tev sagādā maz grūtību."
+    ],
+    [
+      "Mainīgais veidols",
+      "Es pārbūvēju uz vietas",
+      "Tu gandrīz acumirklī atsakies no vecajiem likumiem, viegli pārslēdzies starp uzdevumiem un redz jaunus lietojumus un jaunus skatus. Tavs prāts reti iestrēgst."
+    ]
+  ],
+  "tips": {
+    "sort": "Ja kaut kas pārstāj darboties divas reizes pēc kārtas, apstājies un pajautā: ko tad, ja likums ir mainījies?",
+    "switch": "Vingrinies īsos pārslēgumos: 2 minūtes pārmaiņus veic divus vienkāršus uzdevumus, piemēram, nosauc krāsas un skaiti priekšmetus.",
+    "habit": "Pirms izmanto savu ierasto metodi, velti 10 sekundes, lai sameklētu īsāku veidu.",
+    "reuse": "Reizi dienā izvēlies kādu priekšmetu un nosauc trīs lietojumus, kas nav tā parastais uzdevums.",
+    "view": "Strīda gadījumā pirms atbildi apraksti situāciju skaļi no otra cilvēka skatpunkta."
+  }
+}

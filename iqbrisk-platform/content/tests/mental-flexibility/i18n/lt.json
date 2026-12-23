@@ -1,0 +1,327 @@
+{
+  "minutes": "11",
+  "balance": [
+    [
+      4,
+      [
+        1,
+        3
+      ]
+    ],
+    [
+      10,
+      [
+        1,
+        3,
+        9
+      ]
+    ],
+    [
+      13,
+      [
+        1,
+        3,
+        9
+      ]
+    ],
+    [
+      12,
+      [
+        3,
+        9,
+        27
+      ]
+    ],
+    [
+      5,
+      [
+        1,
+        3,
+        9
+      ]
+    ],
+    [
+      7,
+      [
+        1,
+        3,
+        9
+      ]
+    ],
+    [
+      20,
+      [
+        1,
+        3,
+        9,
+        27
+      ]
+    ],
+    [
+      16,
+      [
+        1,
+        3,
+        9,
+        27
+      ]
+    ]
+  ],
+  "viewRounds": [
+    [
+      "N",
+      "left"
+    ],
+    [
+      "E",
+      "right"
+    ],
+    [
+      "W",
+      "left"
+    ],
+    [
+      "N",
+      "far"
+    ]
+  ],
+  "ui": {
+    "tag": "Protinis lankstumas · 11 minučių",
+    "title": "Kiek <em>lankstus</em> tavo protas?",
+    "desc": "Rūšiuok kortas, kai taisyklės keičiasi be įspėjimo, perjunginėk tarp dviejų užduočių, subalansuok svarstykles, rask naujų būdų panaudoti kasdienius daiktus ir pažiūrėk į stalą kito žmogaus akimis.",
+    "parts": "dalys",
+    "minutes": "minučių",
+    "typesN": "įgūdžiai",
+    "start": "Pradėti testą",
+    "go": "Pradėti",
+    "partOf": "{n} dalis iš {t}",
+    "next": "Toliau",
+    "done": "Baigta",
+    "rules": [
+      "Kai kuriose užduotyse slepiasi taisyklė, kurią turi atrasti pats.",
+      "Dirbk greitai, bet atidžiai: svarbu ir greitis, ir klaidos.",
+      "Dvi užduotys atliekamos su laikmatčiu. Jei paliksi programėlę, viskas sustos.",
+      "Specialių žinių nereikia."
+    ],
+    "disclaimer": "Sukurta remiantis klasikinėmis mokslinėmis užduotimis: Viskonsino kortelių rūšiavimo testu (Grant ir Berg, 1948), užduočių perjungimu (Rogers ir Monsell, 1995), Einstellung efektu (Luchins, 1942), funkciniu fiksuotumu (Duncker, 1945) ir perspektyvos priėmimu. Tai savęs įsivertinimas, o ne klinikinis ar standartizuotas testas.",
+    "sec": {
+      "sort": {
+        "name": "Slapta taisyklė",
+        "title": "Rūšiuok kortas",
+        "instr": "Padėk kiekvieną kortą po viena iš keturių viršuje esančių kortų. Yra taisyklė, bet niekas nesakys, kokia ji. Išgirsi tik „teisingai“ arba „neteisingai“. O taisyklė gali pasikeisti."
+      },
+      "switch": {
+        "name": "Dvi taisyklės",
+        "title": "Perjunk iš karto",
+        "instr": "Skaičius pasirodo spalvotame rėmelyje. Spalva nurodo, į kurį klausimą atsakyti. Atsakinėk kuo greičiau ir tiksliau."
+      },
+      "habit": {
+        "name": "Svarstyklės",
+        "title": "Subalansuok svarstykles",
+        "instr": "Aštuoni galvosūkiai. Dėk žalvarinius svarelius ant dubenėlių taip, kad abi pusės svertų lygiai vienodai. Nutempk svarelį ant dubenėlio arba paliesk svarelį, o paskui dubenėlį."
+      },
+      "reuse": {
+        "name": "Nauja paskirtis",
+        "title": "Išspręsk tuo, ką turi",
+        "instr": "Keturios kasdienės problemos, bet nėra tinkamų įrankių. Nutempk ant paveikslėlio daiktą, kuriuo galima išspręsti problemą, arba paliesk jį."
+      },
+      "view": {
+        "name": "Jų akimis",
+        "title": "Žiūrėk taip, kaip mato jie",
+        "instr": "Prie stalo sėdi kažkas. Rask daiktą taip, kaip jį mato sėdintysis. Stalą gali pasukti tempdamas."
+      }
+    },
+    "sortQ": "Kur dėti šią kortą?",
+    "sortH": "Paliesk vieną iš keturių kortų viršuje arba nutempk kortą ant jos.",
+    "right": "Teisingai",
+    "wrong": "Neteisingai",
+    "cardsLeft": "Liko kortų: {n}",
+    "swQ": "Atsakyk į klausimą pagal rėmelio spalvą",
+    "swPar": "Nelyginis ar lyginis?",
+    "swMag": "Mažiau ar daugiau nei 5?",
+    "swOdd": "Nelyginis",
+    "swEven": "Lyginis",
+    "swLess": "Mažiau",
+    "swMore": "Daugiau",
+    "swPractice": "Praktika",
+    "swGo": "Dabar rimtai: {n} skaičių",
+    "swReady": "Pasiruošti",
+    "swSlow": "Per lėtai",
+    "swKeys": "Klaviatūroje gali naudoti ← ir →.",
+    "kg": "kg",
+    "blQ": "Subalansuok svarstykles",
+    "blQn": "Subalansuok svarstykles: {n} iš {t}",
+    "blH": "Tempk svarelius ant lėkščių. Paliesk svarelį lėkštėje, kad jį nuimtum.",
+    "blH2": "Patarimas: gali paliesti svarelį, o paskui lėkštę.",
+    "blPick": "Dabar paliesk kairę arba dešinę lėkštę.",
+    "blMoves": "Ėjimai: {n}",
+    "blObj": "{n} kg",
+    "blOk": "Subalansuota!",
+    "blGive": "Praleisti šį",
+    "blTray": "Nuo svarstyklių",
+    "blLeft": "Kairė lėkštė",
+    "blRight": "Dešinė lėkštė",
+    "ruQ": "Kuris daiktas tai išsprendžia?",
+    "ruH": "Tempk daiktą ant paveikslėlio arba paliesk jį.",
+    "ruTry": "Pabandyk kitą daiktą.",
+    "vwQ": {
+      "left": "Paliesk objektą, esantį kairiau nei {n}",
+      "right": "Paliesk objektą, esantį dešiniau nei {n}",
+      "far": "Paliesk objektą, esantį toliausiai nuo {n}"
+    },
+    "vwH": "Jei padeda, tempk stalą, kad jį pasuktum.",
+    "vwYou": "Tu",
+    "vwRight": "Teisingai!",
+    "vwWrong": "Ne šis. Tai buvo {o}.",
+    "names": [
+      "Maya",
+      "Leo",
+      "Priya",
+      "Tom"
+    ],
+    "namesL": [
+      "Maya",
+      "Leo",
+      "Priya",
+      "Tom"
+    ],
+    "objs": {
+      "cup": "puodelis",
+      "book": "knyga",
+      "apple": "obuolys",
+      "lamp": "lempa"
+    },
+    "yourType": "Tavo lankstumo tipas",
+    "idxK": "Lankstumo indeksas",
+    "skillsH": "Tavo penki įgūdžiai",
+    "metricsH": "Tavo skaičiai",
+    "mSwitch": "Vieno perjungimo kaina",
+    "mPers": "Klaidos dėl senos taisyklės",
+    "mNotice": "Kortos, kol pastebi naują taisyklę",
+    "mCats": "Atrastos taisyklės",
+    "ms": "ms",
+    "tipH": "Tavo kitas žingsnis",
+    "growT": "Tavo silpniausias įgūdis — {s}.",
+    "again": "Atlik testą dar kartą",
+    "q1": "“",
+    "q2": "”",
+    "skillNames": {
+      "sort": "Taisyklių keitimas",
+      "switch": "Užduočių perjungimas",
+      "habit": "Įpročių laužymas",
+      "reuse": "Naujos paskirtys",
+      "view": "Perspektyva"
+    },
+    "skillNote": {
+      "sort": "kaip greitai atsisakai taisyklės, kuri nebeveikia",
+      "switch": "kaip sklandžiai šokinėji tarp dviejų užduočių",
+      "habit": "ar įprotis neslepia naujo sprendimo",
+      "reuse": "matyti daiktus ne tik pagal įprastą paskirtį",
+      "view": "matyti sceną iš kitos vietos"
+    },
+    "revSort": "Taisyklė pasikeitė {n} kartus be įspėjimo.",
+    "revHabit": "Pirmuosius keturis galima buvo išspręsti tik su svoriais dešiniojoje lėkštėje. Paskutinių keturių — ne: jiems reikėjo svorių ir šalia dėžutės.",
+    "backAria": "Atgal į testus",
+    "navLabel": "Testai",
+    "backTests": "Atgal į testus"
+  },
+  "reuse": [
+    {
+      "id": "nail",
+      "q": "Pakabink paveikslą. Plaktuko nėra.",
+      "items": [
+        "shoe",
+        "pillow",
+        "sponge",
+        "paper"
+      ],
+      "ok": "shoe",
+      "okT": "Kietas bato kulnas tinka vietoj plaktuko.",
+      "no": {
+        "pillow": "Per minkšta, kad įkaltų vinį.",
+        "sponge": "Tiesiog atšoka.",
+        "paper": "Popierius negali įkalti vinių."
+      }
+    },
+    {
+      "id": "candle",
+      "q": "Pritvirtink žvakę prie sienos taip, kad vaškas nelašėtų ant grindų.",
+      "items": [
+        "tacks",
+        "band",
+        "glass",
+        "string"
+      ],
+      "ok": "tacks",
+      "okT": "Ištuštink dėžutę, prisegyk ją prie sienos smeigtuku ir naudok kaip mažą lentynėlę. Tai garsioji Dunkerio žvakės problema iš 1945 metų.",
+      "no": {
+        "band": "Guminė juosta nelaikys žvakės stačios.",
+        "glass": "Stiklinės prie sienos nepritvirtinsi.",
+        "string": "Pakabinta žvakė palinksta ir laša."
+      }
+    },
+    {
+      "id": "phone",
+      "q": "Vaizdo skambučiui reikia, kad telefonas stovėtų stačiai.",
+      "items": [
+        "sock",
+        "egg",
+        "glass",
+        "soap"
+      ],
+      "ok": "glass",
+      "okT": "Įremk telefoną tuščioje stiklinėje — jis stovės puikiu kampu.",
+      "no": {
+        "sock": "Per minkšta, kad išlaikytų telefoną.",
+        "egg": "Jis nurieda.",
+        "soap": "Per slidi ir per žema."
+      }
+    },
+    {
+      "id": "keys",
+      "q": "Tavo raktai nukrito po sofa — toli, kad ranka nepasiektų.",
+      "items": [
+        "hanger",
+        "spoon",
+        "cushion",
+        "tape"
+      ],
+      "ok": "hanger",
+      "okT": "Ištiesink vielą iš drabužių kabyklos ir kabliu ištrauk raktus.",
+      "no": {
+        "spoon": "Per trumpa, kad pasiektų.",
+        "cushion": "Jis netilps po sofa.",
+        "tape": "Vien lipni juosta taip toli nepasieks."
+      }
+    }
+  ],
+  "types": [
+    [
+      "Pastovusis laikytojas",
+      "Pasitikiu tuo, kas veikia",
+      "Kai metodas veikia, prie jo laikaisi ir jį taikai patikimai. Kita pusė: kai taisyklės pasikeičia nepastebimai, kurį laiką gali toliau naudoti senąsias, kol pastebėsi."
+    ],
+    [
+      "Atsargusis prisitaikytojas",
+      "Keičiuosi, kai įsitikinu",
+      "Kurso tikrai keiti, bet pirmiausia nori įrodymų. Retai pasikeiti per anksti, o kartais persijungi šiek tiek per vėlai."
+    ],
+    [
+      "Greitasis persijungėjas",
+      "Prisitaikau greitai",
+      "Pastebi, kai kažkas nustoja veikti, ir greitai randi naują kelią. Persijungimas tarp užduočių tau kainuoja nedaug."
+    ],
+    [
+      "Formų keitėjas",
+      "Perdarau viską kelyje",
+      "Senas taisykles atmeti beveik akimirksniu, lengvai peršoki iš vienos užduoties į kitą ir matai naujas paskirtis bei naujas perspektyvas. Tavo protas retai užstringa."
+    ]
+  ],
+  "tips": {
+    "sort": "Kai kažkas neveikia du kartus iš eilės, sustok ir paklausk: o jei taisyklė pasikeitė?",
+    "switch": "Praktikuok trumpus persijungimus: 2 minutes kaitaliok dvi paprastas užduotis, pavyzdžiui, įvardyk spalvas ir skaičiuok daiktus.",
+    "habit": "Prieš naudodamas įprastą būdą, 10 sekundžių paieškok trumpesnio.",
+    "reuse": "Kartą per dieną pasirink daiktą ir įvardyk tris jo panaudojimo būdus, kurie nėra jo pagrindinė paskirtis.",
+    "view": "Kilus nesutarimui, prieš atsakydamas garsiai apibūdink situaciją taip, lyg sėdėtum kito žmogaus vietoje."
+  }
+}

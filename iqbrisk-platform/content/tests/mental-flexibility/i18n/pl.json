@@ -1,0 +1,327 @@
+{
+  "minutes": "11",
+  "balance": [
+    [
+      4,
+      [
+        1,
+        3
+      ]
+    ],
+    [
+      10,
+      [
+        1,
+        3,
+        9
+      ]
+    ],
+    [
+      13,
+      [
+        1,
+        3,
+        9
+      ]
+    ],
+    [
+      12,
+      [
+        3,
+        9,
+        27
+      ]
+    ],
+    [
+      5,
+      [
+        1,
+        3,
+        9
+      ]
+    ],
+    [
+      7,
+      [
+        1,
+        3,
+        9
+      ]
+    ],
+    [
+      20,
+      [
+        1,
+        3,
+        9,
+        27
+      ]
+    ],
+    [
+      16,
+      [
+        1,
+        3,
+        9,
+        27
+      ]
+    ]
+  ],
+  "viewRounds": [
+    [
+      "N",
+      "left"
+    ],
+    [
+      "E",
+      "right"
+    ],
+    [
+      "W",
+      "left"
+    ],
+    [
+      "N",
+      "far"
+    ]
+  ],
+  "ui": {
+    "tag": "Elastyczność umysłu · 11 minut",
+    "title": "Jak <em>elastyczny</em> jest twój umysł?",
+    "desc": "Sortuj karty, gdy zasady zmieniają się bez ostrzeżenia, przełączaj się między dwoma zadaniami, zrównoważ wagę, znajdź nowe zastosowania codziennych przedmiotów i zobacz stół oczami innej osoby.",
+    "parts": "części",
+    "minutes": "minut",
+    "typesN": "umiejętności",
+    "start": "Rozpocznij test",
+    "go": "Start",
+    "partOf": "Część {n} z {t}",
+    "next": "Dalej",
+    "done": "Gotowe",
+    "rules": [
+      "Niektóre zadania kryją regułę, którą musisz odkryć samodzielnie.",
+      "Pracuj szybko, ale uważnie: liczą się zarówno szybkość, jak i błędy.",
+      "Dwa zadania są na czas. Jeśli opuścisz aplikację, wszystko zostanie wstrzymane.",
+      "Nie potrzebujesz żadnej specjalistycznej wiedzy."
+    ],
+    "disclaimer": "Oparte na klasycznych zadaniach badawczych: Wisconsin Card Sorting Test (Grant i Berg, 1948), przełączaniu zadań (Rogers i Monsell, 1995), efekcie Einstellung (Luchins, 1942), sztywności funkcjonalnej (Duncker, 1945) oraz przyjmowaniu perspektywy. To samoocena, a nie test kliniczny ani znormalizowany.",
+    "sec": {
+      "sort": {
+        "name": "Tajna reguła",
+        "title": "Sortuj karty",
+        "instr": "Połóż każdą kartę pod jedną z czterech kart u góry. Istnieje reguła, ale nikt nie powie ci, jaka jest. Usłyszysz tylko „dobrze” albo „źle”. A reguła może się zmienić."
+      },
+      "switch": {
+        "name": "Dwie reguły",
+        "title": "Przełączaj w locie",
+        "instr": "W kolorowej ramce pojawia się liczba. Kolor wskazuje, na które pytanie masz odpowiedzieć. Odpowiadaj jak najszybciej i jak najdokładniej."
+      },
+      "habit": {
+        "name": "Waga",
+        "title": "Zrównoważ wagę",
+        "instr": "Osiem zagadek. Połóż mosiężne odważniki na szalkach tak, aby obie strony ważyły dokładnie tyle samo. Przeciągnij odważnik na szalkę albo dotknij go, a potem dotknij szalki."
+      },
+      "reuse": {
+        "name": "Nowe zastosowania",
+        "title": "Rozwiąż to za pomocą tego, co masz",
+        "instr": "Cztery codzienne problemy i żadnych odpowiednich narzędzi. Przeciągnij przedmiot, który rozwiązuje problem, na obrazek albo dotknij przedmiotu."
+      },
+      "view": {
+        "name": "Perspektywa drugiej osoby",
+        "title": "Zobacz to oczami tej osoby",
+        "instr": "Przy stole siedzi ktoś. Znajdź przedmiot tak, jak widzi go ta osoba. Możesz przeciągnąć stół, aby go obrócić."
+      }
+    },
+    "sortQ": "Gdzie trafi ta karta?",
+    "sortH": "Dotknij jednej z czterech kart powyżej albo przeciągnij kartę na nią.",
+    "right": "Dobrze",
+    "wrong": "Źle",
+    "cardsLeft": "Zostało {n} kart",
+    "swQ": "Odpowiedz na pytanie dla koloru ramki",
+    "swPar": "Parzysta czy nieparzysta?",
+    "swMag": "Mniej czy więcej niż 5?",
+    "swOdd": "Nieparzysta",
+    "swEven": "Parzysta",
+    "swLess": "Mniej",
+    "swMore": "Więcej",
+    "swPractice": "Trening",
+    "swGo": "Teraz na serio: {n} liczb",
+    "swReady": "Gotowy?",
+    "swSlow": "Za wolno",
+    "swKeys": "Na klawiaturze możesz używać strzałek ← i →.",
+    "kg": "kg",
+    "blQ": "Zrównoważ wagę",
+    "blQn": "Zrównoważ wagę: {n} z {t}",
+    "blH": "Przeciągnij ciężarki na szalki. Dotknij ciężarka na szalce, aby go zdjąć.",
+    "blH2": "Wskazówka: możesz też dotknąć ciężarka, a potem szalki.",
+    "blPick": "Teraz dotknij lewej lub prawej szalki.",
+    "blMoves": "Ruchy: {n}",
+    "blObj": "{n} kg",
+    "blOk": "Zrównoważone!",
+    "blGive": "Pomiń to zadanie",
+    "blTray": "Poza wagą",
+    "blLeft": "Lewa szalka",
+    "blRight": "Prawa szalka",
+    "ruQ": "Który przedmiot to rozwiąże?",
+    "ruH": "Przeciągnij przedmiot na obrazek albo go dotknij.",
+    "ruTry": "Spróbuj innego przedmiotu.",
+    "vwQ": {
+      "left": "Dotknij przedmiotu po lewej od {n}",
+      "right": "Dotknij przedmiotu po prawej od {n}",
+      "far": "Dotknij przedmiotu najdalej od {n}"
+    },
+    "vwH": "Jeśli to pomoże, przeciągnij stół, żeby go obrócić.",
+    "vwYou": "Ty",
+    "vwRight": "Dobrze!",
+    "vwWrong": "Nie tym razem. To {o}.",
+    "names": [
+      "Maya",
+      "Leo",
+      "Priya",
+      "Tom"
+    ],
+    "namesL": [
+      "Maya",
+      "Leo",
+      "Priya",
+      "Tom"
+    ],
+    "objs": {
+      "cup": "kubek",
+      "book": "książka",
+      "apple": "jabłko",
+      "lamp": "lampa"
+    },
+    "yourType": "Twój typ elastyczności",
+    "idxK": "Wskaźnik elastyczności",
+    "skillsH": "Twoje pięć umiejętności",
+    "metricsH": "Twoje liczby",
+    "mSwitch": "Koszt jednego przełączenia",
+    "mPers": "Błędy po starej regule",
+    "mNotice": "Karty do odkrycia nowej reguły",
+    "mCats": "Odkryte reguły",
+    "ms": "ms",
+    "tipH": "Twój następny krok",
+    "growT": "Twoja najsłabsza umiejętność to {s}.",
+    "again": "Zrób test jeszcze raz",
+    "q1": "“",
+    "q2": "”",
+    "skillNames": {
+      "sort": "Zmiana reguł",
+      "switch": "Zmiana zadań",
+      "habit": "Łamanie nawyków",
+      "reuse": "Nowe zastosowania",
+      "view": "Perspektywa"
+    },
+    "skillNote": {
+      "sort": "jak szybko porzucasz zasadę, która przestała działać",
+      "switch": "jak płynnie przeskakujesz między dwoma zadaniami",
+      "habit": "czy nawyk zasłania nowe rozwiązanie",
+      "reuse": "widzenie przedmiotów poza ich zwykłą rolą",
+      "view": "widzenie sceny z innego miejsca"
+    },
+    "revSort": "Zasada zmieniła się {n} razy bez ostrzeżenia.",
+    "revHabit": "Pierwsze cztery dało się rozwiązać, kładąc odważniki tylko na prawej szali. Z ostatnimi czterema było inaczej: wymagały one odważników także obok pudełka.",
+    "backAria": "Wróć do testów",
+    "navLabel": "Testy",
+    "backTests": "Wróć do testów"
+  },
+  "reuse": [
+    {
+      "id": "nail",
+      "q": "Powieś obraz. Nie ma młotka.",
+      "items": [
+        "shoe",
+        "pillow",
+        "sponge",
+        "paper"
+      ],
+      "ok": "shoe",
+      "okT": "Twardy obcas buta sprawdzi się jako młotek.",
+      "no": {
+        "pillow": "Za miękkie, żeby wbić gwóźdź.",
+        "sponge": "Po prostu się odbija.",
+        "paper": "Papier nie wepchnie gwoździa."
+      }
+    },
+    {
+      "id": "candle",
+      "q": "Przymocuj świecę do ściany tak, żeby wosk nie kapał na podłogę.",
+      "items": [
+        "tacks",
+        "band",
+        "glass",
+        "string"
+      ],
+      "ok": "tacks",
+      "okT": "Opróżnij pudełko, przypnij je do ściany pinezką i użyj go jako małej półki. To słynny problem świecy Dunkera z 1945 roku.",
+      "no": {
+        "band": "Gumka recepturka nie utrzyma świecy w pionie.",
+        "glass": "Szklanki nie da się przymocować do ściany.",
+        "string": "Powieszona świeca przechyla się i kapie."
+      }
+    },
+    {
+      "id": "phone",
+      "q": "Do rozmowy wideo potrzebujesz telefonu ustawionego pionowo.",
+      "items": [
+        "sock",
+        "egg",
+        "glass",
+        "soap"
+      ],
+      "ok": "glass",
+      "okT": "Oprzyj telefon w pustej szklance, a stanie pod idealnym kątem.",
+      "no": {
+        "sock": "Za wiotkie, żeby utrzymać telefon w pionie.",
+        "egg": "Stacza się.",
+        "soap": "Za śliskie i za niskie."
+      }
+    },
+    {
+      "id": "keys",
+      "q": "Twoje klucze wpadły pod kanapę, daleko poza zasięg ręki.",
+      "items": [
+        "hanger",
+        "spoon",
+        "cushion",
+        "tape"
+      ],
+      "ok": "hanger",
+      "okT": "Wyprostuj druciany wieszak i wyciągnij klucze haczykiem.",
+      "no": {
+        "spoon": "Za krótkie, żeby dosięgnąć.",
+        "cushion": "Nie zmieści się pod kanapą.",
+        "tape": "Samą taśmą nie sięgniesz tak daleko."
+      }
+    }
+  ],
+  "types": [
+    [
+      "Wierny Strażnik",
+      "Ufam temu, co działa",
+      "Gdy metoda już działa, trzymasz się jej i wykonujesz ją niezawodnie. Druga strona medalu: gdy zasady zmieniają się po cichu, możesz przez chwilę korzystać ze starych, zanim to zauważysz."
+    ],
+    [
+      "Ostrożny Pragmatyk",
+      "Zmieniam, gdy mam pewność",
+      "Potrafisz zmienić kurs, ale najpierw lubisz mieć dowody. Rzadko zmieniasz zbyt wcześnie, a czasem robisz to odrobinę za późno."
+    ],
+    [
+      "Szybki Zmieniacz",
+      "Szybko się dostosowuję",
+      "Zauważasz, gdy coś przestaje działać, i szybko znajdujesz nową drogę. Przeskakiwanie między zadaniami niewiele Cię kosztuje."
+    ],
+    [
+      "Zmiennokształtny",
+      "Przebudowuję zasady w locie",
+      "Porzucasz stare zasady niemal natychmiast, z łatwością przeskakujesz między zadaniami i dostrzegasz nowe zastosowania oraz nowe perspektywy. Twój umysł rzadko się blokuje."
+    ]
+  ],
+  "tips": {
+    "sort": "Gdy coś przestaje działać dwa razy z rzędu, zatrzymaj się i zapytaj: a co, jeśli zasada się zmieniła?",
+    "switch": "Ćwicz krótkie przełączanie: przez 2 minuty naprzemiennie wykonuj dwa proste zadania, np. nazywaj kolory i licz przedmioty.",
+    "habit": "Zanim użyjesz swojego zwykłego sposobu, poświęć 10 sekund na poszukanie krótszego.",
+    "reuse": "Raz dziennie wybierz przedmiot i podaj trzy zastosowania, które nie są jego podstawową funkcją.",
+    "view": "W sporze opisz sytuację na głos z punktu widzenia drugiej osoby, zanim odpowiesz."
+  }
+}

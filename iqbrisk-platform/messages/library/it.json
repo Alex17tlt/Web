@@ -204,6 +204,10 @@
     "negotiationStyle": {
       "name": "Test stile di negoziazione",
       "description": "Tratta il prezzo di una bici, dividi un bonus, spartisci un ufficio con un altro team, rispondi a messaggi tesi e stabilisci le tue priorità."
+    },
+    "mentalFlexibility": {
+      "name": "Test di flessibilità mentale",
+      "description": "Ordina le carte quando le regole cambiano senza preavviso, passa da un compito all'altro, metti in equilibrio una bilancia, trova nuovi usi per gli oggetti di tutti i giorni e guarda una tabella con gli occhi di un altro."
     }
   },
   "legal": {
@@ -429,7 +433,7 @@
       },
       "tests_all": {
         "name": "Collezionista di test",
-        "description": "Prova tutti e 14 i test."
+        "description": "Prova tutti e 15 i test."
       },
       "day_triple": {
         "name": "Tripletta",

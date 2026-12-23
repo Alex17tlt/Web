@@ -204,6 +204,10 @@
     "negotiationStyle": {
       "name": "Neuvottelutyyli-testi",
       "description": "Tinkaa pyörän hinnasta, jaa bonus, sovi toimiston jaosta toisen tiimin kanssa, vastaa jännittyneisiin viesteihin ja laita asiat tärkeysjärjestykseen."
+    },
+    "mentalFlexibility": {
+      "name": "Mielen joustavuustesti",
+      "description": "Lajittele kortteja, kun säännöt muuttuvat ilman varoitusta, vaihda kahden tehtävän välillä, tasapainota vaakaa, keksi arjen tavaroille uusia käyttötarkoituksia ja katso pöytää toisen silmin."
     }
   },
   "legal": {
@@ -429,7 +433,7 @@
       },
       "tests_all": {
         "name": "Testikeräilijä",
-        "description": "Kokeile kaikkia 14 testiä."
+        "description": "Kokeile kaikkia 15 testiä."
       },
       "day_triple": {
         "name": "Kolmoisvoitto",

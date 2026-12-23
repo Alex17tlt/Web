@@ -1,0 +1,327 @@
+{
+  "minutes": "11",
+  "balance": [
+    [
+      4,
+      [
+        1,
+        3
+      ]
+    ],
+    [
+      10,
+      [
+        1,
+        3,
+        9
+      ]
+    ],
+    [
+      13,
+      [
+        1,
+        3,
+        9
+      ]
+    ],
+    [
+      12,
+      [
+        3,
+        9,
+        27
+      ]
+    ],
+    [
+      5,
+      [
+        1,
+        3,
+        9
+      ]
+    ],
+    [
+      7,
+      [
+        1,
+        3,
+        9
+      ]
+    ],
+    [
+      20,
+      [
+        1,
+        3,
+        9,
+        27
+      ]
+    ],
+    [
+      16,
+      [
+        1,
+        3,
+        9,
+        27
+      ]
+    ]
+  ],
+  "viewRounds": [
+    [
+      "N",
+      "left"
+    ],
+    [
+      "E",
+      "right"
+    ],
+    [
+      "W",
+      "left"
+    ],
+    [
+      "N",
+      "far"
+    ]
+  ],
+  "ui": {
+    "tag": "Mental flexibilitet · 11 minuter",
+    "title": "Hur <em>flexibelt</em> är ditt sinne?",
+    "desc": "Sortera kort när reglerna ändras utan förvarning, växla mellan två uppgifter, balansera en våg, hitta nya användningsområden för vardagliga saker och se ett bord genom någon annans ögon.",
+    "parts": "delar",
+    "minutes": "minuter",
+    "typesN": "färdigheter",
+    "start": "Starta testet",
+    "go": "Starta",
+    "partOf": "Del {n} av {t}",
+    "next": "Nästa",
+    "done": "Klar",
+    "rules": [
+      "Vissa uppgifter döljer en regel som du måste upptäcka själv.",
+      "Arbeta snabbt men noggrant: både hastighet och fel räknas.",
+      "Två uppgifter är tidsbegränsade. Allt pausas om du lämnar appen.",
+      "Inga specialkunskaper behövs."
+    ],
+    "disclaimer": "Baserat på klassiska forskningsuppgifter: Wisconsin Card Sorting Test (Grant och Berg, 1948), uppgiftsväxling (Rogers och Monsell, 1995), Einstellung-effekten (Luchins, 1942), funktionell fixering (Duncker, 1945) och perspektivtagande. Detta är en självbedömning, inte ett kliniskt eller standardiserat test.",
+    "sec": {
+      "sort": {
+        "name": "Den hemliga regeln",
+        "title": "Sortera korten",
+        "instr": "Lägg varje kort under ett av de fyra korten upptill. Det finns en regel, men ingen säger dig vad den är. Du hör bara \"rätt\" eller \"fel\". Och regeln kan ändras."
+      },
+      "switch": {
+        "name": "Två regler",
+        "title": "Växla i farten",
+        "instr": "Ett tal visas i en färgad ram. Färgen talar om vilken fråga du ska svara på. Svara så snabbt och så korrekt du kan."
+      },
+      "habit": {
+        "name": "Vågen",
+        "title": "Balansera vågen",
+        "instr": "Åtta pussel. Lägg mässingsvikter på vågskålarna så att båda sidor väger exakt lika mycket. Dra en vikt till en vågskål, eller tryck på den och sedan på en vågskål."
+      },
+      "reuse": {
+        "name": "Nya användningsområden",
+        "title": "Lös det med det du har",
+        "instr": "Fyra vardagsproblem och inga riktiga verktyg. Dra föremålet som löser problemet till bilden, eller tryck på det."
+      },
+      "view": {
+        "name": "Deras perspektiv",
+        "title": "Se det med deras ögon",
+        "instr": "Någon sitter vid bordet. Hitta föremålet som de ser det. Du kan dra i bordet för att vrida det."
+      }
+    },
+    "sortQ": "Vart ska det här kortet?",
+    "sortH": "Tryck på ett av de fyra korten ovanför, eller dra kortet dit.",
+    "right": "Rätt",
+    "wrong": "Fel",
+    "cardsLeft": "{n} kort kvar",
+    "swQ": "Svara på frågan för ramens färg",
+    "swPar": "Udda eller jämnt?",
+    "swMag": "Mindre eller mer än 5?",
+    "swOdd": "Udda",
+    "swEven": "Jämnt",
+    "swLess": "Mindre",
+    "swMore": "Mer",
+    "swPractice": "Övning",
+    "swGo": "Nu på riktigt: {n} tal",
+    "swReady": "Redo",
+    "swSlow": "För långsamt",
+    "swKeys": "På ett tangentbord kan du använda ← och →.",
+    "kg": "kg",
+    "blQ": "Balansera vågen",
+    "blQn": "Balansera vågen: {n} av {t}",
+    "blH": "Dra vikterna på vågskålarna. Tryck på en vikt på en vågskål för att ta bort den.",
+    "blH2": "Tips: du kan också trycka på en vikt och sedan på en vågskål.",
+    "blPick": "Tryck nu på vänstra eller högra vågskålen.",
+    "blMoves": "Drag: {n}",
+    "blObj": "{n} kg",
+    "blOk": "I balans!",
+    "blGive": "Hoppa över den här",
+    "blTray": "Av vågen",
+    "blLeft": "Vänstra vågskålen",
+    "blRight": "Högra vågskålen",
+    "ruQ": "Vilket föremål löser det?",
+    "ruH": "Dra ett föremål på bilden, eller tryck på det.",
+    "ruTry": "Prova ett annat föremål.",
+    "vwQ": {
+      "left": "Tryck på föremålet till vänster om {n}",
+      "right": "Tryck på föremålet till höger om {n}",
+      "far": "Tryck på föremålet längst bort från {n}"
+    },
+    "vwH": "Dra bordet för att vrida det om det hjälper.",
+    "vwYou": "Du",
+    "vwRight": "Rätt!",
+    "vwWrong": "Inte den här. Det var {o}.",
+    "names": [
+      "Maya",
+      "Leo",
+      "Priya",
+      "Tom"
+    ],
+    "namesL": [
+      "Maya",
+      "Leo",
+      "Priya",
+      "Tom"
+    ],
+    "objs": {
+      "cup": "koppen",
+      "book": "boken",
+      "apple": "äpplet",
+      "lamp": "lampan"
+    },
+    "yourType": "Din flexibilitetstyp",
+    "idxK": "Flexibilitetsindex",
+    "skillsH": "Dina fem färdigheter",
+    "metricsH": "Dina siffror",
+    "mSwitch": "Kostnad för en växling",
+    "mPers": "Fel från den gamla regeln",
+    "mNotice": "Kort för att upptäcka en ny regel",
+    "mCats": "Upptäckta regler",
+    "ms": "ms",
+    "tipH": "Ditt nästa steg",
+    "growT": "Din svagaste färdighet är {s}.",
+    "again": "Gör testet igen",
+    "q1": "“",
+    "q2": "”",
+    "skillNames": {
+      "sort": "Regelväxling",
+      "switch": "Uppgiftsväxling",
+      "habit": "Bryta vanor",
+      "reuse": "Nya användningar",
+      "view": "Perspektiv"
+    },
+    "skillNote": {
+      "sort": "hur snabbt du släpper en regel som har slutat fungera",
+      "switch": "hur smidigt du hoppar mellan två uppgifter",
+      "habit": "om en vana döljer en ny lösning",
+      "reuse": "att se föremål utöver deras vanliga funktion",
+      "view": "att se en scen från en annan plats"
+    },
+    "revSort": "Regeln ändrades {n} gånger utan förvarning.",
+    "revHabit": "De första fyra kunde lösas med vikter enbart på den högra vågskålen. De sista fyra kunde inte det: de behövde även vikter bredvid lådan.",
+    "backAria": "Tillbaka till testerna",
+    "navLabel": "Tester",
+    "backTests": "Tillbaka till testerna"
+  },
+  "reuse": [
+    {
+      "id": "nail",
+      "q": "Häng upp tavlan. Det finns ingen hammare.",
+      "items": [
+        "shoe",
+        "pillow",
+        "sponge",
+        "paper"
+      ],
+      "ok": "shoe",
+      "okT": "En skos hårda klack fungerar som hammare.",
+      "no": {
+        "pillow": "För mjukt för att slå i en spik.",
+        "sponge": "Den studsar bara.",
+        "paper": "Papper kan inte trycka in en spik."
+      }
+    },
+    {
+      "id": "candle",
+      "q": "Fäst ljuset på väggen så att vaxet inte droppar på golvet.",
+      "items": [
+        "tacks",
+        "band",
+        "glass",
+        "string"
+      ],
+      "ok": "tacks",
+      "okT": "Töm lådan, fäst den på väggen med ett häftstift och använd den som en liten hylla. Detta är Dunckers berömda ljusproblem från 1945.",
+      "no": {
+        "band": "Ett gummiband håller inte ljuset upprätt.",
+        "glass": "Ett glas går inte att fästa på väggen.",
+        "string": "Ett hängande ljus välter och droppar."
+      }
+    },
+    {
+      "id": "phone",
+      "q": "Du behöver mobilen stående upprätt för ett videosamtal.",
+      "items": [
+        "sock",
+        "egg",
+        "glass",
+        "soap"
+      ],
+      "ok": "glass",
+      "okT": "Luta mobilen i ett tomt glas så står den i perfekt vinkel.",
+      "no": {
+        "sock": "För sladdrigt för att hålla upp mobilen.",
+        "egg": "Den rullar iväg.",
+        "soap": "För halt och för lågt."
+      }
+    },
+    {
+      "id": "keys",
+      "q": "Dina nycklar föll under soffan, långt utom räckhåll.",
+      "items": [
+        "hanger",
+        "spoon",
+        "cushion",
+        "tape"
+      ],
+      "ok": "hanger",
+      "okT": "Räta ut en galge av tråd och kroka upp nycklarna.",
+      "no": {
+        "spoon": "För kort för att nå fram.",
+        "cushion": "Den kommer inte in under soffan.",
+        "tape": "Enbart tejp når inte så långt."
+      }
+    }
+  ],
+  "types": [
+    [
+      "Den stadige bevararen",
+      "Jag litar på det som fungerar",
+      "Du håller dig till en metod när den väl fungerar, och du utför den pålitligt. Baksidan: när reglerna ändras i smyg kan du fortsätta använda de gamla ett tag innan du märker det."
+    ],
+    [
+      "Den försiktige anpassaren",
+      "Jag ändrar när jag är säker",
+      "Du byter visserligen kurs, men du vill ha bevis först. Du hoppar sällan för tidigt, och ibland byter du lite sent."
+    ],
+    [
+      "Den snabbe bytaren",
+      "Jag anpassar mig snabbt",
+      "Du märker när något slutar fungera och hittar snabbt en ny väg. Att växla mellan uppgifter kostar dig lite."
+    ],
+    [
+      "Formskiftaren",
+      "Jag bygger om i farten",
+      "Du släpper gamla regler nästan ögonblickligen, hoppar mellan uppgifter med lätthet och ser nya användningsområden och nya perspektiv. Ditt sinne kör sällan fast."
+    ]
+  ],
+  "tips": {
+    "sort": "När något slutar fungera två gånger i rad, stanna och fråga dig: tänk om regeln har ändrats?",
+    "switch": "Öva korta växlingar: alternera mellan två enkla uppgifter i 2 minuter, till exempel att namnge färger och räkna föremål.",
+    "habit": "Innan du använder din vanliga metod, lägg 10 sekunder på att leta efter en kortare.",
+    "reuse": "En gång om dagen: välj ett föremål och nämn tre användningar som inte är dess jobb.",
+    "view": "Vid en oenighet: beskriv situationen högt från den andres plats innan du svarar."
+  }
+}

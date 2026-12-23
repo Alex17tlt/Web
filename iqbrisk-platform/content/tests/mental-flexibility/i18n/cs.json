@@ -1,0 +1,327 @@
+{
+  "minutes": "11",
+  "balance": [
+    [
+      4,
+      [
+        1,
+        3
+      ]
+    ],
+    [
+      10,
+      [
+        1,
+        3,
+        9
+      ]
+    ],
+    [
+      13,
+      [
+        1,
+        3,
+        9
+      ]
+    ],
+    [
+      12,
+      [
+        3,
+        9,
+        27
+      ]
+    ],
+    [
+      5,
+      [
+        1,
+        3,
+        9
+      ]
+    ],
+    [
+      7,
+      [
+        1,
+        3,
+        9
+      ]
+    ],
+    [
+      20,
+      [
+        1,
+        3,
+        9,
+        27
+      ]
+    ],
+    [
+      16,
+      [
+        1,
+        3,
+        9,
+        27
+      ]
+    ]
+  ],
+  "viewRounds": [
+    [
+      "N",
+      "left"
+    ],
+    [
+      "E",
+      "right"
+    ],
+    [
+      "W",
+      "left"
+    ],
+    [
+      "N",
+      "far"
+    ]
+  ],
+  "ui": {
+    "tag": "Mentální flexibilita · 11 minut",
+    "title": "Jak <em>flexibilní</em> je tvá mysl?",
+    "desc": "Třiď karty, když se pravidla mění bez varování, přepínej mezi dvěma úkoly, vyrovnej váhu, najdi nové využití pro běžné věci a podívej se na stůl očima někoho jiného.",
+    "parts": "částí",
+    "minutes": "minut",
+    "typesN": "dovedností",
+    "start": "Spustit test",
+    "go": "Start",
+    "partOf": "Část {n} z {t}",
+    "next": "Další",
+    "done": "Hotovo",
+    "rules": [
+      "Některé úkoly skrývají pravidlo, které musíš objevit sám.",
+      "Pracuj rychle, ale pečlivě: záleží na rychlosti i chybách.",
+      "Dva úkoly jsou na čas. Když aplikaci opustíš, všechno se pozastaví.",
+      "Nejsou potřeba žádné speciální znalosti."
+    ],
+    "disclaimer": "Vychází z klasických výzkumných úloh: Wisconsin Card Sorting Test (Grant a Berg, 1948), přepínání úloh (Rogers a Monsell, 1995), Einstellung efekt (Luchins, 1942), funkční fixace (Duncker, 1945) a zaujímání perspektivy. Jde o sebehodnocení, nikoli o klinický ani standardizovaný test.",
+    "sec": {
+      "sort": {
+        "name": "Tajné pravidlo",
+        "title": "Třiď karty",
+        "instr": "Každou kartu polož pod jednu ze čtyř karet nahoře. Existuje pravidlo, ale nikdo ti neřekne, jaké je. Uslyšíš jen „správně“ nebo „špatně“. A pravidlo se může změnit."
+      },
+      "switch": {
+        "name": "Dvě pravidla",
+        "title": "Přepínej za letu",
+        "instr": "Číslo se objeví v barevném rámečku. Barva ti říká, na kterou otázku máš odpovědět. Odpovídej co nejrychleji a nejpřesněji."
+      },
+      "habit": {
+        "name": "Váha",
+        "title": "Vyrovnej váhu",
+        "instr": "Osm hlavolamů. Polož mosazná závaží na misky tak, aby obě strany vážily přesně stejně. Přetáhni závaží na misku, nebo klepni na závaží a pak na misku."
+      },
+      "reuse": {
+        "name": "Nové využití",
+        "title": "Vyřeš to s tím, co máš po ruce.",
+        "instr": "Čtyři běžné problémy a žádné vhodné nástroje. Přetáhni předmět, který problém vyřeší, na obrázek, nebo klepni na předmět."
+      },
+      "view": {
+        "name": "Očima druhého",
+        "title": "Podívej se na to očima druhého",
+        "instr": "U stolu někdo sedí. Najdi předmět tak, jak ho vidí. Stůl můžeš otočit přetažením."
+      }
+    },
+    "sortQ": "Kam patří tahle karta?",
+    "sortH": "Klepnutím vyber jednu ze čtyř karet nahoře, nebo na ni přetáhni kartu.",
+    "right": "Správně",
+    "wrong": "Špatně",
+    "cardsLeft": "Zbývá {n} karet",
+    "swQ": "Odpověz na otázku pro barvu rámečku",
+    "swPar": "Sudé nebo liché?",
+    "swMag": "Méně nebo více než 5?",
+    "swOdd": "Liché",
+    "swEven": "Sudé",
+    "swLess": "Méně",
+    "swMore": "Více",
+    "swPractice": "Cvičení",
+    "swGo": "Teď naostro: {n} čísel",
+    "swReady": "Připraven",
+    "swSlow": "Příliš pomalu",
+    "swKeys": "Na klávesnici můžeš použít ← a →.",
+    "kg": "kg",
+    "blQ": "Vyrovnej váhu",
+    "blQn": "Vyrovnej váhu: {n} z {t}",
+    "blH": "Přetáhni závaží na misky. Klepnutím na závaží v misce ho sundáš.",
+    "blH2": "Tip: můžeš také klepnout na závaží a pak na misku.",
+    "blPick": "Teď klepni na levou nebo pravou misku.",
+    "blMoves": "Tahy: {n}",
+    "blObj": "{n} kg",
+    "blOk": "Vyváženo!",
+    "blGive": "Přeskočit",
+    "blTray": "Sundat z váhy",
+    "blLeft": "Levá miska",
+    "blRight": "Pravá miska",
+    "ruQ": "Který předmět to vyřeší?",
+    "ruH": "Přetáhni předmět na obrázek, nebo na něj klepni.",
+    "ruTry": "Zkus jiný předmět.",
+    "vwQ": {
+      "left": "Klepi na předmět vlevo od {n}",
+      "right": "Klepi na předmět vpravo od {n}",
+      "far": "Klepi na předmět nejdále od {n}"
+    },
+    "vwH": "Přetáhni stůl, aby se otočil, pokud ti to pomůže.",
+    "vwYou": "Ty",
+    "vwRight": "Správně!",
+    "vwWrong": "To není ono. Tohle je {o}.",
+    "names": [
+      "Maya",
+      "Leo",
+      "Priya",
+      "Tom"
+    ],
+    "namesL": [
+      "Maya",
+      "Leo",
+      "Priya",
+      "Tom"
+    ],
+    "objs": {
+      "cup": "hrnek",
+      "book": "kniha",
+      "apple": "jablko",
+      "lamp": "lampa"
+    },
+    "yourType": "Tvůj typ flexibility",
+    "idxK": "Index flexibility",
+    "skillsH": "Tvých pět dovedností",
+    "metricsH": "Tvoje čísla",
+    "mSwitch": "Cena jednoho přepnutí",
+    "mPers": "Chyby ze starého pravidla",
+    "mNotice": "Karet k rozpoznání nového pravidla",
+    "mCats": "Objevená pravidla",
+    "ms": "ms",
+    "tipH": "Tvůj další krok",
+    "growT": "Tvoje nejslabší dovednost je {s}.",
+    "again": "Zkusit test znovu",
+    "q1": "“",
+    "q2": "”",
+    "skillNames": {
+      "sort": "Přepínání pravidel",
+      "switch": "Přepínání úkolů",
+      "habit": "Překonávání návyků",
+      "reuse": "Nová užití",
+      "view": "Pohled"
+    },
+    "skillNote": {
+      "sort": "jak rychle opustíš pravidlo, které přestalo fungovat",
+      "switch": "jak plynule přeskakuješ mezi dvěma úkoly",
+      "habit": "zda ti zvyk skrývá nové řešení",
+      "reuse": "vidět věci i mimo jejich obvyklou roli",
+      "view": "vidět scénu z jiného místa"
+    },
+    "revSort": "Pravidlo se změnilo {n}krát bez varování.",
+    "revHabit": "První čtyři úlohy šlo vyřešit závažími jen na pravé misce. Poslední čtyři ne: potřebovaly závaží i vedle krabice.",
+    "backAria": "Zpět na testy",
+    "navLabel": "Testy",
+    "backTests": "Zpět na testy"
+  },
+  "reuse": [
+    {
+      "id": "nail",
+      "q": "Zavěs obraz. Kladivo tu není.",
+      "items": [
+        "shoe",
+        "pillow",
+        "sponge",
+        "paper"
+      ],
+      "ok": "shoe",
+      "okT": "Tvrdý podpatek boty poslouží jako kladivo.",
+      "no": {
+        "pillow": "Příliš měkké na zatloukání hřebíku.",
+        "sponge": "Prostě se to odrazí.",
+        "paper": "Papír hřebík nezatlouká."
+      }
+    },
+    {
+      "id": "candle",
+      "q": "Připevni svíčku na zeď tak, aby vosk nekapal na podlahu.",
+      "items": [
+        "tacks",
+        "band",
+        "glass",
+        "string"
+      ],
+      "ok": "tacks",
+      "okT": "Vyprázdni krabici, připichni ji na zeď připínáčkem a použij ji jako malou poličku. Tohle je slavný Dunckerův problém se svíčkou z roku 1945.",
+      "no": {
+        "band": "Gumička neudrží svíčku vzpřímeně.",
+        "glass": "Sklenici na zeď nepřipevníš.",
+        "string": "Zavěšená svíčka se nakloní a kapá."
+      }
+    },
+    {
+      "id": "phone",
+      "q": "Pro videohovor potřebuješ mít telefon postavený vzpřímeně.",
+      "items": [
+        "sock",
+        "egg",
+        "glass",
+        "soap"
+      ],
+      "ok": "glass",
+      "okT": "Opři telefon uvnitř prázdné sklenice a bude stát v dokonalém úhlu.",
+      "no": {
+        "sock": "Příliš měkké na to, aby podrželo telefon.",
+        "egg": "Prostě se to odvalí.",
+        "soap": "Příliš kluzké a příliš nízké."
+      }
+    },
+    {
+      "id": "keys",
+      "q": "Klíče ti spadly pod gauč, daleko mimo dosah.",
+      "items": [
+        "hanger",
+        "spoon",
+        "cushion",
+        "tape"
+      ],
+      "ok": "hanger",
+      "okT": "Narovnej drátěné ramínko a háčkem vytáhni klíče.",
+      "no": {
+        "spoon": "Příliš krátké, nedosáhneš.",
+        "cushion": "Pod gauč se to nevejde.",
+        "tape": "Samotná páska tak daleko nedosáhne."
+      }
+    }
+  ],
+  "types": [
+    [
+      "Stálý strážce",
+      "Věřím tomu, co funguje",
+      "Jakmile něco funguje, držíš se toho a děláš to spolehlivě. Druhá strana mince: když se pravidla potichu změní, můžeš chvíli používat ta stará, než si toho všimneš."
+    ],
+    [
+      "Opatrný přizpůsobovatel",
+      "Změním, jakmile budu mít jistotu",
+      "Kurz skutečně měníš, ale nejdřív chceš důkazy. Málokdy skočíš příliš brzy a občas přepneš trochu pozdě."
+    ],
+    [
+      "Rychlý přepínač",
+      "Rychle se přizpůsobím",
+      "Všimneš si, když něco přestane fungovat, a rychle najdeš novou cestu. Přepínání mezi úkoly tě nestojí téměř nic."
+    ],
+    [
+      "Mistr proměn",
+      "Přestavuji za chodu",
+      "Stará pravidla opouštíš téměř okamžitě, snadno přeskakuješ mezi úkoly a vidíš nová využití i nové pohledy. Tvá mysl se zasekává jen zřídka."
+    ]
+  ],
+  "tips": {
+    "sort": "Když něco dvakrát za sebou přestane fungovat, zastav se a zeptej se: co kdyby se pravidlo změnilo?",
+    "switch": "Procvičujte krátké přepínání: střídejte dva jednoduché úkoly po dobu 2 minut, například pojmenovávání barev a počítání předmětů.",
+    "habit": "Než použijete svou obvyklou metodu, věnujte 10 sekund hledání kratšího řešení.",
+    "reuse": "Jednou denně vyberte předmět a pojmenujte tři způsoby použití, které nejsou jeho účelem.",
+    "view": "Při neshodě popište nahlas situaci z pohledu druhé osoby, než odpovíte."
+  }
+}

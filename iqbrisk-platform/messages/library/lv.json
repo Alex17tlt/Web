@@ -204,6 +204,10 @@
     "negotiationStyle": {
       "name": "Sarunu stila tests",
       "description": "Kaulējies par velosipēdu, sadali bonusu, dali biroju ar citu komandu, atbildi uz saspringtām vēstulēm un uzstādi prioritātes."
+    },
+    "mentalFlexibility": {
+      "name": "Garīgās elastības tests",
+      "description": "Kārto kartītes, kad noteikumi mainās bez brīdinājuma, pārslēdzies starp diviem uzdevumiem, līdzsvaro svarus, atrodi ikdienas lietām jaunus lietojumus un paskaties uz tabulu cita acīm."
     }
   },
   "legal": {
@@ -429,7 +433,7 @@
       },
       "tests_all": {
         "name": "Testu kolekcionārs",
-        "description": "Izmēģini visus 14 testus."
+        "description": "Izmēģini visus 15 testus."
       },
       "day_triple": {
         "name": "Trīskārša spēle",

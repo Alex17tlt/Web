@@ -204,6 +204,10 @@
     "negotiationStyle": {
       "name": "Läbirääkimisstiili test",
       "description": "Kauple jalgratta hinna üle, jaga boonust, jaga kontorit teise meeskonnaga, vasta pingelistele sõnumitele ja sea paika oma prioriteedid."
+    },
+    "mentalFlexibility": {
+      "name": "Vaimse paindlikkuse test",
+      "description": "Sordi kaarte, kui reeglid muutuvad ilma hoiatuseta, lülitu kahe ülesande vahel, tasakaalusta kaal, lei igapäevaste asjade jaoks uusi kasutusviise ja vaata tabelit kellegi teise silmade läbi."
     }
   },
   "legal": {
@@ -429,7 +433,7 @@
       },
       "tests_all": {
         "name": "Testide kollektsionäär",
-        "description": "Proovi läbi kõik 14 testi."
+        "description": "Proovi läbi kõik 15 testi."
       },
       "day_triple": {
         "name": "Kolmikmäng",
