@@ -1,0 +1,1502 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Когорты (таблица) — Макет</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+<style>
+/* Layout: Full-width analytics table workspace (max 1400px) matching /funnel — compact header & filters, slim 5-stat totals ribbon, single unified sortable cohort table with grouped super-headers, sticky left column, row detail drawer, and CSV export. */
+:root {
+  color-scheme: light;
+  --bg: #f7f9fd;
+  --surface: #ffffff;
+  --surface-2: #eef3fb;
+  --surface-3: #e6edf8;
+  --ink: #101827;
+  --muted: #5e6b7d;
+  --muted-2: #7a8797;
+  --line: rgba(20, 30, 48, 0.11);
+  --line-strong: rgba(20, 30, 48, 0.22);
+  --brand: #315cff;
+  --brand-2: #7c3dff;
+  --brand-soft: rgba(49, 92, 255, 0.11);
+  --accent: #13b8a6;
+  --purple: #7c3dff;
+  --purple-soft: rgba(124, 61, 255, 0.11);
+  --good-text: #047857;
+  --good-bg: rgba(16, 185, 129, 0.12);
+  --warn-text: #92400e;
+  --warn-bg: rgba(245, 158, 11, 0.15);
+  --bad-text: #be123c;
+  --bad-bg: rgba(244, 63, 94, 0.11);
+  /* Subtle group header tints */
+  --grp-cohort: #eef3fb;
+  --grp-trial: #edf4ff;
+  --grp-upsell: #fff4ed;
+  --grp-ren: #ecfaf6;
+  --grp-total: #f0edff;
+  --row-hover: #f2f6fd;
+  --row-sel: #ebf0ff;
+  --shadow-soft: 0 12px 34px rgba(16, 24, 39, 0.07);
+  --bg-glow-1: rgba(49, 92, 255, 0.08);
+  --bg-glow-2: rgba(124, 61, 255, 0.07);
+  --tooltip-bg: #101827;
+  --tooltip-fg: #f8fafc;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #090e1a;
+    --surface: #10172a;
+    --surface-2: #18233c;
+    --surface-3: #223254;
+    --ink: #f1f5f9;
+    --muted: #94a3b8;
+    --muted-2: #64748b;
+    --line: rgba(255, 255, 255, 0.09);
+    --line-strong: rgba(255, 255, 255, 0.2);
+    --brand: #4f79ff;
+    --brand-2: #8b5cf6;
+    --brand-soft: rgba(79, 121, 255, 0.18);
+    --accent: #2dd4bf;
+    --purple: #a78bfa;
+    --purple-soft: rgba(139, 92, 246, 0.2);
+    --good-text: #34d399;
+    --good-bg: rgba(52, 211, 153, 0.14);
+    --warn-text: #fbbf24;
+    --warn-bg: rgba(251, 191, 36, 0.14);
+    --bad-text: #fb7185;
+    --bad-bg: rgba(251, 113, 133, 0.14);
+    --grp-cohort: #162038;
+    --grp-trial: #142240;
+    --grp-upsell: #2a1d19;
+    --grp-ren: #102825;
+    --grp-total: #1f1b3b;
+    --row-hover: #16213a;
+    --row-sel: #1a2a4d;
+    --shadow-soft: 0 14px 40px rgba(0, 0, 0, 0.42);
+    --bg-glow-1: rgba(79, 121, 255, 0.13);
+    --bg-glow-2: rgba(139, 92, 246, 0.11);
+    --tooltip-bg: #f1f5f9;
+    --tooltip-fg: #0f172a;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #090e1a;
+  --surface: #10172a;
+  --surface-2: #18233c;
+  --surface-3: #223254;
+  --ink: #f1f5f9;
+  --muted: #94a3b8;
+  --muted-2: #64748b;
+  --line: rgba(255, 255, 255, 0.09);
+  --line-strong: rgba(255, 255, 255, 0.2);
+  --brand: #4f79ff;
+  --brand-2: #8b5cf6;
+  --brand-soft: rgba(79, 121, 255, 0.18);
+  --accent: #2dd4bf;
+  --purple: #a78bfa;
+  --purple-soft: rgba(139, 92, 246, 0.2);
+  --good-text: #34d399;
+  --good-bg: rgba(52, 211, 153, 0.14);
+  --warn-text: #fbbf24;
+  --warn-bg: rgba(251, 191, 36, 0.14);
+  --bad-text: #fb7185;
+  --bad-bg: rgba(251, 113, 133, 0.14);
+  --grp-cohort: #162038;
+  --grp-trial: #142240;
+  --grp-upsell: #2a1d19;
+  --grp-ren: #102825;
+  --grp-total: #1f1b3b;
+  --row-hover: #16213a;
+  --row-sel: #1a2a4d;
+  --shadow-soft: 0 14px 40px rgba(0, 0, 0, 0.42);
+  --bg-glow-1: rgba(79, 121, 255, 0.13);
+  --bg-glow-2: rgba(139, 92, 246, 0.11);
+  --tooltip-bg: #f1f5f9;
+  --tooltip-fg: #0f172a;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 10% 0%, var(--bg-glow-1), transparent 28rem),
+    radial-gradient(circle at 90% 10%, var(--bg-glow-2), transparent 32rem),
+    var(--bg);
+  background-attachment: fixed;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+  max-width: 1420px;
+  margin: 0 auto;
+  padding-block: 18px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+button, input, select { font-family: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+/* Banner */
+.proto-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  padding: 9px 14px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  border: 1px dashed var(--line-strong);
+  font-size: 12px;
+  color: var(--muted);
+}
+.proto-note strong { color: var(--ink); }
+.proto-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--warn-bg);
+  color: var(--warn-text);
+  font-weight: 700;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+/* Card */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: var(--shadow-soft);
+  min-width: 0;
+}
+.header-card {
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.header-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.chips-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 10px; border-radius: 999px;
+  background: var(--brand-soft); color: var(--brand);
+  font-size: 11px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase;
+}
+.eyebrow::before { content: ""; width: 6px; height: 6px; border-radius: 999px; background: var(--accent); }
+.tz-chip {
+  padding: 3px 8px; border-radius: 999px; background: var(--surface-3);
+  color: var(--muted); font-size: 10px; font-weight: 700;
+}
+.tab-bar {
+  display: inline-flex; flex-wrap: wrap; gap: 3px; padding: 3px;
+  border-radius: 11px; background: var(--surface-2);
+}
+.tab-btn {
+  border: 0; background: transparent; padding: 5px 11px; border-radius: 8px;
+  font-size: 12px; font-weight: 700; color: var(--muted); cursor: pointer; white-space: nowrap;
+}
+.tab-btn:hover { color: var(--ink); }
+.tab-btn[aria-pressed="true"] {
+  background: var(--brand); color: #fff; font-weight: 800;
+  box-shadow: 0 2px 8px rgba(49, 92, 255, 0.28);
+}
+
+h1 {
+  margin: 8px 0 0;
+  font-size: clamp(22px, 2.5vw, 27px);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+.header-sub {
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.icon-btn {
+  width: 36px; height: 36px; border-radius: 11px;
+  border: 1px solid var(--line); background: var(--surface-2); color: var(--ink);
+  display: inline-grid; place-items: center; cursor: pointer;
+}
+.icon-btn:hover { background: var(--surface-3); }
+
+/* Filters row */
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.filter-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.filter-label {
+  font-size: 11px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--muted); margin-right: 2px;
+}
+.flow-pill {
+  border: 0; padding: 6px 11px; border-radius: 9px; font-size: 12px; font-weight: 700;
+  cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+  background: var(--surface-2); color: var(--muted);
+}
+.flow-pill:hover { background: var(--surface-3); color: var(--ink); }
+.flow-pill.all[aria-pressed="true"] { background: var(--ink); color: var(--surface); }
+.flow-pill.test { background: var(--purple-soft); color: var(--purple); }
+.flow-pill.test[aria-pressed="true"] { background: var(--purple); color: #fff; }
+.flow-pill.quiz { background: var(--brand-soft); color: var(--brand); }
+.flow-pill.quiz[aria-pressed="true"] { background: var(--brand); color: #fff; }
+.dot { width: 6px; height: 6px; border-radius: 999px; background: currentColor; }
+
+.range-bar {
+  display: inline-flex; flex-wrap: wrap; gap: 3px; padding: 3px;
+  border-radius: 12px; background: var(--surface-2); border: 1px solid var(--line);
+}
+.range-btn {
+  border: 0; background: transparent; padding: 5px 10px; border-radius: 9px;
+  font-size: 12px; font-weight: 700; color: var(--muted); cursor: pointer; white-space: nowrap;
+}
+.range-btn:hover { color: var(--ink); background: var(--surface-3); }
+.range-btn[aria-pressed="true"] {
+  background: var(--surface); color: var(--ink);
+  box-shadow: 0 1px 3px rgba(16, 24, 39, 0.12);
+}
+
+.date-inputs {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12px; color: var(--muted);
+}
+.date-input {
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--ink);
+  border-radius: 9px;
+  padding: 5px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.period-chip {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 5px 11px; border-radius: 10px;
+  background: var(--brand-soft); color: var(--ink);
+  font-size: 12px; font-weight: 600;
+}
+.period-chip .p-dot { width: 7px; height: 7px; border-radius: 999px; background: var(--brand); flex: none; }
+
+/* Slim totals ribbon (sits cleanly above the single table) */
+.ribbon {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+}
+@media (max-width: 900px) { .ribbon { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .ribbon { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.rib-cell {
+  padding: 13px 16px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  min-width: 0;
+}
+.rib-cell:last-child { border-right: 0; }
+.rib-lbl {
+  font-size: 10.5px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.rib-val {
+  margin-top: 3px;
+  font-size: 22px; font-weight: 900; letter-spacing: -0.025em;
+  color: var(--ink); line-height: 1.15;
+}
+.rib-val.accent { color: var(--brand); }
+.rib-val.bad { color: var(--bad-text); }
+.rib-sub {
+  margin-top: 2px; font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums;
+}
+
+/* Table card & toolbar */
+.table-card { overflow: hidden; }
+.table-toolbar {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+}
+.tb-left, .tb-right {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+}
+.seg-toggle {
+  display: inline-flex; gap: 2px; padding: 3px;
+  border-radius: 10px; background: var(--surface-2); border: 1px solid var(--line);
+}
+.seg-btn {
+  border: 0; background: transparent; padding: 5px 10px; border-radius: 7px;
+  font-size: 12px; font-weight: 700; color: var(--muted); cursor: pointer; white-space: nowrap;
+}
+.seg-btn[aria-pressed="true"] {
+  background: var(--surface); color: var(--ink);
+  box-shadow: 0 1px 3px rgba(16, 24, 39, 0.1);
+}
+.search-input {
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  border-radius: 10px;
+  padding: 6px 11px;
+  font-size: 12px;
+  width: 170px;
+  max-width: 100%;
+}
+.search-input::placeholder { color: var(--muted-2); }
+
+.export-btn {
+  border: 0;
+  padding: 7px 14px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--brand), var(--brand-2));
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(49, 92, 255, 0.24);
+  transition: transform 140ms ease, box-shadow 140ms ease;
+}
+.export-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(49, 92, 255, 0.34); }
+.export-btn:active { transform: translateY(0); }
+
+.ghost-btn {
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--ink);
+  padding: 6px 11px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ghost-btn:hover { background: var(--surface-3); }
+
+/* Single unified table */
+.table-scroll {
+  overflow-x: auto;
+  position: relative;
+  -webkit-overflow-scrolling: touch;
+}
+table.cohort-tbl {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+table.cohort-tbl thead tr.grp-row th {
+  padding: 7px 10px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+}
+table.cohort-tbl thead tr.grp-row th:last-child { border-right: 0; }
+th.g-cohort { background: var(--grp-cohort); text-align: left !important; }
+th.g-trial { background: var(--grp-trial); }
+th.g-upsell { background: var(--grp-upsell); }
+th.g-ren { background: var(--grp-ren); }
+th.g-total { background: var(--grp-total); }
+
+table.cohort-tbl thead tr.col-row th {
+  padding: 9px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  background: var(--surface);
+  border-bottom: 2px solid var(--line-strong);
+  border-right: 1px solid var(--line);
+  text-align: right;
+  cursor: pointer;
+  user-select: none;
+  position: relative;
+}
+table.cohort-tbl thead tr.col-row th:hover { color: var(--ink); background: var(--surface-2); }
+table.cohort-tbl thead tr.col-row th.left { text-align: left; }
+table.cohort-tbl thead tr.col-row th.grp-end { border-right: 1px solid var(--line-strong); }
+table.cohort-tbl thead tr.col-row th:last-child { border-right: 0; }
+table.cohort-tbl thead tr.col-row th .sort-ind {
+  display: inline-block; margin-left: 3px; font-size: 9px; opacity: 0.35;
+}
+table.cohort-tbl thead tr.col-row th[aria-sort="ascending"] .sort-ind,
+table.cohort-tbl thead tr.col-row th[aria-sort="descending"] .sort-ind {
+  opacity: 1; color: var(--brand);
+}
+
+/* Sticky first column */
+.sticky-col {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background: var(--surface);
+  border-right: 1px solid var(--line-strong) !important;
+}
+thead tr.grp-row th.sticky-col { z-index: 4; background: var(--grp-cohort); }
+thead tr.col-row th.sticky-col { z-index: 4; background: var(--surface); }
+tfoot td.sticky-col { z-index: 3; background: var(--surface-2); }
+
+table.cohort-tbl tbody tr.data-row td {
+  padding: 10px 10px;
+  border-bottom: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  text-align: right;
+  vertical-align: middle;
+}
+table.cohort-tbl tbody tr.data-row td.left { text-align: left; }
+table.cohort-tbl tbody tr.data-row td.grp-end { border-right: 1px solid var(--line-strong); }
+table.cohort-tbl tbody tr.data-row td:last-child { border-right: 0; }
+table.cohort-tbl tbody tr.data-row { cursor: pointer; }
+table.cohort-tbl tbody tr.data-row:hover td { background: var(--row-hover); }
+table.cohort-tbl tbody tr.data-row.selected td { background: var(--row-sel); }
+
+/* Entity cell */
+.entity-cell {
+  display: flex; align-items: center; gap: 8px; min-width: 148px;
+}
+.code-badge {
+  display: inline-grid; place-items: center;
+  min-width: 30px; padding: 2px 5px; border-radius: 6px;
+  background: var(--surface-3); color: var(--ink);
+  font-family: var(--font-mono); font-size: 10.5px; font-weight: 700;
+}
+.entity-name { font-weight: 700; color: var(--ink); }
+.entity-chev { color: var(--muted-2); font-size: 10px; margin-left: auto; transition: transform 140ms ease; }
+tr.selected .entity-chev { transform: rotate(90deg); color: var(--brand); }
+
+.mat-pill {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 2px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 700;
+}
+.mat-good { background: var(--good-bg); color: var(--good-text); }
+.mat-warn { background: var(--warn-bg); color: var(--warn-text); }
+.mat-bad { background: var(--bad-bg); color: var(--bad-text); }
+
+.dec-num { color: var(--bad-text); font-weight: 700; }
+.zero-muted { color: var(--muted-2); }
+.money-strong { font-weight: 800; color: var(--ink); }
+.ltv-cell {
+  display: inline-flex; align-items: center; justify-content: flex-end; gap: 7px;
+}
+.ltv-bar { width: 38px; height: 5px; border-radius: 999px; background: var(--surface-3); overflow: hidden; flex: none; }
+.ltv-bar > i { display: block; height: 100%; background: var(--brand); border-radius: 999px; }
+
+/* Expanded row detail */
+tr.detail-row td {
+  padding: 12px 18px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line-strong);
+  white-space: normal;
+  text-align: left !important;
+}
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px 18px;
+  font-size: 12px;
+}
+@media (max-width: 900px) { .detail-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .detail-grid { grid-template-columns: minmax(0, 1fr); } }
+.detail-block h4 {
+  margin: 0 0 5px; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted);
+}
+.detail-block p, .detail-block div { margin: 0; color: var(--ink); line-height: 1.5; }
+.reason-chip {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 2px 7px; border-radius: 6px; margin: 2px 4px 2px 0;
+  background: var(--bad-bg); color: var(--bad-text);
+  font-size: 11px; font-weight: 600; font-family: var(--font-mono);
+}
+
+/* Totals footer */
+table.cohort-tbl tfoot td {
+  padding: 11px 10px;
+  background: var(--surface-2);
+  border-top: 2px solid var(--line-strong);
+  border-right: 1px solid var(--line);
+  font-weight: 800;
+  text-align: right;
+  color: var(--ink);
+}
+table.cohort-tbl tfoot td.left { text-align: left; }
+table.cohort-tbl tfoot td.grp-end { border-right: 1px solid var(--line-strong); }
+table.cohort-tbl tfoot td:last-child { border-right: 0; }
+
+/* Table footer / legend notes */
+.table-foot-notes {
+  padding: 13px 18px;
+  border-top: 1px solid var(--line);
+  background: var(--bg);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 24px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+@media (max-width: 720px) { .table-foot-notes { grid-template-columns: minmax(0, 1fr); } }
+.table-foot-notes code {
+  font-family: var(--font-mono); font-size: 10.5px;
+  background: var(--surface-2); padding: 1px 4px; border-radius: 4px; color: var(--ink);
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right, 0px));
+  bottom: max(16px, env(safe-area-inset-bottom, 0px));
+  z-index: 80;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--tooltip-bg);
+  color: var(--tooltip-fg);
+  font-size: 12.5px;
+  font-weight: 700;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+}
+
+/* Modal preview for CSV */
+.modal-back {
+  position: fixed; inset: 0; z-index: 90;
+  background: rgba(9, 14, 26, 0.55);
+  display: grid; place-items: center;
+  padding: 16px;
+}
+.modal-box {
+  width: min(860px, 100%);
+  max-height: 85vh;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 20px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.modal-head {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.modal-head h3 { margin: 0; font-size: 15px; font-weight: 800; }
+.modal-body { padding: 14px 18px; overflow: auto; }
+.csv-pre {
+  margin: 0;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.5;
+  white-space: pre;
+  overflow-x: auto;
+  color: var(--ink);
+}
+
+/* Other tab placeholder */
+.other-tab-panel { padding: 26px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.other-tab-panel h2 { margin: 0; font-size: 19px; font-weight: 800; }
+.other-tab-panel p { margin: 0; font-size: 13.5px; color: var(--muted); max-width: 64ch; }
+
+/* Tooltip */
+.tooltip {
+  position: fixed; z-index: 70; pointer-events: none;
+  background: var(--tooltip-bg); color: var(--tooltip-fg);
+  padding: 7px 10px; border-radius: 9px; font-size: 11.5px; line-height: 1.4;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24); max-width: 260px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="proto-note">
+    <span><strong>Макет для согласования (Вариант 3 · одна таблица):</strong> вся когортная выручка в одной таблице с группировкой по странам (или дням/неделям), отказами, суммами и экспортом в CSV. Нажмите на любую строку для деталей.</span>
+    <span class="proto-badge">Демо-данные · симуляция</span>
+  </div>
+
+  <!-- Compact Header -->
+  <header class="card header-card">
+    <div class="header-top">
+      <div>
+        <div class="chips-row">
+          <span class="eyebrow">Аналитика</span>
+          <span class="tz-chip" title="Все даты считаются в UTC+3">UTC+3</span>
+          <nav class="tab-bar" aria-label="Разделы аналитики">
+            <button type="button" class="tab-btn" id="tab-funnel" data-tab="funnel" aria-pressed="false">Воронка</button>
+            <button type="button" class="tab-btn" id="tab-revenue" data-tab="revenue" aria-pressed="false">Выручка</button>
+            <button type="button" class="tab-btn" id="tab-cohorts" data-tab="cohorts" aria-pressed="true">Когорты</button>
+            <button type="button" class="tab-btn" id="tab-members" data-tab="members" aria-pressed="false">Юзеры</button>
+          </nav>
+        </div>
+        <h1>Когорты — сводная таблица</h1>
+        <p class="header-sub">Сколько денег, апселов, продлений и отказов принесли пользователи, купившие триал в выбранные даты (включая все будущие платежи по 24 дек).</p>
+      </div>
+
+      <button type="button" class="icon-btn" id="theme-toggle" aria-label="Переключить тему" title="Переключить тему">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+      </button>
+    </div>
+
+    <div class="filter-row">
+      <div class="filter-group">
+        <span class="filter-label">Трафик:</span>
+        <button type="button" class="flow-pill all" id="flow-all" data-flow="all" aria-pressed="true">Весь трафик</button>
+        <button type="button" class="flow-pill test" id="flow-default" data-flow="default" aria-pressed="false"><span class="dot" aria-hidden="true"></span>/test (Женя)</button>
+        <button type="button" class="flow-pill quiz" id="flow-quiz" data-flow="quiz" aria-pressed="false"><span class="dot" aria-hidden="true"></span>/quiz</button>
+      </div>
+
+      <div class="period-chip">
+        <span class="p-dot" aria-hidden="true"></span>
+        <span id="period-label">Когорта триалов: <strong>1–5 дек</strong> → платежи по 24 дек (19–23 дн.)</span>
+      </div>
+    </div>
+
+    <div class="filter-row">
+      <div class="filter-group">
+        <div class="range-bar" role="group" aria-label="Быстрый выбор периода">
+          <button type="button" class="range-btn" id="r-dec15" data-range="dec15" aria-pressed="true">1–5 дек</button>
+          <button type="button" class="range-btn" id="r-nov15" data-range="nov15" aria-pressed="false">1–5 ноя</button>
+          <button type="button" class="range-btn" id="r-last7" data-range="last7" aria-pressed="false">7 дней</button>
+          <button type="button" class="range-btn" id="r-last30" data-range="last30" aria-pressed="false">30 дней</button>
+          <button type="button" class="range-btn" id="r-all" data-range="all" aria-pressed="false">Всё время</button>
+        </div>
+
+        <div class="date-inputs">
+          <label for="date-from">с</label>
+          <input type="date" id="date-from" class="date-input" min="2026-10-20" max="2026-12-24" value="2026-12-01">
+          <label for="date-to">по</label>
+          <input type="date" id="date-to" class="date-input" min="2026-10-20" max="2026-12-24" value="2026-12-05">
+        </div>
+      </div>
+
+      <span style="font-size:11.5px; color:var(--muted);">Атрибуция апселов: по <strong>userId</strong> · 1 триальный чекаут = 1 юзер когорты</span>
+    </div>
+  </header>
+
+  <section class="card other-tab-panel" id="other-tab-view" hidden>
+    <h2 id="other-tab-title">Вкладка</h2>
+    <p id="other-tab-desc"></p>
+    <button type="button" class="export-btn" id="back-to-cohorts">Вернуться во вкладку «Когорты»</button>
+  </section>
+
+  <!-- Main single-table view -->
+  <main id="cohorts-main" style="display:flex; flex-direction:column; gap:16px;">
+    <!-- Ultra-slim Totals Ribbon -->
+    <section class="ribbon" aria-label="Итоги по выбранному периоду">
+      <div class="rib-cell">
+        <div class="rib-lbl">Куплено триалов</div>
+        <div class="rib-val" id="rib-trials">0</div>
+        <div class="rib-sub" id="rib-trials-sub">0 отказов оплаты триала</div>
+      </div>
+      <div class="rib-cell">
+        <div class="rib-lbl">Выручка когорты</div>
+        <div class="rib-val" id="rib-rev">$0</div>
+        <div class="rib-sub" id="rib-rev-sub">без возвратов</div>
+      </div>
+      <div class="rib-cell">
+        <div class="rib-lbl">LTV на триал</div>
+        <div class="rib-val accent" id="rib-ltv">$0.00</div>
+        <div class="rib-sub" id="rib-ltv-sub">зрелость R1: —</div>
+      </div>
+      <div class="rib-cell">
+        <div class="rib-lbl">Конв. в 1-е продл.</div>
+        <div class="rib-val" id="rib-r1">—</div>
+        <div class="rib-sub" id="rib-r1-sub">из созревших триалов</div>
+      </div>
+      <div class="rib-cell">
+        <div class="rib-lbl">Отказы когорты</div>
+        <div class="rib-val bad" id="rib-declines">0</div>
+        <div class="rib-sub" id="rib-declines-sub">апсел + продления</div>
+      </div>
+    </section>
+
+    <!-- The Single Unified Table -->
+    <section class="card table-card" aria-label="Таблица когортной выручки">
+      <div class="table-toolbar">
+        <div class="tb-left">
+          <span class="filter-label">Строки:</span>
+          <div class="seg-toggle" role="group" aria-label="Группировка строк">
+            <button type="button" class="seg-btn" id="grp-country" data-group="country" aria-pressed="true">По странам</button>
+            <button type="button" class="seg-btn" id="grp-day" data-group="day" aria-pressed="false">По дням</button>
+            <button type="button" class="seg-btn" id="grp-week" data-group="week" aria-pressed="false">По неделям</button>
+          </div>
+
+          <span class="filter-label" style="margin-left:6px;">Колонки:</span>
+          <div class="seg-toggle" role="group" aria-label="Детализация колонок">
+            <button type="button" class="seg-btn" id="cols-all" data-cols="all" aria-pressed="true">Все (18)</button>
+            <button type="button" class="seg-btn" id="cols-compact" data-cols="compact" aria-pressed="false">Компактно (11)</button>
+          </div>
+
+          <input type="search" class="search-input" id="search-input" placeholder="Поиск страны (US, DE…)" aria-label="Фильтр строк">
+        </div>
+
+        <div class="tb-right">
+          <button type="button" class="ghost-btn" id="preview-csv-btn">Предпросмотр CSV</button>
+          <button type="button" class="export-btn" id="export-csv-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            Экспорт CSV
+          </button>
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table class="cohort-tbl" id="cohort-table">
+          <thead id="cohort-thead"></thead>
+          <tbody id="cohort-tbody"></tbody>
+          <tfoot id="cohort-tfoot"></tfoot>
+        </table>
+      </div>
+
+      <div class="table-foot-notes">
+        <div>
+          <strong>Как считаются отказы:</strong> «Отказы триал» — события <code>funnel_events.pay_declined</code> за те же даты и страну (анонимные сессии на чекауте). «Отказы апсел» — <code>upsell_declined</code> по <code>sessionId</code> триалов когорты. «Отказы продл.» — строки <code>subscription_renewals</code> со статусом <code>failed</code>.
+        </div>
+        <div>
+          <strong>Валюты и возвраты:</strong> суммы пересчитаны в USD по курсам <code>1.08 USD/EUR</code> и <code>0.0067 USD/JPY</code>. Возвращённые апселы и продления (<code>refunded_at</code>) вычтены из выручки. В схеме <code>checkouts</code> нет даты возврата триалов. Нажмите на заголовок колонки для сортировки или на строку — для кодов отказа и валют.
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- CSV Preview Modal -->
+<div class="modal-back" id="csv-modal" hidden role="dialog" aria-modal="true" aria-labelledby="csv-modal-title">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="csv-modal-title">Предпросмотр CSV (UTF-8 для Excel / Google Sheets)</h3>
+      <div style="display:flex; gap:8px;">
+        <button type="button" class="ghost-btn" id="copy-csv-btn">Копировать</button>
+        <button type="button" class="export-btn" id="download-csv-modal-btn">Скачать .csv</button>
+        <button type="button" class="ghost-btn" id="close-csv-modal">Закрыть</button>
+      </div>
+    </div>
+    <div class="modal-body">
+      <pre class="csv-pre" id="csv-preview-text"></pre>
+    </div>
+  </div>
+</div>
+
+<div class="tooltip" id="tooltip" hidden role="tooltip"></div>
+<div class="toast" id="toast" hidden role="status"></div>
+
+<script>
+(() => {
+  "use strict";
+
+  function mulberry32(seed) {
+    let a = seed >>> 0;
+    return () => {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  const TODAY_STR = "2026-12-24";
+  const TRIAL_DAYS = 3;
+  const R2_DAYS = 33;
+  const DAY_MS = 86400000;
+  const MONTHS_SHORT = ["янв", "фев", "мар", "апр", "мая", "июн", "июл", "авг", "сен", "окт", "ноя", "дек"];
+
+  function parseDay(s) {
+    const [y, m, d] = s.split("-").map(Number);
+    return new Date(Date.UTC(y, m - 1, d));
+  }
+  function fmtKey(dt) {
+    return `${dt.getUTCFullYear()}-${String(dt.getUTCMonth() + 1).padStart(2, "0")}-${String(dt.getUTCDate()).padStart(2, "0")}`;
+  }
+  function addDays(dt, n) { return new Date(dt.getTime() + n * DAY_MS); }
+  function diffDays(a, b) { return Math.round((b.getTime() - a.getTime()) / DAY_MS); }
+  function shortDate(key) {
+    const dt = parseDay(key);
+    return `${dt.getUTCDate()} ${MONTHS_SHORT[dt.getUTCMonth()]}`;
+  }
+  function weekStartKey(key) {
+    const dt = parseDay(key);
+    const dow = (dt.getUTCDay() + 6) % 7;
+    return fmtKey(addDays(dt, -dow));
+  }
+
+  const TODAY = parseDay(TODAY_STR);
+  const START = parseDay("2026-10-20");
+  const FLOWS = ["default", "quiz"];
+  const COUNTRIES = [
+    { code: "US", name: "США", share: 0.29, cur: "USD", trialUsd: 0.99, upsellUsd: 9.99, monthlyUsd: 41.99, upsellRate: 0.35, r1Rate: 0.32, r2Keep: 0.47, trialDecRate: 0.36, upDecRate: 0.11, renDecRate: 0.29, cancelRate: 0.56 },
+    { code: "GB", name: "Великобритания", share: 0.14, cur: "USD", trialUsd: 0.99, upsellUsd: 9.99, monthlyUsd: 41.99, upsellRate: 0.32, r1Rate: 0.30, r2Keep: 0.44, trialDecRate: 0.33, upDecRate: 0.09, renDecRate: 0.26, cancelRate: 0.58 },
+    { code: "DE", name: "Германия", share: 0.13, cur: "EUR", trialUsd: 1.07, upsellUsd: 10.79, monthlyUsd: 43.19, upsellRate: 0.29, r1Rate: 0.28, r2Keep: 0.43, trialDecRate: 0.41, upDecRate: 0.12, renDecRate: 0.31, cancelRate: 0.60 },
+    { code: "CA", name: "Канада", share: 0.09, cur: "USD", trialUsd: 0.99, upsellUsd: 9.99, monthlyUsd: 41.99, upsellRate: 0.33, r1Rate: 0.31, r2Keep: 0.45, trialDecRate: 0.34, upDecRate: 0.09, renDecRate: 0.27, cancelRate: 0.57 },
+    { code: "AU", name: "Австралия", share: 0.08, cur: "USD", trialUsd: 0.99, upsellUsd: 9.99, monthlyUsd: 41.99, upsellRate: 0.30, r1Rate: 0.29, r2Keep: 0.42, trialDecRate: 0.31, upDecRate: 0.08, renDecRate: 0.25, cancelRate: 0.59 },
+    { code: "FR", name: "Франция", share: 0.07, cur: "EUR", trialUsd: 1.07, upsellUsd: 10.79, monthlyUsd: 43.19, upsellRate: 0.26, r1Rate: 0.25, r2Keep: 0.39, trialDecRate: 0.44, upDecRate: 0.13, renDecRate: 0.35, cancelRate: 0.63 },
+    { code: "NL", name: "Нидерланды", share: 0.05, cur: "EUR", trialUsd: 1.07, upsellUsd: 10.79, monthlyUsd: 43.19, upsellRate: 0.28, r1Rate: 0.29, r2Keep: 0.44, trialDecRate: 0.38, upDecRate: 0.10, renDecRate: 0.28, cancelRate: 0.58 },
+    { code: "ES", name: "Испания", share: 0.05, cur: "EUR", trialUsd: 1.07, upsellUsd: 10.79, monthlyUsd: 43.19, upsellRate: 0.21, r1Rate: 0.22, r2Keep: 0.36, trialDecRate: 0.48, upDecRate: 0.15, renDecRate: 0.39, cancelRate: 0.67 },
+    { code: "IT", name: "Италия", share: 0.04, cur: "EUR", trialUsd: 1.07, upsellUsd: 10.79, monthlyUsd: 43.19, upsellRate: 0.20, r1Rate: 0.21, r2Keep: 0.35, trialDecRate: 0.46, upDecRate: 0.14, renDecRate: 0.38, cancelRate: 0.66 },
+    { code: "JP", name: "Япония", share: 0.06, cur: "JPY", trialUsd: 0.66, upsellUsd: 6.69, monthlyUsd: 28.13, upsellRate: 0.23, r1Rate: 0.24, r2Keep: 0.39, trialDecRate: 0.29, upDecRate: 0.07, renDecRate: 0.22, cancelRate: 0.62 },
+  ];
+  const COUNTRY_MAP = Object.fromEntries(COUNTRIES.map((c) => [c.code, c]));
+
+  const rng = mulberry32(20261225);
+  const SLICES = [];
+  const totalDays = diffDays(START, TODAY) + 1;
+
+  for (let i = 0; i < totalDays; i++) {
+    const dt = addDays(START, i);
+    const key = fmtKey(dt);
+    const age = diffDays(dt, TODAY);
+    const dow = dt.getUTCDay();
+    const wknd = (dow === 0 || dow === 6) ? 1.14 : 1.0;
+    const trend = 0.90 + (i / totalDays) * 0.24;
+
+    for (const flow of FLOWS) {
+      const flowBase = flow === "default" ? 56 : 38;
+      const mult = flow === "default" ? 1.05 : 0.93;
+
+      for (const c of COUNTRIES) {
+        const noise = 0.72 + rng() * 0.56;
+        const trials = Math.max(0, Math.round(flowBase * c.share * wknd * trend * noise));
+        if (trials === 0) continue;
+
+        const trialCents = Math.round(trials * c.trialUsd * 100);
+        const trialDeclined = Math.max(0, Math.round(trials * c.trialDecRate * (0.75 + rng() * 0.5)));
+
+        const upsellEff = c.upsellRate * mult * (0.8 + rng() * 0.4);
+        const upsellGross = Math.min(trials, Math.round(trials * upsellEff * (age === 0 ? 0.75 : 1)));
+        const upsellRefunded = upsellGross > 0 && rng() < 0.09 ? 1 : 0;
+        const upsellCount = upsellGross - upsellRefunded;
+        const upsellCents = Math.round(upsellCount * c.upsellUsd * 100);
+        const upsellDeclined = Math.max(0, Math.round(trials * c.upDecRate * (0.65 + rng() * 0.7)));
+
+        let r1Matured = 0, r1Count = 0, r1Cents = 0, r1Refunded = 0, r1Declined = 0;
+        if (age >= TRIAL_DAYS) {
+          r1Matured = trials;
+          const factor = age === 3 ? 0.75 : age === 4 ? 0.89 : age === 5 ? 0.96 : 1.0;
+          const r1Gross = Math.min(trials, Math.round(trials * c.r1Rate * mult * (0.75 + rng() * 0.5) * factor));
+          r1Refunded = r1Gross > 0 && rng() < 0.14 ? 1 : 0;
+          r1Count = r1Gross - r1Refunded;
+          r1Cents = Math.round(r1Count * c.monthlyUsd * 100);
+          r1Declined = Math.round((trials - r1Gross) * c.renDecRate * (0.7 + rng() * 0.6) * factor);
+        }
+
+        let r2Matured = 0, r2Count = 0, r2Cents = 0, r2Declined = 0;
+        if (age >= R2_DAYS) {
+          r2Matured = trials;
+          const factor = age === 33 ? 0.78 : age === 34 ? 0.91 : 1.0;
+          r2Count = Math.min(r1Count, Math.round(r1Count * c.r2Keep * (0.75 + rng() * 0.5) * factor));
+          r2Cents = Math.round(r2Count * c.monthlyUsd * 100);
+          r2Declined = Math.round(Math.max(0, r1Count - r2Count) * 0.34 * (0.7 + rng() * 0.6));
+        }
+
+        const canceled = age >= 1
+          ? Math.min(trials - r1Count, Math.round(trials * c.cancelRate * Math.min(1, age / 7) * (0.85 + rng() * 0.3)))
+          : Math.round(trials * 0.14);
+
+        const activeTrialing = age < TRIAL_DAYS ? Math.max(0, trials - canceled) : 0;
+        const pastDue = Math.min(r1Declined, Math.round(r1Declined * 0.45));
+
+        SLICES.push({
+          key, age, flow, country: c.code, cur: c.cur,
+          trials, trialCents, trialDeclined,
+          upsellCount, upsellCents, upsellDeclined, upsellRefunded,
+          r1Matured, r1Count, r1Cents, r1Refunded, r1Declined,
+          r2Matured, r2Count, r2Cents, r2Declined,
+          canceled, activeTrialing, pastDue,
+        });
+      }
+    }
+  }
+
+  // Column definitions
+  const COLUMNS = [
+    { id: "entity", label: "Страна", group: "cohort", left: true, compact: true, sticky: true },
+    { id: "maturity", label: "Зрелость", group: "cohort", left: true, compact: true, grpEnd: true, tip: "Возраст когорты на 24 дек и готовность 1-го (3+ дн.) / 2-го (33+ дн.) продлений" },
+
+    { id: "trials", label: "Куплено", group: "trial", compact: true },
+    { id: "trialCents", label: "Сумма $", group: "trial", compact: true },
+    { id: "trialDeclined", label: "Отказы*", group: "trial", compact: false, grpEnd: true, tip: "funnel_events.pay_declined на чекауте за те же даты/гео (не привязаны к userId)" },
+
+    { id: "upsellCount", label: "Куплено", group: "upsell", compact: true },
+    { id: "upsellTake", label: "Take %", group: "upsell", compact: false, tip: "Доля триалов, купивших апсел" },
+    { id: "upsellCents", label: "Сумма $", group: "upsell", compact: true },
+    { id: "upsellDeclined", label: "Отказы", group: "upsell", compact: false, tip: "upsell_declined по sessionId триалов когорты" },
+    { id: "refunds", label: "Возвр.", group: "upsell", compact: false, grpEnd: true, tip: "Возвращённые апселы и продления (вычтены из сумм)" },
+
+    { id: "r1Count", label: "1-е", group: "ren", compact: true },
+    { id: "r1Rate", label: "R1 %", group: "ren", compact: true, tip: "Конверсия из созревших триалов (3+ дн.) в 1-е продление" },
+    { id: "r2Count", label: "2-е+", group: "ren", compact: false },
+    { id: "renCents", label: "Сумма $", group: "ren", compact: true, tip: "1-е + 2-е и последующие продления (без возвратов)" },
+    { id: "renDeclined", label: "Отказы", group: "ren", compact: false, tip: "Неуспешные инвойсы продлений (status = failed)" },
+    { id: "cancelRate", label: "Отмены %", group: "ren", compact: false, grpEnd: true, tip: "Доля отменённых подписок среди триалов когорты" },
+
+    { id: "totalCents", label: "Выручка $", group: "total", compact: true },
+    { id: "ltvCents", label: "LTV $", group: "total", compact: true, tip: "Всего выручки ÷ кол-во купленных триалов" },
+  ];
+
+  const GROUP_META = {
+    cohort: { label: "Когорта", cls: "g-cohort" },
+    trial: { label: "Триал ($0.99 / €0.99 / ¥99)", cls: "g-trial" },
+    upsell: { label: "Апсел (отчёты)", cls: "g-upsell" },
+    ren: { label: "Продления (подписка)", cls: "g-ren" },
+    total: { label: "Итого", cls: "g-total" },
+  };
+
+  const RANGES = {
+    dec15: { from: "2026-12-01", to: "2026-12-05", label: "1–5 дек" },
+    nov15: { from: "2026-11-01", to: "2026-11-05", label: "1–5 ноя" },
+    last7: { from: "2026-12-18", to: "2026-12-24", label: "18–24 дек" },
+    last30: { from: "2026-11-25", to: "2026-12-24", label: "25 ноя – 24 дек" },
+    all: { from: "2026-10-20", to: "2026-12-24", label: "20 окт – 24 дек" },
+  };
+
+  const state = {
+    from: "2026-12-01",
+    to: "2026-12-05",
+    rangePreset: "dec15",
+    flow: "all",
+    groupBy: "country",
+    cols: "all",
+    search: "",
+    sortKey: "totalCents",
+    sortDir: "desc",
+    selectedKey: null,
+  };
+
+  function usd(cents, d = 0) {
+    return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", minimumFractionDigits: d, maximumFractionDigits: d }).format(cents / 100);
+  }
+  function usdSmart(cents) { return Math.abs(cents) >= 100000 ? usd(cents, 0) : usd(cents, 2); }
+
+  function aggregate(slices) {
+    const o = {
+      trials: 0, trialCents: 0, trialDeclined: 0,
+      upsellCount: 0, upsellCents: 0, upsellDeclined: 0, upsellRefunded: 0,
+      r1Matured: 0, r1Count: 0, r1Cents: 0, r1Refunded: 0, r1Declined: 0,
+      r2Matured: 0, r2Count: 0, r2Cents: 0, r2Declined: 0,
+      canceled: 0, activeTrialing: 0, pastDue: 0,
+      minAge: Infinity, maxAge: -Infinity,
+      currencies: new Set(),
+    };
+    for (const s of slices) {
+      o.trials += s.trials; o.trialCents += s.trialCents; o.trialDeclined += s.trialDeclined;
+      o.upsellCount += s.upsellCount; o.upsellCents += s.upsellCents; o.upsellDeclined += s.upsellDeclined; o.upsellRefunded += s.upsellRefunded;
+      o.r1Matured += s.r1Matured; o.r1Count += s.r1Count; o.r1Cents += s.r1Cents; o.r1Refunded += s.r1Refunded; o.r1Declined += s.r1Declined;
+      o.r2Matured += s.r2Matured; o.r2Count += s.r2Count; o.r2Cents += s.r2Cents; o.r2Declined += s.r2Declined;
+      o.canceled += s.canceled; o.activeTrialing += s.activeTrialing; o.pastDue += s.pastDue;
+      if (s.age < o.minAge) o.minAge = s.age;
+      if (s.age > o.maxAge) o.maxAge = s.age;
+      o.currencies.add(s.cur);
+    }
+    if (!Number.isFinite(o.minAge)) { o.minAge = 0; o.maxAge = 0; }
+    o.renCents = o.r1Cents + o.r2Cents;
+    o.renDeclined = o.r1Declined + o.r2Declined;
+    o.refunds = o.upsellRefunded + o.r1Refunded;
+    o.totalCents = o.trialCents + o.upsellCents + o.renCents;
+    o.ltvCents = o.trials > 0 ? Math.round(o.totalCents / o.trials) : 0;
+    o.upsellTake = o.trials > 0 ? (o.upsellCount / o.trials) * 100 : null;
+    o.r1Rate = o.r1Matured > 0 ? (o.r1Count / o.r1Matured) * 100 : null;
+    o.r1MatPct = o.trials > 0 ? (o.r1Matured / o.trials) * 100 : 0;
+    o.r2MatPct = o.trials > 0 ? (o.r2Matured / o.trials) * 100 : 0;
+    o.cancelRate = o.trials > 0 ? (o.canceled / o.trials) * 100 : null;
+    o.cohortDeclines = o.upsellDeclined + o.renDeclined;
+    return o;
+  }
+
+  function matInfo(a) {
+    const ageStr = a.minAge === a.maxAge ? `${a.minAge} дн.` : `${a.minAge}–${a.maxAge} дн.`;
+    if (a.r2MatPct >= 99) return { cls: "mat-good", text: `${ageStr} · R1+R2` };
+    if (a.r1MatPct >= 99) return { cls: "mat-good", text: `${ageStr} · R1 ✓` };
+    if (a.r1MatPct > 0) return { cls: "mat-warn", text: `${ageStr} · ${Math.round(a.r1MatPct)}%` };
+    return { cls: "mat-bad", text: `${ageStr} · <3 дн.` };
+  }
+
+  function visibleColumns() {
+    return COLUMNS.filter((c) => state.cols === "all" || c.compact).map((c) => {
+      if (c.id === "entity") {
+        return { ...c, label: state.groupBy === "country" ? "Страна" : state.groupBy === "day" ? "Дата триала" : "Неделя" };
+      }
+      return c;
+    });
+  }
+
+  function getRowsAndTotal() {
+    const from = state.from <= state.to ? state.from : state.to;
+    const to = state.from <= state.to ? state.to : state.from;
+    const filtered = SLICES.filter((s) =>
+      s.key >= from && s.key <= to && (state.flow === "all" || s.flow === state.flow)
+    );
+    const buckets = new Map();
+    for (const s of filtered) {
+      const k = state.groupBy === "country" ? s.country : state.groupBy === "day" ? s.key : weekStartKey(s.key);
+      if (!buckets.has(k)) buckets.set(k, []);
+      buckets.get(k).push(s);
+    }
+
+    let rows = [...buckets.entries()].map(([k, list]) => {
+      const a = aggregate(list);
+      let label = k, code = "";
+      if (state.groupBy === "country") {
+        code = k;
+        label = COUNTRY_MAP[k]?.name ?? k;
+      } else if (state.groupBy === "day") {
+        label = shortDate(k);
+      } else {
+        label = `${shortDate(k)} – ${shortDate(fmtKey(addDays(parseDay(k), 6)))}`;
+      }
+      return { key: k, code, label, a };
+    });
+
+    if (state.search.trim()) {
+      const q = state.search.trim().toLowerCase();
+      rows = rows.filter((r) => `${r.code} ${r.label}`.toLowerCase().includes(q));
+    }
+
+    const dir = state.sortDir === "asc" ? 1 : -1;
+    rows.sort((x, y) => {
+      const k = state.sortKey;
+      if (k === "entity") return x.label.localeCompare(y.label, "ru") * dir;
+      if (k === "maturity") return (x.a.maxAge - y.a.maxAge) * dir;
+      const vx = x.a[k] ?? -Infinity;
+      const vy = y.a[k] ?? -Infinity;
+      return (vx - vy) * dir;
+    });
+
+    const totalSlices = state.search.trim()
+      ? filtered.filter((s) => rows.some((r) => (state.groupBy === "country" ? s.country : state.groupBy === "day" ? s.key : weekStartKey(s.key)) === r.key))
+      : filtered;
+    const total = aggregate(totalSlices);
+    return { rows, total, from, to };
+  }
+
+  function render() {
+    const { rows, total, from, to } = getRowsAndTotal();
+    const cols = visibleColumns();
+    const maxLtv = Math.max(100, ...rows.map((r) => r.a.ltvCents));
+
+    // Period chip
+    const preset = RANGES[state.rangePreset];
+    const pText = preset ? preset.label : `${shortDate(from)} – ${shortDate(to)}`;
+    const ageText = total.minAge === total.maxAge ? `${total.minAge} дн.` : `${total.minAge}–${total.maxAge} дн.`;
+    document.getElementById("period-label").innerHTML =
+      `Когорта триалов: <strong>${pText}</strong> → платежи по 24 дек (${ageText})`;
+
+    // Totals ribbon
+    document.getElementById("rib-trials").textContent = total.trials.toLocaleString("ru");
+    document.getElementById("rib-trials-sub").textContent = `${total.trialDeclined.toLocaleString("ru")} отказов оплаты триала*`;
+    document.getElementById("rib-rev").textContent = usdSmart(total.totalCents);
+    document.getElementById("rib-rev-sub").textContent = `вычтено возвратов: ${total.refunds}`;
+    document.getElementById("rib-ltv").textContent = usd(total.ltvCents, 2);
+    document.getElementById("rib-ltv-sub").textContent = `зрелость R1: ${Math.round(total.r1MatPct)}% · R2: ${Math.round(total.r2MatPct)}%`;
+    document.getElementById("rib-r1").textContent = total.r1Rate !== null ? `${total.r1Rate.toFixed(1)}%` : "—";
+    document.getElementById("rib-r1-sub").textContent = `${total.r1Count.toLocaleString("ru")} из ${total.r1Matured.toLocaleString("ru")} созревших`;
+    document.getElementById("rib-declines").textContent = total.cohortDeclines.toLocaleString("ru");
+    document.getElementById("rib-declines-sub").textContent = `апсел: ${total.upsellDeclined} · продл.: ${total.renDeclined}`;
+
+    // Table header (grouped super-headers + sortable column headers)
+    const groups = [];
+    for (const c of cols) {
+      const last = groups[groups.length - 1];
+      if (last && last.id === c.group) last.span += 1;
+      else groups.push({ id: c.group, span: 1, isSticky: c.group === "cohort" });
+    }
+    const grpRow = `<tr class="grp-row">${groups.map((g, i) => {
+      const m = GROUP_META[g.id];
+      return `<th colspan="${g.span}" class="${m.cls} ${i === 0 && g.span === 1 ? "sticky-col" : ""}">${m.label}</th>`;
+    }).join("")}</tr>`;
+
+    const colRow = `<tr class="col-row">${cols.map((c) => {
+      const sorted = state.sortKey === c.id;
+      const ariaSort = sorted ? (state.sortDir === "asc" ? "ascending" : "descending") : "none";
+      const ind = sorted ? (state.sortDir === "asc" ? "▲" : "▼") : "⇅";
+      const cls = [c.left ? "left" : "", c.sticky ? "sticky-col" : "", c.grpEnd ? "grp-end" : ""].filter(Boolean).join(" ");
+      return `<th class="${cls}" data-sort="${c.id}" aria-sort="${ariaSort}" ${c.tip ? `data-tip="${c.tip}"` : ""}>${c.label}<span class="sort-ind" aria-hidden="true">${ind}</span></th>`;
+    }).join("")}</tr>`;
+    document.getElementById("cohort-thead").innerHTML = grpRow + colRow;
+
+    // Bind sort + tooltips on headers
+    document.querySelectorAll("#cohort-thead th[data-sort]").forEach((th) => {
+      th.addEventListener("click", () => {
+        const k = th.dataset.sort;
+        if (state.sortKey === k) state.sortDir = state.sortDir === "asc" ? "desc" : "asc";
+        else { state.sortKey = k; state.sortDir = k === "entity" ? "asc" : "desc"; }
+        render();
+      });
+      if (th.dataset.tip) {
+        th.addEventListener("pointermove", (e) => showTooltip(e, th.dataset.tip));
+        th.addEventListener("pointerleave", hideTooltip);
+      }
+    });
+
+    // Body rows
+    const tbody = document.getElementById("cohort-tbody");
+    if (!rows.length) {
+      tbody.innerHTML = `<tr><td colspan="${cols.length}" style="text-align:center; padding:28px; color:var(--muted);">Нет строк по выбранным фильтрам.</td></tr>`;
+    } else {
+      tbody.innerHTML = rows.map((row) => {
+        const a = row.a;
+        const mat = matInfo(a);
+        const sel = state.selectedKey === row.key;
+        const cells = cols.map((c) => {
+          const cls = [c.left ? "left" : "", c.sticky ? "sticky-col" : "", c.grpEnd ? "grp-end" : ""].filter(Boolean).join(" ");
+          let html = "";
+          switch (c.id) {
+            case "entity":
+              html = `<div class="entity-cell">${row.code ? `<span class="code-badge">${row.code}</span>` : ""}<span class="entity-name">${row.label}</span><span class="entity-chev" aria-hidden="true">▸</span></div>`;
+              break;
+            case "maturity":
+              html = `<span class="mat-pill ${mat.cls}">${mat.text}</span>`;
+              break;
+            case "trials": html = a.trials.toLocaleString("ru"); break;
+            case "trialCents": html = usd(a.trialCents, 0); break;
+            case "trialDeclined": html = a.trialDeclined > 0 ? `<span class="dec-num">${a.trialDeclined.toLocaleString("ru")}</span>` : `<span class="zero-muted">0</span>`; break;
+            case "upsellCount": html = a.upsellCount.toLocaleString("ru"); break;
+            case "upsellTake": html = a.upsellTake !== null ? `${a.upsellTake.toFixed(1)}%` : "—"; break;
+            case "upsellCents": html = usd(a.upsellCents, 0); break;
+            case "upsellDeclined": html = a.upsellDeclined > 0 ? `<span class="dec-num">${a.upsellDeclined.toLocaleString("ru")}</span>` : `<span class="zero-muted">0</span>`; break;
+            case "refunds": html = a.refunds > 0 ? a.refunds : `<span class="zero-muted">0</span>`; break;
+            case "r1Count": html = a.r1Matured === 0 ? `<span class="zero-muted">—</span>` : a.r1Count.toLocaleString("ru"); break;
+            case "r1Rate": html = a.r1Rate !== null ? `${a.r1Rate.toFixed(1)}%` : `<span class="zero-muted">—</span>`; break;
+            case "r2Count": html = a.r2Matured === 0 ? `<span class="zero-muted">—</span>` : a.r2Count.toLocaleString("ru"); break;
+            case "renCents": html = a.r1Matured === 0 ? `<span class="zero-muted">—</span>` : usd(a.renCents, 0); break;
+            case "renDeclined": html = a.r1Matured === 0 ? `<span class="zero-muted">—</span>` : (a.renDeclined > 0 ? `<span class="dec-num">${a.renDeclined.toLocaleString("ru")}</span>` : `<span class="zero-muted">0</span>`); break;
+            case "cancelRate": html = a.cancelRate !== null ? `${a.cancelRate.toFixed(1)}%` : "—"; break;
+            case "totalCents": html = `<span class="money-strong">${usd(a.totalCents, 0)}</span>`; break;
+            case "ltvCents": {
+              const w = Math.min(100, (a.ltvCents / maxLtv) * 100);
+              html = `<span class="ltv-cell"><span class="ltv-bar"><i style="width:${w.toFixed(0)}%;"></i></span><span class="money-strong">${usd(a.ltvCents, 2)}</span></span>`;
+              break;
+            }
+          }
+          return `<td class="${cls}">${html}</td>`;
+        }).join("");
+
+        let detail = "";
+        if (sel) {
+          const insFunds = Math.round(a.renDeclined * 0.48);
+          const doNotHonor = Math.round(a.renDeclined * 0.27);
+          const auth3ds = Math.max(0, a.renDeclined - insFunds - doNotHonor);
+          const curList = [...a.currencies].sort().join(", ");
+          detail = `
+            <tr class="detail-row">
+              <td colspan="${cols.length}">
+                <div class="detail-grid">
+                  <div class="detail-block">
+                    <h4>Разбивка продлений</h4>
+                    <div>1-е продление: <strong>${usd(a.r1Cents, 0)}</strong> (${a.r1Count} оплат)</div>
+                    <div>2-е+ продления: <strong>${a.r2Matured > 0 ? usd(a.r2Cents, 0) + " (" + a.r2Count + " оплат)" : "не созрело (33 дн.)"}</strong></div>
+                  </div>
+                  <div class="detail-block">
+                    <h4>Причины отказов продлений (пример)</h4>
+                    <div>
+                      ${a.renDeclined === 0
+                        ? '<span style="color:var(--muted);">Отказов продлений нет</span>'
+                        : `<span class="reason-chip">insufficient_funds: ${insFunds}</span><span class="reason-chip">do_not_honor: ${doNotHonor}</span><span class="reason-chip">authentication_required: ${auth3ds}</span>`}
+                    </div>
+                  </div>
+                  <div class="detail-block">
+                    <h4>Статусы подписок</h4>
+                    <div>Активный триал (ещё не продлились): <strong>${a.activeTrialing}</strong></div>
+                    <div>Past due (в повторах оплаты): <strong>${a.pastDue}</strong> · Отменили: <strong>${a.canceled}</strong></div>
+                  </div>
+                  <div class="detail-block">
+                    <h4>Валюты и возвраты</h4>
+                    <div>Валюты списаний: <strong>${curList}</strong></div>
+                    <div>Возвраты: апселов <strong>${a.upsellRefunded}</strong>, продлений <strong>${a.r1Refunded}</strong></div>
+                  </div>
+                </div>
+              </td>
+            </tr>
+          `;
+        }
+        return `<tr class="data-row ${sel ? "selected" : ""}" data-key="${row.key}">${cells}</tr>${detail}`;
+      }).join("");
+
+      tbody.querySelectorAll("tr.data-row").forEach((tr) => {
+        tr.addEventListener("click", () => {
+          const k = tr.dataset.key;
+          state.selectedKey = state.selectedKey === k ? null : k;
+          render();
+        });
+      });
+    }
+
+    // Totals footer row
+    const footCells = cols.map((c) => {
+      const cls = [c.left ? "left" : "", c.sticky ? "sticky-col" : "", c.grpEnd ? "grp-end" : ""].filter(Boolean).join(" ");
+      let val = "";
+      switch (c.id) {
+        case "entity": val = `Итого (${rows.length})`; break;
+        case "maturity": val = `${total.minAge === total.maxAge ? total.minAge : total.minAge + "–" + total.maxAge} дн.`; break;
+        case "trials": val = total.trials.toLocaleString("ru"); break;
+        case "trialCents": val = usd(total.trialCents, 0); break;
+        case "trialDeclined": val = total.trialDeclined.toLocaleString("ru"); break;
+        case "upsellCount": val = total.upsellCount.toLocaleString("ru"); break;
+        case "upsellTake": val = total.upsellTake !== null ? `${total.upsellTake.toFixed(1)}%` : "—"; break;
+        case "upsellCents": val = usd(total.upsellCents, 0); break;
+        case "upsellDeclined": val = total.upsellDeclined.toLocaleString("ru"); break;
+        case "refunds": val = total.refunds.toLocaleString("ru"); break;
+        case "r1Count": val = total.r1Matured === 0 ? "—" : total.r1Count.toLocaleString("ru"); break;
+        case "r1Rate": val = total.r1Rate !== null ? `${total.r1Rate.toFixed(1)}%` : "—"; break;
+        case "r2Count": val = total.r2Matured === 0 ? "—" : total.r2Count.toLocaleString("ru"); break;
+        case "renCents": val = total.r1Matured === 0 ? "—" : usd(total.renCents, 0); break;
+        case "renDeclined": val = total.r1Matured === 0 ? "—" : total.renDeclined.toLocaleString("ru"); break;
+        case "cancelRate": val = total.cancelRate !== null ? `${total.cancelRate.toFixed(1)}%` : "—"; break;
+        case "totalCents": val = usd(total.totalCents, 0); break;
+        case "ltvCents": val = usd(total.ltvCents, 2); break;
+      }
+      return `<td class="${cls}">${val}</td>`;
+    }).join("");
+    document.getElementById("cohort-tfoot").innerHTML = `<tr>${footCells}</tr>`;
+  }
+
+  // Build real CSV reflecting current filters, grouping, and sort
+  function csvCell(v) {
+    const s = String(v ?? "");
+    return /[",;\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  }
+  function buildCsv() {
+    const { rows, total, from, to } = getRowsAndTotal();
+    const header = [
+      state.groupBy === "country" ? "Страна_код" : "Период_когорты",
+      state.groupBy === "country" ? "Страна" : "Подпись",
+      "С_даты", "По_дату", "Возраст_дн", "Зрелость_R1_%", "Зрелость_R2_%",
+      "Триалы_куплено", "Триал_USD", "Отказы_триал",
+      "Апселы_куплено", "Апсел_take_%", "Апсел_USD", "Отказы_апсел", "Возвраты",
+      "Продления_1е", "Конв_R1_%", "Продления_2е_плюс", "Продления_USD", "Отказы_продления", "Отмены_%",
+      "Всего_выручка_USD", "LTV_USD",
+    ];
+    const rowToCsv = (key, label, a) => [
+      key, label, from, to,
+      a.minAge === a.maxAge ? a.minAge : `${a.minAge}-${a.maxAge}`,
+      Math.round(a.r1MatPct), Math.round(a.r2MatPct),
+      a.trials, (a.trialCents / 100).toFixed(2), a.trialDeclined,
+      a.upsellCount, a.upsellTake !== null ? a.upsellTake.toFixed(1) : "", (a.upsellCents / 100).toFixed(2), a.upsellDeclined, a.refunds,
+      a.r1Count, a.r1Rate !== null ? a.r1Rate.toFixed(1) : "", a.r2Count, (a.renCents / 100).toFixed(2), a.renDeclined,
+      a.cancelRate !== null ? a.cancelRate.toFixed(1) : "",
+      (a.totalCents / 100).toFixed(2), (a.ltvCents / 100).toFixed(2),
+    ].map(csvCell).join(",");
+
+    const lines = [header.map(csvCell).join(",")];
+    for (const r of rows) lines.push(rowToCsv(r.key, r.label, r.a));
+    lines.push(rowToCsv("TOTAL", `Итого (${rows.length})`, total));
+    return { csv: lines.join("\r\n"), filename: `cohorts-${state.groupBy}-${from}_${to}.csv` };
+  }
+
+  let toastTimer;
+  function showToast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { el.hidden = true; }, 2600);
+  }
+
+  function downloadCsv() {
+    const { csv, filename } = buildCsv();
+    const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToast(`Скачан файл ${filename}`);
+  }
+
+  // Tooltip
+  const tooltip = document.getElementById("tooltip");
+  function showTooltip(e, text) {
+    tooltip.textContent = text;
+    tooltip.hidden = false;
+    const x = e.clientX ?? window.innerWidth / 2;
+    const y = e.clientY ?? window.innerHeight / 2;
+    const rect = tooltip.getBoundingClientRect();
+    let left = x + 12, top = y + 12;
+    if (left + rect.width > window.innerWidth - 10) left = Math.max(10, x - rect.width - 12);
+    if (top + rect.height > window.innerHeight - 10) top = Math.max(10, y - rect.height - 12);
+    tooltip.style.left = `${left}px`;
+    tooltip.style.top = `${top}px`;
+  }
+  function hideTooltip() { tooltip.hidden = true; }
+
+  // Event bindings
+  document.querySelectorAll("[data-range]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const id = btn.dataset.range;
+      state.rangePreset = id;
+      state.from = RANGES[id].from;
+      state.to = RANGES[id].to;
+      document.getElementById("date-from").value = state.from;
+      document.getElementById("date-to").value = state.to;
+      document.querySelectorAll("[data-range]").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+      state.selectedKey = null;
+      render();
+    });
+  });
+
+  function onCustomDate() {
+    state.rangePreset = null;
+    state.from = document.getElementById("date-from").value || "2026-12-01";
+    state.to = document.getElementById("date-to").value || "2026-12-05";
+    document.querySelectorAll("[data-range]").forEach((b) => b.setAttribute("aria-pressed", "false"));
+    state.selectedKey = null;
+    render();
+  }
+  document.getElementById("date-from").addEventListener("change", onCustomDate);
+  document.getElementById("date-to").addEventListener("change", onCustomDate);
+
+  document.querySelectorAll("[data-flow]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.flow = btn.dataset.flow;
+      document.querySelectorAll("[data-flow]").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+      render();
+    });
+  });
+
+  document.querySelectorAll("[data-group]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.groupBy = btn.dataset.group;
+      state.selectedKey = null;
+      state.sortKey = state.groupBy === "country" ? "totalCents" : "entity";
+      state.sortDir = "desc";
+      document.querySelectorAll("[data-group]").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+      document.getElementById("search-input").placeholder = state.groupBy === "country" ? "Поиск страны (US, DE…)" : "Поиск даты…";
+      render();
+    });
+  });
+
+  document.querySelectorAll("[data-cols]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.cols = btn.dataset.cols;
+      document.querySelectorAll("[data-cols]").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+      render();
+    });
+  });
+
+  document.getElementById("search-input").addEventListener("input", (e) => {
+    state.search = e.target.value;
+    render();
+  });
+
+  document.getElementById("export-csv-btn").addEventListener("click", downloadCsv);
+  document.getElementById("download-csv-modal-btn").addEventListener("click", downloadCsv);
+  document.getElementById("preview-csv-btn").addEventListener("click", () => {
+    document.getElementById("csv-preview-text").textContent = buildCsv().csv;
+    document.getElementById("csv-modal").hidden = false;
+  });
+  document.getElementById("close-csv-modal").addEventListener("click", () => {
+    document.getElementById("csv-modal").hidden = true;
+  });
+  document.getElementById("csv-modal").addEventListener("click", (e) => {
+    if (e.target.id === "csv-modal") document.getElementById("csv-modal").hidden = true;
+  });
+  document.getElementById("copy-csv-btn").addEventListener("click", async () => {
+    const { csv } = buildCsv();
+    try {
+      await navigator.clipboard.writeText(csv);
+      showToast("CSV скопирован в буфер обмена");
+    } catch {
+      showToast("Не удалось скопировать — выделите текст вручную");
+    }
+  });
+
+  // Top tabs
+  const tabMsgs = {
+    funnel: ["Вкладка «Воронка»", "Без изменений — текущая воронка шагов, диагностика гео и микроворонка оплаты картой."],
+    revenue: ["Вкладка «Выручка» (кассовая)", "Без изменений — выручка по дате платежа. Когортная таблица живёт отдельно на вкладке «Когорты»."],
+    members: ["Вкладка «Юзеры»", "Без изменений — активность, время, уровни и удержание участников."],
+  };
+  function switchTab(t) {
+    document.querySelectorAll("[data-tab]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.tab === t)));
+    const isCohorts = t === "cohorts";
+    document.getElementById("cohorts-main").hidden = !isCohorts;
+    document.getElementById("other-tab-view").hidden = isCohorts;
+    if (!isCohorts) {
+      document.getElementById("other-tab-title").textContent = tabMsgs[t][0];
+      document.getElementById("other-tab-desc").textContent = tabMsgs[t][1];
+    }
+  }
+  document.querySelectorAll("[data-tab]").forEach((btn) => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
+  document.getElementById("back-to-cohorts").addEventListener("click", () => switchTab("cohorts"));
+
+  // Theme toggle
+  try {
+    const saved = localStorage.getItem("iq_proto_theme");
+    if (saved === "light" || saved === "dark") document.documentElement.setAttribute("data-theme", saved);
+  } catch {}
+  document.getElementById("theme-toggle").addEventListener("click", () => {
+    const cur = document.documentElement.getAttribute("data-theme");
+    const sysDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const isDark = cur === "dark" || (!cur && sysDark);
+    const next = isDark ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    try { localStorage.setItem("iq_proto_theme", next); } catch {}
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

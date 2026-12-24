@@ -14,7 +14,7 @@ type FairNav = {
 type Props = {
   activeCountry: string;
   activeFlow: string;
-  section: "funnel" | "revenue" | "members";
+  section: "funnel" | "revenue" | "cohorts" | "members";
   range?: string | null;
   from?: string;
   to?: string;

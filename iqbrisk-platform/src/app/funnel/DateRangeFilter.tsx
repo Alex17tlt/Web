@@ -10,7 +10,7 @@ type Props = {
   toKey: string;
   activeFlow: string;
   activeCountry?: string;
-  section: "funnel" | "revenue" | "members";
+  section: "funnel" | "revenue" | "cohorts" | "members";
   displayLabel: string;
   isCustom: boolean;
   todayKey: string;
@@ -39,7 +39,7 @@ function hourClock(hour: number) {
 function buildUrl(
   flow: string,
   country?: string,
-  section: "funnel" | "revenue" | "members" = "funnel",
+  section: "funnel" | "revenue" | "cohorts" | "members" = "funnel",
   range?: string,
   from?: string,
   to?: string,
