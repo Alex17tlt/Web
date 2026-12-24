@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { formatMoney } from "@/lib/format";
 import {
   aggregateCohortSlices,
@@ -59,7 +59,7 @@ const COLUMNS: ColDef[] = [
   { id: "trialUsdCents", label: "Сумма $", group: "trial", compact: true },
   {
     id: "trialDeclined",
-    label: "Отказы*",
+    label: "Ошибка оплаты*",
     group: "trial",
     compact: false,
     grpEnd: true,
@@ -71,18 +71,18 @@ const COLUMNS: ColDef[] = [
   { id: "upsellUsdCents", label: "Сумма $", group: "upsell", compact: true },
   {
     id: "upsellDeclined",
-    label: "Отказы",
+    label: "Ошибка оплаты",
     group: "upsell",
     compact: false,
     hint: "События upsell_declined по sessionId триалов когорты",
   },
   {
     id: "refunds",
-    label: "Возвр.",
+    label: "Рефанды",
     group: "upsell",
     compact: false,
     grpEnd: true,
-    hint: "Возвращённые апселы и продления (вычтены из сумм выручки)",
+    hint: "Рефанды апселов и продлений (вычтены из сумм выручки)",
   },
 
   { id: "r1Count", label: "1-е", group: "ren", compact: true },
@@ -99,18 +99,18 @@ const COLUMNS: ColDef[] = [
     label: "Сумма $",
     group: "ren",
     compact: true,
-    hint: "1-е + 2-е и последующие продления (без возвратов)",
+    hint: "1-е + 2-е и последующие продления (без рефандов)",
   },
   {
     id: "renewalDeclined",
-    label: "Отказы",
+    label: "Ошибка оплаты",
     group: "ren",
     compact: false,
     hint: "Неуспешные инвойсы продлений (status = failed)",
   },
   {
     id: "cancelRate",
-    label: "Отмены %",
+    label: "Отмены подписки %",
     group: "ren",
     compact: false,
     grpEnd: true,
@@ -165,6 +165,42 @@ function sortValue(row: CohortAggregated, key: ColumnId): number {
   return row[key] ?? -Infinity;
 }
 
+const HIDDEN_COLS_STORAGE_KEY = "iq_cohort_hidden_cols_v1";
+const HIDDEN_COLS_EVENT = "iq:cohort-hidden-cols";
+const COMPACT_HIDDEN_IDS: ColumnId[] = COLUMNS.filter((c) => !c.compact).map((c) => c.id);
+const VALID_HIDEABLE_COLS = new Set<string>(COLUMNS.filter((c) => c.id !== "label").map((c) => c.id));
+const GROUP_ORDER: GroupId[] = ["cohort", "trial", "upsell", "ren", "total"];
+
+function subscribeHiddenCols(onChange: () => void) {
+  window.addEventListener("storage", onChange);
+  window.addEventListener(HIDDEN_COLS_EVENT, onChange);
+  return () => {
+    window.removeEventListener("storage", onChange);
+    window.removeEventListener(HIDDEN_COLS_EVENT, onChange);
+  };
+}
+
+function readHiddenColsSnapshot(): string {
+  try {
+    return localStorage.getItem(HIDDEN_COLS_STORAGE_KEY) ?? "[]";
+  } catch {
+    return "[]";
+  }
+}
+
+function parseHiddenCols(raw: string): Set<ColumnId> {
+  const next = new Set<ColumnId>();
+  try {
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(parsed)) {
+      for (const item of parsed) {
+        if (typeof item === "string" && VALID_HIDEABLE_COLS.has(item)) next.add(item as ColumnId);
+      }
+    }
+  } catch {}
+  return next;
+}
+
 export function CohortTable({
   report,
   fromKey,
@@ -177,7 +213,10 @@ export function CohortTable({
   displayLabel: string;
 }) {
   const [groupBy, setGroupBy] = useState<CohortGroupBy>("country");
-  const [density, setDensity] = useState<"all" | "compact">("all");
+  const hiddenColsRaw = useSyncExternalStore(subscribeHiddenCols, readHiddenColsSnapshot, () => "[]");
+  const hiddenCols = useMemo(() => parseHiddenCols(hiddenColsRaw), [hiddenColsRaw]);
+  const [colsOpen, setColsOpen] = useState(false);
+  const colsMenuRef = useRef<HTMLDivElement>(null);
   const [search, setSearch] = useState("");
   const [sortKey, setSortKey] = useState<ColumnId>("totalUsdCents");
   const [sortDir, setSortDir] = useState<"asc" | "desc">("desc");
@@ -185,14 +224,49 @@ export function CohortTable({
   const [csvOpen, setCsvOpen] = useState(false);
   const [copied, setCopied] = useState(false);
 
+  useEffect(() => {
+    if (!colsOpen) return;
+    const onPointerDown = (e: MouseEvent) => {
+      if (colsMenuRef.current && !colsMenuRef.current.contains(e.target as Node)) setColsOpen(false);
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setColsOpen(false);
+    };
+    document.addEventListener("mousedown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [colsOpen]);
+
+  function updateHiddenCols(next: Set<ColumnId>) {
+    try {
+      localStorage.setItem(HIDDEN_COLS_STORAGE_KEY, JSON.stringify([...next]));
+    } catch {}
+    window.dispatchEvent(new Event(HIDDEN_COLS_EVENT));
+  }
+
+  function toggleColumn(id: ColumnId) {
+    if (id === "label") return;
+    const next = new Set(hiddenCols);
+    if (next.has(id)) next.delete(id);
+    else next.add(id);
+    updateHiddenCols(next);
+  }
+
+  const isAllVisible = hiddenCols.size === 0;
+  const isCompactPreset =
+    hiddenCols.size === COMPACT_HIDDEN_IDS.length && COMPACT_HIDDEN_IDS.every((id) => hiddenCols.has(id));
+
   const visibleCols = useMemo(
     () =>
-      COLUMNS.filter((c) => density === "all" || c.compact).map((c) =>
+      COLUMNS.filter((c) => c.id === "label" || !hiddenCols.has(c.id)).map((c) =>
         c.id === "label"
           ? { ...c, label: groupBy === "country" ? "Страна" : groupBy === "day" ? "Дата триала" : "Неделя" }
           : c,
       ),
-    [density, groupBy],
+    [hiddenCols, groupBy],
   );
 
   const { rows, total } = useMemo(() => {
@@ -292,7 +366,7 @@ export function CohortTable({
             {total.trials.toLocaleString()}
           </div>
           <div className="mt-0.5 text-[11px] text-muted tabular-nums">
-            отказов триала*: {total.trialDeclined.toLocaleString()}
+            ошибок оплаты триала*: {total.trialDeclined.toLocaleString()}
           </div>
         </div>
         <div className="border-b border-line p-3.5 sm:border-r sm:p-4 lg:border-b-0">
@@ -301,7 +375,7 @@ export function CohortTable({
             {usdSmart(total.totalUsdCents)}
           </div>
           <div className="mt-0.5 text-[11px] text-muted tabular-nums">
-            возвратов вычтено: {total.refunds.toLocaleString()}
+            рефандов вычтено: {total.refunds.toLocaleString()}
           </div>
         </div>
         <div className="border-b border-r border-line p-3.5 sm:p-4 lg:border-b-0">
@@ -323,7 +397,7 @@ export function CohortTable({
           </div>
         </div>
         <div className="col-span-2 p-3.5 sm:col-span-1 sm:p-4">
-          <div className="text-[10.5px] font-bold uppercase tracking-wider text-muted">Отказы когорты</div>
+          <div className="text-[10.5px] font-bold uppercase tracking-wider text-muted">Ошибки оплаты</div>
           <div className="mt-1 text-2xl font-black tracking-tight text-rose-600 tabular-nums">
             {total.cohortDeclines.toLocaleString()}
           </div>
@@ -359,26 +433,88 @@ export function CohortTable({
               ))}
             </div>
 
-            <span className="ml-1 text-[11px] font-bold uppercase tracking-wider text-muted">Колонки:</span>
-            <div className="inline-flex gap-0.5 rounded-xl border border-line bg-surface-2 p-0.5">
+            <div className="relative ml-1" ref={colsMenuRef}>
               <button
                 type="button"
-                onClick={() => setDensity("all")}
-                className={`rounded-lg px-2.5 py-1 text-xs font-bold transition ${
-                  density === "all" ? "bg-surface text-ink shadow-xs" : "text-muted hover:text-ink"
+                onClick={() => setColsOpen((open) => !open)}
+                aria-expanded={colsOpen}
+                aria-haspopup="true"
+                className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold transition ${
+                  colsOpen || hiddenCols.size > 0
+                    ? "border-brand/40 bg-brand/10 text-brand"
+                    : "border-line bg-surface-2 text-ink hover:bg-surface-3"
                 }`}
               >
-                Все (18)
+                <span>
+                  Колонки: {visibleCols.length}/{COLUMNS.length}
+                </span>
+                <span className="text-[10px]" aria-hidden="true">
+                  {colsOpen ? "▲" : "▾"}
+                </span>
               </button>
-              <button
-                type="button"
-                onClick={() => setDensity("compact")}
-                className={`rounded-lg px-2.5 py-1 text-xs font-bold transition ${
-                  density === "compact" ? "bg-surface text-ink shadow-xs" : "text-muted hover:text-ink"
-                }`}
-              >
-                Компактно (11)
-              </button>
+
+              {colsOpen && (
+                <div className="absolute left-0 top-full z-40 mt-2 w-72 max-w-[calc(100vw-2rem)] rounded-2xl border border-line bg-surface p-3 shadow-lift">
+                  <div className="mb-2 flex items-center justify-between gap-2 border-b border-line pb-2">
+                    <span className="text-[11px] font-extrabold uppercase tracking-wider text-muted">
+                      Показать колонки
+                    </span>
+                    <div className="flex items-center gap-1">
+                      <button
+                        type="button"
+                        onClick={() => updateHiddenCols(new Set())}
+                        className={`rounded-md px-2 py-0.5 text-[11px] font-bold transition ${
+                          isAllVisible ? "bg-brand text-white" : "bg-surface-2 text-muted hover:text-ink"
+                        }`}
+                      >
+                        Все
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => updateHiddenCols(new Set(COMPACT_HIDDEN_IDS))}
+                        className={`rounded-md px-2 py-0.5 text-[11px] font-bold transition ${
+                          isCompactPreset ? "bg-brand text-white" : "bg-surface-2 text-muted hover:text-ink"
+                        }`}
+                      >
+                        Компактно
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="max-h-72 space-y-2.5 overflow-y-auto pr-1">
+                    {GROUP_ORDER.map((gid) => {
+                      const groupCols = COLUMNS.filter((c) => c.group === gid && c.id !== "label");
+                      if (groupCols.length === 0) return null;
+                      return (
+                        <div key={gid}>
+                          <div className="mb-1 text-[10px] font-extrabold uppercase tracking-wider text-muted-2">
+                            {GROUP_META[gid].label}
+                          </div>
+                          <div className="space-y-1">
+                            {groupCols.map((col) => {
+                              const checked = !hiddenCols.has(col.id);
+                              return (
+                                <label
+                                  key={col.id}
+                                  className="flex cursor-pointer items-center gap-2 rounded-lg px-1.5 py-1 text-xs font-medium text-ink transition hover:bg-surface-2"
+                                >
+                                  <input
+                                    type="checkbox"
+                                    checked={checked}
+                                    onChange={() => toggleColumn(col.id)}
+                                    className="h-3.5 w-3.5 accent-brand"
+                                  />
+                                  <span className={checked ? "text-ink" : "text-muted"}>{col.label}</span>
+                                </label>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
             </div>
 
             <input
@@ -535,7 +671,7 @@ export function CohortTable({
 
                               <div>
                                 <div className="text-[10px] font-bold uppercase tracking-wider text-muted">
-                                  Коды отказов (past_due)
+                                  Коды ошибок оплаты (past_due)
                                 </div>
                                 <div className="mt-1 flex flex-wrap gap-1">
                                   {declineEntries.length === 0 ? (
@@ -562,21 +698,21 @@ export function CohortTable({
                                     Активный триал: <strong>{row.activeTrialing}</strong>
                                   </div>
                                   <div>
-                                    Past due: <strong>{row.pastDue}</strong> · Отменили: <strong>{row.canceled}</strong>
+                                    Past due: <strong>{row.pastDue}</strong> · Отмены подписки: <strong>{row.canceled}</strong>
                                   </div>
                                 </div>
                               </div>
 
                               <div>
                                 <div className="text-[10px] font-bold uppercase tracking-wider text-muted">
-                                  Валюты и возвраты
+                                  Валюты и рефанды
                                 </div>
                                 <div className="mt-1 space-y-0.5 text-ink">
                                   <div>
                                     Валюты: <strong>{row.currencies.length ? row.currencies.join(", ") : "—"}</strong>
                                   </div>
                                   <div>
-                                    Возвраты: апселов <strong>{row.upsellRefunded}</strong>, продлений{" "}
+                                    Рефанды: апселов <strong>{row.upsellRefunded}</strong>, продлений{" "}
                                     <strong>{row.renewalRefunded}</strong>
                                   </div>
                                 </div>
@@ -611,19 +747,19 @@ export function CohortTable({
 
         <div className="grid grid-cols-1 gap-2 border-t border-line bg-surface-2/30 px-4 py-3 text-[11px] text-muted sm:grid-cols-2 sm:gap-6 sm:px-5">
           <p>
-            <strong className="text-ink">Как считаются отказы:</strong> «Отказы триал*» — события{" "}
+            <strong className="text-ink">Как считаются ошибки оплаты:</strong> «Ошибка оплаты*» в триале — события{" "}
             <code className="rounded bg-surface-3 px-1 py-0.5 font-mono text-[10px] text-ink">funnel_events.pay_declined</code>{" "}
-            за те же даты и страну (анонимные сессии чекаута). «Отказы апсел» —{" "}
+            за те же даты и страну (анонимные сессии чекаута). В апселе —{" "}
             <code className="rounded bg-surface-3 px-1 py-0.5 font-mono text-[10px] text-ink">upsell_declined</code> по{" "}
             <code className="rounded bg-surface-3 px-1 py-0.5 font-mono text-[10px] text-ink">sessionId</code> триалов когорты.
-            «Отказы продл.» — неуспешные инвойсы{" "}
+            В продлениях — неуспешные инвойсы{" "}
             <code className="rounded bg-surface-3 px-1 py-0.5 font-mono text-[10px] text-ink">subscription_renewals</code>.
           </p>
           <p>
             <strong className="text-ink">Валюты и атрибуция:</strong> апселы привязаны по{" "}
             <code className="rounded bg-surface-3 px-1 py-0.5 font-mono text-[10px] text-ink">userId</code> к последнему
             триалу до покупки (без двойного учёта). Курсы: {report.usdPerEur} USD/EUR и {report.usdPerJpy} USD/JPY.
-            Возвраты апселов и продлений исключены; возвраты триалов в схеме checkouts не хранятся.
+            Рефанды апселов и продлений исключены; рефанды триалов в схеме checkouts не хранятся.
             {report.skippedCurrencies.length > 0 && (
               <span className="font-semibold text-amber-700 dark:text-amber-300">
                 {" "}
