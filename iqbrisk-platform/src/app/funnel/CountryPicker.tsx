@@ -14,7 +14,8 @@ type FairNav = {
 type Props = {
   activeCountry: string;
   activeFlow: string;
-  section: "funnel" | "revenue" | "cohorts" | "members";
+  section: "funnel" | "revenue" | "members";
+  revenueMode?: "cash" | "cohort";
   range?: string | null;
   from?: string;
   to?: string;
@@ -28,6 +29,7 @@ export function CountryPicker({
   activeCountry,
   activeFlow,
   section,
+  revenueMode,
   range,
   from,
   to,
@@ -43,6 +45,7 @@ export function CountryPicker({
     if (activeFlow && activeFlow !== "all") p.set("flow", activeFlow);
     if (country && country !== "all") p.set("country", country);
     if (section !== "funnel") p.set("section", section);
+    if (section === "revenue" && revenueMode === "cohort") p.set("mode", "cohort");
     if (range && range !== "all") p.set("range", range);
     if (from) p.set("from", from);
     if (to) p.set("to", to);

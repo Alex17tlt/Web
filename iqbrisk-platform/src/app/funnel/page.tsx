@@ -1206,7 +1206,8 @@ function buildNavUrl(params: {
   to?: string;
   fromHour?: number;
   toHour?: number;
-  section?: "funnel" | "revenue" | "cohorts" | "members";
+  section?: "funnel" | "revenue" | "members";
+  revenueMode?: "cash" | "cohort";
   country?: string;
 } & FairNav) {
   const p = new URLSearchParams();
@@ -1214,6 +1215,7 @@ function buildNavUrl(params: {
   if (params.flow && params.flow !== "all") p.set("flow", params.flow);
   if (params.country && params.country !== "all") p.set("country", params.country);
   if (params.section && params.section !== "funnel") p.set("section", params.section);
+  if (params.section === "revenue" && params.revenueMode === "cohort") p.set("mode", "cohort");
   if (params.from) p.set("from", params.from);
   if (params.to) p.set("to", params.to);
   const hours = hourQuery(params.fromHour, params.toHour);
@@ -1306,6 +1308,7 @@ function GeoDiagnosticsSection({
 
 function AnalyticsHeader({
   section,
+  revenueMode,
   activeFlow,
   activeCountry,
   availableCountries,
@@ -1324,7 +1327,8 @@ function AnalyticsHeader({
   todayKey,
   yesterdayKey,
 }: {
-  section: "funnel" | "revenue" | "cohorts" | "members";
+  section: "funnel" | "revenue" | "members";
+  revenueMode: "cash" | "cohort";
   activeFlow: string;
   activeCountry: string;
   availableCountries: { code: string; name: string }[];
@@ -1343,8 +1347,24 @@ function AnalyticsHeader({
   todayKey: string;
   yesterdayKey: string;
 }) {
-  const link = (flow: string, next: "funnel" | "revenue" | "cohorts" | "members", country = activeCountry) =>
-    buildNavUrl({ range: range ?? undefined, flow, from, to, fromHour, toHour, section: next, country, ...fairNav });
+  const link = (
+    flow: string,
+    next: "funnel" | "revenue" | "members",
+    country = activeCountry,
+    nextMode: "cash" | "cohort" = next === "revenue" ? revenueMode : "cash",
+  ) =>
+    buildNavUrl({
+      range: range ?? undefined,
+      flow,
+      from,
+      to,
+      fromHour,
+      toHour,
+      section: next,
+      revenueMode: nextMode,
+      country,
+      ...fairNav,
+    });
   const membersView = section === "members";
   const pill = (active: boolean) =>
     `rounded-lg px-3 py-1.5 text-xs font-bold transition ${active ? "bg-brand text-white font-extrabold shadow-sm" : "bg-surface-2 text-muted hover:text-ink"}`;
@@ -1364,9 +1384,6 @@ function AnalyticsHeader({
               </a>
               <a href={link(activeFlow, "revenue")} className={pill(section === "revenue")}>
                 Выручка
-              </a>
-              <a href={link(activeFlow, "cohorts")} className={pill(section === "cohorts")}>
-                Когорты
               </a>
               <a href={link(activeFlow, "members")} className={pill(section === "members")}>
                 Юзеры
@@ -1399,10 +1416,10 @@ function AnalyticsHeader({
               ? activeFlow === "all"
                 ? "Юзеры"
                 : `Юзеры: ${analyticsFlowLabel(activeFlow, flows)}`
-              : section === "cohorts"
+              : section === "revenue" && revenueMode === "cohort"
               ? activeFlow === "all"
-                ? `Когорты${activeCountry !== "all" ? ` (${activeCountry})` : ""}`
-                : `Когорты: ${analyticsFlowLabel(activeFlow, flows)}${activeCountry !== "all" ? ` (${activeCountry})` : ""}`
+                ? `Когортная выручка${activeCountry !== "all" ? ` (${activeCountry})` : ""}`
+                : `Когортная выручка: ${analyticsFlowLabel(activeFlow, flows)}${activeCountry !== "all" ? ` (${activeCountry})` : ""}`
               : activeFlow === "all"
               ? section === "revenue"
                 ? `Выручка${activeCountry !== "all" ? ` (${activeCountry})` : ""}`
@@ -1428,6 +1445,7 @@ function AnalyticsHeader({
               activeCountry={activeCountry}
               activeFlow={activeFlow}
               section={section}
+              revenueMode={revenueMode}
               range={range}
               from={from}
               to={to}
@@ -1513,6 +1531,35 @@ function AnalyticsHeader({
               </a>
             ))}
         </div>
+        {section === "revenue" && (
+          <div className="flex items-center gap-2">
+            <span className="text-xs font-bold uppercase tracking-wider text-muted">Режим:</span>
+            <div className="flex items-center gap-1 rounded-xl border border-line bg-surface-2 p-1" role="group" aria-label="Режим расчёта выручки">
+              <a
+                href={link(activeFlow, "revenue", activeCountry, "cash")}
+                aria-current={revenueMode === "cash" ? "true" : undefined}
+                className={`rounded-lg px-3 py-1.5 text-xs font-bold transition whitespace-nowrap ${
+                  revenueMode === "cash"
+                    ? "bg-surface text-ink shadow-sm"
+                    : "text-muted hover:text-ink"
+                }`}
+              >
+                Обычная выручка
+              </a>
+              <a
+                href={link(activeFlow, "revenue", activeCountry, "cohort")}
+                aria-current={revenueMode === "cohort" ? "true" : undefined}
+                className={`rounded-lg px-3 py-1.5 text-xs font-bold transition whitespace-nowrap ${
+                  revenueMode === "cohort"
+                    ? "bg-brand text-white font-extrabold shadow-sm"
+                    : "text-muted hover:text-ink"
+                }`}
+              >
+                Когортная выручка
+              </a>
+            </div>
+          </div>
+        )}
       </div>
 
       {/*{!membersView && activeFlow === "quiz" && (*/}
@@ -1536,6 +1583,7 @@ function AnalyticsHeader({
           activeFlow={activeFlow}
           activeCountry={activeCountry}
           section={section}
+          revenueMode={revenueMode}
           displayLabel={displayLabel}
           isCustom={isCustom}
           todayKey={todayKey}
@@ -1560,6 +1608,7 @@ export default async function FunnelPage({
     toHour?: string;
     flow?: string;
     section?: string;
+    mode?: string;
     country?: string;
     fair?: string;
     prevRange?: string;
@@ -1641,14 +1690,14 @@ export default async function FunnelPage({
         prevToHour: sp.prevToHour != null ? parsePrevHour(sp.prevToHour, 24) : undefined,
       }
     : undefined;
-  const section =
-    sp.section === "revenue"
+  const section: "funnel" | "revenue" | "members" =
+    sp.section === "revenue" || sp.section === "cohorts"
       ? "revenue"
-      : sp.section === "cohorts"
-        ? "cohorts"
-        : sp.section === "members"
-          ? "members"
-          : "funnel";
+      : sp.section === "members"
+        ? "members"
+        : "funnel";
+  const revenueMode: "cash" | "cohort" =
+    sp.section === "cohorts" || (section === "revenue" && sp.mode === "cohort") ? "cohort" : "cash";
   const fairToggleHref = fairActive
     ? buildNavUrl({
         range: sp.prevRange,
@@ -1658,6 +1707,7 @@ export default async function FunnelPage({
         fromHour: fairNav?.prevFromHour,
         toHour: fairNav?.prevToHour,
         section,
+        revenueMode,
         country: activeCountry,
       })
     : bStart
@@ -1668,6 +1718,7 @@ export default async function FunnelPage({
           fromHour: bStart.fromHour,
           toHour: fairEndHour,
           section,
+          revenueMode,
           country: activeCountry,
           fair: true,
           prevRange: requestedBounds.isCustom ? undefined : (requestedBounds.range ?? "all"),
@@ -1691,6 +1742,7 @@ export default async function FunnelPage({
   const header = (
     <AnalyticsHeader
       section={section}
+      revenueMode={revenueMode}
       activeFlow={activeFlow}
       activeCountry={activeCountry}
       availableCountries={availableCountries}
@@ -1711,7 +1763,7 @@ export default async function FunnelPage({
     />
   );
 
-  if (section === "cohorts") {
+  if (section === "revenue" && revenueMode === "cohort") {
     const loadCohortsBody = async () => {
       await Promise.resolve();
       const report = cachedReport(

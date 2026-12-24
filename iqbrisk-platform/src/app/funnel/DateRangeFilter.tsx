@@ -10,7 +10,8 @@ type Props = {
   toKey: string;
   activeFlow: string;
   activeCountry?: string;
-  section: "funnel" | "revenue" | "cohorts" | "members";
+  section: "funnel" | "revenue" | "members";
+  revenueMode?: "cash" | "cohort";
   displayLabel: string;
   isCustom: boolean;
   todayKey: string;
@@ -39,17 +40,19 @@ function hourClock(hour: number) {
 function buildUrl(
   flow: string,
   country?: string,
-  section: "funnel" | "revenue" | "cohorts" | "members" = "funnel",
+  section: "funnel" | "revenue" | "members" = "funnel",
   range?: string,
   from?: string,
   to?: string,
   fromHour?: number,
   toHour?: number,
+  revenueMode?: "cash" | "cohort",
 ) {
   const p = new URLSearchParams();
   if (flow && flow !== "all") p.set("flow", flow);
   if (country && country !== "all") p.set("country", country);
   if (section !== "funnel") p.set("section", section);
+  if (section === "revenue" && revenueMode === "cohort") p.set("mode", "cohort");
   if (range && range !== "all") p.set("range", range);
   if (from) p.set("from", from);
   if (to) p.set("to", to);
@@ -112,6 +115,7 @@ export function DateRangeFilter({
   activeFlow,
   activeCountry,
   section,
+  revenueMode,
   displayLabel,
   isCustom,
   todayKey,
@@ -164,7 +168,7 @@ export function DateRangeFilter({
       : `${dayLabel(committedStart)} – ${dayLabel(committedEnd)}`;
 
   function go(range?: string, from?: string, to?: string, nextFromHour?: number, nextToHour?: number) {
-    router.push(buildUrl(activeFlow, activeCountry, section, range, from, to, nextFromHour, nextToHour));
+    router.push(buildUrl(activeFlow, activeCountry, section, range, from, to, nextFromHour, nextToHour, revenueMode));
   }
 
   function handleQuickSet(day: string) {
@@ -209,7 +213,7 @@ export function DateRangeFilter({
             return (
               <a
                 key={p.id}
-                href={buildUrl(activeFlow, activeCountry, section, p.id)}
+                href={buildUrl(activeFlow, activeCountry, section, p.id, undefined, undefined, undefined, undefined, revenueMode)}
                 onClick={(e) => {
                   e.preventDefault();
                   setShowCustom(false);
