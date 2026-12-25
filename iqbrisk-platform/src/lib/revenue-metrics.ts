@@ -1,5 +1,6 @@
 import { offerFor } from "./config";
 import { isMetaDateRangeValid, META_FUNNELS, type MetaDateRange } from "./meta-insights";
+import { isTestStoredFlow } from "./test-flows";
 
 /** One charged unit price, in the currency Stripe used. */
 export type ChargedPrice = {
@@ -305,7 +306,7 @@ export function profitWindow(input: {
   if (input.flow === "all") return { ok: true, funnels: [...META_FUNNELS] };
   if (input.flow === "test") return { ok: true, funnels: ["/test"] };
   if (input.flow === "quiz") return { ok: true, funnels: ["/quiz"] };
-  if (input.flow === "default" || input.flow === "circles" || input.flow === "triangles" || input.flow === "horizon") {
+  if (isTestStoredFlow(input.flow)) {
     return { ok: false, reason: "Прибыль по варианту сплита недоступна: расход Meta общий для всей посадки /test. Откройте вкладку /test." };
   }
   return { ok: false, reason: "Прибыль доступна для всех потоков, /test и /quiz." };

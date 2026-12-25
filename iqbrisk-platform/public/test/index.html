@@ -1729,21 +1729,18 @@ async function loadPack(){QUIZ_LOCALE=pickLocale();const en=await fetch('i18n/en
   if(Object.keys(nextUtm).length){st.utm=nextUtm;save()}
   const qFlow=QS_.get('flow')||QS_.get('test')||QS_.get('v');
   const splitKey='iqb_test_split';
-  const splitOk=f=>f==='default'||f==='horizon';
   let savedSplit='';try{savedSplit=localStorage.getItem(splitKey)||''}catch(e){}
   const quizBusy=()=>{try{if(st.startedAt)return true;if(st.ans&&Object.keys(st.ans).length)return true;const h=(location.hash||'').replace(/^#/,'');if(h&&h!=='q01')return true}catch(e){}return false};
   const triangleInProgress=()=>{try{if(st.ans&&st.ans.q02!=null)return true;const h=(location.hash||'').replace(/^#/,'');if(h==='q02')return true;const wasTriangle=st.flow==='triangles';if(quizBusy()&&wasTriangle&&h&&h!=='q01'&&h!=='mword'&&h!=='q02b'&&!(st.ans&&st.ans.q02b!=null))return true}catch(e){}return false};
-  if(qFlow==='triangles'||(!qFlow&&triangleInProgress())){st.flow='triangles';save()}
-  else if(qFlow==='default'||qFlow==='horizon'){st.flow=qFlow;try{localStorage.setItem(splitKey,qFlow)}catch(e){}save()}
-  else if(qFlow==='circles'){st.flow='default';save()}
-  else if(qFlow){st.flow=qFlow;save()}
-  else if(splitOk(savedSplit)){st.flow=savedSplit;save()}
-  else if(quizBusy()){if(st.flow!=='horizon'&&st.flow!=='triangles')st.flow='default';save()}
-  else{st.flow=Math.random()<0.5?'default':'horizon';try{localStorage.setItem(splitKey,st.flow)}catch(e){}save()}
+  let qUrl='questions';
+  if(qFlow==='triangles'||(!qFlow&&triangleInProgress())){st.flow='triangles';save();qUrl='questions?flow=triangles'}
+  else if(qFlow==='circles'){st.flow='default';save();qUrl='questions'}
+  else if(qFlow){st.flow=qFlow;save();qUrl='questions?flow='+encodeURIComponent(qFlow)}
+  else if(quizBusy()){if(st.flow!=='horizon'&&st.flow!=='triangles')st.flow='default';save();qUrl='questions?flow='+encodeURIComponent(st.flow)}
+  else{qUrl='questions?assign=1'+(savedSplit?'&saved='+encodeURIComponent(savedSplit):'')}
   try{await loadPack()}catch(e){app.innerHTML='<div class="errbox" role="alert"><p>Something went wrong. Please try again.</p><button class="btn" onclick="location.reload()">Try again</button></div>';return}
-  const qUrl='questions'+(st.flow&&st.flow!=='default'?'?flow='+encodeURIComponent(st.flow):'');
   try{const data=await fetch(qUrl,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()});
-    if(data.flow){st.flow=data.flow;if(splitOk(data.flow))try{localStorage.setItem(splitKey,data.flow)}catch(e){}save()}
+    if(data.flow){st.flow=data.flow;const sv=Array.isArray(data.splitVariants)?data.splitVariants:['default','horizon'];if(sv.includes(data.flow))try{localStorage.setItem(splitKey,data.flow)}catch(e){}save()}
     applyQuestions(data);const byId={};data.questions.forEach(q=>byId[q.id]=q);
     const seen={},built=[];
     (data.order||[]).forEach(function(id){if(seen[id])return;seen[id]=1;

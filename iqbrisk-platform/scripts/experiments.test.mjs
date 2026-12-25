@@ -1,0 +1,77 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import {
+  ACTIVE_TEST_EXPERIMENT,
+  isHistoricalTestFlow,
+  isTestStoredFlow,
+  normalizeExperimentTraffic,
+  resolveExperimentFlow,
+} from "../src/lib/test-flows.ts";
+
+test("isTestStoredFlow and isHistoricalTestFlow cover all /test variants", () => {
+  assert.equal(isTestStoredFlow("default"), true);
+  assert.equal(isTestStoredFlow("horizon"), true);
+  assert.equal(isTestStoredFlow("circles"), true);
+  assert.equal(isTestStoredFlow("triangles"), true);
+  assert.equal(isTestStoredFlow("quiz"), false);
+  assert.equal(isTestStoredFlow(null), false);
+  assert.equal(isTestStoredFlow(undefined), false);
+
+  assert.equal(isHistoricalTestFlow("circles"), true);
+  assert.equal(isHistoricalTestFlow("triangles"), true);
+  assert.equal(isHistoricalTestFlow("default"), false);
+  assert.equal(isHistoricalTestFlow("horizon"), false);
+});
+
+test("normalizeExperimentTraffic forces 0 for winner_a and 100 for winner_b", () => {
+  assert.equal(normalizeExperimentTraffic("winner_a", 50), 0);
+  assert.equal(normalizeExperimentTraffic("winner_b", 50), 100);
+  assert.equal(normalizeExperimentTraffic("running", 50), 50);
+  assert.equal(normalizeExperimentTraffic("running", 140), 100);
+  assert.equal(normalizeExperimentTraffic("running", -10), 0);
+  assert.equal(normalizeExperimentTraffic("running", 33.6), 34);
+  assert.equal(normalizeExperimentTraffic("running", Number.NaN), ACTIVE_TEST_EXPERIMENT.defaultTrafficB);
+});
+
+test("resolveExperimentFlow overrides stale savedFlow once a winner is picked", () => {
+  assert.equal(
+    resolveExperimentFlow(
+      { variantA: "default", variantB: "horizon", trafficB: 0, status: "winner_a" },
+      { savedFlow: "horizon", random: 0.99 },
+    ),
+    "default",
+  );
+  assert.equal(
+    resolveExperimentFlow(
+      { variantA: "default", variantB: "horizon", trafficB: 100, status: "winner_b" },
+      { savedFlow: "default", random: 0.01 },
+    ),
+    "horizon",
+  );
+});
+
+test("resolveExperimentFlow keeps savedFlow sticky while running with split traffic", () => {
+  const running = { variantA: "default", variantB: "horizon", trafficB: 50, status: "running" };
+  assert.equal(resolveExperimentFlow(running, { savedFlow: "default", random: 0.99 }), "default");
+  assert.equal(resolveExperimentFlow(running, { savedFlow: "horizon", random: 0.01 }), "horizon");
+  assert.equal(resolveExperimentFlow(running, { savedFlow: "triangles", random: 0.1 }), "horizon");
+  assert.equal(resolveExperimentFlow(running, { savedFlow: null, random: 0.49 }), "horizon");
+  assert.equal(resolveExperimentFlow(running, { savedFlow: null, random: 0.5 }), "default");
+});
+
+test("resolveExperimentFlow honors 0% and 100% trafficB even when status is running", () => {
+  assert.equal(
+    resolveExperimentFlow(
+      { variantA: "default", variantB: "horizon", trafficB: 0, status: "running" },
+      { savedFlow: "horizon", random: 0.0 },
+    ),
+    "default",
+  );
+  assert.equal(
+    resolveExperimentFlow(
+      { variantA: "default", variantB: "horizon", trafficB: 100, status: "running" },
+      { savedFlow: "default", random: 0.99 },
+    ),
+    "horizon",
+  );
+});

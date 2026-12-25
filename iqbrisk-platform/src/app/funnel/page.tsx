@@ -34,10 +34,13 @@ import {
   type RevenueReport,
 } from "@/lib/funnel";
 import { formatChargedPrices, type RenewalForecast, type TrialRenewalCohort } from "@/lib/revenue-metrics";
+import { getExperiment } from "@/lib/experiments";
 import { analyticsFlowLabel, getQuizFlows, isAnalyticsFlowParam, normalizeAnalyticsFlow, AFTER_QUIZ_STEPS, TEST_ANALYTICS_FLOW, TEST_SPLIT_VARIANT } from "@/lib/quiz-flows";
+import { ACTIVE_TEST_EXPERIMENT } from "@/lib/test-flows";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { DateRangeFilter } from "./DateRangeFilter";
 import { CountryPicker } from "./CountryPicker";
+import { ExperimentControl, type ExperimentView } from "./ExperimentControl";
 import { MetaAdsSection } from "./MetaAdsSection";
 import { MembersDeadSection, MembersLevelsSection, MembersOverviewSection } from "./MembersSection";
 import { membersDeadReport, membersDynamics, membersLevelsReport, membersOverview } from "@/lib/members-report";
@@ -1021,19 +1024,28 @@ function PaymentMethodsSection({ groups }: { groups: PaymentMethodGroup[] }) {
   );
 }
 
-function FlowComparisonTable({ comparison, activeFlow }: { comparison: FlowComparisonRow[]; activeFlow: string }) {
+function FlowComparisonTable({
+  comparison,
+  activeFlow,
+  experiment,
+}: {
+  comparison: FlowComparisonRow[];
+  activeFlow: string;
+  experiment?: ExperimentView | null;
+}) {
   const splitRows = comparison.filter((row) => row.flowId === "default" || row.flowId === TEST_SPLIT_VARIANT);
   const rows = activeFlow === TEST_ANALYTICS_FLOW || activeFlow === "default" || activeFlow === TEST_SPLIT_VARIANT
     ? splitRows
     : comparison;
   const bestRate = Math.max(...rows.map((r) => r.conversionRate ?? 0));
   const visitorsTotal = rows.reduce((sum, row) => sum + row.visitors, 0);
+  const isSplitTable = rows.length === 2 && rows.every((row) => row.flowId === "default" || row.flowId === TEST_SPLIT_VARIANT);
 
   return (
     <div className="card overflow-hidden">
       <div className="border-b border-line bg-surface-2/30 px-5 py-3">
         <h3 className="text-sm font-bold uppercase tracking-wider text-muted">
-          {rows.length === 2 && rows.every((row) => row.flowId === "default" || row.flowId === TEST_SPLIT_VARIANT)
+          {isSplitTable
             ? "Сплит-тест /test: A против B"
             : "Результаты вариантов теста"}
         </h3>
@@ -1096,6 +1108,7 @@ function FlowComparisonTable({ comparison, activeFlow }: { comparison: FlowCompa
           </tbody>
         </table>
       </div>
+      {experiment && <ExperimentControl experiment={experiment} />}
     </div>
   );
 }
@@ -2180,9 +2193,18 @@ export default async function FunnelPage({
       {/* Executive KPI Summary Cards */}
       <DynamicsCards cards={kpis} ctx={dynamicsCtx} gridClass="grid grid-cols-2 gap-4 lg:grid-cols-4" />
 
-      {(activeFlow === "all" || activeFlow === TEST_ANALYTICS_FLOW || activeFlow === "default" || activeFlow === TEST_SPLIT_VARIANT) && (
-        <FlowComparisonTable comparison={comparison} activeFlow={activeFlow} />
-      )}
+      {(activeFlow === "all" || activeFlow === TEST_ANALYTICS_FLOW || activeFlow === "default" || activeFlow === TEST_SPLIT_VARIANT) && (() => {
+        const exp = getExperiment(ACTIVE_TEST_EXPERIMENT.id);
+        const experimentView: ExperimentView = {
+          id: exp.id,
+          status: exp.status,
+          trafficB: exp.trafficB,
+          labelA: ACTIVE_TEST_EXPERIMENT.labelA,
+          labelB: ACTIVE_TEST_EXPERIMENT.labelB,
+          updatedAt: exp.updatedAt ? exp.updatedAt.toISOString() : null,
+        };
+        return <FlowComparisonTable comparison={comparison} activeFlow={activeFlow} experiment={experimentView} />;
+      })()}
 
       {/* Visual Macro Milestone Funnel */}
       <div className="card p-5">

@@ -1,9 +1,13 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { z } from "zod";
 import { analyticsSecretOk, grantFunnelAccess, hasFunnelAccess } from "@/lib/funnel-access";
+import { setExperimentState } from "@/lib/experiments";
 import { dynamicsReport, getAvailableCountries, type DynamicsReport } from "@/lib/funnel";
 import { isAnalyticsFlowParam } from "@/lib/quiz-flows";
+import { ACTIVE_TEST_EXPERIMENT } from "@/lib/test-flows";
 import { analyticsKey, cachedAnalytics } from "@/lib/analytics-cache";
 
 export async function unlockFunnel(formData: FormData) {
@@ -11,6 +15,43 @@ export async function unlockFunnel(formData: FormData) {
   if (!analyticsSecretOk(given)) redirect("/funnel?error=1");
   await grantFunnelAccess();
   redirect("/funnel");
+}
+
+const ExperimentUpdate = z.object({
+  id: z.literal(ACTIVE_TEST_EXPERIMENT.id),
+  mode: z.enum(["winner_a", "running_50", "winner_b"]),
+});
+
+/** Switches traffic allocation for the active /test split experiment. Same password gate as /funnel. */
+export async function updateSplitExperiment(input: {
+  id: string;
+  mode: "winner_a" | "running_50" | "winner_b";
+}) {
+  if (!(await hasFunnelAccess())) {
+    return { ok: false as const, error: "Нет доступа" };
+  }
+  const parsed = ExperimentUpdate.safeParse(input);
+  if (!parsed.success) {
+    return { ok: false as const, error: "Неверные параметры эксперимента" };
+  }
+
+  const state =
+    parsed.data.mode === "winner_a"
+      ? setExperimentState({ id: parsed.data.id, status: "winner_a", trafficB: 0 })
+      : parsed.data.mode === "winner_b"
+        ? setExperimentState({ id: parsed.data.id, status: "winner_b", trafficB: 100 })
+        : setExperimentState({ id: parsed.data.id, status: "running", trafficB: 50 });
+
+  revalidatePath("/funnel");
+  return {
+    ok: true as const,
+    state: {
+      id: state.id,
+      status: state.status,
+      trafficB: state.trafficB,
+      updatedAt: state.updatedAt ? state.updatedAt.toISOString() : null,
+    },
+  };
 }
 
 /** Per-day metrics for the dynamics views. Same password gate as the page itself. */

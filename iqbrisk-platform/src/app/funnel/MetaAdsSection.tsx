@@ -4,6 +4,7 @@ import { db } from "@/db";
 import { minorPerMajor } from "@/lib/format";
 import { resolveDateBounds, toUsdCents, type ResolvedDateBounds } from "@/lib/funnel";
 import { blendedAdRatios, readMetaCommerce, type PaymentTotals } from "@/lib/meta-commerce";
+import { isTestStoredFlow } from "@/lib/test-flows";
 import { DynamicsCards, type DynamicsCard } from "./dynamics/DynamicsCards";
 import { sliceView, type DynamicsView } from "./dynamics/metrics";
 import {
@@ -189,7 +190,7 @@ export function MetaAdsSection({ activeFlow, selectedCountry, dateBounds }: {
   });
   const status = selectedCountry
     ? "Выберите все страны, чтобы увидеть результаты Meta Ads. Здесь итоги рекламного аккаунта и кампаний."
-    : activeFlow === "default" || activeFlow === "half_v2" || activeFlow === "circles" || activeFlow === "triangles" || activeFlow === "horizon"
+    : isTestStoredFlow(activeFlow) || activeFlow === "half_v2"
       ? "Meta Ads считаются для всей посадки /test. Откройте вкладку /test, чтобы увидеть расход и прибыль."
     : !funnels.length
       ? "Отчёт Meta Ads доступен только для /test и /quiz."

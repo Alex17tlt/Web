@@ -1,5 +1,28 @@
 import quizFile from "../../content/quiz.json";
 import flowsFile from "../../content/quiz-flows.json";
+import {
+  isHistoricalTestFlow,
+  isTestStoredFlow,
+  TEST_ANALYTICS_FLOW,
+  TEST_CIRCLES_VARIANT,
+  TEST_HISTORICAL_FLOWS,
+  TEST_ORIGINAL_VARIANT,
+  TEST_RETIRED_VARIANT,
+  TEST_SPLIT_FLOWS,
+  TEST_SPLIT_VARIANT,
+} from "./test-flows";
+
+export {
+  isHistoricalTestFlow,
+  isTestStoredFlow,
+  TEST_ANALYTICS_FLOW,
+  TEST_CIRCLES_VARIANT,
+  TEST_HISTORICAL_FLOWS,
+  TEST_ORIGINAL_VARIANT,
+  TEST_RETIRED_VARIANT,
+  TEST_SPLIT_FLOWS,
+  TEST_SPLIT_VARIANT,
+};
 
 export type QuizFlow = {
   id: string;
@@ -37,22 +60,6 @@ export const AFTER_QUIZ_STEPS = [
   "upsell",
   "dashboard",
 ];
-
-/** Combined /test analytics filter: current quiz, historical Q2 ids, and the horizon halfway split. */
-export const TEST_ANALYTICS_FLOW = "test";
-export const TEST_SPLIT_VARIANT = "horizon";
-export const TEST_CIRCLES_VARIANT = "circles";
-export const TEST_RETIRED_VARIANT = "triangles";
-export const TEST_SPLIT_FLOWS = ["default", TEST_SPLIT_VARIANT, TEST_CIRCLES_VARIANT, TEST_RETIRED_VARIANT] as const;
-export const TEST_HISTORICAL_FLOWS = [TEST_CIRCLES_VARIANT, TEST_RETIRED_VARIANT] as const;
-
-export function isTestStoredFlow(flowId?: string | null): boolean {
-  return Boolean(flowId && (TEST_SPLIT_FLOWS as readonly string[]).includes(flowId));
-}
-
-export function isHistoricalTestFlow(flowId?: string | null): boolean {
-  return Boolean(flowId && (TEST_HISTORICAL_FLOWS as readonly string[]).includes(flowId));
-}
 
 /** Historical Q2 URLs (`circles`, `triangles`) resolve to the combined /test funnel. */
 export function normalizeAnalyticsFlow(flowId?: string | null): string {

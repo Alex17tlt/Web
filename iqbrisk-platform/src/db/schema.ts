@@ -308,6 +308,18 @@ export const memberActivity = sqliteTable(
   (t) => [uniqueIndex("member_activity_user_day_idx").on(t.userId, t.day), index("member_activity_day_idx").on(t.day)],
 );
 
+/** Runtime control for A/B split tests (traffic allocation and winner selection). */
+export const experiments = sqliteTable("experiments", {
+  id: text("id").primaryKey(),
+  variantA: text("variant_a").notNull(),
+  variantB: text("variant_b").notNull(),
+  /** Percentage of new traffic routed to variantB when status is "running" (0–100). */
+  trafficB: integer("traffic_b").notNull().default(50),
+  status: text("status", { enum: ["running", "winner_a", "winner_b"] }).notNull().default("running"),
+  updatedAt: integer("updated_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date()),
+});
+
+export type Experiment = typeof experiments.$inferSelect;
 export type ActivityLog = typeof activityLog.$inferSelect;
 export type UserAchievement = typeof userAchievements.$inferSelect;
 export type Lead = typeof leads.$inferSelect;

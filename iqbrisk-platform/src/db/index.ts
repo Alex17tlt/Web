@@ -225,6 +225,20 @@ export function ensureCheckoutUtmColumn(sqlite: Database.Database) {
   } catch {}
 }
 
+/** Runtime A/B split-test controls. Safe to run on every start; db:push creates the same on fresh databases. */
+function ensureExperimentsTable(sqlite: Database.Database) {
+  sqlite.exec(`
+    CREATE TABLE IF NOT EXISTS experiments (
+      id text PRIMARY KEY NOT NULL,
+      variant_a text NOT NULL,
+      variant_b text NOT NULL,
+      traffic_b integer NOT NULL DEFAULT 50,
+      status text NOT NULL DEFAULT 'running',
+      updated_at integer NOT NULL
+    );
+  `);
+}
+
 function open() {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   const sqlite = new Database(file);
@@ -240,6 +254,7 @@ function open() {
   ensureMemberActivityStorage(sqlite);
   ensureSubscriptionPaymentFailure(sqlite);
   ensureCancellationEventsTable(sqlite);
+  ensureExperimentsTable(sqlite);
   return drizzle(sqlite, { schema });
 }
 
