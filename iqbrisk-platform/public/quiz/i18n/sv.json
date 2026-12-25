@@ -556,5 +556,15 @@
     "log": "Logiskt resonemang",
     "num": "Numerisk förmåga",
     "mem": "Arbetsminne"
+  },
+  "horizon": {
+    "title": "Du är bland de <em>bästa 2 %</em>",
+    "sub": "Bara lite kvar.",
+    "pace": "Tempo",
+    "logic": "Logik",
+    "logicVal": "Stark",
+    "btn": "Fortsätt",
+    "start": "Starta",
+    "iq": "IQ-poäng"
   }
 }

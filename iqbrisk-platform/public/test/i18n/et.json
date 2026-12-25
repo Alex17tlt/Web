@@ -556,5 +556,15 @@
     "log": "Loogiline mõtlemine",
     "num": "Arvutamisoskus",
     "mem": "Töömälu"
+  },
+  "horizon": {
+    "title": "You're in the <em>top 2%</em>",
+    "sub": "Just a bit left.",
+    "pace": "Pace",
+    "logic": "Logic",
+    "logicVal": "Strong",
+    "btn": "Keep going",
+    "start": "Start",
+    "iq": "IQ score"
   }
 }

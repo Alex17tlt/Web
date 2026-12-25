@@ -492,7 +492,7 @@ function modeConfig(mode) {
     case "quiz":
       return {
         skip: shouldSkipQuiz,
-        note: `Note: In questions.q10.options, a..e are space objects and f ("Submarine") is the odd one out. In questions.q23, overtaking 3rd place puts you in 3rd place (option c). In questions.q33.options, keep all 6 options as distinct single concrete nouns, with option d translating "Station".`,
+        note: `Note: In questions.q10.options, a..e are space objects and f ("Submarine") is the odd one out. In questions.q23, overtaking 3rd place puts you in 3rd place (option c). In questions.q33.options, keep all 6 options as distinct single concrete nouns, with option d translating "Station". On the horizon halfway screen, keep the HTML tag <em> in horizon.title and keep the digits 2%. Keep "IQ" in horizon.iq. Keep horizon.start, horizon.pace, horizon.logic, horizon.logicVal and horizon.btn short so the card and chips do not overflow.`,
       };
     case "member-test":
       return {
@@ -674,7 +674,7 @@ const TARGETS = [
   // --- Whole files, translated once when the locale file is missing ---
   { id: "quiz", type: "json", mode: "quiz", en: "public/test/i18n/en.json", out: "public/test/i18n/{lang}.json" },
   // public/quiz is a mirror of public/test: copied, never translated twice.
-  // New quiz strings (including split-test questions such as q02b) are picked up from public/test/i18n/en.json.
+  // New quiz strings (split-test questions such as q02b, and the horizon halfway screen) are picked up from public/test/i18n/en.json.
   { id: "quiz-mirror", type: "copy", en: "public/quiz/i18n/en.json", from: "public/test/i18n/{lang}.json", out: "public/quiz/i18n/{lang}.json" },
   { id: "quick-iq", type: "json", mode: "test", en: "content/tests/quick-iq/i18n/en.json", out: "content/tests/quick-iq/i18n/{lang}.json" },
   { id: "matrix-reasoning", type: "json", mode: "test", en: "content/tests/matrix-reasoning/i18n/en.json", out: "content/tests/matrix-reasoning/i18n/{lang}.json" },
@@ -725,7 +725,12 @@ function pending(target, lang) {
   const out = outFor(target, lang);
   if (target.type === "copy") {
     const from = target.from.replace("{lang}", lang);
-    return exists(out) && fs.readFileSync(path.join(root, out), "utf8") === fs.readFileSync(path.join(root, from), "utf8") ? 0 : "new";
+    const same = exists(out) && exists(from) && fs.readFileSync(path.join(root, out), "utf8") === fs.readFileSync(path.join(root, from), "utf8");
+    if (!same) return "new";
+    // The mirrored source may still be missing new English keys; the copy must wait for that job.
+    const source = TARGETS.find((t) => t.out === target.from);
+    if (source && source.type !== "copy" && pending(source, lang) !== 0) return "new";
+    return 0;
   }
   if (!exists(out)) return "new";
   if (force && target.type !== "merge") return "new";
@@ -836,7 +841,23 @@ function fmtDuration(ms) {
   }
   await Promise.all(Array.from({ length: Math.min(MAX_JOBS, jobs.length) }, () => jobWorker()));
 
-  console.log(`\nDone in ${fmtDuration(Date.now() - started)}. ${finished}/${jobs.length} files written.`);
+  // Copy targets (quiz-mirror) can become stale after the source locale file is updated.
+  for (const target of activeTargets) {
+    if (target.type !== "copy") continue;
+    for (const lang of selectedLocales) {
+      if (pending(target, lang) === 0) continue;
+      console.log(`\n[copy] ${lang}  ${target.id}`);
+      try {
+        await runTarget(target, lang);
+        finished++;
+      } catch (err) {
+        failures.push({ target, lang });
+        console.error(`[FAILED] ${lang} ${target.id}: ${err.message}`);
+      }
+    }
+  }
+
+  console.log(`\nDone in ${fmtDuration(Date.now() - started)}. ${finished} file${finished === 1 ? "" : "s"} written.`);
   if (failures.length) {
     console.error(`${failures.length} failed (run the same command again to retry just those):`);
     for (const f of failures) console.error(`  ${f.lang} ${f.target.id}`);

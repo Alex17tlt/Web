@@ -25,6 +25,16 @@
     ],
     "btn": "Continue"
   },
+  "horizon": {
+    "title": "You're in the <em>top 2%</em>",
+    "sub": "Just a bit left.",
+    "pace": "Pace",
+    "logic": "Logic",
+    "logicVal": "Strong",
+    "btn": "Keep going",
+    "start": "Start",
+    "iq": "IQ score"
+  },
   "email": {
     "title": "Where should we send your <em>IQ Certificate</em>?",
     "sub": "Enter your email to unlock your full IQ analysis and personal cognitive profile.",

@@ -556,5 +556,15 @@
     "log": "Razonamiento lógico",
     "num": "Habilidad numérica",
     "mem": "Memoria de trabajo"
+  },
+  "horizon": {
+    "title": "Estás en el <em>2% superior</em>",
+    "sub": "Queda un poquito.",
+    "pace": "Ritmo",
+    "logic": "Lógica",
+    "logicVal": "Fuerte",
+    "btn": "Sigue así",
+    "start": "Empezar",
+    "iq": "Puntuación IQ"
   }
 }

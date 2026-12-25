@@ -556,5 +556,15 @@
     "log": "Raisonnement logique",
     "num": "Aptitude numérique",
     "mem": "Mémoire de travail"
+  },
+  "horizon": {
+    "title": "Tu es dans le <em>top 2%</em>",
+    "sub": "Plus qu'un petit peu.",
+    "pace": "Rythme",
+    "logic": "Logique",
+    "logicVal": "Fort",
+    "btn": "Continue",
+    "start": "Commencer",
+    "iq": "Score IQ"
   }
 }

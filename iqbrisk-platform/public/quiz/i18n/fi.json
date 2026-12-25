@@ -556,5 +556,15 @@
     "log": "Looginen päättely",
     "num": "Numeerinen kyky",
     "mem": "Työmuisti"
+  },
+  "horizon": {
+    "title": "Olet <em>parhaan 2 %:n</em> joukossa",
+    "sub": "Vain vähän jäljellä.",
+    "pace": "Tahti",
+    "logic": "Logiikka",
+    "logicVal": "Vahva",
+    "btn": "Jatka",
+    "start": "Aloita",
+    "iq": "IQ-tulos"
   }
 }

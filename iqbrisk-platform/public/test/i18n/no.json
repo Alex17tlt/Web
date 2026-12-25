@@ -556,5 +556,15 @@
     "log": "Logisk resonnering",
     "num": "Tallforståelse",
     "mem": "Arbeidsminne"
+  },
+  "horizon": {
+    "title": "Du er blant <em>topp 2%</em>",
+    "sub": "Bare litt igjen.",
+    "pace": "Tempo",
+    "logic": "Logikk",
+    "logicVal": "Sterk",
+    "btn": "Fortsett",
+    "start": "Start",
+    "iq": "IQ-score"
   }
 }
