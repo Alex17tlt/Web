@@ -686,12 +686,12 @@ export function funnelReport(since: Date | null, until: Date | null = null, flow
   const byStep = stepCounts(since, until, flowId, country);
   const steps = getFlowSteps(flowId);
   const baseline = steps.length ? (byStep.get(steps[0].id) ?? 0) : 0;
-  const combinedSplit = !flowId || flowId === "all" || flowId === TEST_ANALYTICS_FLOW;
+  const combinedSplit = !flowId || flowId === "all" || flowId === TEST_ANALYTICS_FLOW || flowId === "default";
   const rows: FunnelRow[] = [];
   let prevPeople: number | null = null;
 
   for (const step of steps) {
-    // In combined views, merge A (q02) and B (q02b) into one continuous Вопрос 2 row.
+    // Merge historical triangles (q02) and current circles (q02b) into one Вопрос 2 row.
     if (combinedSplit && step.id === "q02b") continue;
     const isCombinedQ2 = combinedSplit && step.id === "q02";
     const people = isCombinedQ2 ? combinedQ2People(since, until, flowId, country) : (byStep.get(step.id) ?? 0);

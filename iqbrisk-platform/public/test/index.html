@@ -1586,17 +1586,17 @@ async function loadPack(){QUIZ_LOCALE=pickLocale();const en=await fetch('i18n/en
   if(u.source||u.medium||u.campaign){st.utm=Object.fromEntries(Object.entries(u).filter(([,v])=>v));save()}
   const qFlow=QS_.get('flow')||QS_.get('test')||QS_.get('v');
   const splitKey='iqb_test_split';
-  const splitOk=f=>f==='default'||f==='circles';
+  let savedSplit='';try{savedSplit=localStorage.getItem(splitKey)||''}catch(e){}
   const quizBusy=()=>{try{if(st.startedAt)return true;if(st.ans&&Object.keys(st.ans).length)return true;const h=(location.hash||'').replace(/^#/,'');if(h&&h!=='q01')return true}catch(e){}return false};
-  if(qFlow){st.flow=qFlow;if(splitOk(qFlow))try{localStorage.setItem(splitKey,qFlow)}catch(e){}save()}
-  else{let saved='';try{saved=localStorage.getItem(splitKey)||''}catch(e){}
-    if(splitOk(saved)){st.flow=saved;save()}
-    else if(quizBusy()){if(!st.flow)st.flow='default';save()}
-    else{st.flow=Math.random()<0.5?'default':'circles';try{localStorage.setItem(splitKey,st.flow)}catch(e){}save()}}
+  const triangleInProgress=()=>{try{if(st.ans&&st.ans.q02!=null)return true;const h=(location.hash||'').replace(/^#/,'');if(h==='q02')return true;const wasTriangle=savedSplit==='default'||st.flow==='triangles';if(quizBusy()&&wasTriangle&&h&&h!=='q01'&&h!=='mword'&&h!=='q02b'&&!(st.ans&&st.ans.q02b!=null))return true}catch(e){}return false};
+  try{localStorage.removeItem(splitKey)}catch(e){}
+  if(qFlow==='triangles'||(!qFlow&&triangleInProgress())){st.flow='triangles';save()}
+  else if(qFlow&&qFlow!=='default'&&qFlow!=='circles'){st.flow=qFlow;save()}
+  else{st.flow='default';save()}
   try{await loadPack()}catch(e){app.innerHTML='<div class="errbox" role="alert"><p>Something went wrong. Please try again.</p><button class="btn" onclick="location.reload()">Try again</button></div>';return}
   const qUrl='questions'+(st.flow&&st.flow!=='default'?'?flow='+encodeURIComponent(st.flow):'');
   try{const data=await fetch(qUrl,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()});
-    if(data.flow){st.flow=data.flow;if(splitOk(data.flow))try{localStorage.setItem(splitKey,data.flow)}catch(e){}save()}
+    if(data.flow){st.flow=data.flow;save()}
     applyQuestions(data);const byId={};data.questions.forEach(q=>byId[q.id]=q);
     const seen={},built=[];
     (data.order||[]).forEach(function(id){if(seen[id])return;seen[id]=1;

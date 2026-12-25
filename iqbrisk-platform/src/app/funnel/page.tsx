@@ -1516,7 +1516,7 @@ function AnalyticsHeader({
             /quiz
           </a>
           {availableFlows
-            .filter((f) => f.id !== "default" && f.id !== "quiz" && f.id !== TEST_SPLIT_VARIANT)
+            .filter((f) => f.id !== "default" && f.id !== "quiz" && f.id !== TEST_SPLIT_VARIANT && f.id !== "triangles")
             .map((f) => (
               <a
                 key={f.id}

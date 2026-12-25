@@ -38,10 +38,11 @@ export const AFTER_QUIZ_STEPS = [
   "dashboard",
 ];
 
-/** Combined /test analytics filter: original quiz plus the circles split variant. */
+/** Combined /test analytics filter: current quiz, the former circles split, and leftover triangle sessions. */
 export const TEST_ANALYTICS_FLOW = "test";
 export const TEST_SPLIT_VARIANT = "circles";
-export const TEST_SPLIT_FLOWS = ["default", TEST_SPLIT_VARIANT] as const;
+export const TEST_RETIRED_VARIANT = "triangles";
+export const TEST_SPLIT_FLOWS = ["default", TEST_SPLIT_VARIANT, TEST_RETIRED_VARIANT] as const;
 
 export const SCREEN_LABELS: Record<string, string> = {
   mword: "Запомнить слово",
@@ -237,6 +238,7 @@ export function analyticsFlowLabel(flowId: string, flows = getQuizFlows()): stri
   if (flowId === TEST_ANALYTICS_FLOW) return "/test";
   if (flowId === "default") return "/test original";
   if (flowId === TEST_SPLIT_VARIANT) return "/test new";
+  if (flowId === TEST_RETIRED_VARIANT) return "/test triangles";
   if (flowId === "quiz") return "/quiz";
   return flows[flowId]?.name ?? flowId;
 }
@@ -248,21 +250,29 @@ function usesCombinedTestSteps(flowId?: string | null) {
 /** Build the list of funnel steps for a specific flow. */
 export function getFlowSteps(flowId?: string | null): { id: string; label: string }[] {
   const combined = usesCombinedTestSteps(flowId);
+  const mergeHistoricalQ2 = combined || flowId === "default";
   const flow = combined ? getQuizFlow("default") : getQuizFlow(flowId);
   const steps: { id: string; label: string }[] = [];
   const seen = new Set<string>();
   let questionNumber = 0;
+  let mergedQ2 = false;
 
   for (const id of flow.order) {
     if (seen.has(id)) continue;
     seen.add(id);
     if (KNOWN_QUESTION_IDS.has(id)) {
       questionNumber++;
-      if (combined && id === "q02") {
-        steps.push({ id, label: "Вопрос 2 · A: треугольники" });
-        if (KNOWN_QUESTION_IDS.has("q02b") && !seen.has("q02b")) {
-          seen.add("q02b");
-          steps.push({ id: "q02b", label: "Вопрос 2 · B: круги" });
+      if (mergeHistoricalQ2 && (id === "q02" || id === "q02b")) {
+        if (!mergedQ2) {
+          mergedQ2 = true;
+          if (KNOWN_QUESTION_IDS.has("q02")) {
+            seen.add("q02");
+            steps.push({ id: "q02", label: "Вопрос 2 · A: треугольники" });
+          }
+          if (KNOWN_QUESTION_IDS.has("q02b")) {
+            seen.add("q02b");
+            steps.push({ id: "q02b", label: "Вопрос 2 · B: круги" });
+          }
         }
       } else {
         steps.push({ id, label: `Вопрос ${questionNumber}` });
