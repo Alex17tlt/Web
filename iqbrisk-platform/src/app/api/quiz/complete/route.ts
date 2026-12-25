@@ -7,6 +7,7 @@ import { loggerProvider, posthogLogger } from "@/instrumentation";
 import { jsonError, jsonResponse, preflight } from "@/lib/cors";
 import { captureServerEvent } from "@/lib/posthog-server";
 import { scoreAttempt } from "@/lib/scoring";
+import { UtmSchema, cleanUtm, utmEventProps } from "@/lib/utm";
 
 const Body = z.object({
   quizVersion: z.string().min(1).max(50),
@@ -23,7 +24,7 @@ const Body = z.object({
     )
     .min(1)
     .max(500),
-  utm: z.record(z.string(), z.string().max(300)).optional(),
+  utm: UtmSchema,
 });
 
 const toDate = (v?: string) => {
@@ -53,6 +54,7 @@ export async function POST(req: Request) {
   const { quizVersion, flow, answers, startedAt, finishedAt, utm } = parsed.data;
   const activeFlow = flow || quizVersion;
   const score = scoreAttempt(answers, activeFlow);
+  const utmTags = cleanUtm(utm);
   const id = crypto.randomUUID();
 
   db.insert(quizAttempts)
@@ -63,7 +65,7 @@ export async function POST(req: Request) {
       iqScore: score.iq,
       percentile: score.percentile,
       domainScores: score.domains,
-      utm: utm ?? null,
+      utm: utmTags,
       startedAt: toDate(startedAt),
       finishedAt: toDate(finishedAt),
     })
@@ -80,7 +82,7 @@ export async function POST(req: Request) {
   await captureServerEvent({
     request: req,
     event: "quiz_attempt_completed",
-    properties: { quiz_flow: activeFlow, answer_count: answers.length },
+    properties: { quiz_flow: activeFlow, answer_count: answers.length, ...utmEventProps(utmTags) },
   });
   after(async () => {
     await loggerProvider?.forceFlush().catch(() => {});

@@ -5,10 +5,11 @@ import { appUrl } from "@/lib/config";
 import { jsonError, jsonResponse, preflight } from "@/lib/cors";
 import { countryFrom } from "@/lib/geo";
 import { activeMember } from "@/lib/queries";
+import { UtmSchema, cleanUtm } from "@/lib/utm";
 
 const Body = z.object({
   email: z.string().trim().toLowerCase().email().max(254),
-  utm: z.record(z.string(), z.string().max(300)).optional(),
+  utm: UtmSchema,
 });
 
 export function OPTIONS(req: Request) {
@@ -20,7 +21,7 @@ export async function POST(req: Request) {
   if (!parsed.success) return jsonError(req, 400, "invalid_body", "Invalid email.");
 
   const { email, utm } = parsed.data;
-  const tags = utm && Object.keys(utm).length ? utm : null;
+  const tags = cleanUtm(utm);
   const country = countryFrom(req.headers);
   const now = new Date();
   const refresh: { updatedAt: Date; utm?: Record<string, string>; country?: string } = { updatedAt: now };

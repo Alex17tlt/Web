@@ -12,6 +12,7 @@ import { createElementsCheckout } from "@/lib/payments/stripe";
 import { captureServerEvent } from "@/lib/posthog-server";
 import { funnelSessionOk } from "@/lib/funnel";
 import { activeMember, getLatestSubscription, hasAccess } from "@/lib/queries";
+import { UtmSchema, cleanUtm, utmEventProps } from "@/lib/utm";
 
 const Body = z.object({
   attemptId: z.string().min(1).max(100),
@@ -22,6 +23,7 @@ const Body = z.object({
   fbclid: z.string().max(500).optional(),
   devBypass: z.string().max(200).optional(),
   sessionId: z.string().max(80).optional(),
+  utm: UtmSchema,
 });
 
 /** True only when DEV_CHECKOUT_SECRET is set and the quiz sent that exact value. */
@@ -54,11 +56,12 @@ export async function POST(req: Request) {
   const funnelSessionId = funnelSessionOk(sessionId) ? sessionId : null;
   const devBypass = parsed.data.devBypass?.trim() ?? "";
   const attempt = db
-    .select({ id: quizAttempts.id, userId: quizAttempts.userId })
+    .select({ id: quizAttempts.id, userId: quizAttempts.userId, utm: quizAttempts.utm })
     .from(quizAttempts)
     .where(eq(quizAttempts.id, attemptId))
     .get();
   if (!attempt) return jsonError(req, 404, "attempt_not_found", "Unknown attemptId.");
+  const checkoutUtm = cleanUtm(parsed.data.utm) ?? cleanUtm(attempt.utm);
 
   // Never start a second subscription: attempt already paid for, or email already a member.
   // The quiz just follows checkoutUrl, so we send them to sign in instead of the payment page.
@@ -94,12 +97,13 @@ export async function POST(req: Request) {
         consentAt: now,
         withdrawalWaiverAt: withdrawalConsent ? now : null,
         funnelSessionId,
+        utm: checkoutUtm,
       })
       .run();
     await captureServerEvent({
       request: req,
       event: "checkout_started",
-      properties: { payment_provider: "fake", currency, amount_cents: trialMinor },
+      properties: { payment_provider: "fake", currency, amount_cents: trialMinor, ...utmEventProps(checkoutUtm) },
     });
     const fbParam = parsed.data.fbclid && /^[A-Za-z0-9_-]{1,500}$/.test(parsed.data.fbclid) ? `&fbclid=${encodeURIComponent(parsed.data.fbclid)}` : "";
     return jsonResponse(req, { checkoutUrl: appUrl(`/api/auth/handoff?ref=${id}${fbParam}`) });
@@ -120,6 +124,7 @@ export async function POST(req: Request) {
       consentAt: now,
       withdrawalWaiverAt: withdrawalConsent ? now : null,
       funnelSessionId,
+      utm: checkoutUtm,
     })
     .returning()
     .get();
@@ -127,7 +132,7 @@ export async function POST(req: Request) {
   await captureServerEvent({
     request: req,
     event: "checkout_started",
-    properties: { payment_provider: provider.name, currency, amount_cents: trialMinor },
+    properties: { payment_provider: provider.name, currency, amount_cents: trialMinor, ...utmEventProps(checkoutUtm) },
   });
 
   const fbParam = parsed.data.fbclid && /^[A-Za-z0-9_-]{1,500}$/.test(parsed.data.fbclid) ? `&fbclid=${encodeURIComponent(parsed.data.fbclid)}` : "";

@@ -939,7 +939,7 @@ function submitAnswers(){
   const answers=QUIZ.filter(q=>st.ans[q.id]!==undefined).map(q=>({questionId:q.id,answerId:q.optIds[st.ans[q.id]],timeMs:st.times[q.id]||0}));
   if(!answers.length&&getAttempt())return Promise.resolve(getAttempt());   // already sent earlier
   const body={quizVersion:QUIZ_VERSION,flow:st.flow||'default',startedAt:st.startedAt||new Date().toISOString(),finishedAt:new Date().toISOString(),answers};
-  if(st.utm)body.utm=st.utm;
+  if(st.utm&&Object.keys(st.utm).length)body.utm=st.utm;
   return api('/api/quiz/complete',body).then(r=>{setAttempt(r.attemptId);st.ans={};st.times={};st.startedAt='';save();return r.attemptId});  // answers kept in localStorage until this succeeds
 }
 /* ===== RENDER / BIND ===== */
@@ -1385,7 +1385,7 @@ async function ensureSession(overrideEmail){
   const stripeReady=loadStripeJs();
   const job=(async()=>{
     const body={attemptId:id,email,consent:true,locale:QUIZ_LOCALE,flow:st.flow||'default'};
-    const sid=funnelId();if(sid)body.sessionId=sid;const fb=fbclid();if(fb)body.fbclid=fb;
+    const sid=funnelId();if(sid)body.sessionId=sid;const fb=fbclid();if(fb)body.fbclid=fb;if(st.utm&&Object.keys(st.utm).length)body.utm=st.utm;
     const r=await api('/api/checkout',body);
     if(ticket!==gen)return;
     sessionEmail=email;
@@ -1431,7 +1431,7 @@ function bind(s){
     if(!emailOk(v)){er.textContent=CT.badEmail;return}
     saving=true; if(btn){btn.disabled=true;btn.textContent=CT.wait}
     const email=v.replace(/[<>&"]/g,''); st.email=email; save();
-    try{const body={email}; if(st.utm)body.utm=st.utm; const lr=await api('/api/quiz/lead',body); if(lr&&lr.isMember&&lr.loginUrl){window.location.replace(lr.loginUrl);return;}}
+    try{const body={email}; if(st.utm&&Object.keys(st.utm).length)body.utm=st.utm; const lr=await api('/api/quiz/lead',body); if(lr&&lr.isMember&&lr.loginUrl){window.location.replace(lr.loginUrl);return;}}
     catch(e){saving=false; if(btn){btn.disabled=false;btn.textContent=PACK.email.btn} er.textContent=CT.apiErr; return}
     fbMatch(email);fbTrack('Lead');
     ensureSession(email);
@@ -1505,7 +1505,7 @@ function bind(s){
         if(editing){st.email=v.replace(/[<>&"]/g,'');save();drawCoEm()}
         const id=getAttempt();if(!id){er.textContent=CT.noAttempt;return}
         paying=true;devBtn.disabled=true;const devLabel=devBtn.textContent;devBtn.textContent=CT.wait;er.textContent='';
-        try{const body={attemptId:id,email:st.email.replace(/[<>&"]/g,''),consent:true,locale:QUIZ_LOCALE,devBypass,flow:st.flow||'default'};const sid=funnelId();if(sid)body.sessionId=sid;const fb=fbclid();if(fb)body.fbclid=fb;const r=await api('/api/checkout',body);
+        try{const body={attemptId:id,email:st.email.replace(/[<>&"]/g,''),consent:true,locale:QUIZ_LOCALE,devBypass,flow:st.flow||'default'};const sid=funnelId();if(sid)body.sessionId=sid;const fb=fbclid();if(fb)body.fbclid=fb;if(st.utm&&Object.keys(st.utm).length)body.utm=st.utm;const r=await api('/api/checkout',body);
           if(!r||!r.checkoutUrl)throw new Error('checkout');window.location.replace(withFb(r.checkoutUrl))}
         catch(e){paying=false;devBtn.disabled=false;devBtn.textContent=devLabel;showPayError('dev',e)}};}
     drawCoEm();
@@ -1582,8 +1582,9 @@ async function loadPack(){QUIZ_LOCALE=pickLocale();const en=await fetch('i18n/en
     return;
   }
   fbclid();
-  const u={source:QS_.get('utm_source'),medium:QS_.get('utm_medium'),campaign:QS_.get('utm_campaign')};
-  if(u.source||u.medium||u.campaign){st.utm=Object.fromEntries(Object.entries(u).filter(([,v])=>v));save()}
+  const UTM_MAP=[['utm_source','source'],['utm_medium','medium'],['utm_campaign','campaign'],['utm_content','content'],['utm_adset_id','adset_id'],['utm_campaign_id','campaign_id'],['utm_ad_id','ad_id'],['utm_placement','placement']];
+  const nextUtm={};UTM_MAP.forEach(([q,k])=>{const v=(QS_.get(q)||'').trim().slice(0,300);if(v)nextUtm[k]=v;});
+  if(Object.keys(nextUtm).length){st.utm=nextUtm;save()}
   const qFlow=QS_.get('flow')||QS_.get('test')||QS_.get('v');
   const splitKey='iqb_test_split';
   let savedSplit='';try{savedSplit=localStorage.getItem(splitKey)||''}catch(e){}

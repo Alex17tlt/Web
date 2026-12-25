@@ -201,6 +201,30 @@ function ensureCancellationEventsTable(sqlite: Database.Database) {
   `);
 }
 
+/** Adds checkouts.utm for direct ad-creative attribution and backfills existing rows from quiz_attempts. */
+export function ensureCheckoutUtmColumn(sqlite: Database.Database) {
+  const table = sqlite.prepare("SELECT 1 AS ok FROM sqlite_master WHERE type = 'table' AND name = 'checkouts'").get();
+  if (!table) return;
+  const cols = sqlite.prepare("PRAGMA table_info(checkouts)").all() as { name: string }[];
+  if (!cols.some((col) => col.name === "utm")) {
+    sqlite.exec("ALTER TABLE checkouts ADD COLUMN utm text");
+  }
+  try {
+    sqlite.exec(`
+      UPDATE checkouts
+      SET utm = (
+        SELECT utm FROM quiz_attempts
+        WHERE quiz_attempts.id = checkouts.attempt_id AND quiz_attempts.utm IS NOT NULL
+      )
+      WHERE utm IS NULL
+        AND EXISTS (
+          SELECT 1 FROM quiz_attempts
+          WHERE quiz_attempts.id = checkouts.attempt_id AND quiz_attempts.utm IS NOT NULL
+        )
+    `);
+  } catch {}
+}
+
 function open() {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   const sqlite = new Database(file);
@@ -208,6 +232,7 @@ function open() {
   sqlite.pragma("foreign_keys = ON");
   sqlite.pragma("busy_timeout = 5000");
   addFunnelColumns(sqlite);
+  ensureCheckoutUtmColumn(sqlite);
   ensureSubscriptionRenewalsTable(sqlite);
   ensureActivityStorage(sqlite);
   ensureAchievementStorage(sqlite);

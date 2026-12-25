@@ -372,7 +372,7 @@ button:focus-visible {
 .iq-phone {
   position: relative;
   width: 100%;
-  height: 708px;
+  height: 734px;
   border-radius: 34px;
   background: var(--iq-bg);
   color: var(--iq-ink);
@@ -382,7 +382,7 @@ button:focus-visible {
   overflow: hidden;
   isolation: isolate;
 }
-.grid.with-base .iq-phone { height: 676px; }
+.grid.with-base .iq-phone { height: 704px; }
 body.compact-mode .iq-phone { height: 616px; }
 body.compact-mode .grid.with-base .iq-phone { height: 616px; }
 
@@ -640,14 +640,14 @@ body.compact-mode .base-list { gap: 8px; font-size: 12.5px; }
   border-radius: 99px;
   background: var(--iq-g-soft);
   color: var(--iq-g-ink);
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.01em;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 .va-h1 {
-  margin: 0 0 6px;
-  font-size: 24px;
+  margin: 0 0 5px;
+  font-size: 23px;
   line-height: 1.13;
   letter-spacing: -0.025em;
   font-weight: 800;
@@ -656,33 +656,33 @@ body.compact-mode .base-list { gap: 8px; font-size: 12.5px; }
 }
 .va-h1 em { font-style: normal; color: var(--iq-p); }
 .va-sub {
-  margin: 0 0 12px;
+  margin: 0 0 10px;
   text-align: center;
-  font-size: 13.5px;
-  line-height: 1.42;
+  font-size: 13px;
+  line-height: 1.4;
   color: var(--iq-mut);
   text-wrap: balance;
 }
 .va-canvas-box {
   position: relative;
   width: 100%;
-  border-radius: 22px;
+  border-radius: 20px;
   background: radial-gradient(circle at 50% 42%, #F6F2FF 0%, #F1FBF7 62%, #FFFFFF 100%);
   border: 1px solid var(--iq-line);
-  padding: 6px;
-  margin-bottom: 12px;
+  padding: 4px 6px 6px;
+  margin-bottom: 10px;
   flex: none;
 }
 .va-canvas-box canvas {
   display: block;
   width: 100%;
-  height: 210px;
+  height: 174px;
 }
 .va-canvas-legend {
   display: flex;
   justify-content: center;
   gap: 14px;
-  padding: 2px 0 4px;
+  padding: 2px 0 3px;
   font-size: 10.5px;
   font-weight: 700;
   color: var(--iq-mut);
@@ -701,13 +701,13 @@ body.compact-mode .base-list { gap: 8px; font-size: 12.5px; }
   border: 1.5px dashed #9D96BA;
 }
 .va-signal {
-  border-radius: 18px;
+  border-radius: 17px;
   border: 1px solid #DFD5FC;
   background: #FFFFFF;
   box-shadow: 0 10px 26px rgba(109, 61, 242, 0.08);
-  padding: 13px 14px;
+  padding: 11px 13px;
   display: grid;
-  gap: 10px;
+  gap: 8px;
 }
 .va-sig-top {
   display: flex;
@@ -786,7 +786,7 @@ body.compact-mode .va-pill { margin-bottom: 6px; padding: 4px 10px; font-size: 1
 body.compact-mode .va-h1 { font-size: 21px; margin-bottom: 4px; }
 body.compact-mode .va-sub { font-size: 12.5px; margin-bottom: 8px; }
 body.compact-mode .va-canvas-box { margin-bottom: 8px; padding: 4px; }
-body.compact-mode .va-canvas-box canvas { height: 158px; }
+body.compact-mode .va-canvas-box canvas { height: 132px; }
 body.compact-mode .va-signal { padding: 10px 12px; gap: 7px; }
 body.compact-mode .va-sig-desc { font-size: 11.5px; }
 
@@ -797,12 +797,12 @@ body.compact-mode .va-sig-desc { font-size: 11.5px; }
   overflow: hidden;
   background: var(--iq-dark);
   color: #FFFFFF;
-  padding: 18px 16px 16px;
+  padding: 15px 15px 14px;
   box-shadow: 0 18px 36px rgba(23, 20, 43, 0.24);
-  margin-bottom: 12px;
+  margin-bottom: 11px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
   flex: none;
 }
 .vb-hero canvas {
@@ -859,11 +859,11 @@ body.compact-mode .va-sig-desc { font-size: 11.5px; }
   color: transparent;
 }
 .vb-wave-spacer {
-  height: 122px;
+  height: 104px;
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  padding-bottom: 4px;
+  padding-bottom: 2px;
   font-family: var(--font-mono);
   font-size: 10px;
   color: rgba(231, 227, 255, 0.65);
@@ -899,10 +899,10 @@ body.compact-mode .va-sig-desc { font-size: 11.5px; }
 }
 .vb-hint {
   margin: 0;
-  font-size: 12.5px;
-  line-height: 1.44;
-  color: rgba(242, 240, 255, 0.88);
-  padding: 10px 12px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: rgba(242, 240, 255, 0.90);
+  padding: 9px 11px;
   border-radius: 13px;
   background: rgba(23, 195, 162, 0.12);
   border: 1px solid rgba(74, 233, 202, 0.25);
@@ -973,7 +973,7 @@ body.compact-mode .vb-sprint { padding: 10px 12px; }
 
 /* ====== VARIANT C: FROSTED RESULT PREVIEW ====== */
 .vc-h1 {
-  margin: 6px 0 6px;
+  margin: 12px 0 6px;
   font-size: 25px;
   line-height: 1.12;
   letter-spacing: -0.025em;
@@ -1093,7 +1093,7 @@ body.compact-mode .vb-sprint { padding: 10px 12px; }
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: blur(8.5px);
+  filter: blur(7.5px);
   user-select: none;
 }
 .vc-lock-chip {
@@ -1526,7 +1526,7 @@ body.compact-mode .vc-tchip { padding: 5px 9px; font-size: 11px; }
                     <span class="va-sig-band" data-bind="band">Strong signal</span>
                   </div>
                   <p class="va-sig-title" data-bind="trait">Pattern Recognition</p>
-                  <p class="va-sig-desc" data-bind="descA">You catch repeating visual rules early without over-checking.</p>
+                  <p class="va-sig-desc" data-bind="descA">You catch visual rules early and cleanly.</p>
                   <div class="va-sig-track" aria-hidden="true"><i id="va-fill" style="--fill:82%"></i></div>
                 </div>
                 <div class="va-locked-row">
@@ -1764,7 +1764,7 @@ body.compact-mode .vc-tchip { padding: 5px 9px; font-size: 11px; }
       fill: "84%",
       pace: "6.4s",
       blurNum: "124",
-      descA: "You catch repeating visual rules early without over-checking.",
+      descA: "You catch visual rules early and cleanly.",
       hintB: "<strong>Early read:</strong> Your pace puts you in the decisive solver group. Finish the last round to confirm your IQ band.",
       stickerTitle: "Strong pattern instinct",
       stickerSub: "Spotting visual rules ahead of pace",
@@ -1777,7 +1777,7 @@ body.compact-mode .vc-tchip { padding: 5px 9px; font-size: 11px; }
       fill: "88%",
       pace: "4.1s",
       blurNum: "128",
-      descA: "You react sharply to visual prompts while keeping a steady rhythm.",
+      descA: "You react sharply while keeping a steady rhythm.",
       hintB: "<strong>Early read:</strong> Rapid decision cadence detected. The final round checks precision under shifting rules.",
       stickerTitle: "Quick decision rhythm",
       stickerSub: "Moving briskly through visual cues",
@@ -1790,7 +1790,7 @@ body.compact-mode .vc-tchip { padding: 5px 9px; font-size: 11px; }
       fill: "80%",
       pace: "7.8s",
       blurNum: "121",
-      descA: "You stay deliberate on layered shapes and hidden details.",
+      descA: "You spot subtle details across layered shapes.",
       hintB: "<strong>Early read:</strong> Careful scanning style detected — common among strong spatial thinkers. Finish to lock your profile.",
       stickerTitle: "Sharp visual focus",
       stickerSub: "Noticing hidden layers calmly",
@@ -2134,9 +2134,9 @@ body.compact-mode .vc-tchip { padding: 5px 9px; font-size: 11px; }
     const heroRect = heroEl ? heroEl.getBoundingClientRect() : { top: 0, height: h };
     const spRect = spacerEl ? spacerEl.getBoundingClientRect() : { top: heroRect.top + h * 0.36, height: h * 0.28 };
     const yStart = Math.max(0, spRect.top - heroRect.top);
-    const bandH = Math.max(44, spRect.height - 16);
+    const bandH = Math.max(40, spRect.height - 24);
     const yEnd = yStart + bandH;
-    const yBase = yEnd - 8;
+    const yBase = yEnd - 10;
 
     // Subtle receding dot grid
     ctx.fillStyle = "rgba(255, 255, 255, 0.08)";

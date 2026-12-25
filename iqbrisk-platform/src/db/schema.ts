@@ -82,6 +82,7 @@ export const checkouts = sqliteTable("checkouts", {
   withdrawalWaiverAt: integer("withdrawal_waiver_at", { mode: "timestamp_ms" }),
   fulfilledAt: integer("fulfilled_at", { mode: "timestamp_ms" }),
   funnelSessionId: text("funnel_session_id"), // quiz browser session; null when the charge is outside the funnel
+  utm: text("utm", { mode: "json" }).$type<Record<string, string>>(), // ad attribution captured at checkout (falls back to attempt.utm)
   cardFunding: text("card_funding"), // "credit" | "debit" | "prepaid" | "unknown"; null if unrecorded or non-card
   createdAt: createdAt(),
 }, (t) => [index("checkouts_funnel_session_idx").on(t.funnelSessionId)]);
