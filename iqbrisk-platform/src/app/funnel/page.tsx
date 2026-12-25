@@ -1090,7 +1090,7 @@ function FlowComparisonTable({
                         </span>
                       )}
                     </div>
-                    <div className="text-xs text-muted">{row.flowId === "default" ? "Середина: текущий экран" : row.flowId === TEST_SPLIT_VARIANT ? "Середина: кривая прогресса" : row.flowId === "quiz" ? "/quiz" : row.flowId}</div>
+                    <div className="text-xs text-muted">{row.flowId === "default" ? "Середина: текущий экран" : row.flowId === TEST_SPLIT_VARIANT ? "Середина: новый экран с визуалом (топ 2%)" : row.flowId === "quiz" ? "/quiz" : row.flowId}</div>
                   </td>
                   <td className="px-4 py-3 text-right tabular-nums">{continuedLabel(trafficShare)}</td>
                   <td className="px-4 py-3 text-right tabular-nums">{row.visitors.toLocaleString()}</td>
