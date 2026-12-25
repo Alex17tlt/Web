@@ -127,7 +127,7 @@ export function ExperimentControl({ experiment }: { experiment: ExperimentView }
           {updatedLabel && (
             <span className="text-muted">изм. {updatedLabel}</span>
           )}
-          <span className="hidden text-muted sm:inline">· уже начатые сессии завершают свой вариант</span>
+          <span className="hidden text-muted sm:inline">· </span>
         </div>
 
         <div
