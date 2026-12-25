@@ -843,7 +843,7 @@ export function funnelComparisonReport(since: Date | null, until: Date | null = 
   };
 
   const otherFlows = Object.values(flows).filter(
-    (flow) => flow.id !== "default" && flow.id !== TEST_SPLIT_VARIANT && !(TEST_SPLIT_FLOWS as readonly string[]).includes(flow.id),
+    (flow) => flow.id !== "default" && flow.id !== "half_v2" && flow.id !== TEST_SPLIT_VARIANT && !(TEST_SPLIT_FLOWS as readonly string[]).includes(flow.id),
   );
   return [
     rowFor("default", "/test original", ["default"]),
