@@ -4,7 +4,7 @@ export const dynamic = "force-dynamic";
 export function GET(req: Request) {
   const url = new URL(req.url);
   const flow = url.searchParams.get("flow")?.toLowerCase() || url.searchParams.get("channel")?.toLowerCase();
-  const isZhenya = flow === "test" || flow === "default" || flow === "zhenya";
+  const isZhenya = flow === "test" || flow === "default" || flow === "zhenya" || flow === "horizon" || flow === "circles" || flow === "triangles";
   const rawId = isZhenya ? (process.env.META_PIXEL_ID_ZHENYA ?? "") : (process.env.META_PIXEL_ID ?? "");
   const id = rawId.replace(/\D/g, "");
   return new Response(`window.META_PIXEL_ID=${JSON.stringify(id)};`, {

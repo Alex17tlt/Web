@@ -551,15 +551,14 @@ export type FunnelRow = {
 export type Q2SplitConversionRow = {
   flowId: "default" | typeof TEST_SPLIT_VARIANT;
   label: string;
-  q2Step: "q02" | "q02b";
-  reachedQ2: number;
-  reachedQ3: number;
+  reachedHalf: number;
+  reachedQ19: number;
   conversion: number | null;
 };
 
 export type Q2SplitConversionReport = {
   rows: Q2SplitConversionRow[];
-  /** Sessions that recorded both q02 and q02b (excluded from the A/B comparison). */
+  /** Sessions that recorded both original and horizon flows (excluded from the A/B comparison). */
   excludedCrossovers: number;
 };
 
@@ -596,7 +595,7 @@ export type SplitVisitStart = {
   label: string;
 };
 
-/** First circles-flow event, snapped down to the UTC+3 hour so that visit stays in range. */
+/** First horizon-flow event, snapped down to the UTC+3 hour so that visit stays in range. */
 export function firstSplitVisitStart(): SplitVisitStart | null {
   const row = db
     .select({ at: min(funnelEvents.createdAt) })
@@ -618,55 +617,55 @@ export function firstSplitVisitStart(): SplitVisitStart | null {
 }
 
 /**
- * Session-level Q2 → Q3 conversion for the /test split.
- * Always counts both stored flows, excluding sessions that saw both q02 and q02b.
+ * Session-level half → q19 conversion for the /test halfway-screen split.
+ * Original is stored flow `default`; new is `horizon`. Mixed-flow sessions are excluded.
  */
 export function q2SplitConversionReport(
   since: Date | null,
   until: Date | null = null,
   country?: string | null,
 ): Q2SplitConversionReport {
-  const original = { reachedQ2: 0, reachedQ3: 0 };
-  const circles = { reachedQ2: 0, reachedQ3: 0 };
+  const original = { reachedHalf: 0, reachedQ19: 0 };
+  const horizon = { reachedHalf: 0, reachedQ19: 0 };
   let excludedCrossovers = 0;
-  const bySession = new Map<string, Set<string>>();
+  const bySession = new Map<string, { flows: Set<string>; steps: Set<string> }>();
   for (const row of getEventRows(since, until, TEST_ANALYTICS_FLOW, country)) {
-    let steps = bySession.get(row.sessionId);
-    if (!steps) bySession.set(row.sessionId, (steps = new Set()));
-    steps.add(row.step);
+    let session = bySession.get(row.sessionId);
+    if (!session) bySession.set(row.sessionId, (session = { flows: new Set(), steps: new Set() }));
+    session.flows.add(row.flow);
+    session.steps.add(row.step);
   }
-  for (const steps of bySession.values()) {
-    const hasA = steps.has("q02");
-    const hasB = steps.has("q02b");
-    if (hasA && hasB) {
+  for (const session of bySession.values()) {
+    const sawOriginal = session.flows.has("default");
+    const sawHorizon = session.flows.has(TEST_SPLIT_VARIANT);
+    if (sawOriginal && sawHorizon) {
       excludedCrossovers++;
       continue;
     }
-    if (hasA) {
-      original.reachedQ2++;
-      if (steps.has("q18")) original.reachedQ3++;
-    } else if (hasB) {
-      circles.reachedQ2++;
-      if (steps.has("q18")) circles.reachedQ3++;
+    if (!session.steps.has("half")) continue;
+    if (sawOriginal) {
+      original.reachedHalf++;
+      if (session.steps.has("q19")) original.reachedQ19++;
+    } else if (sawHorizon) {
+      horizon.reachedHalf++;
+      if (session.steps.has("q19")) horizon.reachedQ19++;
     }
   }
   return {
     rows: [
       {
         flowId: "default",
-        label: "A · треугольники",
-        q2Step: "q02",
-        reachedQ2: original.reachedQ2,
-        reachedQ3: original.reachedQ3,
-        conversion: shareOf(original.reachedQ3, original.reachedQ2),
+        label: "A · original",
+        reachedHalf: original.reachedHalf,
+        reachedQ19: original.reachedQ19,
+        conversion: shareOf(original.reachedQ19, original.reachedHalf),
       },
       {
         flowId: TEST_SPLIT_VARIANT,
-        label: "B · круги",
-        q2Step: "q02b",
-        reachedQ2: circles.reachedQ2,
-        reachedQ3: circles.reachedQ3,
-        conversion: shareOf(circles.reachedQ3, circles.reachedQ2),
+        label: "B · new",
+        reachedHalf: horizon.reachedHalf,
+        reachedQ19: horizon.reachedQ19,
+        conversion: shareOf(horizon.reachedQ19, horizon.reachedHalf),
       },
     ],
     excludedCrossovers,
@@ -843,10 +842,12 @@ export function funnelComparisonReport(since: Date | null, until: Date | null = 
     };
   };
 
-  const testIds = TEST_SPLIT_FLOWS.filter((id) => flows[id]);
-  const otherFlows = Object.values(flows).filter((flow) => !(TEST_SPLIT_FLOWS as readonly string[]).includes(flow.id));
+  const otherFlows = Object.values(flows).filter(
+    (flow) => flow.id !== "default" && flow.id !== TEST_SPLIT_VARIANT && !(TEST_SPLIT_FLOWS as readonly string[]).includes(flow.id),
+  );
   return [
-    rowFor(TEST_ANALYTICS_FLOW, "/test", [...testIds]),
+    rowFor("default", "/test original", ["default"]),
+    rowFor(TEST_SPLIT_VARIANT, "/test new", [TEST_SPLIT_VARIANT]),
     ...otherFlows.map((flow) => rowFor(flow.id, flow.name, [flow.id])),
   ];
 }

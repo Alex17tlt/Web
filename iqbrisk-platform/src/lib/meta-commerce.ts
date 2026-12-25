@@ -37,7 +37,7 @@ const PAYMENTS_SQL = `
   JOIN quiz_attempts a ON a.id = c.attempt_id
   WHERE c.kind = 'subscription' AND c.provider = 'stripe' AND c.status = 'fulfilled'
     AND c.amount_cents > 0 AND (
-      (@flow = 'test' AND a.quiz_version IN ('default', 'circles', 'triangles'))
+      (@flow = 'test' AND a.quiz_version IN ('default', 'circles', 'triangles', 'horizon'))
       OR (@flow <> 'test' AND a.quiz_version = @flow)
     )
     AND c.fulfilled_at >= @fromMs AND c.fulfilled_at < @untilMs
@@ -46,7 +46,7 @@ const PAYMENTS_SQL = `
   FROM ranked_reports p
   JOIN quiz_attempts a ON a.id = p.attempt_id
   WHERE p.row_number = 1 AND p.refunded_at IS NULL AND p.amount_cents > 0 AND (
-      (@flow = 'test' AND a.quiz_version IN ('default', 'circles', 'triangles'))
+      (@flow = 'test' AND a.quiz_version IN ('default', 'circles', 'triangles', 'horizon'))
       OR (@flow <> 'test' AND a.quiz_version = @flow)
     )
     AND p.payment_at >= @fromMs AND p.payment_at < @untilMs

@@ -447,6 +447,34 @@ html.quizfit .compact .pick{margin-bottom:8px}
 .stat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}
 .stat div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
 .stat b{display:block;font-size:26px;color:var(--p)}
+html.halffit,html.halffit body{height:var(--app-h,100dvh);overflow:hidden}
+html.halffit body{display:flex;flex-direction:column}
+html.halffit .hd{flex:none}
+html.halffit main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow:hidden;padding:8px 16px calc(10px + env(safe-area-inset-bottom))}
+html.halffit .scr{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.hz-body{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:16px}
+.hz-card{position:relative;flex:1 1 auto;min-height:0;border-radius:28px;overflow:hidden;background:#141126;color:#fff;padding:24px 20px 20px;display:flex;flex-direction:column;gap:8px;box-shadow:0 22px 44px rgba(23,20,43,.24)}
+.hz-card canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.hz-card>*{position:relative;z-index:1}
+.hz-h1{margin:0;font-size:31px;line-height:1.07;letter-spacing:-.03em;font-weight:800;text-wrap:balance;color:#fff;text-align:left}
+.hz-h1 em{font-style:normal;background:linear-gradient(95deg,#C7B3FF 0%,#4EF0CE 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hz-sub{margin:6px 0 0;font-size:16.5px;font-weight:600;color:rgba(236,232,255,.80);text-align:left}
+.hz-arc{position:relative;flex:1 1 auto;min-height:148px}
+.hz-chips{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:none}
+.hz-chip{display:flex;align-items:center;gap:10px;padding:13px;border-radius:16px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.hz-ico{flex:none;width:32px;height:32px;border-radius:10px;background:rgba(78,240,206,.16);color:#56F2D1;display:grid;place-items:center}
+.hz-ico.v{background:rgba(154,123,255,.22);color:#CEBDFF}
+.hz-chip b{display:block;font-size:15px;line-height:1.15;color:#fff;font-variant-numeric:tabular-nums}
+.hz-chip span{display:block;font-size:11.5px;font-weight:600;color:rgba(230,224,255,.72)}
+.hz-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;border:0;border-radius:16px;background:var(--grad);color:#fff;font-weight:800;font-size:17.5px;letter-spacing:-.01em;box-shadow:0 12px 28px rgba(109,61,242,.30);flex:none}
+.hz-btn:hover{filter:brightness(1.06)}.hz-btn:active{transform:scale(.985)}
+.compact .hz-body{gap:12px}.compact .hz-card{padding:18px 18px 16px;gap:6px}
+.compact .hz-h1{font-size:27px}.compact .hz-sub{font-size:15px;margin-top:4px}
+.compact .hz-arc{min-height:118px}.compact .hz-chip{padding:10px 11px;gap:9px}
+.compact .hz-btn{min-height:54px;font-size:16.5px}
+.hz-card,.hz-chips{animation:hzpop .52s cubic-bezier(.22,1,.36,1) both}
+@keyframes hzpop{from{opacity:.25;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.hz-card,.hz-chips{animation:none}}
 </style>
 </head>
 <body>
@@ -780,6 +808,116 @@ function illus(kind,i){
 }
 const optHTML=(o,big)=>o.startsWith('T:')?(([x,y,m])=>`<svg width="62" height="62" viewBox="${x} ${y} 70 70" style="border-radius:10px;${m?'transform:scaleX(-1)':''}" aria-hidden="true">${tunnelG()}</svg>`)(o.slice(2).split(',')):o[0]==='^'?`<svg width="58" height="58" viewBox="0 0 100 100" aria-hidden="true">${TDEF}${triTile(o.slice(1))}</svg>`:o[0]==='!'?`<svg width="64" height="64" viewBox="0 0 100 100" aria-hidden="true">${pencilsG(o.slice(1),50,50,1.25)}</svg>`:o[0]==='%'?`<svg width="62" height="62" viewBox="0 0 100 100" aria-hidden="true">${HALO}${spiralG(o.slice(1),50,50,40)}</svg>`:o[0]==='#'?`<svg width="58" height="58" viewBox="-4 -4 108 108" aria-hidden="true">${fragCell(o.slice(1),0,0,100)}</svg>`:big?fancy(o.slice(1),60):o[0]==='@'?o.slice(1).split(',').map(k=>tok(k,o.includes(',')?22:34)).join(''):o;
 
+function medianPace(){
+  const vals=Object.keys(st.times||{}).map(k=>+st.times[k]).filter(n=>n>0).sort((a,b)=>a-b);
+  if(!vals.length)return '—';
+  const mid=Math.floor(vals.length/2);
+  const ms=vals.length%2?vals[mid]:(vals[mid-1]+vals[mid])/2;
+  return (Math.round(ms/100)/10).toFixed(1)+'s';
+}
+function horizonHalf(){
+  const H=PACK.horizon||{};
+  return `<div class="hz-body">
+    <div class="hz-card">
+      <canvas class="hz-arc-cv" aria-label="Progress from Start to your IQ score"></canvas>
+      <div>
+        <h1 class="hz-h1">${H.title||"You're in the <em>top 2%</em>"}</h1>
+        <p class="hz-sub">${H.sub||'Just a bit left.'}</p>
+      </div>
+      <div class="hz-arc" aria-hidden="true"></div>
+      <div class="hz-chips">
+        <div class="hz-chip">
+          <span class="hz-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg></span>
+          <div><b>${medianPace()}</b><span>${H.pace||'Pace'}</span></div>
+        </div>
+        <div class="hz-chip">
+          <span class="hz-ico v" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.3L19 10l-5.1 1.7L12 17l-1.9-5.3L5 10l5.1-1.7z"/></svg></span>
+          <div><b>${H.logicVal||'Strong'}</b><span>${H.logic||'Logic'}</span></div>
+        </div>
+      </div>
+    </div>
+    <button class="hz-btn" data-next>${H.btn||'Keep going'}</button>
+  </div>`;
+}
+function startHorizonArc(){
+  const cv=app.querySelector('canvas.hz-arc-cv');
+  if(!cv)return;
+  const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const sparks=Array.from({length:28},(_,i)=>({u:i/28,y:((i*53)%100)/100-0.5,sp:0.055+((i*17)%9)*0.013,sz:0.9+(i%3)*0.7}));
+  const epoch=performance.now();
+  let raf=0,stopped=false;
+  const H=PACK.horizon||{};
+  function draw(intro){
+    const card=cv.parentElement, zone=card&&card.querySelector('.hz-arc');
+    if(!card||!zone)return;
+    const cr=card.getBoundingClientRect(), zr=zone.getBoundingClientRect();
+    if(cr.width<10||cr.height<10)return;
+    const dpr=Math.min(window.devicePixelRatio||1,2);
+    const cw=Math.round(cr.width*dpr), ch=Math.round(cr.height*dpr);
+    if(cv.width!==cw||cv.height!==ch){cv.width=cw;cv.height=ch}
+    const ctx=cv.getContext('2d');
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    const w=cr.width,h=cr.height,t=reduced?1.4:performance.now()/1000;
+    const bg=ctx.createLinearGradient(0,0,w,h);
+    bg.addColorStop(0,'#120F24');bg.addColorStop(0.52,'#1E1642');bg.addColorStop(1,'#0E2D34');
+    ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
+    const g1=ctx.createRadialGradient(w*(0.82+Math.sin(t*0.45)*0.04),h*(0.34+Math.cos(t*0.4)*0.04),0,w*0.82,h*0.34,Math.max(w,h)*0.58);
+    g1.addColorStop(0,'rgba(23, 195, 162, 0.32)');g1.addColorStop(1,'rgba(23, 195, 162, 0)');
+    ctx.fillStyle=g1;ctx.fillRect(0,0,w,h);
+    const g2=ctx.createRadialGradient(w*(0.18+Math.cos(t*0.42)*0.04),h*(0.64+Math.sin(t*0.38)*0.04),0,w*0.18,h*0.64,Math.max(w,h)*0.56);
+    g2.addColorStop(0,'rgba(109, 61, 242, 0.38)');g2.addColorStop(1,'rgba(109, 61, 242, 0)');
+    ctx.fillStyle=g2;ctx.fillRect(0,0,w,h);
+    const zTop=zr.top-cr.top,zBot=zr.bottom-cr.top,labelY=zBot-16,arcBot=labelY-26,arcTop=zTop+34,riseH=Math.max(46,arcBot-arcTop);
+    const startX=32,endX=w-38,span=endX-startX,prog=0.72*intro,endTarget=0.72;
+    const yFn=u=>{const lift=Math.pow(u,0.82)*riseH;const wave=Math.sin(u*Math.PI*2.5-t*2.0)*3.0*Math.sin(u*Math.PI);return arcBot-lift+wave};
+    ctx.fillStyle='rgba(255, 255, 255, 0.07)';
+    for(let gx=startX;gx<=endX;gx+=22){for(let gy=zTop+14;gy<=arcBot+4;gy+=19)ctx.fillRect(gx,gy,1.4,1.4)}
+    ctx.beginPath();ctx.moveTo(startX,arcBot+10);ctx.lineTo(endX,arcBot+10);ctx.strokeStyle='rgba(255, 255, 255, 0.09)';ctx.lineWidth=1;ctx.stroke();
+    const iqX=endX,iqY=arcTop;
+    ctx.beginPath();ctx.moveTo(iqX,iqY+22);ctx.lineTo(iqX,arcBot+10);ctx.strokeStyle='rgba(78, 240, 206, 0.24)';ctx.setLineDash([2.5,4]);ctx.lineWidth=1.2;ctx.stroke();ctx.setLineDash([]);
+    ctx.beginPath();ctx.moveTo(startX,arcBot+6);ctx.lineTo(startX,arcBot+10);ctx.strokeStyle='rgba(185, 165, 255, 0.35)';ctx.lineWidth=1.2;ctx.stroke();
+    ctx.beginPath();
+    for(let i=0;i<=18;i++){const u=endTarget+((0.90-endTarget)*i)/18,x=startX+u*span,y=yFn(u);i?ctx.lineTo(x,y):ctx.moveTo(x,y)}
+    ctx.strokeStyle='rgba(220, 250, 244, 0.44)';ctx.lineWidth=2.2;ctx.setLineDash([4,5]);ctx.stroke();ctx.setLineDash([]);
+    ctx.beginPath();
+    for(let i=0;i<=48;i++){const u=(prog*i)/48,x=startX+u*span,y=yFn(u);i?ctx.lineTo(x,y):ctx.moveTo(x,y)}
+    ctx.lineTo(startX+prog*span,arcBot+10);ctx.lineTo(startX,arcBot+10);ctx.closePath();
+    const ag=ctx.createLinearGradient(0,arcTop,0,arcBot+10);ag.addColorStop(0,'rgba(78, 240, 206, 0.24)');ag.addColorStop(1,'rgba(109, 61, 242, 0)');
+    ctx.fillStyle=ag;ctx.fill();
+    ctx.beginPath();
+    for(let i=0;i<=48;i++){const u=(prog*i)/48,x=startX+u*span,y=yFn(u);i?ctx.lineTo(x,y):ctx.moveTo(x,y)}
+    ctx.strokeStyle='rgba(86, 242, 209, 0.28)';ctx.lineWidth=12;ctx.lineCap='round';ctx.stroke();
+    const rg=ctx.createLinearGradient(startX,0,endX,0);rg.addColorStop(0,'#8B68FF');rg.addColorStop(0.55,'#677BFF');rg.addColorStop(1,'#4EF0CE');
+    ctx.strokeStyle=rg;ctx.lineWidth=4;ctx.stroke();
+    sparks.forEach(s=>{const u=((s.u+t*s.sp)%1)*prog,x=startX+u*span,y=yFn(u)+s.y*22;ctx.beginPath();ctx.arc(x,y,s.sz,0,Math.PI*2);ctx.fillStyle=`rgba(185, 255, 240, ${0.18+u*0.52})`;ctx.fill()});
+    ctx.beginPath();ctx.arc(startX,arcBot,8,0,Math.PI*2);ctx.fillStyle='rgba(139, 104, 255, 0.24)';ctx.fill();
+    ctx.beginPath();ctx.arc(startX,arcBot,4.5,0,Math.PI*2);ctx.fillStyle='#FFFFFF';ctx.fill();ctx.lineWidth=2;ctx.strokeStyle='#9D7FFF';ctx.stroke();
+    const bx=startX+prog*span,by=yFn(prog),pulse=(t*0.68)%1;
+    ctx.beginPath();ctx.arc(bx,by,7+pulse*17,0,Math.PI*2);ctx.strokeStyle=`rgba(78, 240, 206, ${(1-pulse)*0.72})`;ctx.lineWidth=1.6;ctx.stroke();
+    ctx.beginPath();ctx.arc(bx,by,6.8,0,Math.PI*2);ctx.fillStyle='#FFFFFF';ctx.fill();ctx.lineWidth=2.8;ctx.strokeStyle='#17C3A2';ctx.stroke();
+    const crestPulse=0.5+0.5*Math.sin(t*2.2);
+    const halo=ctx.createRadialGradient(iqX,iqY,10,iqX,iqY,34+crestPulse*5);
+    halo.addColorStop(0,'rgba(78, 240, 206, 0.42)');halo.addColorStop(0.55,'rgba(109, 61, 242, 0.16)');halo.addColorStop(1,'rgba(78, 240, 206, 0)');
+    ctx.fillStyle=halo;ctx.beginPath();ctx.arc(iqX,iqY,34+crestPulse*5,0,Math.PI*2);ctx.fill();
+    const discG=ctx.createLinearGradient(iqX-18,iqY-18,iqX+18,iqY+18);discG.addColorStop(0,'#2B2258');discG.addColorStop(1,'#124247');
+    ctx.beginPath();ctx.arc(iqX,iqY,19.5,0,Math.PI*2);ctx.fillStyle=discG;ctx.fill();
+    const ringG=ctx.createLinearGradient(iqX-19,iqY-19,iqX+19,iqY+19);ringG.addColorStop(0,'#B7A2FF');ringG.addColorStop(1,'#5AF2D2');
+    ctx.lineWidth=2.2;ctx.strokeStyle=ringG;ctx.stroke();
+    ctx.font='800 13px Manrope, system-ui, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#FFFFFF';ctx.fillText('IQ',iqX,iqY+0.5);
+    ctx.font='700 11.5px Manrope, system-ui, sans-serif';ctx.textBaseline='top';ctx.textAlign='left';ctx.fillStyle='rgba(225, 220, 255, 0.66)';ctx.fillText(H.start||'Start',startX-4,labelY);
+    ctx.textAlign='right';ctx.fillStyle='#76F4DA';ctx.fillText(H.iq||'IQ score',iqX+12,labelY);
+  }
+  function frame(){
+    if(stopped)return;
+    const raw=Math.min(1,(performance.now()-epoch)/850);
+    const intro=reduced?1:1-Math.pow(1-raw,3);
+    draw(intro);
+    if(!reduced)raf=requestAnimationFrame(frame);
+  }
+  frame();
+  timers.push({c:()=>{stopped=true;cancelAnimationFrame(raf)}});
+}
+
 /* ===== SCREEN RENDERERS ===== */
 const R={
 quiz(s){
@@ -787,7 +925,8 @@ quiz(s){
   return `${s.intro?'':`<div class="qn">${fill(CHROME.qCounter,{n:n,total:QUIZ.length})}</div>`}<h1>${s.title}</h1><p class="sub">${s.sub}</p>${visual(s.v)}
   <p class="pick">${CHROME.pick}</p><div class="opts ${cls}">${s.opts.map((o,i)=>`<button class="opt${st.ans[s.id]===i?' sel':''}" data-i="${i}">${optHTML(o,big)}</button>`).join('')}</div>`;
 },
-info(){const hi=S.findIndex(x=>x.id==='half'),done=QUIZ.filter(q=>S.indexOf(q)<hi),nb=done.length,na=QUIZ.length-nb,pc=Math.round(nb/QUIZ.length*100);
+info(){if(st.flow==='horizon')return horizonHalf();
+  const hi=S.findIndex(x=>x.id==='half'),done=QUIZ.filter(q=>S.indexOf(q)<hi),nb=done.length,na=QUIZ.length-nb,pc=Math.round(nb/QUIZ.length*100);
   return `<div class="vis" style="margin-top:12px"><svg width="150" height="150" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="#E8E5F3" stroke-width="12"/><circle cx="60" cy="60" r="50" fill="none" stroke="url(#lg)" stroke-width="12" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="${314*(1-nb/QUIZ.length)}" transform="rotate(-90 60 60)"/><text x="60" y="66" text-anchor="middle" font-family="Manrope,Arial,sans-serif" font-weight="800" font-size="24" fill="#17142B">${pc}%</text></svg></div>
   <h1>${PACK.half.title}</h1><p class="sub">${fill(PACK.half.sub,{nb:nb,total:QUIZ.length,na:na})}</p>
   <div class="box"><ul class="list">${PACK.half.tips.map(function(t){return '<li>'+t+'</li>'}).join('')}</ul></div>
@@ -991,8 +1130,10 @@ function render(){
   if(app.dataset.sid===S[i].id)return;   // same screen: don't redraw (keeps typed text in inputs)
   app.dataset.sid=S[i].id; cur=i; const s=S[i];
   document.documentElement.classList.toggle('quizfit',s.type==='quiz');
+  document.documentElement.classList.toggle('halffit',s.id==='half'&&st.flow==='horizon');
   document.body.style.overflow='';
-  app.innerHTML=`<section class="scr${s.compact?' compact':''}">${R[s.type](s)}</section>`;
+  const compactHalf=s.id==='half'&&st.flow==='horizon'&&(window.innerHeight||0)<700;
+  app.innerHTML=`<section class="scr${s.compact||compactHalf?' compact':''}">${R[s.type](s)}</section>`;
   bar.style.width=quizBarPct(i)+'%';
   const analyzingAt=S.findIndex(x=>x.id==='analyzing');
   const skipTest=document.getElementById('skiptest'); if(skipTest)skipTest.hidden=!QUIZ_SKIP||(analyzingAt>=0&&i>=analyzingAt);
@@ -1418,6 +1559,7 @@ function bind(s){
   app.querySelectorAll('canvas.plate').forEach(cv=>(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>drawPlate(cv)));
   app.querySelectorAll('svg.ebb').forEach(animateEbb);
   app.querySelectorAll('[data-next]').forEach(b=>b.onclick=next);
+  if(s.id==='half'&&st.flow==='horizon')startHorizonArc();
   if(s.type==='quiz')app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{app.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');st.ans[s.id]=+b.dataset.i;st.times[s.id]=Math.round(performance.now()-qT0);save();timers.push(setTimeout(next,320))});
   if(s.type==='single')app.querySelectorAll('.row').forEach(b=>b.onclick=()=>{app.querySelectorAll('.row').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');st.prof[s.id]=b.dataset.o;save();timers.push(setTimeout(next,320))});
   if(s.type==='likert')app.querySelectorAll('.lkb').forEach(b=>b.onclick=()=>{app.querySelectorAll('.lkb').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');st.prof[s.id]=+b.dataset.n;save();timers.push(setTimeout(next,320))});
@@ -1587,17 +1729,21 @@ async function loadPack(){QUIZ_LOCALE=pickLocale();const en=await fetch('i18n/en
   if(Object.keys(nextUtm).length){st.utm=nextUtm;save()}
   const qFlow=QS_.get('flow')||QS_.get('test')||QS_.get('v');
   const splitKey='iqb_test_split';
+  const splitOk=f=>f==='default'||f==='horizon';
   let savedSplit='';try{savedSplit=localStorage.getItem(splitKey)||''}catch(e){}
   const quizBusy=()=>{try{if(st.startedAt)return true;if(st.ans&&Object.keys(st.ans).length)return true;const h=(location.hash||'').replace(/^#/,'');if(h&&h!=='q01')return true}catch(e){}return false};
-  const triangleInProgress=()=>{try{if(st.ans&&st.ans.q02!=null)return true;const h=(location.hash||'').replace(/^#/,'');if(h==='q02')return true;const wasTriangle=savedSplit==='default'||st.flow==='triangles';if(quizBusy()&&wasTriangle&&h&&h!=='q01'&&h!=='mword'&&h!=='q02b'&&!(st.ans&&st.ans.q02b!=null))return true}catch(e){}return false};
-  try{localStorage.removeItem(splitKey)}catch(e){}
+  const triangleInProgress=()=>{try{if(st.ans&&st.ans.q02!=null)return true;const h=(location.hash||'').replace(/^#/,'');if(h==='q02')return true;const wasTriangle=st.flow==='triangles';if(quizBusy()&&wasTriangle&&h&&h!=='q01'&&h!=='mword'&&h!=='q02b'&&!(st.ans&&st.ans.q02b!=null))return true}catch(e){}return false};
   if(qFlow==='triangles'||(!qFlow&&triangleInProgress())){st.flow='triangles';save()}
-  else if(qFlow&&qFlow!=='default'&&qFlow!=='circles'){st.flow=qFlow;save()}
-  else{st.flow='default';save()}
+  else if(qFlow==='default'||qFlow==='horizon'){st.flow=qFlow;try{localStorage.setItem(splitKey,qFlow)}catch(e){}save()}
+  else if(qFlow==='circles'){st.flow='default';save()}
+  else if(qFlow){st.flow=qFlow;save()}
+  else if(splitOk(savedSplit)){st.flow=savedSplit;save()}
+  else if(quizBusy()){if(st.flow!=='horizon'&&st.flow!=='triangles')st.flow='default';save()}
+  else{st.flow=Math.random()<0.5?'default':'horizon';try{localStorage.setItem(splitKey,st.flow)}catch(e){}save()}
   try{await loadPack()}catch(e){app.innerHTML='<div class="errbox" role="alert"><p>Something went wrong. Please try again.</p><button class="btn" onclick="location.reload()">Try again</button></div>';return}
   const qUrl='questions'+(st.flow&&st.flow!=='default'?'?flow='+encodeURIComponent(st.flow):'');
   try{const data=await fetch(qUrl,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()});
-    if(data.flow){st.flow=data.flow;save()}
+    if(data.flow){st.flow=data.flow;if(splitOk(data.flow))try{localStorage.setItem(splitKey,data.flow)}catch(e){}save()}
     applyQuestions(data);const byId={};data.questions.forEach(q=>byId[q.id]=q);
     const seen={},built=[];
     (data.order||[]).forEach(function(id){if(seen[id])return;seen[id]=1;

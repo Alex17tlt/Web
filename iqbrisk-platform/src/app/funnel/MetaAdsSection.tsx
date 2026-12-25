@@ -189,7 +189,7 @@ export function MetaAdsSection({ activeFlow, selectedCountry, dateBounds }: {
   });
   const status = selectedCountry
     ? "Выберите все страны, чтобы увидеть результаты Meta Ads. Здесь итоги рекламного аккаунта и кампаний."
-    : activeFlow === "default" || activeFlow === "circles" || activeFlow === "triangles"
+    : activeFlow === "default" || activeFlow === "circles" || activeFlow === "triangles" || activeFlow === "horizon"
       ? "Meta Ads считаются для всей посадки /test. Откройте вкладку /test, чтобы увидеть расход и прибыль."
     : !funnels.length
       ? "Отчёт Meta Ads доступен только для /test и /quiz."

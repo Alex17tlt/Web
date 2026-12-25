@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Curve + Two Chips (final)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+  --st-bg: #F3F2F8;
+  --st-surface: #FFFFFF;
+  --st-surface-2: #ECEAF4;
+  --st-border: rgba(23, 20, 43, 0.10);
+  --st-border-strong: rgba(23, 20, 43, 0.18);
+  --st-ink: #17142B;
+  --st-muted: #5F5B76;
+  --st-accent: #6D3DF2;
+  --st-mint: #10947A;
+  --st-mint-soft: rgba(23, 195, 162, 0.12);
+  --st-bezel: #1B1830;
+  --st-bezel-ring: rgba(23, 20, 43, 0.14);
+  --st-shadow: 0 24px 60px rgba(23, 20, 43, 0.13), 0 4px 14px rgba(23, 20, 43, 0.06);
+  --st-bar-bg: rgba(243, 242, 248, 0.90);
+  --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-quiz: "Manrope", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* IQBrisk tokens */
+  --iq-bg: #FFFFFF;
+  --iq-ink: #17142B;
+  --iq-mut: #6E6A85;
+  --iq-line: #E8E5F3;
+  --iq-p: #6D3DF2;
+  --iq-g: #17C3A2;
+  --iq-grad: linear-gradient(115deg, #6D3DF2 0%, #5D49EE 55%, #17C3A2 100%);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --st-bg: #0D0C16;
+    --st-surface: #171525;
+    --st-surface-2: #211E33;
+    --st-border: rgba(235, 232, 255, 0.10);
+    --st-border-strong: rgba(235, 232, 255, 0.22);
+    --st-ink: #F2F0FF;
+    --st-muted: #A9A4C4;
+    --st-accent: #9A7BFF;
+    --st-mint: #38D9BA;
+    --st-mint-soft: rgba(56, 217, 186, 0.14);
+    --st-bezel: #06050B;
+    --st-bezel-ring: rgba(235, 232, 255, 0.14);
+    --st-shadow: 0 28px 70px rgba(0, 0, 0, 0.56), 0 0 0 1px rgba(235, 232, 255, 0.08);
+    --st-bar-bg: rgba(13, 12, 22, 0.88);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --st-bg: #0D0C16;
+  --st-surface: #171525;
+  --st-surface-2: #211E33;
+  --st-border: rgba(235, 232, 255, 0.10);
+  --st-border-strong: rgba(235, 232, 255, 0.22);
+  --st-ink: #F2F0FF;
+  --st-muted: #A9A4C4;
+  --st-accent: #9A7BFF;
+  --st-mint: #38D9BA;
+  --st-mint-soft: rgba(56, 217, 186, 0.14);
+  --st-bezel: #06050B;
+  --st-bezel-ring: rgba(235, 232, 255, 0.14);
+  --st-shadow: 0 28px 70px rgba(0, 0, 0, 0.56), 0 0 0 1px rgba(235, 232, 255, 0.08);
+  --st-bar-bg: rgba(13, 12, 22, 0.88);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--st-bg);
+  color: var(--st-ink);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-x: clip;
+}
+
+.gutter {
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* Studio toolbar */
+.studio-bar {
+  position: sticky;
+  top: 0;
+  z-index: 25;
+  background: var(--st-bar-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--st-border);
+}
+.studio-bar-in {
+  padding-block: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 18px;
+}
+.studio-brand { display: flex; align-items: center; gap: 10px; }
+.studio-brand h1 { margin: 0; font-size: 15px; font-weight: 700; letter-spacing: -0.015em; }
+.studio-pill {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 99px;
+  background: var(--st-mint-soft);
+  color: var(--st-mint);
+}
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.seg {
+  display: inline-flex;
+  background: var(--st-surface-2);
+  border: 1px solid var(--st-border);
+  border-radius: 10px;
+  padding: 2px;
+  gap: 2px;
+}
+.seg button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--st-muted);
+  font: 600 12px/1 var(--font-ui);
+  padding: 7px 11px;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.seg button[aria-pressed="true"] {
+  background: var(--st-surface);
+  color: var(--st-ink);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+}
+.tool-btn {
+  appearance: none;
+  border: 1px solid var(--st-border);
+  background: var(--st-surface);
+  color: var(--st-ink);
+  font: 600 12px/1 var(--font-ui);
+  padding: 8px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.tool-btn:hover { border-color: var(--st-border-strong); }
+button:focus-visible { outline: 2px solid var(--st-accent); outline-offset: 2px; }
+
+/* Stage */
+.stage {
+  padding-block: 28px 26px;
+}
+.phones {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+  align-items: start;
+  justify-items: center;
+}
+.slot {
+  width: 100%;
+  max-width: 390px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.slot-lbl {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--st-ink);
+}
+.slot-lbl span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--st-muted);
+}
+
+/* Phone bezel */
+.phone-wrap {
+  width: 100%;
+  padding: 9px;
+  border-radius: 42px;
+  background: var(--st-bezel);
+  box-shadow: var(--st-shadow), inset 0 0 0 1px var(--st-bezel-ring);
+}
+.iq-phone {
+  position: relative;
+  width: 100%;
+  height: 716px;
+  border-radius: 34px;
+  background: var(--iq-bg);
+  color: var(--iq-ink);
+  font-family: var(--font-quiz);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  isolation: isolate;
+}
+.iq-phone.compact { height: 616px; }
+
+/* Header */
+.iq-status {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 22px 2px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--iq-ink);
+}
+.iq-island {
+  width: 72px;
+  height: 18px;
+  border-radius: 99px;
+  background: #141224;
+}
+.iq-hd {
+  flex: none;
+  background: #FFFFFF;
+  padding: 4px 12px 10px;
+}
+.iq-hdi {
+  display: grid;
+  grid-template-columns: 36px 1fr 50px;
+  align-items: center;
+  margin-bottom: 6px;
+}
+.iq-back {
+  width: 36px; height: 36px;
+  display: grid; place-items: center;
+  color: var(--iq-ink);
+}
+.iq-logo {
+  display: flex; gap: 7px; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 17px; letter-spacing: -0.02em; color: var(--iq-ink);
+}
+.iq-logo b {
+  background: var(--iq-grad);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.iq-login { justify-self: end; font-size: 12px; font-weight: 700; color: var(--iq-p); }
+.iq-bar {
+  height: 6px; margin: 0 4px; border-radius: 9px;
+  background: var(--iq-line); overflow: hidden;
+}
+.iq-bar i { display: block; height: 100%; width: 76.5%; background: var(--iq-grad); border-radius: 9px; }
+
+.iq-home-ind {
+  flex: none; height: 16px; display: grid; place-items: center;
+}
+.iq-home-ind i { width: 104px; height: 4px; border-radius: 99px; background: rgba(23, 20, 43, 0.22); }
+
+/* Final Curve + Two Chips body */
+.b2-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 14px 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.iq-phone.compact .b2-body {
+  padding: 10px 14px 10px;
+  gap: 12px;
+}
+.b2-card {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  border-radius: 28px;
+  overflow: hidden;
+  background: #141126;
+  color: #FFFFFF;
+  padding: 24px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 22px 44px rgba(23, 20, 43, 0.24);
+}
+.iq-phone.compact .b2-card {
+  padding: 18px 18px 16px;
+  gap: 6px;
+}
+.b2-card canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+.b2-card > * { position: relative; z-index: 1; }
+.b2-h1 {
+  margin: 0;
+  font-size: 31px;
+  line-height: 1.07;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+  text-wrap: balance;
+  color: #FFFFFF;
+}
+.b2-h1 em {
+  font-style: normal;
+  background: linear-gradient(95deg, #C7B3FF 0%, #4EF0CE 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.b2-sub {
+  margin: 6px 0 0;
+  font-size: 16.5px;
+  font-weight: 600;
+  color: rgba(236, 232, 255, 0.80);
+}
+.iq-phone.compact .b2-h1 { font-size: 27px; }
+.iq-phone.compact .b2-sub { font-size: 15px; margin-top: 4px; }
+
+.b2-arc-zone {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 148px;
+}
+.iq-phone.compact .b2-arc-zone { min-height: 118px; }
+
+.b2-chips {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  flex: none;
+}
+.b2-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 13px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.iq-phone.compact .b2-chip { padding: 10px 11px; gap: 9px; }
+.b2-chip-ico {
+  flex: none;
+  width: 32px; height: 32px;
+  border-radius: 10px;
+  background: rgba(78, 240, 206, 0.16);
+  color: #56F2D1;
+  display: grid; place-items: center;
+}
+.b2-chip-ico.v {
+  background: rgba(154, 123, 255, 0.22);
+  color: #CEBDFF;
+}
+.b2-chip b {
+  display: block;
+  font-size: 15px;
+  line-height: 1.15;
+  color: #FFFFFF;
+  font-variant-numeric: tabular-nums;
+}
+.b2-chip span {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: rgba(230, 224, 255, 0.72);
+}
+
+.iq-btn {
+  display: flex; align-items: center; justify-content: center;
+  width: 100%; min-height: 58px; border: 0; border-radius: 16px;
+  background: var(--iq-grad); color: #FFFFFF;
+  font-family: var(--font-quiz); font-weight: 800; font-size: 17.5px;
+  letter-spacing: -0.01em;
+  box-shadow: 0 12px 28px rgba(109, 61, 242, 0.30);
+  cursor: pointer; flex: none;
+  transition: transform 0.12s ease, filter 0.15s ease;
+}
+.iq-btn:hover { filter: brightness(1.06); }
+.iq-btn:active { transform: scale(0.985); }
+.iq-phone.compact .iq-btn { min-height: 54px; font-size: 16.5px; }
+
+.iq-toast {
+  position: absolute; left: 16px; right: 16px; bottom: 28px;
+  padding: 10px 14px; border-radius: 12px;
+  background: #17142B; color: #FFFFFF;
+  font-size: 12px; font-weight: 700; text-align: center;
+  border: 1px solid rgba(255,255,255,0.14);
+  z-index: 20; opacity: 0; pointer-events: none;
+  transform: translateY(8px); transition: opacity 0.2s, transform 0.2s;
+}
+.iq-toast.show { opacity: 1; transform: none; }
+
+/* Summary footer */
+.foot { padding-block: 4px 40px; }
+.foot-card {
+  border-radius: 16px;
+  background: var(--st-surface);
+  border: 1px solid var(--st-border);
+  padding: 15px 18px;
+  font-size: 12.5px;
+  color: var(--st-muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  align-items: center;
+  justify-content: space-between;
+}
+.foot-card p { margin: 0; max-width: 78ch; }
+.foot-card code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--st-surface-2);
+  color: var(--st-ink);
+}
+
+.iq-phone.replaying .b2-h1,
+.iq-phone.replaying .b2-chips {
+  animation: popIn 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes popIn {
+  from { opacity: 0.25; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 820px) {
+  .phones { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .iq-phone.replaying .b2-h1, .iq-phone.replaying .b2-chips { animation: none !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="studio-bar">
+  <div class="gutter studio-bar-in">
+    <div class="studio-brand">
+      <h1>Curve + Two Chips</h1>
+      <span class="studio-pill">final &middot; 13 words</span>
+    </div>
+    <div class="controls" role="toolbar" aria-label="Preview controls">
+      <div class="seg" role="group" aria-label="Hint copy mode">
+        <button type="button" data-mode="pct" aria-pressed="true">Top 2% (dynamic)</button>
+        <button type="button" data-mode="pace" aria-pressed="false">No % (pace only)</button>
+      </div>
+      <button type="button" class="tool-btn" id="replayBtn">Replay motion</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="gutter stage">
+    <div class="phones">
+
+      <!-- Standard 844px phone -->
+      <div class="slot">
+        <div class="slot-lbl">Standard phone <span>390 &times; 844</span></div>
+        <div class="phone-wrap">
+          <div class="iq-phone" id="phone-tall" aria-label="Curve plus two chips on standard phone">
+            <div class="iq-status"><span>9:41</span><span class="iq-island" aria-hidden="true"></span><span>5G</span></div>
+            <div class="iq-hd">
+              <div class="iq-hdi">
+                <span class="iq-back" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span>
+                <span class="iq-logo"><svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6D3DF2"/><stop offset=".6" stop-color="#5D49EE"/><stop offset="1" stop-color="#17C3A2"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#lg1)"/><path d="M18 6l-8 11h6l-2 9 8-11h-6z" fill="#fff"/></svg><span>IQ<b>Brisk</b></span></span>
+                <span class="iq-login">Log in</span>
+              </div>
+              <div class="iq-bar" aria-hidden="true"><i></i></div>
+            </div>
+            <div class="b2-body">
+              <div class="b2-card">
+                <canvas class="arc-cv" aria-label="Progress arc from Start through current position to your IQ score"></canvas>
+                <div>
+                  <h2 class="b2-h1" data-bind="h1">You&rsquo;re in the <em>top 2%</em></h2>
+                  <p class="b2-sub">Just a bit left.</p>
+                </div>
+                <div class="b2-arc-zone" aria-hidden="true"></div>
+                <div class="b2-chips">
+                  <div class="b2-chip">
+                    <span class="b2-chip-ico" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>
+                    </span>
+                    <div><b data-bind="c1">4.8s</b><span>Pace</span></div>
+                  </div>
+                  <div class="b2-chip">
+                    <span class="b2-chip-ico v" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.3L19 10l-5.1 1.7L12 17l-1.9-5.3L5 10l5.1-1.7z"/></svg>
+                    </span>
+                    <div><b data-bind="c2">Strong</b><span>Logic</span></div>
+                  </div>
+                </div>
+              </div>
+              <button type="button" class="iq-btn" data-toast="Continues to q19">Keep going</button>
+            </div>
+            <div class="iq-home-ind" aria-hidden="true"><i></i></div>
+            <div class="iq-toast" role="status"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compact 667px in-app browser -->
+      <div class="slot">
+        <div class="slot-lbl">Compact in-app WebView <span>375 &times; 667</span></div>
+        <div class="phone-wrap">
+          <div class="iq-phone compact" id="phone-compact" aria-label="Curve plus two chips on compact phone">
+            <div class="iq-status"><span>9:41</span><span class="iq-island" aria-hidden="true"></span><span>5G</span></div>
+            <div class="iq-hd">
+              <div class="iq-hdi">
+                <span class="iq-back" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span>
+                <span class="iq-logo"><svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6D3DF2"/><stop offset=".6" stop-color="#5D49EE"/><stop offset="1" stop-color="#17C3A2"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#lg2)"/><path d="M18 6l-8 11h6l-2 9 8-11h-6z" fill="#fff"/></svg><span>IQ<b>Brisk</b></span></span>
+                <span class="iq-login">Log in</span>
+              </div>
+              <div class="iq-bar" aria-hidden="true"><i></i></div>
+            </div>
+            <div class="b2-body">
+              <div class="b2-card">
+                <canvas class="arc-cv" aria-label="Progress arc from Start through current position to your IQ score"></canvas>
+                <div>
+                  <h2 class="b2-h1" data-bind="h1">You&rsquo;re in the <em>top 2%</em></h2>
+                  <p class="b2-sub">Just a bit left.</p>
+                </div>
+                <div class="b2-arc-zone" aria-hidden="true"></div>
+                <div class="b2-chips">
+                  <div class="b2-chip">
+                    <span class="b2-chip-ico" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>
+                    </span>
+                    <div><b data-bind="c1">4.8s</b><span>Pace</span></div>
+                  </div>
+                  <div class="b2-chip">
+                    <span class="b2-chip-ico v" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.3L19 10l-5.1 1.7L12 17l-1.9-5.3L5 10l5.1-1.7z"/></svg>
+                    </span>
+                    <div><b data-bind="c2">Strong</b><span>Logic</span></div>
+                  </div>
+                </div>
+              </div>
+              <button type="button" class="iq-btn" data-toast="Continues to q19">Keep going</button>
+            </div>
+            <div class="iq-home-ind" aria-hidden="true"><i></i></div>
+            <div class="iq-toast" role="status"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="gutter foot">
+    <div class="foot-card">
+      <p><strong>Updates applied:</strong> Removed the <em>Done &ndash; Now &ndash; Result</em> rail and the floating <em>You &middot; 76%</em> pill. Replaced the curve endpoints with a clear <strong>Start</strong> origin dot and an elevated glowing <strong>IQ</strong> crest badge labeled <strong>IQ score</strong>.</p>
+      <p><strong>Next decision:</strong> Wire dynamic <code>top %</code> via <code>POST /api/quiz/midpoint</code> or ship <strong>No %</strong> client-side from <code>st.times</code>.</p>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const MODES = {
+    pct: { h1: "You\u2019re in the <em>top 2%</em>", c1: "4.8s", c2: "Strong" },
+    pace: { h1: "You\u2019re solving <em>fast</em>", c1: "4.8s", c2: "Sharp" }
+  };
+
+  let reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let animEpoch = performance.now();
+
+  document.querySelectorAll("[data-mode]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const m = MODES[btn.dataset.mode];
+      document.querySelectorAll("[data-mode]").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+      document.querySelectorAll("[data-bind]").forEach((el) => {
+        const k = el.dataset.bind;
+        if (k === "h1") el.innerHTML = m[k];
+        else el.textContent = m[k];
+      });
+    });
+  });
+
+  document.getElementById("replayBtn").addEventListener("click", () => {
+    animEpoch = performance.now();
+    document.querySelectorAll(".iq-phone").forEach((ph) => {
+      ph.classList.remove("replaying");
+      void ph.offsetWidth;
+      ph.classList.add("replaying");
+    });
+    if (reduced) drawAll(1);
+  });
+
+  document.querySelectorAll("[data-toast]").forEach((b) => {
+    b.addEventListener("click", () => {
+      const toast = b.closest(".iq-phone").querySelector(".iq-toast");
+      toast.textContent = b.dataset.toast;
+      toast.classList.add("show");
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => toast.classList.remove("show"), 1500);
+    });
+  });
+
+  const canvases = Array.from(document.querySelectorAll("canvas.arc-cv"));
+  const sparks = Array.from({ length: 28 }, (_, i) => ({
+    u: i / 28,
+    y: ((i * 53) % 100) / 100 - 0.5,
+    sp: 0.055 + ((i * 17) % 9) * 0.013,
+    sz: 0.9 + (i % 3) * 0.7
+  }));
+
+  function drawOne(cv, t, intro) {
+    const card = cv.parentElement;
+    const zone = card.querySelector(".b2-arc-zone");
+    const cr = card.getBoundingClientRect();
+    const zr = zone.getBoundingClientRect();
+    if (cr.width < 10 || cr.height < 10) return;
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const cw = Math.round(cr.width * dpr), ch = Math.round(cr.height * dpr);
+    if (cv.width !== cw || cv.height !== ch) { cv.width = cw; cv.height = ch; }
+    const ctx = cv.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const w = cr.width, h = cr.height;
+
+    // Velvety dark indigo gradient + subtle aurora washes
+    const bg = ctx.createLinearGradient(0, 0, w, h);
+    bg.addColorStop(0, "#120F24");
+    bg.addColorStop(0.52, "#1E1642");
+    bg.addColorStop(1, "#0E2D34");
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, w, h);
+
+    const g1 = ctx.createRadialGradient(
+      w * (0.82 + Math.sin(t * 0.45) * 0.04), h * (0.34 + Math.cos(t * 0.4) * 0.04), 0,
+      w * 0.82, h * 0.34, Math.max(w, h) * 0.58
+    );
+    g1.addColorStop(0, "rgba(23, 195, 162, 0.32)");
+    g1.addColorStop(1, "rgba(23, 195, 162, 0)");
+    ctx.fillStyle = g1; ctx.fillRect(0, 0, w, h);
+
+    const g2 = ctx.createRadialGradient(
+      w * (0.18 + Math.cos(t * 0.42) * 0.04), h * (0.64 + Math.sin(t * 0.38) * 0.04), 0,
+      w * 0.18, h * 0.64, Math.max(w, h) * 0.56
+    );
+    g2.addColorStop(0, "rgba(109, 61, 242, 0.38)");
+    g2.addColorStop(1, "rgba(109, 61, 242, 0)");
+    ctx.fillStyle = g2; ctx.fillRect(0, 0, w, h);
+
+    // Arc band mapped directly to .b2-arc-zone
+    const zTop = zr.top - cr.top;
+    const zBot = zr.bottom - cr.top;
+    const labelY = zBot - 16;          // baseline shared by "Start" and "IQ score"
+    const arcBot = labelY - 26;        // y of Start dot
+    const arcTop = zTop + 34;          // y of IQ crest center (leaves room for halo)
+    const riseH = Math.max(46, arcBot - arcTop);
+
+    const startX = 32;
+    const endX = w - 38;
+    const span = endX - startX;
+    const prog = 0.72 * intro;         // visual gap stops right near the IQ crest
+    const endTarget = 0.72;
+
+    const yFn = (u) => {
+      const lift = Math.pow(u, 0.82) * riseH;
+      const wave = Math.sin(u * Math.PI * 2.5 - t * 2.0) * 3.0 * Math.sin(u * Math.PI);
+      return arcBot - lift + wave;
+    };
+
+    // Subtle receding dot field inside the journey zone
+    ctx.fillStyle = "rgba(255, 255, 255, 0.07)";
+    for (let gx = startX; gx <= endX; gx += 22) {
+      for (let gy = zTop + 14; gy <= arcBot + 4; gy += 19) {
+        ctx.fillRect(gx, gy, 1.4, 1.4);
+      }
+    }
+
+    // Subtle baseline track linking Start and IQ score labels
+    ctx.beginPath();
+    ctx.moveTo(startX, arcBot + 10);
+    ctx.lineTo(endX, arcBot + 10);
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.09)";
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    // Vertical drop guide from IQ crest to baseline
+    const iqX = endX, iqY = arcTop;
+    ctx.beginPath();
+    ctx.moveTo(iqX, iqY + 22);
+    ctx.lineTo(iqX, arcBot + 10);
+    ctx.strokeStyle = "rgba(78, 240, 206, 0.24)";
+    ctx.setLineDash([2.5, 4]);
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Vertical short tick at Start dot
+    ctx.beginPath();
+    ctx.moveTo(startX, arcBot + 6);
+    ctx.lineTo(startX, arcBot + 10);
+    ctx.strokeStyle = "rgba(185, 165, 255, 0.35)";
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+
+    // Remaining short dashed segment (beacon -> IQ crest)
+    const crestStopU = 0.90; // stop cleanly at the edge of the IQ badge circle
+    ctx.beginPath();
+    for (let i = 0; i <= 18; i++) {
+      const u = endTarget + ((crestStopU - endTarget) * i) / 18;
+      const x = startX + u * span, y = yFn(u);
+      i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+    }
+    ctx.strokeStyle = "rgba(220, 250, 244, 0.44)";
+    ctx.lineWidth = 2.2;
+    ctx.setLineDash([4, 5]);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Soft area fill under completed curve
+    ctx.beginPath();
+    for (let i = 0; i <= 48; i++) {
+      const u = (prog * i) / 48;
+      const x = startX + u * span, y = yFn(u);
+      i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+    }
+    ctx.lineTo(startX + prog * span, arcBot + 10);
+    ctx.lineTo(startX, arcBot + 10);
+    ctx.closePath();
+    const ag = ctx.createLinearGradient(0, arcTop, 0, arcBot + 10);
+    ag.addColorStop(0, "rgba(78, 240, 206, 0.24)");
+    ag.addColorStop(1, "rgba(109, 61, 242, 0)");
+    ctx.fillStyle = ag;
+    ctx.fill();
+
+    // Outer glow stroke
+    ctx.beginPath();
+    for (let i = 0; i <= 48; i++) {
+      const u = (prog * i) / 48;
+      const x = startX + u * span, y = yFn(u);
+      i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+    }
+    ctx.strokeStyle = "rgba(86, 242, 209, 0.28)";
+    ctx.lineWidth = 12;
+    ctx.lineCap = "round";
+    ctx.stroke();
+
+    // Crisp violet -> mint active stroke
+    const rg = ctx.createLinearGradient(startX, 0, endX, 0);
+    rg.addColorStop(0, "#8B68FF");
+    rg.addColorStop(0.55, "#677BFF");
+    rg.addColorStop(1, "#4EF0CE");
+    ctx.strokeStyle = rg;
+    ctx.lineWidth = 4;
+    ctx.stroke();
+
+    // Streaming micro-sparks
+    sparks.forEach((s) => {
+      const u = ((s.u + t * s.sp) % 1) * prog;
+      const x = startX + u * span;
+      const y = yFn(u) + s.y * 22;
+      ctx.beginPath();
+      ctx.arc(x, y, s.sz, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(185, 255, 240, ${0.18 + u * 0.52})`;
+      ctx.fill();
+    });
+
+    // START origin node (left)
+    ctx.beginPath();
+    ctx.arc(startX, arcBot, 8, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(139, 104, 255, 0.24)";
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(startX, arcBot, 4.5, 0, Math.PI * 2);
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = "#9D7FFF";
+    ctx.stroke();
+
+    // Current position pulsing beacon (NO text pill!)
+    const bx = startX + prog * span, by = yFn(prog);
+    const pulse = (t * 0.68) % 1;
+    ctx.beginPath();
+    ctx.arc(bx, by, 7 + pulse * 17, 0, Math.PI * 2);
+    ctx.strokeStyle = `rgba(78, 240, 206, ${(1 - pulse) * 0.72})`;
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.arc(bx, by, 6.8, 0, Math.PI * 2);
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fill();
+    ctx.lineWidth = 2.8;
+    ctx.strokeStyle = "#17C3A2";
+    ctx.stroke();
+
+    // FINISH destination crest: glowing circular "IQ" badge (right)
+    const crestPulse = 0.5 + 0.5 * Math.sin(t * 2.2);
+    const halo = ctx.createRadialGradient(iqX, iqY, 10, iqX, iqY, 34 + crestPulse * 5);
+    halo.addColorStop(0, "rgba(78, 240, 206, 0.42)");
+    halo.addColorStop(0.55, "rgba(109, 61, 242, 0.16)");
+    halo.addColorStop(1, "rgba(78, 240, 206, 0)");
+    ctx.fillStyle = halo;
+    ctx.beginPath();
+    ctx.arc(iqX, iqY, 34 + crestPulse * 5, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Badge disc fill
+    const discG = ctx.createLinearGradient(iqX - 18, iqY - 18, iqX + 18, iqY + 18);
+    discG.addColorStop(0, "#2B2258");
+    discG.addColorStop(1, "#124247");
+    ctx.beginPath();
+    ctx.arc(iqX, iqY, 19.5, 0, Math.PI * 2);
+    ctx.fillStyle = discG;
+    ctx.fill();
+
+    // Badge gradient border
+    const ringG = ctx.createLinearGradient(iqX - 19, iqY - 19, iqX + 19, iqY + 19);
+    ringG.addColorStop(0, "#B7A2FF");
+    ringG.addColorStop(1, "#5AF2D2");
+    ctx.lineWidth = 2.2;
+    ctx.strokeStyle = ringG;
+    ctx.stroke();
+
+    // "IQ" mark inside finish crest
+    ctx.font = "800 13px Manrope, system-ui, sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fillText("IQ", iqX, iqY + 0.5);
+
+    // Subtle endpoint labels anchored to the shared baseline
+    ctx.font = "700 11.5px Manrope, system-ui, sans-serif";
+    ctx.textBaseline = "top";
+    ctx.textAlign = "left";
+    ctx.fillStyle = "rgba(225, 220, 255, 0.66)";
+    ctx.fillText("Start", startX - 4, labelY);
+
+    ctx.textAlign = "right";
+    ctx.fillStyle = "#76F4DA";
+    ctx.fillText("IQ score", iqX + 12, labelY);
+  }
+
+  function drawAll(introOverride) {
+    const now = performance.now();
+    const t = reduced ? 1.4 : now / 1000;
+    const raw = introOverride != null ? introOverride : Math.min(1, (now - animEpoch) / 850);
+    const intro = reduced ? 1 : 1 - Math.pow(1 - raw, 3);
+    canvases.forEach((cv) => drawOne(cv, t, intro));
+  }
+
+  function loop() {
+    drawAll();
+    if (!reduced) requestAnimationFrame(loop);
+  }
+
+  window.addEventListener("resize", () => { if (reduced) drawAll(1); });
+  if (reduced) drawAll(1);
+  else requestAnimationFrame(loop);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => { if (reduced) drawAll(1); });
+  }
+})();
+</script>
+</body>
+</html>

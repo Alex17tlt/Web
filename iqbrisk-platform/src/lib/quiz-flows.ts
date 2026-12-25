@@ -38,20 +38,26 @@ export const AFTER_QUIZ_STEPS = [
   "dashboard",
 ];
 
-/** Combined /test analytics filter: current quiz plus historical stored ids from the finished split. */
+/** Combined /test analytics filter: current quiz, historical Q2 ids, and the horizon halfway split. */
 export const TEST_ANALYTICS_FLOW = "test";
-export const TEST_SPLIT_VARIANT = "circles";
+export const TEST_SPLIT_VARIANT = "horizon";
+export const TEST_CIRCLES_VARIANT = "circles";
 export const TEST_RETIRED_VARIANT = "triangles";
-export const TEST_SPLIT_FLOWS = ["default", TEST_SPLIT_VARIANT, TEST_RETIRED_VARIANT] as const;
+export const TEST_SPLIT_FLOWS = ["default", TEST_SPLIT_VARIANT, TEST_CIRCLES_VARIANT, TEST_RETIRED_VARIANT] as const;
+export const TEST_HISTORICAL_FLOWS = [TEST_CIRCLES_VARIANT, TEST_RETIRED_VARIANT] as const;
 
 export function isTestStoredFlow(flowId?: string | null): boolean {
   return Boolean(flowId && (TEST_SPLIT_FLOWS as readonly string[]).includes(flowId));
 }
 
-/** Old split URLs (`default`, `circles`, `triangles`) resolve to the single /test funnel. */
+export function isHistoricalTestFlow(flowId?: string | null): boolean {
+  return Boolean(flowId && (TEST_HISTORICAL_FLOWS as readonly string[]).includes(flowId));
+}
+
+/** Historical Q2 URLs (`circles`, `triangles`) resolve to the combined /test funnel. */
 export function normalizeAnalyticsFlow(flowId?: string | null): string {
   if (!flowId || flowId === "all") return "all";
-  if (flowId === TEST_ANALYTICS_FLOW || isTestStoredFlow(flowId)) return TEST_ANALYTICS_FLOW;
+  if (flowId === TEST_ANALYTICS_FLOW || isHistoricalTestFlow(flowId)) return TEST_ANALYTICS_FLOW;
   return flowId;
 }
 
@@ -230,7 +236,7 @@ export function isAnalyticsFlowParam(flowId?: string | null): boolean {
 /** Concrete stored flow ids for an analytics filter. `null` means no flow filter. */
 export function resolveStoredFlows(flowId?: string | null): string[] | null {
   if (!flowId || flowId === "all") return null;
-  if (flowId === TEST_ANALYTICS_FLOW || isTestStoredFlow(flowId)) return [...TEST_SPLIT_FLOWS];
+  if (flowId === TEST_ANALYTICS_FLOW || isHistoricalTestFlow(flowId)) return [...TEST_SPLIT_FLOWS];
   return [flowId];
 }
 
@@ -246,7 +252,9 @@ export function flowMatchesFilter(storedFlow: string | null | undefined, flowId?
 
 export function analyticsFlowLabel(flowId: string, flows = getQuizFlows()): string {
   if (flowId === "all") return "Весь трафик";
-  if (flowId === TEST_ANALYTICS_FLOW || isTestStoredFlow(flowId)) return "/test";
+  if (flowId === TEST_ANALYTICS_FLOW || isHistoricalTestFlow(flowId)) return "/test";
+  if (flowId === "default") return "/test original";
+  if (flowId === TEST_SPLIT_VARIANT) return "/test new";
   if (flowId === "quiz") return "/quiz";
   return flows[flowId]?.name ?? flowId;
 }

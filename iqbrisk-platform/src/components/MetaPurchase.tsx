@@ -14,7 +14,7 @@ export function MetaPurchase(props: {
   let pixelId = props.pixelId;
   if (!pixelId && props.attemptId) {
     const flow = getAttemptFlow(props.attemptId);
-    if (flow === "default" || flow === "test" || flow === "circles" || flow === "triangles") {
+    if (flow === "default" || flow === "test" || flow === "circles" || flow === "triangles" || flow === "horizon") {
       pixelId = process.env.META_PIXEL_ID_ZHENYA || process.env.META_PIXEL_ID;
     }
   }
