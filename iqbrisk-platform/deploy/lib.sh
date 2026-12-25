@@ -17,7 +17,7 @@ prepare_build() {
   local asset_prefix="${2:-}"
 
   echo "→ Backup"
-  as_app "bash deploy/backup.sh"
+  as_app "BACKUP_MIN_AGE_MIN=360 bash deploy/backup.sh"
 
   local prev_head new_head
   prev_head="$(git -C "$REPO_DIR" rev-parse HEAD 2>/dev/null || echo '')"
