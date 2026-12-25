@@ -11,7 +11,7 @@ import {
   type RenewalForecast,
   type TrialRenewalCohort,
 } from "./revenue-metrics";
-import { getFlowSteps, getQuizFlows, storedFlowCacheKey, TEST_ANALYTICS_FLOW, TEST_SPLIT_VARIANT } from "./quiz-flows";
+import { getFlowSteps, getQuizFlows, storedFlowCacheKey, TEST_ANALYTICS_FLOW, TEST_SPLIT_FLOWS, TEST_SPLIT_VARIANT } from "./quiz-flows";
 
 export const FUNNEL_STEPS = getFlowSteps("default");
 
@@ -809,22 +809,28 @@ export function funnelComparisonReport(since: Date | null, until: Date | null = 
     if (PAYMENT_CLICK_STEPS.includes(row.step)) counts.clickers.add(row.sessionId);
   }
 
-  return Object.values(flows).map((flow) => {
-    const counts = byFlow.get(flow.id);
-    const people = (step: string) => counts?.steps.get(step) ?? 0;
-    const steps = getFlowSteps(flow.id);
+  const rowFor = (flowId: string, name: string, ids: string[]): FlowComparisonRow => {
+    const stepsCount = new Map<string, number>();
+    const clickers = new Set<string>();
+    for (const id of ids) {
+      const counts = byFlow.get(id);
+      if (!counts) continue;
+      for (const [step, n] of counts.steps) stepsCount.set(step, (stepsCount.get(step) ?? 0) + n);
+      for (const sessionId of counts.clickers) clickers.add(sessionId);
+    }
+    const people = (step: string) => stepsCount.get(step) ?? 0;
+    const steps = getFlowSteps(flowId === TEST_ANALYTICS_FLOW ? "default" : flowId);
     const firstStepId = steps.length ? steps[0].id : "";
     const visitors = firstStepId ? people(firstStepId) : 0;
     const completedQuiz = people("analyzing");
     const emailLeads = people("email");
     const openedPayment = people("checkout");
-    const clickedPayment = counts?.clickers.size ?? 0;
+    const clickedPayment = clickers.size;
     const boughtTrial = people("trial");
     const boughtUpsell = people("upsell");
-
     return {
-      flowId: flow.id,
-      name: flow.name,
+      flowId,
+      name,
       visitors,
       completedQuiz,
       emailLeads,
@@ -835,7 +841,14 @@ export function funnelComparisonReport(since: Date | null, until: Date | null = 
       completionRate: shareOf(completedQuiz, visitors),
       conversionRate: shareOf(boughtTrial, visitors),
     };
-  });
+  };
+
+  const testIds = TEST_SPLIT_FLOWS.filter((id) => flows[id]);
+  const otherFlows = Object.values(flows).filter((flow) => !(TEST_SPLIT_FLOWS as readonly string[]).includes(flow.id));
+  return [
+    rowFor(TEST_ANALYTICS_FLOW, "/test", [...testIds]),
+    ...otherFlows.map((flow) => rowFor(flow.id, flow.name, [flow.id])),
+  ];
 }
 
 export type PaymentMethodGroup = {

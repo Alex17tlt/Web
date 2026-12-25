@@ -8,9 +8,7 @@ import {
   countryDiagnosticsReport,
   funnelComparisonReport,
   funnelReport,
-  firstSplitVisitStart,
   getAvailableCountries,
-  q2SplitConversionReport,
   macroFunnelReport,
   paymentMethodReport,
   payFailuresReport,
@@ -27,14 +25,12 @@ import {
   type FunnelRange,
   type FlowComparisonRow,
   type FunnelRow,
-  type Q2SplitConversionReport,
-  type Q2SplitConversionRow,
   type PaymentMethodGroup,
   type PayOutcomeReport,
   type RevenueReport,
 } from "@/lib/funnel";
 import { formatChargedPrices, type RenewalForecast, type TrialRenewalCohort } from "@/lib/revenue-metrics";
-import { analyticsFlowLabel, getQuizFlows, isAnalyticsFlowParam, AFTER_QUIZ_STEPS, TEST_ANALYTICS_FLOW, TEST_SPLIT_VARIANT } from "@/lib/quiz-flows";
+import { analyticsFlowLabel, getQuizFlows, isAnalyticsFlowParam, normalizeAnalyticsFlow, AFTER_QUIZ_STEPS, TEST_ANALYTICS_FLOW } from "@/lib/quiz-flows";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { DateRangeFilter } from "./DateRangeFilter";
 import { CountryPicker } from "./CountryPicker";
@@ -86,315 +82,18 @@ function continuedLabel(value: number | null | undefined) {
   return `${(Math.round(value * 100) / 100).toFixed(2)}%`;
 }
 
-const Q2_SPLIT_MIN_SAMPLE = 30;
-
-/** Complementary error function (Abramowitz & Stegun 7.1.26, max error 1.5e-7). */
-function erfApprox(x: number): number {
-  const sign = x < 0 ? -1 : 1;
-  const ax = Math.abs(x);
-  const t = 1 / (1 + 0.3275911 * ax);
-  const y = 1 - (((((1.061405429 * t - 1.453152027) * t + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t) * Math.exp(-ax * ax);
-  return sign * y;
-}
-
-type Q2SplitAnalysis = {
-  leaderFlowId: Q2SplitConversionRow["flowId"] | null;
-  deltaPp: number | null;
-  confidence: number | null;
-  status: "waiting" | "low_sample" | "confident" | "leaning" | "noise" | "tie";
-  totalQ2: number;
-  skewed: boolean;
-  missingLabel: string | null;
-};
-
-function analyzeQ2Split(rows: Q2SplitConversionRow[]): Q2SplitAnalysis {
-  const a = rows.find((r) => r.flowId === "default");
-  const b = rows.find((r) => r.flowId === TEST_SPLIT_VARIANT);
-  const nA = a?.reachedQ2 ?? 0;
-  const nB = b?.reachedQ2 ?? 0;
-  const kA = a?.reachedQ3 ?? 0;
-  const kB = b?.reachedQ3 ?? 0;
-  const totalQ2 = nA + nB;
-
-  if (!a || !b || nA === 0 || nB === 0) {
-    const missingLabel = nA === 0 && nB === 0 ? "Нет визитов" : nB === 0 ? "Ждём данные B" : "Ждём данные A";
-    return { leaderFlowId: null, deltaPp: null, confidence: null, status: "waiting", totalQ2, skewed: false, missingLabel };
-  }
-
-  const pA = kA / nA;
-  const pB = kB / nB;
-  const diff = pA - pB;
-  const deltaPp = Math.abs(diff) * 100;
-  const shareA = nA / totalQ2;
-  const skewed = shareA > 0.65 || shareA < 0.35;
-
-  const leaderFlowId: Q2SplitConversionRow["flowId"] | null =
-    pA === pB ? null : pA > pB ? "default" : TEST_SPLIT_VARIANT;
-
-  const pooled = (kA + kB) / totalQ2;
-  const se = Math.sqrt(pooled * (1 - pooled) * (1 / nA + 1 / nB));
-  const confidence = se > 0 ? Math.max(0, Math.min(99.9, erfApprox(Math.abs(diff) / se / Math.SQRT2) * 100)) : null;
-
-  if (nA < Q2_SPLIT_MIN_SAMPLE || nB < Q2_SPLIT_MIN_SAMPLE) {
-    return { leaderFlowId, deltaPp, confidence, status: "low_sample", totalQ2, skewed, missingLabel: null };
-  }
-  if (!leaderFlowId || deltaPp < 0.01) {
-    return { leaderFlowId: null, deltaPp: 0, confidence: 0, status: "tie", totalQ2, skewed, missingLabel: null };
-  }
-  if (confidence !== null && confidence >= 95) {
-    return { leaderFlowId, deltaPp, confidence, status: "confident", totalQ2, skewed, missingLabel: null };
-  }
-  if (confidence !== null && confidence >= 80) {
-    return { leaderFlowId, deltaPp, confidence, status: "leaning", totalQ2, skewed, missingLabel: null };
-  }
-  return { leaderFlowId, deltaPp, confidence, status: "noise", totalQ2, skewed, missingLabel: null };
-}
-
-function formatPp(value: number) {
-  return `${(Math.round(value * 10) / 10).toFixed(1)} п.п.`;
-}
-
-function FairStartButton({ toggle }: { toggle: FairToggle }) {
-  const label = toggle.active ? "Вернуть прежний период" : "С запуска B";
-  const detail = toggle.startLabel ? ` · ${toggle.startLabel}` : "";
-  if (toggle.disabled) {
-    return (
-      <span className="inline-flex rounded-lg bg-surface-2 px-3 py-1.5 text-xs font-bold text-muted" title="Пока нет визитов потока B">
-        {label}{detail}
-      </span>
-    );
-  }
-  return (
-    <a
-      href={toggle.href}
-      className={`inline-flex rounded-lg px-3 py-1.5 text-xs font-bold transition ${
-        toggle.active ? "bg-brand text-white hover:bg-brand/90" : "bg-purple-600 text-white hover:bg-purple-700"
-      }`}
-    >
-      {label}{toggle.active ? "" : detail}
-    </a>
-  );
-}
-
-function Q2SplitInlineCard({
-  report,
-  fairToggle,
-  showScopeNote = false,
-}: {
-  report: Q2SplitConversionReport;
-  fairToggle?: FairToggle | null;
-  showScopeNote?: boolean;
-}) {
-  const { rows, excludedCrossovers } = report;
-  const analysis = analyzeQ2Split(rows);
-  const confText = analysis.confidence !== null ? `${Math.round(analysis.confidence)}%` : null;
-
-  const statusPill = (() => {
-    if (analysis.status === "waiting") {
-      return (
-        <span className="rounded-md bg-surface-3 px-2 py-0.5 text-[11px] font-bold text-muted">
-          {analysis.missingLabel}
-        </span>
-      );
-    }
-    if (analysis.status === "low_sample") {
-      return (
-        <span
-          className="rounded-md bg-amber-500/15 px-2 py-0.5 text-[11px] font-bold text-amber-700 dark:text-amber-300"
-          title={`Для вывода нужно минимум ${Q2_SPLIT_MIN_SAMPLE} дошедших до Q2 в каждом варианте`}
-        >
-          Мало данных (&lt; {Q2_SPLIT_MIN_SAMPLE} в варианте)
-        </span>
-      );
-    }
-    if (analysis.status === "confident") {
-      return (
-        <span className="rounded-md bg-emerald-500/15 px-2 py-0.5 text-[11px] font-bold text-emerald-700 dark:text-emerald-300">
-          Уверенность {confText}
-        </span>
-      );
-    }
-    if (analysis.status === "leaning") {
-      return (
-        <span className="rounded-md bg-brand/15 px-2 py-0.5 text-[11px] font-bold text-brand">
-          Предварительный лидер · {confText}
-        </span>
-      );
-    }
-    if (analysis.status === "tie") {
-      return (
-        <span className="rounded-md bg-surface-3 px-2 py-0.5 text-[11px] font-bold text-muted">
-          Ничья
-        </span>
-      );
-    }
-    return (
-      <span className="rounded-md bg-surface-3 px-2 py-0.5 text-[11px] font-bold text-muted">
-        В пределах шума{confText ? ` · ${confText}` : ""}
-      </span>
-    );
-  })();
-
-  const shareFor = (n: number) => (analysis.totalQ2 > 0 ? Math.round((n / analysis.totalQ2) * 100) : 0);
-
-  return (
-    <div className="rounded-2xl border border-purple-500/20 bg-surface p-3.5 sm:p-4 shadow-sm">
-      <div className="flex flex-wrap items-center justify-between gap-2.5 pb-3 border-b border-line/70">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="rounded-md bg-purple-500/15 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-purple-700 dark:text-purple-300">
-            A/B
-          </span>
-          <span className="text-sm font-extrabold text-ink">
-            {showScopeNote ? "Сплит-тест /test: Q2 → Q3" : "Сплит-тест Q2 → Q3"}
-          </span>
-          {statusPill}
-        </div>
-        {fairToggle && <FairStartButton toggle={fairToggle} />}
-      </div>
-
-      {showScopeNote && (
-        <p className="mt-2.5 text-[11px] text-muted">
-          Считаются только визиты /test (A и B), без трафика /quiz.
-        </p>
-      )}
-      {excludedCrossovers > 0 && (
-        <p className="mt-1.5 text-[11px] text-muted">
-          Исключено смешанных сессий (видели и A, и B):{" "}
-          <strong className="font-semibold text-ink tabular-nums">{excludedCrossovers.toLocaleString()}</strong>
-        </p>
-      )}
-
-      <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
-        {rows.map((split) => {
-          const isA = split.flowId === "default";
-          const isLeader = analysis.leaderFlowId === split.flowId;
-          const isConfidentWin = isLeader && analysis.status === "confident";
-          const isLeaningWin = isLeader && analysis.status === "leaning";
-          const conversion = split.conversion;
-          const barWidth = conversion === null ? 0 : Math.min(conversion, 100);
-          const dropped = Math.max(0, split.reachedQ2 - split.reachedQ3);
-          const dropPct = split.reachedQ2 > 0
-            ? Math.max(0, Math.min(100, Math.round((dropped / split.reachedQ2) * 1000) / 10))
-            : null;
-          const trafficShare = shareFor(split.reachedQ2);
-
-          const cardTone = isConfidentWin
-            ? "border-emerald-500/40 bg-emerald-500/10"
-            : isLeaningWin
-            ? "border-brand/35 bg-brand/5"
-            : "border-line bg-surface-2/40";
-          const barTone = isConfidentWin
-            ? "bg-emerald-500"
-            : isLeaningWin
-            ? "bg-brand"
-            : isA
-            ? "bg-brand/60"
-            : "bg-purple-500/70";
-
-          return (
-            <div key={split.flowId} className={`rounded-xl border p-3.5 transition-colors ${cardTone}`}>
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2 min-w-0">
-                  <span
-                    className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-xs font-black ${
-                      isA
-                        ? "bg-brand/15 text-brand"
-                        : "bg-purple-500/15 text-purple-700 dark:text-purple-300"
-                    }`}
-                  >
-                    {isA ? "A" : "B"}
-                  </span>
-                  <span className="truncate text-sm font-bold text-ink">
-                    {isA ? "треугольники" : "круги"}
-                  </span>
-                </div>
-                {isConfidentWin && analysis.deltaPp !== null ? (
-                  <span className="rounded-md bg-emerald-500/20 px-2 py-0.5 text-[11px] font-bold text-emerald-800 dark:text-emerald-200 tabular-nums">
-                    +{formatPp(analysis.deltaPp)} выше
-                  </span>
-                ) : isLeaningWin && analysis.deltaPp !== null ? (
-                  <span className="rounded-md bg-brand/15 px-2 py-0.5 text-[11px] font-bold text-brand tabular-nums">
-                    +{formatPp(analysis.deltaPp)}
-                  </span>
-                ) : analysis.totalQ2 > 0 ? (
-                  <span className="text-[11px] font-semibold text-muted tabular-nums">
-                    трафик {trafficShare}%
-                  </span>
-                ) : null}
-              </div>
-
-              {split.reachedQ2 === 0 ? (
-                <div className="mt-3 py-2 text-xs font-medium text-muted">
-                  В выбранном периоде ещё нет визитов.
-                </div>
-              ) : (
-                <>
-                  <div className="mt-3 flex items-baseline gap-2">
-                    <span
-                      className={`text-2xl font-black tracking-tight tabular-nums ${
-                        isConfidentWin
-                          ? "text-emerald-700 dark:text-emerald-300"
-                          : "text-ink"
-                      }`}
-                    >
-                      {continuedLabel(conversion)}
-                    </span>
-                    <span className="text-xs font-medium text-muted">перешли в Q3</span>
-                  </div>
-
-                  <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-surface-3">
-                    <div
-                      className={`h-full rounded-full transition-all duration-300 ${barTone}`}
-                      style={{ width: `${Math.max(split.reachedQ3 > 0 ? 2 : 0, barWidth)}%` }}
-                    />
-                  </div>
-
-                  <div className="mt-2.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs tabular-nums">
-                    <span className="text-muted">
-                      Дошли:{" "}
-                      <strong className="font-bold text-ink">{split.reachedQ3.toLocaleString()}</strong>
-                      {" из "}
-                      <strong className="font-semibold text-ink">{split.reachedQ2.toLocaleString()}</strong>
-                    </span>
-                    <span className="text-muted">
-                      Отток: {dropped.toLocaleString()}
-                      {dropPct !== null ? ` (−${dropPct}%)` : ""}
-                    </span>
-                  </div>
-                </>
-              )}
-            </div>
-          );
-        })}
-      </div>
-
-      {fairToggle && !fairToggle.active && !fairToggle.disabled && analysis.skewed && (
-        <p className="mt-2.5 text-[11px] text-muted">
-          Трафик распределён неравномерно — нажмите «С запуска B», чтобы сравнить оба варианта с одной точки.
-        </p>
-      )}
-    </div>
-  );
-}
 
 function StepRows({
   rows,
   showDrop = true,
-  q2Split,
-  fairToggle,
-  showQ2ScopeNote = false,
 }: {
   rows: FunnelRow[];
   showDrop?: boolean;
-  q2Split?: Q2SplitConversionReport | null;
-  fairToggle?: FairToggle | null;
-  showQ2ScopeNote?: boolean;
 }) {
-  return rows.flatMap((row) => {
+  return rows.map((row) => {
     const reach = row.continued === null ? 0 : Math.min(row.continued, 100);
     const hasLeak = showDrop && row.dropFromPrev !== null && row.dropFromPrev !== undefined && row.dropFromPrev >= 15;
-    const isSplitQ2 = Boolean(q2Split && row.id === "q02");
-    const main = (
+    return (
       <tr key={row.id} className="border-t border-line transition-colors hover:bg-surface-2/40">
         <td className="px-3 py-1.5">
           <div className="relative min-h-8 overflow-hidden rounded-lg bg-surface-2">
@@ -406,11 +105,6 @@ function StepRows({
             <div className="relative flex min-h-8 items-center justify-between gap-2 px-3">
               <span className="flex items-center gap-2 font-medium text-ink">
                 {row.label}
-                {isSplitQ2 && (
-                  <span className="rounded bg-purple-500/15 px-1.5 py-0.5 text-[10px] font-bold text-purple-700 dark:text-purple-300">
-                    A + B
-                  </span>
-                )}
               </span>
               {hasLeak && (
                 <span className="rounded bg-rose-500/10 px-1.5 py-0.5 text-[10px] font-bold text-rose-600">
@@ -435,15 +129,6 @@ function StepRows({
         )}
       </tr>
     );
-    if (!isSplitQ2 || !q2Split) return [main];
-    return [
-      main,
-      <tr key={`${row.id}-split`} className="border-t border-line/70 bg-surface-2/20">
-        <td className="p-3 sm:p-4" colSpan={showDrop ? 4 : 3}>
-          <Q2SplitInlineCard report={q2Split} fairToggle={fairToggle} showScopeNote={showQ2ScopeNote} />
-        </td>
-      </tr>,
-    ];
   });
 }
 
@@ -1015,10 +700,7 @@ function PaymentMethodsSection({ groups }: { groups: PaymentMethodGroup[] }) {
 }
 
 function FlowComparisonTable({ comparison, activeFlow }: { comparison: FlowComparisonRow[]; activeFlow: string }) {
-  const splitRows = comparison.filter((row) => row.flowId === "default" || row.flowId === TEST_SPLIT_VARIANT);
-  const rows = activeFlow === TEST_ANALYTICS_FLOW || activeFlow === "default" || activeFlow === TEST_SPLIT_VARIANT
-    ? splitRows
-    : comparison;
+  const rows = comparison;
   const bestRate = Math.max(...rows.map((r) => r.conversionRate ?? 0));
   const visitorsTotal = rows.reduce((sum, row) => sum + row.visitors, 0);
 
@@ -1026,12 +708,10 @@ function FlowComparisonTable({ comparison, activeFlow }: { comparison: FlowCompa
     <div className="card overflow-hidden">
       <div className="border-b border-line bg-surface-2/30 px-5 py-3">
         <h3 className="text-sm font-bold uppercase tracking-wider text-muted">
-          {rows.length === 2 && rows.every((row) => row.flowId === "default" || row.flowId === TEST_SPLIT_VARIANT)
-            ? "Сплит-тест /test: A против B"
-            : "Результаты вариантов теста"}
+          Результаты вариантов теста
         </h3>
         <p className="mt-1 text-xs text-muted">
-          A — исходный вопрос 2 (треугольники). B — новый вопрос 2 (круги). Посетитель остаётся в своём варианте при повторных заходах.
+          Сравнение посадок /test и /quiz.
         </p>
       </div>
       <div className="overflow-x-auto">
@@ -1054,7 +734,7 @@ function FlowComparisonTable({ comparison, activeFlow }: { comparison: FlowCompa
               const isBest = bestRate > 0 && row.conversionRate === bestRate && rows.length > 1;
               const isActive = row.flowId === activeFlow;
               const trafficShare = visitorsTotal > 0 ? (row.visitors / visitorsTotal) * 100 : null;
-              const variantLabel = row.flowId === "default" ? "A · original" : row.flowId === TEST_SPLIT_VARIANT ? "B · new" : row.name;
+              const variantLabel = row.name;
               return (
                 <tr
                   key={row.flowId}
@@ -1071,7 +751,7 @@ function FlowComparisonTable({ comparison, activeFlow }: { comparison: FlowCompa
                         </span>
                       )}
                     </div>
-                    <div className="text-xs text-muted">{row.flowId === "default" ? "Вопрос 2: треугольники" : row.flowId === TEST_SPLIT_VARIANT ? "Вопрос 2: круги" : row.flowId}</div>
+                    <div className="text-xs text-muted">{row.flowId === TEST_ANALYTICS_FLOW ? "/test" : row.flowId === "quiz" ? "/quiz" : row.flowId}</div>
                   </td>
                   <td className="px-4 py-3 text-right tabular-nums">{continuedLabel(trafficShare)}</td>
                   <td className="px-4 py-3 text-right tabular-nums">{row.visitors.toLocaleString()}</td>
@@ -1227,13 +907,6 @@ function buildNavUrl(params: {
   const q = p.toString();
   return q ? `/funnel?${q}` : "/funnel";
 }
-
-type FairToggle = {
-  href: string;
-  active: boolean;
-  startLabel: string | null;
-  disabled: boolean;
-};
 
 function GeoDiagnosticsSection({
   diagnostics,
@@ -1394,12 +1067,12 @@ function AnalyticsHeader({
                 /quiz
               </span>
             )}
-            {(activeFlow === TEST_ANALYTICS_FLOW || activeFlow === "default" || activeFlow === TEST_SPLIT_VARIANT) && (
+            {activeFlow === TEST_ANALYTICS_FLOW && (
               <span className="rounded-full bg-purple-500/10 border border-purple-500/20 px-2.5 py-0.5 text-xs font-bold text-purple-600">
                 {analyticsFlowLabel(activeFlow, flows)}
               </span>
             )}
-            {activeFlow !== "all" && activeFlow !== "quiz" && activeFlow !== "default" && activeFlow !== TEST_ANALYTICS_FLOW && activeFlow !== TEST_SPLIT_VARIANT && (
+            {activeFlow !== "all" && activeFlow !== "quiz" && activeFlow !== TEST_ANALYTICS_FLOW && (
               <span className="rounded-full bg-surface-3 px-2.5 py-0.5 text-xs font-bold text-muted">
                 {flows[activeFlow]?.name ?? activeFlow}
               </span>
@@ -1485,26 +1158,6 @@ function AnalyticsHeader({
             /test
           </a>
           <a
-            href={link("default", section)}
-            className={`rounded-lg px-3 py-1.5 text-xs font-bold transition ${
-              activeFlow === "default"
-                ? "bg-purple-600 text-white font-extrabold shadow-sm ring-2 ring-purple-600/30"
-                : "bg-purple-500/10 text-purple-600 hover:bg-purple-500/20"
-            }`}
-          >
-            /test original
-          </a>
-          <a
-            href={link(TEST_SPLIT_VARIANT, section)}
-            className={`rounded-lg px-3 py-1.5 text-xs font-bold transition ${
-              activeFlow === TEST_SPLIT_VARIANT
-                ? "bg-purple-600 text-white font-extrabold shadow-sm ring-2 ring-purple-600/30"
-                : "bg-purple-500/10 text-purple-600 hover:bg-purple-500/20"
-            }`}
-          >
-            /test new
-          </a>
-          <a
             href={link("quiz", section)}
             className={`rounded-lg px-3 py-1.5 text-xs font-bold transition flex items-center gap-1.5 ${
               activeFlow === "quiz"
@@ -1516,7 +1169,7 @@ function AnalyticsHeader({
             /quiz
           </a>
           {availableFlows
-            .filter((f) => f.id !== "default" && f.id !== "quiz" && f.id !== TEST_SPLIT_VARIANT && f.id !== "triangles")
+            .filter((f) => f.id !== "default" && f.id !== "quiz" && f.id !== "circles" && f.id !== "triangles")
             .map((f) => (
               <a
                 key={f.id}
@@ -1645,7 +1298,8 @@ export default async function FunnelPage({
 
   const flows = getQuizFlows();
   const availableFlows = Object.values(flows);
-  const activeFlow = sp.flow && isAnalyticsFlowParam(sp.flow) ? sp.flow : "all";
+  const requestedFlow = sp.flow && isAnalyticsFlowParam(sp.flow) ? sp.flow : "all";
+  const activeFlow = requestedFlow === "all" ? "all" : normalizeAnalyticsFlow(requestedFlow);
 
   const availableCountries = cachedReport("availableCountries", getAvailableCountries);
   const requestedCountry = sp.country?.toUpperCase();
@@ -1655,41 +1309,13 @@ export default async function FunnelPage({
   const selectedCountry = activeCountry === "all" ? null : activeCountry;
 
   const requestedBounds = resolveDateBounds({ range: sp.range, from: sp.from, to: sp.to, fromHour: sp.fromHour, toHour: sp.toHour });
-  const bStart = firstSplitVisitStart();
-  const fairActive = sp.fair === "b" && Boolean(bStart);
-  const fairEndKey = requestedBounds.toKey && bStart && bStart.fromKey > requestedBounds.toKey
-    ? requestedBounds.todayKey
-    : (requestedBounds.toKey || requestedBounds.todayKey);
-  const fairEndHour = requestedBounds.range === "all" || !requestedBounds.toKey || (bStart && requestedBounds.toKey && bStart.fromKey > requestedBounds.toKey)
-    ? 24
-    : requestedBounds.toHour;
-  const dateBounds = fairActive && bStart
-    ? resolveDateBounds({
-        from: bStart.fromKey,
-        to: fairEndKey,
-        fromHour: String(bStart.fromHour),
-        toHour: String(fairEndHour),
-      })
-    : requestedBounds;
+  const dateBounds = requestedBounds;
   const { since, until, range, fromKey, toKey, todayKey, yesterdayKey, displayLabel, isCustom, fromHour, toHour } = dateBounds;
   const navFrom = isCustom ? fromKey : undefined;
   const navTo = isCustom ? toKey : undefined;
   const navFromHour = isCustom ? fromHour : undefined;
   const navToHour = isCustom ? toHour : undefined;
-  const parsePrevHour = (value: string | undefined, fallback: number) => {
-    const hour = Number(value);
-    return Number.isInteger(hour) ? hour : fallback;
-  };
-  const fairNav: FairNav | undefined = fairActive
-    ? {
-        fair: true,
-        prevRange: sp.prevRange,
-        prevFrom: sp.prevFrom,
-        prevTo: sp.prevTo,
-        prevFromHour: sp.prevFromHour != null ? parsePrevHour(sp.prevFromHour, 0) : undefined,
-        prevToHour: sp.prevToHour != null ? parsePrevHour(sp.prevToHour, 24) : undefined,
-      }
-    : undefined;
+  const fairNav: FairNav | undefined = undefined;
   const section: "funnel" | "revenue" | "members" =
     sp.section === "revenue" || sp.section === "cohorts"
       ? "revenue"
@@ -1698,36 +1324,6 @@ export default async function FunnelPage({
         : "funnel";
   const revenueMode: "cash" | "cohort" =
     sp.section === "cohorts" || (section === "revenue" && sp.mode === "cohort") ? "cohort" : "cash";
-  const fairToggleHref = fairActive
-    ? buildNavUrl({
-        range: sp.prevRange,
-        flow: activeFlow,
-        from: sp.prevFrom,
-        to: sp.prevTo,
-        fromHour: fairNav?.prevFromHour,
-        toHour: fairNav?.prevToHour,
-        section,
-        revenueMode,
-        country: activeCountry,
-      })
-    : bStart
-      ? buildNavUrl({
-          flow: activeFlow,
-          from: bStart.fromKey,
-          to: fairEndKey,
-          fromHour: bStart.fromHour,
-          toHour: fairEndHour,
-          section,
-          revenueMode,
-          country: activeCountry,
-          fair: true,
-          prevRange: requestedBounds.isCustom ? undefined : (requestedBounds.range ?? "all"),
-          prevFrom: requestedBounds.isCustom ? requestedBounds.fromKey : undefined,
-          prevTo: requestedBounds.isCustom ? requestedBounds.toKey : undefined,
-          prevFromHour: requestedBounds.isCustom ? requestedBounds.fromHour : undefined,
-          prevToHour: requestedBounds.isCustom ? requestedBounds.toHour : undefined,
-        })
-      : "";
   const selectedFlowId = activeFlow === "all" ? null : activeFlow;
   const last7 = resolveDateBounds({ range: "7" });
   const dynamicsCtx: DynamicsCtx = {
@@ -1989,16 +1585,6 @@ export default async function FunnelPage({
         selectedFlowId,
         selectedCountry,
       );
-      const showQ2Split = activeFlow === TEST_ANALYTICS_FLOW || activeFlow === "all";
-      const q2Split = showQ2Split
-        ? cachedReport(
-            "q2SplitConversionReport",
-            () => q2SplitConversionReport(since, until, selectedCountry),
-            since,
-            until,
-            selectedCountry,
-          )
-        : null;
       // Split steps into quiz questions and post-quiz lead/checkout steps
       const quizEndIndex = rows.findIndex((r) => AFTER_QUIZ_STEPS.includes(r.id));
       const questionRows = quizEndIndex === -1 ? rows : rows.slice(0, quizEndIndex);
@@ -2054,21 +1640,7 @@ export default async function FunnelPage({
                   </tr>
                 </thead>
                 <tbody>
-                  <StepRows
-                    rows={questionRows}
-                    q2Split={q2Split}
-                    showQ2ScopeNote={activeFlow === "all"}
-                    fairToggle={
-                      q2Split
-                        ? {
-                            href: fairToggleHref,
-                            active: fairActive,
-                            startLabel: bStart?.label ?? null,
-                            disabled: !bStart,
-                          }
-                        : null
-                    }
-                  />
+                  <StepRows rows={questionRows} />
                 </tbody>
               </table>
             </div>
@@ -2179,7 +1751,7 @@ export default async function FunnelPage({
       {/* Executive KPI Summary Cards */}
       <DynamicsCards cards={kpis} ctx={dynamicsCtx} gridClass="grid grid-cols-2 gap-4 lg:grid-cols-4" />
 
-      {(activeFlow === "all" || activeFlow === TEST_ANALYTICS_FLOW || activeFlow === "default" || activeFlow === TEST_SPLIT_VARIANT) && (
+      {activeFlow === "all" && (
         <FlowComparisonTable comparison={comparison} activeFlow={activeFlow} />
       )}
 

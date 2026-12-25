@@ -1,0 +1,2329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Halfway screen concepts</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Three mobile quiz funnel screen redesigns replacing the IQBrisk halfway screen after question 17, shown inside interactive phone frames with live Canvas visuals, persona hint preview, 667px in-app viewport check, and side-by-side comparison against the current 52% baseline.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Layout concept: Review studio presenting 3 live IQBrisk mobile screen concepts side-by-side (plus optional current baseline) with a sticky toolbar for persona hint simulation, phone viewport stress-testing, and replayable Canvas visuals. */
+:root {
+  color-scheme: light;
+  --st-bg: #F3F2F8;
+  --st-surface: #FFFFFF;
+  --st-surface-2: #ECEAF4;
+  --st-border: rgba(23, 20, 43, 0.10);
+  --st-border-strong: rgba(23, 20, 43, 0.18);
+  --st-ink: #17142B;
+  --st-muted: #5F5B76;
+  --st-faint: #7C7894;
+  --st-accent: #6D3DF2;
+  --st-accent-soft: rgba(109, 61, 242, 0.10);
+  --st-mint: #129E83;
+  --st-mint-soft: rgba(23, 195, 162, 0.12);
+  --st-warn: #B84233;
+  --st-warn-soft: rgba(217, 74, 58, 0.10);
+  --st-bezel: #1B1830;
+  --st-bezel-ring: rgba(23, 20, 43, 0.14);
+  --st-shadow: 0 24px 60px rgba(23, 20, 43, 0.12), 0 4px 14px rgba(23, 20, 43, 0.06);
+  --st-card-shadow: 0 2px 10px rgba(23, 20, 43, 0.04);
+  --st-bar-bg: rgba(243, 242, 248, 0.90);
+  --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-quiz: "Manrope", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* IQBrisk funnel tokens (always light inside the phone screen) */
+  --iq-bg: #FFFFFF;
+  --iq-ink: #17142B;
+  --iq-mut: #6E6A85;
+  --iq-line: #E8E5F3;
+  --iq-soft: #F6F4FD;
+  --iq-p: #6D3DF2;
+  --iq-p2: #5A2FD6;
+  --iq-g: #17C3A2;
+  --iq-g-ink: #0B8B72;
+  --iq-g-soft: #E6F8F3;
+  --iq-grad: linear-gradient(115deg, #6D3DF2 0%, #5D49EE 55%, #17C3A2 100%);
+  --iq-dark: #17142B;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --st-bg: #0E0D17;
+    --st-surface: #171525;
+    --st-surface-2: #211E33;
+    --st-border: rgba(235, 232, 255, 0.10);
+    --st-border-strong: rgba(235, 232, 255, 0.22);
+    --st-ink: #F2F0FF;
+    --st-muted: #A9A4C4;
+    --st-faint: #847EA3;
+    --st-accent: #9A7BFF;
+    --st-accent-soft: rgba(154, 123, 255, 0.16);
+    --st-mint: #38D9BA;
+    --st-mint-soft: rgba(56, 217, 186, 0.14);
+    --st-warn: #F08070;
+    --st-warn-soft: rgba(240, 128, 112, 0.14);
+    --st-bezel: #07060D;
+    --st-bezel-ring: rgba(235, 232, 255, 0.14);
+    --st-shadow: 0 28px 70px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(235, 232, 255, 0.08);
+    --st-card-shadow: 0 4px 18px rgba(0, 0, 0, 0.28);
+    --st-bar-bg: rgba(14, 13, 23, 0.88);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --st-bg: #0E0D17;
+  --st-surface: #171525;
+  --st-surface-2: #211E33;
+  --st-border: rgba(235, 232, 255, 0.10);
+  --st-border-strong: rgba(235, 232, 255, 0.22);
+  --st-ink: #F2F0FF;
+  --st-muted: #A9A4C4;
+  --st-faint: #847EA3;
+  --st-accent: #9A7BFF;
+  --st-accent-soft: rgba(154, 123, 255, 0.16);
+  --st-mint: #38D9BA;
+  --st-mint-soft: rgba(56, 217, 186, 0.14);
+  --st-warn: #F08070;
+  --st-warn-soft: rgba(240, 128, 112, 0.14);
+  --st-bezel: #07060D;
+  --st-bezel-ring: rgba(235, 232, 255, 0.14);
+  --st-shadow: 0 28px 70px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(235, 232, 255, 0.08);
+  --st-card-shadow: 0 4px 18px rgba(0, 0, 0, 0.28);
+  --st-bar-bg: rgba(14, 13, 23, 0.88);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--st-bg);
+  color: var(--st-ink);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-x: clip;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  z-index: 30;
+  background: var(--st-bar-bg);
+}
+
+.gutter {
+  width: 100%;
+  max-width: 1420px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* Sticky top bar */
+.studio-bar {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 25;
+  background: var(--st-bar-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--st-border);
+}
+.studio-bar-in {
+  padding-block: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 18px;
+}
+.studio-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.studio-brand h1 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.studio-route {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 99px;
+  background: var(--st-accent-soft);
+  color: var(--st-accent);
+  white-space: nowrap;
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  background: var(--st-surface-2);
+  border: 1px solid var(--st-border);
+  border-radius: 10px;
+  padding: 2px;
+  gap: 2px;
+}
+.seg button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--st-muted);
+  font: 600 12px/1 var(--font-ui);
+  padding: 7px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.seg button[aria-pressed="true"] {
+  background: var(--st-surface);
+  color: var(--st-ink);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+}
+.seg button:hover:not([aria-pressed="true"]) { color: var(--st-ink); }
+.tool-btn {
+  appearance: none;
+  border: 1px solid var(--st-border);
+  background: var(--st-surface);
+  color: var(--st-ink);
+  font: 600 12px/1 var(--font-ui);
+  padding: 8px 11px;
+  border-radius: 10px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.tool-btn:hover { border-color: var(--st-border-strong); }
+.tool-btn[aria-pressed="true"] {
+  border-color: var(--st-accent);
+  background: var(--st-accent-soft);
+  color: var(--st-accent);
+}
+button:focus-visible {
+  outline: 2px solid var(--st-accent);
+  outline-offset: 2px;
+}
+
+/* Intro diagnosis strip */
+.intro-wrap {
+  padding-block: 20px 10px;
+}
+.diagnosis {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 16px 28px;
+  align-items: start;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--st-border);
+}
+.diagnosis p {
+  margin: 0;
+  color: var(--st-muted);
+  font-size: 13.5px;
+  line-height: 1.55;
+  max-width: 68ch;
+}
+.diagnosis p strong { color: var(--st-ink); font-weight: 600; }
+.diag-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.fact {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--st-surface);
+  border: 1px solid var(--st-border);
+  box-shadow: var(--st-card-shadow);
+}
+.fact .k {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--st-faint);
+  margin-bottom: 3px;
+}
+.fact .v {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--st-ink);
+}
+.fact.warn .v { color: var(--st-warn); }
+
+/* Variant showcase grid */
+.stage {
+  padding-block: 22px 32px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px 22px;
+  align-items: start;
+}
+.grid.with-base {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px 16px;
+}
+.slot {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  align-items: center;
+}
+.slot-head {
+  width: 100%;
+  max-width: 372px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.slot-title-grp {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.slot-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 7px;
+  border-radius: 7px;
+  background: var(--st-surface-2);
+  color: var(--st-ink);
+  border: 1px solid var(--st-border);
+  white-space: nowrap;
+}
+.slot-tag.base {
+  background: var(--st-warn-soft);
+  color: var(--st-warn);
+  border-color: transparent;
+}
+.slot-name {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pick-btn {
+  appearance: none;
+  border: 1px solid var(--st-border-strong);
+  background: var(--st-surface);
+  color: var(--st-ink);
+  font: 600 11.5px/1 var(--font-ui);
+  padding: 6px 10px;
+  border-radius: 99px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.pick-btn:hover { border-color: var(--st-accent); color: var(--st-accent); }
+.slot.is-picked .pick-btn {
+  background: var(--st-accent);
+  border-color: var(--st-accent);
+  color: #FFFFFF;
+}
+
+/* Realistic phone shell */
+.phone-wrap {
+  width: 100%;
+  max-width: 372px;
+  padding: 9px;
+  border-radius: 42px;
+  background: var(--st-bezel);
+  box-shadow: var(--st-shadow), inset 0 0 0 1px var(--st-bezel-ring);
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+.slot.is-picked .phone-wrap {
+  box-shadow: 0 0 0 2.5px var(--st-accent), var(--st-shadow);
+}
+.iq-phone {
+  position: relative;
+  width: 100%;
+  height: 708px;
+  border-radius: 34px;
+  background: var(--iq-bg);
+  color: var(--iq-ink);
+  font-family: var(--font-quiz);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  isolation: isolate;
+}
+.grid.with-base .iq-phone { height: 676px; }
+body.compact-mode .iq-phone { height: 616px; }
+body.compact-mode .grid.with-base .iq-phone { height: 616px; }
+
+/* Simulated status bar (subtle) */
+.iq-status {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 22px 2px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--iq-ink);
+  letter-spacing: 0.01em;
+}
+.iq-island {
+  width: 72px;
+  height: 18px;
+  border-radius: 99px;
+  background: #141224;
+}
+.iq-sys {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  opacity: 0.85;
+}
+
+/* Exact IQBrisk sticky header replica */
+.iq-hd {
+  flex: none;
+  background: rgba(255, 255, 255, 0.96);
+  padding: 4px 12px 10px;
+}
+.iq-hdi {
+  display: grid;
+  grid-template-columns: 36px 1fr 50px;
+  align-items: center;
+  margin-bottom: 6px;
+}
+.iq-back {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  color: var(--iq-ink);
+}
+.iq-logo {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 17px;
+  letter-spacing: -0.02em;
+  color: var(--iq-ink);
+}
+.iq-logo b {
+  background: var(--iq-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.iq-login {
+  justify-self: end;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--iq-p);
+  white-space: nowrap;
+}
+.iq-bar {
+  height: 6px;
+  margin: 0 4px;
+  border-radius: 9px;
+  background: var(--iq-line);
+  overflow: hidden;
+  position: relative;
+}
+.iq-bar i {
+  display: block;
+  height: 100%;
+  width: 76.5%;
+  background: var(--iq-grad);
+  border-radius: 9px;
+}
+
+/* Phone scrollable interior (all 3 redesigns fit without scrolling) */
+.iq-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 12px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.iq-body::-webkit-scrollbar { display: none; }
+.grid.with-base .iq-body { padding: 10px 14px 14px; }
+body.compact-mode .iq-body { padding: 8px 14px 12px; }
+
+/* Shared IQBrisk button */
+.iq-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 54px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--iq-grad);
+  color: #FFFFFF;
+  font-family: var(--font-quiz);
+  font-weight: 800;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+  box-shadow: 0 10px 24px rgba(109, 61, 242, 0.28);
+  cursor: pointer;
+  flex: none;
+  transition: transform 0.12s ease, filter 0.15s ease;
+}
+.iq-btn:hover { filter: brightness(1.05); }
+.iq-btn:active { transform: scale(0.985); }
+.iq-cta-note {
+  margin: 8px 0 0;
+  text-align: center;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--iq-mut);
+  flex: none;
+}
+body.compact-mode .iq-btn { min-height: 50px; font-size: 15px; }
+body.compact-mode .iq-cta-note { margin-top: 6px; font-size: 11px; }
+
+.iq-home-ind {
+  flex: none;
+  height: 14px;
+  display: grid;
+  place-items: center;
+}
+.iq-home-ind i {
+  width: 104px;
+  height: 4px;
+  border-radius: 99px;
+  background: rgba(23, 20, 43, 0.22);
+}
+
+/* Shared pulse dot */
+.iq-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--iq-g);
+  flex: none;
+  box-shadow: 0 0 0 0 rgba(23, 195, 162, 0.55);
+  animation: iqPulse 2s ease-out infinite;
+}
+@keyframes iqPulse {
+  0% { box-shadow: 0 0 0 0 rgba(23, 195, 162, 0.55); }
+  70% { box-shadow: 0 0 0 7px rgba(23, 195, 162, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(23, 195, 162, 0); }
+}
+
+/* Footer anchor for CTA */
+.iq-foot {
+  margin-top: auto;
+  padding-top: 12px;
+  flex: none;
+}
+body.compact-mode .iq-foot { padding-top: 8px; }
+
+/* ====== BASELINE (CURRENT #half) ====== */
+.base-ring-wrap {
+  margin: 12px auto 12px;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+.base-ring-badge {
+  position: absolute;
+  bottom: -4px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 99px;
+  background: #FDECEB;
+  color: #B84233;
+  border: 1px solid #F7C7C3;
+}
+.base-h1 {
+  margin: 8px 0 8px;
+  font-size: 25px;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-align: center;
+  font-weight: 800;
+}
+.base-h1 em { font-style: normal; color: var(--iq-p); }
+.base-sub {
+  margin: 0 0 16px;
+  text-align: center;
+  color: var(--iq-mut);
+  font-size: 14px;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+.base-box {
+  background: var(--iq-soft);
+  border: 1px solid var(--iq-line);
+  border-radius: 16px;
+  padding: 15px 14px;
+  margin-bottom: 12px;
+}
+.base-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 11px;
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+.base-list li {
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+}
+.base-list li::before {
+  content: "";
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: var(--iq-g);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+  background-size: 12px;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.grid.with-base .base-h1 { font-size: 22px; }
+body.compact-mode .base-ring-wrap svg { width: 118px; height: 118px; }
+body.compact-mode .base-box { padding: 12px; }
+body.compact-mode .base-list { gap: 8px; font-size: 12.5px; }
+
+/* ====== VARIANT A: COGNITIVE BLUEPRINT ====== */
+.va-pill {
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: 99px;
+  background: var(--iq-g-soft);
+  color: var(--iq-g-ink);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  margin-bottom: 10px;
+}
+.va-h1 {
+  margin: 0 0 6px;
+  font-size: 24px;
+  line-height: 1.13;
+  letter-spacing: -0.025em;
+  font-weight: 800;
+  text-align: center;
+  text-wrap: balance;
+}
+.va-h1 em { font-style: normal; color: var(--iq-p); }
+.va-sub {
+  margin: 0 0 12px;
+  text-align: center;
+  font-size: 13.5px;
+  line-height: 1.42;
+  color: var(--iq-mut);
+  text-wrap: balance;
+}
+.va-canvas-box {
+  position: relative;
+  width: 100%;
+  border-radius: 22px;
+  background: radial-gradient(circle at 50% 42%, #F6F2FF 0%, #F1FBF7 62%, #FFFFFF 100%);
+  border: 1px solid var(--iq-line);
+  padding: 6px;
+  margin-bottom: 12px;
+  flex: none;
+}
+.va-canvas-box canvas {
+  display: block;
+  width: 100%;
+  height: 210px;
+}
+.va-canvas-legend {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  padding: 2px 0 4px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--iq-mut);
+}
+.va-canvas-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.va-sw-on {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--iq-grad);
+}
+.va-sw-off {
+  width: 8px; height: 8px; border-radius: 50%;
+  border: 1.5px dashed #9D96BA;
+}
+.va-signal {
+  border-radius: 18px;
+  border: 1px solid #DFD5FC;
+  background: #FFFFFF;
+  box-shadow: 0 10px 26px rgba(109, 61, 242, 0.08);
+  padding: 13px 14px;
+  display: grid;
+  gap: 10px;
+}
+.va-sig-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.va-sig-chip {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--iq-g-ink);
+  background: var(--iq-g-soft);
+  padding: 3px 8px;
+  border-radius: 99px;
+}
+.va-sig-band {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--iq-p);
+}
+.va-sig-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--iq-ink);
+}
+.va-sig-desc {
+  margin: 2px 0 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--iq-mut);
+}
+.va-sig-track {
+  height: 7px;
+  border-radius: 99px;
+  background: #EEEAF8;
+  overflow: hidden;
+  margin-top: 7px;
+}
+.va-sig-track i {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: var(--iq-grad);
+  width: var(--fill, 78%);
+  transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.va-locked-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 9px;
+  border-top: 1px dashed var(--iq-line);
+  font-size: 12px;
+  font-weight: 700;
+  color: #8E88A6;
+}
+.va-locked-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--iq-p);
+  background: #F1ECFF;
+  padding: 3px 9px;
+  border-radius: 99px;
+}
+.grid.with-base .va-h1 { font-size: 21px; }
+.grid.with-base .va-canvas-box canvas { height: 186px; }
+body.compact-mode .va-pill { margin-bottom: 6px; padding: 4px 10px; font-size: 10.5px; }
+body.compact-mode .va-h1 { font-size: 21px; margin-bottom: 4px; }
+body.compact-mode .va-sub { font-size: 12.5px; margin-bottom: 8px; }
+body.compact-mode .va-canvas-box { margin-bottom: 8px; padding: 4px; }
+body.compact-mode .va-canvas-box canvas { height: 158px; }
+body.compact-mode .va-signal { padding: 10px 12px; gap: 7px; }
+body.compact-mode .va-sig-desc { font-size: 11.5px; }
+
+/* ====== VARIANT B: VELOCITY HORIZON ====== */
+.vb-hero {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  background: var(--iq-dark);
+  color: #FFFFFF;
+  padding: 18px 16px 16px;
+  box-shadow: 0 18px 36px rgba(23, 20, 43, 0.24);
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: none;
+}
+.vb-hero canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+.vb-hero > * { position: relative; z-index: 1; }
+.vb-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.vb-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 9px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #E7E3FF;
+}
+.vb-pct {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #4AE9CA;
+  font-variant-numeric: tabular-nums;
+}
+.vb-h1 {
+  margin: 4px 0 0;
+  font-size: 25px;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  font-weight: 800;
+  text-wrap: balance;
+  color: #FFFFFF;
+}
+.vb-h1 em {
+  font-style: normal;
+  background: linear-gradient(95deg, #BFA9FF 0%, #4AE9CA 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.vb-wave-spacer {
+  height: 122px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding-bottom: 4px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: rgba(231, 227, 255, 0.65);
+  letter-spacing: 0.04em;
+}
+.vb-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.vb-stat {
+  border-radius: 14px;
+  padding: 10px 11px;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.vb-stat span {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: rgba(231, 227, 255, 0.72);
+  margin-bottom: 2px;
+}
+.vb-stat b {
+  display: block;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+  font-variant-numeric: tabular-nums;
+}
+.vb-hint {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.44;
+  color: rgba(242, 240, 255, 0.88);
+  padding: 10px 12px;
+  border-radius: 13px;
+  background: rgba(23, 195, 162, 0.12);
+  border: 1px solid rgba(74, 233, 202, 0.25);
+}
+.vb-hint strong { color: #5CF1D3; }
+
+/* Sprint rail card */
+.vb-sprint {
+  border-radius: 18px;
+  background: var(--iq-soft);
+  border: 1px solid var(--iq-line);
+  padding: 13px 14px;
+}
+.vb-sprint-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--iq-ink);
+}
+.vb-sprint-head span:last-child { color: var(--iq-p); }
+.vb-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.vb-step {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.vb-seg {
+  height: 7px;
+  border-radius: 99px;
+  background: #DFDAF0;
+  overflow: hidden;
+}
+.vb-step.done .vb-seg { background: var(--iq-g); }
+.vb-step.now .vb-seg {
+  background: linear-gradient(90deg, #6D3DF2 0%, #9E82FF 50%, #17C3A2 100%);
+  background-size: 200% 100%;
+  animation: vbFlow 2.2s linear infinite;
+}
+@keyframes vbFlow {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+.vb-step small {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--iq-mut);
+  line-height: 1.2;
+}
+.vb-step.done small { color: var(--iq-g-ink); }
+.vb-step.now small { color: var(--iq-ink); font-weight: 800; }
+
+.grid.with-base .vb-h1 { font-size: 22px; }
+.grid.with-base .vb-wave-spacer { height: 96px; }
+body.compact-mode .vb-hero { padding: 14px 13px 13px; gap: 7px; margin-bottom: 9px; }
+body.compact-mode .vb-h1 { font-size: 21px; }
+body.compact-mode .vb-wave-spacer { height: 76px; }
+body.compact-mode .vb-stat { padding: 8px 9px; }
+body.compact-mode .vb-stat b { font-size: 15px; }
+body.compact-mode .vb-hint { padding: 8px 10px; font-size: 11.5px; }
+body.compact-mode .vb-sprint { padding: 10px 12px; }
+
+/* ====== VARIANT C: FROSTED RESULT PREVIEW ====== */
+.vc-h1 {
+  margin: 6px 0 6px;
+  font-size: 25px;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  font-weight: 800;
+  text-align: center;
+  text-wrap: balance;
+}
+.vc-h1 em { font-style: normal; color: var(--iq-p); }
+.vc-sub {
+  margin: 0 0 12px;
+  text-align: center;
+  font-size: 13.5px;
+  line-height: 1.44;
+  color: var(--iq-mut);
+  text-wrap: balance;
+}
+.vc-stage {
+  position: relative;
+  border-radius: 26px;
+  padding: 20px 16px 34px;
+  overflow: hidden;
+  border: 1px solid #E2DAFA;
+  background: #F7F5FE;
+  margin-bottom: 14px;
+  flex: none;
+}
+.vc-stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+.vc-card-stack {
+  position: relative;
+  z-index: 1;
+}
+.vc-card-frame {
+  position: relative;
+}
+.vc-ghost {
+  position: absolute;
+  inset: 8px 8px -6px 8px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.56);
+  border: 1px solid rgba(109, 61, 242, 0.14);
+  transform: rotate(2.6deg);
+}
+.vc-card {
+  position: relative;
+  border-radius: 22px;
+  padding: 16px 15px 26px;
+  background: rgba(255, 255, 255, 0.80);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 18px 36px rgba(109, 61, 242, 0.14);
+  overflow: hidden;
+}
+.vc-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.58) 48%, transparent 66%);
+  transform: translateX(-110%);
+  animation: vcShimmer 3.8s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes vcShimmer {
+  0%, 55% { transform: translateX(-110%); }
+  100% { transform: translateX(130%); }
+}
+.vc-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.vc-card-k {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--iq-mut);
+}
+.vc-forming {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--iq-g-ink);
+}
+.vc-score-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0 12px;
+  border-bottom: 1px dashed #DFD7F6;
+}
+.vc-iq-blur-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.vc-iq-num {
+  font-size: 46px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  background: var(--iq-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: blur(8.5px);
+  user-select: none;
+}
+.vc-lock-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 9px;
+  border-radius: 99px;
+  background: #F1ECFF;
+  color: var(--iq-p);
+  font-size: 10.5px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.vc-mini-bars {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
+  margin-top: 12px;
+}
+.vc-mbar {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.vc-mbar i {
+  display: block;
+  height: 7px;
+  border-radius: 99px;
+  background: #EAE5F8;
+  overflow: hidden;
+  position: relative;
+}
+.vc-mbar.on i::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--w, 72%);
+  background: var(--iq-grad);
+  border-radius: 99px;
+}
+.vc-mbar.blur i {
+  background: repeating-linear-gradient(90deg, #E6E0F5 0 6px, transparent 6px 9px);
+}
+.vc-mbar span {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: var(--iq-mut);
+  white-space: nowrap;
+}
+.vc-mbar.blur span { color: #A6A0BE; }
+
+/* Crisp unblurred floating hint sticker */
+.vc-sticker {
+  position: relative;
+  z-index: 2;
+  margin: -18px auto 0;
+  width: 92%;
+  border-radius: 16px;
+  background: #FFFFFF;
+  border: 1.5px solid #B7ECDF;
+  box-shadow: 0 14px 28px rgba(15, 130, 108, 0.14), 0 4px 10px rgba(23, 20, 43, 0.06);
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transform: rotate(-1.6deg);
+}
+.vc-sticker-ico {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: var(--iq-g-soft);
+  color: var(--iq-g-ink);
+  display: grid;
+  place-items: center;
+}
+.vc-sticker-tx { min-width: 0; }
+.vc-sticker-tx small {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--iq-g-ink);
+}
+.vc-sticker-tx b {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--iq-ink);
+  line-height: 1.2;
+}
+.vc-sticker-tx span {
+  display: block;
+  font-size: 11px;
+  color: var(--iq-mut);
+  line-height: 1.25;
+}
+
+.vc-timeline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.vc-tchip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 6px 11px;
+  border-radius: 99px;
+  border: 1px solid var(--iq-line);
+  background: var(--iq-soft);
+  color: var(--iq-mut);
+}
+.vc-tchip.done {
+  background: var(--iq-g-soft);
+  border-color: #BDECE0;
+  color: var(--iq-g-ink);
+}
+.vc-tchip.next {
+  background: #F1ECFF;
+  border-color: #D8CCFC;
+  color: var(--iq-p);
+}
+
+.grid.with-base .vc-h1 { font-size: 22px; }
+.grid.with-base .vc-iq-num { font-size: 38px; }
+body.compact-mode .vc-h1 { font-size: 21px; margin: 2px 0 4px; }
+body.compact-mode .vc-sub { font-size: 12.5px; margin-bottom: 8px; }
+body.compact-mode .vc-stage { padding: 14px 12px 24px; margin-bottom: 10px; }
+body.compact-mode .vc-card { padding: 13px 12px 22px; }
+body.compact-mode .vc-iq-num { font-size: 38px; }
+body.compact-mode .vc-sticker { padding: 8px 10px; }
+body.compact-mode .vc-tchip { padding: 5px 9px; font-size: 11px; }
+
+/* Card notes under each phone */
+.notes {
+  width: 100%;
+  max-width: 372px;
+  border-radius: 16px;
+  background: var(--st-surface);
+  border: 1px solid var(--st-border);
+  box-shadow: var(--st-card-shadow);
+  padding: 14px 15px;
+  display: grid;
+  gap: 8px;
+}
+.notes.warn {
+  border-color: rgba(217, 74, 58, 0.30);
+}
+.notes h2 {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--st-ink);
+  letter-spacing: -0.01em;
+}
+.notes p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--st-muted);
+}
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 2px;
+}
+.meta-pill {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  padding: 3px 8px;
+  border-radius: 7px;
+  background: var(--st-surface-2);
+  color: var(--st-muted);
+}
+.meta-pill.good {
+  background: var(--st-mint-soft);
+  color: var(--st-mint);
+}
+.meta-pill.bad {
+  background: var(--st-warn-soft);
+  color: var(--st-warn);
+}
+
+/* Entrance choreography (starts visible at rest; replay toggles .is-replaying) */
+.iq-phone.is-replaying .va-signal,
+.iq-phone.is-replaying .vb-sprint,
+.iq-phone.is-replaying .vc-sticker {
+  animation: liftIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes liftIn {
+  from { opacity: 0.25; transform: translateY(10px) scale(0.98); }
+  to { opacity: 1; }
+}
+
+/* Toast feedback for CTA tap simulation */
+.iq-toast {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 24px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #17142B;
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.26);
+  z-index: 10;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.iq-toast.show { opacity: 1; transform: none; }
+
+/* Engineering notes footer */
+.eng-foot {
+  padding-block: 10px 44px;
+}
+.eng-panel {
+  border-radius: 18px;
+  background: var(--st-surface);
+  border: 1px solid var(--st-border);
+  padding: 18px 20px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px 26px;
+}
+.eng-panel h3 {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--st-accent);
+}
+.eng-panel p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--st-muted);
+}
+.eng-panel code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--st-surface-2);
+  color: var(--st-ink);
+}
+
+/* Responsive breakpoints */
+@media (max-width: 1240px) {
+  .grid.with-base { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 1060px) {
+  .diagnosis { grid-template-columns: 1fr; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .eng-panel { grid-template-columns: 1fr; gap: 14px; }
+}
+@media (max-width: 680px) {
+  .grid, .grid.with-base { grid-template-columns: 1fr; }
+  .diag-facts { grid-template-columns: 1fr; }
+  .studio-bar-in { padding-block: 10px; }
+  .controls { width: 100%; }
+  .seg { width: 100%; }
+  .seg button { flex: 1 1 auto; text-align: center; padding: 7px 6px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .iq-dot, .vb-step.now .vb-seg, .vc-card::after, .iq-phone.is-replaying .va-signal, .iq-phone.is-replaying .vb-sprint, .iq-phone.is-replaying .vc-sticker {
+    animation: none !important;
+  }
+  .va-sig-track i { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="studio-bar">
+  <div class="gutter studio-bar-in">
+    <div class="studio-brand">
+      <h1>Halfway screen concepts</h1>
+      <span class="studio-route">#half · after Q17</span>
+    </div>
+    <div class="controls" role="toolbar" aria-label="Preview controls">
+      <div class="seg" role="group" aria-label="Preview user signal">
+        <button type="button" data-persona="pattern" aria-pressed="true">Pattern solver</button>
+        <button type="button" data-persona="speed" aria-pressed="false">Quick thinker</button>
+        <button type="button" data-persona="visual" aria-pressed="false">Detail spotter</button>
+      </div>
+      <div class="seg" role="group" aria-label="Phone viewport height">
+        <button type="button" data-vp="tall" aria-pressed="true">844px</button>
+        <button type="button" data-vp="compact" aria-pressed="false">667px in-app</button>
+      </div>
+      <button type="button" class="tool-btn" id="toggleBase" aria-pressed="false">Compare current</button>
+      <button type="button" class="tool-btn" id="replayBtn">Replay motion</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="gutter intro-wrap">
+    <div class="diagnosis">
+      <p><strong>What the live #half screen actually shows users:</strong> When a user reaches <code>#half</code>, the top progress bar in <code>index.html</code> is already at <strong>76.5%</strong> (the first 10 questions fill 70% of the bar). Right beneath it, the donut ring resets morale to <strong>52%</strong> and spells out <em>&ldquo;halfway there &middot; 17 of 33&rdquo;</em>. Each variant below removes that contradiction, frames the remainder as a short ~2-minute sprint, and reveals one real-feeling slice of the result to pull them to the end.</p>
+      <div class="diag-facts">
+        <div class="fact warn">
+          <span class="k">Bar vs ring</span>
+          <span class="v">76% &rarr; 52%</span>
+        </div>
+        <div class="fact">
+          <span class="k">Done so far</span>
+          <span class="v">17 of 33 Qs</span>
+        </div>
+        <div class="fact">
+          <span class="k">Strongest lead</span>
+          <span class="v">Flexibility 5/7</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="gutter stage">
+    <div class="grid" id="grid">
+
+      <!-- Optional current #half baseline -->
+      <article class="slot" id="slot-base" hidden>
+        <div class="slot-head">
+          <div class="slot-title-grp">
+            <span class="slot-tag base">Current</span>
+            <span class="slot-name">Live #half baseline</span>
+          </div>
+        </div>
+        <div class="phone-wrap">
+          <div class="iq-phone" aria-label="Current halfway screen">
+            <div class="iq-status"><span>9:41</span><span class="iq-island" aria-hidden="true"></span><span class="iq-sys">5G</span></div>
+            <div class="iq-hd">
+              <div class="iq-hdi">
+                <span class="iq-back" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span>
+                <span class="iq-logo"><svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6D3DF2"/><stop offset=".6" stop-color="#5D49EE"/><stop offset="1" stop-color="#17C3A2"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#lgB)"/><path d="M18 6l-8 11h6l-2 9 8-11h-6z" fill="#fff"/></svg><span>IQ<b>Brisk</b></span></span>
+                <span class="iq-login">Log in</span>
+              </div>
+              <div class="iq-bar" aria-hidden="true"><i></i></div>
+            </div>
+            <div class="iq-body">
+              <div class="base-ring-wrap">
+                <svg width="138" height="138" viewBox="0 0 120 120" aria-hidden="true">
+                  <circle cx="60" cy="60" r="50" fill="none" stroke="#E8E5F3" stroke-width="12"/>
+                  <circle cx="60" cy="60" r="50" fill="none" stroke="url(#lgB)" stroke-width="12" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="151" transform="rotate(-90 60 60)"/>
+                  <text x="60" y="67" text-anchor="middle" font-family="Manrope,Arial,sans-serif" font-weight="800" font-size="24" fill="#17142B">52%</text>
+                </svg>
+                <span class="base-ring-badge">vs 76% bar above</span>
+              </div>
+              <h2 class="base-h1">You&rsquo;re <em>halfway</em> there!</h2>
+              <p class="base-sub">You&rsquo;ve answered 17 of 33 questions. The next 16 focus on logic, numbers and shapes.</p>
+              <div class="base-box">
+                <ul class="base-list">
+                  <li>Answer instinctively. Your first thought is often right</li>
+                  <li>There&rsquo;s no time limit, but speed counts toward your score</li>
+                  <li>Your full report is ready right after the test</li>
+                </ul>
+              </div>
+              <div class="iq-foot">
+                <button type="button" class="iq-btn" data-toast="Advances to q19 (speed)">Continue</button>
+              </div>
+            </div>
+            <div class="iq-home-ind" aria-hidden="true"><i></i></div>
+            <div class="iq-toast" role="status"></div>
+          </div>
+        </div>
+        <div class="notes warn">
+          <h2>Why users bail here</h2>
+          <p>After 17 demanding puzzles, the screen announces they are only half done, contradicts the 76.5% bar above it, and lists generic tips with zero reward preview.</p>
+          <div class="meta-row">
+            <span class="meta-pill bad">Progress whiplash</span>
+            <span class="meta-pill bad">No curiosity hook</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- VARIANT A: Cognitive Blueprint -->
+      <article class="slot" id="slot-a">
+        <div class="slot-head">
+          <div class="slot-title-grp">
+            <span class="slot-tag">A</span>
+            <span class="slot-name">Cognitive Blueprint</span>
+          </div>
+          <button type="button" class="pick-btn" data-pick="A">Shortlist</button>
+        </div>
+        <div class="phone-wrap">
+          <div class="iq-phone" id="phone-a" aria-label="Variant A: Cognitive Blueprint">
+            <div class="iq-status"><span>9:41</span><span class="iq-island" aria-hidden="true"></span><span class="iq-sys">5G</span></div>
+            <div class="iq-hd">
+              <div class="iq-hdi">
+                <span class="iq-back" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span>
+                <span class="iq-logo"><svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lgA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6D3DF2"/><stop offset=".6" stop-color="#5D49EE"/><stop offset="1" stop-color="#17C3A2"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#lgA)"/><path d="M18 6l-8 11h6l-2 9 8-11h-6z" fill="#fff"/></svg><span>IQ<b>Brisk</b></span></span>
+                <span class="iq-login">Log in</span>
+              </div>
+              <div class="iq-bar" aria-hidden="true"><i></i></div>
+            </div>
+            <div class="iq-body">
+              <span class="va-pill"><span class="iq-dot" aria-hidden="true"></span>Final stretch &middot; ~2 min left</span>
+              <h2 class="va-h1">One standout <em>signal</em> already showed up</h2>
+              <p class="va-sub">Core puzzles are done. Finish the quick final round to lock your full profile.</p>
+
+              <div class="va-canvas-box">
+                <canvas id="canvas-a" aria-label="Animated 5-axis cognitive profile constellation with 3 active traits and 2 remaining traits forming"></canvas>
+                <div class="va-canvas-legend" aria-hidden="true">
+                  <span><i class="va-sw-on"></i>3 mapped</span>
+                  <span><i class="va-sw-off"></i>2 calibrating</span>
+                </div>
+              </div>
+
+              <div class="va-signal">
+                <div>
+                  <div class="va-sig-top">
+                    <span class="va-sig-chip">Early hint unlocked</span>
+                    <span class="va-sig-band" data-bind="band">Strong signal</span>
+                  </div>
+                  <p class="va-sig-title" data-bind="trait">Pattern Recognition</p>
+                  <p class="va-sig-desc" data-bind="descA">You catch repeating visual rules early without over-checking.</p>
+                  <div class="va-sig-track" aria-hidden="true"><i id="va-fill" style="--fill:82%"></i></div>
+                </div>
+                <div class="va-locked-row">
+                  <span>IQ score &amp; 4 other traits</span>
+                  <span class="va-locked-pill">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+                    Unlocks at end
+                  </span>
+                </div>
+              </div>
+
+              <div class="iq-foot">
+                <button type="button" class="iq-btn" data-toast="Variant A &rarr; continues to q19">Finish &amp; unlock my profile</button>
+                <p class="iq-cta-note">Progress saved &middot; about 2 minutes left</p>
+              </div>
+            </div>
+            <div class="iq-home-ind" aria-hidden="true"><i></i></div>
+            <div class="iq-toast" role="status"></div>
+          </div>
+        </div>
+        <div class="notes">
+          <h2>Completeness + curiosity</h2>
+          <p>The live 5-axis constellation shows 3 of 5 traits already mapped while the remaining 2 shimmer with dashed rings. Feels scientific, calm, and native to IQBrisk without looking like the later <code>#form</code> brain screen.</p>
+          <div class="meta-row">
+            <span class="meta-pill good">Matches brand DNA</span>
+            <span class="meta-pill">Zero raw Q counts</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- VARIANT B: Velocity Horizon -->
+      <article class="slot" id="slot-b">
+        <div class="slot-head">
+          <div class="slot-title-grp">
+            <span class="slot-tag">B</span>
+            <span class="slot-name">Velocity Horizon</span>
+          </div>
+          <button type="button" class="pick-btn" data-pick="B">Shortlist</button>
+        </div>
+        <div class="phone-wrap">
+          <div class="iq-phone" id="phone-b" aria-label="Variant B: Velocity Horizon">
+            <div class="iq-status"><span>9:41</span><span class="iq-island" aria-hidden="true"></span><span class="iq-sys">5G</span></div>
+            <div class="iq-hd">
+              <div class="iq-hdi">
+                <span class="iq-back" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span>
+                <span class="iq-logo"><svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lgC" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6D3DF2"/><stop offset=".6" stop-color="#5D49EE"/><stop offset="1" stop-color="#17C3A2"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#lgC)"/><path d="M18 6l-8 11h6l-2 9 8-11h-6z" fill="#fff"/></svg><span>IQ<b>Brisk</b></span></span>
+                <span class="iq-login">Log in</span>
+              </div>
+              <div class="iq-bar" aria-hidden="true"><i></i></div>
+            </div>
+            <div class="iq-body">
+              <div class="vb-hero">
+                <canvas id="canvas-b" aria-label="Animated aurora velocity arc lighting up to 76% toward finish"></canvas>
+                <div class="vb-top-row">
+                  <span class="vb-eyebrow"><span class="iq-dot" aria-hidden="true"></span>Almost done</span>
+                  <span class="vb-pct">76%</span>
+                </div>
+                <h2 class="vb-h1">You&rsquo;re moving <em>fast</em> &mdash; just a short sprint left</h2>
+                <div class="vb-wave-spacer" aria-hidden="true">
+                  <span>Start</span>
+                  <span>Finish line</span>
+                </div>
+                <div class="vb-stats">
+                  <div class="vb-stat">
+                    <span>Avg answer pace</span>
+                    <b data-bind="pace">6.4s</b>
+                  </div>
+                  <div class="vb-stat">
+                    <span>Strongest trait</span>
+                    <b data-bind="shortTrait">Patterns</b>
+                  </div>
+                </div>
+                <p class="vb-hint" data-bind="hintB"><strong>Early read:</strong> Your pace puts you in the decisive solver group. Finish the last round to confirm your IQ band.</p>
+              </div>
+
+              <div class="vb-sprint">
+                <div class="vb-sprint-head">
+                  <span>Your test journey</span>
+                  <span>~2 min left</span>
+                </div>
+                <div class="vb-steps">
+                  <div class="vb-step done">
+                    <div class="vb-seg"></div>
+                    <small>Core warmup<br>Complete</small>
+                  </div>
+                  <div class="vb-step now">
+                    <div class="vb-seg"></div>
+                    <small>Final sprint<br>Up next</small>
+                  </div>
+                  <div class="vb-step">
+                    <div class="vb-seg"></div>
+                    <small>IQ report<br>Ready soon</small>
+                  </div>
+                </div>
+              </div>
+
+              <div class="iq-foot">
+                <button type="button" class="iq-btn" data-toast="Variant B &rarr; starts final sprint (q19)">Start the final sprint</button>
+                <p class="iq-cta-note">No timer pressure &middot; keeps your momentum streak</p>
+              </div>
+            </div>
+            <div class="iq-home-ind" aria-hidden="true"><i></i></div>
+            <div class="iq-toast" role="status"></div>
+          </div>
+        </div>
+        <div class="notes">
+          <h2>Pattern interrupt + real pace</h2>
+          <p>After 17 white puzzle cards, a single deep-indigo hero card wakes up tired thumbs like a Spotify Wrapped moment. Answer pace is genuinely computable right now from <code>st.times</code> with zero backend changes.</p>
+          <div class="meta-row">
+            <span class="meta-pill good">Highest scroll-stop</span>
+            <span class="meta-pill">Uses real st.times</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- VARIANT C: Frosted Result Preview -->
+      <article class="slot" id="slot-c">
+        <div class="slot-head">
+          <div class="slot-title-grp">
+            <span class="slot-tag">C</span>
+            <span class="slot-name">Frosted Result Preview</span>
+          </div>
+          <button type="button" class="pick-btn" data-pick="C">Shortlist</button>
+        </div>
+        <div class="phone-wrap">
+          <div class="iq-phone" id="phone-c" aria-label="Variant C: Frosted Result Preview">
+            <div class="iq-status"><span>9:41</span><span class="iq-island" aria-hidden="true"></span><span class="iq-sys">5G</span></div>
+            <div class="iq-hd">
+              <div class="iq-hdi">
+                <span class="iq-back" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span>
+                <span class="iq-logo"><svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lgD" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6D3DF2"/><stop offset=".6" stop-color="#5D49EE"/><stop offset="1" stop-color="#17C3A2"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#lgD)"/><path d="M18 6l-8 11h6l-2 9 8-11h-6z" fill="#fff"/></svg><span>IQ<b>Brisk</b></span></span>
+                <span class="iq-login">Log in</span>
+              </div>
+              <div class="iq-bar" aria-hidden="true"><i></i></div>
+            </div>
+            <div class="iq-body">
+              <h2 class="vc-h1">One quick round left to <em>unblur</em> this</h2>
+              <p class="vc-sub">Your IQ report is already forming. Here is one strength peeking through early.</p>
+
+              <div class="vc-stage">
+                <canvas id="canvas-c" aria-label="Soft animated violet and mint aurora glow behind the provisional IQ report card"></canvas>
+                <div class="vc-card-stack">
+                  <div class="vc-card-frame">
+                    <div class="vc-ghost" aria-hidden="true"></div>
+                    <div class="vc-card">
+                      <div class="vc-card-head">
+                        <span class="vc-card-k">Provisional report</span>
+                        <span class="vc-forming"><span class="iq-dot" aria-hidden="true"></span>Forming</span>
+                      </div>
+                      <div class="vc-score-row">
+                        <div class="vc-iq-blur-wrap">
+                          <span class="vc-iq-num" data-bind="blurNum" aria-hidden="true">124</span>
+                        </div>
+                        <span class="vc-lock-chip">
+                          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+                          Finalizing score
+                        </span>
+                      </div>
+                      <div class="vc-mini-bars" aria-hidden="true">
+                        <div class="vc-mbar on" style="--w:84%"><i></i><span>Patterns</span></div>
+                        <div class="vc-mbar on" style="--w:66%"><i></i><span>Visual</span></div>
+                        <div class="vc-mbar blur"><i></i><span>Logic</span></div>
+                        <div class="vc-mbar blur"><i></i><span>Memory</span></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="vc-sticker">
+                    <span class="vc-sticker-ico" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.3L19 10l-5.1 1.7L12 17l-1.9-5.3L5 10l5.1-1.7z"/></svg>
+                    </span>
+                    <div class="vc-sticker-tx">
+                      <small>Early hint unlocked</small>
+                      <b data-bind="stickerTitle">Strong pattern instinct</b>
+                      <span data-bind="stickerSub">Spotting visual rules ahead of pace</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="vc-timeline" aria-label="Progress steps">
+                <span class="vc-tchip done">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+                  Core complete
+                </span>
+                <span class="vc-tchip next">Final calibration &middot; ~2 min</span>
+              </div>
+
+              <div class="iq-foot">
+                <button type="button" class="iq-btn" data-toast="Variant C &rarr; locks final calibration (q19)">Lock in my final score</button>
+                <p class="iq-cta-note">Last quick round before your full breakdown</p>
+              </div>
+            </div>
+            <div class="iq-home-ind" aria-hidden="true"><i></i></div>
+            <div class="iq-toast" role="status"></div>
+          </div>
+        </div>
+        <div class="notes">
+          <h2>Tangible reward proximity</h2>
+          <p>Directly mirrors the blurred <code>#iq-barchart</code> reveal on the offer page so the payoff feels inches away. The unblurred floating hint sticker creates strong visual contrast between &ldquo;already earned&rdquo; and &ldquo;almost revealed.&rdquo;</p>
+          <div class="meta-row">
+            <span class="meta-pill good">Strongest paywall continuity</span>
+            <span class="meta-pill">Watch blur expectation</span>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="gutter eng-foot">
+    <div class="eng-panel">
+      <div>
+        <h3>Data reality at #half</h3>
+        <p>The browser strips <code>screen.correct</code> before rendering (<code>index.html:1588</code>), so it currently knows only <code>st.times</code> (pace per puzzle) and <code>st.prof.lk1</code> (memory self-rating). To show true accuracy-based hints without leaking answers, add a tiny <code>POST /api/quiz/midpoint</code> route returning only <code>{ topDomain, band }</code>.</p>
+      </div>
+      <div>
+        <h3>Later screens to keep distinct</h3>
+        <p><code>#form</code> uses the floating brain image and <code>#almost</code> uses a plain percentage ring. All three concepts avoid repeating either visual, so each milestone feels fresh.</p>
+      </div>
+      <div>
+        <h3>Where to wire the winner</h3>
+        <p>Replace <code>R.info()</code> in both <code>public/quiz/index.html</code> and <code>public/test/index.html</code>, update <code>PACK.half</code> in <code>en.json</code>, and run <code>scripts/translate-locales.mjs</code> for all 23 locales. The sample personas above use illustrative values only.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const PERSONAS = {
+    pattern: {
+      trait: "Pattern Recognition",
+      shortTrait: "Patterns",
+      band: "Strong signal",
+      fill: "84%",
+      pace: "6.4s",
+      blurNum: "124",
+      descA: "You catch repeating visual rules early without over-checking.",
+      hintB: "<strong>Early read:</strong> Your pace puts you in the decisive solver group. Finish the last round to confirm your IQ band.",
+      stickerTitle: "Strong pattern instinct",
+      stickerSub: "Spotting visual rules ahead of pace",
+      axes: [0.88, 0.72, 0.68, 0.56, 0.52]
+    },
+    speed: {
+      trait: "Processing Speed",
+      shortTrait: "Speed",
+      band: "Fast tempo",
+      fill: "88%",
+      pace: "4.1s",
+      blurNum: "128",
+      descA: "You react sharply to visual prompts while keeping a steady rhythm.",
+      hintB: "<strong>Early read:</strong> Rapid decision cadence detected. The final round checks precision under shifting rules.",
+      stickerTitle: "Quick decision rhythm",
+      stickerSub: "Moving briskly through visual cues",
+      axes: [0.74, 0.68, 0.91, 0.55, 0.50]
+    },
+    visual: {
+      trait: "Visual Flexibility",
+      shortTrait: "Visual",
+      band: "Sharp focus",
+      fill: "80%",
+      pace: "7.8s",
+      blurNum: "121",
+      descA: "You stay deliberate on layered shapes and hidden details.",
+      hintB: "<strong>Early read:</strong> Careful scanning style detected — common among strong spatial thinkers. Finish to lock your profile.",
+      stickerTitle: "Sharp visual focus",
+      stickerSub: "Noticing hidden layers calmly",
+      axes: [0.72, 0.87, 0.60, 0.54, 0.58]
+    }
+  };
+
+  let activePersona = "pattern";
+  let motionReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let animEpoch = performance.now();
+
+  const LS_KEY = "iqb_half_shortlist_v1";
+  let shortlisted = "";
+  try { shortlisted = localStorage.getItem(LS_KEY) || ""; } catch (e) {}
+
+  function applyShortlist() {
+    document.querySelectorAll(".slot[id^='slot-']").forEach((el) => {
+      const code = el.id.replace("slot-", "").toUpperCase();
+      const on = code === shortlisted;
+      el.classList.toggle("is-picked", on);
+      const btn = el.querySelector(".pick-btn");
+      if (btn) btn.textContent = on ? "Shortlisted" : "Shortlist";
+    });
+  }
+
+  function applyPersona(key) {
+    activePersona = key;
+    const p = PERSONAS[key];
+    document.querySelectorAll("[data-persona]").forEach((b) => {
+      b.setAttribute("aria-pressed", String(b.dataset.persona === key));
+    });
+    document.querySelectorAll("[data-bind]").forEach((el) => {
+      const k = el.dataset.bind;
+      if (k === "hintB") el.innerHTML = p.hintB;
+      else if (p[k] != null) el.textContent = p[k];
+    });
+    const fillEl = document.getElementById("va-fill");
+    if (fillEl) fillEl.style.setProperty("--fill", p.fill);
+    drawStaticIfReduced();
+  }
+
+  function replayMotion() {
+    animEpoch = performance.now();
+    ["phone-a", "phone-b", "phone-c"].forEach((id) => {
+      const ph = document.getElementById(id);
+      if (!ph) return;
+      ph.classList.remove("is-replaying");
+      void ph.offsetWidth;
+      ph.classList.add("is-replaying");
+    });
+    const fillEl = document.getElementById("va-fill");
+    if (fillEl && !motionReduced) {
+      fillEl.style.transition = "none";
+      fillEl.style.width = "18%";
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        fillEl.style.transition = "";
+        fillEl.style.width = "";
+      }));
+    }
+    if (motionReduced) drawAll(1);
+  }
+
+  // Controls binding
+  document.querySelectorAll("[data-persona]").forEach((b) => {
+    b.addEventListener("click", () => applyPersona(b.dataset.persona));
+  });
+  document.querySelectorAll("[data-vp]").forEach((b) => {
+    b.addEventListener("click", () => {
+      const compact = b.dataset.vp === "compact";
+      document.body.classList.toggle("compact-mode", compact);
+      document.querySelectorAll("[data-vp]").forEach((x) => {
+        x.setAttribute("aria-pressed", String(x === b));
+      });
+      setTimeout(() => { resizeAll(); drawStaticIfReduced(); }, 60);
+    });
+  });
+  const toggleBase = document.getElementById("toggleBase");
+  const slotBase = document.getElementById("slot-base");
+  const grid = document.getElementById("grid");
+  toggleBase.addEventListener("click", () => {
+    const show = slotBase.hidden;
+    slotBase.hidden = !show;
+    grid.classList.toggle("with-base", show);
+    toggleBase.setAttribute("aria-pressed", String(show));
+    toggleBase.textContent = show ? "Hide current" : "Compare current";
+    setTimeout(() => { resizeAll(); drawStaticIfReduced(); }, 40);
+  });
+  document.getElementById("replayBtn").addEventListener("click", replayMotion);
+
+  document.querySelectorAll(".pick-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const code = btn.dataset.pick;
+      shortlisted = shortlisted === code ? "" : code;
+      try { localStorage.setItem(LS_KEY, shortlisted); } catch (e) {}
+      applyShortlist();
+    });
+  });
+
+  // Phone CTA toast preview
+  document.querySelectorAll("[data-toast]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const phone = btn.closest(".iq-phone");
+      const toast = phone && phone.querySelector(".iq-toast");
+      if (!toast) return;
+      toast.textContent = btn.dataset.toast;
+      toast.classList.add("show");
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => toast.classList.remove("show"), 1800);
+    });
+  });
+
+  /* ====== DPR CANVAS HELPERS ====== */
+  function fitCanvas(cv) {
+    if (!cv) return null;
+    const rect = cv.getBoundingClientRect();
+    if (rect.width < 10 || rect.height < 10) return null;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.round(rect.width * dpr);
+    const h = Math.round(rect.height * dpr);
+    if (cv.width !== w || cv.height !== h) {
+      cv.width = w;
+      cv.height = h;
+    }
+    const ctx = cv.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx, w: rect.width, h: rect.height };
+  }
+
+  const cvA = document.getElementById("canvas-a");
+  const cvB = document.getElementById("canvas-b");
+  const cvC = document.getElementById("canvas-c");
+
+  let mA, mB, mC;
+  function resizeAll() {
+    mA = fitCanvas(cvA);
+    mB = fitCanvas(cvB);
+    mC = fitCanvas(cvC);
+  }
+
+  /* ====== CANVAS A: 5-axis Cognitive Constellation ====== */
+  const LABELS = ["Patterns", "Visual", "Speed", "Logic", "Memory"];
+  const ACTIVE_IDX = [true, true, true, false, false];
+  const ambientPts = Array.from({ length: 18 }, (_, i) => ({
+    a: (i / 18) * Math.PI * 2,
+    r: 0.42 + (i % 5) * 0.14,
+    sp: (i % 2 ? 1 : -1) * (0.08 + (i % 4) * 0.025),
+    sz: 1.4 + (i % 3) * 0.8
+  }));
+  let currAxes = [...PERSONAS.pattern.axes];
+
+  function drawA(t, intro) {
+    const m = mA || fitCanvas(cvA);
+    if (!m) return;
+    const { ctx, w, h } = m;
+    ctx.clearRect(0, 0, w, h);
+
+    const cx = w / 2;
+    const cy = h / 2 + 5;
+    const maxR = Math.min(w * 0.30, h * 0.34);
+    const topIdx = activePersona === "speed" ? 2 : activePersona === "visual" ? 1 : 0;
+
+    // Smooth lerp toward active persona
+    const target = PERSONAS[activePersona].axes;
+    for (let i = 0; i < 5; i++) {
+      currAxes[i] += (target[i] - currAxes[i]) * (motionReduced ? 1 : 0.08);
+    }
+
+    const pt = (i, frac) => {
+      const ang = -Math.PI / 2 + (i * Math.PI * 2) / 5;
+      return [cx + Math.cos(ang) * maxR * frac, cy + Math.sin(ang) * maxR * frac];
+    };
+
+    // Subtle concentric pentagon rings
+    [0.34, 0.66, 1].forEach((rf, ri) => {
+      ctx.beginPath();
+      for (let i = 0; i < 5; i++) {
+        const [x, y] = pt(i, rf);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+      ctx.strokeStyle = ri === 2 ? "rgba(109, 61, 242, 0.18)" : "rgba(109, 61, 242, 0.10)";
+      ctx.lineWidth = ri === 2 ? 1.2 : 1;
+      ctx.stroke();
+    });
+
+    // Axis spokes
+    for (let i = 0; i < 5; i++) {
+      const [x, y] = pt(i, 1);
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(x, y);
+      ctx.strokeStyle = ACTIVE_IDX[i] ? "rgba(109, 61, 242, 0.15)" : "rgba(155, 148, 184, 0.25)";
+      ctx.setLineDash(ACTIVE_IDX[i] ? [] : [3, 4]);
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+
+    // Orbiting ambient nodes
+    ambientPts.forEach((p, idx) => {
+      const ang = p.a + t * p.sp;
+      const rx = cx + Math.cos(ang) * (maxR * p.r * 1.15);
+      const ry = cy + Math.sin(ang) * (maxR * p.r * 1.05);
+      ctx.beginPath();
+      ctx.arc(rx, ry, p.sz, 0, Math.PI * 2);
+      ctx.fillStyle = idx % 2 ? "rgba(23, 195, 162, 0.24)" : "rgba(109, 61, 242, 0.20)";
+      ctx.fill();
+    });
+
+    // Polygon points with intro bloom
+    const scale = 0.25 + 0.75 * intro;
+    const polyPts = currAxes.map((v, i) => {
+      const wobble = ACTIVE_IDX[i] ? Math.sin(t * 1.6 + i * 1.2) * 0.025 : Math.sin(t * 2.2 + i) * 0.04;
+      return pt(i, (v + wobble) * scale);
+    });
+
+    // Filled gradient shape
+    const grad = ctx.createLinearGradient(cx - maxR, cy - maxR, cx + maxR, cy + maxR);
+    grad.addColorStop(0, "rgba(109, 61, 242, 0.26)");
+    grad.addColorStop(0.58, "rgba(93, 73, 238, 0.16)");
+    grad.addColorStop(1, "rgba(23, 195, 162, 0.26)");
+    ctx.beginPath();
+    polyPts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
+    ctx.closePath();
+    ctx.fillStyle = grad;
+    ctx.fill();
+
+    // Active edge strokes (solid) vs pending edges (dashed)
+    for (let i = 0; i < 5; i++) {
+      const next = (i + 1) % 5;
+      const bothOn = ACTIVE_IDX[i] && ACTIVE_IDX[next];
+      ctx.beginPath();
+      ctx.moveTo(polyPts[i][0], polyPts[i][1]);
+      ctx.lineTo(polyPts[next][0], polyPts[next][1]);
+      if (bothOn) {
+        const sg = ctx.createLinearGradient(polyPts[i][0], polyPts[i][1], polyPts[next][0], polyPts[next][1]);
+        sg.addColorStop(0, "#6D3DF2");
+        sg.addColorStop(1, "#17C3A2");
+        ctx.strokeStyle = sg;
+        ctx.lineWidth = 2.4;
+        ctx.setLineDash([]);
+      } else {
+        ctx.strokeStyle = "rgba(122, 113, 158, 0.55)";
+        ctx.lineWidth = 1.6;
+        ctx.setLineDash([4, 4]);
+      }
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+
+    // Center hub glow
+    ctx.beginPath();
+    ctx.arc(cx, cy, 4, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(109, 61, 242, 0.35)";
+    ctx.fill();
+
+    // Vertices
+    polyPts.forEach(([x, y], i) => {
+      if (ACTIVE_IDX[i]) {
+        const pulse = (t * 0.65 + i * 0.33) % 1;
+        ctx.beginPath();
+        ctx.arc(x, y, 5 + pulse * 10, 0, Math.PI * 2);
+        ctx.strokeStyle = i === topIdx ? `rgba(23, 195, 162, ${(1 - pulse) * 0.6})` : `rgba(109, 61, 242, ${(1 - pulse) * 0.40})`;
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(x, y, i === topIdx ? 6.0 : 4.5, 0, Math.PI * 2);
+        ctx.fillStyle = i === topIdx ? "#17C3A2" : "#6D3DF2";
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = "#FFFFFF";
+        ctx.stroke();
+      } else {
+        ctx.beginPath();
+        ctx.arc(x, y, 5.2, 0, Math.PI * 2);
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fill();
+        ctx.setLineDash([2.5, 2.5]);
+        ctx.strokeStyle = "#9D95BD";
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+    });
+
+    // Outer labels (safe room)
+    ctx.font = "700 10.5px Manrope, system-ui, sans-serif";
+    ctx.textBaseline = "middle";
+    for (let i = 0; i < 5; i++) {
+      const [lx, ly] = pt(i, 1.24);
+      const ang = -Math.PI / 2 + (i * Math.PI * 2) / 5;
+      if (Math.abs(Math.cos(ang)) < 0.2) ctx.textAlign = "center";
+      else if (Math.cos(ang) > 0) ctx.textAlign = "left";
+      else ctx.textAlign = "right";
+      ctx.fillStyle = ACTIVE_IDX[i] ? "#17142B" : "#8F88A8";
+      const padX = Math.abs(Math.cos(ang)) < 0.2 ? 0 : (Math.cos(ang) > 0 ? 3 : -3);
+      const padY = i === 0 ? -3 : (i === 2 || i === 3) ? 5 : 0;
+      ctx.fillText(LABELS[i], lx + padX, ly + padY);
+    }
+  }
+
+  /* ====== CANVAS B: Dark Aurora Velocity Horizon ====== */
+  const sparks = Array.from({ length: 24 }, (_, i) => ({
+    u: (i / 24),
+    yOff: ((i * 37) % 100) / 100 - 0.5,
+    sp: 0.08 + ((i * 19) % 10) * 0.015,
+    sz: 1 + (i % 3) * 0.7
+  }));
+
+  function drawB(t, intro) {
+    const m = mB || fitCanvas(cvB);
+    if (!m) return;
+    const { ctx, w, h } = m;
+
+    // Deep midnight indigo background with subtle mint aurora top-right
+    const bg = ctx.createLinearGradient(0, 0, w, h);
+    bg.addColorStop(0, "#17142B");
+    bg.addColorStop(0.55, "#221A49");
+    bg.addColorStop(1, "#122F36");
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, w, h);
+
+    // Soft aurora glows
+    const g1 = ctx.createRadialGradient(w * 0.78, h * 0.25, 0, w * 0.78, h * 0.25, w * 0.65);
+    g1.addColorStop(0, "rgba(23, 195, 162, 0.26)");
+    g1.addColorStop(1, "rgba(23, 195, 162, 0)");
+    ctx.fillStyle = g1;
+    ctx.fillRect(0, 0, w, h);
+
+    const g2 = ctx.createRadialGradient(w * 0.16, h * 0.62, 0, w * 0.16, h * 0.62, w * 0.58);
+    g2.addColorStop(0, "rgba(109, 61, 242, 0.34)");
+    g2.addColorStop(1, "rgba(109, 61, 242, 0)");
+    ctx.fillStyle = g2;
+    ctx.fillRect(0, 0, w, h);
+
+    // Measure actual wave spacer box inside the dark hero card
+    const heroEl = cvB.parentElement;
+    const spacerEl = heroEl && heroEl.querySelector(".vb-wave-spacer");
+    const heroRect = heroEl ? heroEl.getBoundingClientRect() : { top: 0, height: h };
+    const spRect = spacerEl ? spacerEl.getBoundingClientRect() : { top: heroRect.top + h * 0.36, height: h * 0.28 };
+    const yStart = Math.max(0, spRect.top - heroRect.top);
+    const bandH = Math.max(44, spRect.height - 16);
+    const yEnd = yStart + bandH;
+    const yBase = yEnd - 8;
+
+    // Subtle receding dot grid
+    ctx.fillStyle = "rgba(255, 255, 255, 0.08)";
+    for (let gx = 16; gx < w - 12; gx += 22) {
+      for (let gy = yStart + 4; gy < yEnd; gy += 18) {
+        ctx.fillRect(gx, gy, 1.5, 1.5);
+      }
+    }
+
+    // Arc coordinates pinned cleanly to the wave spacer band
+    const padX = 20;
+    const span = w - padX * 2;
+    const prog = 0.76 * intro;
+    const arcY = (u) => {
+      const lift = Math.sin(u * Math.PI * 0.88) * Math.min(34, bandH * 0.44);
+      const wave = Math.sin(u * 9 - t * 2.1) * 3;
+      return yBase - 12 - lift + wave;
+    };
+
+    // Dashed remaining preview (76% -> 100%)
+    ctx.beginPath();
+    for (let i = 0; i <= 24; i++) {
+      const u = 0.76 + (0.24 * i) / 24;
+      const x = padX + u * span;
+      const y = arcY(u);
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.strokeStyle = "rgba(225, 220, 255, 0.28)";
+    ctx.lineWidth = 2;
+    ctx.setLineDash([4, 5]);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Finish diamond
+    const fx = padX + span;
+    const fy = arcY(1);
+    ctx.save();
+    ctx.translate(fx, fy);
+    ctx.rotate(Math.PI / 4);
+    ctx.fillStyle = "rgba(255,255,255,0.22)";
+    ctx.strokeStyle = "rgba(74, 233, 202, 0.65)";
+    ctx.lineWidth = 1.4;
+    ctx.fillRect(-4, -4, 8, 8);
+    ctx.strokeRect(-4, -4, 8, 8);
+    ctx.restore();
+
+    // Multi-pass luminous active ribbon
+    const ribbonGrad = ctx.createLinearGradient(padX, 0, padX + span, 0);
+    ribbonGrad.addColorStop(0, "#7C56FF");
+    ribbonGrad.addColorStop(0.6, "#5C7CFF");
+    ribbonGrad.addColorStop(1, "#3BE4C2");
+
+    // Area fill under ribbon
+    ctx.beginPath();
+    for (let i = 0; i <= 48; i++) {
+      const u = (prog * i) / 48;
+      const x = padX + u * span;
+      const y = arcY(u);
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.lineTo(padX + prog * span, yEnd);
+    ctx.lineTo(padX, yEnd);
+    ctx.closePath();
+    const areaG = ctx.createLinearGradient(0, yStart, 0, yEnd);
+    areaG.addColorStop(0, "rgba(74, 233, 202, 0.18)");
+    areaG.addColorStop(1, "rgba(109, 61, 242, 0)");
+    ctx.fillStyle = areaG;
+    ctx.fill();
+
+    // Outer glow stroke
+    ctx.beginPath();
+    for (let i = 0; i <= 48; i++) {
+      const u = (prog * i) / 48;
+      const x = padX + u * span;
+      const y = arcY(u);
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.strokeStyle = "rgba(92, 230, 200, 0.30)";
+    ctx.lineWidth = 10;
+    ctx.lineCap = "round";
+    ctx.stroke();
+
+    // Crisp core stroke
+    ctx.strokeStyle = ribbonGrad;
+    ctx.lineWidth = 3.2;
+    ctx.stroke();
+
+    // Streaming speed sparks
+    sparks.forEach((sp) => {
+      const u = ((sp.u + t * sp.sp) % 1) * prog;
+      const sx = padX + u * span;
+      const sy = arcY(u) + sp.yOff * 22;
+      ctx.beginPath();
+      ctx.arc(sx, sy, sp.sz, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(170, 250, 234, ${0.18 + u * 0.5})`;
+      ctx.fill();
+    });
+
+    // Beacon node at 76%
+    const bx = padX + prog * span;
+    const by = arcY(prog);
+    const pulse = (t * 0.7) % 1;
+    ctx.beginPath();
+    ctx.arc(bx, by, 7 + pulse * 16, 0, Math.PI * 2);
+    ctx.strokeStyle = `rgba(74, 233, 202, ${(1 - pulse) * 0.65})`;
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.arc(bx, by, 6, 0, Math.PI * 2);
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fill();
+    ctx.lineWidth = 2.5;
+    ctx.strokeStyle = "#17C3A2";
+    ctx.stroke();
+  }
+
+  /* ====== CANVAS C: Dreamy Aurora Mesh Behind Frosted Preview ====== */
+  function drawC(t) {
+    const m = mC || fitCanvas(cvC);
+    if (!m) return;
+    const { ctx, w, h } = m;
+    ctx.fillStyle = "#F7F5FE";
+    ctx.fillRect(0, 0, w, h);
+
+    const orbs = [
+      { x: 0.22 + Math.sin(t * 0.55) * 0.08, y: 0.26 + Math.cos(t * 0.45) * 0.07, r: 0.58, c: "rgba(109, 61, 242, 0.24)" },
+      { x: 0.80 + Math.cos(t * 0.50) * 0.07, y: 0.72 + Math.sin(t * 0.60) * 0.07, r: 0.60, c: "rgba(23, 195, 162, 0.26)" },
+      { x: 0.76 + Math.sin(t * 0.42 + 1) * 0.07, y: 0.22 + Math.cos(t * 0.38) * 0.06, r: 0.42, c: "rgba(155, 123, 255, 0.20)" },
+      { x: 0.20 + Math.cos(t * 0.48 + 2) * 0.06, y: 0.82 + Math.sin(t * 0.52) * 0.06, r: 0.40, c: "rgba(92, 224, 196, 0.18)" }
+    ];
+    orbs.forEach((o) => {
+      const gx = o.x * w, gy = o.y * h, gr = o.r * Math.max(w, h);
+      const rg = ctx.createRadialGradient(gx, gy, 0, gx, gy, gr);
+      rg.addColorStop(0, o.c);
+      rg.addColorStop(1, "rgba(255,255,255,0)");
+      ctx.fillStyle = rg;
+      ctx.fillRect(0, 0, w, h);
+    });
+
+    // Precision compass arcs
+    ctx.strokeStyle = "rgba(109, 61, 242, 0.09)";
+    ctx.lineWidth = 1;
+    [0.52, 0.72].forEach((rf) => {
+      ctx.beginPath();
+      ctx.arc(w / 2, h / 2, Math.min(w, h) * rf, 0, Math.PI * 2);
+      ctx.stroke();
+    });
+  }
+
+  function drawAll(introOverride) {
+    const now = performance.now();
+    const t = motionReduced ? 1.2 : now / 1000;
+    const raw = introOverride != null ? introOverride : Math.min(1, (now - animEpoch) / 850);
+    const intro = motionReduced ? 1 : 1 - Math.pow(1 - raw, 3);
+    drawA(t, intro);
+    drawB(t, intro);
+    drawC(t);
+  }
+
+  function drawStaticIfReduced() {
+    if (motionReduced) drawAll(1);
+  }
+
+  function loop() {
+    drawAll();
+    if (!motionReduced) requestAnimationFrame(loop);
+  }
+
+  window.addEventListener("resize", () => {
+    resizeAll();
+    drawStaticIfReduced();
+  });
+
+  // Boot
+  applyShortlist();
+  applyPersona("pattern");
+  resizeAll();
+  if (motionReduced) drawAll(1);
+  else requestAnimationFrame(loop);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => { resizeAll(); drawStaticIfReduced(); });
+  }
+})();
+</script>
+</body>
+</html>
