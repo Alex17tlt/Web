@@ -118,7 +118,7 @@ html.quizfit body{display:flex;flex-direction:column}
 html.quizfit .hd{flex:none}
 html.quizfit main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow:hidden;padding:8px 16px calc(8px + env(safe-area-inset-bottom))}
 html.quizfit.hasskip main{padding-bottom:calc(52px + env(safe-area-inset-bottom))}
-html.quizfit .scr{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow:hidden;animation:quizfade .25s ease}
+html.quizfit .scr{flex:1 1 auto;min-height:0;max-height:760px;display:flex;flex-direction:column;overflow:hidden;animation:quizfade .25s ease}
 @keyframes quizfade{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){html.quizfit .scr{animation:none}}
 html.quizfit .qn{flex:none;margin-bottom:2px}
@@ -126,10 +126,11 @@ html.quizfit h1,html.quizfit .sub,html.quizfit .pick,html.quizfit .opts{flex:non
 html.quizfit h1{margin-bottom:4px}
 html.quizfit .sub{margin-bottom:8px}
 html.quizfit .pick{margin-bottom:8px}
-html.quizfit .vis{flex:none;min-height:0;margin:0 0 8px;overflow:hidden}
+html.quizfit .vis{flex:none;min-height:0;margin:auto 0;padding-bottom:8px;overflow:hidden}
 html.quizfit .compact .sub{margin-bottom:8px}
-html.quizfit .compact .vis{margin-bottom:8px}
+html.quizfit .compact .vis{margin:auto 0;padding-bottom:8px}
 html.quizfit .compact .pick{margin-bottom:8px}
+html.quizfit .scr.novis .pick{margin-top:auto}
 .rows{display:grid;gap:10px}
 .row{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:12px 16px;font-weight:700;text-align:left}
 .rows.ill{gap:8px}.rows.ill .row{min-height:0;padding:6px 14px 6px 7px;font-size:17px;gap:14px}.rows.ill .tx{flex:1}
@@ -985,7 +986,8 @@ function render(){
   app.dataset.sid=S[i].id; cur=i; const s=S[i];
   document.documentElement.classList.toggle('quizfit',s.type==='quiz');
   document.body.style.overflow='';
-  app.innerHTML=`<section class="scr${s.compact?' compact':''}">${R[s.type](s)}</section>`;
+  const novis=s.type==='quiz'&&!s.v;
+  app.innerHTML=`<section class="scr${s.compact?' compact':''}${novis?' novis':''}">${R[s.type](s)}</section>`;
   bar.style.width=quizBarPct(i)+'%';
   const analyzingAt=S.findIndex(x=>x.id==='analyzing');
   const skipTest=document.getElementById('skiptest'); if(skipTest)skipTest.hidden=!QUIZ_SKIP||(analyzingAt>=0&&i>=analyzingAt);
