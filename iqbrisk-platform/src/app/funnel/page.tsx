@@ -1035,24 +1035,19 @@ function FlowComparisonTable({
   activeFlow: string;
   experiment?: ExperimentView | null;
 }) {
-  const splitRows = comparison.filter((row) => row.flowId === "default" || row.flowId === TEST_SPLIT_VARIANT);
-  const rows = activeFlow === TEST_ANALYTICS_FLOW || activeFlow === "default" || activeFlow === TEST_SPLIT_VARIANT
-    ? splitRows
-    : comparison;
+  // The split test only targets /test (original vs new); never mix /quiz or other flows in here.
+  const rows = comparison.filter((row) => row.flowId === "default" || row.flowId === TEST_SPLIT_VARIANT);
   const bestRate = Math.max(...rows.map((r) => r.conversionRate ?? 0));
   const visitorsTotal = rows.reduce((sum, row) => sum + row.visitors, 0);
-  const isSplitTable = rows.length === 2 && rows.every((row) => row.flowId === "default" || row.flowId === TEST_SPLIT_VARIANT);
 
   return (
     <div className="card overflow-hidden">
       <div className="border-b border-line bg-surface-2/30 px-5 py-3">
         <h3 className="text-sm font-bold uppercase tracking-wider text-muted">
-          {isSplitTable
-            ? "Сплит-тест /test: A против B"
-            : "Результаты вариантов теста"}
+          Сплит-тест /test: A против B
         </h3>
         <p className="mt-1 text-xs text-muted">
-          A — исходный экран середины. B — новый экран с кривой прогресса. Посетитель остаётся в своём варианте при повторных заходах.
+          Только трафик /test (отдельный поток /quiz не участвует и не затрагивается при выборе победителя). A — исходный экран середины. B — новый экран с кривой прогресса. Посетитель остаётся в своём варианте при повторных заходах.
         </p>
       </div>
       <div className="overflow-x-auto">
