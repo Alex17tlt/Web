@@ -207,6 +207,8 @@ function HalfSplitInlineCard({
         </span>
       );
     }
+    return null;
+  })();
   //   if (analysis.status === "low_sample") {
   //     return (
   //       <span
