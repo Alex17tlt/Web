@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useMemo, useState, useTransition } from "react";
+import { Fragment, useMemo, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { formatMoney } from "@/lib/format";
 import {
@@ -23,13 +23,80 @@ type Props = {
   initialSettings: PredictsAssumptions & { updatedAt: string | null };
 };
 
-const RETENTION_LABELS: Record<PredictsRetentionKey, string> = {
-  r2: "M2",
-  r3: "M3",
-  r4: "M4",
-  r5: "M5",
-  r6: "M6",
+const RETENTION_LABELS: Record<PredictsRetentionKey, { short: string; full: string; hint: string }> = {
+  r2: {
+    short: "2-я подписка",
+    full: "2-я подписка (2-й месяц)",
+    hint: "2-е ежемесячное списание (~через 30 дней после 1-й подписки). План считается в % от 1-х подписок.",
+  },
+  r3: {
+    short: "3-я подписка",
+    full: "3-я подписка (3-й месяц)",
+    hint: "3-е ежемесячное списание (~через 60 дней после 1-й подписки). План считается в % от 1-х подписок.",
+  },
+  r4: {
+    short: "4-я подписка",
+    full: "4-я подписка (4-й месяц)",
+    hint: "4-е ежемесячное списание (~через 90 дней после 1-й подписки). План считается в % от 1-х подписок.",
+  },
+  r5: {
+    short: "5-я подписка",
+    full: "5-я подписка (5-й месяц)",
+    hint: "5-е ежемесячное списание (~через 120 дней после 1-й подписки). План считается в % от 1-х подписок.",
+  },
+  r6: {
+    short: "6-я подписка",
+    full: "6-я подписка (6-й месяц)",
+    hint: "6-е ежемесячное списание (~через 150 дней после 1-й подписки). План считается в % от 1-х подписок.",
+  },
 };
+
+/** Fixed-position hover tooltip so table scroll containers (`overflow-x-auto`) never clip popups. */
+function HintLabel({
+  label,
+  hint,
+  className = "",
+}: {
+  label: string;
+  hint: string;
+  className?: string;
+}) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const [pos, setPos] = useState<{ x: number; y: number } | null>(null);
+
+  function show() {
+    const rect = ref.current?.getBoundingClientRect();
+    if (!rect) return;
+    const x = Math.max(16, Math.min(window.innerWidth - 260, rect.left + rect.width / 2 - 120));
+    const y = Math.max(12, rect.top - 10);
+    setPos({ x, y });
+  }
+
+  return (
+    <span
+      ref={ref}
+      onMouseEnter={show}
+      onMouseLeave={() => setPos(null)}
+      onFocus={show}
+      onBlur={() => setPos(null)}
+      tabIndex={0}
+      aria-label={`${label}. ${hint}`}
+      className={`inline-flex cursor-help items-center gap-1 underline decoration-dotted decoration-muted-2/70 underline-offset-2 focus:outline-none ${className}`}
+    >
+      <span>{label}</span>
+      {pos && (
+        <span
+          role="tooltip"
+          style={{ left: pos.x, top: pos.y, transform: "translateY(-100%)" }}
+          className="pointer-events-none fixed z-[90] w-60 whitespace-normal rounded-xl border border-line bg-ink px-3 py-2 text-left text-[11px] font-medium leading-snug text-surface shadow-lift"
+        >
+          <span className="block font-extrabold">{label}</span>
+          <span className="mt-0.5 block opacity-85">{hint}</span>
+        </span>
+      )}
+    </span>
+  );
+}
 
 function usd(cents: number | null, showDecimals = false) {
   if (cents === null || !Number.isFinite(cents)) return "—";
@@ -85,16 +152,20 @@ function maturityPill(row: PredictsRow) {
   for (const s of PREDICTS_STEPS) {
     if (row.steps[s].maturedPct >= 99) maxMatured = s;
   }
-  if (maxMatured >= 6) return { cls: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300", text: "R1–R6 ✓" };
+  if (maxMatured >= 6) {
+    return { cls: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300", text: "1–6 подписки ✓" };
+  }
   if (maxMatured >= 1) {
     const next = (maxMatured + 1) as PredictsStepNumber;
     const nextPct = Math.round(row.steps[next].maturedPct);
-    const tail = nextPct > 0 ? ` · R${next} ${nextPct}%` : "";
-    return { cls: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300", text: `R${maxMatured} ✓${tail}` };
+    const tail = nextPct > 0 ? ` · ${next}-я: ${nextPct}%` : "";
+    return { cls: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300", text: `${maxMatured}-я ✓${tail}` };
   }
-  const r1Pct = Math.round(row.steps[1].maturedPct);
-  if (r1Pct > 0) return { cls: "bg-amber-500/15 text-amber-800 dark:text-amber-300", text: `R1 ${r1Pct}%` };
-  return { cls: "bg-rose-500/10 text-rose-700 dark:text-rose-300", text: "свежая" };
+  const firstPct = Math.round(row.steps[1].maturedPct);
+  if (firstPct > 0) {
+    return { cls: "bg-amber-500/15 text-amber-800 dark:text-amber-300", text: `1-я: ${firstPct}%` };
+  }
+  return { cls: "bg-rose-500/10 text-rose-700 dark:text-rose-300", text: "новая когорта" };
 }
 
 function stepTone(step: PredictsStepMetrics): string {
@@ -228,6 +299,7 @@ export function PredictsDashboard({ dataset, initialSettings }: Props) {
   }
 
   const spendIncomplete = dataset.spendDaysTotal > 0 && dataset.spendDaysSynced < dataset.spendDaysTotal;
+  const colSpanAll = detailed ? 24 : 20;
 
   return (
     <div className="space-y-5">
@@ -255,7 +327,7 @@ export function PredictsDashboard({ dataset, initialSettings }: Props) {
               )}
             </div>
             <p className="mt-0.5 text-xs text-muted">
-              Комиссию карты уточнить у Альбины (~3%). План удержания M2–M6 задаётся в % от 1-х подписок (R1) — уточнить у Алины. Правки мгновенно пересчитывают таблицу.
+              Комиссию карты уточнить у Альбины (~3%). План удержания на 2–6-ю подписку задаётся в % от 1-х подписок (уточнить у Алины). Правки мгновенно пересчитывают таблицу.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
@@ -286,7 +358,9 @@ export function PredictsDashboard({ dataset, initialSettings }: Props) {
 
         <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6">
           <label className="rounded-xl border border-line bg-surface-2/50 p-2.5 flex flex-col gap-1">
-            <span className="text-[10.5px] font-bold uppercase tracking-wider text-muted">Комиссия карты %</span>
+            <span className="text-[10.5px] font-bold uppercase tracking-wider text-muted">
+              Комиссия карты, %
+            </span>
             <div className="flex items-center gap-1">
               <input
                 type="number"
@@ -302,7 +376,9 @@ export function PredictsDashboard({ dataset, initialSettings }: Props) {
           </label>
           {PREDICTS_RETENTION_KEYS.map((key) => (
             <label key={key} className="rounded-xl border border-line bg-surface-2/50 p-2.5 flex flex-col gap-1">
-              <span className="text-[10.5px] font-bold uppercase tracking-wider text-muted">План {RETENTION_LABELS[key]} (% от R1)</span>
+              <span className="text-[10.5px] font-bold uppercase tracking-wider text-muted" title={RETENTION_LABELS[key].hint}>
+                План: {RETENTION_LABELS[key].short}
+              </span>
               <div className="flex items-center gap-1">
                 <input
                   type="number"
@@ -328,7 +404,7 @@ export function PredictsDashboard({ dataset, initialSettings }: Props) {
       {/* Meta Status Banner */}
       {(dataset.metaStatusMessage || spendIncomplete) && (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs text-amber-900 dark:text-amber-200">
-          <span>{dataset.metaStatusMessage ?? `Загружено ${dataset.spendDaysSynced} из ${dataset.spendDaysTotal} дн. спенда Meta.`}</span>
+          <span>{dataset.metaStatusMessage ?? `Загружено ${dataset.spendDaysSynced} из ${dataset.spendDaysTotal} дней спенда Meta.`}</span>
           <button
             type="button"
             onClick={handleSyncSpend}
@@ -343,28 +419,43 @@ export function PredictsDashboard({ dataset, initialSettings }: Props) {
       {/* Executive KPI Ribbon */}
       <div className="grid grid-cols-2 overflow-hidden rounded-2xl border border-line bg-surface shadow-soft sm:grid-cols-3 lg:grid-cols-6">
         <div className="border-b border-r border-line p-3.5 sm:p-4 lg:border-b-0">
-          <div className="text-[10px] font-bold uppercase tracking-wider text-muted">Спенд + ком. {draft.cardFeePct}%</div>
+          <div className="text-[10px] font-bold uppercase tracking-wider text-muted">
+            <HintLabel
+              label={`Спенд + комиссия ${draft.cardFeePct}%`}
+              hint="Расход в Meta Ads плюс комиссия платёжной карты сверху."
+            />
+          </div>
           <div className="mt-1 text-xl font-black tracking-tight text-ink tabular-nums sm:text-2xl">
             {usdSmart(total.spendWithFeeUsdCents)}
           </div>
           <div className="mt-0.5 text-[11px] text-muted tabular-nums">
-            FB: {usdSmart(total.spendUsdCents)} · ком.: {usdSmart(total.spendFeeUsdCents)}
+            Meta: {usdSmart(total.spendUsdCents)} · комиссия: {usdSmart(total.spendFeeUsdCents)}
           </div>
         </div>
 
         <div className="border-b border-line p-3.5 sm:border-r sm:p-4 lg:border-b-0">
-          <div className="text-[10px] font-bold uppercase tracking-wider text-muted">Триалы / CPA</div>
+          <div className="text-[10px] font-bold uppercase tracking-wider text-muted">
+            <HintLabel
+              label="Триалы и цена"
+              hint="Количество купленных триалов и средняя цена 1-го триала = (спенд + комиссия) / триалы."
+            />
+          </div>
           <div className="mt-1 text-xl font-black tracking-tight text-ink tabular-nums sm:text-2xl">
             {total.trials.toLocaleString()}
           </div>
           <div className="mt-0.5 text-[11px] text-muted tabular-nums">
             цена: {usd(total.costPerTrialUsdCents, true)}
-            {total.trialRefunded > 0 ? ` · реф.: ${total.trialRefunded}` : ""}
+            {total.trialRefunded > 0 ? ` · возвраты: ${total.trialRefunded}` : ""}
           </div>
         </div>
 
         <div className="border-b border-r border-line p-3.5 sm:p-4 lg:border-b-0">
-          <div className="text-[10px] font-bold uppercase tracking-wider text-muted">1-е подписки (R1)</div>
+          <div className="text-[10px] font-bold uppercase tracking-wider text-muted">
+            <HintLabel
+              label="1-е подписки"
+              hint="Первое полное ежемесячное списание (~$40) после окончания триала. Цена = (спенд + комиссия) / кол-во 1-х подписок."
+            />
+          </div>
           <div className="mt-1 text-xl font-black tracking-tight text-ink tabular-nums sm:text-2xl">
             {total.steps[1].actualCount.toLocaleString()}
           </div>
@@ -374,7 +465,12 @@ export function PredictsDashboard({ dataset, initialSettings }: Props) {
         </div>
 
         <div className="border-b border-line p-3.5 sm:border-r sm:p-4 lg:border-b-0">
-          <div className="text-[10px] font-bold uppercase tracking-wider text-muted">Апсейлы</div>
+          <div className="text-[10px] font-bold uppercase tracking-wider text-muted">
+            <HintLabel
+              label="Выручка с апселов"
+              hint="Сумма оплаченных и невозвращённых апселов, привязанных к триалам выбранных когорт."
+            />
+          </div>
           <div className="mt-1 text-xl font-black tracking-tight text-ink tabular-nums sm:text-2xl">
             {usdSmart(total.upsellUsdCents)}
           </div>
@@ -384,7 +480,12 @@ export function PredictsDashboard({ dataset, initialSettings }: Props) {
         </div>
 
         <div className="border-r border-line p-3.5 sm:p-4">
-          <div className="text-[10px] font-bold uppercase tracking-wider text-muted">Факт выр. (на дату)</div>
+          <div className="text-[10px] font-bold uppercase tracking-wider text-muted">
+            <HintLabel
+              label="Фактическая выручка"
+              hint="Все реально полученные оплаты (триалы + апселы + 1–6-я подписки и далее) по выбранную дату среза."
+            />
+          </div>
           <div className="mt-1 text-xl font-black tracking-tight text-brand tabular-nums sm:text-2xl">
             {usdSmart(total.factTotalUsdCents)}
           </div>
@@ -392,7 +493,7 @@ export function PredictsDashboard({ dataset, initialSettings }: Props) {
             {total.factProfitUsdCents === null ? (
               "прибыль: —"
             ) : (
-              <span className={total.factProfitUsdCents >= 0 ? "text-emerald-700 dark:text-emerald-300 font-semibold" : "text-rose-600 dark:text-rose-400 font-semibold"}>
+              <span className={total.factProfitUsdCents >= 0 ? "font-semibold text-emerald-700 dark:text-emerald-300" : "font-semibold text-rose-600 dark:text-rose-400"}>
                 {usdSigned(total.factProfitUsdCents)}
               </span>
             )}
@@ -401,7 +502,12 @@ export function PredictsDashboard({ dataset, initialSettings }: Props) {
         </div>
 
         <div className="p-3.5 sm:p-4">
-          <div className="text-[10px] font-bold uppercase tracking-wider text-muted">Прогноз до M6</div>
+          <div className="text-[10px] font-bold uppercase tracking-wider text-muted">
+            <HintLabel
+              label="Прогноз до 6-й подписки"
+              hint="Фактические оплаты по созревшим месяцам плюс плановые доборы по ещё не созревшим подпискам."
+            />
+          </div>
           <div className="mt-1 text-xl font-black tracking-tight text-ink tabular-nums sm:text-2xl">
             {usdSmart(total.forecastTotalUsdCents)}
           </div>
@@ -409,11 +515,11 @@ export function PredictsDashboard({ dataset, initialSettings }: Props) {
             {total.forecastProfitUsdCents === null ? (
               "прибыль: —"
             ) : (
-              <span className={total.forecastProfitUsdCents >= 0 ? "text-emerald-700 dark:text-emerald-300 font-semibold" : "text-rose-600 dark:text-rose-400 font-semibold"}>
+              <span className={total.forecastProfitUsdCents >= 0 ? "font-semibold text-emerald-700 dark:text-emerald-300" : "font-semibold text-rose-600 dark:text-rose-400"}>
                 {usdSigned(total.forecastProfitUsdCents)}
               </span>
             )}
-            {total.forecastPaybackMonth ? ` · окупаем. M${total.forecastPaybackMonth}` : ""}
+            {total.forecastPaybackMonth ? ` · окупаемость: ${total.forecastPaybackMonth}-я подп.` : ""}
           </div>
         </div>
       </div>
@@ -509,7 +615,7 @@ export function PredictsDashboard({ dataset, initialSettings }: Props) {
             )}
           </span>
           <span className="text-[11px]">
-            Спенд Meta: {dataset.spendDaysSynced}/{dataset.spendDaysTotal} дн. · обн.: {formatSyncTime(dataset.spendLastSyncedAt)} · нажмите на строку для разбора M1–M6
+            Спенд Meta: {dataset.spendDaysSynced}/{dataset.spendDaysTotal} дней · обновлено: {formatSyncTime(dataset.spendLastSyncedAt)} · нажмите на строку для разбора по месяцам
           </span>
         </div>
 
@@ -524,13 +630,13 @@ export function PredictsDashboard({ dataset, initialSettings }: Props) {
                   Расход Meta
                 </th>
                 <th colSpan={detailed ? 6 : 4} className="border-b border-r-2 border-line bg-brand/10 px-2.5 py-1.5 text-center text-[10px] font-extrabold uppercase tracking-wider text-brand">
-                  Триалы и апсейлы
+                  Триалы и апселы
                 </th>
                 <th colSpan={4} className="border-b border-r-2 border-line bg-emerald-500/10 px-2.5 py-1.5 text-center text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
-                  1-я подписка (R1)
+                  1-я подписка (первое списание ~$40)
                 </th>
                 <th colSpan={5} className="border-b border-r-2 border-line bg-purple-500/10 px-2.5 py-1.5 text-center text-[10px] font-extrabold uppercase tracking-wider text-purple-700 dark:text-purple-300">
-                  Продления M2–M6 (факт vs план)
+                  Продления: 2-я — 6-я подписка (факт vs план)
                 </th>
                 <th colSpan={detailed ? 5 : 4} className="border-b border-line bg-sky-500/10 px-2.5 py-1.5 text-center text-[10px] font-extrabold uppercase tracking-wider text-sky-700 dark:text-sky-300">
                   Итого и окупаемость
@@ -541,52 +647,91 @@ export function PredictsDashboard({ dataset, initialSettings }: Props) {
                   Период
                 </th>
                 <th className="border-b-2 border-r-2 border-line bg-surface px-2.5 py-2.5 text-left text-[11px] font-bold text-muted">
-                  Зрелость
+                  <HintLabel
+                    label="Зрелость"
+                    hint="Сколько циклов ежемесячных списаний уже прошло для триалов этой когорты на дату среза."
+                  />
                 </th>
 
                 {detailed && (
                   <th className="border-b-2 border-r border-line bg-surface px-2.5 py-2.5 text-right text-[11px] font-bold text-muted">
-                    Спенд FB
-                  </th>
-                )}
-                <th className="border-b-2 border-r-2 border-line bg-surface px-2.5 py-2.5 text-right text-[11px] font-bold text-muted" title={`Meta spend × (1 + ${draft.cardFeePct}%)`}>
-                  Спенд + {draft.cardFeePct}%
-                </th>
-
-                <th className="border-b-2 border-r border-line bg-surface px-2.5 py-2.5 text-right text-[11px] font-bold text-muted">
-                  Триалы
-                </th>
-                <th className="border-b-2 border-r border-line bg-surface px-2.5 py-2.5 text-right text-[11px] font-bold text-muted">
-                  Цена триала
-                </th>
-                {detailed && (
-                  <th className="border-b-2 border-r border-line bg-surface px-2.5 py-2.5 text-right text-[11px] font-bold text-muted">
-                    Выр. триалов
-                  </th>
-                )}
-                <th className="border-b-2 border-r border-line bg-surface px-2.5 py-2.5 text-right text-[11px] font-bold text-muted">
-                  Апсейлы
-                </th>
-                {detailed && (
-                  <th className="border-b-2 border-r border-line bg-surface px-2.5 py-2.5 text-right text-[11px] font-bold text-muted">
-                    Конв. апс.
+                    <HintLabel
+                      label="Спенд Meta"
+                      hint="Чистый расход рекламных кабинетов Meta Ads без учёта комиссии карты."
+                    />
                   </th>
                 )}
                 <th className="border-b-2 border-r-2 border-line bg-surface px-2.5 py-2.5 text-right text-[11px] font-bold text-muted">
-                  Выр. апс.
+                  <HintLabel
+                    label={`Спенд + комиссия ${draft.cardFeePct}%`}
+                    hint={`Спенд Meta × (1 + ${draft.cardFeePct}%). Именно эта сумма используется в цене триала, подписки и прибыли.`}
+                  />
                 </th>
 
                 <th className="border-b-2 border-r border-line bg-surface px-2.5 py-2.5 text-right text-[11px] font-bold text-muted">
-                  R1 шт
+                  <HintLabel
+                    label="Триалы"
+                    hint="Количество оплаченных триалов, купленных за этот календарный период."
+                  />
                 </th>
                 <th className="border-b-2 border-r border-line bg-surface px-2.5 py-2.5 text-right text-[11px] font-bold text-muted">
-                  Цена R1
+                  <HintLabel
+                    label="Цена 1-го триала"
+                    hint="Спенд с комиссией ÷ количество триалов."
+                  />
                 </th>
-                <th className="border-b-2 border-r border-line bg-surface px-2.5 py-2.5 text-right text-[11px] font-bold text-muted" title="Доля от всех триалов; в скобках — от созревших триалов">
-                  Конв. в R1
+                {detailed && (
+                  <th className="border-b-2 border-r border-line bg-surface px-2.5 py-2.5 text-right text-[11px] font-bold text-muted">
+                    <HintLabel
+                      label="Выручка с триалов"
+                      hint="Сумма невозвращённых платежей за сам триал (~$0.99)."
+                    />
+                  </th>
+                )}
+                <th className="border-b-2 border-r border-line bg-surface px-2.5 py-2.5 text-right text-[11px] font-bold text-muted">
+                  <HintLabel
+                    label="Апселы"
+                    hint="Количество купленных и невозвращённых апселов, привязанных к триалам этой когорты."
+                  />
+                </th>
+                {detailed && (
+                  <th className="border-b-2 border-r border-line bg-surface px-2.5 py-2.5 text-right text-[11px] font-bold text-muted">
+                    <HintLabel
+                      label="Конверсия в апсел"
+                      hint="Доля триалов этой когорты, купивших апсел (апселы ÷ триалы)."
+                    />
+                  </th>
+                )}
+                <th className="border-b-2 border-r-2 border-line bg-surface px-2.5 py-2.5 text-right text-[11px] font-bold text-muted">
+                  <HintLabel
+                    label="Выручка с апселов"
+                    hint="Фактическая сумма в USD от невозвращённых апселов этой когорты."
+                  />
+                </th>
+
+                <th className="border-b-2 border-r border-line bg-surface px-2.5 py-2.5 text-right text-[11px] font-bold text-muted">
+                  <HintLabel
+                    label="1-я подписка, шт"
+                    hint="Количество пользователей этой когорты, оплативших первое полное месячное списание после триала."
+                  />
+                </th>
+                <th className="border-b-2 border-r border-line bg-surface px-2.5 py-2.5 text-right text-[11px] font-bold text-muted">
+                  <HintLabel
+                    label="Цена 1-й подписки"
+                    hint="Спенд с комиссией ÷ количество оплаченных 1-х подписок."
+                  />
+                </th>
+                <th className="border-b-2 border-r border-line bg-surface px-2.5 py-2.5 text-right text-[11px] font-bold text-muted">
+                  <HintLabel
+                    label="Конверсия в 1-ю подписку"
+                    hint="Доля триалов, перешедших в 1-ю полную подписку. Для незрелых когорт ниже показана доля от уже созревших триалов."
+                  />
                 </th>
                 <th className="border-b-2 border-r-2 border-line bg-surface px-2.5 py-2.5 text-right text-[11px] font-bold text-muted">
-                  Выр. R1
+                  <HintLabel
+                    label="Выручка с 1-й подписки"
+                    hint="Сумма оплаченных и невозвращённых 1-х полных списаний (~$40 за подписку)."
+                  />
                 </th>
 
                 {PREDICTS_RETENTION_KEYS.map((rk, i) => (
@@ -595,35 +740,52 @@ export function PredictsDashboard({ dataset, initialSettings }: Props) {
                     className={`border-b-2 border-line bg-surface px-2.5 py-2.5 text-right text-[11px] font-bold text-muted ${
                       i === 4 ? "border-r-2" : "border-r"
                     }`}
-                    title={`План: ${draft.retentionPct[rk]}% от 1-х подписок (R1)`}
                   >
-                    {RETENTION_LABELS[rk]} ({draft.retentionPct[rk]}%)
+                    <HintLabel
+                      label={`${RETENTION_LABELS[rk].short} (${draft.retentionPct[rk]}%)`}
+                      hint={RETENTION_LABELS[rk].hint}
+                    />
                   </th>
                 ))}
 
                 <th className="border-b-2 border-r border-line bg-surface px-2.5 py-2.5 text-right text-[11px] font-bold text-muted">
-                  Факт $
+                  <HintLabel
+                    label="Фактическая выручка"
+                    hint="Сумма всех фактически полученных платежей этой когорты (триалы + апселы + 1–6-я подписки и далее)."
+                  />
                 </th>
                 {detailed && (
                   <th className="border-b-2 border-r border-line bg-surface px-2.5 py-2.5 text-right text-[11px] font-bold text-muted">
-                    План $
+                    <HintLabel
+                      label="Плановая выручка"
+                      hint="Триалы + апселы + фактическая 1-я подписка + плановые 2–6-я подписки по заданным %."
+                    />
                   </th>
                 )}
-                <th className="border-b-2 border-r border-line bg-surface px-2.5 py-2.5 text-right text-[11px] font-bold text-muted" title="Созревшие месяцы: факт; несозревшие: max(факт, план)">
-                  Прогноз $
+                <th className="border-b-2 border-r border-line bg-surface px-2.5 py-2.5 text-right text-[11px] font-bold text-muted">
+                  <HintLabel
+                    label="Прогнозная выручка"
+                    hint="Созревшие подписки берутся по факту, несозревшие — как максимум из факта и плана."
+                  />
                 </th>
                 <th className="border-b-2 border-r border-line bg-surface px-2.5 py-2.5 text-right text-[11px] font-bold text-muted">
-                  Профит факт / прогн.
+                  <HintLabel
+                    label="Прибыль: факт / прогноз"
+                    hint="Выручка минус (спенд Meta + комиссия карты)."
+                  />
                 </th>
-                <th className="border-b-2 border-line bg-surface px-2.5 py-2.5 text-right text-[11px] font-bold text-muted" title="ROAS = Выручка / (Спенд + комиссия); ниже — Спенд / Выручка %">
-                  ROAS / доля спенда
+                <th className="border-b-2 border-line bg-surface px-2.5 py-2.5 text-right text-[11px] font-bold text-muted">
+                  <HintLabel
+                    label="Окупаемость / доля спенда"
+                    hint="Сверху: фактический и прогнозный ROAS (выручка ÷ спенд с комиссией). Снизу: какая доля фактической выручки ушла на спенд."
+                  />
                 </th>
               </tr>
             </thead>
             <tbody>
               {rows.length === 0 ? (
                 <tr>
-                  <td colSpan={detailed ? 24 : 20} className="px-4 py-10 text-center text-sm text-muted">
+                  <td colSpan={colSpanAll} className="px-4 py-10 text-center text-sm text-muted">
                     Нет данных за выбранный период.
                   </td>
                 </tr>
@@ -631,7 +793,6 @@ export function PredictsDashboard({ dataset, initialSettings }: Props) {
                 rows.map((row) => {
                   const isOpen = expandedKey === row.key;
                   const mat = maturityPill(row);
-                  const colSpanAll = detailed ? 24 : 20;
 
                   return (
                     <Fragment key={row.key}>
@@ -644,7 +805,7 @@ export function PredictsDashboard({ dataset, initialSettings }: Props) {
                             isOpen ? "bg-surface-2" : "bg-surface group-hover:bg-surface-2"
                           }`}
                         >
-                          <div className="flex min-w-[125px] items-center gap-1.5">
+                          <div className="flex min-w-[130px] items-center gap-1.5">
                             <span className={`text-[10px] text-muted-2 transition-transform ${isOpen ? "rotate-90 text-brand" : ""}`} aria-hidden="true">
                               ▸
                             </span>
@@ -652,7 +813,7 @@ export function PredictsDashboard({ dataset, initialSettings }: Props) {
                               <div className="font-bold text-ink">{row.label}</div>
                               {!row.spendComplete && row.spendDaysTotal > 0 && (
                                 <div className="text-[10px] font-semibold text-amber-700 dark:text-amber-300">
-                                  спенд: {row.spendDaysSynced}/{row.spendDaysTotal} дн.
+                                  спенд загружен: {row.spendDaysSynced}/{row.spendDaysTotal} дн.
                                 </div>
                               )}
                             </div>
@@ -676,7 +837,7 @@ export function PredictsDashboard({ dataset, initialSettings }: Props) {
                         <td className="border-b border-r border-line px-2.5 py-2.5 text-right">
                           <div className="font-semibold text-ink">{row.trials.toLocaleString()}</div>
                           {detailed && row.trialRefunded > 0 && (
-                            <div className="text-[10px] text-rose-600">реф.: {row.trialRefunded}</div>
+                            <div className="text-[10px] text-rose-600">возвратов: {row.trialRefunded}</div>
                           )}
                         </td>
                         <td className="border-b border-r border-line px-2.5 py-2.5 text-right">
@@ -711,7 +872,7 @@ export function PredictsDashboard({ dataset, initialSettings }: Props) {
                         <td className="border-b border-r border-line px-2.5 py-2.5 text-right">
                           <div className="font-semibold text-ink">{pctLabel(row.r1ConvPct)}</div>
                           {row.steps[1].maturedPct < 99 && (
-                            <div className="text-[10px] text-muted">созр.: {pctLabel(row.r1MaturedConvPct)}</div>
+                            <div className="text-[10px] text-muted">из созревших: {pctLabel(row.r1MaturedConvPct)}</div>
                           )}
                         </td>
                         <td className="border-b border-r-2 border-line px-2.5 py-2.5 text-right font-semibold text-ink">
@@ -730,7 +891,7 @@ export function PredictsDashboard({ dataset, initialSettings }: Props) {
                                   <div className="text-muted-2">—</div>
                                   <div className="text-[10px] text-muted-2">
                                     план: {usd(st.planUsdCents)}
-                                    {detailed && st.planCount !== null ? ` (${countFmt(st.planCount)})` : ""}
+                                    {detailed && st.planCount !== null ? ` (${countFmt(st.planCount)} шт)` : ""}
                                   </div>
                                 </div>
                               ) : (
@@ -738,7 +899,7 @@ export function PredictsDashboard({ dataset, initialSettings }: Props) {
                                   <div className={`font-bold ${stepTone(st)}`}>
                                     {usd(st.actualUsdCents)}{" "}
                                     <span className="text-[10px] font-normal text-muted">
-                                      ({st.actualCount}{st.actualPctOfR1 !== null ? ` · ${st.actualPctOfR1.toFixed(0)}%` : ""})
+                                      ({st.actualCount} шт{st.actualPctOfR1 !== null ? ` · ${st.actualPctOfR1.toFixed(0)}%` : ""})
                                     </span>
                                   </div>
                                   <div className="text-[10px] text-muted">
@@ -771,7 +932,7 @@ export function PredictsDashboard({ dataset, initialSettings }: Props) {
                             {usdSigned(row.factProfitUsdCents)}
                           </div>
                           <div className="text-[10px] text-muted">
-                            прогн.: {usdSigned(row.forecastProfitUsdCents)}
+                            прогноз: {usdSigned(row.forecastProfitUsdCents)}
                           </div>
                         </td>
                         <td className="border-b border-line px-2.5 py-2 text-right">
@@ -782,7 +943,7 @@ export function PredictsDashboard({ dataset, initialSettings }: Props) {
                             </span>
                           </div>
                           <div className="text-[10px] text-muted">
-                            спенд: {pctLabel(row.spendToFactRevPct, 0)}
+                            доля спенда: {pctLabel(row.spendToFactRevPct, 0)}
                           </div>
                         </td>
                       </tr>
@@ -841,11 +1002,11 @@ export function PredictsDashboard({ dataset, initialSettings }: Props) {
                 <td className="border-t-2 border-r border-line px-2.5 py-2.5 text-right">{usd(total.forecastTotalUsdCents)}</td>
                 <td className="border-t-2 border-r border-line px-2.5 py-2 text-right">
                   <div>{usdSigned(total.factProfitUsdCents)}</div>
-                  <div className="text-[10px] font-semibold text-muted">прогн.: {usdSigned(total.forecastProfitUsdCents)}</div>
+                  <div className="text-[10px] font-semibold text-muted">прогноз: {usdSigned(total.forecastProfitUsdCents)}</div>
                 </td>
                 <td className="border-t-2 border-line px-2.5 py-2 text-right">
                   <div>{pctLabel(total.factRoasPct, 0)} / {pctLabel(total.forecastRoasPct, 0)}</div>
-                  <div className="text-[10px] font-semibold text-muted">спенд: {pctLabel(total.spendToFactRevPct, 0)}</div>
+                  <div className="text-[10px] font-semibold text-muted">доля спенда: {pctLabel(total.spendToFactRevPct, 0)}</div>
                 </td>
               </tr>
             </tfoot>
@@ -855,12 +1016,12 @@ export function PredictsDashboard({ dataset, initialSettings }: Props) {
         <div className="grid grid-cols-1 gap-3 border-t border-line bg-surface-2/30 px-4 py-3 text-[11px] text-muted sm:grid-cols-2 sm:gap-6 sm:px-5">
           <p>
             <strong className="text-ink">Формулы:</strong> спенд с комиссией = <code className="rounded bg-surface-3 px-1 font-mono text-[10px] text-ink">Meta × (1 + {draft.cardFeePct}%)</code>.
-            План R2–R6 считается как <code className="rounded bg-surface-3 px-1 font-mono text-[10px] text-ink">выручка R1 × план %</code> (и кол-во <code className="rounded bg-surface-3 px-1 font-mono text-[10px] text-ink">R1 × план %</code>).
-            Итоговая выручка включает триалы, апсейлы (по userId к последнему триалу), продления R1–R6 и R7+. Прогноз до M6 берёт факт для созревших шагов и <code className="rounded bg-surface-3 px-1 font-mono text-[10px] text-ink">max(факт, план)</code> для несозревших.
+            План на 2–6-ю подписку считается как <code className="rounded bg-surface-3 px-1 font-mono text-[10px] text-ink">выручка с 1-х подписок × план %</code> (и количество <code className="rounded bg-surface-3 px-1 font-mono text-[10px] text-ink">1-е подписки × план %</code>).
+            Итоговая выручка включает триалы, апселы (привязаны по пользователю к последнему триалу), 1–6-ю подписки и все последующие продления. Прогноз берёт факт для созревших подписок и <code className="rounded bg-surface-3 px-1 font-mono text-[10px] text-ink">max(факт, план)</code> для ещё не созревших.
           </p>
           <p>
-            <strong className="text-ink">Учёт и возвраты:</strong> когорта привязана к дате покупки триала (UTC+3), все её апсейлы и продления тянутся к ней (срез на {dataset.asOfDay}).
-            Спенд Meta хранится подённо в базе (<code className="rounded bg-surface-3 px-1 font-mono text-[10px] text-ink">ad_spend_daily</code>), поэтому доступна история старше 90 дней. Рефанды триалов, апсейлов и продлений вычитаются из выручки.
+            <strong className="text-ink">Учёт и возвраты:</strong> когорта привязана к дате покупки триала (UTC+3), все её апселы и продления тянутся к ней (срез на {dataset.asOfDay}).
+            Спенд Meta хранится подённо в базе (<code className="rounded bg-surface-3 px-1 font-mono text-[10px] text-ink">ad_spend_daily</code>), поэтому доступна история старше 90 дней. Возвраты триалов, апселов и продлений вычитаются из выручки.
             Курсы: {dataset.usdPerEur} USD/EUR и {dataset.usdPerJpy} USD/JPY.
             {dataset.skippedCurrencies.length > 0 && (
               <span className="font-semibold text-amber-700 dark:text-amber-300">
@@ -947,24 +1108,24 @@ function CohortWaterfallDrawer({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h3 className="text-sm font-extrabold text-ink">
-            Разбор когорты «{row.label}» по месяцам (M1–M6)
+            Разбор когорты «{row.label}» по подпискам (1-я — 6-я)
           </h3>
           <p className="text-[11px] text-muted">
-            {row.fromDay} → {row.toDay} · по состоянию на {asOfDay} · спенд FB {usd(row.spendUsdCents)} + комиссия {feePct}% ({usd(row.spendFeeUsdCents)}) = <strong className="text-ink">{usd(spend)}</strong>
+            {row.fromDay} → {row.toDay} · по состоянию на {asOfDay} · спенд Meta {usd(row.spendUsdCents)} + комиссия {feePct}% ({usd(row.spendFeeUsdCents)}) = <strong className="text-ink">{usd(spend)}</strong>
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2 text-[11px]">
-          <span className="rounded-lg bg-surface px-2.5 py-1 border border-line">
-            LTV факт: <strong className="text-ink">{usd(row.ltvFactUsdCents, true)}</strong> · прогн.: <strong className="text-ink">{usd(row.ltvForecastUsdCents, true)}</strong>
+          <span className="rounded-lg border border-line bg-surface px-2.5 py-1">
+            LTV факт: <strong className="text-ink">{usd(row.ltvFactUsdCents, true)}</strong> · прогноз: <strong className="text-ink">{usd(row.ltvForecastUsdCents, true)}</strong>
           </span>
           {row.renewalRefunded > 0 && (
             <span className="rounded-lg bg-rose-500/10 px-2 py-1 font-semibold text-rose-600">
-              рефандов продл.: {row.renewalRefunded}
+              возвраты продлений: {row.renewalRefunded}
             </span>
           )}
           {row.renewalFailed > 0 && (
             <span className="rounded-lg bg-amber-500/15 px-2 py-1 font-semibold text-amber-800 dark:text-amber-300">
-              ошибок продл.: {row.renewalFailed}
+              ошибки продлений: {row.renewalFailed}
             </span>
           )}
         </div>
@@ -976,24 +1137,24 @@ function CohortWaterfallDrawer({
             <tr>
               <th className="px-3 py-2 text-left">Этап</th>
               <th className="px-3 py-2 text-left">Зрелость</th>
-              <th className="px-3 py-2 text-right">План %</th>
-              <th className="px-3 py-2 text-right">План шт / $</th>
-              <th className="px-3 py-2 text-right">Факт шт / $</th>
-              <th className="px-3 py-2 text-right">Факт % от R1</th>
-              <th className="px-3 py-2 text-right">Δ (шт / $ / п.п.)</th>
-              <th className="px-3 py-2 text-right">Накоп. выр. (ф / п)</th>
-              <th className="px-3 py-2 text-right">Профит накоп. (ф / п)</th>
+              <th className="px-3 py-2 text-right">План, % от 1-й</th>
+              <th className="px-3 py-2 text-right">План (шт / $)</th>
+              <th className="px-3 py-2 text-right">Факт (шт / $)</th>
+              <th className="px-3 py-2 text-right">Факт, % от 1-й</th>
+              <th className="px-3 py-2 text-right">Отклонение (шт / $ / п.п.)</th>
+              <th className="px-3 py-2 text-right">Накопленная выручка (факт / план)</th>
+              <th className="px-3 py-2 text-right">Накопленная прибыль (факт / план)</th>
               <th className="px-3 py-2 text-right min-w-[130px]">Окупаемость</th>
             </tr>
           </thead>
           <tbody>
             <tr className="border-b border-line/70">
-              <td className="px-3 py-2 font-bold text-ink">Триал + Апсейлы</td>
+              <td className="px-3 py-2 font-bold text-ink">Триалы + Апселы</td>
               <td className="px-3 py-2 text-muted">100%</td>
               <td className="px-3 py-2 text-right text-muted">—</td>
               <td className="px-3 py-2 text-right text-muted">—</td>
               <td className="px-3 py-2 text-right font-semibold text-ink">
-                {row.trials} т. / {row.upsells} а. · {usd(baseRev)}
+                {row.trials} триалов / {row.upsells} апселов · {usd(baseRev)}
               </td>
               <td className="px-3 py-2 text-right text-muted">—</td>
               <td className="px-3 py-2 text-right text-muted">—</td>
@@ -1030,7 +1191,7 @@ function CohortWaterfallDrawer({
               return (
                 <tr key={stepNum} className="border-b border-line/60 last:border-0">
                   <td className="px-3 py-2 font-bold text-ink">
-                    Месяц {stepNum} (R{stepNum})
+                    {stepNum}-я подписка <span className="font-normal text-muted">(месяц {stepNum})</span>
                   </td>
                   <td className="px-3 py-2">
                     <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${statusCls}`}>{statusText}</span>
@@ -1068,7 +1229,7 @@ function CohortWaterfallDrawer({
                         <div className="absolute inset-y-0 left-0 bg-purple-500/35" style={{ width: `${roasBar}%` }} />
                         <div className="absolute inset-y-0 left-0 bg-brand" style={{ width: `${factBar}%` }} />
                         {spendMark !== null && (
-                          <div className="absolute inset-y-0 w-0.5 bg-ink" style={{ left: `${spendMark}%` }} title={`Спенд + ком.: ${usd(spend)}`} />
+                          <div className="absolute inset-y-0 w-0.5 bg-ink" style={{ left: `${spendMark}%` }} title={`Спенд + комиссия: ${usd(spend)}`} />
                         )}
                       </div>
                       <span className="w-10 text-right text-[10.5px] font-bold text-ink">
@@ -1082,7 +1243,7 @@ function CohortWaterfallDrawer({
 
             {row.extraRenewalCount > 0 && (
               <tr className="border-t border-line bg-surface-2/30">
-                <td className="px-3 py-2 font-bold text-ink">R7+</td>
+                <td className="px-3 py-2 font-bold text-ink">7-я подписка и далее</td>
                 <td className="px-3 py-2 text-muted">Доп. продления</td>
                 <td className="px-3 py-2 text-right text-muted">—</td>
                 <td className="px-3 py-2 text-right text-muted">—</td>

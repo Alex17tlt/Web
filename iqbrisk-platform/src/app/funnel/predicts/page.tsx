@@ -7,6 +7,7 @@ import { earliestCheckoutDay, loadPredictsDataset } from "@/lib/predicts-report"
 import { getPredictsSettings } from "@/lib/predicts-settings";
 import { unlockPredicts } from "./actions";
 import { PredictsDashboard } from "./PredictsDashboard";
+import { PredictsDateFilter } from "./PredictsDateFilter";
 
 export const dynamic = "force-dynamic";
 
@@ -168,13 +169,6 @@ export default async function PredictsPage({
       asOf: resolved.asOfDay !== todayKey ? resolved.asOfDay : undefined,
     });
 
-  const rangeLink = (nextRange: string) =>
-    buildPredictsUrl({
-      flow: activeFlow,
-      range: nextRange,
-      asOf: resolved.asOfDay !== todayKey ? resolved.asOfDay : undefined,
-    });
-
   return (
     <main className="mx-auto max-w-[1460px] px-3 sm:px-6 md:px-8 py-6 sm:py-8 space-y-6 overflow-x-clip">
       <div className="card p-4 sm:p-6 space-y-5">
@@ -196,103 +190,33 @@ export default async function PredictsPage({
               Предикты: экономика и план vs факт
             </h1>
             <p className="mt-1 text-xs text-muted max-w-2xl">
-              Спенд Meta с комиссией карты, триалы, апсейлы, 1-е подписки и когортные продления M2–M6 с прогнозом окупаемости.
+              Спенд Meta с комиссией карты, триалы, апселы, 1-е подписки и когортные продления (2-я — 6-я подписки) с прогнозом окупаемости.
             </p>
           </div>
           <ThemeToggle />
         </div>
 
-        {/* Traffic Source & Period Controls */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-muted mr-1">Трафик:</span>
-            <a href={flowLink("all")} className={flowPill(activeFlow === "all", "ink")}>Весь трафик</a>
-            <a href={flowLink("test")} className={flowPill(activeFlow === "test", "purple")}>/test</a>
-            <a href={flowLink("quiz")} className={flowPill(activeFlow === "quiz", "brand")}>/quiz</a>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-1 rounded-2xl border border-line bg-surface-2 p-1 text-xs">
-            {(
-              [
-                ["3m", "3 мес"],
-                ["6m", "6 мес"],
-                ["ytd", "Этот год"],
-                ["all", "Всё время"],
-              ] as const
-            ).map(([id, label]) => {
-              const active = !resolved.isCustom && resolved.preset === id;
-              return (
-                <a
-                  key={id}
-                  href={rangeLink(id)}
-                  className={`rounded-xl px-3 py-1.5 font-bold transition ${
-                    active ? "bg-surface text-ink shadow-sm" : "text-muted hover:text-ink hover:bg-surface-3/60"
-                  }`}
-                >
-                  {label}
-                </a>
-              );
-            })}
-          </div>
+        {/* Traffic Source Segmentation */}
+        <div className="flex flex-wrap items-center gap-2 border-t border-line pt-4">
+          <span className="text-xs font-bold uppercase tracking-wider text-muted mr-1">Трафик:</span>
+          <a href={flowLink("all")} className={flowPill(activeFlow === "all", "ink")}>Весь трафик</a>
+          <a href={flowLink("test")} className={flowPill(activeFlow === "test", "purple")}>/test</a>
+          <a href={flowLink("quiz")} className={flowPill(activeFlow === "quiz", "brand")}>/quiz</a>
         </div>
 
-        {/* Custom Range + As-Of Snapshot Form */}
-        <form
-          method="get"
-          action="/funnel/predicts"
-          className="flex flex-wrap items-end gap-3 border-t border-line pt-4 text-xs"
-        >
-          {activeFlow !== "all" && <input type="hidden" name="flow" value={activeFlow} />}
-          <label className="flex flex-col gap-1 font-semibold text-muted">
-            Когорты с
-            <input
-              type="date"
-              name="from"
-              defaultValue={resolved.fromKey}
-              max={todayKey}
-              className="rounded-xl border border-line bg-surface-2 px-3 py-1.5 text-xs font-bold text-ink"
-            />
-          </label>
-          <label className="flex flex-col gap-1 font-semibold text-muted">
-            по
-            <input
-              type="date"
-              name="to"
-              defaultValue={resolved.toKey}
-              max={todayKey}
-              className="rounded-xl border border-line bg-surface-2 px-3 py-1.5 text-xs font-bold text-ink"
-            />
-          </label>
-          <label className="flex flex-col gap-1 font-semibold text-muted" title="Зафиксировать оплаты и зрелость на выбранную дату (например, 1 мая)">
-            По состоянию на
-            <input
-              type="date"
-              name="asOf"
-              defaultValue={resolved.asOfDay}
-              max={todayKey}
-              className="rounded-xl border border-line bg-surface-2 px-3 py-1.5 text-xs font-bold text-ink"
-            />
-          </label>
-          <button
-            type="submit"
-            className="rounded-xl bg-brand px-4 py-1.5 text-xs font-bold text-white shadow-sm transition hover:opacity-95"
-          >
-            Применить
-          </button>
-          {resolved.asOfDay !== todayKey && (
-            <a
-              href={buildPredictsUrl({
-                flow: activeFlow,
-                range: resolved.isCustom ? undefined : (resolved.preset ?? undefined),
-                from: resolved.isCustom ? resolved.fromKey : undefined,
-                to: resolved.isCustom ? resolved.toKey : undefined,
-              })}
-              className="rounded-xl border border-line bg-surface-2 px-3 py-1.5 text-xs font-bold text-muted hover:text-ink"
-            >
-              Сбросить дату среза
-            </a>
-          )}
-        </form>
+        {/* Calendar Date Range & Snapshot Filter */}
+        <div className="border-t border-line pt-4">
+          <PredictsDateFilter
+            key={`${resolved.fromKey}:${resolved.toKey}:${resolved.asOfDay}`}
+            preset={resolved.preset}
+            fromKey={resolved.fromKey}
+            toKey={resolved.toKey}
+            asOfDay={resolved.asOfDay}
+            todayKey={todayKey}
+            activeFlow={activeFlow}
+            isCustom={resolved.isCustom}
+          />
+        </div>
       </div>
 
       <Suspense
