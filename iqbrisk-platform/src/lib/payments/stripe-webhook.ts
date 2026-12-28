@@ -27,8 +27,11 @@ export async function handleStripeEvent(event: Stripe.Event) {
     case "charge.refunded": {
       const charge = event.data.object;
       if (await refundReportCharge(charge)) return; // the $9.99 report only; membership stays
-      await refundRenewalCharge(charge);
-      if (charge.refunded) await revokeCustomer(idOf(charge.customer)); // full refunds only
+      const wasRenewal = await refundRenewalCharge(charge);
+      if (charge.refunded) {
+        if (!wasRenewal) await refundTrialCharge(charge);
+        await revokeCustomer(idOf(charge.customer)); // full refunds only
+      }
       return;
     }
     case "charge.dispute.created": {
@@ -36,7 +39,8 @@ export async function handleStripeEvent(event: Stripe.Event) {
       if (!chargeId) return;
       const charge = await stripe().charges.retrieve(chargeId);
       if (await refundReportCharge(charge, true)) return;
-      await refundRenewalCharge(charge, true);
+      const wasRenewal = await refundRenewalCharge(charge, true);
+      if (!wasRenewal) await refundTrialCharge(charge, true);
       await revokeCustomer(idOf(charge.customer));
       return;
     }
@@ -244,6 +248,61 @@ async function refundRenewalCharge(charge: Stripe.Charge, force = false) {
       .where(eq(subscriptionRenewals.id, renewal.id))
       .run();
   }
+  return true;
+}
+
+/** Marks the initial trial checkout as refunded on a full refund or dispute. Skips renewal invoices. */
+async function refundTrialCharge(charge: Stripe.Charge, force = false) {
+  if (!force && !charge.refunded) return false;
+  const invoiceId = idOf((charge as unknown as { invoice?: IdRef }).invoice ?? null);
+  let billingReason: string | null = null;
+  let checkoutId: string | null = null;
+  let subId: string | null = null;
+
+  if (invoiceId) {
+    try {
+      const inv = (await stripe().invoices.retrieve(invoiceId)) as unknown as InvoiceShape & {
+        metadata?: Record<string, string>;
+      };
+      billingReason = inv.billing_reason ?? null;
+      if (billingReason === "subscription_cycle") return false; // renewal charge, never mark the trial refunded
+      checkoutId = inv.metadata?.checkoutId ?? null;
+      subId = idOf(inv.subscription ?? inv.parent?.subscription_details?.subscription ?? null);
+    } catch (err) {
+      console.warn("[stripe-webhook] invoice lookup for trial refund failed", invoiceId, err);
+    }
+  }
+
+  let checkout: Checkout | undefined;
+  if (checkoutId) {
+    checkout = db.select().from(checkouts).where(eq(checkouts.id, checkoutId)).get();
+  }
+  if (!checkout && subId) {
+    const localSub = db.select().from(subscriptions).where(eq(subscriptions.providerSubscriptionId, subId)).get();
+    if (localSub?.checkoutId) {
+      checkout = db.select().from(checkouts).where(eq(checkouts.id, localSub.checkoutId)).get();
+    }
+  }
+  if (!checkout) {
+    const customerId = idOf(charge.customer);
+    if (!customerId) return false;
+    const localSub = db
+      .select()
+      .from(subscriptions)
+      .where(eq(subscriptions.providerCustomerId, customerId))
+      .orderBy(desc(subscriptions.createdAt))
+      .get();
+    if (!localSub?.checkoutId) return false;
+    const candidate = db.select().from(checkouts).where(eq(checkouts.id, localSub.checkoutId)).get();
+    if (!candidate) return false;
+    // Without confirmed billing_reason === "subscription_create", require exact amount match so an
+    // untracked older renewal refund never falsely marks the $0.99 trial checkout as refunded.
+    if (billingReason !== "subscription_create" && charge.amount !== candidate.amountCents) return false;
+    checkout = candidate;
+  }
+
+  if (checkout.kind !== "subscription" || checkout.refundedAt) return false;
+  db.update(checkouts).set({ refundedAt: new Date() }).where(eq(checkouts.id, checkout.id)).run();
   return true;
 }
 

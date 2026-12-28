@@ -1,6 +1,7 @@
 import { and, eq, gt, inArray, isNull, lt, lte, or } from "drizzle-orm";
 import { db } from "@/db";
 import { memberActivity, subscriptions, users } from "@/db/schema";
+import { syncRecentMetaSpend } from "@/lib/ad-spend-store";
 import { config } from "@/lib/config";
 import { sendProgressEmail, sendTrialReminderEmail } from "@/lib/email";
 import { getProgress, hasRecentActivity } from "@/lib/progress";
@@ -102,5 +103,6 @@ export async function runScheduledJobs() {
     trialReminders: await sendTrialReminders(),
     progressEmails: await sendProgressEmails(),
     memberActivity: pruneMemberActivity(),
+    adSpend: await syncRecentMetaSpend(),
   };
 }

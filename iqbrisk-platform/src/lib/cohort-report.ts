@@ -87,6 +87,7 @@ export function cohortReport(
       country: checkouts.country,
       amountCents: checkouts.amountCents,
       currency: checkouts.currency,
+      refundedAt: checkouts.refundedAt,
       createdAt: checkouts.createdAt,
     })
     .from(checkouts)
@@ -132,6 +133,7 @@ export function cohortReport(
       createdAtMs: row.createdAt.getTime(),
       amountCents: row.amountCents,
       currency: row.currency,
+      refunded: row.refundedAt != null,
     });
   }
 

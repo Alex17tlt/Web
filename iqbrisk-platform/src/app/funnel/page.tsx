@@ -207,43 +207,43 @@ function HalfSplitInlineCard({
         </span>
       );
     }
-    if (analysis.status === "low_sample") {
-      return (
-        <span
-          className="rounded-md bg-amber-500/15 px-2 py-0.5 text-[11px] font-bold text-amber-700 dark:text-amber-300"
-          title={`Для вывода нужно минимум ${HALF_SPLIT_MIN_SAMPLE} дошедших до середины в каждом варианте`}
-        >
-          Мало данных (&lt; {HALF_SPLIT_MIN_SAMPLE} в варианте)
-        </span>
-      );
-    }
-    if (analysis.status === "confident") {
-      return (
-        <span className="rounded-md bg-emerald-500/15 px-2 py-0.5 text-[11px] font-bold text-emerald-700 dark:text-emerald-300">
-          Уверенность {confText}
-        </span>
-      );
-    }
-    if (analysis.status === "leaning") {
-      return (
-        <span className="rounded-md bg-brand/15 px-2 py-0.5 text-[11px] font-bold text-brand">
-          Предварительный лидер · {confText}
-        </span>
-      );
-    }
-    if (analysis.status === "tie") {
-      return (
-        <span className="rounded-md bg-surface-3 px-2 py-0.5 text-[11px] font-bold text-muted">
-          Ничья
-        </span>
-      );
-    }
-    return (
-      <span className="rounded-md bg-surface-3 px-2 py-0.5 text-[11px] font-bold text-muted">
-        В пределах шума{confText ? ` · ${confText}` : ""}
-      </span>
-    );
-  })();
+  //   if (analysis.status === "low_sample") {
+  //     return (
+  //       <span
+  //         className="rounded-md bg-amber-500/15 px-2 py-0.5 text-[11px] font-bold text-amber-700 dark:text-amber-300"
+  //         title={`Для вывода нужно минимум ${HALF_SPLIT_MIN_SAMPLE} дошедших до середины в каждом варианте`}
+  //       >
+  //         Мало данных (&lt; {HALF_SPLIT_MIN_SAMPLE} в варианте)
+  //       </span>
+  //     );
+  //   }
+  //   if (analysis.status === "confident") {
+  //     return (
+  //       <span className="rounded-md bg-emerald-500/15 px-2 py-0.5 text-[11px] font-bold text-emerald-700 dark:text-emerald-300">
+  //         Уверенность {confText}
+  //       </span>
+  //     );
+  //   }
+  //   if (analysis.status === "leaning") {
+  //     return (
+  //       <span className="rounded-md bg-brand/15 px-2 py-0.5 text-[11px] font-bold text-brand">
+  //         Предварительный лидер · {confText}
+  //       </span>
+  //     );
+  //   }
+  //   if (analysis.status === "tie") {
+  //     return (
+  //       <span className="rounded-md bg-surface-3 px-2 py-0.5 text-[11px] font-bold text-muted">
+  //         Ничья
+  //       </span>
+  //     );
+  //   }
+  //   return (
+  //     <span className="rounded-md bg-surface-3 px-2 py-0.5 text-[11px] font-bold text-muted">
+  //       В пределах шума{confText ? ` · ${confText}` : ""}
+  //     </span>
+  //   );
+  // })();
 
   const shareFor = (n: number) => (analysis.totalHalf > 0 ? Math.round((n / analysis.totalHalf) * 100) : 0);
 
@@ -1401,6 +1401,9 @@ function AnalyticsHeader({
               <a href={link(activeFlow, "members")} className={pill(section === "members")}>
                 Юзеры
               </a>
+              <a href="/funnel/predicts" className={pill(false)}>
+                Предикты
+              </a>
             </div>
             {activeFlow === "quiz" && (
               <span className="rounded-full bg-brand/10 border border-brand/20 px-2.5 py-0.5 text-xs font-bold text-brand">
@@ -1639,8 +1642,8 @@ export default async function FunnelPage({
           <ThemeToggle />
         </div>
         <form action={unlockFunnel} className="card w-full max-w-sm space-y-4 p-6">
-          <h1 className="text-xl font-extrabold">Воронка квиза</h1>
-          <p className="text-sm text-muted">Введите пароль аналитики, чтобы увидеть, где люди уходят из квиза.</p>
+          <h1 className="text-xl font-extrabold">Аналитика</h1>
+          <p className="text-sm text-muted">Введите пароль, чтобы войти</p>
           {sp.error && <p className="text-sm font-semibold text-red-700">Пароль неверный.</p>}
           <input
             name="secret"

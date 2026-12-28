@@ -84,6 +84,7 @@ export const checkouts = sqliteTable("checkouts", {
   funnelSessionId: text("funnel_session_id"), // quiz browser session; null when the charge is outside the funnel
   utm: text("utm", { mode: "json" }).$type<Record<string, string>>(), // ad attribution captured at checkout (falls back to attempt.utm)
   cardFunding: text("card_funding"), // "credit" | "debit" | "prepaid" | "unknown"; null if unrecorded or non-card
+  refundedAt: integer("refunded_at", { mode: "timestamp_ms" }), // set on full trial refund or dispute
   createdAt: createdAt(),
 }, (t) => [index("checkouts_funnel_session_idx").on(t.funnelSessionId)]);
 
@@ -319,6 +320,39 @@ export const experiments = sqliteTable("experiments", {
   updatedAt: integer("updated_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date()),
 });
 
+/** Daily Meta Ads spend persisted per funnel so cohorts older than 90 days retain spend history. */
+export const adSpendDaily = sqliteTable(
+  "ad_spend_daily",
+  {
+    id: text("id").primaryKey(), // `${funnel}:${day}`
+    funnel: text("funnel").notNull(), // "/test" | "/quiz"
+    day: text("day").notNull(), // YYYY-MM-DD in the Meta ad account calendar
+    currency: text("currency").notNull(),
+    spendMinor: integer("spend_minor").notNull(),
+    spendUsdCents: integer("spend_usd_cents"), // snapshot at sync time; null if currency lacks FX rate
+    timeZone: text("time_zone").notNull(),
+    syncedAt: integer("synced_at", { mode: "timestamp_ms" }).notNull(),
+  },
+  (t) => [
+    uniqueIndex("ad_spend_daily_funnel_day_idx").on(t.funnel, t.day),
+    index("ad_spend_daily_day_idx").on(t.day),
+  ],
+);
+
+/** Shared assumptions for /funnel/predicts (card fee % and planned R2–R6 retention % of R1). */
+export const predictsSettings = sqliteTable("predicts_settings", {
+  id: text("id").primaryKey(), // "default"
+  cardFeePct: real("card_fee_pct").notNull().default(3),
+  r2Pct: real("r2_pct").notNull().default(60),
+  r3Pct: real("r3_pct").notNull().default(40),
+  r4Pct: real("r4_pct").notNull().default(28),
+  r5Pct: real("r5_pct").notNull().default(20),
+  r6Pct: real("r6_pct").notNull().default(15),
+  updatedAt: integer("updated_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date()),
+});
+
+export type AdSpendDaily = typeof adSpendDaily.$inferSelect;
+export type PredictsSettings = typeof predictsSettings.$inferSelect;
 export type Experiment = typeof experiments.$inferSelect;
 export type ActivityLog = typeof activityLog.$inferSelect;
 export type UserAchievement = typeof userAchievements.$inferSelect;

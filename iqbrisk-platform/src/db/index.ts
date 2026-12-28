@@ -225,6 +225,50 @@ export function ensureCheckoutUtmColumn(sqlite: Database.Database) {
   } catch {}
 }
 
+/** Adds checkouts.refunded_at for full trial refunds and disputes. */
+export function ensureCheckoutRefundedAtColumn(sqlite: Database.Database) {
+  const table = sqlite.prepare("SELECT 1 AS ok FROM sqlite_master WHERE type = 'table' AND name = 'checkouts'").get();
+  if (!table) return;
+  const cols = sqlite.prepare("PRAGMA table_info(checkouts)").all() as { name: string }[];
+  if (!cols.some((col) => col.name === "refunded_at")) {
+    sqlite.exec("ALTER TABLE checkouts ADD COLUMN refunded_at integer");
+  }
+}
+
+/** Daily Meta Ads spend history for cohorts older than 90 days. */
+function ensureAdSpendDailyTable(sqlite: Database.Database) {
+  sqlite.exec(`
+    CREATE TABLE IF NOT EXISTS ad_spend_daily (
+      id text PRIMARY KEY NOT NULL,
+      funnel text NOT NULL,
+      day text NOT NULL,
+      currency text NOT NULL,
+      spend_minor integer NOT NULL,
+      spend_usd_cents integer,
+      time_zone text NOT NULL,
+      synced_at integer NOT NULL
+    );
+    CREATE UNIQUE INDEX IF NOT EXISTS ad_spend_daily_funnel_day_idx ON ad_spend_daily(funnel, day);
+    CREATE INDEX IF NOT EXISTS ad_spend_daily_day_idx ON ad_spend_daily(day);
+  `);
+}
+
+/** Shared /funnel/predicts assumptions (card fee % and R2–R6 retention % of R1). */
+function ensurePredictsSettingsTable(sqlite: Database.Database) {
+  sqlite.exec(`
+    CREATE TABLE IF NOT EXISTS predicts_settings (
+      id text PRIMARY KEY NOT NULL,
+      card_fee_pct real NOT NULL DEFAULT 3,
+      r2_pct real NOT NULL DEFAULT 60,
+      r3_pct real NOT NULL DEFAULT 40,
+      r4_pct real NOT NULL DEFAULT 28,
+      r5_pct real NOT NULL DEFAULT 20,
+      r6_pct real NOT NULL DEFAULT 15,
+      updated_at integer NOT NULL
+    );
+  `);
+}
+
 /** Runtime A/B split-test controls. Safe to run on every start; db:push creates the same on fresh databases. */
 function ensureExperimentsTable(sqlite: Database.Database) {
   sqlite.exec(`
@@ -247,6 +291,7 @@ function open() {
   sqlite.pragma("busy_timeout = 5000");
   addFunnelColumns(sqlite);
   ensureCheckoutUtmColumn(sqlite);
+  ensureCheckoutRefundedAtColumn(sqlite);
   ensureSubscriptionRenewalsTable(sqlite);
   ensureActivityStorage(sqlite);
   ensureAchievementStorage(sqlite);
@@ -255,6 +300,8 @@ function open() {
   ensureSubscriptionPaymentFailure(sqlite);
   ensureCancellationEventsTable(sqlite);
   ensureExperimentsTable(sqlite);
+  ensureAdSpendDailyTable(sqlite);
+  ensurePredictsSettingsTable(sqlite);
   return drizzle(sqlite, { schema });
 }
 

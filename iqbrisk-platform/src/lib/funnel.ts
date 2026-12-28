@@ -982,6 +982,7 @@ export function revenueReport(since: Date | null, until: Date | null = null, flo
       kind: checkouts.kind,
       amountCents: checkouts.amountCents,
       currency: checkouts.currency,
+      checkoutRefundedAt: checkouts.refundedAt,
       refundedAt: reportPurchases.refundedAt,
     })
     .from(checkouts)
@@ -991,6 +992,7 @@ export function revenueReport(since: Date | null, until: Date | null = null, flo
 
   const charges = new Map<string, { email: string; kind: "subscription" | "report"; amountCents: number; currency: string; refunded: boolean }>();
   for (const row of rows) {
+    const refunded = row.refundedAt != null || row.checkoutRefundedAt != null;
     const existing = charges.get(row.id);
     if (!existing) {
       charges.set(row.id, {
@@ -998,9 +1000,9 @@ export function revenueReport(since: Date | null, until: Date | null = null, flo
         kind: row.kind,
         amountCents: row.amountCents,
         currency: row.currency,
-        refunded: row.refundedAt != null,
+        refunded,
       });
-    } else if (row.refundedAt != null) {
+    } else if (refunded) {
       existing.refunded = true;
     }
   }
@@ -2081,6 +2083,7 @@ export function countryDiagnosticsReport(
       kind: checkouts.kind,
       amountCents: checkouts.amountCents,
       currency: checkouts.currency,
+      checkoutRefundedAt: checkouts.refundedAt,
       refundedAt: reportPurchases.refundedAt,
     })
     .from(checkouts)
@@ -2126,7 +2129,7 @@ export function countryDiagnosticsReport(
     sessionCountry,
   );
   for (const r of uniqueCheckouts.values()) {
-    if (r.refundedAt != null) continue;
+    if (r.refundedAt != null || r.checkoutRefundedAt != null) continue;
     const country =
       (r.funnelSessionId ? sessionCountry.get(r.funnelSessionId) : undefined) ?? normalizeCountry(r.country);
     if (!country) continue;

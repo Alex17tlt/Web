@@ -19,6 +19,7 @@ export type CohortTrialInput = {
   createdAtMs: number;
   amountCents: number;
   currency: string;
+  refunded?: boolean;
 };
 
 export type CohortUserTrialRef = {
@@ -247,9 +248,11 @@ export function buildCohortSlices(input: {
 
     slice.trials += 1;
     addCurrency(slice.currencies, trial.currency);
-    const usd = toUsdCents(trial.amountCents, trial.currency);
-    if (usd == null) skipped.add(trial.currency.toUpperCase());
-    else slice.trialUsdCents += usd;
+    if (!trial.refunded) {
+      const usd = toUsdCents(trial.amountCents, trial.currency);
+      if (usd == null) skipped.add(trial.currency.toUpperCase());
+      else slice.trialUsdCents += usd;
+    }
 
     if (trial.createdAtMs <= r1CutoffMs) slice.r1Matured += 1;
     if (trial.createdAtMs <= r2CutoffMs) slice.r2Matured += 1;
