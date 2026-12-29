@@ -672,6 +672,76 @@ export function q2SplitConversionReport(
   };
 }
 
+export type OfferSplitConversionRow = {
+  flowId: "default" | typeof TEST_SPLIT_VARIANT;
+  label: string;
+  reachedOffer: number;
+  boughtTrial: number;
+  conversion: number | null;
+};
+
+export type OfferSplitConversionReport = {
+  rows: OfferSplitConversionRow[];
+  /** Sessions that recorded both original and offer_b flows (excluded from the A/B comparison). */
+  excludedCrossovers: number;
+};
+
+/**
+ * Session-level offer → trial conversion for the /test #offer split.
+ * Original is stored flow `default`; new is `offer_b`. Mixed-flow sessions are excluded.
+ */
+export function offerSplitConversionReport(
+  since: Date | null,
+  until: Date | null = null,
+  country?: string | null,
+): OfferSplitConversionReport {
+  const original = { reachedOffer: 0, boughtTrial: 0 };
+  const variantB = { reachedOffer: 0, boughtTrial: 0 };
+  let excludedCrossovers = 0;
+  const bySession = new Map<string, { flows: Set<string>; steps: Set<string> }>();
+  for (const row of getEventRows(since, until, TEST_ANALYTICS_FLOW, country)) {
+    let session = bySession.get(row.sessionId);
+    if (!session) bySession.set(row.sessionId, (session = { flows: new Set(), steps: new Set() }));
+    session.flows.add(row.flow);
+    session.steps.add(row.step);
+  }
+  for (const session of bySession.values()) {
+    const sawOriginal = session.flows.has("default");
+    const sawB = session.flows.has(TEST_SPLIT_VARIANT);
+    if (sawOriginal && sawB) {
+      excludedCrossovers++;
+      continue;
+    }
+    if (!session.steps.has("offer")) continue;
+    if (sawOriginal) {
+      original.reachedOffer++;
+      if (paidTrial(session.steps)) original.boughtTrial++;
+    } else if (sawB) {
+      variantB.reachedOffer++;
+      if (paidTrial(session.steps)) variantB.boughtTrial++;
+    }
+  }
+  return {
+    rows: [
+      {
+        flowId: "default",
+        label: "A · original",
+        reachedOffer: original.reachedOffer,
+        boughtTrial: original.boughtTrial,
+        conversion: shareOf(original.boughtTrial, original.reachedOffer),
+      },
+      {
+        flowId: TEST_SPLIT_VARIANT,
+        label: "B · new",
+        reachedOffer: variantB.reachedOffer,
+        boughtTrial: variantB.boughtTrial,
+        conversion: shareOf(variantB.boughtTrial, variantB.reachedOffer),
+      },
+    ],
+    excludedCrossovers,
+  };
+}
+
 function combinedQ2People(since: Date | null, until: Date | null, flowId?: string | null, country?: string | null): number {
   let people = 0;
   for (const steps of stepsBySession(since, until, flowId, country).values()) {

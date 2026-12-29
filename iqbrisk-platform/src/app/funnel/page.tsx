@@ -10,6 +10,7 @@ import {
   funnelReport,
   firstSplitVisitStart,
   getAvailableCountries,
+  offerSplitConversionReport,
   q2SplitConversionReport,
   macroFunnelReport,
   paymentMethodReport,
@@ -27,6 +28,8 @@ import {
   type FunnelRange,
   type FlowComparisonRow,
   type FunnelRow,
+  type OfferSplitConversionReport,
+  type OfferSplitConversionRow,
   type Q2SplitConversionReport,
   type Q2SplitConversionRow,
   type PaymentMethodGroup,
@@ -385,6 +388,192 @@ function HalfSplitInlineCard({
           Трафик распределён неравномерно — нажмите «С запуска B», чтобы сравнить оба варианта с одной точки.
         </p>
       )}
+    </div>
+  );
+}
+
+function OfferSplitInlineCard({
+  report,
+  fairToggle,
+  showScopeNote = false,
+}: {
+  report: OfferSplitConversionReport;
+  fairToggle?: FairToggle | null;
+  showScopeNote?: boolean;
+}) {
+  const { rows, excludedCrossovers } = report;
+  const a = rows.find((r) => r.flowId === "default");
+  const b = rows.find((r) => r.flowId === TEST_SPLIT_VARIANT);
+  const nA = a?.reachedOffer ?? 0;
+  const nB = b?.reachedOffer ?? 0;
+  const kA = a?.boughtTrial ?? 0;
+  const kB = b?.boughtTrial ?? 0;
+  const totalOffer = nA + nB;
+
+  const analysis = (() => {
+    if (!a || !b || nA === 0 || nB === 0) {
+      const missingLabel = nA === 0 && nB === 0 ? "Нет визитов" : nB === 0 ? "Ждём данные B" : "Ждём данные A";
+      return { leaderFlowId: null as OfferSplitConversionRow["flowId"] | null, deltaPp: null as number | null, confidence: null as number | null, status: "waiting" as const, missingLabel };
+    }
+    const pA = kA / nA;
+    const pB = kB / nB;
+    const diff = pA - pB;
+    const deltaPp = Math.abs(diff) * 100;
+    const leaderFlowId: OfferSplitConversionRow["flowId"] | null = pA === pB ? null : pA > pB ? "default" : TEST_SPLIT_VARIANT;
+    const pooled = (kA + kB) / totalOffer;
+    const se = Math.sqrt(pooled * (1 - pooled) * (1 / nA + 1 / nB));
+    const confidence = se > 0 ? Math.max(0, Math.min(99.9, erfApprox(Math.abs(diff) / se / Math.SQRT2) * 100)) : null;
+    if (nA < HALF_SPLIT_MIN_SAMPLE || nB < HALF_SPLIT_MIN_SAMPLE) {
+      return { leaderFlowId, deltaPp, confidence, status: "low_sample" as const, missingLabel: null };
+    }
+    if (!leaderFlowId || deltaPp < 0.01) {
+      return { leaderFlowId: null, deltaPp: 0, confidence: 0, status: "tie" as const, missingLabel: null };
+    }
+    if (confidence !== null && confidence >= 95) {
+      return { leaderFlowId, deltaPp, confidence, status: "confident" as const, missingLabel: null };
+    }
+    if (confidence !== null && confidence >= 80) {
+      return { leaderFlowId, deltaPp, confidence, status: "leaning" as const, missingLabel: null };
+    }
+    return { leaderFlowId, deltaPp, confidence, status: "noise" as const, missingLabel: null };
+  })();
+
+  const shareFor = (n: number) => (totalOffer > 0 ? Math.round((n / totalOffer) * 100) : 0);
+
+  return (
+    <div className="rounded-2xl border border-purple-500/20 bg-surface p-3.5 sm:p-4 shadow-sm">
+      <div className="flex flex-wrap items-center justify-between gap-2.5 pb-3 border-b border-line/70">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="rounded-md bg-purple-500/15 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-purple-700 dark:text-purple-300">
+            A/B
+          </span>
+          <span className="text-sm font-extrabold text-ink">
+            {showScopeNote ? "Сплит-тест /test: оффер → триал" : "Сплит-тест оффер → триал"}
+          </span>
+          {analysis.status === "waiting" && (
+            <span className="rounded-md bg-surface-3 px-2 py-0.5 text-[11px] font-bold text-muted">
+              {analysis.missingLabel}
+            </span>
+          )}
+        </div>
+        {fairToggle && <FairStartButton toggle={fairToggle} />}
+      </div>
+
+      {showScopeNote && (
+        <p className="mt-2.5 text-[11px] text-muted">
+          Считаются только визиты /test original и /test new, без трафика /quiz.
+        </p>
+      )}
+      {excludedCrossovers > 0 && (
+        <p className="mt-1.5 text-[11px] text-muted">
+          Исключено смешанных сессий (видели и A, и B):{" "}
+          <strong className="font-semibold text-ink tabular-nums">{excludedCrossovers.toLocaleString()}</strong>
+        </p>
+      )}
+
+      <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+        {rows.map((split) => {
+          const isA = split.flowId === "default";
+          const isLeader = analysis.leaderFlowId === split.flowId;
+          const isConfidentWin = isLeader && analysis.status === "confident";
+          const isLeaningWin = isLeader && analysis.status === "leaning";
+          const conversion = split.conversion;
+          const barWidth = conversion === null ? 0 : Math.min(conversion, 100);
+          const dropped = Math.max(0, split.reachedOffer - split.boughtTrial);
+          const dropPct = split.reachedOffer > 0
+            ? Math.max(0, Math.min(100, Math.round((dropped / split.reachedOffer) * 1000) / 10))
+            : null;
+          const trafficShare = shareFor(split.reachedOffer);
+
+          const cardTone = isConfidentWin
+            ? "border-emerald-500/40 bg-emerald-500/10"
+            : isLeaningWin
+            ? "border-brand/35 bg-brand/5"
+            : "border-line bg-surface-2/40";
+          const barTone = isConfidentWin
+            ? "bg-emerald-500"
+            : isLeaningWin
+            ? "bg-brand"
+            : isA
+            ? "bg-brand/60"
+            : "bg-purple-500/70";
+
+          return (
+            <div key={split.flowId} className={`rounded-xl border p-3.5 transition-colors ${cardTone}`}>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2 min-w-0">
+                  <span
+                    className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-xs font-black ${
+                      isA
+                        ? "bg-brand/15 text-brand"
+                        : "bg-purple-500/15 text-purple-700 dark:text-purple-300"
+                    }`}
+                  >
+                    {isA ? "A" : "B"}
+                  </span>
+                  <span className="truncate text-sm font-bold text-ink">
+                    {isA ? "original" : "new"}
+                  </span>
+                </div>
+                {isConfidentWin && analysis.deltaPp !== null ? (
+                  <span className="rounded-md bg-emerald-500/20 px-2 py-0.5 text-[11px] font-bold text-emerald-800 dark:text-emerald-200 tabular-nums">
+                    +{formatPp(analysis.deltaPp)} выше
+                  </span>
+                ) : isLeaningWin && analysis.deltaPp !== null ? (
+                  <span className="rounded-md bg-brand/15 px-2 py-0.5 text-[11px] font-bold text-brand tabular-nums">
+                    +{formatPp(analysis.deltaPp)}
+                  </span>
+                ) : totalOffer > 0 ? (
+                  <span className="text-[11px] font-semibold text-muted tabular-nums">
+                    трафик {trafficShare}%
+                  </span>
+                ) : null}
+              </div>
+
+              {split.reachedOffer === 0 ? (
+                <div className="mt-3 py-2 text-xs font-medium text-muted">
+                  В выбранном периоде ещё нет визитов.
+                </div>
+              ) : (
+                <>
+                  <div className="mt-3 flex items-baseline gap-2">
+                    <span
+                      className={`text-2xl font-black tracking-tight tabular-nums ${
+                        isConfidentWin
+                          ? "text-emerald-700 dark:text-emerald-300"
+                          : "text-ink"
+                      }`}
+                    >
+                      {continuedLabel(conversion)}
+                    </span>
+                    <span className="text-xs font-medium text-muted">купили триал</span>
+                  </div>
+
+                  <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-surface-3">
+                    <div
+                      className={`h-full rounded-full transition-all duration-300 ${barTone}`}
+                      style={{ width: `${Math.max(split.boughtTrial > 0 ? 2 : 0, barWidth)}%` }}
+                    />
+                  </div>
+
+                  <div className="mt-2.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs tabular-nums">
+                    <span className="text-muted">
+                      Дошли:{" "}
+                      <strong className="font-bold text-ink">{split.boughtTrial.toLocaleString()}</strong>
+                      {" из "}
+                      <strong className="font-semibold text-ink">{split.reachedOffer.toLocaleString()}</strong>
+                    </span>
+                    <span className="text-muted">
+                      Отток: {dropped.toLocaleString()}
+                      {dropPct !== null ? ` (−${dropPct}%)` : ""}
+                    </span>
+                  </div>
+                </>
+              )}
+            </div>
+          );
+        })}
+      </div>
     </div>
   );
 }
@@ -2005,6 +2194,36 @@ export default async function FunnelPage({
       );
       // Active /test split is now #offer (Direction B), not #half.
       const halfSplit = null;
+      const showOfferSplit = activeFlow === TEST_ANALYTICS_FLOW || activeFlow === "all";
+      const offerSplit = showOfferSplit
+        ? cachedReport(
+            "offerSplitConversionReport",
+            () => offerSplitConversionReport(since, until, selectedCountry),
+            since,
+            until,
+            selectedCountry,
+          )
+        : null;
+      const postQuizA = showOfferSplit
+        ? cachedReport(
+            "funnelReport",
+            () => funnelReport(since, until, "default", selectedCountry),
+            since,
+            until,
+            "default",
+            selectedCountry,
+          ).filter((r) => AFTER_QUIZ_STEPS.includes(r.id))
+        : [];
+      const postQuizB = showOfferSplit
+        ? cachedReport(
+            "funnelReport",
+            () => funnelReport(since, until, TEST_SPLIT_VARIANT, selectedCountry),
+            since,
+            until,
+            TEST_SPLIT_VARIANT,
+            selectedCountry,
+          ).filter((r) => AFTER_QUIZ_STEPS.includes(r.id))
+        : [];
       // Split steps into quiz questions and post-quiz lead/checkout steps
       const quizEndIndex = rows.findIndex((r) => AFTER_QUIZ_STEPS.includes(r.id));
       const questionRows = quizEndIndex === -1 ? rows : rows.slice(0, quizEndIndex);
@@ -2082,7 +2301,50 @@ export default async function FunnelPage({
         )}
 
         {/* Results, Lead Capture & Monetization Steps */}
-        {postQuizRows.length > 0 && (
+        {showOfferSplit && offerSplit ? (
+          <div className="space-y-4">
+            <OfferSplitInlineCard
+              report={offerSplit}
+              showScopeNote={activeFlow === "all"}
+              fairToggle={{
+                href: fairToggleHref,
+                active: fairActive,
+                startLabel: bStart?.label ?? null,
+                disabled: !bStart,
+              }}
+            />
+            <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
+              {[
+                { key: "default", badge: "A", title: "Финальные шаги · original", rows: postQuizA, badgeClass: "bg-brand/15 text-brand" },
+                { key: TEST_SPLIT_VARIANT, badge: "B", title: "Финальные шаги · new", rows: postQuizB, badgeClass: "bg-purple-500/15 text-purple-700 dark:text-purple-300" },
+              ].map((panel) => (
+                <div key={panel.key} className="card overflow-hidden min-w-0">
+                  <div className="flex items-center gap-2 border-b border-line bg-surface-2/40 px-4 py-3">
+                    <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded text-[11px] font-black ${panel.badgeClass}`}>
+                      {panel.badge}
+                    </span>
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-muted">{panel.title}</h3>
+                  </div>
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-left text-sm">
+                      <thead className="border-b border-line bg-surface-2/20 text-xs font-semibold uppercase tracking-wider text-muted">
+                        <tr>
+                          <th className="w-[46%] px-3 py-3">Шаг воронки</th>
+                          <th className="px-3 py-3 text-right">Дошли</th>
+                          <th className="px-3 py-3 text-right">Удержание</th>
+                          <th className="px-3 py-3 text-right">Отток шага</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <StepRows rows={panel.rows} />
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        ) : postQuizRows.length > 0 && (
           <div className="card overflow-hidden">
             <div className="border-b border-line bg-surface-2/40 px-5 py-3">
               <h3 className="text-xs font-bold uppercase tracking-wider text-muted">Финальные шаги</h3>
