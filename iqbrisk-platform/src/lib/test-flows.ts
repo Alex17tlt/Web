@@ -1,24 +1,43 @@
-/** Combined /test analytics filter: current quiz, historical Q2/halfway ids, and the active offer split. */
+/**
+ * Single source of truth for the active `/test` A/B split experiment.
+ *
+ * HOW TO START A NEW `/test` SPLIT TEST (usually only 3 files to touch):
+ *  1. Add the new flow key (same `order` as `default`, or a new order) to `content/quiz-flows.json`.
+ *  2. Here in `src/lib/test-flows.ts`:
+ *       - Move the previous `TEST_SPLIT_VARIANT` into `TEST_HISTORICAL_FLOWS`.
+ *       - Set `TEST_SPLIT_VARIANT` to the new flow key.
+ *       - Update `ACTIVE_TEST_EXPERIMENT` (`id`, `placement`, titles, `fromStep`, `toStep`, copy).
+ *     Analytics (`FlowComparisonTable`, left–right `SplitComparisonCard`, side-by-side
+ *     "Финальные шаги" when `placement: "post_quiz"`, `meta-commerce.ts`, and winner toggle)
+ *     update automatically from this object.
+ *  3. Implement the variant screen branch in `public/test/index.html` (`st.flow === '<new_key>'`),
+ *     add English strings in `public/test/i18n/en.json`, and run `scripts/translate-locales.mjs`.
+ */
+
 export const TEST_ANALYTICS_FLOW = "test";
 export const TEST_ORIGINAL_VARIANT = "default";
 export const TEST_SPLIT_VARIANT = "offer_b";
 export const TEST_HORIZON_VARIANT = "horizon";
 export const TEST_CIRCLES_VARIANT = "circles";
 export const TEST_RETIRED_VARIANT = "triangles";
+
+/** Retired `/test` variants kept for historical analytics and in-flight sessions. */
 export const TEST_HISTORICAL_FLOWS = [
   TEST_CIRCLES_VARIANT,
   TEST_RETIRED_VARIANT,
   TEST_HORIZON_VARIANT,
 ] as const;
+
 export const TEST_SPLIT_FLOWS = [
   TEST_ORIGINAL_VARIANT,
   TEST_SPLIT_VARIANT,
-  TEST_HORIZON_VARIANT,
-  TEST_CIRCLES_VARIANT,
-  TEST_RETIRED_VARIANT,
+  ...TEST_HISTORICAL_FLOWS,
 ] as const;
 
 export type ExperimentStatus = "running" | "winner_a" | "winner_b";
+
+/** Where the left–right A/B card renders on `/funnel`. */
+export type SplitPlacement = "half" | "post_quiz";
 
 export type ExperimentState = {
   id: string;
@@ -30,7 +49,7 @@ export type ExperimentState = {
   updatedAt: Date | null;
 };
 
-/** Currently active /test split experiment managed from /funnel. */
+/** Currently active `/test` split experiment managed from `/funnel`. */
 export const ACTIVE_TEST_EXPERIMENT = {
   id: "test_offer_v1",
   variantA: TEST_ORIGINAL_VARIANT,
@@ -38,6 +57,17 @@ export const ACTIVE_TEST_EXPERIMENT = {
   labelA: "A · original",
   labelB: "B · new",
   defaultTrafficB: 50,
+  placement: "post_quiz" as SplitPlacement,
+  fromStep: "offer",
+  toStep: "trial",
+  minSample: 30,
+  title: "Сплит-тест /test: оффер → триал",
+  titleShort: "Сплит-тест оффер → триал",
+  metricLabel: "купили триал",
+  summary:
+    "Только трафик /test (отдельный поток /quiz не участвует и не затрагивается при выборе победителя). A — текущий экран оффера (#offer). B — новый экран оффера (Direction B). Посетитель остаётся в своём варианте при повторных заходах.",
+  descA: "Оффер: текущий экран (#offer)",
+  descB: "Оффер: новый экран (Direction B)",
 } as const;
 
 export function isTestStoredFlow(flowId?: string | null): boolean {

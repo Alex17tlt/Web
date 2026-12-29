@@ -616,17 +616,40 @@ export function firstSplitVisitStart(): SplitVisitStart | null {
   };
 }
 
+export type SplitConversionRow = {
+  flowId: string;
+  label: string;
+  reachedFrom: number;
+  reachedTo: number;
+  conversion: number | null;
+};
+
+export type SplitConversionReport = {
+  rows: SplitConversionRow[];
+  /** Sessions that recorded both variant A and variant B flows (excluded from the A/B comparison). */
+  excludedCrossovers: number;
+};
+
 /**
- * Session-level half → q19 conversion for the /test halfway-screen split.
- * Original is stored flow `default`; new is `horizon`. Mixed-flow sessions are excluded.
+ * Generic session-level A/B conversion between any two funnel steps for `/test`.
+ * When `toStep === "trial"`, uses `paidTrial()` so `trial_*` variants count.
+ * Mixed-flow crossover sessions are excluded from both variants.
  */
-export function q2SplitConversionReport(
+export function splitConversionReport(
   since: Date | null,
   until: Date | null = null,
-  country?: string | null,
-): Q2SplitConversionReport {
-  const original = { reachedHalf: 0, reachedQ19: 0 };
-  const horizon = { reachedHalf: 0, reachedQ19: 0 };
+  country: string | null | undefined,
+  opts: {
+    variantA: string;
+    variantB: string;
+    labelA: string;
+    labelB: string;
+    fromStep: string;
+    toStep: string;
+  },
+): SplitConversionReport {
+  const a = { reachedFrom: 0, reachedTo: 0 };
+  const b = { reachedFrom: 0, reachedTo: 0 };
   let excludedCrossovers = 0;
   const bySession = new Map<string, { flows: Set<string>; steps: Set<string> }>();
   for (const row of getEventRows(since, until, TEST_ANALYTICS_FLOW, country)) {
@@ -635,110 +658,71 @@ export function q2SplitConversionReport(
     session.flows.add(row.flow);
     session.steps.add(row.step);
   }
+  const hitTo = (steps: Set<string>) =>
+    opts.toStep === "trial" ? paidTrial(steps) : steps.has(opts.toStep);
   for (const session of bySession.values()) {
-    const sawOriginal = session.flows.has("default");
-    const sawHorizon = session.flows.has(TEST_SPLIT_VARIANT);
-    if (sawOriginal && sawHorizon) {
+    const sawA = session.flows.has(opts.variantA);
+    const sawB = session.flows.has(opts.variantB);
+    if (sawA && sawB) {
       excludedCrossovers++;
       continue;
     }
-    if (!session.steps.has("half")) continue;
-    if (sawOriginal) {
-      original.reachedHalf++;
-      if (session.steps.has("q19")) original.reachedQ19++;
-    } else if (sawHorizon) {
-      horizon.reachedHalf++;
-      if (session.steps.has("q19")) horizon.reachedQ19++;
+    if (!session.steps.has(opts.fromStep)) continue;
+    if (sawA) {
+      a.reachedFrom++;
+      if (hitTo(session.steps)) a.reachedTo++;
+    } else if (sawB) {
+      b.reachedFrom++;
+      if (hitTo(session.steps)) b.reachedTo++;
     }
   }
   return {
     rows: [
       {
-        flowId: "default",
-        label: "A · original",
-        reachedHalf: original.reachedHalf,
-        reachedQ19: original.reachedQ19,
-        conversion: shareOf(original.reachedQ19, original.reachedHalf),
+        flowId: opts.variantA,
+        label: opts.labelA,
+        reachedFrom: a.reachedFrom,
+        reachedTo: a.reachedTo,
+        conversion: shareOf(a.reachedTo, a.reachedFrom),
       },
       {
-        flowId: TEST_SPLIT_VARIANT,
-        label: "B · new",
-        reachedHalf: horizon.reachedHalf,
-        reachedQ19: horizon.reachedQ19,
-        conversion: shareOf(horizon.reachedQ19, horizon.reachedHalf),
+        flowId: opts.variantB,
+        label: opts.labelB,
+        reachedFrom: b.reachedFrom,
+        reachedTo: b.reachedTo,
+        conversion: shareOf(b.reachedTo, b.reachedFrom),
       },
     ],
     excludedCrossovers,
   };
 }
 
-export type OfferSplitConversionRow = {
-  flowId: "default" | typeof TEST_SPLIT_VARIANT;
-  label: string;
-  reachedOffer: number;
-  boughtTrial: number;
-  conversion: number | null;
-};
-
-export type OfferSplitConversionReport = {
-  rows: OfferSplitConversionRow[];
-  /** Sessions that recorded both original and offer_b flows (excluded from the A/B comparison). */
-  excludedCrossovers: number;
-};
-
 /**
- * Session-level offer → trial conversion for the /test #offer split.
- * Original is stored flow `default`; new is `offer_b`. Mixed-flow sessions are excluded.
+ * Session-level half → q19 conversion for the /test halfway-screen split.
+ * Original is stored flow `default`; new is the active split variant. Mixed-flow sessions are excluded.
  */
-export function offerSplitConversionReport(
+export function q2SplitConversionReport(
   since: Date | null,
   until: Date | null = null,
   country?: string | null,
-): OfferSplitConversionReport {
-  const original = { reachedOffer: 0, boughtTrial: 0 };
-  const variantB = { reachedOffer: 0, boughtTrial: 0 };
-  let excludedCrossovers = 0;
-  const bySession = new Map<string, { flows: Set<string>; steps: Set<string> }>();
-  for (const row of getEventRows(since, until, TEST_ANALYTICS_FLOW, country)) {
-    let session = bySession.get(row.sessionId);
-    if (!session) bySession.set(row.sessionId, (session = { flows: new Set(), steps: new Set() }));
-    session.flows.add(row.flow);
-    session.steps.add(row.step);
-  }
-  for (const session of bySession.values()) {
-    const sawOriginal = session.flows.has("default");
-    const sawB = session.flows.has(TEST_SPLIT_VARIANT);
-    if (sawOriginal && sawB) {
-      excludedCrossovers++;
-      continue;
-    }
-    if (!session.steps.has("offer")) continue;
-    if (sawOriginal) {
-      original.reachedOffer++;
-      if (paidTrial(session.steps)) original.boughtTrial++;
-    } else if (sawB) {
-      variantB.reachedOffer++;
-      if (paidTrial(session.steps)) variantB.boughtTrial++;
-    }
-  }
+): Q2SplitConversionReport {
+  const report = splitConversionReport(since, until, country, {
+    variantA: "default",
+    variantB: TEST_SPLIT_VARIANT,
+    labelA: "A · original",
+    labelB: "B · new",
+    fromStep: "half",
+    toStep: "q19",
+  });
   return {
-    rows: [
-      {
-        flowId: "default",
-        label: "A · original",
-        reachedOffer: original.reachedOffer,
-        boughtTrial: original.boughtTrial,
-        conversion: shareOf(original.boughtTrial, original.reachedOffer),
-      },
-      {
-        flowId: TEST_SPLIT_VARIANT,
-        label: "B · new",
-        reachedOffer: variantB.reachedOffer,
-        boughtTrial: variantB.boughtTrial,
-        conversion: shareOf(variantB.boughtTrial, variantB.reachedOffer),
-      },
-    ],
-    excludedCrossovers,
+    rows: report.rows.map((r) => ({
+      flowId: r.flowId as "default" | typeof TEST_SPLIT_VARIANT,
+      label: r.label,
+      reachedHalf: r.reachedFrom,
+      reachedQ19: r.reachedTo,
+      conversion: r.conversion,
+    })),
+    excludedCrossovers: report.excludedCrossovers,
   };
 }
 

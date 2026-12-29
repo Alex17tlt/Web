@@ -6,7 +6,19 @@ import {
   isTestStoredFlow,
   normalizeExperimentTraffic,
   resolveExperimentFlow,
+  TEST_SPLIT_FLOWS,
 } from "../src/lib/test-flows.ts";
+
+test("ACTIVE_TEST_EXPERIMENT config is complete and wired into TEST_SPLIT_FLOWS", () => {
+  assert.ok(TEST_SPLIT_FLOWS.includes(ACTIVE_TEST_EXPERIMENT.variantA));
+  assert.ok(TEST_SPLIT_FLOWS.includes(ACTIVE_TEST_EXPERIMENT.variantB));
+  assert.notEqual(ACTIVE_TEST_EXPERIMENT.variantA, ACTIVE_TEST_EXPERIMENT.variantB);
+  assert.ok(["half", "post_quiz"].includes(ACTIVE_TEST_EXPERIMENT.placement));
+  assert.ok(ACTIVE_TEST_EXPERIMENT.fromStep && ACTIVE_TEST_EXPERIMENT.toStep);
+  assert.ok(ACTIVE_TEST_EXPERIMENT.title && ACTIVE_TEST_EXPERIMENT.titleShort && ACTIVE_TEST_EXPERIMENT.metricLabel);
+  assert.ok(ACTIVE_TEST_EXPERIMENT.summary && ACTIVE_TEST_EXPERIMENT.descA && ACTIVE_TEST_EXPERIMENT.descB);
+  assert.ok(ACTIVE_TEST_EXPERIMENT.minSample > 0);
+});
 
 test("isTestStoredFlow and isHistoricalTestFlow cover all /test variants", () => {
   assert.equal(isTestStoredFlow("default"), true);

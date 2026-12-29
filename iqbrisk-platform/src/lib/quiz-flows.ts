@@ -85,7 +85,7 @@ export const SCREEN_LABELS: Record<string, string> = {
   confirm: "Подтвердить ответы",
   email: "Сбор почты",
   analyzing: "Анализ результатов",
-  offer: "Оффер",
+  offer: "Увидели оффер",
   checkout: "Увидели варианты оплаты",
   pay_click: "Нажали один из способов оплаты",
   trial: "Купили триал",
