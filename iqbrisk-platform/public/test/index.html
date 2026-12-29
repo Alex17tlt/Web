@@ -1362,7 +1362,7 @@ function mountPay(){
   payReady=new Promise(resolve=>{let done=false;const finish=()=>{if(!done){done=true;resolve()}};el.on('ready',finish);setTimeout(finish,8000)});
   el.on('ready',()=>{reach('pay_card_ready')});
   el.on('loaderror',ev=>{reach('pay_card_loaderror');showPayError('element',ev&&(ev.error||ev))});
-  el.on('focus',()=>{if(!cardFocusTracked){cardFocusTracked=true;reach('pay_card_focus')}});
+  el.on('focus',()=>{trackCardClick();if(!cardFocusTracked){cardFocusTracked=true;reach('pay_card_focus')}});
   el.on('change',ev=>{
     if(ev&&!ev.empty&&!cardTypingTracked){cardTypingTracked=true;reach('pay_card_typing')}
     if(ev&&ev.complete&&!cardCompleteTracked){cardCompleteTracked=true;reach('pay_card_complete')}
@@ -1376,18 +1376,21 @@ function mountPay(){
   app.querySelector('#coPay')?.classList.add('on');
 }
 
-function showCardFields(){
+function trackCardClick(){
+  if(cardClickTracked)return;
+  cardClickTracked=true;
+  reach('pay_click');
+  reach('pay_click_card');
+  fbMatch(st.email);
+  fbTrack('AddPaymentInfo',{payment_method:'card',value:OFFER.trialPrice,currency:CUR,content_name:'Credit Card'});
+  fbTrackCustom('SelectPaymentMethod',{payment_method:'card',value:OFFER.trialPrice,currency:CUR});
+}
+
+function showCardFields(track=true){
   try{if(sessionStorage.getItem('iqb_paid'))return;}catch(e){}
   const box=app.querySelector('#cocard');
   if(box)box.classList.add('open');
-  if(!cardClickTracked){
-    cardClickTracked=true;
-    reach('pay_click');
-    reach('pay_click_card');
-    fbMatch(st.email);
-    fbTrack('AddPaymentInfo',{payment_method:'card',value:OFFER.trialPrice,currency:CUR,content_name:'Credit Card'});
-    fbTrackCustom('SelectPaymentMethod',{payment_method:'card',value:OFFER.trialPrice,currency:CUR});
-  }
+  if(track)trackCardClick();
   if(!stripeCheckout){ensureSession();return;}
   requestAnimationFrame(()=>requestAnimationFrame(mountPay));
 }
@@ -1685,7 +1688,7 @@ async function ensureSession(overrideEmail){
       const coFields=app.querySelector('#coFields');
       if(coFields)coFields.hidden=true;
       mountWallets();
-      if(app.querySelector('#cocard')?.classList.contains('open'))showCardFields();
+      if(app.querySelector('#cocard')?.classList.contains('open'))showCardFields(false);
     } else if(r.checkoutUrl){
       redirectUrl=r.checkoutUrl;
     } else {

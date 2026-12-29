@@ -117,3 +117,9 @@ test("historical /test variants are not left as live st.flow gates in public/tes
     );
   }
 });
+
+test("ensureSession auto-mounting pre-opened card fields does not fire pay_click", () => {
+  assert.match(testHtml, /if\(app\.querySelector\('#cocard'\)\?\.classList\.contains\('open'\)\)showCardFields\(false\);/);
+  assert.match(testHtml, /function showCardFields\(track=true\)/);
+  assert.match(testHtml, /el\.on\('focus',\(\)=>\{trackCardClick\(\);/);
+});
