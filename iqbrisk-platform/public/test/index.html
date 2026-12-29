@@ -476,6 +476,67 @@ html.halffit .scr{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;
 .hz-card,.hz-chips{animation:hzpop .52s cubic-bezier(.22,1,.36,1) both}
 @keyframes hzpop{from{opacity:.25;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.hz-card,.hz-chips{animation:none}}
+/* === Direction B (#offer split variant: offer_b) === */
+.ob-top{position:sticky;top:62px;z-index:5;margin:-10px -16px 12px;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.ob-ticker{display:flex;align-items:center;justify-content:center;gap:7px;padding:6px 14px;background:var(--soft);border-bottom:1px solid var(--line);font-size:12px;font-weight:700;color:#5C5675;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ob-dot{width:7px;height:7px;border-radius:50%;background:var(--g);flex:none}
+.ob-hold{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 16px;font-size:13px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.ob-hold b{color:#0A866E;font-weight:800;margin-left:3px}
+.ob-hcta{border:0;border-radius:9px;background:var(--p);color:#fff;font:800 12px/1 Manrope,Arial,sans-serif;padding:8px 12px;white-space:nowrap;cursor:pointer}
+.ob-hero{text-align:center;padding:8px 0 14px}
+.ob-hero h1{margin:0 0 12px;font-size:clamp(26px,7.2vw,32px);line-height:1.12;letter-spacing:-.03em;text-wrap:balance}
+.ob-hero h1 em{font-style:normal;color:var(--p)}
+.ob-stage{position:relative;border:1px solid #DDD4FC;border-radius:22px;padding:14px 14px 12px;margin-bottom:14px;background:linear-gradient(180deg,#FFFFFF,#F8F5FF);box-shadow:0 12px 28px rgba(109,61,242,.08);overflow:hidden}
+.ob-lbl{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:4px}
+.ob-swrap{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:160px;padding:2px 14px 6px}
+.ob-stage .iqr-score-num{font-size:clamp(56px,15vw,70px);line-height:1;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none;transition:filter .55s ease,opacity .55s ease}
+.ob-stage.iq-bc-blur .iqr-score-num{filter:blur(11px);opacity:.85}
+.ob-lock{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transform:scale(.9);transition:opacity .45s ease,transform .45s ease;pointer-events:none}
+.ob-stage.iq-bc-blur .ob-lock{opacity:1;transform:scale(1)}
+.ob-lchip{display:inline-flex;align-items:center;gap:6px;background:rgba(23,20,43,.88);color:#fff;font-size:12.5px;font-weight:800;padding:7px 13px;border-radius:999px;box-shadow:0 8px 18px rgba(23,20,43,.22)}
+.ob-cmp{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:11.5px;font-weight:700;color:var(--mut);font-variant-numeric:tabular-nums}
+.ob-cmp strong{display:block;font-size:14px;font-weight:800;color:var(--ink)}
+.ob-cmp .you,.ob-cmp .you strong{color:var(--p)}
+.ob-norms{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:11px}
+.ob-norms span{font-size:11px;font-weight:700;color:var(--mut);background:#fff;border:1px solid var(--line);padding:4px 9px;border-radius:999px}
+.ob-pay{scroll-margin-top:148px;margin-top:14px;border:1.5px solid #CFC3FA;border-radius:22px;padding:15px 14px 14px;background:linear-gradient(180deg,#FFFFFF,#F7F4FF);box-shadow:0 12px 28px rgba(109,61,242,.08)}
+.ob-promo{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#E8F9F4;border:1px solid rgba(23,195,162,.35);border-radius:11px;padding:7px 11px;margin-bottom:11px;font-size:12.5px;font-weight:700;color:#0A866E}
+.ob-pbadge{background:var(--g);color:#fff;font-size:11.5px;font-weight:800;padding:3px 8px;border-radius:6px;white-space:nowrap}
+.ob-rcpt{margin:0 0 11px;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;font-size:13.5px}
+.ob-rcpt li{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ob-rcpt span:first-child{font-weight:600;color:var(--ink)}
+.ob-rcpt span:last-child{font-weight:700;color:var(--p);white-space:nowrap;font-variant-numeric:tabular-nums}
+.ob-rcpt li.is-p span:last-child{color:var(--ink)}
+.ob-total{display:flex;align-items:baseline;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding-top:10px;margin-bottom:11px}
+.ob-total b{font-size:15px;font-weight:800}
+.ob-total small{display:block;font-size:12px;font-weight:600;color:var(--mut)}
+.ob-tp{display:flex;align-items:baseline;gap:7px;font-variant-numeric:tabular-nums}
+.ob-tp s{font-size:13px;color:var(--mut);font-weight:600}
+.ob-tp strong{font-size:24px;font-weight:800;color:var(--ink)}
+.ob-em{padding:8px 11px;background:#fff;border:1px solid var(--line);border-radius:11px;margin-bottom:10px}
+.ob-em b{white-space:nowrap}
+.ob-pay .cocard{margin-top:0}
+.ob-pay .cocard>button i{display:none}
+.ob-pay .cocard>button{cursor:default}
+.ob-pay .terms4{margin-top:12px;font-size:11px;line-height:1.42;color:#6E6A85}
+.ob-pay .terms4 a{color:#5A5473}
+.ob-sec{margin-top:16px}
+.ob-preview{position:relative;border:1px solid var(--line);border-radius:16px;padding:13px 14px;background:#fff;overflow:hidden}
+.ob-bblur{display:flex;flex-direction:column;gap:8px;filter:blur(3.5px);opacity:.72;user-select:none;pointer-events:none}
+.ob-brow{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:700}
+.ob-brow>span:first-child{width:76px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ob-btrack{flex:1;height:8px;border-radius:99px;background:var(--soft);overflow:hidden}
+.ob-bfill{display:block;height:100%;border-radius:99px;background:var(--grad)}
+.ob-lov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:7px;background:rgba(255,255,255,.52);font-size:13px;font-weight:800;color:var(--p)}
+.ob-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ob-tile{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 10px;font-size:13px;font-weight:800;color:var(--ink);text-align:center}
+.ob-rev{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 13px;margin-bottom:8px}
+.ob-rtop{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.ob-rev .stars{font-size:13px;letter-spacing:1px;color:#17C3A2}
+.ob-rev p{margin:0 0 4px;font-size:13px;font-weight:600;color:var(--ink);line-height:1.4}
+.ob-rev span.who{font-size:11.5px;font-weight:700;color:var(--mut)}
+.ob-pay-bot{margin-top:14px}
+@media (prefers-reduced-motion:reduce){.ob-stage .iqr-score-num,.ob-lock{transition:none}}
 </style>
 </head>
 <body>
@@ -941,7 +1002,8 @@ loader(){return `<h1>${PACK.loader.title}</h1><p class="sub">${PACK.loader.sub}<
   <div class="ld">${PACK.loader.steps.map((t,i)=>`<div><div class="ldl"><span>${t}</span><span id="lp${i}">0%</span></div><div class="ldb"><i id="lb${i}"></i></div></div>`).join('')}</div>
   <div class="box"><ul class="list">${PACK.loader.tips.map(t=>`<li>${t}</li>`).join('')}</ul></div><div id="md"></div>`},
 done(){return `<div class="tz"><span class="cfi" style="margin:10px auto 16px;display:grid"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><h1>${CT.doneH}</h1><p class="sub">${CT.doneS}</p></div>`},
-offer(){const T=OFFER_TXT,O=OFFER,pct=Math.round((1-O.trialPrice/O.oldPrice)*100),fill=(s,m)=>s.replace(/\{(\w+)\}/g,(_,k)=>m[k]);
+offer(){if(st.flow==='offer_b')return renderOfferB();
+  const T=OFFER_TXT,O=OFFER,pct=Math.round((1-O.trialPrice/O.oldPrice)*100),fill=(s,m)=>s.replace(/\{(\w+)\}/g,(_,k)=>m[k]);
   const goals=(st.prof.goal&&st.prof.goal.length?st.prof.goal:[T.defGoal]).slice(0,3), t=(st.prof.time||T.defTime).toLowerCase();
   const youH=108;  // fixed height: the real score stays hidden until purchase
   const col=(av,h,val,lab,you)=>`<div class="cmpc"><div class="cmpa">${av}</div><div class="cmpb${you?' you':''}" style="height:${h}px"><span>${val}</span></div><div class="cmpl${you?' you':''}">${lab}</div></div>`;
@@ -1408,6 +1470,92 @@ function initTicker(){
   }).join('');
 }
 
+function renderOfferB(){
+  const T=OFFER_TXT,O=OFFER,B=T.offerB||{},pct=Math.round((1-O.trialPrice/O.oldPrice)*100),fill=(s,m)=>String(s==null?'':s).replace(/\{(\w+)\}/g,(_,k)=>m[k]);
+  const lockSvg='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+  const revs=(T.revs||[]).slice(0,2);
+  const terms=fill(B.terms||T.disc2,{t:LEGAL.terms,r:LEGAL.refund,d:O.trialDays,tp:money(O.trialPrice),mp:money(O.monthly),sup:LEGAL.email,date:new Date(Date.now()+O.trialDays*864e5).toLocaleDateString(T.locale,{year:'numeric',month:'long',day:'numeric'})});
+  const areaLabels=[(CATS&&CATS.log)||'Logic',(CATS&&CATS.mem)||'Memory',(CATS&&CATS.num)||'Numbers',(CATS&&CATS.vis)||'Visual'];
+  const areaWidths=[82,68,74,79];
+  return `<div class="ob-top"><div class="ob-ticker" aria-hidden="true"><span class="ob-dot"></span><span id="obTicker"></span></div><div class="ob-hold"><span>${B.savedFor||'Saved for'}<b id="tm">02:46</b></span><button type="button" class="ob-hcta" id="offbtn">${B.holdCta||'Get Score'}</button></div></div>
+  <div class="ob-hero">
+    <h1>${B.h1||'See your <em>real IQ</em>'}</h1>
+    <div id="iq-barchart" class="ob-stage iq-bc-blur">
+      <div class="ob-lbl">${B.scoreLabel||'Your IQ Result'}</div>
+      <div class="ob-swrap">
+        <span class="iqr-num iqr-score-num">70</span>
+        <div class="ob-lock"><span class="ob-lchip">${lockSvg}${B.unlockChip||'Unlock'}</span></div>
+      </div>
+      <div class="ob-cmp">
+        <div><strong>100</strong>${T.avg||'Average'}</div>
+        <div class="you"><strong>???</strong>${T.you||'You'}</div>
+        <div><strong>140+</strong>${T.gen||'Genius'}</div>
+      </div>
+    </div>
+    <button class="btn" id="getnow" type="button">${B.cta||'Reveal My IQ Score'}</button>
+    <div class="ob-norms"><span>WAIS-IV</span><span>Raven</span><span>Stanford-Binet</span></div>
+  </div>
+  <section class="ob-pay" id="pay" aria-labelledby="coh">
+    <h2 id="coh" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">${T.coH}</h2>
+    ${MOCK?`<p class="mockb">${CT.mock}</p>`:''}
+    <div class="ob-promo"><span>${fill(B.promo||'<b>{code}</b> applied',{code:O.promo,pct})}</span><span class="ob-pbadge">-${pct}%</span></div>
+    <ul class="ob-rcpt">
+      <li class="is-p"><span>${B.item1||'IQ Score & Certificate'}</span><span>${money(O.trialPrice)}</span></li>
+      <li><span>${B.item2||'5-Area Cognitive Report'}</span><span>${B.included||'Included'}</span></li>
+      <li><span>${B.item3||'5 Courses · 15 Tests · 10 Games'}</span><span>${B.included||'Included'}</span></li>
+    </ul>
+    <div class="ob-total">
+      <div><b>${B.totalDue||'Total today'}</b><small>${fill(B.trialSub||'{d}-day trial · cancel anytime',{d:O.trialDays})}</small></div>
+      <div class="ob-tp"><s>${money(O.oldPrice)}</s><strong>${money(O.trialPrice)}</strong></div>
+    </div>
+    <div class="coem ob-em"><b>${T.emailL}</b><span class="r" id="coem"></span></div>
+    <p class="coerr" id="coErr" role="alert"></p>
+    <div id="coWallets"></div>
+    <div class="coor" id="coOr" hidden>${T.orL}</div>
+    <div class="cocard open" id="cocard"><button type="button"><svg width="30" height="22" viewBox="0 0 30 22"><rect width="30" height="22" rx="4" fill="#6D3DF2"/><rect y="5" width="30" height="4" fill="#3E1FB5"/><rect x="4" y="14" width="10" height="3" rx="1.5" fill="#fff" opacity=".8"/></svg>${T.payCard}<i></i></button><div class="pmb"><div class="cform" id="coFields" aria-label="${CHROME.cardForm}"><div class="cf full" id="card-number"><span>${T.cn}</span><svg width="22" height="16" viewBox="0 0 22 16" fill="none" stroke="#B7B0CC" stroke-width="1.6"><rect x="1" y="1" width="20" height="14" rx="2.5"/><path d="M1 5.5h20"/></svg></div><div class="cf" id="card-expiry"><span>${T.ce}</span></div><div class="cf" id="card-cvc"><span>${T.cc}</span></div></div><div id="coPay"></div><p class="coerr" id="coFieldErr" role="alert"></p><button class="btn" id="coCardPay" type="button">${fill(B.payBtn||'Unlock for {tp}',{tp:money(O.trialPrice)})}</button><p class="ssl">${T.ssl}</p></div></div>
+    <button class="btn" id="coDevPay" type="button" style="display:none;background:#fff;color:#17142B;box-shadow:none;border:1.5px solid #D9D4E8">${CHROME.continueNoPay}</button>
+    <p class="terms4">${terms}</p>
+  </section>
+  <section class="ob-sec">
+    <div class="ob-preview">
+      <div class="ob-bblur" aria-hidden="true">${areaLabels.map((lbl,i)=>`<div class="ob-brow"><span>${lbl}</span><span class="ob-btrack"><span class="ob-bfill" style="width:${areaWidths[i]}%"></span></span><span>??</span></div>`).join('')}</div>
+      <div class="ob-lov">${lockSvg}${B.unlockPreview||'Unlock full breakdown'}</div>
+    </div>
+  </section>
+  <section class="ob-sec">
+    <div class="ob-grid">
+      <div class="ob-tile">${B.tile1||'IQ Certificate'}</div>
+      <div class="ob-tile">${B.tile2||'15 Extra Tests'}</div>
+      <div class="ob-tile">${B.tile3||'10 Brain Games'}</div>
+      <div class="ob-tile">${B.tile4||'5 Courses'}</div>
+    </div>
+  </section>
+  <section class="ob-sec">${revs.map(r=>`<div class="ob-rev"><div class="ob-rtop"><span class="stars">★★★★★</span></div><p>“${r.t}”</p><span class="who">${r.n}</span></div>`).join('')}</section>
+  <section class="ob-pay ob-pay-bot"><button class="btn" id="getnowBot" type="button">${fill(B.bottomCta||'Reveal My IQ · {tp}',{tp:money(O.trialPrice)})}</button></section>
+  <nav class="ft">${T.links.map((l,i)=>`<a href="${[LEGAL.terms,LEGAL.privacy,LEGAL.terms,LEGAL.refund][i]}" target="_blank" rel="noopener">${l}</a>`).join('')}</nav>
+  <p class="legal">${LEGAL.company}<br>${LEGAL.address}<br><a href="mailto:${LEGAL.email}">${LEGAL.email}</a> · © ${new Date().getFullYear()}</p>
+  <div class="offend" aria-hidden="true"></div>`;
+}
+
+function initOfferBTicker(){
+  const el=document.getElementById('obTicker');
+  if(!el)return;
+  const B=(OFFER_TXT&&OFFER_TXT.offerB)||{};
+  const names=Array.isArray(B.tickerNames)&&B.tickerNames.length?B.tickerNames:[
+    'Lucas','Hannah','Mark','Sofia','Daniel','Emily','Noah','Claire','Liam','Mia','Ethan','Chloe','Jack','Grace','Leo','Ruby','Owen','Zoe'
+  ];
+  const tpl=B.tickerTpl||'{name} just unlocked · IQ {iq}';
+  const iqs=[112,124,106,131,118,109,127,114,102,121,116,129,108,122,115,126,111,119];
+  let idx=Math.floor(Math.random()*names.length);
+  const paint=()=>{
+    const name=names[idx%names.length];
+    const iq=iqs[idx%iqs.length];
+    el.textContent=tpl.replace('{name}',name).replace('{iq}',String(iq));
+  };
+  paint();
+  timers.push(setInterval(()=>{idx=(idx+1)%names.length;paint();},3800));
+}
+
 function updateFloatingWallet(){
   var w = app.querySelector('#coWallets');
   var spacer = app.querySelector('#coWalletsSpacer');
@@ -1610,17 +1758,17 @@ function bind(s){
       addEventListener('visibilitychange',onCoVis);addEventListener('pagehide',onCoHide);
       timers.push({c:()=>{onCoHide();clearInterval(tick);removeEventListener('visibilitychange',onCoVis);removeEventListener('pagehide',onCoHide)}})};
     const scrollPay=go2('#pay');
-    ['#getnow','#getnow3','#offbtn'].forEach(q=>app.querySelector(q).onclick=scrollPay);
+    ['#getnow','#getnow3','#getnowBot','#offbtn'].forEach(q=>{const el=app.querySelector(q);if(el)el.onclick=scrollPay});
     // sticky "Get now" bar: visible while neither the main button nor the payment block is on screen
     const fbar=app.querySelector('#fbar'),payEl=app.querySelector('#pay'),mainBtn=app.querySelector('#getnow'),shown=new Set();
     const io=new IntersectionObserver(entries=>{
       entries.forEach(e=>{if(e.isIntersecting)shown.add(e.target);else shown.delete(e.target);if(e.target===payEl&&e.isIntersecting)trackCheckout()});
-      fbar.classList.toggle('on',shown.size===0);
+      if(fbar)fbar.classList.toggle('on',shown.size===0);
     },{threshold:0,rootMargin:'-148px 0px -88px 0px'});
-    io.observe(mainBtn);io.observe(payEl);timers.push({c:()=>io.disconnect()});
+    if(mainBtn)io.observe(mainBtn);if(payEl)io.observe(payEl);timers.push({c:()=>io.disconnect()});
     const cardBtn=app.querySelector('#coCardPay');
     if(cardBtn)cardBtn.dataset.label=cardBtn.textContent;
-    app.querySelector('#cocard>button').onclick=()=>{const box=app.querySelector('#cocard');if(!payMounted||!box.classList.contains('open'))showCardFields();else box.classList.remove('open')};
+    app.querySelector('#cocard>button').onclick=()=>{const box=app.querySelector('#cocard');if(st.flow==='offer_b'){showCardFields();return;}if(!payMounted||!box.classList.contains('open'))showCardFields();else box.classList.remove('open')};
     if(cardBtn)cardBtn.onclick=async()=>{
       if(paying)return;
       const editing=ce.querySelector('#em4');const v=currentEmail();
@@ -1657,16 +1805,19 @@ function bind(s){
     mountWallets();
     initIqBarChart();
     initTicker();
+    initOfferBTicker();
     updateFloatingWallet();
     window.addEventListener('scroll', updateFloatingWallet, { passive: true });
     timers.push({ c: () => window.removeEventListener('scroll', updateFloatingWallet) });
     if(REOPEN){REOPEN=false;scrollPay()}
-    // reviews carousel
-    const rv=app.querySelector('#revs'),dots=[...app.querySelectorAll('.rdots i')];let ri=0;const show=i=>{ri=i;rv.scrollTo({left:rv.children[i].offsetLeft-rv.offsetLeft,behavior:'smooth'})};
-    rv.addEventListener('scroll',()=>{const i=Math.round(rv.scrollLeft/rv.clientWidth);dots.forEach((d,k)=>d.classList.toggle('on',k===i))},{passive:true});
-    dots.forEach((d,k)=>d.onclick=()=>show(k));timers.push(setInterval(()=>show((ri+1)%dots.length),4500));
-    if(!st.timerEnd||st.timerEnd<Date.now())st.timerEnd=Date.now()+TIMER_SECONDS*1000,save();
-    const tm=app.querySelector('#tm'),tick=()=>{const l=Math.max(0,Math.round((st.timerEnd-Date.now())/1000));tm.textContent=String(l/60|0).padStart(2,'0')+':'+String(l%60).padStart(2,'0')};tick();timers.push(setInterval(tick,1000));
+    // reviews carousel (original #offer only)
+    const rv=app.querySelector('#revs'),dots=[...app.querySelectorAll('.rdots i')];
+    if(rv&&dots.length){let ri=0;const show=i=>{ri=i;rv.scrollTo({left:rv.children[i].offsetLeft-rv.offsetLeft,behavior:'smooth'})};
+      rv.addEventListener('scroll',()=>{const i=Math.round(rv.scrollLeft/rv.clientWidth);dots.forEach((d,k)=>d.classList.toggle('on',k===i))},{passive:true});
+      dots.forEach((d,k)=>d.onclick=()=>show(k));timers.push(setInterval(()=>show((ri+1)%dots.length),4500));}
+    const holdSecs=st.flow==='offer_b'?166:TIMER_SECONDS;
+    if(!st.timerEnd||st.timerEnd<Date.now())st.timerEnd=Date.now()+holdSecs*1000,save();
+    const tm=app.querySelector('#tm'),tick=()=>{const l=Math.max(0,Math.round((st.timerEnd-Date.now())/1000));if(tm)tm.textContent=String(l/60|0).padStart(2,'0')+':'+String(l%60).padStart(2,'0')};tick();timers.push(setInterval(tick,1000));
   }
 }
 function runLoader(){
@@ -1738,11 +1889,11 @@ async function loadPack(){QUIZ_LOCALE=pickLocale();const en=await fetch('i18n/en
   if(qFlow==='triangles'||(!qFlow&&triangleInProgress())){st.flow='triangles';save();qUrl='questions?flow=triangles'}
   else if(qFlow==='circles'){st.flow='default';save();qUrl='questions'}
   else if(qFlow){st.flow=qFlow;save();qUrl='questions?flow='+encodeURIComponent(qFlow)}
-  else if(quizBusy()){if(st.flow!=='horizon'&&st.flow!=='triangles')st.flow='default';save();qUrl='questions?flow='+encodeURIComponent(st.flow)}
+  else if(quizBusy()){if(st.flow!=='offer_b'&&st.flow!=='horizon'&&st.flow!=='triangles')st.flow='default';save();qUrl='questions?flow='+encodeURIComponent(st.flow)}
   else{qUrl='questions?assign=1'+(savedSplit?'&saved='+encodeURIComponent(savedSplit):'')}
   try{await loadPack()}catch(e){app.innerHTML='<div class="errbox" role="alert"><p>Something went wrong. Please try again.</p><button class="btn" onclick="location.reload()">Try again</button></div>';return}
   try{const data=await fetch(qUrl,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()});
-    if(data.flow){st.flow=data.flow;const sv=Array.isArray(data.splitVariants)?data.splitVariants:['default','horizon'];if(sv.includes(data.flow))try{localStorage.setItem(splitKey,data.flow)}catch(e){}save()}
+    if(data.flow){st.flow=data.flow;const sv=Array.isArray(data.splitVariants)?data.splitVariants:['default','offer_b'];if(sv.includes(data.flow))try{localStorage.setItem(splitKey,data.flow)}catch(e){}save()}
     applyQuestions(data);const byId={};data.questions.forEach(q=>byId[q.id]=q);
     const seen={},built=[];
     (data.order||[]).forEach(function(id){if(seen[id])return;seen[id]=1;

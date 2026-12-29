@@ -10,6 +10,7 @@ import {
 
 test("isTestStoredFlow and isHistoricalTestFlow cover all /test variants", () => {
   assert.equal(isTestStoredFlow("default"), true);
+  assert.equal(isTestStoredFlow("offer_b"), true);
   assert.equal(isTestStoredFlow("horizon"), true);
   assert.equal(isTestStoredFlow("circles"), true);
   assert.equal(isTestStoredFlow("triangles"), true);
@@ -19,8 +20,9 @@ test("isTestStoredFlow and isHistoricalTestFlow cover all /test variants", () =>
 
   assert.equal(isHistoricalTestFlow("circles"), true);
   assert.equal(isHistoricalTestFlow("triangles"), true);
+  assert.equal(isHistoricalTestFlow("horizon"), true);
   assert.equal(isHistoricalTestFlow("default"), false);
-  assert.equal(isHistoricalTestFlow("horizon"), false);
+  assert.equal(isHistoricalTestFlow("offer_b"), false);
 });
 
 test("normalizeExperimentTraffic forces 0 for winner_a and 100 for winner_b", () => {
@@ -36,42 +38,42 @@ test("normalizeExperimentTraffic forces 0 for winner_a and 100 for winner_b", ()
 test("resolveExperimentFlow overrides stale savedFlow once a winner is picked", () => {
   assert.equal(
     resolveExperimentFlow(
-      { variantA: "default", variantB: "horizon", trafficB: 0, status: "winner_a" },
-      { savedFlow: "horizon", random: 0.99 },
+      { variantA: "default", variantB: "offer_b", trafficB: 0, status: "winner_a" },
+      { savedFlow: "offer_b", random: 0.99 },
     ),
     "default",
   );
   assert.equal(
     resolveExperimentFlow(
-      { variantA: "default", variantB: "horizon", trafficB: 100, status: "winner_b" },
+      { variantA: "default", variantB: "offer_b", trafficB: 100, status: "winner_b" },
       { savedFlow: "default", random: 0.01 },
     ),
-    "horizon",
+    "offer_b",
   );
 });
 
 test("resolveExperimentFlow keeps savedFlow sticky while running with split traffic", () => {
-  const running = { variantA: "default", variantB: "horizon", trafficB: 50, status: "running" };
+  const running = { variantA: "default", variantB: "offer_b", trafficB: 50, status: "running" };
   assert.equal(resolveExperimentFlow(running, { savedFlow: "default", random: 0.99 }), "default");
-  assert.equal(resolveExperimentFlow(running, { savedFlow: "horizon", random: 0.01 }), "horizon");
-  assert.equal(resolveExperimentFlow(running, { savedFlow: "triangles", random: 0.1 }), "horizon");
-  assert.equal(resolveExperimentFlow(running, { savedFlow: null, random: 0.49 }), "horizon");
+  assert.equal(resolveExperimentFlow(running, { savedFlow: "offer_b", random: 0.01 }), "offer_b");
+  assert.equal(resolveExperimentFlow(running, { savedFlow: "horizon", random: 0.1 }), "offer_b");
+  assert.equal(resolveExperimentFlow(running, { savedFlow: null, random: 0.49 }), "offer_b");
   assert.equal(resolveExperimentFlow(running, { savedFlow: null, random: 0.5 }), "default");
 });
 
 test("resolveExperimentFlow honors 0% and 100% trafficB even when status is running", () => {
   assert.equal(
     resolveExperimentFlow(
-      { variantA: "default", variantB: "horizon", trafficB: 0, status: "running" },
-      { savedFlow: "horizon", random: 0.0 },
+      { variantA: "default", variantB: "offer_b", trafficB: 0, status: "running" },
+      { savedFlow: "offer_b", random: 0.0 },
     ),
     "default",
   );
   assert.equal(
     resolveExperimentFlow(
-      { variantA: "default", variantB: "horizon", trafficB: 100, status: "running" },
+      { variantA: "default", variantB: "offer_b", trafficB: 100, status: "running" },
       { savedFlow: "default", random: 0.99 },
     ),
-    "horizon",
+    "offer_b",
   );
 });

@@ -1,0 +1,1489 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>IQBrisk checkout directions</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Two English mobile checkout redesign mockups for IQBrisk keeping the rising blurred IQ score animation with tighter copy focused on unlocking the IQ result.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Layout concept: Side-by-side mobile review board contrasting Direction A (short direct checkout) and Direction B (proof-first + dual checkout), both keeping the rising blurred IQ score moment with minimal copy. */
+:root {
+  color-scheme: light;
+  --bg: #F3F2F8;
+  --surface: #FFFFFF;
+  --surface-2: #EAE7F4;
+  --line: rgba(23, 20, 43, 0.10);
+  --ink: #17142B;
+  --muted: #5F5B76;
+  --accent: #6D3DF2;
+  --accent-soft: rgba(109, 61, 242, 0.10);
+  --mint: #0F9B80;
+  --mint-soft: rgba(23, 195, 162, 0.12);
+  --bar-bg: rgba(243, 242, 248, 0.92);
+  --bezel: #1B1830;
+  --shadow: 0 22px 54px rgba(23, 20, 43, 0.12), 0 4px 12px rgba(23, 20, 43, 0.06);
+  --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-app: "Manrope", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+
+  /* Inside-phone IQBrisk tokens (always light funnel UI) */
+  --iq-bg: #FFFFFF;
+  --iq-ink: #17142B;
+  --iq-mut: #65607D;
+  --iq-line: #E6E2F2;
+  --iq-soft: #F6F4FD;
+  --iq-p: #6D3DF2;
+  --iq-g: #17C3A2;
+  --iq-g-ink: #0A866E;
+  --iq-g-soft: #E8F9F4;
+  --iq-grad: linear-gradient(115deg, #6D3DF2 0%, #5D49EE 55%, #17C3A2 100%);
+  --iq-wallet-bg: #12101F;
+  --iq-wallet-fg: #FFFFFF;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0E0D17;
+    --surface: #171525;
+    --surface-2: #221F35;
+    --line: rgba(235, 232, 255, 0.11);
+    --ink: #F2F0FF;
+    --muted: #A9A4C4;
+    --accent: #9A7BFF;
+    --accent-soft: rgba(154, 123, 255, 0.16);
+    --mint: #38D9BA;
+    --mint-soft: rgba(56, 217, 186, 0.14);
+    --bar-bg: rgba(14, 13, 23, 0.90);
+    --bezel: #06050B;
+    --shadow: 0 26px 64px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(235, 232, 255, 0.08);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0E0D17;
+  --surface: #171525;
+  --surface-2: #221F35;
+  --line: rgba(235, 232, 255, 0.11);
+  --ink: #F2F0FF;
+  --muted: #A9A4C4;
+  --accent: #9A7BFF;
+  --accent-soft: rgba(154, 123, 255, 0.16);
+  --mint: #38D9BA;
+  --mint-soft: rgba(56, 217, 186, 0.14);
+  --bar-bg: rgba(14, 13, 23, 0.90);
+  --bezel: #06050B;
+  --shadow: 0 26px 64px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(235, 232, 255, 0.08);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  line-height: 1.5;
+  margin: 0;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  z-index: 40;
+  background: var(--bar-bg);
+}
+
+.topbar {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 30;
+  background: var(--bar-bg);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+.topbar-in {
+  padding-block: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 18px;
+}
+
+.brand-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+}
+
+.brand-row h1 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.brand-row span {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.seg {
+  display: inline-flex;
+  background: var(--surface-2);
+  padding: 3px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+}
+
+.seg button {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: 600 12px/1 var(--font-ui);
+  padding: 7px 11px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.seg button[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1px 3px rgba(23, 20, 43, 0.14);
+}
+
+.seg button:focus-visible,
+.toggle-btn:focus-visible,
+.iq-btn:focus-visible,
+.iq-ed-btn:focus-visible,
+.iq-wallet:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.toggle-btn {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font: 600 12px/1 var(--font-ui);
+  padding: 9px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.toggle-btn[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--mint);
+}
+
+.toggle-btn[aria-pressed="false"] .dot {
+  background: var(--muted);
+  opacity: 0.45;
+}
+
+.intro {
+  padding-block: 18px 10px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.intro p {
+  margin: 0;
+  max-width: 68ch;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
+.shared-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.shared-pills span {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--mint);
+  background: var(--mint-soft);
+  padding: 4px 9px;
+  border-radius: 999px;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  padding-block: 10px 44px;
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .board {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+  }
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.col-head {
+  width: 100%;
+  max-width: 400px;
+}
+
+.col-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.col-head h2 {
+  margin: 2px 0 3px;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.col-head p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.col-notes {
+  width: 100%;
+  max-width: 400px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 11px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.col-notes b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Phone bezel */
+.phone {
+  width: 100%;
+  max-width: 400px;
+  background: var(--bezel);
+  border-radius: 40px;
+  padding: 11px;
+  box-shadow: var(--shadow);
+}
+
+.screen {
+  background: var(--iq-bg);
+  color: var(--iq-ink);
+  border-radius: 30px;
+  overflow: hidden;
+  font-family: var(--font-app);
+  font-size: 14.5px;
+  line-height: 1.4;
+}
+
+.iq-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 16px;
+  border-bottom: 1px solid var(--iq-line);
+  background: var(--iq-bg);
+}
+
+.iq-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  font-size: 15.5px;
+  letter-spacing: -0.02em;
+  color: var(--iq-ink);
+}
+
+.iq-logo em {
+  font-style: normal;
+  background: var(--iq-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.iq-bolt {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--iq-grad);
+  display: grid;
+  place-items: center;
+}
+
+.iq-hold-price {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--iq-p);
+  white-space: nowrap;
+}
+
+.iq-user-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--iq-mut);
+  background: var(--iq-soft);
+  padding: 4px 9px 4px 5px;
+  border-radius: 999px;
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.iq-avatar {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--iq-p);
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.iq-ticker {
+  background: var(--iq-soft);
+  border-bottom: 1px solid var(--iq-line);
+  padding: 6px 12px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--iq-mut);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.iq-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--iq-g);
+  flex-shrink: 0;
+}
+
+.iq-hold {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 16px;
+  background: #F9F7FE;
+  border-bottom: 1px solid var(--iq-line);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--iq-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.iq-hold-time {
+  color: var(--iq-g-ink);
+  font-weight: 800;
+  margin-left: 4px;
+}
+
+.iq-hold-cta {
+  border: 0;
+  background: var(--iq-p);
+  color: #FFFFFF;
+  font: 700 11.5px/1 var(--font-app);
+  padding: 7px 11px;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* Hero focused on desire to unlock the score */
+.iq-hero {
+  text-align: center;
+  padding: 18px 16px 14px;
+  background: linear-gradient(180deg, #F6F4FD 0%, #FFFFFF 100%);
+}
+
+.iq-hero h3 {
+  margin: 0 0 12px;
+  font-size: 23px;
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.iq-hero h3 em {
+  font-style: normal;
+  color: var(--iq-p);
+}
+
+/* Rising + blurring score centerpiece */
+.iq-score-stage {
+  position: relative;
+  border: 1px solid #DDD4FC;
+  border-radius: 20px;
+  padding: 14px 12px 12px;
+  margin-bottom: 14px;
+  background: #FFFFFF;
+  box-shadow: 0 10px 24px rgba(109, 61, 242, 0.08);
+  overflow: hidden;
+}
+
+.iq-score-label {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--iq-mut);
+  margin-bottom: 4px;
+}
+
+.iq-score-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 150px;
+  padding: 2px 12px 4px;
+}
+
+.iq-score-num {
+  font-size: 56px;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  background: var(--iq-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  transition: filter .55s ease, opacity .55s ease;
+  user-select: none;
+}
+
+.iq-score-stage.is-blurred .iq-score-num {
+  filter: blur(11px);
+  opacity: 0.85;
+}
+
+.iq-score-lock {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0.88);
+  transition: opacity .45s ease, transform .45s ease;
+  pointer-events: none;
+}
+
+.iq-score-stage.is-blurred .iq-score-lock {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.iq-lock-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(23, 20, 43, 0.86);
+  color: #FFFFFF;
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 6px 11px;
+  border-radius: 999px;
+  box-shadow: 0 6px 16px rgba(23, 20, 43, 0.22);
+}
+
+/* Comparison row inside Direction B (no leaked tier) */
+.iq-cmp-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--iq-line);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--iq-mut);
+  font-variant-numeric: tabular-nums;
+}
+
+.iq-cmp-strip .is-you {
+  color: var(--iq-p);
+  font-weight: 800;
+}
+
+.iq-cmp-strip strong {
+  display: block;
+  font-size: 12.5px;
+  color: var(--iq-ink);
+  font-weight: 800;
+}
+
+.iq-cmp-strip .is-you strong {
+  color: var(--iq-p);
+}
+
+/* Blurred neutral distribution bars in Direction A (no highlighted "Smart" tier) */
+.iq-mini-scale {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 5px;
+  align-items: end;
+  height: 36px;
+  margin-top: 10px;
+  padding: 0 18px;
+}
+
+.iq-mini-scale span {
+  display: block;
+  border-radius: 5px 5px 3px 3px;
+  background: #ECE8F7;
+}
+
+.iq-mini-scale span.mid {
+  background: var(--iq-grad);
+  opacity: 0.45;
+  filter: blur(1.5px);
+}
+
+.iq-btn {
+  width: 100%;
+  border: 0;
+  background: var(--iq-grad);
+  color: #FFFFFF;
+  font: 800 15.5px/1 var(--font-app);
+  padding: 15px 16px;
+  border-radius: 14px;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(109, 61, 242, 0.28);
+  transition: transform .12s;
+}
+
+.iq-btn:active { transform: translateY(1px); }
+
+.iq-norms {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.iq-norms span {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--iq-mut);
+  background: #FFFFFF;
+  border: 1px solid var(--iq-line);
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+/* Checkout card */
+.iq-pay {
+  margin: 4px 14px 14px;
+  border: 1.5px solid #CFC3FA;
+  border-radius: 20px;
+  padding: 14px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F7F4FF 100%);
+  box-shadow: 0 10px 26px rgba(109, 61, 242, 0.08);
+}
+
+.iq-promo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--iq-g-soft);
+  border: 1px solid rgba(23, 195, 162, 0.35);
+  border-radius: 10px;
+  padding: 6px 10px;
+  margin-bottom: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--iq-g-ink);
+}
+
+.iq-promo-badge {
+  background: var(--iq-g);
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 7px;
+  border-radius: 6px;
+}
+
+.iq-rcpt {
+  margin: 0 0 10px;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12.5px;
+}
+
+.iq-rcpt li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.iq-rcpt .lbl {
+  color: var(--iq-ink);
+  font-weight: 600;
+}
+
+.iq-rcpt .val {
+  font-weight: 700;
+  color: var(--iq-p);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.iq-rcpt .val.price { color: var(--iq-ink); }
+
+.iq-total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  border-top: 1px solid var(--iq-line);
+  padding-top: 9px;
+  margin-bottom: 11px;
+}
+
+.iq-total-l {
+  font-size: 13.5px;
+  font-weight: 800;
+}
+
+.iq-total-l small {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--iq-mut);
+}
+
+.iq-total-r {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.iq-total-r s {
+  font-size: 12px;
+  color: var(--iq-mut);
+  font-weight: 600;
+}
+
+.iq-total-r strong {
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.iq-em-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  background: #FFFFFF;
+  border: 1px solid var(--iq-line);
+  border-radius: 10px;
+  margin-bottom: 9px;
+  font-size: 12.5px;
+}
+
+.iq-em-row span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.iq-ed-btn {
+  border: 0;
+  background: var(--iq-soft);
+  color: var(--iq-p);
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.iq-wallets {
+  display: grid;
+  gap: 7px;
+  margin-bottom: 8px;
+}
+
+.iq-wallet {
+  width: 100%;
+  border: 0;
+  background: var(--iq-wallet-bg);
+  color: var(--iq-wallet-fg);
+  font: 700 14px/1 var(--font-app);
+  padding: 12px;
+  border-radius: 11px;
+  cursor: pointer;
+}
+
+.iq-or {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--iq-mut);
+  font-size: 11.5px;
+  font-weight: 600;
+  margin: 3px 0 8px;
+}
+
+.iq-or::before,
+.iq-or::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--iq-line);
+}
+
+.iq-card-box {
+  background: #FFFFFF;
+  border: 1.5px solid var(--iq-p);
+  border-radius: 13px;
+  padding: 10px;
+}
+
+.iq-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 12.5px;
+  font-weight: 800;
+}
+
+.iq-brands {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.iq-brands span {
+  font-size: 9.5px;
+  font-weight: 800;
+  padding: 2px 5px;
+  border-radius: 4px;
+  border: 1px solid var(--iq-line);
+  color: var(--iq-mut);
+  background: var(--iq-soft);
+}
+
+.iq-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  margin-bottom: 9px;
+}
+
+.iq-inp {
+  width: 100%;
+  border: 1px solid #D8D2EB;
+  border-radius: 9px;
+  padding: 9px 10px;
+  font: 600 12.5px/1.2 var(--font-app);
+  color: var(--iq-ink);
+  background: #FFFFFF;
+  font-variant-numeric: tabular-nums;
+}
+
+.iq-inp.full { grid-column: 1 / -1; }
+
+.iq-ssl {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin: 7px 0 0;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--iq-g-ink);
+}
+
+.iq-terms {
+  margin: 9px 0 0;
+  font-size: 10.5px;
+  line-height: 1.38;
+  color: #6B6682;
+}
+
+/* Direction B compact proof sections */
+.iq-sec {
+  padding: 4px 14px 12px;
+}
+
+.iq-sec-h {
+  margin: 6px 0 8px;
+  font-size: 14.5px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+
+.iq-preview {
+  position: relative;
+  border: 1px solid var(--iq-line);
+  border-radius: 14px;
+  padding: 12px;
+  background: #FFFFFF;
+  overflow: hidden;
+}
+
+.iq-bars-blur {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  filter: blur(3.5px);
+  user-select: none;
+  pointer-events: none;
+  opacity: 0.72;
+}
+
+.iq-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.iq-bar-row > span:first-child { width: 58px; }
+
+.iq-bar-track {
+  flex: 1;
+  height: 7px;
+  border-radius: 99px;
+  background: var(--iq-soft);
+  overflow: hidden;
+}
+
+.iq-bar-fill {
+  height: 100%;
+  border-radius: 99px;
+  background: var(--iq-grad);
+}
+
+.iq-lock-ov {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.5);
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--iq-p);
+}
+
+.iq-gets-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+
+.iq-get-tile {
+  background: var(--iq-soft);
+  border: 1px solid var(--iq-line);
+  border-radius: 11px;
+  padding: 9px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--iq-ink);
+  text-align: center;
+}
+
+.iq-rev {
+  background: #FFFFFF;
+  border: 1px solid var(--iq-line);
+  border-radius: 12px;
+  padding: 10px 11px;
+  margin-bottom: 7px;
+}
+
+.iq-rev-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 3px;
+}
+
+.iq-stars {
+  color: #17C3A2;
+  font-size: 11.5px;
+  letter-spacing: 1px;
+}
+
+.iq-rev-tag {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--iq-mut);
+}
+
+.iq-rev p {
+  margin: 0 0 3px;
+  font-size: 12px;
+  color: var(--iq-ink);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.iq-rev span.who {
+  font-size: 11px;
+  color: var(--iq-mut);
+  font-weight: 600;
+}
+
+.iq-foot {
+  text-align: center;
+  padding: 2px 16px 14px;
+  font-size: 10.5px;
+  color: var(--iq-mut);
+}
+
+.toast-bar {
+  position: fixed;
+  left: 50%;
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: var(--bg);
+  font: 600 12.5px/1.3 var(--font-ui);
+  padding: 9px 14px;
+  border-radius: 10px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+  z-index: 50;
+}
+
+.foot-note {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 max(16px, env(safe-area-inset-left, 0px)) 36px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .iq-score-num, .iq-score-lock { transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <div class="brand-row">
+      <h1>IQBrisk checkout directions</h1>
+      <span>English · rising blurred score · less text</span>
+    </div>
+    <div class="controls" role="group" aria-label="Mockup options">
+      <button type="button" class="toggle-btn" id="replayBtn">Replay score</button>
+      <div class="seg" role="group" aria-label="Trial length">
+        <button type="button" id="trial3" aria-pressed="true">3-day trial</button>
+        <button type="button" id="trial7" aria-pressed="false">7-day trial</button>
+      </div>
+      <button type="button" class="toggle-btn" id="toggleWallets" aria-pressed="true">
+        <span class="dot" aria-hidden="true"></span>
+        Express wallets
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="intro">
+    <p>Both keep the <strong>rising → blurred IQ score</strong> hook, cut the extra copy, and open straight into checkout with zero tier spoiler and no orphan “or”.</p>
+    <div class="shared-pills">
+      <span>Score locks at peak</span>
+      <span>Card open by default</span>
+      <span>Real counts: 5 / 15 / 10</span>
+    </div>
+  </section>
+
+  <section class="board">
+    <!-- DIRECTION A -->
+    <article class="col">
+      <div class="col-head">
+        <span class="col-eyebrow">Direction A</span>
+        <h2>Ultra-short, pure unlock</h2>
+        <p>Rising score straight into the receipt and open card form. Nothing competes with unlocking the number.</p>
+      </div>
+
+      <div class="phone" aria-label="Direction A mobile mockup">
+        <div class="screen">
+          <div class="iq-hdr">
+            <span class="iq-logo">
+              <span class="iq-bolt" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg>
+              </span>
+              IQ<em>Brisk</em>
+            </span>
+            <span class="iq-hold-price">$0.99 today</span>
+          </div>
+
+          <div class="iq-hold">
+            <span>Result saved for<span class="iq-hold-time" data-timer>02:46</span></span>
+            <button type="button" class="iq-hold-cta" data-scroll="pay-a">Unlock</button>
+          </div>
+
+          <div class="iq-hero">
+            <h3>Your <em>IQ score</em> is ready</h3>
+
+            <div class="iq-score-stage" data-score-stage>
+              <div class="iq-score-label">Your Score</div>
+              <div class="iq-score-wrap">
+                <span class="iq-score-num" data-score-num>70</span>
+                <div class="iq-score-lock">
+                  <span class="iq-lock-chip">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+                    Locked
+                  </span>
+                </div>
+              </div>
+              <div class="iq-mini-scale" aria-hidden="true">
+                <span style="height:28%"></span>
+                <span style="height:56%"></span>
+                <span style="height:88%"></span>
+                <span class="mid" style="height:76%"></span>
+                <span style="height:26%"></span>
+              </div>
+            </div>
+
+            <button type="button" class="iq-btn" data-scroll="pay-a">Reveal My IQ Score</button>
+          </div>
+
+          <section class="iq-pay" id="pay-a">
+            <ul class="iq-rcpt">
+              <li><span class="lbl">Exact IQ Score &amp; Certificate</span><span class="val price">$0.99</span></li>
+              <li><span class="lbl">Full 5-Area Report</span><span class="val">Included</span></li>
+              <li><span class="lbl">5 Courses · 15 Tests · 10 Games</span><span class="val">Included</span></li>
+            </ul>
+
+            <div class="iq-total">
+              <div class="iq-total-l">Due today<small data-trial-sub>3-day trial · cancel anytime</small></div>
+              <div class="iq-total-r"><s>$6.99</s><strong>$0.99</strong></div>
+            </div>
+
+            <div class="iq-em-row">
+              <span><b>Email:</b> alex@example.com</span>
+              <button type="button" class="iq-ed-btn" data-edit aria-label="Edit email">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>
+              </button>
+            </div>
+
+            <div class="wallet-block">
+              <div class="iq-wallets">
+                <button type="button" class="iq-wallet" data-demo="Apple Pay">Apple Pay</button>
+                <button type="button" class="iq-wallet" data-demo="Google Pay">Google Pay</button>
+              </div>
+              <div class="iq-or">or</div>
+            </div>
+
+            <div class="iq-card-box">
+              <div class="iq-card-head">
+                <span>Card</span>
+                <span class="iq-brands"><span>VISA</span><span>MC</span></span>
+              </div>
+              <div class="iq-fields">
+                <input class="iq-inp full" id="a-num" type="text" value="4242 •••• •••• 4242" aria-label="Card number">
+                <input class="iq-inp" id="a-exp" type="text" value="08 / 29" aria-label="Expiry">
+                <input class="iq-inp" id="a-cvc" type="text" value="482" aria-label="CVC">
+              </div>
+              <button type="button" class="iq-btn" data-demo="Card payment ($0.99)">Unlock for $0.99</button>
+              <p class="iq-ssl">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="#17C3A2"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5z"/></svg>
+                Encrypted checkout · Stripe
+              </p>
+            </div>
+
+            <p class="iq-terms" data-terms>$0.99 today for a 3-day trial, then $41.99/mo unless canceled. Cancel anytime in your account or via support@iqbrisk.com. Refund policy applies.</p>
+          </section>
+
+          <p class="iq-foot">~2 scrolls · zero distractions</p>
+        </div>
+      </div>
+
+      <div class="col-notes">
+        <div><b>Best for:</b> maximum curiosity tension and fastest tap-to-pay.</div>
+        <div><b>Notice:</b> bars stay neutral so your tier is never spoiled.</div>
+      </div>
+    </article>
+
+    <!-- DIRECTION B -->
+    <article class="col">
+      <div class="col-head">
+        <span class="col-eyebrow">Direction B</span>
+        <h2>Score hook + light proof</h2>
+        <p>Same rising blurred score + checkout on scroll 2, plus compact benchmark strip, locked breakdown, and a second CTA below.</p>
+      </div>
+
+      <div class="phone" aria-label="Direction B mobile mockup">
+        <div class="screen">
+          <div class="iq-hdr">
+            <span class="iq-logo">
+              <span class="iq-bolt" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg>
+              </span>
+              IQ<em>Brisk</em>
+            </span>
+            <span class="iq-user-pill"><span class="iq-avatar">A</span>alex@ex...</span>
+          </div>
+
+          <div class="iq-ticker">
+            <span class="iq-live-dot" aria-hidden="true"></span>
+            <span id="liveTicker">Lucas just unlocked · IQ 112</span>
+          </div>
+
+          <div class="iq-hold">
+            <span>Saved for<span class="iq-hold-time" data-timer>02:46</span></span>
+            <button type="button" class="iq-hold-cta" data-scroll="pay-b">Get Score</button>
+          </div>
+
+          <div class="iq-hero">
+            <h3>See your <em>real IQ</em></h3>
+
+            <div class="iq-score-stage" data-score-stage>
+              <div class="iq-score-label">Your IQ Result</div>
+              <div class="iq-score-wrap">
+                <span class="iq-score-num" data-score-num>70</span>
+                <div class="iq-score-lock">
+                  <span class="iq-lock-chip">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+                    Unlock
+                  </span>
+                </div>
+              </div>
+              <div class="iq-cmp-strip">
+                <div><strong>100</strong>Average</div>
+                <div class="is-you"><strong>???</strong>You</div>
+                <div><strong>140+</strong>Genius</div>
+              </div>
+            </div>
+
+            <button type="button" class="iq-btn" data-scroll="pay-b">Reveal My IQ Score</button>
+
+            <div class="iq-norms">
+              <span>WAIS-IV</span>
+              <span>Raven</span>
+              <span>Stanford-Binet</span>
+            </div>
+          </div>
+
+          <section class="iq-pay" id="pay-b">
+            <div class="iq-promo">
+              <span><b>IQBRISK86</b> applied</span>
+              <span class="iq-promo-badge">-86%</span>
+            </div>
+
+            <ul class="iq-rcpt">
+              <li><span class="lbl">IQ Score &amp; Certificate</span><span class="val price">$0.99</span></li>
+              <li><span class="lbl">5-Area Cognitive Report</span><span class="val">Included</span></li>
+              <li><span class="lbl">5 Courses · 15 Tests · 10 Games</span><span class="val">Included</span></li>
+            </ul>
+
+            <div class="iq-total">
+              <div class="iq-total-l">Total today<small data-trial-sub>3-day trial · cancel anytime</small></div>
+              <div class="iq-total-r"><s>$6.99</s><strong>$0.99</strong></div>
+            </div>
+
+            <div class="wallet-block">
+              <div class="iq-wallets">
+                <button type="button" class="iq-wallet" data-demo="Apple Pay">Apple Pay</button>
+                <button type="button" class="iq-wallet" data-demo="Google Pay">Google Pay</button>
+              </div>
+              <div class="iq-or">or</div>
+            </div>
+
+            <div class="iq-card-box">
+              <div class="iq-card-head">
+                <span>Pay by card</span>
+                <span class="iq-brands"><span>VISA</span><span>MC</span></span>
+              </div>
+              <div class="iq-fields">
+                <input class="iq-inp full" id="b-num" type="text" value="4242 •••• •••• 4242" aria-label="Card number">
+                <input class="iq-inp" id="b-exp" type="text" value="08 / 29" aria-label="Expiry">
+                <input class="iq-inp" id="b-cvc" type="text" value="482" aria-label="CVC">
+              </div>
+              <button type="button" class="iq-btn" data-demo="Card payment ($0.99)">Unlock for $0.99</button>
+            </div>
+
+            <p class="iq-terms" data-terms>$0.99 today for a 3-day trial, then $41.99/mo unless canceled. Cancel anytime in your account or via support@iqbrisk.com. Refund policy applies.</p>
+          </section>
+
+          <section class="iq-sec">
+            <div class="iq-preview">
+              <div class="iq-bars-blur" aria-hidden="true">
+                <div class="iq-bar-row"><span>Logic</span><span class="iq-bar-track"><span class="iq-bar-fill" style="width:82%"></span></span><span>??</span></div>
+                <div class="iq-bar-row"><span>Memory</span><span class="iq-bar-track"><span class="iq-bar-fill" style="width:68%"></span></span><span>??</span></div>
+                <div class="iq-bar-row"><span>Numbers</span><span class="iq-bar-track"><span class="iq-bar-fill" style="width:74%"></span></span><span>??</span></div>
+                <div class="iq-bar-row"><span>Visual</span><span class="iq-bar-track"><span class="iq-bar-fill" style="width:79%"></span></span><span>??</span></div>
+              </div>
+              <div class="iq-lock-ov">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+                Unlock full breakdown
+              </div>
+            </div>
+          </section>
+
+          <section class="iq-sec">
+            <div class="iq-gets-grid">
+              <div class="iq-get-tile">IQ Certificate</div>
+              <div class="iq-get-tile">15 Extra Tests</div>
+              <div class="iq-get-tile">10 Brain Games</div>
+              <div class="iq-get-tile">5 Courses</div>
+            </div>
+          </section>
+
+          <section class="iq-sec">
+            <div class="iq-rev">
+              <div class="iq-rev-top"><span class="iq-stars">★★★★★</span><span class="iq-rev-tag">Sample</span></div>
+              <p>“Fast, clear breakdown — way more than a single number.”</p>
+              <span class="who">Hannah K.</span>
+            </div>
+            <div class="iq-rev">
+              <div class="iq-rev-top"><span class="iq-stars">★★★★★</span><span class="iq-rev-tag">Sample</span></div>
+              <p>“Finally seeing my exact score was worth it.”</p>
+              <span class="who">Mark D.</span>
+            </div>
+          </section>
+
+          <section class="iq-pay">
+            <button type="button" class="iq-btn" data-scroll="pay-b">Reveal My IQ · $0.99</button>
+          </section>
+
+          <p class="iq-foot">~3.5 scrolls · light proof + second CTA</p>
+        </div>
+      </div>
+
+      <div class="col-notes">
+        <div><b>Best for:</b> cold ad traffic that needs light social proof before paying.</div>
+        <div><b>Notice:</b> zero leaked percentile; all copy trimmed down to the hook.</div>
+      </div>
+    </article>
+  </section>
+</main>
+
+<p class="foot-note">Sample review cards are placeholders for direction review — replace with real verified quotes before launch.</p>
+
+<div class="toast-bar" id="toast" hidden role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  const toast = document.getElementById('toast');
+  let toastTimer = 0;
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { toast.hidden = true; }, 2200);
+  }
+
+  // Rising -> blurring IQ score animation (matches quiz/index.html timing)
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const stages = [...document.querySelectorAll('[data-score-stage]')];
+  let rafIds = [];
+
+  function runScoreAnimation() {
+    rafIds.forEach(id => cancelAnimationFrame(id));
+    rafIds = [];
+
+    stages.forEach(stage => {
+      const numEl = stage.querySelector('[data-score-num]');
+      if (!numEl) return;
+
+      if (reduceMotion) {
+        numEl.textContent = '125';
+        stage.classList.add('is-blurred');
+        return;
+      }
+
+      numEl.textContent = '70';
+      stage.classList.remove('is-blurred');
+
+      const START = 180;
+      const RISE_MS = 1800;
+      const BLUR_MS = 680;
+      const FROM = 70;
+      const TO = 125;
+      const ease = u => 1 - Math.pow(1 - u, 2.2);
+      const t0 = performance.now();
+      let blurred = false;
+
+      function tick(now) {
+        const ms = now - t0 - START;
+        if (ms < 0) {
+          rafIds.push(requestAnimationFrame(tick));
+          return;
+        }
+        if (ms >= BLUR_MS && !blurred) {
+          blurred = true;
+          stage.classList.add('is-blurred');
+        }
+        if (ms < RISE_MS) {
+          const p = ease(ms / RISE_MS);
+          numEl.textContent = String(Math.round(FROM + p * (TO - FROM)));
+          rafIds.push(requestAnimationFrame(tick));
+        } else {
+          numEl.textContent = String(TO);
+        }
+      }
+      rafIds.push(requestAnimationFrame(tick));
+    });
+  }
+
+  runScoreAnimation();
+  document.getElementById('replayBtn').addEventListener('click', runScoreAnimation);
+
+  // Trial length toggle
+  const trial3 = document.getElementById('trial3');
+  const trial7 = document.getElementById('trial7');
+  function setTrial(days) {
+    trial3.setAttribute('aria-pressed', String(days === 3));
+    trial7.setAttribute('aria-pressed', String(days === 7));
+    document.querySelectorAll('[data-trial-sub]').forEach(el => {
+      el.textContent = `${days}-day trial · cancel anytime`;
+    });
+    document.querySelectorAll('[data-terms]').forEach(el => {
+      el.textContent = `$0.99 today for a ${days}-day trial, then $41.99/mo unless canceled. Cancel anytime in your account or via support@iqbrisk.com. Refund policy applies.`;
+    });
+  }
+  trial3.addEventListener('click', () => setTrial(3));
+  trial7.addEventListener('click', () => setTrial(7));
+
+  // Express wallets toggle
+  const toggleWallets = document.getElementById('toggleWallets');
+  let walletsOn = true;
+  toggleWallets.addEventListener('click', () => {
+    walletsOn = !walletsOn;
+    toggleWallets.setAttribute('aria-pressed', String(walletsOn));
+    document.querySelectorAll('.wallet-block').forEach(el => {
+      el.hidden = !walletsOn;
+    });
+    showToast(walletsOn ? 'Wallets on — "or" shown' : 'Wallets off — "or" hidden');
+  });
+
+  // Jump to checkout
+  document.querySelectorAll('[data-scroll]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = document.getElementById(btn.dataset.scroll);
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  });
+
+  document.querySelectorAll('[data-demo]').forEach(btn => {
+    btn.addEventListener('click', () => showToast(`Demo: ${btn.dataset.demo}`));
+  });
+
+  document.querySelectorAll('[data-edit]').forEach(btn => {
+    btn.addEventListener('click', () => showToast('Demo: inline email edit'));
+  });
+
+  // Hold timer
+  let secs = 166;
+  const timers = document.querySelectorAll('[data-timer]');
+  setInterval(() => {
+    secs = secs > 1 ? secs - 1 : 166;
+    const mm = String(Math.floor(secs / 60)).padStart(2, '0');
+    const ss = String(secs % 60).padStart(2, '0');
+    timers.forEach(t => { t.textContent = `${mm}:${ss}`; });
+  }, 1000);
+
+  // Direction B ticker
+  const ticker = document.getElementById('liveTicker');
+  const feed = [
+    'Lucas just unlocked · IQ 112',
+    'Sofia just unlocked · IQ 124',
+    'Jonas just unlocked · IQ 106',
+    'Marie just unlocked · IQ 131'
+  ];
+  let fi = 0;
+  setInterval(() => {
+    fi = (fi + 1) % feed.length;
+    ticker.textContent = feed[fi];
+  }, 3800);
+})();
+</script>
+</body>
+</html>

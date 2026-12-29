@@ -1,13 +1,19 @@
-/** Combined /test analytics filter: current quiz, historical Q2 ids, and the active halfway split. */
+/** Combined /test analytics filter: current quiz, historical Q2/halfway ids, and the active offer split. */
 export const TEST_ANALYTICS_FLOW = "test";
 export const TEST_ORIGINAL_VARIANT = "default";
-export const TEST_SPLIT_VARIANT = "horizon";
+export const TEST_SPLIT_VARIANT = "offer_b";
+export const TEST_HORIZON_VARIANT = "horizon";
 export const TEST_CIRCLES_VARIANT = "circles";
 export const TEST_RETIRED_VARIANT = "triangles";
-export const TEST_HISTORICAL_FLOWS = [TEST_CIRCLES_VARIANT, TEST_RETIRED_VARIANT] as const;
+export const TEST_HISTORICAL_FLOWS = [
+  TEST_CIRCLES_VARIANT,
+  TEST_RETIRED_VARIANT,
+  TEST_HORIZON_VARIANT,
+] as const;
 export const TEST_SPLIT_FLOWS = [
   TEST_ORIGINAL_VARIANT,
   TEST_SPLIT_VARIANT,
+  TEST_HORIZON_VARIANT,
   TEST_CIRCLES_VARIANT,
   TEST_RETIRED_VARIANT,
 ] as const;
@@ -26,7 +32,7 @@ export type ExperimentState = {
 
 /** Currently active /test split experiment managed from /funnel. */
 export const ACTIVE_TEST_EXPERIMENT = {
-  id: "test_half_v1",
+  id: "test_offer_v1",
   variantA: TEST_ORIGINAL_VARIANT,
   variantB: TEST_SPLIT_VARIANT,
   labelA: "A · original",

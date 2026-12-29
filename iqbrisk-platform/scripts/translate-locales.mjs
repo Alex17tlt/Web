@@ -492,7 +492,7 @@ function modeConfig(mode) {
     case "quiz":
       return {
         skip: shouldSkipQuiz,
-        note: `Note: In questions.q10.options, a..e are space objects and f ("Submarine") is the odd one out. In questions.q23, overtaking 3rd place puts you in 3rd place (option c). In questions.q33.options, keep all 6 options as distinct single concrete nouns, with option d translating "Station". On the horizon halfway screen, keep the HTML tag <em> in horizon.title and keep the digits 2%. Keep "IQ" in horizon.iq. Keep horizon.start, horizon.pace, horizon.logic, horizon.logicVal and horizon.btn short so the card and chips do not overflow.`,
+        note: `Note: In questions.q10.options, a..e are space objects and f ("Submarine") is the odd one out. In questions.q23, overtaking 3rd place puts you in 3rd place (option c). In questions.q33.options, keep all 6 options as distinct single concrete nouns, with option d translating "Station". On the horizon halfway screen, keep the HTML tag <em> in horizon.title and keep the digits 2%. Keep "IQ" in horizon.iq. Keep horizon.start, horizon.pace, horizon.logic, horizon.logicVal and horizon.btn short so the card and chips do not overflow. In offer.offerB, localize each entry of offer.offerB.tickerNames into a common, natural first name used in the target language (18 distinct names, no English repeats unless normal in that language); preserve placeholders ({name}, {iq}, {code}, {d}, {tp}, {mp}, {date}, {sup}, {t}, {r}) and HTML tags (<em>, <b>, <a>); keep offer.offerB button/tile/label strings short so mobile UI does not overflow.`,
       };
     case "member-test":
       return {

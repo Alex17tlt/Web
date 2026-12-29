@@ -1047,7 +1047,7 @@ function FlowComparisonTable({
           Сплит-тест /test: A против B
         </h3>
         <p className="mt-1 text-xs text-muted">
-          Только трафик /test (отдельный поток /quiz не участвует и не затрагивается при выборе победителя). A — исходный экран середины. B — новый экран с кривой прогресса. Посетитель остаётся в своём варианте при повторных заходах.
+          Только трафик /test (отдельный поток /quiz не участвует и не затрагивается при выборе победителя). A — текущий экран оффера (#offer). B — новый экран оффера (Direction B). Посетитель остаётся в своём варианте при повторных заходах.
         </p>
       </div>
       <div className="overflow-x-auto">
@@ -1087,7 +1087,7 @@ function FlowComparisonTable({
                         </span>
                       )}
                     </div>
-                    <div className="text-xs text-muted">{row.flowId === "default" ? "Середина: текущий экран" : row.flowId === TEST_SPLIT_VARIANT ? "Середина: новый экран с визуалом (топ 2%)" : row.flowId === "quiz" ? "/quiz" : row.flowId}</div>
+                    <div className="text-xs text-muted">{row.flowId === "default" ? "Оффер: текущий экран (#offer)" : row.flowId === TEST_SPLIT_VARIANT ? "Оффер: новый экран (Direction B)" : row.flowId === "quiz" ? "/quiz" : row.flowId}</div>
                   </td>
                   <td className="px-4 py-3 text-right tabular-nums">{continuedLabel(trafficShare)}</td>
                   <td className="px-4 py-3 text-right tabular-nums">{row.visitors.toLocaleString()}</td>
@@ -1529,7 +1529,7 @@ function AnalyticsHeader({
             /quiz
           </a>
           {availableFlows
-            .filter((f) => f.id !== "default" && f.id !== "quiz" && f.id !== "circles" && f.id !== "triangles" && f.id !== "half_v2" && f.id !== TEST_SPLIT_VARIANT)
+            .filter((f) => f.id !== "default" && f.id !== "quiz" && f.id !== "circles" && f.id !== "triangles" && f.id !== "half_v2" && f.id !== "horizon" && f.id !== TEST_SPLIT_VARIANT)
             .map((f) => (
               <a
                 key={f.id}
@@ -2003,16 +2003,8 @@ export default async function FunnelPage({
         selectedFlowId,
         selectedCountry,
       );
-      const showHalfSplit = activeFlow === TEST_ANALYTICS_FLOW || activeFlow === "all";
-      const halfSplit = showHalfSplit
-        ? cachedReport(
-            "q2SplitConversionReport",
-            () => q2SplitConversionReport(since, until, selectedCountry),
-            since,
-            until,
-            selectedCountry,
-          )
-        : null;
+      // Active /test split is now #offer (Direction B), not #half.
+      const halfSplit = null;
       // Split steps into quiz questions and post-quiz lead/checkout steps
       const quizEndIndex = rows.findIndex((r) => AFTER_QUIZ_STEPS.includes(r.id));
       const questionRows = quizEndIndex === -1 ? rows : rows.slice(0, quizEndIndex);
