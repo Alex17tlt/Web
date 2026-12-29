@@ -987,12 +987,7 @@ quiz(s){
   return `${s.intro?'':`<div class="qn">${fill(CHROME.qCounter,{n:n,total:QUIZ.length})}</div>`}<h1>${s.title}</h1><p class="sub">${s.sub}</p>${visual(s.v)}
   <p class="pick">${CHROME.pick}</p><div class="opts ${cls}">${s.opts.map((o,i)=>`<button class="opt${st.ans[s.id]===i?' sel':''}" data-i="${i}">${optHTML(o,big)}</button>`).join('')}</div>`;
 },
-info(){if(st.flow==='horizon')return horizonHalf();
-  const hi=S.findIndex(x=>x.id==='half'),done=QUIZ.filter(q=>S.indexOf(q)<hi),nb=done.length,na=QUIZ.length-nb,pc=Math.round(nb/QUIZ.length*100);
-  return `<div class="vis" style="margin-top:12px"><svg width="150" height="150" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="#E8E5F3" stroke-width="12"/><circle cx="60" cy="60" r="50" fill="none" stroke="url(#lg)" stroke-width="12" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="${314*(1-nb/QUIZ.length)}" transform="rotate(-90 60 60)"/><text x="60" y="66" text-anchor="middle" font-family="Manrope,Arial,sans-serif" font-weight="800" font-size="24" fill="#17142B">${pc}%</text></svg></div>
-  <h1>${PACK.half.title}</h1><p class="sub">${fill(PACK.half.sub,{nb:nb,total:QUIZ.length,na:na})}</p>
-  <div class="box"><ul class="list">${PACK.half.tips.map(function(t){return '<li>'+t+'</li>'}).join('')}</ul></div>
-  <button class="btn" data-next>${PACK.half.btn}</button>`},
+info(){return horizonHalf();},
 single(s){const il=s.ill;return `<h1>${s.title}</h1><p class="sub">${s.sub}</p><div class="rows${il?' ill '+il:''}">${s.opts.map((o,i)=>`<button class="row${st.prof[s.id]===o?' sel':''}" data-o="${o}">${il?`${illus(il,i)}<span class="tx">${o}</span><span class="rd"></span>`:`<span class="rd"></span>${o}`}</button>`).join('')}</div>`},
 multi(s){const sel=st.prof[s.id]||[];return `<h1>${s.title}</h1><p class="sub">${s.sub}</p><div class="rows">${s.opts.map(o=>`<button class="row multi${sel.includes(o)?' sel':''}" data-o="${o}"><span class="rd"></span>${o}</button>`).join('')}</div><div class="sticky"><button class="btn" data-next ${sel.length?'':'disabled'}>${UI2.cont}</button></div>`},
 email(){return `<h1>${PACK.email.title}</h1><p class="sub">${PACK.email.sub}</p>
@@ -1193,9 +1188,9 @@ function render(){
   if(app.dataset.sid===S[i].id)return;   // same screen: don't redraw (keeps typed text in inputs)
   app.dataset.sid=S[i].id; cur=i; const s=S[i];
   document.documentElement.classList.toggle('quizfit',s.type==='quiz');
-  document.documentElement.classList.toggle('halffit',s.id==='half'&&st.flow==='horizon');
+  document.documentElement.classList.toggle('halffit',s.id==='half');
   document.body.style.overflow='';
-  const compactHalf=s.id==='half'&&st.flow==='horizon'&&(window.innerHeight||0)<700;
+  const compactHalf=s.id==='half'&&(window.innerHeight||0)<700;
   const novis=s.type==='quiz'&&!s.v;
   app.innerHTML=`<section class="scr${s.compact||compactHalf?' compact':''}${novis?' novis':''}">${R[s.type](s)}</section>`;
   bar.style.width=quizBarPct(i)+'%';
@@ -1709,7 +1704,7 @@ function bind(s){
   app.querySelectorAll('canvas.plate').forEach(cv=>(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>drawPlate(cv)));
   app.querySelectorAll('svg.ebb').forEach(animateEbb);
   app.querySelectorAll('[data-next]').forEach(b=>b.onclick=next);
-  if(s.id==='half'&&st.flow==='horizon')startHorizonArc();
+  if(s.id==='half')startHorizonArc();
   if(s.type==='quiz')app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{app.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');st.ans[s.id]=+b.dataset.i;st.times[s.id]=Math.round(performance.now()-qT0);save();timers.push(setTimeout(next,320))});
   if(s.type==='single')app.querySelectorAll('.row').forEach(b=>b.onclick=()=>{app.querySelectorAll('.row').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');st.prof[s.id]=b.dataset.o;save();timers.push(setTimeout(next,320))});
   if(s.type==='likert')app.querySelectorAll('.lkb').forEach(b=>b.onclick=()=>{app.querySelectorAll('.lkb').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');st.prof[s.id]=+b.dataset.n;save();timers.push(setTimeout(next,320))});

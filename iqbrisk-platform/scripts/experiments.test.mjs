@@ -1,5 +1,8 @@
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
 import { test } from "node:test";
+import { fileURLToPath } from "node:url";
 import {
   ACTIVE_TEST_EXPERIMENT,
   isHistoricalTestFlow,
@@ -8,6 +11,9 @@ import {
   resolveExperimentFlow,
   TEST_SPLIT_FLOWS,
 } from "../src/lib/test-flows.ts";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const testHtml = fs.readFileSync(path.join(__dirname, "../public/test/index.html"), "utf8");
 
 test("ACTIVE_TEST_EXPERIMENT config is complete and wired into TEST_SPLIT_FLOWS", () => {
   assert.ok(TEST_SPLIT_FLOWS.includes(ACTIVE_TEST_EXPERIMENT.variantA));
@@ -88,4 +94,26 @@ test("resolveExperimentFlow honors 0% and 100% trafficB even when status is runn
     ),
     "offer_b",
   );
+});
+
+test("/test always renders the winning horizon #half screen regardless of st.flow", () => {
+  assert.match(testHtml, /info\(\)\{return horizonHalf\(\);?\}/);
+  assert.doesNotMatch(testHtml, /PACK\.half\b/);
+  assert.doesNotMatch(testHtml, /st\.flow\s*===\s*'horizon'/);
+  assert.match(testHtml, /classList\.toggle\('halffit',s\.id==='half'\)/);
+  assert.match(testHtml, /const compactHalf=s\.id==='half'&&\(window\.innerHeight\|\|0\)<700;/);
+  assert.match(testHtml, /if\(s\.id==='half'\)startHorizonArc\(\);/);
+});
+
+test("historical /test variants are not left as live st.flow gates in public/test/index.html", () => {
+  const activeVariants = new Set([ACTIVE_TEST_EXPERIMENT.variantA, ACTIVE_TEST_EXPERIMENT.variantB]);
+  const gatedFlows = new Set(
+    [...testHtml.matchAll(/st\.flow\s*===\s*'([^']+)'/g)].map((m) => m[1]),
+  );
+  for (const flow of gatedFlows) {
+    assert.ok(
+      activeVariants.has(flow) || flow === "triangles",
+      `public/test/index.html still gates UI on non-active flow "${flow}". Promote the winner or remove the dead branch.`,
+    );
+  }
 });

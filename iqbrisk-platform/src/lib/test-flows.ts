@@ -2,6 +2,10 @@
  * Single source of truth for the active `/test` A/B split experiment.
  *
  * HOW TO START A NEW `/test` SPLIT TEST (usually only 3 files to touch):
+ *  0. First, promote the PREVIOUS experiment's winner in `public/test/index.html` (and/or
+ *     `content/quiz-flows.json` if it changed step order): if B won, remove its `st.flow === '<old_b>'`
+ *     guards and delete the losing A branch BEFORE replacing `TEST_SPLIT_VARIANT`. Moving an
+ *     unpromoted winner into `TEST_HISTORICAL_FLOWS` silently reverts all new traffic to the loser.
  *  1. Add the new flow key (same `order` as `default`, or a new order) to `content/quiz-flows.json`.
  *  2. Here in `src/lib/test-flows.ts`:
  *       - Move the previous `TEST_SPLIT_VARIANT` into `TEST_HISTORICAL_FLOWS`.
