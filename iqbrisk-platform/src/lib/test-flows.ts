@@ -74,6 +74,44 @@ export const ACTIVE_TEST_EXPERIMENT = {
   descB: "Оффер: новый экран (Direction B)",
 } as const;
 
+export type ExperimentTableConfig = {
+  isOfferTest: boolean;
+  /** Step used as the primary conversion denominator, or `null` to use first-step visitors. */
+  denominatorStep: string | null;
+  showOfferColumn: boolean;
+  conversionLabel: string;
+  clickRateLabel: string | null;
+  revenuePerLabel: string;
+};
+
+/**
+ * Derives `FlowComparisonTable` denominator and column settings from the active experiment:
+ * post-quiz/offer tests divide by `fromStep` (e.g. `offer`), while question tests divide by `visitors`.
+ */
+export function experimentTableConfig(
+  exp: { placement: SplitPlacement; fromStep: string } = ACTIVE_TEST_EXPERIMENT,
+): ExperimentTableConfig {
+  const isOfferTest = exp.placement === "post_quiz";
+  if (isOfferTest) {
+    return {
+      isOfferTest: true,
+      denominatorStep: exp.fromStep,
+      showOfferColumn: true,
+      conversionLabel: "Конверсия (оффер → триал)",
+      clickRateLabel: "Оффер → клик",
+      revenuePerLabel: "Выручка / оффер",
+    };
+  }
+  return {
+    isOfferTest: false,
+    denominatorStep: null,
+    showOfferColumn: false,
+    conversionLabel: "Конверсия",
+    clickRateLabel: null,
+    revenuePerLabel: "Выручка / визит",
+  };
+}
+
 export function isTestStoredFlow(flowId?: string | null): boolean {
   return Boolean(flowId && (TEST_SPLIT_FLOWS as readonly string[]).includes(flowId));
 }

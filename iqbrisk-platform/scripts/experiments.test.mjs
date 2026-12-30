@@ -5,6 +5,7 @@ import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import {
   ACTIVE_TEST_EXPERIMENT,
+  experimentTableConfig,
   isHistoricalTestFlow,
   isTestStoredFlow,
   normalizeExperimentTraffic,
@@ -122,4 +123,22 @@ test("ensureSession auto-mounting pre-opened card fields does not fire pay_click
   assert.match(testHtml, /if\(app\.querySelector\('#cocard'\)\?\.classList\.contains\('open'\)\)showCardFields\(false\);/);
   assert.match(testHtml, /function showCardFields\(track=true\)/);
   assert.match(testHtml, /el\.on\('focus',\(\)=>\{trackCardClick\(\);/);
+});
+
+test("experimentTableConfig uses fromStep denominator for post_quiz offer tests and visitors for question tests", () => {
+  const offerCfg = experimentTableConfig({ placement: "post_quiz", fromStep: "offer" });
+  assert.equal(offerCfg.isOfferTest, true);
+  assert.equal(offerCfg.denominatorStep, "offer");
+  assert.equal(offerCfg.showOfferColumn, true);
+  assert.equal(offerCfg.conversionLabel, "Конверсия (оффер → триал)");
+  assert.equal(offerCfg.clickRateLabel, "Оффер → клик");
+  assert.equal(offerCfg.revenuePerLabel, "Выручка / оффер");
+
+  const questionCfg = experimentTableConfig({ placement: "half", fromStep: "half" });
+  assert.equal(questionCfg.isOfferTest, false);
+  assert.equal(questionCfg.denominatorStep, null);
+  assert.equal(questionCfg.showOfferColumn, false);
+  assert.equal(questionCfg.conversionLabel, "Конверсия");
+  assert.equal(questionCfg.clickRateLabel, null);
+  assert.equal(questionCfg.revenuePerLabel, "Выручка / визит");
 });

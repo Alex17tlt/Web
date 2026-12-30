@@ -18,6 +18,7 @@ import {
   renewalForecastReport,
   resolveDateBounds,
   revenueReport,
+  splitGuardrailsReport,
   trialRenewalReport,
   type CardCheckoutReport,
   type CheckoutFormReport,
@@ -32,11 +33,12 @@ import {
   type RevenueReport,
   type SplitConversionReport,
   type SplitConversionRow,
+  type VariantGuardrails,
 } from "@/lib/funnel";
 import { formatChargedPrices, type RenewalForecast, type TrialRenewalCohort } from "@/lib/revenue-metrics";
 import { getExperiment } from "@/lib/experiments";
 import { analyticsFlowLabel, getQuizFlows, isAnalyticsFlowParam, normalizeAnalyticsFlow, AFTER_QUIZ_STEPS, TEST_ANALYTICS_FLOW, TEST_SPLIT_FLOWS, TEST_SPLIT_VARIANT } from "@/lib/quiz-flows";
-import { ACTIVE_TEST_EXPERIMENT } from "@/lib/test-flows";
+import { ACTIVE_TEST_EXPERIMENT, experimentTableConfig } from "@/lib/test-flows";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { DateRangeFilter } from "./DateRangeFilter";
 import { CountryPicker } from "./CountryPicker";
@@ -976,19 +978,51 @@ function PaymentMethodsSection({ groups }: { groups: PaymentMethodGroup[] }) {
   );
 }
 
+function stepRate(part: number, whole: number): number | null {
+  return whole > 0 ? (part / whole) * 100 : null;
+}
+
+function StepCountCell({
+  value,
+  prev,
+  emphasize = false,
+}: {
+  value: number;
+  prev?: number;
+  emphasize?: boolean;
+}) {
+  const rate = prev !== undefined ? stepRate(value, prev) : null;
+  return (
+    <td className={`px-4 py-3 text-right tabular-nums ${emphasize ? "font-extrabold text-ink" : ""}`}>
+      <div>{value.toLocaleString()}</div>
+      {prev !== undefined && (
+        <div className="text-[11px] font-medium text-muted">{continuedLabel(rate)}</div>
+      )}
+    </td>
+  );
+}
+
 function FlowComparisonTable({
   comparison,
   activeFlow,
   experiment,
+  guardrails,
 }: {
   comparison: FlowComparisonRow[];
   activeFlow: string;
   experiment?: ExperimentView | null;
+  guardrails?: Record<string, VariantGuardrails> | null;
 }) {
   // The split test only targets /test (original vs new); never mix /quiz or other flows in here.
   const rows = comparison.filter((row) => row.flowId === "default" || row.flowId === TEST_SPLIT_VARIANT);
-  const bestRate = Math.max(...rows.map((r) => r.conversionRate ?? 0));
+  const cfg = experimentTableConfig(ACTIVE_TEST_EXPERIMENT);
+  const denomFor = (row: FlowComparisonRow) => (cfg.isOfferTest ? row.fromStepCount : row.visitors);
+  const primaryRateFor = (row: FlowComparisonRow) => stepRate(row.boughtTrial, denomFor(row));
+  const bestRate = Math.max(...rows.map((r) => primaryRateFor(r) ?? 0));
   const visitorsTotal = rows.reduce((sum, row) => sum + row.visitors, 0);
+  const skippedCurrencies = guardrails
+    ? [...new Set(rows.flatMap((row) => guardrails[row.flowId]?.skippedCurrencies ?? []))].sort()
+    : [];
 
   return (
     <div className="card overflow-hidden">
@@ -1009,18 +1043,22 @@ function FlowComparisonTable({
               <th className="px-4 py-3 text-right">Посетители</th>
               <th className="px-4 py-3 text-right">Прошли квиз</th>
               <th className="px-4 py-3 text-right">Указали почту</th>
-              <th className="px-4 py-3 text-right">Увидели оплату</th>
-              <th className="px-4 py-3 text-right">Нажали Pay</th>
+              {cfg.showOfferColumn && <th className="px-4 py-3 text-right">Увидели оффер</th>}
+              <th className="px-4 py-3 text-right">Увидели способы оплаты</th>
+              <th className="px-4 py-3 text-right">Кликнули по способу оплаты</th>
+              {cfg.clickRateLabel && <th className="px-4 py-3 text-right">{cfg.clickRateLabel}</th>}
               <th className="px-4 py-3 text-right">Купили триал</th>
-              <th className="px-4 py-3 text-right">Конверсия</th>
+              <th className="px-4 py-3 text-right">{cfg.conversionLabel}</th>
             </tr>
           </thead>
           <tbody>
             {rows.map((row) => {
-              const isBest = bestRate > 0 && row.conversionRate === bestRate && rows.length > 1;
+              const primaryRate = primaryRateFor(row);
+              const isBest = bestRate > 0 && primaryRate === bestRate && rows.length > 1;
               const isActive = row.flowId === activeFlow;
               const trafficShare = visitorsTotal > 0 ? (row.visitors / visitorsTotal) * 100 : null;
               const variantLabel = row.flowId === "default" ? "A · original" : row.flowId === TEST_SPLIT_VARIANT ? "B · new" : row.name;
+              const clickRate = cfg.clickRateLabel ? stepRate(row.clickedPayment, row.fromStepCount) : null;
               return (
                 <tr
                   key={row.flowId}
@@ -1040,14 +1078,20 @@ function FlowComparisonTable({
                     <div className="text-xs text-muted">{row.flowId === ACTIVE_TEST_EXPERIMENT.variantA ? ACTIVE_TEST_EXPERIMENT.descA : row.flowId === ACTIVE_TEST_EXPERIMENT.variantB ? ACTIVE_TEST_EXPERIMENT.descB : row.flowId === "quiz" ? "/quiz" : row.flowId}</div>
                   </td>
                   <td className="px-4 py-3 text-right tabular-nums">{continuedLabel(trafficShare)}</td>
-                  <td className="px-4 py-3 text-right tabular-nums">{row.visitors.toLocaleString()}</td>
-                  <td className="px-4 py-3 text-right tabular-nums">{row.completedQuiz.toLocaleString()}</td>
-                  <td className="px-4 py-3 text-right tabular-nums">{row.emailLeads.toLocaleString()}</td>
-                  <td className="px-4 py-3 text-right tabular-nums">{row.openedPayment.toLocaleString()}</td>
-                  <td className="px-4 py-3 text-right tabular-nums">{row.clickedPayment.toLocaleString()}</td>
-                  <td className="px-4 py-3 text-right tabular-nums font-extrabold text-ink">{row.boughtTrial.toLocaleString()}</td>
+                  <StepCountCell value={row.visitors} />
+                  <StepCountCell value={row.completedQuiz} prev={row.visitors} />
+                  <StepCountCell value={row.emailLeads} prev={row.completedQuiz} />
+                  {cfg.showOfferColumn && <StepCountCell value={row.sawOffer} prev={row.emailLeads} />}
+                  <StepCountCell value={row.openedPayment} prev={cfg.showOfferColumn ? row.sawOffer : row.emailLeads} />
+                  <StepCountCell value={row.clickedPayment} prev={row.openedPayment} />
+                  {cfg.clickRateLabel && (
+                    <td className="px-4 py-3 text-right tabular-nums font-semibold text-ink">
+                      {continuedLabel(clickRate)}
+                    </td>
+                  )}
+                  <StepCountCell value={row.boughtTrial} prev={row.clickedPayment} emphasize />
                   <td className="px-4 py-3 text-right tabular-nums font-extrabold text-brand">
-                    {continuedLabel(row.conversionRate)}
+                    {continuedLabel(primaryRate)}
                   </td>
                 </tr>
               );
@@ -1055,6 +1099,75 @@ function FlowComparisonTable({
           </tbody>
         </table>
       </div>
+      {guardrails && (
+        <div className="border-t border-line bg-surface-2/15">
+          <div className="px-5 pt-3 pb-1">
+            <h4 className="text-xs font-bold uppercase tracking-wider text-muted">
+              Качество и деньги (когорта)
+            </h4>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-sm">
+              <thead className="border-b border-line bg-surface-2/20 text-xs font-semibold uppercase tracking-wider text-muted">
+                <tr>
+                  <th className="px-4 py-2.5">Вариант</th>
+                  <th className="px-4 py-2.5 text-right">Апселы</th>
+                  <th className="px-4 py-2.5 text-right">Возвраты триала</th>
+                  <th className="px-4 py-2.5 text-right">Отмены</th>
+                  <th className="px-4 py-2.5 text-right">Продления</th>
+                  <th className="px-4 py-2.5 text-right">{cfg.revenuePerLabel}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((row) => {
+                  const g = guardrails[row.flowId];
+                  if (!g) return null;
+                  const variantLabel = row.flowId === "default" ? "A · original" : row.flowId === TEST_SPLIT_VARIANT ? "B · new" : row.name;
+                  const denom = denomFor(row);
+                  const revPerViewer = denom > 0 ? Math.round(g.cohortRevenueUsdCents / denom) : null;
+                  const isActive = row.flowId === activeFlow;
+                  return (
+                    <tr
+                      key={`${row.flowId}-guardrails`}
+                      className={`border-t border-line/70 ${isActive ? "bg-brand/5" : "hover:bg-surface-2/40"}`}
+                    >
+                      <td className="px-4 py-2.5 font-bold text-ink">{variantLabel}</td>
+                      <td className="px-4 py-2.5 text-right tabular-nums">
+                        <div className="font-semibold text-ink">{g.upsellCount.toLocaleString()}</div>
+                        <div className="text-[11px] font-medium text-muted">{continuedLabel(g.upsellTakeRate)}</div>
+                      </td>
+                      <td className="px-4 py-2.5 text-right tabular-nums">
+                        <div className="font-semibold text-ink">{g.trialRefundedCount.toLocaleString()}</div>
+                        <div className="text-[11px] font-medium text-muted">{continuedLabel(g.trialRefundRate)}</div>
+                      </td>
+                      <td className="px-4 py-2.5 text-right tabular-nums">
+                        <div className="font-semibold text-ink">{g.trialCanceledCount.toLocaleString()}</div>
+                        <div className="text-[11px] font-medium text-muted">{continuedLabel(g.trialCancelRate)}</div>
+                      </td>
+                      <td className="px-4 py-2.5 text-right tabular-nums">
+                        <div className="font-semibold text-ink">{continuedLabel(g.renewal.rate)}</div>
+                        <div className="text-[11px] font-medium text-muted">
+                          {g.renewal.matured === 0
+                            ? "ещё не созрели"
+                            : `${g.renewal.converted.toLocaleString()} из ${g.renewal.matured.toLocaleString()}`}
+                        </div>
+                      </td>
+                      <td className="px-4 py-2.5 text-right tabular-nums">
+                        <div className="font-extrabold text-ink">{revPerViewer === null ? "—" : usd(revPerViewer)}</div>
+                        <div className="text-[11px] font-medium text-muted">всего {usd(g.cohortRevenueUsdCents)}</div>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+          <p className="border-t border-line/60 px-5 py-2 text-[11px] text-muted">
+            Чекауты когорты за выбранный период (возвраты исключены из апселов и выручки; продления и отмены привязаны к тем же триалам).
+            {skippedCurrencies.length > 0 ? ` Без курса USD: ${skippedCurrencies.join(", ")}.` : ""}
+          </p>
+        </div>
+      )}
       {experiment && <ExperimentControl experiment={experiment} />}
     </div>
   );
@@ -2211,6 +2324,13 @@ export default async function FunnelPage({
 
       {(activeFlow === "all" || activeFlow === TEST_ANALYTICS_FLOW || activeFlow === "default" || activeFlow === TEST_SPLIT_VARIANT) && (() => {
         const exp = getExperiment(ACTIVE_TEST_EXPERIMENT.id);
+        const guardrails = cachedReport(
+          `splitGuardrailsReport:${ACTIVE_TEST_EXPERIMENT.id}`,
+          () => splitGuardrailsReport(since, until, [ACTIVE_TEST_EXPERIMENT.variantA, ACTIVE_TEST_EXPERIMENT.variantB], selectedCountry),
+          since,
+          until,
+          selectedCountry,
+        );
         const experimentView: ExperimentView = {
           id: exp.id,
           status: exp.status,
@@ -2219,7 +2339,7 @@ export default async function FunnelPage({
           labelB: ACTIVE_TEST_EXPERIMENT.labelB,
           updatedAt: exp.updatedAt ? exp.updatedAt.toISOString() : null,
         };
-        return <FlowComparisonTable comparison={comparison} activeFlow={activeFlow} experiment={experimentView} />;
+        return <FlowComparisonTable comparison={comparison} activeFlow={activeFlow} experiment={experimentView} guardrails={guardrails} />;
       })()}
 
       {/* Visual Macro Milestone Funnel */}

@@ -1,5 +1,5 @@
 import { cache as requestCache } from "react";
-import { and, count, countDistinct, eq, gt, gte, inArray, isNotNull, isNull, lt, lte, min } from "drizzle-orm";
+import { and, count, countDistinct, eq, gt, gte, inArray, isNotNull, isNull, lt, lte, min, or } from "drizzle-orm";
 import { db } from "@/db";
 import { checkouts, funnelEvents, reportPurchases, subscriptionRenewals, subscriptions, users } from "@/db/schema";
 import { config } from "./config";
@@ -12,6 +12,7 @@ import {
   type TrialRenewalCohort,
 } from "./revenue-metrics";
 import { getFlowSteps, getQuizFlows, storedFlowCacheKey, TEST_ANALYTICS_FLOW, TEST_SPLIT_FLOWS, TEST_SPLIT_VARIANT } from "./quiz-flows";
+import { ACTIVE_TEST_EXPERIMENT, experimentTableConfig } from "./test-flows";
 
 export const FUNNEL_STEPS = getFlowSteps("default");
 
@@ -843,6 +844,8 @@ export type FlowComparisonRow = {
   visitors: number;
   completedQuiz: number;
   emailLeads: number;
+  sawOffer: number;
+  fromStepCount: number;
   openedPayment: number;
   clickedPayment: number;
   boughtTrial: number;
@@ -854,6 +857,7 @@ export type FlowComparisonRow = {
 /** Summary metrics comparison across all active test variants. One pass over the shared event rows. */
 export function funnelComparisonReport(since: Date | null, until: Date | null = null, country?: string | null): FlowComparisonRow[] {
   const flows = getQuizFlows();
+  const tableCfg = experimentTableConfig(ACTIVE_TEST_EXPERIMENT);
   const byFlow = new Map<string, { steps: Map<string, number>; clickers: Set<string> }>();
   for (const row of getEventRows(since, until, null, country)) {
     let counts = byFlow.get(row.flow);
@@ -877,6 +881,8 @@ export function funnelComparisonReport(since: Date | null, until: Date | null = 
     const visitors = firstStepId ? people(firstStepId) : 0;
     const completedQuiz = people("analyzing");
     const emailLeads = people("email");
+    const sawOffer = people("offer");
+    const fromStepCount = tableCfg.denominatorStep ? people(tableCfg.denominatorStep) : visitors;
     const openedPayment = people("checkout");
     const clickedPayment = clickers.size;
     const boughtTrial = people("trial");
@@ -887,6 +893,8 @@ export function funnelComparisonReport(since: Date | null, until: Date | null = 
       visitors,
       completedQuiz,
       emailLeads,
+      sawOffer,
+      fromStepCount,
       openedPayment,
       clickedPayment,
       boughtTrial,
@@ -904,6 +912,152 @@ export function funnelComparisonReport(since: Date | null, until: Date | null = 
     rowFor(TEST_SPLIT_VARIANT, "/test new", [TEST_SPLIT_VARIANT]),
     ...otherFlows.map((flow) => rowFor(flow.id, flow.name, [flow.id])),
   ];
+}
+
+export type VariantGuardrails = {
+  trialGrossCount: number;
+  trialRefundedCount: number;
+  trialRefundRate: number | null;
+  trialCanceledCount: number;
+  trialCancelRate: number | null;
+  upsellCount: number;
+  upsellTakeRate: number | null;
+  cohortRevenueUsdCents: number;
+  skippedCurrencies: string[];
+  renewal: TrialRenewalCohort;
+};
+
+/**
+ * Cohort guardrail metrics per split variant for paid/fulfilled checkouts created in `[since, until)`.
+ * Refunded charges are excluded from `upsellCount` and `cohortRevenueUsdCents`, and renewals are
+ * joined strictly to this cohort's trial checkouts so older trials never leak into a newer split test.
+ */
+export function splitGuardrailsReport(
+  since: Date | null,
+  until: Date | null,
+  variantIds: string[],
+  country?: string | null,
+): Record<string, VariantGuardrails> {
+  const result: Record<string, VariantGuardrails> = {};
+
+  for (const flowId of variantIds) {
+    const flowFilter = checkoutFlowFilter(flowId);
+    const filters = [
+      inArray(checkouts.status, ["paid", "fulfilled"]),
+      since ? gte(checkouts.createdAt, since) : null,
+      until ? lt(checkouts.createdAt, until) : null,
+      country && country !== "all" ? eq(checkouts.country, country) : null,
+      flowFilter,
+    ].filter((f) => f !== null);
+
+    const rows = db
+      .select({
+        id: checkouts.id,
+        kind: checkouts.kind,
+        amountCents: checkouts.amountCents,
+        currency: checkouts.currency,
+        checkoutRefundedAt: checkouts.refundedAt,
+        reportRefundedAt: reportPurchases.refundedAt,
+      })
+      .from(checkouts)
+      .leftJoin(reportPurchases, eq(reportPurchases.checkoutId, checkouts.id))
+      .where(and(...filters))
+      .all();
+
+    // The reportPurchases join can repeat a checkout; count each once and treat it as refunded if any row is.
+    const unique = new Map<
+      string,
+      { kind: "subscription" | "report"; amountCents: number; currency: string; trialRefunded: boolean; refunded: boolean }
+    >();
+    for (const row of rows) {
+      const trialRefunded = row.checkoutRefundedAt != null;
+      const refunded = trialRefunded || row.reportRefundedAt != null;
+      const existing = unique.get(row.id);
+      if (!existing) {
+        unique.set(row.id, { kind: row.kind, amountCents: row.amountCents, currency: row.currency, trialRefunded, refunded });
+      } else {
+        if (trialRefunded) existing.trialRefunded = true;
+        if (refunded) existing.refunded = true;
+      }
+    }
+
+    const trialCheckoutIds: string[] = [];
+    const skipped = new Set<string>();
+    let trialGrossCount = 0;
+    let trialRefundedCount = 0;
+    let upsellCount = 0;
+    let cohortRevenueUsdCents = 0;
+
+    for (const [id, charge] of unique) {
+      if (charge.kind === "subscription") {
+        trialGrossCount++;
+        trialCheckoutIds.push(id);
+        if (charge.trialRefunded) trialRefundedCount++;
+      }
+      if (charge.refunded) continue;
+      if (charge.kind === "report") upsellCount++;
+      const usd = toUsdCents(charge.amountCents, charge.currency);
+      if (usd == null) skipped.add(charge.currency.toUpperCase());
+      else cohortRevenueUsdCents += usd;
+    }
+
+    const canceledCheckoutIds = new Set<string>();
+    for (let i = 0; i < trialCheckoutIds.length; i += ID_CHUNK) {
+      const ids = trialCheckoutIds.slice(i, i + ID_CHUNK);
+      const subRows = db
+        .selectDistinct({ checkoutId: subscriptions.checkoutId })
+        .from(subscriptions)
+        .where(
+          and(
+            inArray(subscriptions.checkoutId, ids),
+            or(inArray(subscriptions.status, ["canceling", "canceled"]), isNotNull(subscriptions.canceledAt)),
+          ),
+        )
+        .all();
+      for (const r of subRows) {
+        if (r.checkoutId) canceledCheckoutIds.add(r.checkoutId);
+      }
+
+      const renewalRows = db
+        .select({
+          amountCents: subscriptionRenewals.amountCents,
+          currency: subscriptionRenewals.currency,
+        })
+        .from(subscriptionRenewals)
+        .innerJoin(subscriptions, eq(subscriptions.id, subscriptionRenewals.subscriptionId))
+        .where(
+          and(
+            eq(subscriptionRenewals.status, "paid"),
+            isNull(subscriptionRenewals.refundedAt),
+            inArray(subscriptions.checkoutId, ids),
+          ),
+        )
+        .all();
+      for (const r of renewalRows) {
+        const usd = toUsdCents(r.amountCents, r.currency);
+        if (usd == null) skipped.add(r.currency.toUpperCase());
+        else cohortRevenueUsdCents += usd;
+      }
+    }
+
+    const trialNetCount = Math.max(0, trialGrossCount - trialRefundedCount);
+    const trialCanceledCount = canceledCheckoutIds.size;
+
+    result[flowId] = {
+      trialGrossCount,
+      trialRefundedCount,
+      trialRefundRate: shareOf(trialRefundedCount, trialGrossCount),
+      trialCanceledCount,
+      trialCancelRate: shareOf(trialCanceledCount, trialGrossCount),
+      upsellCount,
+      upsellTakeRate: shareOf(upsellCount, trialNetCount),
+      cohortRevenueUsdCents,
+      skippedCurrencies: [...skipped].sort(),
+      renewal: trialRenewalReport(since, until, flowId, country),
+    };
+  }
+
+  return result;
 }
 
 export type PaymentMethodGroup = {
