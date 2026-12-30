@@ -545,8 +545,8 @@ export type FunnelRow = {
   people: number;
   /** Share of the first step who reached this one, 0–100+. Null when nobody reached the first step. */
   continued: number | null;
-  /** Drop-off rate from immediately preceding step (0–100%). Null on the first step or when previous had 0 people. */
-  dropFromPrev?: number | null;
+  /** Drop-off rate leaving this step before reaching the next one (0–100%). Null on the last step or when this step had 0 people. */
+  dropToNext?: number | null;
 };
 
 export type Q2SplitConversionRow = {
@@ -742,26 +742,28 @@ export function funnelReport(since: Date | null, until: Date | null = null, flow
   const baseline = steps.length ? (byStep.get(steps[0].id) ?? 0) : 0;
   const combinedSplit = !flowId || flowId === "all" || flowId === TEST_ANALYTICS_FLOW || flowId === "default";
   const rows: FunnelRow[] = [];
-  let prevPeople: number | null = null;
 
   for (const step of steps) {
     // Merge historical triangles (q02) and current circles (q02b) into one Вопрос 2 row.
     if (combinedSplit && step.id === "q02b") continue;
     const isCombinedQ2 = combinedSplit && step.id === "q02";
     const people = isCombinedQ2 ? combinedQ2People(since, until, flowId, country) : (byStep.get(step.id) ?? 0);
-    let dropFromPrev: number | null = null;
-    if (rows.length > 0 && prevPeople !== null && prevPeople > 0) {
-      const drop = ((prevPeople - people) / prevPeople) * 100;
-      dropFromPrev = Math.max(0, Math.min(100, Math.round(drop * 10) / 10));
-    }
-    prevPeople = people;
     rows.push({
       id: step.id,
       label: isCombinedQ2 ? "Вопрос 2" : step.label,
       people,
       continued: shareOf(people, baseline),
-      dropFromPrev,
+      dropToNext: null,
     });
+  }
+
+  for (let i = 0; i < rows.length - 1; i++) {
+    const current = rows[i]!;
+    const next = rows[i + 1]!;
+    if (current.people > 0) {
+      const drop = ((current.people - next.people) / current.people) * 100;
+      current.dropToNext = Math.max(0, Math.min(100, Math.round(drop * 10) / 10));
+    }
   }
   return rows;
 }

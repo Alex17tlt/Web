@@ -356,7 +356,7 @@ function StepRows({
 }) {
   return rows.flatMap((row) => {
     const reach = row.continued === null ? 0 : Math.min(row.continued, 100);
-    const hasLeak = showDrop && row.dropFromPrev !== null && row.dropFromPrev !== undefined && row.dropFromPrev >= 15;
+    const hasLeak = showDrop && row.dropToNext !== null && row.dropToNext !== undefined && row.dropToNext >= 15;
     const isSplitHalf = Boolean(halfSplit && row.id === "half");
     const main = (
       <tr key={row.id} className="border-t border-line transition-colors hover:bg-surface-2/40">
@@ -378,7 +378,7 @@ function StepRows({
               </span>
               {hasLeak && (
                 <span className="rounded bg-rose-500/10 px-1.5 py-0.5 text-[10px] font-bold text-rose-600">
-                  Отток -{row.dropFromPrev}%
+                  Ушли -{row.dropToNext}%
                 </span>
               )}
             </div>
@@ -388,9 +388,9 @@ function StepRows({
         <td className="px-4 py-2.5 text-right tabular-nums font-medium text-muted">{continuedLabel(row.continued)}</td>
         {showDrop && (
           <td className="px-4 py-2.5 text-right tabular-nums">
-            {row.dropFromPrev !== null && row.dropFromPrev !== undefined ? (
-              <span className={row.dropFromPrev >= 15 ? "font-bold text-rose-600" : row.dropFromPrev > 0 ? "text-muted" : "text-emerald-600"}>
-                {row.dropFromPrev > 0 ? `-${row.dropFromPrev}%` : "0%"}
+            {row.dropToNext !== null && row.dropToNext !== undefined ? (
+              <span className={row.dropToNext >= 15 ? "font-bold text-rose-600" : row.dropToNext > 0 ? "text-muted" : "text-emerald-600"}>
+                {row.dropToNext > 0 ? `-${row.dropToNext}%` : "0%"}
               </span>
             ) : (
               <span className="text-muted">—</span>
@@ -986,20 +986,39 @@ function StepCountCell({
   value,
   prev,
   emphasize = false,
+  isWinningRate = false,
 }: {
   value: number;
   prev?: number;
   emphasize?: boolean;
+  isWinningRate?: boolean;
 }) {
   const rate = prev !== undefined ? stepRate(value, prev) : null;
   return (
     <td className={`px-4 py-3 text-right tabular-nums ${emphasize ? "font-extrabold text-ink" : ""}`}>
       <div>{value.toLocaleString()}</div>
       {prev !== undefined && (
-        <div className="text-[11px] font-medium text-muted">{continuedLabel(rate)}</div>
+        <div
+          className={`text-[11px] ${
+            isWinningRate
+              ? "font-bold text-emerald-700 dark:text-emerald-300"
+              : "font-medium text-muted"
+          }`}
+        >
+          {continuedLabel(rate)}
+        </div>
       )}
     </td>
   );
+}
+
+/** Returns the index of the single clear winner between rows, or null on missing values / displayed ties. */
+function pickWinnerIndex(values: (number | null)[], mode: "max" | "min" = "max", precision = 100): number | null {
+  if (values.length < 2 || values.some((v) => v === null)) return null;
+  const rounded = values.map((v) => Math.round((v as number) * precision));
+  const best = mode === "max" ? Math.max(...rounded) : Math.min(...rounded);
+  const winners = rounded.flatMap((v, i) => (v === best ? [i] : []));
+  return winners.length === 1 ? winners[0]! : null;
 }
 
 function FlowComparisonTable({
@@ -1017,12 +1036,39 @@ function FlowComparisonTable({
   const rows = comparison.filter((row) => row.flowId === "default" || row.flowId === TEST_SPLIT_VARIANT);
   const cfg = experimentTableConfig(ACTIVE_TEST_EXPERIMENT);
   const denomFor = (row: FlowComparisonRow) => (cfg.isOfferTest ? row.fromStepCount : row.visitors);
-  const primaryRateFor = (row: FlowComparisonRow) => stepRate(row.boughtTrial, denomFor(row));
-  const bestRate = Math.max(...rows.map((r) => primaryRateFor(r) ?? 0));
+  const primaryRates = rows.map((row) => stepRate(row.boughtTrial, denomFor(row)));
+  const clickRates = rows.map((row) => (cfg.clickRateLabel ? stepRate(row.clickedPayment, row.fromStepCount) : null));
+  const primaryWinner = pickWinnerIndex(primaryRates);
+  const clickWinner = cfg.clickRateLabel ? pickWinnerIndex(clickRates) : null;
+  const stepWinners = {
+    quiz: pickWinnerIndex(rows.map((r) => stepRate(r.completedQuiz, r.visitors))),
+    email: pickWinnerIndex(rows.map((r) => stepRate(r.emailLeads, r.completedQuiz))),
+    offer: pickWinnerIndex(rows.map((r) => stepRate(r.sawOffer, r.emailLeads))),
+    opened: pickWinnerIndex(rows.map((r) => stepRate(r.openedPayment, cfg.showOfferColumn ? r.sawOffer : r.emailLeads))),
+    clicked: pickWinnerIndex(rows.map((r) => stepRate(r.clickedPayment, r.openedPayment))),
+    trial: pickWinnerIndex(rows.map((r) => stepRate(r.boughtTrial, r.clickedPayment))),
+  };
+  const bestRate = Math.max(...primaryRates.map((r) => r ?? 0));
   const visitorsTotal = rows.reduce((sum, row) => sum + row.visitors, 0);
   const skippedCurrencies = guardrails
     ? [...new Set(rows.flatMap((row) => guardrails[row.flowId]?.skippedCurrencies ?? []))].sort()
     : [];
+  const guardrailRows = rows.map((row) => guardrails?.[row.flowId] ?? null);
+  const guardrailWinners = {
+    upsell: pickWinnerIndex(guardrailRows.map((g) => g?.upsellTakeRate ?? null)),
+    refund: pickWinnerIndex(guardrailRows.map((g) => g?.trialRefundRate ?? null), "min"),
+    cancel: pickWinnerIndex(guardrailRows.map((g) => g?.trialCancelRate ?? null), "min"),
+    renewal: pickWinnerIndex(guardrailRows.map((g) => (g && g.renewal.matured > 0 ? g.renewal.rate : null))),
+    revPer: pickWinnerIndex(
+      rows.map((row, idx) => {
+        const g = guardrailRows[idx];
+        const denom = denomFor(row);
+        return g && denom > 0 ? Math.round(g.cohortRevenueUsdCents / denom) : null;
+      }),
+      "max",
+      1,
+    ),
+  };
 
   return (
     <div className="card overflow-hidden">
@@ -1052,13 +1098,15 @@ function FlowComparisonTable({
             </tr>
           </thead>
           <tbody>
-            {rows.map((row) => {
-              const primaryRate = primaryRateFor(row);
+            {rows.map((row, idx) => {
+              const primaryRate = primaryRates[idx] ?? null;
               const isBest = bestRate > 0 && primaryRate === bestRate && rows.length > 1;
               const isActive = row.flowId === activeFlow;
               const trafficShare = visitorsTotal > 0 ? (row.visitors / visitorsTotal) * 100 : null;
               const variantLabel = row.flowId === "default" ? "A · original" : row.flowId === TEST_SPLIT_VARIANT ? "B · new" : row.name;
-              const clickRate = cfg.clickRateLabel ? stepRate(row.clickedPayment, row.fromStepCount) : null;
+              const clickRate = clickRates[idx] ?? null;
+              const isClickWin = clickWinner === idx;
+              const isPrimaryWin = primaryWinner === idx;
               return (
                 <tr
                   key={row.flowId}
@@ -1079,18 +1127,36 @@ function FlowComparisonTable({
                   </td>
                   <td className="px-4 py-3 text-right tabular-nums">{continuedLabel(trafficShare)}</td>
                   <StepCountCell value={row.visitors} />
-                  <StepCountCell value={row.completedQuiz} prev={row.visitors} />
-                  <StepCountCell value={row.emailLeads} prev={row.completedQuiz} />
-                  {cfg.showOfferColumn && <StepCountCell value={row.sawOffer} prev={row.emailLeads} />}
-                  <StepCountCell value={row.openedPayment} prev={cfg.showOfferColumn ? row.sawOffer : row.emailLeads} />
-                  <StepCountCell value={row.clickedPayment} prev={row.openedPayment} />
+                  <StepCountCell value={row.completedQuiz} prev={row.visitors} isWinningRate={stepWinners.quiz === idx} />
+                  <StepCountCell value={row.emailLeads} prev={row.completedQuiz} isWinningRate={stepWinners.email === idx} />
+                  {cfg.showOfferColumn && (
+                    <StepCountCell value={row.sawOffer} prev={row.emailLeads} isWinningRate={stepWinners.offer === idx} />
+                  )}
+                  <StepCountCell
+                    value={row.openedPayment}
+                    prev={cfg.showOfferColumn ? row.sawOffer : row.emailLeads}
+                    isWinningRate={stepWinners.opened === idx}
+                  />
+                  <StepCountCell value={row.clickedPayment} prev={row.openedPayment} isWinningRate={stepWinners.clicked === idx} />
                   {cfg.clickRateLabel && (
-                    <td className="px-4 py-3 text-right tabular-nums font-semibold text-ink">
+                    <td
+                      className={`px-4 py-3 text-right tabular-nums ${
+                        isClickWin
+                          ? "bg-emerald-500/10 font-extrabold text-emerald-700 dark:text-emerald-300"
+                          : "font-semibold text-ink"
+                      }`}
+                    >
                       {continuedLabel(clickRate)}
                     </td>
                   )}
-                  <StepCountCell value={row.boughtTrial} prev={row.clickedPayment} emphasize />
-                  <td className="px-4 py-3 text-right tabular-nums font-extrabold text-brand">
+                  <StepCountCell value={row.boughtTrial} prev={row.clickedPayment} emphasize isWinningRate={stepWinners.trial === idx} />
+                  <td
+                    className={`px-4 py-3 text-right tabular-nums font-extrabold ${
+                      isPrimaryWin
+                        ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
+                        : "text-brand"
+                    }`}
+                  >
                     {continuedLabel(primaryRate)}
                   </td>
                 </tr>
@@ -1100,13 +1166,23 @@ function FlowComparisonTable({
         </table>
       </div>
       {guardrails && (
-        <div className="border-t border-line bg-surface-2/15">
-          <div className="px-5 pt-3 pb-1">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-muted">
-              Качество и деньги (когорта)
-            </h4>
-          </div>
-          <div className="overflow-x-auto">
+        <details className="group border-t border-line bg-surface-2/15">
+          <summary className="flex cursor-pointer select-none items-center justify-between gap-2 px-5 py-2.5 transition hover:bg-surface-2/40 [&::-webkit-details-marker]:hidden">
+            <div className="flex items-center gap-2">
+              <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-surface-2 text-muted transition-transform group-open:rotate-90">
+                <svg className="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
+                </svg>
+              </div>
+              <h4 className="text-xs font-bold uppercase tracking-wider text-muted">
+                Качество и деньги (когорта)
+              </h4>
+            </div>
+            <span className="hidden text-[11px] text-muted sm:inline">
+              Апселы, возвраты, отмены, продления, выручка
+            </span>
+          </summary>
+          <div className="border-t border-line/70 overflow-x-auto">
             <table className="w-full text-left text-sm">
               <thead className="border-b border-line bg-surface-2/20 text-xs font-semibold uppercase tracking-wider text-muted">
                 <tr>
@@ -1119,41 +1195,49 @@ function FlowComparisonTable({
                 </tr>
               </thead>
               <tbody>
-                {rows.map((row) => {
-                  const g = guardrails[row.flowId];
+                {rows.map((row, idx) => {
+                  const g = guardrailRows[idx];
                   if (!g) return null;
                   const variantLabel = row.flowId === "default" ? "A · original" : row.flowId === TEST_SPLIT_VARIANT ? "B · new" : row.name;
                   const denom = denomFor(row);
                   const revPerViewer = denom > 0 ? Math.round(g.cohortRevenueUsdCents / denom) : null;
                   const isActive = row.flowId === activeFlow;
+                  const winCell = (won: boolean) => (won ? "bg-emerald-500/10" : "");
+                  const winText = (won: boolean) => (won ? "text-emerald-700 dark:text-emerald-300" : "text-ink");
                   return (
                     <tr
                       key={`${row.flowId}-guardrails`}
                       className={`border-t border-line/70 ${isActive ? "bg-brand/5" : "hover:bg-surface-2/40"}`}
                     >
                       <td className="px-4 py-2.5 font-bold text-ink">{variantLabel}</td>
-                      <td className="px-4 py-2.5 text-right tabular-nums">
-                        <div className="font-semibold text-ink">{g.upsellCount.toLocaleString()}</div>
-                        <div className="text-[11px] font-medium text-muted">{continuedLabel(g.upsellTakeRate)}</div>
+                      <td className={`px-4 py-2.5 text-right tabular-nums ${winCell(guardrailWinners.upsell === idx)}`}>
+                        <div className={`font-semibold ${winText(guardrailWinners.upsell === idx)}`}>{g.upsellCount.toLocaleString()}</div>
+                        <div className={`text-[11px] font-medium ${guardrailWinners.upsell === idx ? "text-emerald-700 dark:text-emerald-300" : "text-muted"}`}>
+                          {continuedLabel(g.upsellTakeRate)}
+                        </div>
                       </td>
-                      <td className="px-4 py-2.5 text-right tabular-nums">
-                        <div className="font-semibold text-ink">{g.trialRefundedCount.toLocaleString()}</div>
-                        <div className="text-[11px] font-medium text-muted">{continuedLabel(g.trialRefundRate)}</div>
+                      <td className={`px-4 py-2.5 text-right tabular-nums ${winCell(guardrailWinners.refund === idx)}`}>
+                        <div className={`font-semibold ${winText(guardrailWinners.refund === idx)}`}>{g.trialRefundedCount.toLocaleString()}</div>
+                        <div className={`text-[11px] font-medium ${guardrailWinners.refund === idx ? "text-emerald-700 dark:text-emerald-300" : "text-muted"}`}>
+                          {continuedLabel(g.trialRefundRate)}
+                        </div>
                       </td>
-                      <td className="px-4 py-2.5 text-right tabular-nums">
-                        <div className="font-semibold text-ink">{g.trialCanceledCount.toLocaleString()}</div>
-                        <div className="text-[11px] font-medium text-muted">{continuedLabel(g.trialCancelRate)}</div>
+                      <td className={`px-4 py-2.5 text-right tabular-nums ${winCell(guardrailWinners.cancel === idx)}`}>
+                        <div className={`font-semibold ${winText(guardrailWinners.cancel === idx)}`}>{g.trialCanceledCount.toLocaleString()}</div>
+                        <div className={`text-[11px] font-medium ${guardrailWinners.cancel === idx ? "text-emerald-700 dark:text-emerald-300" : "text-muted"}`}>
+                          {continuedLabel(g.trialCancelRate)}
+                        </div>
                       </td>
-                      <td className="px-4 py-2.5 text-right tabular-nums">
-                        <div className="font-semibold text-ink">{continuedLabel(g.renewal.rate)}</div>
+                      <td className={`px-4 py-2.5 text-right tabular-nums ${winCell(guardrailWinners.renewal === idx)}`}>
+                        <div className={`font-semibold ${winText(guardrailWinners.renewal === idx)}`}>{continuedLabel(g.renewal.rate)}</div>
                         <div className="text-[11px] font-medium text-muted">
                           {g.renewal.matured === 0
                             ? "ещё не созрели"
                             : `${g.renewal.converted.toLocaleString()} из ${g.renewal.matured.toLocaleString()}`}
                         </div>
                       </td>
-                      <td className="px-4 py-2.5 text-right tabular-nums">
-                        <div className="font-extrabold text-ink">{revPerViewer === null ? "—" : usd(revPerViewer)}</div>
+                      <td className={`px-4 py-2.5 text-right tabular-nums ${winCell(guardrailWinners.revPer === idx)}`}>
+                        <div className={`font-extrabold ${winText(guardrailWinners.revPer === idx)}`}>{revPerViewer === null ? "—" : usd(revPerViewer)}</div>
                         <div className="text-[11px] font-medium text-muted">всего {usd(g.cohortRevenueUsdCents)}</div>
                       </td>
                     </tr>
@@ -1166,7 +1250,7 @@ function FlowComparisonTable({
             Чекауты когорты за выбранный период (возвраты исключены из апселов и выручки; продления и отмены привязаны к тем же триалам).
             {skippedCurrencies.length > 0 ? ` Без курса USD: ${skippedCurrencies.join(", ")}.` : ""}
           </p>
-        </div>
+        </details>
       )}
       {experiment && <ExperimentControl experiment={experiment} />}
     </div>
@@ -2113,7 +2197,7 @@ export default async function FunnelPage({
               {activeFlow === "all" ? "Подробный отток по шагам" : `Подробные шаги: ${analyticsFlowLabel(activeFlow, flows)}`}
             </h2>
             <p className="mt-1 text-xs text-muted">
-              Удержание шага — доля от посетителей первого шага. Отток шага показывает потерю между соседними экранами.
+              Удержание шага — доля от посетителей первого шага. «Ушли с шага» показывает, сколько посетителей покинули этот экран и не дошли до следующего.
             </p>
           </div>
         </div>
@@ -2150,7 +2234,7 @@ export default async function FunnelPage({
                     <th className="w-[52%] px-4 py-3">Этап</th>
                     <th className="px-4 py-3 text-right">Дошли</th>
                     <th className="px-4 py-3 text-right">Удержание</th>
-                    <th className="px-4 py-3 text-right">Отток шага</th>
+                    <th className="px-4 py-3 text-right">Ушли с шага</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -2207,7 +2291,7 @@ export default async function FunnelPage({
                           <th className="w-[46%] px-3 py-3">Шаг воронки</th>
                           <th className="px-3 py-3 text-right">Дошли</th>
                           <th className="px-3 py-3 text-right">Удержание</th>
-                          <th className="px-3 py-3 text-right">Отток шага</th>
+                          <th className="px-3 py-3 text-right">Ушли с шага</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -2231,7 +2315,7 @@ export default async function FunnelPage({
                     <th className="w-[52%] px-4 py-3">Шаг воронки</th>
                     <th className="px-4 py-3 text-right">Дошли</th>
                     <th className="px-4 py-3 text-right">Удержание</th>
-                    <th className="px-4 py-3 text-right">Отток шага</th>
+                    <th className="px-4 py-3 text-right">Ушли с шага</th>
                   </tr>
                 </thead>
                 <tbody>
