@@ -1,5 +1,6 @@
 import quizFile from "../../content/quiz.json";
 import { getQuizFlow } from "./quiz-flows";
+import { STEP_EXPERIMENT_SLOTS } from "./test-flows";
 import { DOMAINS, type Answer, type Domain, type DomainScores } from "./types";
 
 export type AnswerKey = Record<string, { correct: string; domain: Domain }>;
@@ -8,24 +9,50 @@ type QuizQuestion = { id: string; correct?: string; domain?: string; options?: {
 type QuizFile = { order?: string[]; questions?: QuizQuestion[] };
 const QUIZ_FILE = quizFile as QuizFile;
 const DOMAIN_SET = new Set<string>(DOMAINS);
+const QUESTIONS_BY_ID = new Map((QUIZ_FILE.questions ?? []).map((q) => [q.id, q]));
+
+function validKeyEntry(q: QuizQuestion | undefined): { correct: string; domain: Domain } | null {
+  if (!q) return null;
+  const optionIds = new Set((q.options ?? []).map((o) => o.id));
+  if (!q.correct || !optionIds.has(q.correct) || !q.domain || !DOMAIN_SET.has(q.domain)) {
+    return null;
+  }
+  return { correct: q.correct, domain: q.domain as Domain };
+}
 
 /** Build an answer key from an arbitrary list of screen/question IDs. */
 export function answerKeyForOrder(order: string[]): AnswerKey {
-  const byId = new Map((QUIZ_FILE.questions ?? []).map((q) => [q.id, q]));
   const seen = new Set<string>();
   const key: AnswerKey = {};
   for (const id of order) {
     if (seen.has(id)) continue;
     seen.add(id);
-    const q = byId.get(id);
-    if (!q) continue;
-    const optionIds = new Set((q.options ?? []).map((o) => o.id));
-    if (!q.correct || !optionIds.has(q.correct) || !q.domain || !DOMAIN_SET.has(q.domain)) {
-      continue;
-    }
-    key[id] = { correct: q.correct, domain: q.domain as Domain };
+    const entry = validKeyEntry(QUESTIONS_BY_ID.get(id));
+    if (entry) key[id] = entry;
   }
   return key;
+}
+
+/**
+ * Replaces a base slot's key entry (e.g. `q18`) with a step-experiment variant's own key
+ * (e.g. `q18b`) when that variant was answered and the base slot was not.
+ */
+export function applyStepVariantKeys(
+  baseKey: AnswerKey,
+  answers: Answer[],
+  questionsById: Map<string, QuizQuestion> = QUESTIONS_BY_ID,
+): AnswerKey {
+  const givenIds = new Set(answers.map((a) => a.questionId));
+  let resolved: AnswerKey | null = null;
+  for (const [variantId, slotId] of Object.entries(STEP_EXPERIMENT_SLOTS)) {
+    if (!givenIds.has(variantId) || givenIds.has(slotId) || !(slotId in baseKey)) continue;
+    const entry = validKeyEntry(questionsById.get(variantId));
+    if (!entry) continue;
+    if (!resolved) resolved = { ...baseKey };
+    delete resolved[slotId];
+    resolved[variantId] = entry;
+  }
+  return resolved ?? baseKey;
 }
 
 /** Get the answer key for a specific flow (falls back to default). */
@@ -60,7 +87,8 @@ function median(values: number[]) {
  * Domain scores are shown on a 35–99 scale.
  */
 export function scoreAttempt(answers: Answer[], keyOrFlow: AnswerKey | string = ANSWER_KEY): ScoreResult {
-  const key = typeof keyOrFlow === "string" ? getAnswerKeyForFlow(keyOrFlow) : keyOrFlow;
+  const baseKey = typeof keyOrFlow === "string" ? getAnswerKeyForFlow(keyOrFlow) : keyOrFlow;
+  const key = applyStepVariantKeys(baseKey, answers);
   const questionIds = Object.keys(key);
   if (questionIds.length === 0) throw new Error("Quiz flow has no scored questions");
 

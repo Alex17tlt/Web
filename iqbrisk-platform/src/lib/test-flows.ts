@@ -74,6 +74,143 @@ export const ACTIVE_TEST_EXPERIMENT = {
   descB: "Оффер: новый экран (Direction B)",
 } as const;
 
+export type StepExperimentConfig = {
+  id: string;
+  slotStep: string;
+  variantA: string;
+  variantB: string;
+  labelA: string;
+  labelB: string;
+  defaultTrafficB: number;
+  fromStep: string;
+  toStep: string;
+  minSample: number;
+  title: string;
+  titleShort: string;
+  metricLabel: string;
+  scopeNote: string;
+  ariaLabel: string;
+};
+
+/**
+ * Parallel step-level split test for Q3 (pencils question, `q18`).
+ * Runs independently of `st.flow` so `test_offer_v1` stays unsplit into a 4-way matrix.
+ * Stays inactive (100% `q18`) until `q18b` exists in `content/quiz.json`.
+ */
+export const STEP_Q18_EXPERIMENT = {
+  id: "test_q18_v1",
+  slotStep: "q18",
+  variantA: "q18",
+  variantB: "q18b",
+  labelA: "A · q18",
+  labelB: "B · q18b",
+  defaultTrafficB: 50,
+  fromStep: "q18",
+  toStep: "q04",
+  minSample: 30,
+  title: "Сплит-тест Q3 (q18 vs q18b) → вопрос 4",
+  titleShort: "Q3 · q18 vs q18b → q04",
+  metricLabel: "дошли до вопроса 4",
+  scopeNote: "Только трафик /test (без /quiz). Независимо от сплита оффера.",
+  ariaLabel: "Управление сплит-тестом Q3 (q18 vs q18b)",
+} as const satisfies StepExperimentConfig;
+
+export const TEST_STEP_EXPERIMENTS = [STEP_Q18_EXPERIMENT] as const;
+
+/** Maps a step-experiment variant question ID back to the base slot in `quiz-flows.json`. */
+export const STEP_EXPERIMENT_SLOTS: Record<string, string> = Object.fromEntries(
+  TEST_STEP_EXPERIMENTS.map((exp) => [exp.variantB, exp.slotStep]),
+);
+
+export type RegisteredExperimentConfig = {
+  id: string;
+  variantA: string;
+  variantB: string;
+  defaultTrafficB: number;
+};
+
+export const REGISTERED_EXPERIMENT_IDS = [
+  ACTIVE_TEST_EXPERIMENT.id,
+  STEP_Q18_EXPERIMENT.id,
+] as const;
+
+/** Returns config for the active flow experiment or any registered step-level experiment. */
+export function getExperimentConfig(id: string): RegisteredExperimentConfig {
+  const stepExp = TEST_STEP_EXPERIMENTS.find((exp) => exp.id === id);
+  if (stepExp) return stepExp;
+  return ACTIVE_TEST_EXPERIMENT;
+}
+
+/**
+ * Pure session-level aggregation for step-level A/B tests (e.g. `q18` vs `q18b` → `q04`).
+ * Excludes sessions that recorded both variants (crossovers) and ignores sessions outside `allowedFlows`.
+ */
+export function computeStepSplitConversion(
+  sessions: Iterable<{ flows: Set<string>; steps: Set<string> }>,
+  opts: {
+    variantA: string;
+    variantB: string;
+    labelA: string;
+    labelB: string;
+    toStep: string;
+    allowedFlows?: readonly string[];
+  },
+) {
+  const a = { reachedFrom: 0, reachedTo: 0 };
+  const b = { reachedFrom: 0, reachedTo: 0 };
+  let excludedCrossovers = 0;
+  const allowed = opts.allowedFlows ? new Set(opts.allowedFlows) : null;
+
+  for (const session of sessions) {
+    if (allowed) {
+      let inAllowed = false;
+      for (const f of session.flows) {
+        if (allowed.has(f)) {
+          inAllowed = true;
+          break;
+        }
+      }
+      if (!inAllowed) continue;
+    }
+    const sawA = session.steps.has(opts.variantA);
+    const sawB = session.steps.has(opts.variantB);
+    if (sawA && sawB) {
+      excludedCrossovers++;
+      continue;
+    }
+    if (sawA) {
+      a.reachedFrom++;
+      if (session.steps.has(opts.toStep)) a.reachedTo++;
+    } else if (sawB) {
+      b.reachedFrom++;
+      if (session.steps.has(opts.toStep)) b.reachedTo++;
+    }
+  }
+
+  const pct = (part: number, total: number) =>
+    total > 0 ? Math.round((part / total) * 1000) / 10 : null;
+
+  return {
+    rows: [
+      {
+        flowId: opts.variantA,
+        label: opts.labelA,
+        reachedFrom: a.reachedFrom,
+        reachedTo: a.reachedTo,
+        conversion: pct(a.reachedTo, a.reachedFrom),
+      },
+      {
+        flowId: opts.variantB,
+        label: opts.labelB,
+        reachedFrom: b.reachedFrom,
+        reachedTo: b.reachedTo,
+        conversion: pct(b.reachedTo, b.reachedFrom),
+      },
+    ],
+    excludedCrossovers,
+  };
+}
+
 export type ExperimentTableConfig = {
   isOfferTest: boolean;
   /** Step used as the primary conversion denominator, or `null` to use first-step visitors. */

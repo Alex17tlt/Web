@@ -9,8 +9,10 @@ import {
   funnelComparisonReport,
   funnelReport,
   firstSplitVisitStart,
+  firstStepVisitStart,
   getAvailableCountries,
   splitConversionReport,
+  stepSplitConversionReport,
   macroFunnelReport,
   paymentMethodReport,
   payFailuresReport,
@@ -33,12 +35,13 @@ import {
   type RevenueReport,
   type SplitConversionReport,
   type SplitConversionRow,
+  type SplitVisitStart,
   type VariantGuardrails,
 } from "@/lib/funnel";
 import { formatChargedPrices, type RenewalForecast, type TrialRenewalCohort } from "@/lib/revenue-metrics";
 import { getExperiment } from "@/lib/experiments";
 import { analyticsFlowLabel, getQuizFlows, isAnalyticsFlowParam, normalizeAnalyticsFlow, AFTER_QUIZ_STEPS, TEST_ANALYTICS_FLOW, TEST_SPLIT_FLOWS, TEST_SPLIT_VARIANT } from "@/lib/quiz-flows";
-import { ACTIVE_TEST_EXPERIMENT, experimentTableConfig } from "@/lib/test-flows";
+import { ACTIVE_TEST_EXPERIMENT, STEP_Q18_EXPERIMENT, experimentTableConfig } from "@/lib/test-flows";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { DateRangeFilter } from "./DateRangeFilter";
 import { CountryPicker } from "./CountryPicker";
@@ -110,9 +113,43 @@ type SplitAnalysis = {
   missingLabel: string | null;
 };
 
-function analyzeSplit(rows: SplitConversionRow[], minSample: number): SplitAnalysis {
-  const a = rows.find((r) => r.flowId === ACTIVE_TEST_EXPERIMENT.variantA);
-  const b = rows.find((r) => r.flowId === ACTIVE_TEST_EXPERIMENT.variantB);
+type SplitCardConfig = {
+  variantA: string;
+  variantB: string;
+  labelA: string;
+  labelB: string;
+  title: string;
+  titleShort: string;
+  metricLabel: string;
+  minSample: number;
+  scopeNote?: string;
+  ariaLabel?: string;
+};
+
+const OFFER_SPLIT_CARD_CONFIG: SplitCardConfig = {
+  variantA: ACTIVE_TEST_EXPERIMENT.variantA,
+  variantB: ACTIVE_TEST_EXPERIMENT.variantB,
+  labelA: ACTIVE_TEST_EXPERIMENT.labelA,
+  labelB: ACTIVE_TEST_EXPERIMENT.labelB,
+  title: ACTIVE_TEST_EXPERIMENT.title,
+  titleShort: ACTIVE_TEST_EXPERIMENT.titleShort,
+  metricLabel: ACTIVE_TEST_EXPERIMENT.metricLabel,
+  minSample: ACTIVE_TEST_EXPERIMENT.minSample,
+  scopeNote: "Считаются только визиты /test original и /test new, без трафика /quiz.",
+};
+
+function shortVariantLabel(label: string) {
+  return label.replace(/^[AB]\s*·\s*/, "");
+}
+
+function analyzeSplit(
+  rows: SplitConversionRow[],
+  minSample: number,
+  variantA: string = ACTIVE_TEST_EXPERIMENT.variantA,
+  variantB: string = ACTIVE_TEST_EXPERIMENT.variantB,
+): SplitAnalysis {
+  const a = rows.find((r) => r.flowId === variantA);
+  const b = rows.find((r) => r.flowId === variantB);
   const nA = a?.reachedFrom ?? 0;
   const nB = b?.reachedFrom ?? 0;
   const kA = a?.reachedTo ?? 0;
@@ -186,26 +223,31 @@ function FairStartButton({ toggle }: { toggle: FairToggle }) {
 
 function SplitComparisonCard({
   report,
+  config = OFFER_SPLIT_CARD_CONFIG,
   fairToggle,
   showScopeNote = false,
+  experiment,
 }: {
   report: SplitConversionReport;
+  config?: SplitCardConfig;
   fairToggle?: FairToggle | null;
   showScopeNote?: boolean;
+  experiment?: ExperimentView | null;
 }) {
   const { rows, excludedCrossovers } = report;
-  const analysis = analyzeSplit(rows, ACTIVE_TEST_EXPERIMENT.minSample);
+  const analysis = analyzeSplit(rows, config.minSample, config.variantA, config.variantB);
   const shareFor = (n: number) => (analysis.totalFrom > 0 ? Math.round((n / analysis.totalFrom) * 100) : 0);
 
   return (
-    <div className="rounded-2xl border border-purple-500/20 bg-surface p-3.5 sm:p-4 shadow-sm">
+    <div className="overflow-hidden rounded-2xl border border-purple-500/20 bg-surface shadow-sm">
+      <div className="p-3.5 sm:p-4">
       <div className="flex flex-wrap items-center justify-between gap-2.5 pb-3 border-b border-line/70">
         <div className="flex flex-wrap items-center gap-2">
           <span className="rounded-md bg-purple-500/15 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-purple-700 dark:text-purple-300">
             A/B
           </span>
           <span className="text-sm font-extrabold text-ink">
-            {showScopeNote ? ACTIVE_TEST_EXPERIMENT.title : ACTIVE_TEST_EXPERIMENT.titleShort}
+            {showScopeNote ? config.title : config.titleShort}
           </span>
           {analysis.status === "waiting" && (
             <span className="rounded-md bg-surface-3 px-2 py-0.5 text-[11px] font-bold text-muted">
@@ -216,10 +258,8 @@ function SplitComparisonCard({
         {fairToggle && <FairStartButton toggle={fairToggle} />}
       </div>
 
-      {showScopeNote && (
-        <p className="mt-2.5 text-[11px] text-muted">
-          Считаются только визиты /test original и /test new, без трафика /quiz.
-        </p>
+      {showScopeNote && config.scopeNote && (
+        <p className="mt-2.5 text-[11px] text-muted">{config.scopeNote}</p>
       )}
       {excludedCrossovers > 0 && (
         <p className="mt-1.5 text-[11px] text-muted">
@@ -230,7 +270,7 @@ function SplitComparisonCard({
 
       <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
         {rows.map((split) => {
-          const isA = split.flowId === ACTIVE_TEST_EXPERIMENT.variantA;
+          const isA = split.flowId === config.variantA;
           const isLeader = analysis.leaderFlowId === split.flowId;
           const isConfidentWin = isLeader && analysis.status === "confident";
           const isLeaningWin = isLeader && analysis.status === "leaning";
@@ -269,7 +309,7 @@ function SplitComparisonCard({
                     {isA ? "A" : "B"}
                   </span>
                   <span className="truncate text-sm font-bold text-ink">
-                    {isA ? "original" : "new"}
+                    {shortVariantLabel(isA ? config.labelA : config.labelB)}
                   </span>
                 </div>
                 {isConfidentWin && analysis.deltaPp !== null ? (
@@ -303,7 +343,7 @@ function SplitComparisonCard({
                     >
                       {continuedLabel(conversion)}
                     </span>
-                    <span className="text-xs font-medium text-muted">{ACTIVE_TEST_EXPERIMENT.metricLabel}</span>
+                    <span className="text-xs font-medium text-muted">{config.metricLabel}</span>
                   </div>
 
                   <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-surface-3">
@@ -337,9 +377,19 @@ function SplitComparisonCard({
           Трафик распределён неравномерно — нажмите «С запуска B», чтобы сравнить оба варианта с одной точки.
         </p>
       )}
+      </div>
+      {experiment && <ExperimentControl experiment={experiment} ariaLabel={config.ariaLabel} />}
     </div>
   );
 }
+
+type StepSplitEntry = {
+  report: SplitConversionReport;
+  config: SplitCardConfig;
+  fairToggle?: FairToggle | null;
+  showScopeNote?: boolean;
+  experiment?: ExperimentView | null;
+};
 
 function StepRows({
   rows,
@@ -347,17 +397,21 @@ function StepRows({
   halfSplit,
   fairToggle,
   showHalfScopeNote = false,
+  stepSplits,
 }: {
   rows: FunnelRow[];
   showDrop?: boolean;
   halfSplit?: SplitConversionReport | null;
   fairToggle?: FairToggle | null;
   showHalfScopeNote?: boolean;
+  stepSplits?: Record<string, StepSplitEntry>;
 }) {
   return rows.flatMap((row) => {
     const reach = row.continued === null ? 0 : Math.min(row.continued, 100);
     const hasLeak = showDrop && row.dropToNext !== null && row.dropToNext !== undefined && row.dropToNext >= 15;
     const isSplitHalf = Boolean(halfSplit && row.id === "half");
+    const stepSplit = stepSplits?.[row.id];
+    const showSplitBadge = isSplitHalf || Boolean(stepSplit);
     const main = (
       <tr key={row.id} className="border-t border-line transition-colors hover:bg-surface-2/40">
         <td className="px-3 py-1.5">
@@ -370,7 +424,7 @@ function StepRows({
             <div className="relative flex min-h-8 items-center justify-between gap-2 px-3">
               <span className="flex items-center gap-2 font-medium text-ink">
                 {row.label}
-                {isSplitHalf && (
+                {showSplitBadge && (
                   <span className="rounded bg-purple-500/15 px-1.5 py-0.5 text-[10px] font-bold text-purple-700 dark:text-purple-300">
                     A + B
                   </span>
@@ -399,6 +453,22 @@ function StepRows({
         )}
       </tr>
     );
+    if (stepSplit) {
+      return [
+        main,
+        <tr key={`${row.id}-split`} className="border-t border-line/70 bg-surface-2/20">
+          <td className="p-3 sm:p-4" colSpan={showDrop ? 4 : 3}>
+            <SplitComparisonCard
+              report={stepSplit.report}
+              config={stepSplit.config}
+              fairToggle={stepSplit.fairToggle}
+              showScopeNote={stepSplit.showScopeNote}
+              experiment={stepSplit.experiment}
+            />
+          </td>
+        </tr>,
+      ];
+    }
     if (!isSplitHalf || !halfSplit) return [main];
     return [
       main,
@@ -1027,12 +1097,14 @@ function FlowComparisonTable({
   experiment,
   guardrails,
   fairToggle,
+  parallelStepNote,
 }: {
   comparison: FlowComparisonRow[];
   activeFlow: string;
   experiment?: ExperimentView | null;
   guardrails?: Record<string, VariantGuardrails> | null;
   fairToggle?: FairToggle | null;
+  parallelStepNote?: string | null;
 }) {
   // The split test only targets /test (original vs new); never mix /quiz or other flows in here.
   const rows = comparison.filter((row) => row.flowId === "default" || row.flowId === TEST_SPLIT_VARIANT);
@@ -1082,6 +1154,11 @@ function FlowComparisonTable({
           <p className="mt-1 text-xs text-muted">
             {ACTIVE_TEST_EXPERIMENT.summary}
           </p>
+          {parallelStepNote && (
+            <p className="mt-1 text-[11px] font-medium text-muted">
+              {parallelStepNote}
+            </p>
+          )}
         </div>
         {fairToggle && (
           <div className="shrink-0">
@@ -1354,7 +1431,7 @@ function hourQuery(fromHour?: number, toHour?: number) {
 }
 
 type FairNav = {
-  fair?: boolean;
+  fair?: "b" | "q18";
   prevRange?: string;
   prevFrom?: string;
   prevTo?: string;
@@ -1364,7 +1441,7 @@ type FairNav = {
 
 function appendFairParams(p: URLSearchParams, fair?: FairNav) {
   if (!fair?.fair) return;
-  p.set("fair", "b");
+  p.set("fair", fair.fair);
   if (fair.prevRange) p.set("prevRange", fair.prevRange);
   if (fair.prevFrom) p.set("prevFrom", fair.prevFrom);
   if (fair.prevTo) p.set("prevTo", fair.prevTo);
@@ -1826,19 +1903,25 @@ export default async function FunnelPage({
 
   const requestedBounds = resolveDateBounds({ range: sp.range, from: sp.from, to: sp.to, fromHour: sp.fromHour, toHour: sp.toHour });
   const bStart = firstSplitVisitStart();
-  const fairActive = sp.fair === "b" && Boolean(bStart);
-  const fairEndKey = requestedBounds.toKey && bStart && bStart.fromKey > requestedBounds.toKey
-    ? requestedBounds.todayKey
-    : (requestedBounds.toKey || requestedBounds.todayKey);
-  const fairEndHour = requestedBounds.range === "all" || !requestedBounds.toKey || (bStart && requestedBounds.toKey && bStart.fromKey > requestedBounds.toKey)
-    ? 24
-    : requestedBounds.toHour;
-  const dateBounds = fairActive && bStart
+  const q18Start = firstStepVisitStart(STEP_Q18_EXPERIMENT.variantB);
+  const fairKey: "b" | "q18" | null =
+    sp.fair === "q18" && q18Start ? "q18" : sp.fair === "b" && bStart ? "b" : null;
+  const activeFairStart = fairKey === "q18" ? q18Start : fairKey === "b" ? bStart : null;
+  const fairActive = Boolean(fairKey && activeFairStart);
+  const fairEndKeyFor = (start: SplitVisitStart | null) =>
+    requestedBounds.toKey && start && start.fromKey > requestedBounds.toKey
+      ? requestedBounds.todayKey
+      : (requestedBounds.toKey || requestedBounds.todayKey);
+  const fairEndHourFor = (start: SplitVisitStart | null) =>
+    requestedBounds.range === "all" || !requestedBounds.toKey || (start && requestedBounds.toKey && start.fromKey > requestedBounds.toKey)
+      ? 24
+      : requestedBounds.toHour;
+  const dateBounds = fairActive && activeFairStart
     ? resolveDateBounds({
-        from: bStart.fromKey,
-        to: fairEndKey,
-        fromHour: String(bStart.fromHour),
-        toHour: String(fairEndHour),
+        from: activeFairStart.fromKey,
+        to: fairEndKeyFor(activeFairStart),
+        fromHour: String(activeFairStart.fromHour),
+        toHour: String(fairEndHourFor(activeFairStart)),
       })
     : requestedBounds;
   const { since, until, range, fromKey, toKey, todayKey, yesterdayKey, displayLabel, isCustom, fromHour, toHour } = dateBounds;
@@ -1850,9 +1933,9 @@ export default async function FunnelPage({
     const hour = Number(value);
     return Number.isInteger(hour) ? hour : fallback;
   };
-  const fairNav: FairNav | undefined = fairActive
+  const fairNav: FairNav | undefined = fairActive && fairKey
     ? {
-        fair: true,
+        fair: fairKey,
         prevRange: sp.prevRange,
         prevFrom: sp.prevFrom,
         prevTo: sp.prevTo,
@@ -1868,36 +1951,47 @@ export default async function FunnelPage({
         : "funnel";
   const revenueMode: "cash" | "cohort" =
     sp.section === "cohorts" || (section === "revenue" && sp.mode === "cohort") ? "cohort" : "cash";
-  const fairToggleHref = fairActive
-    ? buildNavUrl({
-        range: sp.prevRange,
-        flow: activeFlow,
-        from: sp.prevFrom,
-        to: sp.prevTo,
-        fromHour: fairNav?.prevFromHour,
-        toHour: fairNav?.prevToHour,
-        section,
-        revenueMode,
-        country: activeCountry,
-      })
-    : bStart
+  const buildFairToggle = (key: "b" | "q18", start: SplitVisitStart | null): FairToggle => {
+    const isActive = fairKey === key && Boolean(start);
+    const href = isActive
       ? buildNavUrl({
+          range: sp.prevRange,
           flow: activeFlow,
-          from: bStart.fromKey,
-          to: fairEndKey,
-          fromHour: bStart.fromHour,
-          toHour: fairEndHour,
+          from: sp.prevFrom,
+          to: sp.prevTo,
+          fromHour: fairNav?.prevFromHour,
+          toHour: fairNav?.prevToHour,
           section,
           revenueMode,
           country: activeCountry,
-          fair: true,
-          prevRange: requestedBounds.isCustom ? undefined : (requestedBounds.range ?? "all"),
-          prevFrom: requestedBounds.isCustom ? requestedBounds.fromKey : undefined,
-          prevTo: requestedBounds.isCustom ? requestedBounds.toKey : undefined,
-          prevFromHour: requestedBounds.isCustom ? requestedBounds.fromHour : undefined,
-          prevToHour: requestedBounds.isCustom ? requestedBounds.toHour : undefined,
         })
-      : "";
+      : start
+        ? buildNavUrl({
+            flow: activeFlow,
+            from: start.fromKey,
+            to: fairEndKeyFor(start),
+            fromHour: start.fromHour,
+            toHour: fairEndHourFor(start),
+            section,
+            revenueMode,
+            country: activeCountry,
+            fair: key,
+            prevRange: fairNav ? fairNav.prevRange : requestedBounds.isCustom ? undefined : (requestedBounds.range ?? "all"),
+            prevFrom: fairNav ? fairNav.prevFrom : requestedBounds.isCustom ? requestedBounds.fromKey : undefined,
+            prevTo: fairNav ? fairNav.prevTo : requestedBounds.isCustom ? requestedBounds.toKey : undefined,
+            prevFromHour: fairNav ? fairNav.prevFromHour : requestedBounds.isCustom ? requestedBounds.fromHour : undefined,
+            prevToHour: fairNav ? fairNav.prevToHour : requestedBounds.isCustom ? requestedBounds.toHour : undefined,
+          })
+        : "";
+    return {
+      href,
+      active: isActive,
+      startLabel: start?.label ?? null,
+      disabled: !start,
+    };
+  };
+  const offerFairToggle = buildFairToggle("b", bStart);
+  const q18FairToggle = buildFairToggle("q18", q18Start);
   const selectedFlowId = activeFlow === "all" ? null : activeFlow;
   const last7 = resolveDateBounds({ range: "7" });
   const dynamicsCtx: DynamicsCtx = {
@@ -2172,6 +2266,37 @@ export default async function FunnelPage({
       const halfSplit = ACTIVE_TEST_EXPERIMENT.placement === "half" ? splitReport : null;
       const showOfferSplit = showSplit && ACTIVE_TEST_EXPERIMENT.placement === "post_quiz";
       const offerSplit = showOfferSplit ? splitReport : null;
+      const q18Split = showSplit
+        ? cachedReport(
+            `stepSplitConversionReport:${STEP_Q18_EXPERIMENT.id}`,
+            () => stepSplitConversionReport(since, until, selectedCountry, STEP_Q18_EXPERIMENT),
+            since,
+            until,
+            selectedCountry,
+          )
+        : null;
+      const q18Exp = showSplit ? getExperiment(STEP_Q18_EXPERIMENT.id) : null;
+      const q18ExperimentView: ExperimentView | null = q18Exp
+        ? {
+            id: q18Exp.id,
+            status: q18Exp.status,
+            trafficB: q18Exp.trafficB,
+            labelA: STEP_Q18_EXPERIMENT.labelA,
+            labelB: STEP_Q18_EXPERIMENT.labelB,
+            updatedAt: q18Exp.updatedAt ? q18Exp.updatedAt.toISOString() : null,
+          }
+        : null;
+      const stepSplits: Record<string, StepSplitEntry> | undefined = q18Split
+        ? {
+            [STEP_Q18_EXPERIMENT.slotStep]: {
+              report: q18Split,
+              config: STEP_Q18_EXPERIMENT,
+              fairToggle: q18FairToggle,
+              showScopeNote: true,
+              experiment: q18ExperimentView,
+            },
+          }
+        : undefined;
       const postQuizA = showOfferSplit
         ? cachedReport(
             "funnelReport",
@@ -2251,16 +2376,8 @@ export default async function FunnelPage({
                     rows={questionRows}
                     halfSplit={halfSplit}
                     showHalfScopeNote={activeFlow === "all"}
-                    fairToggle={
-                      halfSplit
-                        ? {
-                            href: fairToggleHref,
-                            active: fairActive,
-                            startLabel: bStart?.label ?? null,
-                            disabled: !bStart,
-                          }
-                        : null
-                    }
+                    fairToggle={halfSplit ? offerFairToggle : null}
+                    stepSplits={stepSplits}
                   />
                 </tbody>
               </table>
@@ -2274,12 +2391,7 @@ export default async function FunnelPage({
             <SplitComparisonCard
               report={offerSplit}
               showScopeNote={activeFlow === "all"}
-              fairToggle={{
-                href: fairToggleHref,
-                active: fairActive,
-                startLabel: bStart?.label ?? null,
-                disabled: !bStart,
-              }}
+              fairToggle={offerFairToggle}
             />
             <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
               {[
@@ -2438,12 +2550,12 @@ export default async function FunnelPage({
             activeFlow={activeFlow}
             experiment={experimentView}
             guardrails={guardrails}
-            fairToggle={{
-              href: fairToggleHref,
-              active: fairActive,
-              startLabel: bStart?.label ?? null,
-              disabled: !bStart,
-            }}
+            fairToggle={offerFairToggle}
+            parallelStepNote={
+              q18Start
+                ? "Параллельно идёт тест шага Q3 (q18 vs q18b) — результаты ниже в «Этапы воронки»."
+                : null
+            }
           />
         );
       })()}

@@ -4,17 +4,19 @@ import { db } from "@/db";
 import { experiments } from "@/db/schema";
 import {
   ACTIVE_TEST_EXPERIMENT,
+  getExperimentConfig,
   normalizeExperimentTraffic,
   type ExperimentState,
   type ExperimentStatus,
 } from "./test-flows";
 
 function defaultExperiment(id: string): ExperimentState {
+  const cfg = getExperimentConfig(id);
   return {
     id,
-    variantA: ACTIVE_TEST_EXPERIMENT.variantA,
-    variantB: ACTIVE_TEST_EXPERIMENT.variantB,
-    trafficB: ACTIVE_TEST_EXPERIMENT.defaultTrafficB,
+    variantA: cfg.variantA,
+    variantB: cfg.variantB,
+    trafficB: cfg.defaultTrafficB,
     status: "running",
     updatedAt: null,
   };
@@ -42,10 +44,11 @@ export function setExperimentState(input: {
   trafficB?: number;
 }): ExperimentState {
   const id = input.id ?? ACTIVE_TEST_EXPERIMENT.id;
+  const cfg = getExperimentConfig(id);
   const trafficB = normalizeExperimentTraffic(input.status, input.trafficB);
   const updatedAt = new Date();
-  const variantA = ACTIVE_TEST_EXPERIMENT.variantA;
-  const variantB = ACTIVE_TEST_EXPERIMENT.variantB;
+  const variantA = cfg.variantA;
+  const variantB = cfg.variantB;
 
   db.insert(experiments)
     .values({

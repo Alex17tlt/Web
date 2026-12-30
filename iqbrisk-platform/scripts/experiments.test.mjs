@@ -5,7 +5,12 @@ import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import {
   ACTIVE_TEST_EXPERIMENT,
+  REGISTERED_EXPERIMENT_IDS,
+  STEP_EXPERIMENT_SLOTS,
+  STEP_Q18_EXPERIMENT,
+  computeStepSplitConversion,
   experimentTableConfig,
+  getExperimentConfig,
   isHistoricalTestFlow,
   isTestStoredFlow,
   normalizeExperimentTraffic,
@@ -141,4 +146,69 @@ test("experimentTableConfig uses fromStep denominator for post_quiz offer tests 
   assert.equal(questionCfg.conversionLabel, "Конверсия");
   assert.equal(questionCfg.clickRateLabel, null);
   assert.equal(questionCfg.revenuePerLabel, "Выручка / визит");
+});
+
+test("STEP_Q18_EXPERIMENT is registered independently and supports sticky routing + winner override", () => {
+  assert.ok(REGISTERED_EXPERIMENT_IDS.includes(ACTIVE_TEST_EXPERIMENT.id));
+  assert.ok(REGISTERED_EXPERIMENT_IDS.includes(STEP_Q18_EXPERIMENT.id));
+  assert.equal(getExperimentConfig(STEP_Q18_EXPERIMENT.id).variantA, "q18");
+  assert.equal(getExperimentConfig(STEP_Q18_EXPERIMENT.id).variantB, "q18b");
+  assert.equal(STEP_EXPERIMENT_SLOTS.q18b, "q18");
+
+  const running = { variantA: "q18", variantB: "q18b", trafficB: 50, status: "running" };
+  assert.equal(resolveExperimentFlow(running, { savedFlow: "q18", random: 0.99 }), "q18");
+  assert.equal(resolveExperimentFlow(running, { savedFlow: "q18b", random: 0.01 }), "q18b");
+  assert.equal(resolveExperimentFlow(running, { savedFlow: null, random: 0.49 }), "q18b");
+  assert.equal(resolveExperimentFlow(running, { savedFlow: null, random: 0.5 }), "q18");
+
+  assert.equal(
+    resolveExperimentFlow(
+      { variantA: "q18", variantB: "q18b", trafficB: 100, status: "winner_b" },
+      { savedFlow: "q18", random: 0.01 },
+    ),
+    "q18b",
+  );
+  assert.equal(
+    resolveExperimentFlow(
+      { variantA: "q18", variantB: "q18b", trafficB: 0, status: "winner_a" },
+      { savedFlow: "q18b", random: 0.99 },
+    ),
+    "q18",
+  );
+});
+
+test("computeStepSplitConversion excludes crossovers and /quiz sessions", () => {
+  const sessions = [
+    // /test default + q18 -> q04 (converted)
+    { flows: new Set(["default"]), steps: new Set(["q01", "q18", "q04"]) },
+    // /test offer_b + q18 -> dropped before q04
+    { flows: new Set(["offer_b"]), steps: new Set(["q01", "q18"]) },
+    // /test default + q18b -> q04 (converted)
+    { flows: new Set(["default"]), steps: new Set(["q01", "q18b", "q04"]) },
+    // /test offer_b + q18b -> q04 (converted)
+    { flows: new Set(["offer_b"]), steps: new Set(["q01", "q18b", "q04"]) },
+    // Crossover: saw both q18 and q18b -> excluded
+    { flows: new Set(["default"]), steps: new Set(["q01", "q18", "q18b", "q04"]) },
+    // /quiz session -> excluded
+    { flows: new Set(["quiz"]), steps: new Set(["q01", "q18", "q04"]) },
+  ];
+  const report = computeStepSplitConversion(sessions, {
+    variantA: "q18",
+    variantB: "q18b",
+    labelA: "A · q18",
+    labelB: "B · q18b",
+    toStep: "q04",
+    allowedFlows: TEST_SPLIT_FLOWS,
+  });
+  assert.equal(report.excludedCrossovers, 1);
+  assert.deepEqual(report.rows, [
+    { flowId: "q18", label: "A · q18", reachedFrom: 2, reachedTo: 1, conversion: 50 },
+    { flowId: "q18b", label: "B · q18b", reachedFrom: 2, reachedTo: 2, conversion: 100 },
+  ]);
+});
+
+test("public/test/index.html keeps q18 split state separate from st.flow", () => {
+  assert.match(testHtml, /const q18SplitKey='iqb_test_q18_split';/);
+  assert.match(testHtml, /data\.stepVariants&&data\.stepVariants\.q18/);
+  assert.match(testHtml, /st\.q18Variant=data\.stepVariants\.q18/);
 });

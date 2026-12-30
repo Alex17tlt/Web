@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 
 type FairNav = {
-  fair?: boolean;
+  fair?: "b" | "q18";
   prevRange?: string;
   prevFrom?: string;
   prevTo?: string;
@@ -54,7 +54,7 @@ export function CountryPicker({
       p.set("toHour", String(toHour));
     }
     if (fairNav?.fair) {
-      p.set("fair", "b");
+      p.set("fair", fairNav.fair);
       if (fairNav.prevRange) p.set("prevRange", fairNav.prevRange);
       if (fairNav.prevFrom) p.set("prevFrom", fairNav.prevFrom);
       if (fairNav.prevTo) p.set("prevTo", fairNav.prevTo);

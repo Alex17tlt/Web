@@ -12,7 +12,12 @@ import {
   type TrialRenewalCohort,
 } from "./revenue-metrics";
 import { getFlowSteps, getQuizFlows, storedFlowCacheKey, TEST_ANALYTICS_FLOW, TEST_SPLIT_FLOWS, TEST_SPLIT_VARIANT } from "./quiz-flows";
-import { ACTIVE_TEST_EXPERIMENT, experimentTableConfig } from "./test-flows";
+import {
+  ACTIVE_TEST_EXPERIMENT,
+  STEP_EXPERIMENT_SLOTS,
+  computeStepSplitConversion,
+  experimentTableConfig,
+} from "./test-flows";
 
 export const FUNNEL_STEPS = getFlowSteps("default");
 
@@ -596,15 +601,9 @@ export type SplitVisitStart = {
   label: string;
 };
 
-/** First horizon-flow event, snapped down to the UTC+3 hour so that visit stays in range. */
-export function firstSplitVisitStart(): SplitVisitStart | null {
-  const row = db
-    .select({ at: min(funnelEvents.createdAt) })
-    .from(funnelEvents)
-    .where(eq(funnelEvents.flow, TEST_SPLIT_VARIANT))
-    .all()[0];
-  if (!row?.at) return null;
-  const at = row.at instanceof Date ? row.at : new Date(row.at);
+function toSplitVisitStart(raw: Date | number | string | null | undefined): SplitVisitStart | null {
+  if (!raw) return null;
+  const at = raw instanceof Date ? raw : new Date(raw);
   if (Number.isNaN(at.getTime())) return null;
   const shifted = new Date(at.getTime() + ANALYTICS_TZ_OFFSET_MS);
   const fromHour = shifted.getUTCHours();
@@ -615,6 +614,61 @@ export function firstSplitVisitStart(): SplitVisitStart | null {
     fromHour,
     label: `${fromKey} ${hourClock(fromHour)} UTC+3`,
   };
+}
+
+/** First variant-B flow event, snapped down to the UTC+3 hour so that visit stays in range. */
+export function firstSplitVisitStart(): SplitVisitStart | null {
+  const row = db
+    .select({ at: min(funnelEvents.createdAt) })
+    .from(funnelEvents)
+    .where(eq(funnelEvents.flow, TEST_SPLIT_VARIANT))
+    .all()[0];
+  return toSplitVisitStart(row?.at);
+}
+
+/** First occurrence of a step-experiment variant B step inside `/test`, snapped down to the UTC+3 hour. */
+export function firstStepVisitStart(step: string): SplitVisitStart | null {
+  const testFlowCond = flowCondition(TEST_ANALYTICS_FLOW);
+  const whereCond = testFlowCond ? and(eq(funnelEvents.step, step), testFlowCond) : eq(funnelEvents.step, step);
+  const row = db
+    .select({ at: min(funnelEvents.createdAt) })
+    .from(funnelEvents)
+    .where(whereCond)
+    .all()[0];
+  return toSplitVisitStart(row?.at);
+}
+
+/**
+ * Session-level A/B conversion for a step-level experiment (e.g. `q18` vs `q18b` → `q04`).
+ * Scoped strictly to `/test` flows so `/quiz` is never mixed in, even on `activeFlow === "all"`.
+ */
+export function stepSplitConversionReport(
+  since: Date | null,
+  until: Date | null = null,
+  country: string | null | undefined,
+  opts: {
+    variantA: string;
+    variantB: string;
+    labelA: string;
+    labelB: string;
+    toStep: string;
+  },
+): SplitConversionReport {
+  const bySession = new Map<string, { flows: Set<string>; steps: Set<string> }>();
+  for (const row of getEventRows(since, until, TEST_ANALYTICS_FLOW, country)) {
+    let session = bySession.get(row.sessionId);
+    if (!session) bySession.set(row.sessionId, (session = { flows: new Set(), steps: new Set() }));
+    session.flows.add(row.flow);
+    session.steps.add(row.step);
+  }
+  return computeStepSplitConversion(bySession.values(), {
+    variantA: opts.variantA,
+    variantB: opts.variantB,
+    labelA: opts.labelA,
+    labelB: opts.labelB,
+    toStep: opts.toStep,
+    allowedFlows: TEST_SPLIT_FLOWS,
+  });
 }
 
 export type SplitConversionRow = {
@@ -727,10 +781,16 @@ export function q2SplitConversionReport(
   };
 }
 
-function combinedQ2People(since: Date | null, until: Date | null, flowId?: string | null, country?: string | null): number {
+function combinedStepPeople(
+  since: Date | null,
+  until: Date | null,
+  flowId: string | null | undefined,
+  country: string | null | undefined,
+  stepIds: readonly string[],
+): number {
   let people = 0;
   for (const steps of stepsBySession(since, until, flowId, country).values()) {
-    if (steps.has("q02") || steps.has("q02b")) people++;
+    if (stepIds.some((id) => steps.has(id))) people++;
   }
   return people;
 }
@@ -741,13 +801,27 @@ export function funnelReport(since: Date | null, until: Date | null = null, flow
   const steps = getFlowSteps(flowId);
   const baseline = steps.length ? (byStep.get(steps[0].id) ?? 0) : 0;
   const combinedSplit = !flowId || flowId === "all" || flowId === TEST_ANALYTICS_FLOW || flowId === "default";
+  const stepVariantsBySlot = new Map<string, string[]>();
+  if (flowId !== "quiz") {
+    for (const [variant, slot] of Object.entries(STEP_EXPERIMENT_SLOTS)) {
+      if ((byStep.get(variant) ?? 0) <= 0) continue;
+      const group = stepVariantsBySlot.get(slot) ?? [slot];
+      group.push(variant);
+      stepVariantsBySlot.set(slot, group);
+    }
+  }
   const rows: FunnelRow[] = [];
 
   for (const step of steps) {
     // Merge historical triangles (q02) and current circles (q02b) into one Вопрос 2 row.
     if (combinedSplit && step.id === "q02b") continue;
     const isCombinedQ2 = combinedSplit && step.id === "q02";
-    const people = isCombinedQ2 ? combinedQ2People(since, until, flowId, country) : (byStep.get(step.id) ?? 0);
+    const variantGroup = stepVariantsBySlot.get(step.id);
+    const people = isCombinedQ2
+      ? combinedStepPeople(since, until, flowId, country, ["q02", "q02b"])
+      : variantGroup
+        ? combinedStepPeople(since, until, flowId, country, variantGroup)
+        : (byStep.get(step.id) ?? 0);
     rows.push({
       id: step.id,
       label: isCombinedQ2 ? "Вопрос 2" : step.label,

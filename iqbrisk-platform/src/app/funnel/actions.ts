@@ -7,7 +7,7 @@ import { analyticsSecretOk, grantFunnelAccess, hasFunnelAccess } from "@/lib/fun
 import { setExperimentState } from "@/lib/experiments";
 import { dynamicsReport, getAvailableCountries, type DynamicsReport } from "@/lib/funnel";
 import { isAnalyticsFlowParam } from "@/lib/quiz-flows";
-import { ACTIVE_TEST_EXPERIMENT } from "@/lib/test-flows";
+import { REGISTERED_EXPERIMENT_IDS } from "@/lib/test-flows";
 import { analyticsKey, cachedAnalytics } from "@/lib/analytics-cache";
 
 export async function unlockFunnel(formData: FormData) {
@@ -18,11 +18,11 @@ export async function unlockFunnel(formData: FormData) {
 }
 
 const ExperimentUpdate = z.object({
-  id: z.literal(ACTIVE_TEST_EXPERIMENT.id),
+  id: z.enum(REGISTERED_EXPERIMENT_IDS),
   mode: z.enum(["winner_a", "running_50", "winner_b"]),
 });
 
-/** Switches traffic allocation for the active /test split experiment. Same password gate as /funnel. */
+/** Switches traffic allocation for any registered /test split experiment. Same password gate as /funnel. */
 export async function updateSplitExperiment(input: {
   id: string;
   mode: "winner_a" | "running_50" | "winner_b";

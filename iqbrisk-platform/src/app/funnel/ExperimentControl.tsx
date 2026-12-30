@@ -33,7 +33,13 @@ function formatUtcPlus3(iso: string): string | null {
   return `${dd}.${mm} ${hh}:${min} UTC+3`;
 }
 
-export function ExperimentControl({ experiment }: { experiment: ExperimentView }) {
+export function ExperimentControl({
+  experiment,
+  ariaLabel = "Управление сплит-тестом /test",
+}: {
+  experiment: ExperimentView;
+  ariaLabel?: string;
+}) {
   const [state, setState] = useState(experiment);
   const [confirmMode, setConfirmMode] = useState<Mode | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -133,7 +139,7 @@ export function ExperimentControl({ experiment }: { experiment: ExperimentView }
         <div
           className="inline-flex items-center gap-1 rounded-xl border border-line bg-surface-2 p-1"
           role="group"
-          aria-label="Управление сплит-тестом /test"
+          aria-label={ariaLabel}
         >
           {options.map((opt) => {
             const isActive = activeMode === opt.mode;
