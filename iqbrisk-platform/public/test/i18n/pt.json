@@ -267,6 +267,13 @@
         "b": "Mesmo tamanho",
         "c": "Direita"
       }
+    },
+    "q18b": {
+      "title": "Qual <em>linha</em> é mais comprida?",
+      "sub": "Repara bem nas duas linhas destacadas",
+      "options": {
+        "b": "Iguais"
+      }
     }
   },
   "loaderQ": {

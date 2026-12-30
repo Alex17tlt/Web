@@ -267,6 +267,13 @@
         "b": "Samme størrelse",
         "c": "Høyre"
       }
+    },
+    "q18b": {
+      "title": "Hvilken <em>linje</em> er lengst?",
+      "sub": "Se nøye på de to uthevede linjene",
+      "options": {
+        "b": "Like lange"
+      }
     }
   },
   "loaderQ": {

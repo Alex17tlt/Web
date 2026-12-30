@@ -267,6 +267,13 @@
         "b": "Ista veličina",
         "c": "Desno"
       }
+    },
+    "q18b": {
+      "title": "Koja je <em>linija</em> duža?",
+      "sub": "Pažljivo pogledaj dvije istaknute linije",
+      "options": {
+        "b": "Jednake"
+      }
     }
   },
   "loaderQ": {

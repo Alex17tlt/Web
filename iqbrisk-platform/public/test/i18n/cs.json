@@ -267,6 +267,13 @@
         "b": "Stejně velké",
         "c": "Vpravo"
       }
+    },
+    "q18b": {
+      "title": "Která <em>čára</em> je delší?",
+      "sub": "Podívej se pozorně na dvě zvýrazněné čáry",
+      "options": {
+        "b": "Stejná"
+      }
     }
   },
   "loaderQ": {

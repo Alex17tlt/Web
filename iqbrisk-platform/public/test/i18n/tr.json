@@ -267,6 +267,13 @@
         "b": "Aynı boyut",
         "c": "Sağ"
       }
+    },
+    "q18b": {
+      "title": "Hangı <em>çizgi</em> daha uzun?",
+      "sub": "İki vurgulu çizgiye yakından bak",
+      "options": {
+        "b": "Eşit"
+      }
     }
   },
   "loaderQ": {

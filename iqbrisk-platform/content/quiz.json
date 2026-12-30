@@ -672,6 +672,32 @@
    "compact": 1
   },
   {
+   "id": "q18b",
+   "correct": "b",
+   "domain": "flexibility",
+   "title": "Which <em>line</em> is longer?",
+   "sub": "Look closely at the two highlighted lines",
+   "v": {
+    "k": "ponzo"
+   },
+   "options": [
+    {
+     "id": "a",
+     "label": "A"
+    },
+    {
+     "id": "b",
+     "label": "Equal"
+    },
+    {
+     "id": "c",
+     "label": "B"
+    }
+   ],
+   "c2": 1,
+   "c3": 1
+  },
+  {
    "id": "q19",
    "correct": "c",
    "domain": "speed",

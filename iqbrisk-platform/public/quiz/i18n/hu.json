@@ -267,6 +267,13 @@
         "b": "Azonos méret",
         "c": "Jobb"
       }
+    },
+    "q18b": {
+      "title": "Melyik <em>vonal</em> hosszabb?",
+      "sub": "Nézd meg alaposan a két kiemelt vonalat",
+      "options": {
+        "b": "Egyenlő"
+      }
     }
   },
   "loaderQ": {

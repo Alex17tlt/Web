@@ -267,6 +267,13 @@
         "b": "Vienāda izmēra",
         "c": "Pa labi"
       }
+    },
+    "q18b": {
+      "title": "Kura <em>līnija</em> ir garāka?",
+      "sub": "Raugies rūpīgi uz divām izceltajām līnijām",
+      "options": {
+        "b": "Vienādi"
+      }
     }
   },
   "loaderQ": {

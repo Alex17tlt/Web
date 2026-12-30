@@ -208,6 +208,15 @@
       "title": "Pick the missing <em>piece</em>",
       "sub": "Look at the rows and the columns"
     },
+    "q18b": {
+      "title": "Which <em>line</em> is longer?",
+      "sub": "Look closely at the two highlighted lines",
+      "options": {
+        "a": "A",
+        "b": "Equal",
+        "c": "B"
+      }
+    },
     "q19": {
       "title": "Can you see the <em>right number</em>?",
       "sub": "This one is a bit trickier"

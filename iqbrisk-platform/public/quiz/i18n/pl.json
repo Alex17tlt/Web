@@ -267,6 +267,13 @@
         "b": "Ten sam rozmiar",
         "c": "Prawy"
       }
+    },
+    "q18b": {
+      "title": "Która <em>linia</em> jest dłuższa?",
+      "sub": "Przyjrzyj się dokładnie dwom wyróżnionym liniom",
+      "options": {
+        "b": "Równe"
+      }
     }
   },
   "loaderQ": {

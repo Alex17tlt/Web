@@ -1,0 +1,751 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Q18 Ponzo mockup</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap">
+<style>
+  /* Layout: centered single winning mobile quiz mockup (Violet horizon) with a compact reference strip below */
+  :root {
+    color-scheme: light;
+    --bg: #F4F2FA;
+    --surface: #FFFFFF;
+    --surface-2: #F6F4FD;
+    --ink: #17142B;
+    --muted: #645F7C;
+    --line: #E2DDF0;
+    --accent: #6D3DF2;
+    --accent-2: #17C3A2;
+    --accent-soft: #EFEAFE;
+    --bezel: #1B182E;
+    --bezel-edge: #312B4F;
+    --shadow: 0 22px 48px rgba(23, 20, 43, 0.14);
+    --font-ui: "Manrope", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #110F1D;
+      --surface: #1B182C;
+      --surface-2: #242038;
+      --ink: #F2EFFB;
+      --muted: #ACA5C7;
+      --line: #322C4D;
+      --accent: #906BFF;
+      --accent-2: #26D6B4;
+      --accent-soft: #282147;
+      --bezel: #0B0914;
+      --bezel-edge: #2A2444;
+      --shadow: 0 24px 56px rgba(0, 0, 0, 0.45);
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #110F1D;
+    --surface: #1B182C;
+    --surface-2: #242038;
+    --ink: #F2EFFB;
+    --muted: #ACA5C7;
+    --line: #322C4D;
+    --accent: #906BFF;
+    --accent-2: #26D6B4;
+    --accent-soft: #282147;
+    --bezel: #0B0914;
+    --bezel-edge: #2A2444;
+    --shadow: 0 24px 56px rgba(0, 0, 0, 0.45);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 15px/1.5 var(--font-ui);
+    overflow-x: clip;
+  }
+  .page {
+    max-width: 720px;
+    margin: 0 auto;
+    padding-block: 24px 40px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+
+  /* Board header */
+  .board-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+  .board-title h1 {
+    margin: 0 0 4px;
+    font-size: clamp(22px, 4vw, 27px);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+  .board-title p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13.5px;
+    max-width: 52ch;
+  }
+  .ctrl-btn {
+    appearance: none;
+    border: 1.5px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font: 700 13px/1 var(--font-ui);
+    padding: 10px 14px;
+    border-radius: 12px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: border-color 0.15s, background 0.15s, color 0.15s;
+  }
+  .ctrl-btn:hover { border-color: var(--accent); }
+  .ctrl-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .ctrl-btn[aria-pressed="true"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #FFFFFF;
+  }
+
+  /* Single centered mockup column */
+  .stage {
+    max-width: 430px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .meta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-inline: 4px;
+  }
+  .meta-name {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .badge {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 7px;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .meta-tag {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .meta-note {
+    margin: 0;
+    padding-inline: 4px;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.45;
+    text-align: center;
+  }
+
+  /* Phone frame matching IQBrisk's real light /test screen */
+  .phone {
+    width: 100%;
+    max-width: 410px;
+    margin-inline: auto;
+    border-radius: 34px;
+    padding: 10px;
+    background: var(--bezel);
+    border: 1px solid var(--bezel-edge);
+    box-shadow: var(--shadow);
+  }
+  .screen {
+    /* Intentional fixed light palette: mirrors public/test/index.html verbatim */
+    --q-bg: #FFFFFF;
+    --q-ink: #17142B;
+    --q-mut: #6E6A85;
+    --q-line: #E8E5F3;
+    --q-soft: #F6F4FD;
+    --q-p: #6D3DF2;
+    --q-g: #17C3A2;
+    --q-grad: linear-gradient(115deg, #6D3DF2 0%, #5D49EE 55%, #17C3A2 100%);
+    background: var(--q-bg);
+    color: var(--q-ink);
+    border-radius: 25px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 600px;
+    font-family: var(--font-ui);
+  }
+  .q-hd { padding: 12px 14px 10px; }
+  .q-hdi {
+    display: grid;
+    grid-template-columns: 36px 1fr auto;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .q-back {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    color: var(--q-ink);
+  }
+  .q-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--q-ink);
+  }
+  .q-logo b {
+    background: var(--q-grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .q-login {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--q-p);
+    padding: 5px 8px;
+  }
+  .q-bar {
+    height: 6px;
+    border-radius: 99px;
+    background: var(--q-line);
+    overflow: hidden;
+  }
+  .q-bar i {
+    display: block;
+    width: 11%;
+    height: 100%;
+    border-radius: 99px;
+    background: var(--q-grad);
+  }
+
+  .q-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 14px 16px 20px;
+  }
+  .q-eyebrow {
+    text-align: center;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--q-p);
+    margin: 0 0 4px;
+  }
+  .q-h1 {
+    text-align: center;
+    font-size: 25px;
+    line-height: 1.12;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin: 0 0 6px;
+    color: var(--q-ink);
+    text-wrap: balance;
+  }
+  .q-h1 em {
+    font-style: normal;
+    color: var(--q-p);
+  }
+  .q-sub {
+    text-align: center;
+    font-size: 14.5px;
+    color: var(--q-mut);
+    margin: 0 0 18px;
+  }
+
+  .q-vis {
+    margin: auto 0;
+    padding-bottom: 18px;
+    width: 100%;
+  }
+  .q-card {
+    width: 100%;
+    aspect-ratio: 360 / 228;
+    border-radius: 20px;
+    overflow: hidden;
+    display: block;
+    box-shadow: 0 16px 34px rgba(23, 20, 43, 0.24);
+    border: 1px solid rgba(109, 61, 242, 0.24);
+  }
+  .q-card svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .q-guide {
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    pointer-events: none;
+  }
+  .show-guides .q-guide { opacity: 1; }
+
+  /* Subtle ambient sky animations (rails, sleepers & bars A/B stay 100% still) */
+  .m1-star-a { animation: m1Twinkle 3.8s ease-in-out infinite; }
+  .m1-star-b { animation: m1Twinkle 5.2s ease-in-out 1.4s infinite; }
+  .m1-star-c { animation: m1Twinkle 4.4s ease-in-out 2.6s infinite; }
+  .m1-moon-ring {
+    transform-box: view-box;
+    transform-origin: 180px 84px;
+    animation: m1Orbit 32s linear infinite;
+  }
+  .m1-moon-glow {
+    transform-box: view-box;
+    transform-origin: 180px 84px;
+    animation: m1Glow 6s ease-in-out infinite;
+  }
+  .m1-meteor {
+    opacity: 0;
+    animation: m1Meteor 7.5s ease-out infinite;
+  }
+  .m1-meteor-2 {
+    opacity: 0;
+    animation: m1Meteor2 11s ease-out 3.8s infinite;
+  }
+  .m1-horizon-shimmer {
+    animation: m1Shimmer 5.5s ease-in-out infinite;
+  }
+  @keyframes m1Twinkle {
+    0%, 100% { opacity: 0.28; }
+    50% { opacity: 0.92; }
+  }
+  @keyframes m1Orbit {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes m1Glow {
+    0%, 100% { opacity: 0.72; transform: scale(0.96); }
+    50% { opacity: 1; transform: scale(1.06); }
+  }
+  @keyframes m1Meteor {
+    0% { opacity: 0; transform: translate(0, 0); }
+    4% { opacity: 1; }
+    16% { opacity: 0; transform: translate(118px, 44px); }
+    100% { opacity: 0; transform: translate(118px, 44px); }
+  }
+  @keyframes m1Meteor2 {
+    0% { opacity: 0; transform: translate(0, 0); }
+    5% { opacity: 0.85; }
+    14% { opacity: 0; transform: translate(-88px, 34px); }
+    100% { opacity: 0; transform: translate(-88px, 34px); }
+  }
+  @keyframes m1Shimmer {
+    0%, 100% { opacity: 0.14; }
+    50% { opacity: 0.30; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .m1-star-a, .m1-star-b, .m1-star-c,
+    .m1-moon-ring, .m1-moon-glow,
+    .m1-meteor, .m1-meteor-2, .m1-horizon-shimmer {
+      animation: none;
+    }
+    .m1-star-a, .m1-star-b, .m1-star-c { opacity: 0.6; }
+  }
+
+  .q-pick {
+    text-align: center;
+    font-size: 14.5px;
+    font-weight: 800;
+    margin: 0 0 10px;
+    color: var(--q-ink);
+  }
+  .q-opts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .q-opt {
+    min-height: 58px;
+    border: 1.5px solid var(--q-line);
+    background: #FFFFFF;
+    color: var(--q-ink);
+    border-radius: 14px;
+    font: 800 16px/1 var(--font-ui);
+    padding: 10px 8px;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(23, 20, 43, 0.04);
+    transition: border-color 0.15s, background 0.15s, transform 0.1s;
+  }
+  .q-opt:hover { border-color: #C9BBFA; }
+  .q-opt:active { transform: scale(0.98); }
+  .q-opt:focus-visible { outline: 3px solid #B9A5FF; outline-offset: 2px; }
+  .q-opt.sel {
+    border-color: var(--q-p);
+    background: #F3EEFF;
+    color: var(--q-p);
+  }
+  .q-skip {
+    text-align: center;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #9A95B0;
+    margin-top: 14px;
+  }
+
+  /* Compact reference comparison strip */
+  .ref-strip {
+    margin-top: 28px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 16px;
+    display: grid;
+    grid-template-columns: 104px minmax(0, 1fr);
+    gap: 16px;
+    align-items: center;
+  }
+  @media (max-width: 540px) {
+    .ref-strip { grid-template-columns: 1fr; }
+    .ref-thumb { max-width: 132px; }
+  }
+  .ref-thumb {
+    width: 100%;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    display: block;
+  }
+  .ref-body h2 {
+    margin: 0 0 6px;
+    font-size: 14.5px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .ref-body p {
+    margin: 0 0 10px;
+    font-size: 13px;
+    color: var(--muted);
+    max-width: 62ch;
+  }
+  .swatches {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .swatch {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 99px;
+    padding: 4px 10px 4px 5px;
+  }
+  .swatch i {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    display: block;
+    border: 1px solid rgba(23, 20, 43, 0.12);
+  }
+</style>
+</head>
+<body>
+
+<main class="page" id="board">
+  <header class="board-head">
+    <div class="board-title">
+      <h1>Q18 Ponzo mockup</h1>
+      <p>Winning <strong>Violet horizon</strong> design with stronger perspective foreshortening so bars A and B feel noticeably different in length while staying exactly equal (128 = 128).</p>
+    </div>
+    <button type="button" class="ctrl-btn" id="guideBtn" aria-pressed="false">Show equal-length guides</button>
+  </header>
+
+  <section class="stage" aria-label="Winning Q18 mockup">
+    <div class="meta-row">
+      <span class="meta-name"><span class="badge">Winner</span> Violet horizon</span>
+      <span class="meta-tag">Stronger Ponzo depth</span>
+    </div>
+    <div class="phone">
+      <div class="screen" aria-label="Violet horizon mobile preview">
+        <div class="q-hd">
+          <div class="q-hdi">
+            <span class="q-back" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+            </span>
+            <span class="q-logo">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect width="24" height="24" rx="7" fill="url(#logoG1)"/>
+                <path d="M8.5 16.5V7.5h3.2a2.6 2.6 0 0 1 0 5.2H8.5m3.1 0a2.7 2.7 0 0 1 0 5.4H8.5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <defs><linearGradient id="logoG1" x1="0" y1="0" x2="24" y2="24"><stop stop-color="#6D3DF2"/><stop offset="1" stop-color="#17C3A2"/></linearGradient></defs>
+              </svg>
+              <span>IQ<b>Brisk</b></span>
+            </span>
+            <span class="q-login">Log in</span>
+          </div>
+          <div class="q-bar" aria-hidden="true"><i></i></div>
+        </div>
+
+        <div class="q-main">
+          <p class="q-eyebrow">Question 3 of 33</p>
+          <h2 class="q-h1">Which <em>line</em> is longer?</h2>
+          <p class="q-sub">Look closely at the two highlighted lines</p>
+
+          <div class="q-vis">
+            <div class="q-card">
+              <svg viewBox="0 0 360 228" role="img" aria-label="Perspective railway track with two equal horizontal mint bars labeled A and B">
+                <defs>
+                  <linearGradient id="m1Sky" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#17142B"/>
+                    <stop offset="68%" stop-color="#2B2158"/>
+                    <stop offset="100%" stop-color="#4A3492"/>
+                  </linearGradient>
+                  <linearGradient id="m1Sun" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#DFFBF4"/>
+                    <stop offset="55%" stop-color="#8DE6D3"/>
+                    <stop offset="100%" stop-color="#6D3DF2"/>
+                  </linearGradient>
+                  <radialGradient id="m1Glow" cx="50%" cy="100%" r="70%">
+                    <stop offset="0%" stop-color="#17C3A2" stop-opacity="0.35"/>
+                    <stop offset="65%" stop-color="#6D3DF2" stop-opacity="0.18"/>
+                    <stop offset="100%" stop-color="#17142B" stop-opacity="0"/>
+                  </radialGradient>
+                  <linearGradient id="m1Ground" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#312462"/>
+                    <stop offset="32%" stop-color="#241C47"/>
+                    <stop offset="100%" stop-color="#141126"/>
+                  </linearGradient>
+                  <linearGradient id="m1Bed" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#5B44AD" stop-opacity="0.34"/>
+                    <stop offset="100%" stop-color="#141126" stop-opacity="0.08"/>
+                  </linearGradient>
+                  <linearGradient id="m1Rail" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#BFB3F8"/>
+                    <stop offset="45%" stop-color="#E7E2FC"/>
+                    <stop offset="100%" stop-color="#FFFFFF"/>
+                  </linearGradient>
+                  <linearGradient id="m1MeteorGrad" x1="0" y1="0" x2="1" y2="0.37">
+                    <stop offset="0%" stop-color="#17C3A2" stop-opacity="0"/>
+                    <stop offset="72%" stop-color="#DFFBF4" stop-opacity="0.72"/>
+                    <stop offset="100%" stop-color="#FFFFFF" stop-opacity="1"/>
+                  </linearGradient>
+                  <linearGradient id="m1MeteorGrad2" x1="1" y1="0" x2="0" y2="0.38">
+                    <stop offset="0%" stop-color="#B9A5FF" stop-opacity="0"/>
+                    <stop offset="76%" stop-color="#EFEAFE" stop-opacity="0.65"/>
+                    <stop offset="100%" stop-color="#FFFFFF" stop-opacity="1"/>
+                  </linearGradient>
+                  <clipPath id="m1SkyClip">
+                    <rect x="0" y="0" width="360" height="86"/>
+                  </clipPath>
+                  <clipPath id="m1MoonClip">
+                    <circle cx="180" cy="84" r="40"/>
+                  </clipPath>
+                </defs>
+
+                <!-- Sky -->
+                <rect width="360" height="90" fill="url(#m1Sky)"/>
+                <g clip-path="url(#m1SkyClip)">
+                  <ellipse class="m1-moon-glow" cx="180" cy="88" rx="145" ry="58" fill="url(#m1Glow)"/>
+
+                  <!-- Twinkling stars -->
+                  <g fill="#E8E5F3">
+                    <circle class="m1-star-a" cx="38" cy="22" r="1.3"/>
+                    <circle class="m1-star-b" cx="82" cy="14" r="1.1"/>
+                    <circle class="m1-star-c" cx="118" cy="36" r="1.4"/>
+                    <circle class="m1-star-b" cx="152" cy="18" r="0.9"/>
+                    <circle class="m1-star-a" cx="212" cy="15" r="1"/>
+                    <circle class="m1-star-c" cx="242" cy="24" r="1.2"/>
+                    <circle class="m1-star-a" cx="288" cy="16" r="1.4"/>
+                    <circle class="m1-star-b" cx="326" cy="38" r="1.1"/>
+                    <circle class="m1-star-c" cx="58" cy="48" r="1"/>
+                    <circle class="m1-star-a" cx="96" cy="42" r="0.8"/>
+                    <circle class="m1-star-b" cx="268" cy="44" r="0.9"/>
+                    <circle class="m1-star-c" cx="305" cy="52" r="1.2"/>
+                    <circle class="m1-star-a" cx="22" cy="38" r="0.9"/>
+                    <circle class="m1-star-b" cx="342" cy="20" r="1"/>
+                  </g>
+
+                  <!-- Shooting stars -->
+                  <g class="m1-meteor">
+                    <line x1="22" y1="8" x2="72" y2="26.6" stroke="url(#m1MeteorGrad)" stroke-width="1.8" stroke-linecap="round"/>
+                    <circle cx="72" cy="26.6" r="2.1" fill="#FFFFFF"/>
+                    <circle cx="72" cy="26.6" r="4.5" fill="#17C3A2" opacity="0.32"/>
+                  </g>
+                  <g class="m1-meteor-2">
+                    <line x1="336" y1="12" x2="296" y2="27.4" stroke="url(#m1MeteorGrad2)" stroke-width="1.4" stroke-linecap="round"/>
+                    <circle cx="296" cy="27.4" r="1.6" fill="#FFFFFF"/>
+                  </g>
+
+                  <!-- Rotating celestial ring behind the moon -->
+                  <g class="m1-moon-ring">
+                    <circle cx="180" cy="84" r="52" fill="none" stroke="#C6BDF6" stroke-width="1" stroke-dasharray="3 9" opacity="0.48"/>
+                    <circle cx="180" cy="84" r="61" fill="none" stroke="#17C3A2" stroke-width="0.9" stroke-dasharray="2 16" opacity="0.36"/>
+                    <circle cx="180" cy="32" r="2.2" fill="#DFFBF4" opacity="0.9"/>
+                    <circle cx="241" cy="84" r="1.7" fill="#B9A5FF" opacity="0.8"/>
+                  </g>
+
+                  <!-- Glowing moon orb -->
+                  <circle cx="180" cy="84" r="40" fill="url(#m1Sun)"/>
+                  <g clip-path="url(#m1MoonClip)">
+                    <g class="m1-moon-ring" opacity="0.2">
+                      <circle cx="164" cy="68" r="8" fill="#6D3DF2"/>
+                      <circle cx="195" cy="62" r="5.5" fill="#6D3DF2"/>
+                      <circle cx="176" cy="54" r="4" fill="#5A2FD6"/>
+                      <circle cx="204" cy="78" r="6.5" fill="#5A2FD6"/>
+                      <circle cx="156" cy="82" r="4.5" fill="#6D3DF2"/>
+                    </g>
+                    <g fill="#3E2C7A" opacity="0.30">
+                      <rect x="136" y="70" width="88" height="2.2"/>
+                      <rect x="136" y="76" width="88" height="2.6"/>
+                      <rect x="136" y="82.5" width="88" height="3"/>
+                    </g>
+                  </g>
+                </g>
+
+                <!-- Layered violet hills -->
+                <path d="M0 90 L0 58 L32 68 L68 50 L108 66 L142 74 L180 68 L218 76 L256 54 L298 64 L334 48 L360 62 L360 90 Z" fill="#4C368F"/>
+                <path d="M0 90 L0 72 L42 64 L84 78 L128 69 L160 80 L180 74 L204 82 L240 68 L286 78 L324 64 L360 74 L360 90 Z" fill="#322461"/>
+
+                <!-- Ground plane -->
+                <rect y="86" width="360" height="142" fill="url(#m1Ground)"/>
+
+                <!-- Luminous receding track bed amplifies the 3D tunnel depth -->
+                <polygon points="171,86 189,86 360,228 0,228" fill="url(#m1Bed)"/>
+
+                <!-- Strong angled perspective field lines (no vertical anchors near bar ends) -->
+                <g stroke="#7B5DF6" stroke-opacity="0.34" stroke-width="1">
+                  <line x1="164" y1="86" x2="-170" y2="228"/>
+                  <line x1="166" y1="86" x2="-110" y2="228"/>
+                  <line x1="168" y1="86" x2="-52" y2="228"/>
+                  <line x1="192" y1="86" x2="412" y2="228"/>
+                  <line x1="194" y1="86" x2="470" y2="228"/>
+                  <line x1="196" y1="86" x2="530" y2="228"/>
+                </g>
+
+                <!-- Faint horizon ground rows (strongly foreshortened, no bold lines competing with A/B) -->
+                <g stroke="#9D8CF0" stroke-opacity="0.18">
+                  <line x1="0" y1="89" x2="360" y2="89" stroke-width="0.7"/>
+                  <line x1="0" y1="93" x2="360" y2="93" stroke-width="0.8"/>
+                  <line x1="0" y1="98" x2="360" y2="98" stroke-width="0.9"/>
+                  <line x1="0" y1="104" x2="360" y2="104" stroke-width="1.0"/>
+                  <line x1="0" y1="121" x2="360" y2="121" stroke-width="1.2"/>
+                  <line x1="0" y1="133" x2="360" y2="133" stroke-width="1.4"/>
+                  <line x1="0" y1="149" x2="360" y2="149" stroke-width="1.7"/>
+                  <line x1="0" y1="169" x2="360" y2="169" stroke-width="2.0"/>
+                  <line x1="0" y1="212" x2="360" y2="212" stroke-width="2.6"/>
+                </g>
+
+                <!-- Strongly foreshortened rail sleepers (narrow & tight at throat, chunky & wide up front) -->
+                <g stroke="#C6BDF6" stroke-linecap="round">
+                  <line x1="161" y1="89" x2="199" y2="89" stroke-width="1.0" stroke-opacity="0.45"/>
+                  <line x1="156" y1="93" x2="204" y2="93" stroke-width="1.3" stroke-opacity="0.44"/>
+                  <line x1="150" y1="98" x2="210" y2="98" stroke-width="1.6" stroke-opacity="0.42"/>
+                  <line x1="142" y1="104" x2="218" y2="104" stroke-width="2.0" stroke-opacity="0.40"/>
+                  <line x1="121" y1="121" x2="239" y2="121" stroke-width="2.8" stroke-opacity="0.38"/>
+                  <line x1="106" y1="133" x2="254" y2="133" stroke-width="3.6" stroke-opacity="0.36"/>
+                  <line x1="86" y1="149" x2="274" y2="149" stroke-width="4.6" stroke-opacity="0.34"/>
+                  <line x1="60" y1="169" x2="300" y2="169" stroke-width="5.8" stroke-opacity="0.32"/>
+                  <line x1="6" y1="212" x2="354" y2="212" stroke-width="8.0" stroke-opacity="0.28"/>
+                </g>
+
+                <!-- Tapered converging 3D rails: (171,86)->(0,228) & (189,86)->(360,228)
+                     Track width at A (y=110): 75.8px  | Bar A (128px) spans 169% of track
+                     Track width at B (y=192): 273.2px | Bar B (128px) spans  47% of track -->
+                <polygon points="170.2,86 171.8,86 4,228 -4,228" fill="url(#m1Rail)"/>
+                <polygon points="188.2,86 189.8,86 364,228 356,228" fill="url(#m1Rail)"/>
+
+                <!-- Subtle rail inner glow -->
+                <line x1="171" y1="86" x2="0" y2="228" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1"/>
+                <line x1="189" y1="86" x2="360" y2="228" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1"/>
+
+                <!-- Horizon crease shimmer -->
+                <rect class="m1-horizon-shimmer" y="85" width="360" height="4" fill="#17C3A2"/>
+
+                <!-- Equal target bars A & B: BOTH x=116, width=128 (height=8.5) -->
+                <rect x="114" y="104.2" width="132" height="11.6" rx="5.8" fill="#141126" opacity="0.58"/>
+                <rect x="116" y="105.75" width="128" height="8.5" rx="4.25" fill="#17C3A2"/>
+                <rect x="117" y="106.5" width="126" height="2" rx="1" fill="#A8F2E2" opacity="0.55"/>
+
+                <rect x="114" y="186.2" width="132" height="11.6" rx="5.8" fill="#141126" opacity="0.58"/>
+                <rect x="116" y="187.75" width="128" height="8.5" rx="4.25" fill="#17C3A2"/>
+                <rect x="117" y="188.5" width="126" height="2" rx="1" fill="#A8F2E2" opacity="0.55"/>
+
+                <!-- Labels cleanly clear of both rails and bar ends -->
+                <text x="88" y="116" text-anchor="middle" font-family="Manrope, sans-serif" font-weight="800" font-size="18" fill="#FFFFFF">A</text>
+                <text x="88" y="198" text-anchor="middle" font-family="Manrope, sans-serif" font-weight="800" font-size="18" fill="#FFFFFF">B</text>
+
+                <!-- Optional verification guides -->
+                <g class="q-guide">
+                  <line x1="116" y1="88" x2="116" y2="216" stroke="#FFFFFF" stroke-width="1.6" stroke-dasharray="4 4"/>
+                  <line x1="244" y1="88" x2="244" y2="216" stroke="#FFFFFF" stroke-width="1.6" stroke-dasharray="4 4"/>
+                  <rect x="136" y="201" width="88" height="20" rx="10" fill="#17142B" fill-opacity="0.9" stroke="#17C3A2" stroke-width="1"/>
+                  <text x="180" y="215" text-anchor="middle" font-family="Manrope, sans-serif" font-weight="800" font-size="10.5" fill="#DFFBF4">128 = 128</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <p class="q-pick">Tap your answer</p>
+          <div class="q-opts" role="group" aria-label="Q18 answers">
+            <button type="button" class="q-opt" data-group="m1">A</button>
+            <button type="button" class="q-opt" data-group="m1">Equal</button>
+            <button type="button" class="q-opt" data-group="m1">B</button>
+          </div>
+          <div class="q-skip">Skip</div>
+        </div>
+      </div>
+    </div>
+    <p class="meta-note">Bar A spans <strong>169%</strong> of the narrow distant track; Bar B spans <strong>47%</strong> of the wide foreground track. Vertical gap increased and rails taper in 3D to make eyeballing much harder.</p>
+  </section>
+
+  <section class="ref-strip" aria-label="Original reference comparison">
+    <img class="ref-thumb" src="../new_q18.jpg" alt="Original new_q18.jpg reference showing a sunset railway Ponzo illusion in navy, purple, orange, and yellow">
+    <div class="ref-body">
+      <h2>Original reference: new_q18.jpg</h2>
+      <p>Recolored into IQBrisk's violet and mint palette with ambient sky motion (shooting stars, twinkling stars, and a rotating orbital ring behind the moon), while keeping the rails, sleepers, and bars completely still for a fair illusion.</p>
+      <div class="swatches">
+        <span class="swatch"><i style="background:#6D3DF2"></i>#6D3DF2 Violet</span>
+        <span class="swatch"><i style="background:#17C3A2"></i>#17C3A2 Mint</span>
+        <span class="swatch"><i style="background:#17142B"></i>#17142B Ink</span>
+        <span class="swatch"><i style="background:#F6F4FD"></i>#F6F4FD Soft ground</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+  const board = document.getElementById("board");
+  const guideBtn = document.getElementById("guideBtn");
+
+  guideBtn.addEventListener("click", () => {
+    const next = guideBtn.getAttribute("aria-pressed") !== "true";
+    guideBtn.setAttribute("aria-pressed", String(next));
+    board.classList.toggle("show-guides", next);
+  });
+
+  document.querySelectorAll(".q-opt").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".q-opt").forEach((b) => {
+        b.classList.toggle("sel", b === btn);
+      });
+    });
+  });
+</script>
+</body>
+</html>

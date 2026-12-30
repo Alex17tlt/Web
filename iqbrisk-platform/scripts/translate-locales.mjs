@@ -244,6 +244,7 @@ function shouldSkipQuiz(p, val) {
   if (/^offer\.lbl5\[(0|1|3|4)\]$/.test(p)) return true;
   if (/^offer\.methods\[[01]\]$/.test(p)) return true;
   if (p === "ct.emailPh") return true;
+  if (p === "questions.q18b.options.a" || p === "questions.q18b.options.c") return true;
   return false;
 }
 
@@ -492,7 +493,7 @@ function modeConfig(mode) {
     case "quiz":
       return {
         skip: shouldSkipQuiz,
-        note: `Note: In questions.q10.options, a..e are space objects and f ("Submarine") is the odd one out. In questions.q23, overtaking 3rd place puts you in 3rd place (option c). In questions.q33.options, keep all 6 options as distinct single concrete nouns, with option d translating "Station". On the horizon halfway screen, keep the HTML tag <em> in horizon.title and keep the digits 2%. Keep "IQ" in horizon.iq. Keep horizon.start, horizon.pace, horizon.logic, horizon.logicVal and horizon.btn short so the card and chips do not overflow. In offer.offerB, localize each entry of offer.offerB.tickerNames into a common, natural first name used in the target language (18 distinct names, no English repeats unless normal in that language); preserve placeholders ({name}, {iq}, {code}, {d}, {tp}, {mp}, {date}, {sup}, {t}, {r}) and HTML tags (<em>, <b>, <a>); keep offer.offerB button/tile/label strings short so mobile UI does not overflow.`,
+        note: `Note: In questions.q10.options, a..e are space objects and f ("Submarine") is the odd one out. In questions.q18b (Ponzo railway line-length illusion), keep the HTML tag <em> in questions.q18b.title, keep options a/c ("A"/"B") untouched if present, and translate questions.q18b.options.b ("Equal") concisely as the equal-length option so it fits in a narrow 3-column mobile button. In questions.q23, overtaking 3rd place puts you in 3rd place (option c). In questions.q33.options, keep all 6 options as distinct single concrete nouns, with option d translating "Station". On the horizon halfway screen, keep the HTML tag <em> in horizon.title and keep the digits 2%. Keep "IQ" in horizon.iq. Keep horizon.start, horizon.pace, horizon.logic, horizon.logicVal and horizon.btn short so the card and chips do not overflow. In offer.offerB, localize each entry of offer.offerB.tickerNames into a common, natural first name used in the target language (18 distinct names, no English repeats unless normal in that language); preserve placeholders ({name}, {iq}, {code}, {d}, {tp}, {mp}, {date}, {sup}, {t}, {r}) and HTML tags (<em>, <b>, <a>); keep offer.offerB button/tile/label strings short so mobile UI does not overflow.`,
       };
     case "member-test":
       return {
@@ -674,7 +675,7 @@ const TARGETS = [
   // --- Whole files, translated once when the locale file is missing ---
   { id: "quiz", type: "json", mode: "quiz", en: "public/test/i18n/en.json", out: "public/test/i18n/{lang}.json" },
   // public/quiz is a mirror of public/test: copied, never translated twice.
-  // New quiz strings (split-test questions such as q02b, and the horizon halfway screen) are picked up from public/test/i18n/en.json.
+  // New quiz strings (split-test questions such as q02b, q18b, and the horizon halfway screen) are picked up from public/test/i18n/en.json.
   { id: "quiz-mirror", type: "copy", en: "public/quiz/i18n/en.json", from: "public/test/i18n/{lang}.json", out: "public/quiz/i18n/{lang}.json" },
   { id: "quick-iq", type: "json", mode: "test", en: "content/tests/quick-iq/i18n/en.json", out: "content/tests/quick-iq/i18n/{lang}.json" },
   { id: "matrix-reasoning", type: "json", mode: "test", en: "content/tests/matrix-reasoning/i18n/en.json", out: "content/tests/matrix-reasoning/i18n/{lang}.json" },

@@ -267,6 +267,13 @@
         "b": "Rovnaká veľkosť",
         "c": "Vpravo"
       }
+    },
+    "q18b": {
+      "title": "Ktorá <em>čiara</em> je dlhšia?",
+      "sub": "Pozorne sa pozri na dve zvýraznené čiary",
+      "options": {
+        "b": "Rovnaké"
+      }
     }
   },
   "loaderQ": {

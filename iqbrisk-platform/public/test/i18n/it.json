@@ -267,6 +267,13 @@
         "b": "Same size",
         "c": "Right"
       }
+    },
+    "q18b": {
+      "title": "Quale <em>linea</em> è più lunga?",
+      "sub": "Osserva bene le due linee evidenziate",
+      "options": {
+        "b": "Uguali"
+      }
     }
   },
   "loaderQ": {

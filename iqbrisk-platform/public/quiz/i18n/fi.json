@@ -267,6 +267,13 @@
         "b": "Sama koko",
         "c": "Oikea"
       }
+    },
+    "q18b": {
+      "title": "Mikä <em>viiva</em> on pidempi?",
+      "sub": "Katso tarkasti kahta korostettua viivaa",
+      "options": {
+        "b": "Yhtä pitkä"
+      }
     }
   },
   "loaderQ": {
