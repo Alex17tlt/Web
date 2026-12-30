@@ -212,3 +212,9 @@ test("public/test/index.html keeps q18 split state separate from st.flow", () =>
   assert.match(testHtml, /data\.stepVariants&&data\.stepVariants\.q18/);
   assert.match(testHtml, /st\.q18Variant=data\.stepVariants\.q18/);
 });
+
+test("firstStepVisitStart resolves /test stored flows instead of bare 'test'", () => {
+  const funnelSrc = fs.readFileSync(path.join(__dirname, "../src/lib/funnel.ts"), "utf8");
+  assert.doesNotMatch(funnelSrc, /flowCondition\(TEST_ANALYTICS_FLOW\)/);
+  assert.match(funnelSrc, /flowCondition\(filterFlow\(TEST_ANALYTICS_FLOW\)\)/);
+});

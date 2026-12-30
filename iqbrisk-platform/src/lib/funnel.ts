@@ -628,7 +628,7 @@ export function firstSplitVisitStart(): SplitVisitStart | null {
 
 /** First occurrence of a step-experiment variant B step inside `/test`, snapped down to the UTC+3 hour. */
 export function firstStepVisitStart(step: string): SplitVisitStart | null {
-  const testFlowCond = flowCondition(TEST_ANALYTICS_FLOW);
+  const testFlowCond = flowCondition(filterFlow(TEST_ANALYTICS_FLOW));
   const whereCond = testFlowCond ? and(eq(funnelEvents.step, step), testFlowCond) : eq(funnelEvents.step, step);
   const row = db
     .select({ at: min(funnelEvents.createdAt) })
