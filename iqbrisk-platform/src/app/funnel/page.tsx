@@ -1026,11 +1026,13 @@ function FlowComparisonTable({
   activeFlow,
   experiment,
   guardrails,
+  fairToggle,
 }: {
   comparison: FlowComparisonRow[];
   activeFlow: string;
   experiment?: ExperimentView | null;
   guardrails?: Record<string, VariantGuardrails> | null;
+  fairToggle?: FairToggle | null;
 }) {
   // The split test only targets /test (original vs new); never mix /quiz or other flows in here.
   const rows = comparison.filter((row) => row.flowId === "default" || row.flowId === TEST_SPLIT_VARIANT);
@@ -1072,13 +1074,20 @@ function FlowComparisonTable({
 
   return (
     <div className="card overflow-hidden">
-      <div className="border-b border-line bg-surface-2/30 px-5 py-3">
-        <h3 className="text-sm font-bold uppercase tracking-wider text-muted">
-          Сплит-тест /test: A против B
-        </h3>
-        <p className="mt-1 text-xs text-muted">
-          {ACTIVE_TEST_EXPERIMENT.summary}
-        </p>
+      <div className="flex flex-wrap items-start justify-between gap-3 border-b border-line bg-surface-2/30 px-5 py-3">
+        <div className="min-w-0 flex-1">
+          <h3 className="text-sm font-bold uppercase tracking-wider text-muted">
+            Сплит-тест /test: A против B
+          </h3>
+          <p className="mt-1 text-xs text-muted">
+            {ACTIVE_TEST_EXPERIMENT.summary}
+          </p>
+        </div>
+        {fairToggle && (
+          <div className="shrink-0">
+            <FairStartButton toggle={fairToggle} />
+          </div>
+        )}
       </div>
       <div className="overflow-x-auto">
         <table className="w-full text-left text-sm">
@@ -2423,7 +2432,20 @@ export default async function FunnelPage({
           labelB: ACTIVE_TEST_EXPERIMENT.labelB,
           updatedAt: exp.updatedAt ? exp.updatedAt.toISOString() : null,
         };
-        return <FlowComparisonTable comparison={comparison} activeFlow={activeFlow} experiment={experimentView} guardrails={guardrails} />;
+        return (
+          <FlowComparisonTable
+            comparison={comparison}
+            activeFlow={activeFlow}
+            experiment={experimentView}
+            guardrails={guardrails}
+            fairToggle={{
+              href: fairToggleHref,
+              active: fairActive,
+              startLabel: bStart?.label ?? null,
+              disabled: !bStart,
+            }}
+          />
+        );
       })()}
 
       {/* Visual Macro Milestone Funnel */}
