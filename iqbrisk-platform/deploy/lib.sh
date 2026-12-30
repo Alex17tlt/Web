@@ -6,6 +6,26 @@ REPO_DIR=/srv/iqbrisk/repo
 
 [ "$(id -u)" -eq 0 ] || { echo "Run with sudo"; exit 1; }
 
+CURRENT_STEP="start"
+SERVICE_TOUCHED=0
+step() { CURRENT_STEP="$1"; echo "→ $1"; }
+
+# Make failures loud: without this, a failed build just ends the script silently
+# and the old build (with the old .env) keeps running.
+on_exit() {
+  local code=$?
+  [ "$code" -eq 0 ] && return 0
+  echo "" >&2
+  echo "✗ DEPLOY FAILED (exit $code) during: $CURRENT_STEP" >&2
+  if [ "$SERVICE_TOUCHED" -eq 1 ]; then
+    echo "  Service was stopped/started mid-deploy — check: systemctl status <unit>; journalctl -u <unit> -n 50" >&2
+  else
+    echo "  Service was NOT restarted; the old build is still running with the old .env." >&2
+  fi
+  rm -rf "$APP_DIR"/.next-*.tmp 2>/dev/null || true
+}
+trap on_exit EXIT
+
 as_app() {
   sudo -u iqbrisk -H bash -c "set -euo pipefail; set -a; . /etc/iqbrisk/iqbrisk.env; set +a; cd $APP_DIR; $1"
 }
@@ -16,12 +36,12 @@ prepare_build() {
   local dist_tmp="$1"
   local asset_prefix="${2:-}"
 
-  echo "→ Backup"
+  step "Backup"
   as_app "BACKUP_MIN_AGE_MIN=360 bash deploy/backup.sh"
 
   local prev_head new_head
   prev_head="$(git -C "$REPO_DIR" rev-parse HEAD 2>/dev/null || echo '')"
-  echo "→ Pull"
+  step "Pull"
   as_app "git -C $REPO_DIR pull --ff-only"
   new_head="$(git -C "$REPO_DIR" rev-parse HEAD 2>/dev/null || echo '')"
 
@@ -29,16 +49,16 @@ prepare_build() {
   if [ ! -d "$APP_DIR/node_modules" ] || \
      [ -z "$prev_head" ] || \
      git -C "$REPO_DIR" diff --name-only "$prev_head" "$new_head" 2>/dev/null | grep -E -q 'package(-lock)?\.json'; then
-    echo "→ Install"
+    step "Install"
     as_app "npm ci --include=dev --no-audit --no-fund"
   else
-    echo "→ Install (skipped, dependencies unchanged)"
+    step "Install (skipped, dependencies unchanged)"
   fi
 
-  echo "→ Schema"
+  step "Schema"
   as_app "npm run db:push"
 
-  echo "→ Build ($dist_tmp)"
+  step "Build ($dist_tmp)"
   as_app "rm -rf '$dist_tmp'"
   local build_ok=0
   if [ -n "$asset_prefix" ]; then
@@ -63,7 +83,8 @@ swap_and_restart() {
     exit 1
   }
 
-  echo "→ Swap $dist_target and restart $unit"
+  step "Swap $dist_target and restart $unit"
+  SERVICE_TOUCHED=1
   systemctl stop "$unit"
   rm -rf "${APP_DIR:?}/$dist_target"
   mv "$APP_DIR/$dist_tmp" "$APP_DIR/$dist_target"
